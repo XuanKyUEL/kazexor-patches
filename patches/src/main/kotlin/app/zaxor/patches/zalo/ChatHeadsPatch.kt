@@ -15,18 +15,15 @@ import app.morphe.patcher.patch.Compatibility
 import app.morphe.patcher.patch.classDefBy
 import app.morphe.patcher.patch.classDefForEach
 import app.morphe.patcher.patch.mutableClassDefBy
-import app.morphe.patcher.patch.mutableClassDefByOrNull
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod
 import app.morphe.patcher.util.smali.ExternalLabel
 import com.android.tools.smali.dexlib2.Opcode
 import com.android.tools.smali.dexlib2.iface.instruction.ReferenceInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.FiveRegisterInstruction
-import com.android.tools.smali.dexlib2.iface.instruction.WideLiteralInstruction
 import com.android.tools.smali.dexlib2.iface.reference.FieldReference
 import com.android.tools.smali.dexlib2.iface.reference.MethodReference
 import com.android.tools.smali.dexlib2.iface.reference.TypeReference
-import java.util.logging.Logger
 
 private const val ZALO_CAMERA_VIEW = "Lcom/zing/zalo/camera/ZaloCameraView;"
 private const val CAMERA_INPUT_PARAMS = "Lcom/zing/zalo/camera/common/models/CameraInputParams;"
@@ -86,41 +83,27 @@ private object OpenCameraViewFingerprint : Fingerprint(
     ),
 )
 
-private const val WINDOW_LAYOUT_PARAMS = "Landroid/view/WindowManager\$LayoutParams;"
-
-// FLAG_LAYOUT_INSET_DECOR | FLAG_LAYOUT_IN_SCREEN | FLAG_NOT_TOUCH_MODAL
-private const val MINI_CHAT_TOUCHABLE_FLAGS = 0x10120L
-// FLAG_LAYOUT_INSET_DECOR | FLAG_LAYOUT_IN_SCREEN | FLAG_NOT_TOUCHABLE | FLAG_NOT_FOCUSABLE
-private const val MINI_CHAT_PASSTHROUGH_FLAGS = 0x10118L
-
-private val chatHeadsLogger: Logger = Logger.getLogger("ZaloChatHeadsPatch")
-
-/**
- * Zalo's Mini Chat overlay LayoutParams builder. Instruction order is not part of the fingerprint:
- * R8 is free to reorder the two flag branches and the gravity store around the constructor call,
- * and the gravity, constructor arity and parameter list differ between builds. Only the return
- * type, a LayoutParams constructor call and both Mini Chat flag sets are required.
- */
 private object MiniChatLayoutParamsBuilderFingerprint : Fingerprint(
-    returnType = WINDOW_LAYOUT_PARAMS,
+    returnType = "Landroid/view/WindowManager\$LayoutParams;",
+    parameters = listOf("Z"),
     filters = listOf(
-        methodCall(definingClass = WINDOW_LAYOUT_PARAMS, name = "<init>"),
+        literal(65824),
+        literal(65816),
+        literal(8388659),
+        methodCall(
+            definingClass = "Landroid/view/WindowManager\$LayoutParams;",
+            name = "<init>",
+            parameters = listOf("I", "I", "I", "I", "I"),
+        ),
     ),
-    custom = { method, _ ->
-        val literals = method.implementation?.instructions
-            ?.mapNotNullTo(HashSet()) { (it as? WideLiteralInstruction)?.wideLiteral }
-            .orEmpty()
-        MINI_CHAT_TOUCHABLE_FLAGS in literals && MINI_CHAT_PASSTHROUGH_FLAGS in literals
-    },
 )
 
 private object MiniChatMaximizeControllerFingerprint : Fingerprint(
     returnType = "V",
     parameters = listOf("Ljava/lang/Class;"),
-    // Unordered: the maximize/minimize log branches may be emitted in either order.
-    strings = listOf(
-        "MiniChat onMaximize: appOnForeground(%s)",
-        "MiniChat onMinimize: appOnForeground(%s)",
+    filters = listOf(
+        string("MiniChat onMaximize: appOnForeground(%s)"),
+        string("MiniChat onMinimize: appOnForeground(%s)"),
     ),
 )
 
@@ -306,20 +289,10 @@ val chatHeadsPatch = patch(
             //    Sanitize LayoutParams alpha (<= InputManager.getMaximumObscuringOpacityForTouch()),
             //    collapse invisible touch-proxy views when maximized/hidden, preserve non-touch-modal
             //    behavior, upgrade SHORT_EDGES cutout mode on API 30+, and guard stale removals.
-            //    This step is a best-effort repair on top of the chat-heads switch above: a lookup
-            //    that finds nothing is logged and skipped, never allowed to fail the whole patch.
             val wmHookedMethods = mutableListOf<MutableMethod>()
             val overlayManagerTypes = linkedSetOf<String>()
-            val builderCandidates = MiniChatLayoutParamsBuilderFingerprint.matchAllOrNull().orEmpty()
-            val builderMatch = builderCandidates.singleOrNull()
-                ?: builderCandidates.singleOrNull { it.originalMethod.parameterTypes.map(CharSequence::toString) == listOf("Z") }
-            if (builderMatch == null) {
-                chatHeadsLogger.warning(
-                    "No unique Mini Chat LayoutParams builder (${builderCandidates.size} candidates); " +
-                        "skipping initial overlay params sanitizer",
-                )
-            } else {
-                val builder = builderMatch.method
+            if (MiniChatLayoutParamsBuilderFingerprint.matchAll(1..1).size == 1) {
+                val builder = MiniChatLayoutParamsBuilderFingerprint.method
                 overlayManagerTypes.add(builder.definingClass)
                 val bInsns = builder.implementation!!.instructions.toList()
                 val helperCall = bInsns.mapNotNull { ins ->
@@ -346,11 +319,8 @@ val chatHeadsPatch = patch(
                     }
                 }
             }
-            val controllerMatch = MiniChatMaximizeControllerFingerprint.matchAllOrNull()?.singleOrNull()
-            if (controllerMatch == null) {
-                chatHeadsLogger.warning("Mini Chat maximize controller not found; skipping overlay visibility sync")
-            } else {
-                val controllerClassType = controllerMatch.originalMethod.definingClass
+            if (MiniChatMaximizeControllerFingerprint.matchAll(1..1).size == 1) {
+                val controllerClassType = MiniChatMaximizeControllerFingerprint.method.definingClass
                 overlayManagerTypes.add(controllerClassType)
                 // Also wrap setVisibility(I)V inside the controller's (Z)V visibility toggle (c44.K)
                 val controllerCls = mutableClassDefBy(controllerClassType)
@@ -386,7 +356,7 @@ val chatHeadsPatch = patch(
             }
             overlayManagerTypes.add(ZALO_HOST_FRAME_LAYOUT)
             for (clsType in overlayManagerTypes) {
-                val mCls = mutableClassDefByOrNull(clsType) ?: continue
+                val mCls = mutableClassDefBy(clsType)
                 for (m in mCls.methods) {
                     val impl = m.implementation ?: continue
                     val insns = impl.instructions.toList()
@@ -430,12 +400,7 @@ val chatHeadsPatch = patch(
                     if (touched) wmHookedMethods.add(m)
                 }
             }
-            if (wmHookedMethods.isEmpty()) {
-                chatHeadsLogger.warning(
-                    "No Zalo Mini Chat WindowManager overlay methods found; chat heads are enabled " +
-                        "without the overlay touch repair",
-                )
-            }
+            check(wmHookedMethods.isNotEmpty()) { "Failed to hook Zalo Mini Chat WindowManager overlay methods" }
 
             registerHooks(PatchId.CHAT_HEADS_INSTEAD_OF_ANDROID_BUBBLES, initializer, service, posture, router, *wmHookedMethods.toTypedArray())
             return@execute
