@@ -365,6 +365,8 @@ public final class ChatHeadAction {
         WeakReference<ViewManager> manager = new WeakReference<>(null);
         float requestedAlpha;
         float appliedAlpha;
+        /** View visibility the WindowManager last got this window's params for; -1 before the first. */
+        int sentVisibility = -1;
         ViewTreeObserver.OnPreDrawListener guard;
 
         OverlayWindow(View view, float requestedAlpha, float appliedAlpha) {
@@ -402,14 +404,54 @@ public final class ChatHeadAction {
         return true;
     }
 
-    /** Flag and size rules for Mini Chat overlay windows; alpha is left to {@link #reconcileOverlayWindows}. */
-    private static void sanitizeOverlayFlags(View view, WindowManager.LayoutParams lp) {
+    /**
+     * What {@link #applyWindowPolicy} changed in Zalo's {@link WindowManager.LayoutParams} for one
+     * WindowManager call, so {@link #restoreZaloParams} can give Zalo its own values back.
+     */
+    private static final class SentParams {
+        final int addedFlags;
+        final int clearedFlags;
+        final int sentWidth;
+        final int sentHeight;
+        final int zaloWidth;
+        final int zaloHeight;
+
+        SentParams(int zaloFlags, int sentFlags, int zaloWidth, int zaloHeight, int sentWidth, int sentHeight) {
+            this.addedFlags = sentFlags & ~zaloFlags;
+            this.clearedFlags = zaloFlags & ~sentFlags;
+            this.zaloWidth = zaloWidth;
+            this.zaloHeight = zaloHeight;
+            this.sentWidth = sentWidth;
+            this.sentHeight = sentHeight;
+        }
+    }
+
+    /** Flags the window really gets for Zalo's {@code lp}: what {@link #applyWindowPolicy} sends. */
+    private static int effectiveOverlayFlags(View view, WindowManager.LayoutParams lp) {
+        boolean isVisible = (view == null || view.getVisibility() == View.VISIBLE);
+        return computeSafeOverlayFlags(lp.flags, lp.width, lp.height, isVisible);
+    }
+
+    /**
+     * Writes the flag and size rules for Mini Chat overlay windows into {@code lp} for one
+     * WindowManager call; alpha is left to {@link #reconcileOverlayWindows}. The window copies the
+     * params during the call, so the caller hands Zalo its own flags and size back with
+     * {@link #restoreZaloParams} right after it. Zalo changes its flags with bit operations
+     * ({@code flags |= ...}, {@code flags &= ~...}); if a hidden window's passthrough flags stayed in
+     * Zalo's params, a chat Zalo opens while it is hidden (the Zalo app in front) would come back
+     * passthrough: see-through, with taps reaching the app below. Keeping Zalo's params as Zalo
+     * wrote them also means there is nothing to save and restore when the window is shown again.
+     */
+    private static SentParams applyWindowPolicy(View view, WindowManager.LayoutParams lp) {
         boolean isVisible = (view == null || view.getVisibility() == View.VISIBLE);
         boolean isPlainViewClass = (view != null && view.getClass() == View.class);
-        int[] fwh = { lp.flags, lp.width, lp.height };
+        int zaloFlags = lp.flags;
+        int zaloWidth = lp.width;
+        int zaloHeight = lp.height;
+        int[] fwh = { zaloFlags, zaloWidth, zaloHeight };
         float[] unusedAlpha = { lp.alpha };
         applyOverlaySanitization(
-            view, Build.VERSION.SDK_INT, DEFAULT_MAX_OBSCURING_OPACITY, isVisible, isPlainViewClass, fwh, unusedAlpha);
+            null, Build.VERSION.SDK_INT, DEFAULT_MAX_OBSCURING_OPACITY, isVisible, isPlainViewClass, fwh, unusedAlpha);
         lp.flags = fwh[0];
         lp.width = fwh[1];
         lp.height = fwh[2];
@@ -417,6 +459,38 @@ public final class ChatHeadAction {
             Api30Cutout.upgradeShortEdgesToAlways(lp);
         }
         guardOverlayBounds(view != null ? view.getContext() : null, isVisible, lp);
+        return new SentParams(zaloFlags, fwh[0], zaloWidth, zaloHeight, fwh[1], fwh[2]);
+    }
+
+    /**
+     * Undoes {@link #applyWindowPolicy} on Zalo's params after the WindowManager call. Only the
+     * flag bits the policy changed are undone, so a flag the system adds during the call stays.
+     */
+    private static void restoreZaloParams(WindowManager.LayoutParams lp, SentParams sent) {
+        if (lp == null || sent == null) return;
+        lp.flags = (lp.flags & ~sent.addedFlags) | sent.clearedFlags;
+        if (lp.width == sent.sentWidth && lp.height == sent.sentHeight) {
+            lp.width = sent.zaloWidth;
+            lp.height = sent.zaloHeight;
+        }
+    }
+
+    /** Sends {@code lp} with the window policy for an attached tracked window, then restores Zalo's values. */
+    private static void sendWindowUpdate(OverlayWindow window, View view, WindowManager.LayoutParams lp) {
+        ViewManager manager = window.manager.get();
+        if (manager == null) {
+            Context ctx = view.getContext();
+            manager = ctx != null ? (WindowManager) ctx.getSystemService(Context.WINDOW_SERVICE) : null;
+        }
+        if (manager == null) return;
+        SentParams sent = applyWindowPolicy(view, lp);
+        window.sentVisibility = view.getVisibility();
+        try {
+            manager.updateViewLayout(view, lp);
+        } catch (Throwable ignored) {
+        } finally {
+            restoreZaloParams(lp, sent);
+        }
     }
 
     private static OverlayWindow trackOverlayWindow(View view, ViewManager manager, WindowManager.LayoutParams lp) {
@@ -458,7 +532,7 @@ public final class ChatHeadAction {
         java.util.List<View> views = new java.util.ArrayList<>();
         synchronized (OVERLAY_WINDOWS) {
             for (View view : OVERLAY_WINDOWS.keySet()) {
-                if (view == null || !view.isAttachedToWindow()) continue;
+                if (view == null || !view.isAttachedToWindow() || view.getVisibility() != View.VISIBLE) continue;
                 ViewGroup.LayoutParams rawLp = view.getLayoutParams();
                 if (isOverlayParams(rawLp) && (((WindowManager.LayoutParams) rawLp).flags & FLAG_NOT_TOUCHABLE) == 0) {
                     views.add(view);
@@ -505,10 +579,11 @@ public final class ChatHeadAction {
 
     /**
      * Re-checks the windows before every frame, so the opacity budget follows what the windows
-     * actually draw and any LayoutParams change Zalo makes through a path no hook covers.
+     * actually draw, and a window whose visibility changed through a path no hook covers gets the
+     * flags for its new visibility.
      */
     private static void installOverlayGuard(OverlayWindow window, View view) {
-        if (window.guard != null || Build.VERSION.SDK_INT < 31) return;
+        if (window.guard != null) return;
         final WeakReference<View> viewRef = new WeakReference<>(view);
         window.guard = new ViewTreeObserver.OnPreDrawListener() {
             @Override
@@ -536,7 +611,8 @@ public final class ChatHeadAction {
      * Applies the alpha policy to every tracked overlay window. {@code pendingView} is the window a
      * hooked add/update call is about to send to the WindowManager with {@code pendingLp}: it counts
      * as present and {@code pendingLp} is edited in place, but it is not updated here. Other windows
-     * are updated only when their alpha has to change.
+     * are updated only when their alpha has to change or their view's visibility is not the one the
+     * window was last sent with.
      */
     static void reconcileOverlayWindows(Context context, View pendingView, WindowManager.LayoutParams pendingLp) {
         java.util.List<OverlayWindow> windows;
@@ -563,7 +639,7 @@ public final class ChatHeadAction {
             boolean present = view == pendingView || view.isAttachedToWindow();
             views[i] = view;
             params[i] = lp;
-            notTouchable[i] = (lp.flags & FLAG_NOT_TOUCHABLE) != 0;
+            notTouchable[i] = (effectiveOverlayFlags(view, lp) & FLAG_NOT_TOUCHABLE) != 0;
             // A resting bubble window shows nothing itself: its copy is in the touch window.
             empty[i] = notTouchable[i] && (MiniChatRestMode.keepsTransparent(view) || drawsNothing(view));
             if (present && notTouchable[i] && !empty[i] && window.requestedAlpha > 0.0f) {
@@ -578,20 +654,17 @@ public final class ChatHeadAction {
             OverlayWindow window = windows.get(i);
             WindowManager.LayoutParams lp = params[i];
             float target = resolveOverlayWindowAlpha(sdkInt, window.requestedAlpha, notTouchable[i], empty[i], budget);
+            boolean attached = view != pendingView && view.isAttachedToWindow();
+            boolean visibilityChanged = attached && window.sentVisibility != view.getVisibility();
             if (Math.abs(lp.alpha - target) <= ALPHA_EPSILON) {
                 window.appliedAlpha = lp.alpha;
-                continue;
+                if (!visibilityChanged) continue;
+            } else {
+                lp.alpha = target;
+                window.appliedAlpha = target;
             }
-            lp.alpha = target;
-            window.appliedAlpha = target;
-            if (view != pendingView && view.isAttachedToWindow()) {
-                ViewManager manager = window.manager.get();
-                if (manager == null) {
-                    manager = (WindowManager) view.getContext().getSystemService(Context.WINDOW_SERVICE);
-                }
-                try {
-                    if (manager != null) manager.updateViewLayout(view, lp);
-                } catch (Throwable ignored) { }
+            if (attached) {
+                sendWindowUpdate(window, view, lp);
             }
         }
     }
@@ -666,18 +739,22 @@ public final class ChatHeadAction {
 
     /**
      * Applies flags, tracking and the shared opacity budget to {@code view} before a WindowManager
-     * call. A failure here is logged and never stops Zalo's own call.
+     * call. A failure here is logged and never stops Zalo's own call. The caller passes the result
+     * to {@link #restoreZaloParams} once the call returns.
      */
-    private static void prepareOverlayWindow(ViewManager manager, View view, WindowManager.LayoutParams lp) {
+    private static SentParams prepareOverlayWindow(ViewManager manager, View view, WindowManager.LayoutParams lp) {
+        SentParams sent = null;
         try {
             attachDetachCleanupListener(view);
-            sanitizeOverlayFlags(view, lp);
-            trackOverlayWindow(view, manager, lp);
+            sent = applyWindowPolicy(view, lp);
+            OverlayWindow window = trackOverlayWindow(view, manager, lp);
+            window.sentVisibility = view.getVisibility();
             reconcileOverlayWindows(view.getContext(), view, lp);
         } catch (Throwable error) {
             ZaxorLog.swallowedOnce(Patch.CHAT_HEADS_INSTEAD_OF_ANDROID_BUBBLES, TAG,
                 "Mini Chat overlay policy failed", error);
         }
+        return sent;
     }
 
     /** Stops tracking {@code view}; call before its window goes away, then {@link #rebalanceAfterRemoval}. */
@@ -722,12 +799,15 @@ public final class ChatHeadAction {
             return;
         }
         if (vm == null || view == null) return;
-        prepareOverlayWindow(vm, view, (WindowManager.LayoutParams) rawLp);
+        WindowManager.LayoutParams lp = (WindowManager.LayoutParams) rawLp;
+        SentParams sent = prepareOverlayWindow(vm, view, lp);
         try {
             vm.addView(view, rawLp);
         } catch (Throwable error) {
             forgetFailedAdd(view);
             ZaxorLog.w(Patch.CHAT_HEADS_INSTEAD_OF_ANDROID_BUBBLES, TAG, "safeAddOverlayView failed", error);
+        } finally {
+            restoreZaloParams(lp, sent);
         }
     }
 
@@ -756,7 +836,8 @@ public final class ChatHeadAction {
             return;
         }
         if (vm == null || view == null) return;
-        prepareOverlayWindow(vm, view, (WindowManager.LayoutParams) rawLp);
+        WindowManager.LayoutParams lp = (WindowManager.LayoutParams) rawLp;
+        SentParams sent = prepareOverlayWindow(vm, view, lp);
         try {
             vm.updateViewLayout(view, rawLp);
         } catch (IllegalArgumentException detached) {
@@ -764,6 +845,8 @@ public final class ChatHeadAction {
                 "Ignored updateViewLayout on detached Mini Chat overlay", detached);
         } catch (Throwable error) {
             ZaxorLog.w(Patch.CHAT_HEADS_INSTEAD_OF_ANDROID_BUBBLES, TAG, "safeUpdateOverlayLayout failed", error);
+        } finally {
+            restoreZaloParams(lp, sent);
         }
     }
 
@@ -810,21 +893,26 @@ public final class ChatHeadAction {
      */
     public static void addOverlayWindow(ViewManager vm, View view, ViewGroup.LayoutParams rawLp) {
         boolean overlay = vm != null && view != null && isOverlayParams(rawLp);
-        if (overlay) prepareOverlayWindow(vm, view, (WindowManager.LayoutParams) rawLp);
+        SentParams sent = overlay ? prepareOverlayWindow(vm, view, (WindowManager.LayoutParams) rawLp) : null;
         try {
             vm.addView(view, rawLp);
         } catch (RuntimeException | Error error) {
             if (overlay) forgetFailedAdd(view);
             throw error;
+        } finally {
+            if (overlay) restoreZaloParams((WindowManager.LayoutParams) rawLp, sent);
         }
     }
 
     /** Replaces {@link ViewManager#updateViewLayout} in every other Zalo class; see {@link #addOverlayWindow}. */
     public static void updateOverlayWindow(ViewManager vm, View view, ViewGroup.LayoutParams rawLp) {
-        if (vm != null && view != null && isOverlayParams(rawLp)) {
-            prepareOverlayWindow(vm, view, (WindowManager.LayoutParams) rawLp);
+        boolean overlay = vm != null && view != null && isOverlayParams(rawLp);
+        SentParams sent = overlay ? prepareOverlayWindow(vm, view, (WindowManager.LayoutParams) rawLp) : null;
+        try {
+            vm.updateViewLayout(view, rawLp);
+        } finally {
+            if (overlay) restoreZaloParams((WindowManager.LayoutParams) rawLp, sent);
         }
-        vm.updateViewLayout(view, rawLp);
     }
 
     /** Replaces {@link ViewManager#removeView} in every other Zalo class; see {@link #addOverlayWindow}. */
@@ -861,17 +949,10 @@ public final class ChatHeadAction {
         WindowManager.LayoutParams lp = (WindowManager.LayoutParams) rawLp;
         Context ctx = view.getContext();
         try {
-            sanitizeOverlayFlags(view, lp);
             OverlayWindow window = trackOverlayWindow(view, null, lp);
             reconcileOverlayWindows(ctx, view, lp);
             if (ctx != null && view.isAttachedToWindow()) {
-                ViewManager manager = window.manager.get();
-                if (manager == null) {
-                    manager = (WindowManager) ctx.getSystemService(Context.WINDOW_SERVICE);
-                }
-                if (manager != null) {
-                    manager.updateViewLayout(view, lp);
-                }
+                sendWindowUpdate(window, view, lp);
             }
         } catch (Throwable error) {
             ZaxorLog.swallowedOnce(Patch.CHAT_HEADS_INSTEAD_OF_ANDROID_BUBBLES, TAG,

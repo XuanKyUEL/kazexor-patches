@@ -253,7 +253,9 @@ public class ChatHeadActionTest {
         assertEquals(-140, rightEnd[0]);
         assertEquals(-80, rightEnd[1]);
 
-        // safeUpdateOverlayLayout registers detach cleanup listener once and clears saved state on detach
+        // safeUpdateOverlayLayout registers the detach cleanup listener once. A hidden window is sent
+        // passthrough flags, while Zalo's LayoutParams keep Zalo's own flags and size, so there is
+        // no saved state to restore or clear.
         FakeOverlayView view = new FakeOverlayView();
         view.vis = View.GONE;
         WindowManager.LayoutParams lp = new WindowManager.LayoutParams();
@@ -262,21 +264,77 @@ public class ChatHeadActionTest {
         lp.height = 800;
         view.setLayoutParams(lp);
 
-        ViewManager fakeVm = new ViewManager() {
-            @Override public void addView(View v, ViewGroup.LayoutParams p) { }
-            @Override public void updateViewLayout(View v, ViewGroup.LayoutParams p) { }
-            @Override public void removeView(View v) { }
-        };
+        RecordingViewManager fakeVm = new RecordingViewManager();
 
         ChatHeadAction.safeUpdateOverlayLayout(fakeVm, view, lp);
         assertEquals(1, view.attachListeners.size());
-        assertTrue(ChatHeadAction.hasSavedOverlayStateForTest(view));
+        assertTrue((fakeVm.sentFlags & ChatHeadAction.FLAG_NOT_TOUCHABLE) != 0);
+        assertEquals(0, lp.flags);
+        assertEquals(640, lp.width);
+        assertEquals(800, lp.height);
+        assertFalse(ChatHeadAction.hasSavedOverlayStateForTest(view));
 
         ChatHeadAction.safeUpdateOverlayLayout(fakeVm, view, lp);
         assertEquals("Detach listener must be registered at most once", 1, view.attachListeners.size());
 
         view.attachListeners.get(0).onViewDetachedFromWindow(view);
         assertFalse(ChatHeadAction.hasSavedOverlayStateForTest(view));
+    }
+
+    /** Records what each WindowManager call sends, before the hook hands Zalo its params back. */
+    private static final class RecordingViewManager implements ViewManager {
+        int calls;
+        int sentFlags;
+        int sentWidth;
+        int sentHeight;
+
+        private void record(ViewGroup.LayoutParams p) {
+            calls++;
+            WindowManager.LayoutParams lp = (WindowManager.LayoutParams) p;
+            sentFlags = lp.flags;
+            sentWidth = lp.width;
+            sentHeight = lp.height;
+        }
+
+        @Override public void addView(View v, ViewGroup.LayoutParams p) { record(p); }
+        @Override public void updateViewLayout(View v, ViewGroup.LayoutParams p) { record(p); }
+        @Override public void removeView(View v) { }
+    }
+
+    @Test
+    public void chatOpenedWhileTheWindowIsHiddenComesBackTouchable() {
+        // Mini Chat bubble host: Zalo's collapsed flags (NOT_FOCUSABLE | NOT_TOUCHABLE | LAYOUT_IN_SCREEN
+        // | LAYOUT_INSET_DECOR). The user opens the Zalo app, so Zalo hides the window, and opens the
+        // chat while it is hidden with bit operations on the same LayoutParams.
+        final int collapsed = 0x10118;
+        final int notTouchModal = 0x20;
+        FakeOverlayView host = new FakeOverlayView();
+        WindowManager.LayoutParams lp = new WindowManager.LayoutParams();
+        lp.type = ChatHeadAction.TYPE_APPLICATION_OVERLAY;
+        lp.width = ViewGroup.LayoutParams.MATCH_PARENT;
+        lp.height = ViewGroup.LayoutParams.MATCH_PARENT;
+        lp.flags = collapsed;
+        host.setLayoutParams(lp);
+        RecordingViewManager vm = new RecordingViewManager();
+
+        ChatHeadAction.safeUpdateOverlayLayout(vm, host, lp);
+        assertEquals(collapsed, vm.sentFlags);
+
+        host.vis = View.GONE;
+        ChatHeadAction.safeUpdateOverlayLayout(vm, host, lp);
+        assertTrue((vm.sentFlags & ChatHeadAction.FLAG_NOT_TOUCHABLE) != 0);
+        assertEquals("Zalo's params keep Zalo's flags while hidden", collapsed, lp.flags);
+
+        lp.flags &= ~(ChatHeadAction.FLAG_NOT_FOCUSABLE | ChatHeadAction.FLAG_NOT_TOUCHABLE);
+        lp.flags |= notTouchModal;
+        ChatHeadAction.safeUpdateOverlayLayout(vm, host, lp);
+        assertTrue("A hidden window stays passthrough", (vm.sentFlags & ChatHeadAction.FLAG_NOT_TOUCHABLE) != 0);
+        assertEquals("The opened chat survives in Zalo's params", 0x10120, lp.flags);
+
+        host.vis = View.VISIBLE;
+        ChatHeadAction.safeUpdateOverlayLayout(vm, host, lp);
+        assertEquals("The open chat is touchable and focusable again", 0x10120, vm.sentFlags);
+        assertEquals(0x10120, lp.flags);
     }
 
     @Test
