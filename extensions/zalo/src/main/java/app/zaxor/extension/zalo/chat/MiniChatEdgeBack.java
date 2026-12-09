@@ -6,11 +6,13 @@ import android.os.Handler;
 import android.os.Looper;
 import android.os.SystemClock;
 import android.provider.Settings;
+import android.view.HapticFeedbackConstants;
 import android.view.InputDevice;
 import android.view.KeyCharacterMap;
 import android.view.KeyEvent;
 import android.view.MotionEvent;
 import android.view.View;
+import android.view.ViewConfiguration;
 import android.view.ViewGroup;
 import android.view.WindowInsets;
 import android.view.WindowManager;
@@ -37,6 +39,10 @@ import app.zaxor.extension.zalo.buglog.ZaxorLog;
  * swipe the system took over, it waits a moment for the system's back and delivers one only if
  * none came. After it delivered one, a late system back reaching the window is dropped so the chat
  * does not go back twice.
+ *
+ * <p>While a swipe the window gets goes on, {@link MiniChatEdgeBackIndicator} shows a back badge at
+ * the edge, as the system does where it handles the swipe, and the phone ticks when the swipe
+ * crosses the point where it goes back (and again if it comes back under it).
  * Without gesture navigation (no gesture area, and the settings do not say gestures) nothing
  * changes.
  *
@@ -82,6 +88,8 @@ final class MiniChatEdgeBack {
     private static float sideways;
     private static long swipeStartedAt;
     private static boolean keyboardAtStart;
+    private static boolean armed;
+    private static MiniChatEdgeBackIndicator indicator;
 
     private static long lastSystemBackAt = -1;
     private static boolean sending;
@@ -100,14 +108,15 @@ final class MiniChatEdgeBack {
                 startSwipe(window, event);
                 break;
             case MotionEvent.ACTION_MOVE:
-                if (swipeEdge != 0) track(event);
+                if (swipeEdge != 0) track(window, event);
                 break;
             case MotionEvent.ACTION_POINTER_DOWN:
                 swipeEdge = 0;
+                removeIndicator();
                 break;
             case MotionEvent.ACTION_UP:
                 if (swipeEdge != 0) {
-                    track(event);
+                    track(window, event);
                     endSwipe(window, false);
                 }
                 break;
@@ -139,6 +148,8 @@ final class MiniChatEdgeBack {
 
     private static void startSwipe(View window, MotionEvent event) {
         swipeEdge = 0;
+        armed = false;
+        removeIndicator();
         if (!isOpenChat(window)) return;
         float x = event.getX();
         float y = event.getY();
@@ -179,25 +190,72 @@ final class MiniChatEdgeBack {
         keyboardAtStart = isKeyboardVisible(window);
     }
 
-    private static void track(MotionEvent event) {
+    private static void track(View window, MotionEvent event) {
         inward = swipeEdge == LEFT ? event.getX() - downX : downX - event.getX();
         sideways = Math.abs(event.getY() - downY);
+        if (window != swipeWindow.get()) return;
+        float needed = BACK_SWIPE_DP * window.getResources().getDisplayMetrics().density;
+        // The same test endSwipe makes for a swipe the window sees to its end.
+        boolean goesBack = inward >= needed && inward > sideways;
+        // Not before a touch slop: where the system handles the swipe, it takes it about there.
+        int slop = ViewConfiguration.get(window.getContext()).getScaledTouchSlop();
+        float shown = inward > slop && inward > sideways ? inward / needed : 0.0f;
+        if (indicator == null && shown > 0.0f) indicator = new MiniChatEdgeBackIndicator(window, swipeEdge == LEFT);
+        if (indicator != null) indicator.update(event.getY(), shown, goesBack);
+        if (goesBack != armed) {
+            armed = goesBack;
+            tick(window, goesBack);
+        }
+    }
+
+    private static void tick(View window, boolean goesBack) {
+        int feedback;
+        if (Build.VERSION.SDK_INT >= 34) {
+            feedback = goesBack ? HapticFeedbackConstants.GESTURE_THRESHOLD_ACTIVATE
+                : HapticFeedbackConstants.GESTURE_THRESHOLD_DEACTIVATE;
+        } else {
+            feedback = goesBack ? HapticFeedbackConstants.VIRTUAL_KEY : HapticFeedbackConstants.CLOCK_TICK;
+        }
+        window.performHapticFeedback(feedback);
+    }
+
+    private static void removeIndicator() {
+        if (indicator != null) indicator.remove();
+        indicator = null;
+    }
+
+    private static void fadeIndicator() {
+        if (indicator != null) indicator.fadeOut();
+        indicator = null;
     }
 
     private static void endSwipe(View window, boolean takenOver) {
         swipeEdge = 0;
-        if (window != swipeWindow.get()) return;
+        armed = false;
+        // The system draws its own indicator for a swipe it took over.
+        if (takenOver) removeIndicator();
+        if (window != swipeWindow.get()) {
+            removeIndicator();
+            return;
+        }
         float density = window.getResources().getDisplayMetrics().density;
         float needed = (takenOver ? TAKEN_OVER_SWIPE_DP : BACK_SWIPE_DP) * density;
         String travel = (takenOver ? "taken over by the system" : "ended") + " after "
             + Math.round(inward / density) + " dp inward, " + Math.round(sideways / density) + " dp sideways, "
             + (SystemClock.uptimeMillis() - swipeStartedAt) + " ms";
         if (inward < needed || inward <= sideways) {
+            fadeIndicator();
             log("Mini Chat edge swipe: " + travel + ", not a back swipe");
             return;
         }
         final long startedAt = swipeStartedAt;
         final boolean keyboard = keyboardAtStart;
+        // The chat stays open when the swipe closes the keyboard; otherwise it closes now.
+        if (keyboard) {
+            fadeIndicator();
+        } else {
+            removeIndicator();
+        }
         final WeakReference<View> ref = new WeakReference<>(window);
         if (pending != null) MAIN.removeCallbacks(pending);
         pending = () -> {
@@ -267,7 +325,7 @@ final class MiniChatEdgeBack {
     }
 
     /** True while {@code window} is Zalo's Mini Chat window with the chat open (touchable). */
-    private static boolean isOpenChat(View window) {
+    static boolean isOpenChat(View window) {
         if (window == null || !window.isAttachedToWindow() || window.getVisibility() != View.VISIBLE) return false;
         if (!MiniChatRestMode.isHost(window)) return false;
         ViewGroup.LayoutParams raw = window.getLayoutParams();
@@ -338,9 +396,15 @@ final class MiniChatEdgeBack {
         gestureArea = area != null ? area : SYSTEM_GESTURE_AREA;
     }
 
+    static MiniChatEdgeBackIndicator indicatorForTest() {
+        return indicator;
+    }
+
     static void resetForTest() {
         if (pending != null) MAIN.removeCallbacks(pending);
         pending = null;
+        removeIndicator();
+        armed = false;
         swipeEdge = 0;
         swipeWindow = new WeakReference<>(null);
         lastSystemBackAt = -1;
