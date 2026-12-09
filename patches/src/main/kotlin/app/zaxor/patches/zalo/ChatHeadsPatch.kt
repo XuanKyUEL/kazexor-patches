@@ -19,6 +19,7 @@ import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod
 import app.morphe.patcher.util.smali.ExternalLabel
+import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.Opcode
 import com.android.tools.smali.dexlib2.iface.instruction.NarrowLiteralInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
@@ -140,6 +141,45 @@ private fun windowCallOf(instruction: Instruction): WindowCall? {
     if (instruction.opcode != Opcode.INVOKE_INTERFACE && instruction.opcode != Opcode.INVOKE_INTERFACE_RANGE) return null
     val ref = (instruction as? ReferenceInstruction)?.reference as? MethodReference ?: return null
     return windowCallOf(ref)
+}
+
+/**
+ * Hooks the start of `HostFrameLayout.dispatchTouchEvent` and `dispatchKeyEvent` so the open Mini
+ * Chat can be closed by an edge swipe where the launcher keeps the back gesture (HyperOS home
+ * screen). The key hook can drop an event: a late system back after the extension already sent
+ * one. A method that is missing or has no free register is left alone. Returns the hooked methods.
+ */
+internal fun hookMiniChatHostInput(hostMethods: Iterable<MutableMethod>): List<MutableMethod> {
+    val hooked = mutableListOf<MutableMethod>()
+    fun dispatcher(name: String, eventType: String) = hostMethods.firstOrNull { m ->
+        m.name == name && m.returnType == "Z" && m.parameterTypes.map(CharSequence::toString) == listOf(eventType) &&
+            m.implementation != null && !AccessFlags.STATIC.isSet(m.accessFlags)
+    }
+    dispatcher("dispatchTouchEvent", "Landroid/view/MotionEvent;")?.let { m ->
+        m.addInstruction(
+            0,
+            "invoke-static/range {p0 .. p1}, $CHAT_HEAD_ACTION->onHostTouchEvent(Landroid/view/View;Landroid/view/MotionEvent;)V",
+        )
+        hooked.add(m)
+    }
+    dispatcher("dispatchKeyEvent", "Landroid/view/KeyEvent;")?.let { m ->
+        val impl = m.implementation!!
+        // p0 (this) and p1 (event) are the last two registers; v0 must be a free local.
+        if (impl.registerCount < 3) return@let
+        m.addInstructionsWithLabels(
+            0,
+            """
+                invoke-static/range {p0 .. p1}, $CHAT_HEAD_ACTION->onHostKeyEvent(Landroid/view/View;Landroid/view/KeyEvent;)Z
+                move-result v0
+                if-eqz v0, :zaxor_host_key_continue
+                const/4 v0, 0x1
+                return v0
+            """.trimIndent(),
+            ExternalLabel("zaxor_host_key_continue", impl.instructions.first()),
+        )
+        hooked.add(m)
+    }
+    return hooked
 }
 
 @Suppress("unused")
@@ -490,6 +530,11 @@ val chatHeadsPatch = patch(
                 }
             }
             check(wmHookedMethods.isNotEmpty()) { "Failed to hook Zalo Mini Chat WindowManager overlay methods" }
+
+            // 7) Edge-swipe back for the open Mini Chat where the launcher keeps the back gesture.
+            for (m in hookMiniChatHostInput(mutableClassDefBy(ZALO_HOST_FRAME_LAYOUT).methods)) {
+                if (m !in wmHookedMethods) wmHookedMethods.add(m)
+            }
 
             registerHooks(PatchId.CHAT_HEADS_INSTEAD_OF_ANDROID_BUBBLES, initializer, service, posture, router, *wmHookedMethods.toTypedArray())
             return@execute
