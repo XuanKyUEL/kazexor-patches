@@ -22,6 +22,9 @@ permissions:
 jobs:
   device-smoke:
     name: API ${{ matrix.api }} APK and locale smoke
+    concurrency:
+      group: android-device-smoke-${{ github.repository }}-${{ matrix.api }}
+      cancel-in-progress: false
     strategy:
       fail-fast: false
       max-parallel: 5
@@ -38,17 +41,18 @@ jobs:
           APK_SHA256: ${{ inputs.apk_sha256 }}
           PACKAGE_NAME: ${{ inputs.package_name }}
           EXPECTED_API: ${{ matrix.api }}
+          DEVICE_OWNER: ${{ github.repository }}#${{ github.run_id }}-${{ github.run_attempt }}-api-${{ matrix.api }}
         run: |
           case "$APK_URL" in https://*) ;; *) echo "APK URL must use HTTPS"; exit 1;; esac
+          [[ "$APK_SHA256" =~ ^[0-9a-fA-F]{64}$ ]] || { echo "APK SHA-256 must be exactly 64 hexadecimal characters"; exit 1; }
           mkdir -p artifacts
           curl --fail --location --retry 3 "$APK_URL" -o artifacts/patched.apk
           printf '%s  %s\n' "$APK_SHA256" artifacts/patched.apk | sha256sum --check --status
-          ACTUAL_API="$(adb shell getprop ro.build.version.sdk | tr -d '\r')"
-          test "$ACTUAL_API" = "$EXPECTED_API" || { echo "Expected API $EXPECTED_API, got $ACTUAL_API"; exit 1; }
           SERIAL="$(adb devices | awk '$2 == "device" {print $1; exit}')"
           test -n "$SERIAL" || { echo "No authorized device attached"; exit 1; }
           python3 scripts/apk_device_smoke.py --serial "$SERIAL" --apk artifacts/patched.apk \
-            --package "$PACKAGE_NAME" --locales "en-US,vi-VN,ar" \
+            --package "$PACKAGE_NAME" --expected-api "$EXPECTED_API" --owner "$DEVICE_OWNER" \
+            --locales "en-US,vi-VN,ar" \
             --screenshots "artifacts/screenshots/api-${EXPECTED_API}" \
             --report "artifacts/device-api-${EXPECTED_API}.json"
       - uses: actions/upload-artifact@v7
