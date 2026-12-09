@@ -100,6 +100,7 @@ internal class InstagramRunState {
     var waveOBackPressHooked = false
     var waveONotificationHooked = false
     var inboxSectionsHooked = false
+    var reelsFollowButtonFlagHooked = false
     var waveTIgdsBannerHooked = false
     var waveTUrlHandlerHooked = false
     var waveTShareHandlerHooked = false
@@ -3090,5 +3091,17 @@ internal fun ensureInboxSectionsFilterHooked() {
             } ?: continue
             if (tryHookSectionInit(helperM)) break
         }
+    }
+}
+
+private const val REELS_FOLLOW_BTN_FLAG_SHARED = 0x81126f00006726L
+
+internal fun ensureReelsFollowButtonFlagHook() {
+    val state = igRunState()
+    if (state.reelsFollowButtonFlagHooked) return
+    state.reelsFollowButtonFlagHooked = true
+    val followLoads = igFindFlagLoads("Hide Reels Follow button", REELS_FOLLOW_BTN_FLAG_SHARED, setOf("Z"), strict = false)
+    if (followLoads.isNotEmpty()) {
+        igAnswerFlagLoads(followLoads.map { it to "$WAVE_O_PLAYBACK_STORIES_CLASS->hideReelFollowButtonFlag(I)Z" })
     }
 }

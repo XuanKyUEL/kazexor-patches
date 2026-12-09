@@ -80,7 +80,7 @@ public final class YouTubeTvSettingsActivity extends Activity {
                     "https://github.com/k4z3x0r/kazexor-patches",
                     new String[]{
                             "Aurora X0R v3.5 Engine (5-Mode Theme Studio, 53 Global Languages, RTL & Support Center)",
-                            "12 non-root patches for YouTube for Android TV 8.03.x: Cobalt JS AdBlock, SponsorBlock, Shorts Filter, PiP, Volume Fix & Boot Guard",
+                            "18 non-root patches for YouTube for Android TV 8.03.x: Cobalt JS AdBlock, SponsorBlock, Shorts Filter, PiP, OLED Pixel Shift, Night Audio & Sleep Timer",
                             "GPL-3.0 credits: BIRDY141/Birdy-Patches, KyVexo/farotv-patches, ajstrick81/morphe-androidtv-patches, ysamjo/morphe-patches & semicoloncolonel/tv-morphe-patches"
                     }
             );
@@ -135,6 +135,14 @@ public final class YouTubeTvSettingsActivity extends Activity {
                                 YouTubeTvCore.setLanguage(ch);
                                 rebuildUi();
                             })));
+            long sleepRemSec = YouTubeTvWaveVHelpers.getSleepRemainingSeconds(System.currentTimeMillis());
+            String sleepChipLabel = sleepRemSec > 0L
+                    ? YouTubeTvCore.t("Sleep " + ((sleepRemSec + 59) / 60) + "m", "Ngủ " + ((sleepRemSec + 59) / 60) + "p")
+                    : YouTubeTvCore.t("Sleep Timer", "Hẹn giờ ngủ");
+            if (YouTubeTvCore.isApplied(YouTubeTvCore.Feature.SLEEP_TIMER_TV_FADEOUT)) {
+                quick.addView(AuroraComponents.makeChip(host, pal, sleepChipLabel, sleepRemSec > 0L, pal.accent, v ->
+                        YouTubeTvCore.showSleepTimerDialog(host, this::rebuildUi)));
+            }
             quick.addView(AuroraComponents.makeChip(host, pal,
                     YouTubeTvCore.t("Hook Hits", "Thống kê"), false, pal.accentTertiary, v ->
                             new AlertDialog.Builder(host).setTitle("YouTube TV X0R").setMessage(YouTubeTvCore.formatHits())

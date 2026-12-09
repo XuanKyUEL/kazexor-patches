@@ -89,7 +89,7 @@ public final class CapCutSettingsDialog extends Dialog {
                 "https://github.com/k4z3x0r/kazexor-patches",
                 new String[] {
                         "Aurora X0R v4.0 Engine (Follow System, 96 Languages, 9 RTL, Support Center Export & Crash Recovery)",
-                        "67 policy-clean non-root patches for CapCut 20.5.0: Signing Fix (#23/#25), Filters/Effects WAF Fix (#24), Clone Deeplink Scope, Cinema Matte & Golden Guides, Draft Health, Auto-Snapshots, Export History, Pinned Vault, Safe Cleaner, Audio Guard & Privacy",
+                        "81 policy-clean non-root patches for CapCut 20.5.0: Signing Fix (#23/#25), Filters/Effects WAF Fix (#24), Clone Deeplink Scope, Wave V Editor Studio (Precision Scrub, Compact Density, Speed Presets, A-B Loop, Colorblind Palette, WCAG AAA Timeline, Keyboard/Stylus Bridge, Duplicate Detector, Bitrate Calculator, OOM Shield & Checkpoints), Draft Health, Safe Cleaner, Audio Guard & Privacy",
                         "Honest Licensing Boundary: paid Pro/Ultra tiers, paid templates/4K exports, watermarks, and Play Billing remain intact",
                         "GPL-3.0 credits: kveld9/kveld-extra-morphe-patches & durgesh0505/chiggi_morphe_patches"
                 }
@@ -307,6 +307,9 @@ public final class CapCutSettingsDialog extends Dialog {
                         CapCutSettings.getDimmerLevel() + "% • " + gridLabel(CapCutSettings.getGridStyle()) },
                 { "audio", CapCutI18n.t("Audio Monitor", "Giám sát Âm thanh"),
                         "Ear " + CapCutSettings.getEarSafePct() + "% • +" + CapCutSettings.getLoudnessMb() + "mB" },
+                { "wavev", CapCutI18n.t("Wave V Studio", "Phòng dựng Wave V"),
+                        CapCutWaveVEngine.formatSpeedLabel(CapCutWaveVEngine.getPreviewSpeed())
+                                + " • " + CapCutSettings.getScrubMultiplierPct() + "% scrub" },
                 { "applock", CapCutI18n.t("App Lock & PIN", "Khóa & Mã PIN"),
                         CapCutAppLock.hasPinConfigured()
                                 ? CapCutI18n.t("PIN configured", "Đã đặt PIN")
@@ -361,6 +364,7 @@ public final class CapCutSettingsDialog extends Dialog {
             case "profiles": showProfilesModal(); break;
             case "display": showDisplayModal(); break;
             case "audio": showAudioModal(); break;
+            case "wavev": showWaveVStudioModal(); break;
             case "applock": showAppLockModal(); break;
             case "diag": showDiagnosticsModal(); break;
             case "json": showJsonBackupModal(); break;
@@ -545,10 +549,15 @@ public final class CapCutSettingsDialog extends Dialog {
                     for (int i = 0; i < Math.min(20, list.size()); i++) {
                         CapCutDraftManager.DraftSummary d = list.get(i);
                         boolean isPinned = pinned.contains(d.name);
+                        String folder = CapCutWaveVEngine.getProjectFolder(d.name);
+                        List<String> tags = CapCutWaveVEngine.getProjectTags(d.name);
+                        StringBuilder metaSuffix = new StringBuilder();
+                        if (!folder.isEmpty()) metaSuffix.append(" [").append(folder).append("]");
+                        if (!tags.isEmpty()) metaSuffix.append(" #").append(String.join(" #", tags));
                         TextView row = new TextView(host);
                         row.setText((isPinned ? "★ " : "☆ ") + d.name + " — "
                                 + CapCutDraftManager.formatBytes(d.sizeBytes)
-                                + " (" + d.fileCount + " files)");
+                                + " (" + d.fileCount + " files)" + metaSuffix);
                         row.setTextColor(isPinned ? aurora.accent : aurora.textPrimary);
                         row.setTextSize(TypedValue.COMPLEX_UNIT_SP, 12.5f);
                         row.setPadding(dp(8), dp(8), dp(8), dp(8));
@@ -566,6 +575,17 @@ public final class CapCutSettingsDialog extends Dialog {
                         }
                         box.addView(row);
                     }
+                }
+                if (CapCutSettings.isFeatureActive(CapCutPatchFeature.PROJECT_FOLDER_TAGS)) {
+                    TextView orgBtn = AuroraComponents.makeButton(host, aurora,
+                            CapCutI18n.t("Manage Project Folders & Tags", "Quản lý Thư mục & Nhãn dự án"), 1, v -> {
+                                if (modalRef[0] != null) modalRef[0].dismiss();
+                                CapCutWaveVEngine.openProjectTagOrganizerDialog(host);
+                            });
+                    LinearLayout.LayoutParams olp = new LinearLayout.LayoutParams(
+                            ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+                    olp.topMargin = dp(8);
+                    box.addView(orgBtn, olp);
                 }
                 modalRef[0] = AuroraComponents.createGlassModal(host, aurora, auroraConfig, box);
                 modalRef[0].show();
@@ -787,6 +807,125 @@ public final class CapCutSettingsDialog extends Dialog {
             }
         });
         box.addView(loud);
+        showSimpleModal(box);
+    }
+
+    private void showWaveVStudioModal() {
+        LinearLayout box = new LinearLayout(host);
+        box.setOrientation(LinearLayout.VERTICAL);
+        addModalHeader(box, CapCutI18n.t("Wave V Pro Editor & Bitrate Studio", "Công cụ Dựng phim Wave V & Bitrate"));
+
+        CapCutWaveVEngine.ExportBitrateEstimate est1080 = CapCutWaveVEngine.estimateExportSize(1920, 1080, 30, 60, false, 192);
+        CapCutWaveVEngine.ExportBitrateEstimate est4k = CapCutWaveVEngine.estimateExportSize(3840, 2160, 60, 60, true, 256);
+        String calcText = (est1080 != null && est4k != null)
+                ? ("1 min 1080p30: " + est1080.summary + "\n1 min 4K60: " + est4k.summary)
+                : CapCutI18n.t("Enable 'On-device export bitrate estimator' to preview MP4 budgets.",
+                        "Bật 'Máy tính ước lượng bitrate' để tính dung lượng MP4.");
+        addModalText(box, CapCutI18n.t("Export Bitrate Estimator", "Ước lượng Bitrate xuất"), calcText);
+
+        TextView spdBtn = AuroraComponents.makeButton(host, aurora,
+                CapCutI18n.t("Cycle Preview Speed: ", "Đổi tốc độ xem trước: ")
+                        + CapCutWaveVEngine.formatSpeedLabel(CapCutWaveVEngine.getPreviewSpeed()), 1, v -> {
+                    float spd = CapCutWaveVEngine.cyclePreviewSpeed();
+                    ((TextView) v).setText(CapCutI18n.t("Cycle Preview Speed: ", "Đổi tốc độ xem trước: ")
+                            + CapCutWaveVEngine.formatSpeedLabel(spd));
+                    CapCutRuntime.refreshActiveWindow();
+                });
+        LinearLayout.LayoutParams lp1 = new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        lp1.bottomMargin = dp(8);
+        box.addView(spdBtn, lp1);
+
+        TextView scrubBtn = AuroraComponents.makeButton(host, aurora,
+                CapCutI18n.t("Scrub Multiplier: ", "Tỉ lệ kéo mịn: ") + CapCutSettings.getScrubMultiplierPct() + "%", 1, v -> {
+                    int cur = CapCutSettings.getScrubMultiplierPct();
+                    int next = cur <= 25 ? 50 : (cur <= 50 ? 75 : 25);
+                    CapCutSettings.setScrubMultiplierPct(next);
+                    ((TextView) v).setText(CapCutI18n.t("Scrub Multiplier: ", "Tỉ lệ kéo mịn: ") + next + "%");
+                });
+        LinearLayout.LayoutParams lp2 = new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        lp2.bottomMargin = dp(8);
+        box.addView(scrubBtn, lp2);
+
+        CapCutWaveVEngine.AudioHeadroomReading hr = CapCutWaveVEngine.pollAudioManagerHeadroom(host);
+        String hrSummary = CapCutWaveVEngine.formatHeadroomBadge(hr, CapCutWaveVEngine.getLastActivePlaybackCount());
+        addModalText(box, CapCutI18n.t("Live Preview A-B Loop & Audio Headroom", "Vòng lặp A-B & Đo mức Âm thanh trực tiếp"),
+                CapCutI18n.t("A-B Loop: ", "Vòng lặp A-B: ") + CapCutWaveVEngine.formatAbLoopSummary()
+                        + "  •  " + CapCutI18n.t("Audio: ", "Âm thanh: ") + hrSummary);
+
+        LinearLayout abRow = new LinearLayout(host);
+        abRow.setOrientation(LinearLayout.HORIZONTAL);
+        TextView markABtn = AuroraComponents.makeButton(host, aurora,
+                CapCutI18n.t("Mark A", "Đặt mốc A"), 1, v -> {
+                    boolean ok = CapCutWaveVEngine.markAbLoopAFromPlayhead();
+                    Toast.makeText(host, ok
+                            ? CapCutI18n.t("Marked A: " + CapCutWaveVEngine.formatTimecodeMs(CapCutWaveVEngine.getAbLoopInMs()),
+                                    "Đã đặt A: " + CapCutWaveVEngine.formatTimecodeMs(CapCutWaveVEngine.getAbLoopInMs()))
+                            : CapCutI18n.t("Enable Preview A-B loop region first", "Hãy bật Vòng lặp A-B trước"),
+                            Toast.LENGTH_SHORT).show();
+                    CapCutRuntime.refreshActiveWindow();
+                });
+        TextView markBBtn = AuroraComponents.makeButton(host, aurora,
+                CapCutI18n.t("Mark B", "Đặt mốc B"), 1, v -> {
+                    boolean ok = CapCutWaveVEngine.markAbLoopBFromPlayhead();
+                    if (ok) {
+                        CapCutWaveVEngine.evaluateAbLoopPosition(CapCutWaveVEngine.getLastPreviewPositionMs());
+                    }
+                    Toast.makeText(host, ok
+                            ? CapCutI18n.t("Marked B: " + CapCutWaveVEngine.formatTimecodeMs(CapCutWaveVEngine.getAbLoopOutMs()),
+                                    "Đã đặt B: " + CapCutWaveVEngine.formatTimecodeMs(CapCutWaveVEngine.getAbLoopOutMs()))
+                            : CapCutI18n.t("Enable Preview A-B loop region first", "Hãy bật Vòng lặp A-B trước"),
+                            Toast.LENGTH_SHORT).show();
+                    CapCutRuntime.refreshActiveWindow();
+                });
+        TextView clearAbBtn = AuroraComponents.makeButton(host, aurora,
+                CapCutI18n.t("Clear Loop", "Xóa A-B"), 2, v -> {
+                    CapCutWaveVEngine.clearAbLoop();
+                    Toast.makeText(host, CapCutI18n.t("Cleared A-B loop", "Đã xóa vùng lặp A-B"),
+                            Toast.LENGTH_SHORT).show();
+                    CapCutRuntime.refreshActiveWindow();
+                });
+        LinearLayout.LayoutParams abLp1 = new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f);
+        abLp1.setMarginEnd(dp(6));
+        LinearLayout.LayoutParams abLp2 = new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f);
+        abLp2.setMarginEnd(dp(6));
+        LinearLayout.LayoutParams abLp3 = new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f);
+        abRow.addView(markABtn, abLp1);
+        abRow.addView(markBBtn, abLp2);
+        abRow.addView(clearAbBtn, abLp3);
+        LinearLayout.LayoutParams abRowLp = new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        abRowLp.bottomMargin = dp(8);
+        box.addView(abRow, abRowLp);
+
+        TextView tagOrgBtn = AuroraComponents.makeButton(host, aurora,
+                CapCutI18n.t("Project Folder & Tag Organizer", "Quản lý Thư mục & Nhãn dự án"), 1, v ->
+                        CapCutWaveVEngine.openProjectTagOrganizerDialog(host));
+        LinearLayout.LayoutParams lpTags = new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        lpTags.bottomMargin = dp(8);
+        box.addView(tagOrgBtn, lpTags);
+
+        TextView dupBtn = AuroraComponents.makeButton(host, aurora,
+                CapCutI18n.t("Scan Local Media Duplicates", "Quét clip trùng lặp cục bộ"), 0, v -> {
+                    final Context appCtx = host.getApplicationContext() != null ? host.getApplicationContext() : host;
+                    IO_EXEC.execute(() -> {
+                        File ext = appCtx.getExternalFilesDir(null);
+                        File target = ext != null ? new File(ext, "Projects") : appCtx.getFilesDir();
+                        List<CapCutWaveVEngine.DuplicateGroup> dups = CapCutWaveVEngine.scanDuplicateClips(target);
+                        long wasted = CapCutWaveVEngine.totalWastedBytes(dups);
+                        host.runOnUiThread(() -> {
+                            if (!host.isFinishing() && !host.isDestroyed()) {
+                                Toast.makeText(host, CapCutI18n.t(
+                                        "Duplicates: " + dups.size() + " groups (" + CapCutDraftManager.formatBytes(wasted) + ")",
+                                        "Trùng lặp: " + dups.size() + " nhóm (" + CapCutDraftManager.formatBytes(wasted) + ")"),
+                                        Toast.LENGTH_LONG).show();
+                            }
+                        });
+                    });
+                });
+        box.addView(dupBtn);
         showSimpleModal(box);
     }
 

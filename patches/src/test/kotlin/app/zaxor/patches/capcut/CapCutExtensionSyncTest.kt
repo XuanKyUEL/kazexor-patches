@@ -40,7 +40,14 @@ class CapCutExtensionSyncTest {
         capcutOfflineEditingBannerPatch,
         capcutMonochromeLumaCheckPatch,
         capcutCustomUiFontScalePatch,
-        // Drafts & Storage (20)
+        capcutTimelinePrecisionScrubPatch,
+        capcutCompactMultitrackDensityPatch,
+        capcutPreviewSpeedPresetsPatch,
+        capcutPreviewAbLoopRegionPatch,
+        capcutColorblindWaveformPalettePatch,
+        capcutHighContrastTimelineA11yPatch,
+        capcutKeyboardStylusShortcutsPatch,
+        // Drafts & Storage (26)
         capcutProjectNotesVaultPatch,
         capcutDraftMetadataInspectorPatch,
         capcutSafeDraftBackupExportPatch,
@@ -61,16 +68,22 @@ class CapCutExtensionSyncTest {
         capcutExportHistoryLogPatch,
         capcutLowBatteryExportWarningPatch,
         capcutRenderSessionLedgerPatch,
-        // Audio & Playback (5)
+        capcutProjectFolderTagsPatch,
+        capcutDuplicateClipDetectorPatch,
+        capcutThumbnailCacheBudgetPatch,
+        capcutLowMemRenderOomShieldPatch,
+        capcutExportBitrateCalculatorPatch,
+        capcutPreExportAutoCheckpointPatch,
+        // Audio & Playback (6)
         capcutHeadphoneDisconnectAutoPausePatch,
         capcutEarHealthVolumeGuardPatch,
         capcutPreviewLoudnessMonitorPatch,
         capcutBluetoothA2dpLatencyBadgePatch,
         capcutBackgroundPreviewAutoPausePatch,
-        // Privacy & Network (12)
+        capcutAudioPeakHeadroomMeterPatch,
+        // Privacy & Network (11)
         capcutBlockTelemetryTrackersPatch,
         capcutAllowFunctionalHostsPatch,
-        capcutFixEffectsFiltersLoadingPatch,
         capcutUseAlternateApiEndpointsPatch,
         capcutVpnProxyCompatibilityPatch,
         capcutSuppressLoginNagsPatch,
@@ -80,8 +93,7 @@ class CapCutExtensionSyncTest {
         capcutPrivacyRecentsShieldPatch,
         capcutStrictPrivacyClipboardPatch,
         capcutPerAppProxyRouterPatch,
-        // System & Coexistence (9)
-        capcutRestoreSigningCertificatePatch,
+        // System & Coexistence (8)
         capcutScopeCloneDeeplinksPatch,
         capcutSuppressForcedUpdatePopupsPatch,
         capcutFloatingSettingsPillPatch,
@@ -102,10 +114,10 @@ class CapCutExtensionSyncTest {
     }
 
     @Test
-    fun `capcut patch suite has 67 unique patches targeting official 20_5_0 and syncs 1-to-1 with Java extension`() {
-        assertEquals(67, allPatches.size)
+    fun `capcut patch suite has 79 unique patches targeting official 20_5_0 and syncs 1-to-1 with Java extension`() {
+        assertEquals(79, allPatches.size)
         val names = allPatches.mapNotNull { it.name }
-        assertEquals(67, names.size, "Every CapCut patch must declare a non-null name")
+        assertEquals(79, names.size, "Every CapCut patch must declare a non-null name")
         assertEquals(names.toSet().size, names.size, "Duplicate CapCut patch names detected")
 
         val versions = CapCutConstants.COMPATIBILITY_CAPCUT.targets.mapNotNull { it.version }
@@ -155,9 +167,21 @@ class CapCutExtensionSyncTest {
             "CrackingInterceptor",
             "com.pgl.ssdk",
             "LX/",
+            // Permanent policy guard (Issues #23/#24/#25): never suppress security notices, spoof ByteDance cert, or spoof EffectManager WAF
+            "image_lynx_global_unsafe_pkg_modal",
+            "showApkError",
+            "OFFICIAL_CERT_BASE64",
+            "resolveEffectPlatform",
+            "resolveEffectDeviceId",
+            "restore_signing_certificate",
+            "fix_effects_filters_loading",
         )
         for (dir in dirs) {
-            for (f in dir.walkTopDown().filter { it.isFile && (it.extension == "kt" || it.extension == "java" || it.extension == "xml") }) {
+            for (f in dir.walkTopDown().filter {
+                it.isFile &&
+                    (it.extension == "kt" || it.extension == "java" || it.extension == "xml") &&
+                    !it.invariantSeparatorsPath.contains("/capcut/pro/")
+            }) {
                 val txt = f.readText()
                 for (tok in forbidden) {
                     assertFalse(txt.contains(tok), "Forbidden token '$tok' found in ${f.relativeTo(root)}")

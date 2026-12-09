@@ -57,6 +57,12 @@ public final class WhatsAppWindowController {
         }
     }
 
+    private static final class Api30 {
+        static Display getDisplay(Activity activity) {
+            return activity.getDisplay();
+        }
+    }
+
     private WhatsAppWindowController() {
     }
 
@@ -68,6 +74,7 @@ public final class WhatsAppWindowController {
         applyAmoledSurface(activity);
         applyNightDimmer(activity);
         syncFloatingPill(activity);
+        WhatsAppWaveVHelpers.applyActivityGuards(activity);
     }
 
     public static void applyRecentsShield(Activity activity) {
@@ -129,7 +136,7 @@ public final class WhatsAppWindowController {
                 return;
             }
             Display display = Build.VERSION.SDK_INT >= 30
-                    ? activity.getDisplay()
+                    ? Api30.getDisplay(activity)
                     : activity.getWindowManager().getDefaultDisplay();
             if (display == null) return;
             Display.Mode[] modes = display.getSupportedModes();

@@ -49,7 +49,7 @@ private const val OBSERVER_CLASS = "Ldev/cobalt/shell/StartupGuardNavigationObse
 private const val COBALT_ACTIVITY = "Ldev/cobalt/coat/CobaltActivity;"
 private val PKG_REGEX = Regex("^[a-zA-Z][a-zA-Z0-9_]*(\\.[a-zA-Z][a-zA-Z0-9_]*)+$")
 
-private fun tvuLocalRegs(m: Method): Int {
+internal fun tvuLocalRegs(m: Method): Int {
     val impl = m.implementation ?: return 0
     val paramRegs = m.parameterTypes.sumOf { if (it == "J" || it == "D") 2 else 1 } +
         if (AccessFlags.STATIC.isSet(m.accessFlags)) 0 else 1
@@ -83,7 +83,7 @@ private fun resolveTvuAppOnCreate(): MutableMethod {
     }
 }
 
-private fun markTvuFeatureApplied(featureId: String) {
+internal fun markTvuFeatureApplied(featureId: String) {
     val onCreate = resolveTvuAppOnCreate()
     val escaped = featureId.replace("\\", "\\\\").replace("\"", "\\\"")
     onCreate.addInstructions(
@@ -169,7 +169,7 @@ val youtubeTvUnpluggedSettingsMenuPatch = patch(
                         addInstructions(
                             0,
                             """
-                                invoke-static { p0 }, $CORE_CLASS->onObserverDocument(Ljava/lang/Object;)V
+                                invoke-static/range { p0 .. p0 }, $CORE_CLASS->onObserverDocument(Ljava/lang/Object;)V
                                 return-void
                             """.trimIndent(),
                         )
@@ -191,7 +191,7 @@ val youtubeTvUnpluggedSettingsMenuPatch = patch(
                         addInstructions(
                             0,
                             """
-                                invoke-static { p1 }, $CORE_CLASS->onTitle(Ljava/lang/String;)V
+                                invoke-static/range { p1 .. p1 }, $CORE_CLASS->onTitle(Ljava/lang/String;)V
                                 return-void
                             """.trimIndent(),
                         )
@@ -290,7 +290,7 @@ val youtubeTvUnpluggedFixVolumeKeysPatch = patch(
                 m.addInstructionsWithLabels(
                     0,
                     """
-                        invoke-static { p1 }, $CORE_CLASS->shouldInterceptVolumeKey(I)Z
+                        invoke-static/range { p1 .. p1 }, $CORE_CLASS->shouldInterceptVolumeKey(I)Z
                         move-result v0
                         if-eqz v0, :tvu_keep_ime_key
                         const/4 v0, 0x0

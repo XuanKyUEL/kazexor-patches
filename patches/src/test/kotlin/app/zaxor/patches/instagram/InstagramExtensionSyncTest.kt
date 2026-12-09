@@ -17,6 +17,7 @@ import app.zaxor.patches.instagram.shared.InstagramConstants
 import app.zaxor.patches.instagram.shared.InstagramFeatureId
 import app.zaxor.patches.instagram.stories.*
 import app.zaxor.patches.instagram.tracking.*
+import app.zaxor.patches.instagram.wavev.*
 import java.io.File
 import java.lang.reflect.Modifier
 import kotlin.test.Test
@@ -349,6 +350,9 @@ class InstagramExtensionSyncTest {
         savedCollectionsExporterPatch,
         grayscaleBedtimeFilterPatch,
         quickProfilePresetsEnginePatch,
+        // 22. Wave V Unique Reclamation Additions (+2 -> 302 Total)
+        hideProfileFollowerCountsPatch,
+        hideReelsFollowButtonPatch,
     )
 
     private fun repoRoot(): File {
@@ -361,8 +365,8 @@ class InstagramExtensionSyncTest {
     }
 
     @Test
-    fun `patch catalog has exactly 300 unique valid Instagram patches with verified Meta certs`() {
-        assertEquals(300, allInstagramPatches.size)
+    fun `patch catalog has exactly 302 unique valid Instagram patches with verified Meta certs`() {
+        assertEquals(302, allInstagramPatches.size)
         val names = LinkedHashSet<String>()
         for (p in allInstagramPatches) {
             val name = p.name
@@ -394,7 +398,7 @@ class InstagramExtensionSyncTest {
                 it.get(null) as String
             }
             .toSet()
-        assertEquals(299, kotlinIds.size)
+        assertEquals(301, kotlinIds.size)
 
         val javaEnumFile = File(
             repoRoot(),
@@ -431,6 +435,7 @@ class InstagramExtensionSyncTest {
             "InstagramWaveOSystemInnovationsHelpers.java",
             "InstagramWaveTSupersetHelpers.java",
             "InstagramWaveTInnovationsHelpers.java",
+            "InstagramWaveVHelpers.java",
             "InstagramRuntime.java",
             "InstagramSettingsActivity.java",
             "InstagramSettingsDialog.java",
@@ -598,6 +603,9 @@ class InstagramExtensionSyncTest {
             "exportSavedCollectionsMarkdown",
             "applyNamedX0rProfile",
             "rollbackNamedX0rProfile",
+            "applyProfileFollowerCountsVisibility",
+            "shouldHideProfileFollowerCounts",
+            "shouldHideReelsFollowButton",
         )
         val missingCallers = requiredLiveEntrypoints.filter { fn ->
             !prodCallers.contains(".$fn(") && !prodCallers.contains("->$fn(")

@@ -16,6 +16,7 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.view.Window;
 import android.widget.EditText;
+import android.widget.HorizontalScrollView;
 import android.widget.LinearLayout;
 import android.widget.ScrollView;
 import android.widget.SeekBar;
@@ -83,7 +84,7 @@ public final class YouTubeKidsSettingsActivity extends Activity {
                     "https://github.com/k4z3x0r/kazexor-patches",
                     new String[]{
                             "Aurora X0R v3.5 Engine (5-Mode Theme Studio, 53 Global Languages, RTL & Support Center)",
-                            "12 non-root patches for YouTube Kids 11.47.542: Ad-Free Video, Privacy Tracking Filter, GMS Resilience & Night Dimmer",
+                            "18 non-root patches for YouTube Kids 11.47.542: Ad-Free Video, Privacy Tracking Filter, GMS Resilience, Bedtime Dimmer, Safe Volume & Break Guard",
                             "GPL-3.0 credits: JoFSlash/morphe-patches, titaniumgui/yt-kids-morphe-patches & MorpheApp"
                     }
             );
@@ -129,7 +130,9 @@ public final class YouTubeKidsSettingsActivity extends Activity {
                     YouTubeKidsCore.isVi(), this::rebuildUi, this::dismiss);
             body.addView(hero);
 
-            // Language + Dimmer + Allowlist Quick Row
+            // Language + Dimmer + Watch Time + Hook Hits Quick Row
+            HorizontalScrollView quickScroll = new HorizontalScrollView(host);
+            quickScroll.setHorizontalScrollBarEnabled(false);
             LinearLayout quick = new LinearLayout(host);
             quick.setOrientation(LinearLayout.HORIZONTAL);
             quick.setPadding(0, dp(8), 0, dp(8));
@@ -142,11 +145,18 @@ public final class YouTubeKidsSettingsActivity extends Activity {
             quick.addView(AuroraComponents.makeChip(host, pal,
                     YouTubeKidsCore.t("Night Dimmer " + YouTubeKidsCore.getDimmerLevel() + "%", "Dịu mắt " + YouTubeKidsCore.getDimmerLevel() + "%"),
                     false, pal.accent, v -> openDimmerDialog()));
+            if (YouTubeKidsCore.isApplied(YouTubeKidsCore.Feature.LOCAL_WATCH_TIME_SUMMARY)) {
+                int todayMin = YouTubeKidsWaveVHelpers.getDailyWatchMinutes(YouTubeKidsWaveVHelpers.getTodayDateKey());
+                quick.addView(AuroraComponents.makeChip(host, pal,
+                        YouTubeKidsCore.t("Watch Time " + todayMin + "m", "Thời lượng " + todayMin + "p"),
+                        false, pal.accentSecondary, v -> YouTubeKidsCore.openWatchTimeSummaryDialog(host)));
+            }
             quick.addView(AuroraComponents.makeChip(host, pal,
                     YouTubeKidsCore.t("Hook Hits", "Thống kê"), false, pal.accentTertiary, v ->
                             new AlertDialog.Builder(host).setTitle("YouTube Kids X0R").setMessage(YouTubeKidsCore.formatHits())
                                     .setPositiveButton("OK", null).show()));
-            body.addView(quick);
+            quickScroll.addView(quick);
+            body.addView(quickScroll);
 
             for (YouTubeKidsCore.Feature f : YouTubeKidsCore.Feature.values()) {
                 if (!YouTubeKidsCore.isApplied(f)) continue;

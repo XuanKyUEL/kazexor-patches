@@ -2144,6 +2144,22 @@ public enum InstagramPatchFeature {
             "One-tap X0R Quick-Profile preset switcher",
             "Chuyển đổi tức thì giữa 4 cấu hình Tối giản, Ẩn danh tối đa, Sáng tạo HD và Cân bằng kèm hoàn tác một chạm.",
             "Switches atomically between Minimalist, Stealth Ghost Max, Creator HD, and Balanced X0R presets with rollback."
+    ),
+
+    // ── 22. Wave V Unique Reclamation Additions (+2 -> 302 Total) ──
+    HIDE_PROFILE_FOLLOWER_COUNTS(
+            "hide_profile_follower_counts", "ig_wv_hide_profile_follower_counts", false, Section.FEED, false,
+            "Ẩn số Người theo dõi và Đang theo dõi trên trang cá nhân",
+            "Hide Followers and Following counts on profiles",
+            "Ẩn bộ đếm Người theo dõi và Đang theo dõi ở đầu trang cá nhân để duyệt nhẹ nhàng không áp lực con số.",
+            "Hides Followers and Following stat counters on profile headers for calmer distraction-free browsing."
+    ),
+    HIDE_REELS_FOLLOW_BUTTON(
+            "hide_reels_follow_button", "ig_wv_hide_reels_follow_btn", false, Section.REELS, false,
+            "Ẩn nút Theo dõi trên trình phát Thước phim",
+            "Hide Reels Follow button",
+            "Ẩn chip nút Theo dõi cạnh tên tác giả ngay trong giao diện trình phát Thước phim.",
+            "Hides the inline Follow action chip next to creator handles inside the Reels player overlay."
     );
 
     public enum Section {

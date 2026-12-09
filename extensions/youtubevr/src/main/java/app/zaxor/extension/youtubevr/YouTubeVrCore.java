@@ -5,7 +5,10 @@
 package app.zaxor.extension.youtubevr;
 
 import android.app.Activity;
+import android.app.AlertDialog;
 import android.app.Application;
+import android.content.ClipData;
+import android.content.ClipboardManager;
 import android.content.Context;
 import android.content.Intent;
 import android.content.SharedPreferences;
@@ -13,9 +16,14 @@ import android.net.Uri;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
+import android.text.InputType;
+import android.widget.EditText;
+import android.widget.LinearLayout;
+import android.widget.Toast;
 
 import org.json.JSONObject;
 
+import java.lang.ref.WeakReference;
 import java.util.Collections;
 import java.util.HashSet;
 import java.util.Iterator;
@@ -70,7 +78,31 @@ public final class YouTubeVrCore {
         INSTALL_AS_CLONE("install_as_clone", "ytvr_clone_pkg", true, true,
                 "Install as Side-by-Side Clone", "Cài song song với bản Store",
                 "Installs under a separate package name so Horizon OS never prompts to restore the store copy.",
-                "Cài riêng biệt cạnh bản Store để Horizon OS không hiện cảnh báo khôi phục.");
+                "Cài riêng biệt cạnh bản Store để Horizon OS không hiện cảnh báo khôi phục."),
+        COMFORT_VIGNETTE_MOTION_GUARD("comfort_vignette_motion_guard", "ytvr_comfort_vignette_motion_guard", true, false,
+                "Comfort Vignette Motion Guard", "Viền mờ chống say chuyển động VR",
+                "Dynamically adjusts peripheral comfort vignette density during fast 360° camera motion.",
+                "Tự động tạo viền mờ vùng biên khi xoay khung hình 360° nhanh giúp chống chóng mặt say kính VR."),
+        THERMAL_FRAME_PACING_GUARD("thermal_frame_pacing_guard", "ytvr_thermal_frame_pacing_guard", true, false,
+                "Thermal Frame Pacing Guard", "Ổn định khung hình theo nhiệt độ kính",
+                "Steps down target VR resolution and refresh rate under Quest thermal load to prevent frame drops.",
+                "Tự hạ nhịp độ phân giải và tần số quét khi kính nóng giúp khung hình mượt, tránh giật hình."),
+        HIGH_CONTRAST_VR_SUBTITLES("high_contrast_vr_subtitles", "ytvr_high_contrast_vr_subtitles", true, false,
+                "High-Contrast VR Subtitles", "Phụ đề VR chống chói tương phản cao",
+                "Uses anti-halation warm-white subtitles on dark backdrop to prevent lens glare in 360° videos.",
+                "Dùng phụ đề trắng ấm chống lóa thấu kính trên nền tối giúp đọc dễ dàng trong không gian 360°."),
+        SPATIAL_AUDIO_VOLUME_CEILING("spatial_audio_volume_ceiling", "ytvr_spatial_audio_volume_ceiling", true, false,
+                "Spatial Audio Volume Ceiling", "Giới hạn âm lượng bảo vệ tai VR",
+                "Enforces a safe maximum headphone volume cap (default 75%) during spatial audio playback.",
+                "Áp trần âm lượng tai nghe an toàn (mặc định 75%) bảo vệ thính lực khi xem âm thanh không gian."),
+        SESSION_EYE_BREAK_REMINDER("session_eye_break_reminder", "ytvr_session_eye_break_reminder", true, false,
+                "Session Eye Break Reminder", "Nhắc nghỉ mắt định kỳ khi đeo kính VR",
+                "Monitors continuous VR session duration and prompts gentle eye-rest breaks (default 30 min).",
+                "Theo dõi thời gian đeo kính liên tục và nhắc bạn tháo kính nghỉ mắt định kỳ (mặc định 30 phút)."),
+        LOCAL_VR_BOOKMARK_NOTES("local_vr_bookmark_notes", "ytvr_local_vr_bookmark_notes", true, false,
+                "Local VR Bookmark Notes", "Sổ đánh dấu mốc thời gian VR cục bộ",
+                "Stores 360°/8K video timestamp bookmarks and notes strictly offline with JSON export/import.",
+                "Lưu mốc thời gian video 360°/8K và ghi chú cục bộ hoàn toàn trên máy kèm xuất/nhập JSON.");
 
         public final String featureId;
         public final String prefKey;
@@ -95,6 +127,7 @@ public final class YouTubeVrCore {
     private static final Map<String, AtomicInteger> HITS = new ConcurrentHashMap<>();
     private static final AtomicBoolean INIT = new AtomicBoolean(false);
     private static volatile SharedPreferences prefs;
+    private static volatile WeakReference<Activity> topActivity = new WeakReference<>(null);
 
     public static volatile boolean quicBuildDefault = true;
 
@@ -115,20 +148,37 @@ public final class YouTubeVrCore {
         }
     }
     static void initForTests(SharedPreferences p) { prefs = p; }
-    static void clearForTests() { APPLIED.clear(); HITS.clear(); prefs = null; quicBuildDefault = true; }
+    static void clearForTests() {
+        APPLIED.clear(); HITS.clear(); prefs = null; quicBuildDefault = true;
+        topActivity = new WeakReference<>(null);
+    }
 
     public static void onApplicationCreate(Application app) {
         if (app == null || !INIT.compareAndSet(false, true)) return;
         init(app);
+        YouTubeVrWaveVHelpers.init(app);
         app.registerActivityLifecycleCallbacks(new Application.ActivityLifecycleCallbacks() {
-            @Override public void onActivityCreated(Activity a, Bundle b) { init(a); handleDeepLink(a, a.getIntent()); }
+            @Override public void onActivityCreated(Activity a, Bundle b) { init(a); YouTubeVrWaveVHelpers.init(a); handleDeepLink(a, a.getIntent()); }
             @Override public void onActivityStarted(Activity a) {}
-            @Override public void onActivityResumed(Activity a) {}
-            @Override public void onActivityPaused(Activity a) {}
+            @Override public void onActivityResumed(Activity a) {
+                if (a != null && !(a instanceof YouTubeVrSettingsActivity)) {
+                    topActivity = new WeakReference<>(a);
+                }
+                YouTubeVrWaveVHelpers.onActivityResumed(a);
+            }
+            @Override public void onActivityPaused(Activity a) { YouTubeVrWaveVHelpers.onActivityPaused(a); }
             @Override public void onActivityStopped(Activity a) {}
             @Override public void onActivitySaveInstanceState(Activity a, Bundle b) {}
-            @Override public void onActivityDestroyed(Activity a) {}
+            @Override public void onActivityDestroyed(Activity a) {
+                YouTubeVrWaveVHelpers.onActivityDestroyed(a);
+                if (topActivity.get() == a) topActivity = new WeakReference<>(null);
+            }
         });
+    }
+
+    public static Activity getActiveActivity() {
+        Activity a = topActivity.get();
+        return (a != null && !a.isFinishing() && !a.isDestroyed()) ? a : null;
     }
 
     private static void handleDeepLink(Activity a, Intent i) {
@@ -160,7 +210,11 @@ public final class YouTubeVrCore {
     public static String t(String en, String vi) { String l = getLanguage(); AuroraI18n.syncActiveLanguageMode(l); return AuroraI18n.selectEnViOrTr(l, en, vi); }
 
     public static boolean isMasterPaused() { SharedPreferences p = prefs; return p != null && p.getBoolean(KEY_PAUSE, false); }
-    public static void setMasterPaused(boolean v) { SharedPreferences p = prefs; if (p != null) p.edit().putBoolean(KEY_PAUSE, v).commit(); }
+    public static void setMasterPaused(boolean v) {
+        SharedPreferences p = prefs;
+        if (p != null) p.edit().putBoolean(KEY_PAUSE, v).commit();
+        YouTubeVrWaveVHelpers.syncActivityState(getActiveActivity());
+    }
 
     public static boolean isToggledOn(Feature f) {
         if (f == null) return false;
@@ -168,7 +222,11 @@ public final class YouTubeVrCore {
         return p == null ? f.defaultEnabled : (p.contains(f.prefKey) ? p.getBoolean(f.prefKey, f.defaultEnabled) : f.defaultEnabled);
     }
     public static boolean isActive(Feature f) { return f != null && isApplied(f) && !isMasterPaused() && isToggledOn(f); }
-    public static void setEnabled(Feature f, boolean on) { SharedPreferences p = prefs; if (f != null && p != null) p.edit().putBoolean(f.prefKey, on).commit(); }
+    public static void setEnabled(Feature f, boolean on) {
+        SharedPreferences p = prefs;
+        if (f != null && p != null) p.edit().putBoolean(f.prefKey, on).commit();
+        YouTubeVrWaveVHelpers.syncActivityState(getActiveActivity());
+    }
 
     public static int getActiveCount() {
         int c = 0;
@@ -204,9 +262,110 @@ public final class YouTubeVrCore {
         return p == null ? 0 : p.getInt(KEY_QUALITY, 0);
     }
 
+    public static int getEffectivePreferredQualityHeight() {
+        return YouTubeVrWaveVHelpers.computeThermalQualityCapHeight(
+                getPreferredQualityHeight(), YouTubeVrWaveVHelpers.getLastThermalStatus());
+    }
+
     public static void setPreferredQualityHeight(int height) {
         SharedPreferences p = prefs;
         if (p != null) p.edit().putInt(KEY_QUALITY, Math.max(0, Math.min(4320, height))).commit();
+    }
+
+    public static void showBookmarkNotesDialog(final Activity host) {
+        if (host == null || host.isFinishing() || host.isDestroyed()) return;
+        YouTubeVrWaveVHelpers.init(host);
+        final Map<String, String> bookmarks = YouTubeVrWaveVHelpers.getBookmarks();
+        final String[] keys = bookmarks.keySet().toArray(new String[0]);
+        final String[] items = new String[keys.length];
+        for (int i = 0; i < keys.length; i++) {
+            items[i] = keys[i] + " — " + bookmarks.get(keys[i]);
+        }
+        AlertDialog.Builder b = new AlertDialog.Builder(host)
+                .setTitle(t("Local VR Bookmarks (" + keys.length + ")", "Đánh dấu VR cục bộ (" + keys.length + ")"))
+                .setPositiveButton(t("Add Bookmark", "Thêm mốc"), (d, w) -> showAddBookmarkDialog(host))
+                .setNeutralButton(t("Export / Import", "Xuất / Nhập"), (d, w) -> showBookmarksJsonDialog(host))
+                .setNegativeButton(t("Close", "Đóng"), null);
+        if (items.length == 0) {
+            b.setMessage(t("No VR video timestamp bookmarks saved yet. Tap 'Add Bookmark' to save 360°/8K scene notes offline.",
+                    "Chưa có mốc đánh dấu VR nào. Nhấn 'Thêm mốc' để lưu mốc thời gian video 360°/8K ngoại tuyến."));
+        } else {
+            b.setItems(items, (d, which) -> {
+                final String targetKey = keys[which];
+                new AlertDialog.Builder(host)
+                        .setTitle(targetKey)
+                        .setMessage(bookmarks.get(targetKey))
+                        .setPositiveButton(t("Remove", "Xóa"), (dd, ww) -> {
+                            YouTubeVrWaveVHelpers.removeBookmark(targetKey);
+                            showBookmarkNotesDialog(host);
+                        })
+                        .setNegativeButton(t("Back", "Quay lại"), (dd, ww) -> showBookmarkNotesDialog(host))
+                        .show();
+            });
+        }
+        b.show();
+    }
+
+    private static void showAddBookmarkDialog(final Activity host) {
+        LinearLayout box = new LinearLayout(host);
+        box.setOrientation(LinearLayout.VERTICAL);
+        box.setPadding(36, 18, 36, 12);
+        final EditText idInput = new EditText(host);
+        idInput.setHint(t("Video ID or title (e.g. vr8k_aurora)", "Mã hoặc tên video VR"));
+        final EditText secInput = new EditText(host);
+        secInput.setInputType(InputType.TYPE_CLASS_NUMBER);
+        secInput.setHint(t("Timestamp seconds (e.g. 142)", "Mốc giây (VD: 142)"));
+        final EditText noteInput = new EditText(host);
+        noteInput.setHint(t("Spatial scene note", "Ghi chú cảnh 360°/8K"));
+        box.addView(idInput);
+        box.addView(secInput);
+        box.addView(noteInput);
+        new AlertDialog.Builder(host)
+                .setTitle(t("Add VR Bookmark Note", "Thêm mốc ghi chú VR"))
+                .setView(box)
+                .setPositiveButton(t("Save", "Lưu"), (d, w) -> {
+                    int sec = 0;
+                    try {
+                        String rawSec = secInput.getText().toString().trim();
+                        if (!rawSec.isEmpty()) sec = Integer.parseInt(rawSec);
+                    } catch (Throwable ignored) {}
+                    boolean ok = YouTubeVrWaveVHelpers.addBookmark(
+                            idInput.getText().toString(), sec, noteInput.getText().toString());
+                    Toast.makeText(host, ok
+                            ? t("VR bookmark saved locally", "Đã lưu mốc VR cục bộ")
+                            : t("Could not save bookmark (check input or enable feature)", "Không thể lưu (kiểm tra nội dung hoặc bật tính năng)"),
+                            Toast.LENGTH_SHORT).show();
+                    showBookmarkNotesDialog(host);
+                })
+                .setNegativeButton(t("Cancel", "Hủy"), null)
+                .show();
+    }
+
+    private static void showBookmarksJsonDialog(final Activity host) {
+        final String exported = YouTubeVrWaveVHelpers.exportBookmarksJson();
+        final EditText jsonInput = new EditText(host);
+        jsonInput.setText(exported);
+        new AlertDialog.Builder(host)
+                .setTitle(t("VR Bookmarks JSON", "JSON Đánh dấu VR"))
+                .setView(jsonInput)
+                .setPositiveButton(t("Import", "Nhập JSON"), (d, w) -> {
+                    boolean ok = YouTubeVrWaveVHelpers.importBookmarksJson(jsonInput.getText().toString());
+                    Toast.makeText(host, ok
+                            ? t("VR bookmarks imported", "Đã nhập mốc đánh dấu VR")
+                            : t("Invalid JSON schema", "Định dạng JSON không hợp lệ"), Toast.LENGTH_SHORT).show();
+                    showBookmarkNotesDialog(host);
+                })
+                .setNeutralButton(t("Copy", "Sao chép"), (d, w) -> {
+                    try {
+                        ClipboardManager cm = (ClipboardManager) host.getSystemService(Context.CLIPBOARD_SERVICE);
+                        if (cm != null) {
+                            cm.setPrimaryClip(ClipData.newPlainText("zaxor_ytvr_bookmarks", exported));
+                            Toast.makeText(host, t("Copied JSON", "Đã sao chép JSON"), Toast.LENGTH_SHORT).show();
+                        }
+                    } catch (Throwable ignored) {}
+                })
+                .setNegativeButton(t("Close", "Đóng"), null)
+                .show();
     }
 
     public static String exportJson() {
@@ -246,7 +405,7 @@ public final class YouTubeVrCore {
         } catch (Throwable e) { return false; }
     }
 
-    private static void hit(String id) { HITS.computeIfAbsent(id, k -> new AtomicInteger(0)).incrementAndGet(); }
+    static void hit(String id) { HITS.computeIfAbsent(id, k -> new AtomicInteger(0)).incrementAndGet(); }
     public static String formatHits() {
         if (HITS.isEmpty()) return t("No VR hooks fired yet.", "Chưa ghi nhận lượt hook VR nào.");
         StringBuilder sb = new StringBuilder();

@@ -51,7 +51,7 @@ private const val WEB_CONTENTS = "Lcobalt/org/chromium/content_public/browser/We
 private const val NAVIGATION_HANDLE = "Lcobalt/org/chromium/content_public/browser/NavigationHandle;"
 private val PKG_REGEX = Regex("^[a-zA-Z][a-zA-Z0-9_]*(\\.[a-zA-Z][a-zA-Z0-9_]*)+$")
 
-private fun tvLocalRegs(m: Method): Int {
+internal fun tvLocalRegs(m: Method): Int {
     val impl = m.implementation ?: return 0
     val paramRegs = m.parameterTypes.sumOf { if (it == "J" || it == "D") 2 else 1 } +
         if (AccessFlags.STATIC.isSet(m.accessFlags)) 0 else 1
@@ -85,7 +85,7 @@ private fun resolveYouTubeTvAppOnCreate(): MutableMethod {
     }
 }
 
-private fun markYouTubeTvFeatureApplied(featureId: String) {
+internal fun markYouTubeTvFeatureApplied(featureId: String) {
     val onCreate = resolveYouTubeTvAppOnCreate()
     val escaped = featureId.replace("\\", "\\\\").replace("\"", "\\\"")
     onCreate.addInstructions(
@@ -160,7 +160,7 @@ val youtubeTvSettingsMenuPatch = patch(
         // Hook StartupGuardNavigationObserver for Cobalt WebContents JS injection
         TvObserverCtorFingerprint.methodOrNull?.addInstruction(
             0,
-            "invoke-static { p1 }, $CORE_CLASS->setWebContents(Ljava/lang/Object;)V",
+            "invoke-static/range { p1 .. p1 }, $CORE_CLASS->setWebContents(Ljava/lang/Object;)V",
         )
 
         listOf(TvObserverFinishNavFingerprint, TvObserverRedirectNavFingerprint).forEach { fp ->
@@ -225,7 +225,7 @@ val youtubeTvSettingsMenuPatch = patch(
                         addInstructions(
                             0,
                             """
-                                invoke-static { p1 }, $CORE_CLASS->onTitle(Ljava/lang/String;)V
+                                invoke-static/range { p1 .. p1 }, $CORE_CLASS->onTitle(Ljava/lang/String;)V
                                 return-void
                             """.trimIndent(),
                         )
@@ -390,7 +390,7 @@ val youtubeTvPipPatch = patch(
                             0,
                             """
                                 invoke-super { p0 }, $superType->onUserLeaveHint()V
-                                invoke-static { p0 }, $CORE_CLASS->onUserLeaveHint(Landroid/app/Activity;)V
+                                invoke-static/range { p0 .. p0 }, $CORE_CLASS->onUserLeaveHint(Landroid/app/Activity;)V
                                 return-void
                             """.trimIndent(),
                         )
@@ -423,7 +423,7 @@ val youtubeTvFixVolumeKeysPatch = patch(
                 m.addInstructionsWithLabels(
                     0,
                     """
-                        invoke-static { p1 }, $CORE_CLASS->shouldInterceptVolumeKey(I)Z
+                        invoke-static/range { p1 .. p1 }, $CORE_CLASS->shouldInterceptVolumeKey(I)Z
                         move-result v0
                         if-eqz v0, :tv_keep_ime_key
                         const/4 v0, 0x0

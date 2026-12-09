@@ -40,6 +40,7 @@ object InstagramConstants {
     const val WAVE_O_SYSTEM_INNOVATIONS_CLASS = "${EXTENSION_PREFIX}InstagramWaveOSystemInnovationsHelpers;"
     const val WAVE_T_SUPERSET_CLASS = "${EXTENSION_PREFIX}InstagramWaveTSupersetHelpers;"
     const val WAVE_T_INNOVATIONS_CLASS = "${EXTENSION_PREFIX}InstagramWaveTInnovationsHelpers;"
+    const val WAVE_V_HELPERS_CLASS = "${EXTENSION_PREFIX}InstagramWaveVHelpers;"
 
     const val SETTINGS_ACTIVITY_NAME = "app.zaxor.extension.instagram.InstagramSettingsActivity"
 
@@ -65,7 +66,7 @@ object InstagramConstants {
     val COMPATIBILITY_INSTAGRAM = Compatibility(
         name = "Instagram",
         packageName = PACKAGE_NAME,
-        description = "Instagram X0R — 300 non-root modular patches: Full Ghost Mode & Action Guard, Per-Chat Lock, Hidden Chats Vault & Deleted DM Archive, Run Without Play Services & Direct Share Guard, Hide Chat Call/Like/Save Buttons, Verified MediaStore HD & Non-Ephemeral DM Media/Voice Downloads, Background Play, Audio-Only Podcast Mode & Daily Reels Budget, Resume Reels & Swipe Saved Reels, Find Reel Origin, Dedicated 457 Blockers (AI Studio, GenAI, Friend Map, Schools, Threads Cross-Posts, Boost/Lead Ads, Zero-Rating, Avatars), DM Phishing & Secret Leak Shields, Dyslexia Reader & Bedtime Grayscale, Offline Saved Collections Markdown Exporter, One-Tap Quick Profiles, and Aurora X0R Global Control Hub.",
+        description = "Instagram X0R — 302 non-root modular patches: Full Ghost Mode & Action Guard, Per-Chat Lock, Hidden Chats Vault & Deleted DM Archive, Run Without Play Services & Direct Share Guard, Hide Chat Call/Like/Save/Follow Buttons & Profile Follower Counts, Verified MediaStore HD & Non-Ephemeral DM Media/Voice Downloads, Background Play, Audio-Only Podcast Mode & Daily Reels Budget, Resume Reels & Swipe Saved Reels, Find Reel Origin, Dedicated 457 Blockers (AI Studio, GenAI, Friend Map, Schools, Threads Cross-Posts, Boost/Lead Ads, Zero-Rating, Avatars), DM Phishing & Secret Leak Shields, Dyslexia Reader & Bedtime Grayscale, Offline Saved Collections Markdown Exporter, One-Tap Quick Profiles, and Aurora X0R Global Control Hub.",
         apkFileType = ApkFileType.APKM,
         appIconColor = 0xE1306C,
         formFactor = FormFactor.MOBILE,
@@ -422,4 +423,8 @@ internal object InstagramFeatureId {
     const val SAVED_COLLECTIONS_EXPORTER = "saved_collections_exporter"
     const val GRAYSCALE_BEDTIME_FILTER = "grayscale_bedtime_filter"
     const val QUICK_PROFILE_PRESETS_ENGINE = "quick_profile_presets_engine"
+
+    // 22. Wave V Unique Reclamation Additions (+2 -> 302 Total)
+    const val HIDE_PROFILE_FOLLOWER_COUNTS = "hide_profile_follower_counts"
+    const val HIDE_REELS_FOLLOW_BUTTON = "hide_reels_follow_button"
 }

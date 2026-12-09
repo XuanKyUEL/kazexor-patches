@@ -15,6 +15,7 @@ import android.view.Gravity;
 import android.view.View;
 import android.view.ViewGroup;
 import android.view.Window;
+import android.widget.HorizontalScrollView;
 import android.widget.LinearLayout;
 import android.widget.ScrollView;
 import android.widget.TextView;
@@ -80,7 +81,7 @@ public final class YouTubeUnpluggedSettingsActivity extends Activity {
                     "https://github.com/k4z3x0r/kazexor-patches",
                     new String[]{
                             "Aurora X0R v3.5 Engine (5-Mode Theme Studio, 53 Global Languages, RTL & Support Center)",
-                            "16 non-root patches for YouTube TV Mobile 10.47.0/10.49.0: DAI Ad-Skip, Live Break Mask, Telemetry Filter, Speed, Gestures & PiP Fix",
+                            "22 non-root patches for YouTube TV Mobile 10.47.0/10.49.0: DAI Ad-Skip, Live Break Mask, Telemetry Filter, Speed, Gestures, Cellular Bitrate & Thermal Guards",
                             "GPL-3.0 credits: semicoloncolonel/mobile-morphe-patches & MorpheApp"
                     }
             );
@@ -126,6 +127,8 @@ public final class YouTubeUnpluggedSettingsActivity extends Activity {
                     YouTubeUnpluggedCore.isVi(), this::rebuildUi, this::dismiss);
             body.addView(hero);
 
+            HorizontalScrollView quickScroll = new HorizontalScrollView(host);
+            quickScroll.setHorizontalScrollBarEnabled(false);
             LinearLayout quick = new LinearLayout(host);
             quick.setOrientation(LinearLayout.HORIZONTAL);
             quick.setPadding(0, dp(8), 0, dp(8));
@@ -135,11 +138,26 @@ public final class YouTubeUnpluggedSettingsActivity extends Activity {
                                 YouTubeUnpluggedCore.setLanguage(ch);
                                 rebuildUi();
                             })));
+            if (YouTubeUnpluggedCore.isApplied(YouTubeUnpluggedCore.Feature.SLEEP_TIMER_LIVE_TV)) {
+                long remSec = YouTubeUnpluggedWaveVHelpers.getSleepRemainingSeconds(System.currentTimeMillis());
+                String sleepLabel = remSec > 0L
+                        ? YouTubeUnpluggedCore.t("Sleep " + ((remSec + 59) / 60) + "m", "Ngủ " + ((remSec + 59) / 60) + "p")
+                        : YouTubeUnpluggedCore.t("Sleep Timer", "Hẹn giờ ngủ");
+                quick.addView(AuroraComponents.makeChip(host, pal, sleepLabel, remSec > 0L, pal.accent, v ->
+                        YouTubeUnpluggedCore.showSleepTimerDialog(host, this::rebuildUi)));
+            }
+            if (YouTubeUnpluggedCore.isApplied(YouTubeUnpluggedCore.Feature.LOCAL_CHANNEL_FAVORITES_NOTES)) {
+                int count = YouTubeUnpluggedWaveVHelpers.getChannelNotes().size();
+                quick.addView(AuroraComponents.makeChip(host, pal,
+                        YouTubeUnpluggedCore.t("Channel Notes (" + count + ")", "Kênh (" + count + ")"),
+                        false, pal.accentSecondary, v -> YouTubeUnpluggedCore.showChannelFavoritesNotesDialog(host)));
+            }
             quick.addView(AuroraComponents.makeChip(host, pal,
                     YouTubeUnpluggedCore.t("Hook Hits", "Thống kê"), false, pal.accentTertiary, v ->
                             new AlertDialog.Builder(host).setTitle("YouTube TV Mobile X0R").setMessage(YouTubeUnpluggedCore.formatHits())
                                     .setPositiveButton("OK", null).show()));
-            body.addView(quick);
+            quickScroll.addView(quick);
+            body.addView(quickScroll);
 
             for (YouTubeUnpluggedCore.Feature f : YouTubeUnpluggedCore.Feature.values()) {
                 if (!YouTubeUnpluggedCore.isApplied(f)) continue;

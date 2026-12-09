@@ -80,7 +80,7 @@ public final class YouTubeTvUnpluggedSettingsActivity extends Activity {
                     "https://github.com/k4z3x0r/kazexor-patches",
                     new String[]{
                             "Aurora X0R v3.5 Engine (5-Mode Theme Studio, 53 Global Languages, RTL & Support Center)",
-                            "8 non-root patches for YouTube TV (Android TV) 4.01.03+ / 3.83.01: Cobalt JS Ad-Skip, Analytics Filter, Volume Keys & Boot Guard",
+                            "14 non-root patches for YouTube TV (Android TV) 4.01.03+ / 3.83.01: Cobalt JS Ad-Skip, OLED Bug Dimmer, Surf Debounce, Night Leveler & High-Contrast EPG",
                             "GPL-3.0 credits: semicoloncolonel/tv-morphe-patches, BIRDY141/Birdy-Patches & MorpheApp"
                     }
             );
@@ -135,6 +135,14 @@ public final class YouTubeTvUnpluggedSettingsActivity extends Activity {
                                 YouTubeTvUnpluggedCore.setLanguage(ch);
                                 rebuildUi();
                             })));
+            long sleepRemSec = YouTubeTvUnpluggedWaveVHelpers.getSleepRemainingSeconds(System.currentTimeMillis());
+            String sleepChipLabel = sleepRemSec > 0L
+                    ? YouTubeTvUnpluggedCore.t("Sleep " + ((sleepRemSec + 59) / 60) + "m", "Ngủ " + ((sleepRemSec + 59) / 60) + "p")
+                    : YouTubeTvUnpluggedCore.t("Sleep Timer", "Hẹn giờ ngủ");
+            if (YouTubeTvUnpluggedCore.isApplied(YouTubeTvUnpluggedCore.Feature.SLEEP_TIMER_ATV_SHUTDOWN)) {
+                quick.addView(AuroraComponents.makeChip(host, pal, sleepChipLabel, sleepRemSec > 0L, pal.accent, v ->
+                        YouTubeTvUnpluggedCore.showSleepTimerDialog(host, this::rebuildUi)));
+            }
             quick.addView(AuroraComponents.makeChip(host, pal,
                     YouTubeTvUnpluggedCore.t("Hook Hits", "Thống kê"), false, pal.accentTertiary, v ->
                             new AlertDialog.Builder(host).setTitle("YouTube TV Android TV X0R").setMessage(YouTubeTvUnpluggedCore.formatHits())

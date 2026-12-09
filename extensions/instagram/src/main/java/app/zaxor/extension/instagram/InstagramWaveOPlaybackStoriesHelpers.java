@@ -451,7 +451,7 @@ public final class InstagramWaveOPlaybackStoriesHelpers {
     }
 
     public static boolean hideReelFollowButtonFlag(int stock) {
-        if (isWaveOActive("clean_up_reels")) return false;
+        if (isWaveOActive("clean_up_reels") || InstagramWaveVHelpers.shouldHideReelsFollowButton()) return false;
         return stock != 0;
     }
 

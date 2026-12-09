@@ -5,7 +5,10 @@
 package app.zaxor.extension.youtubeunplugged;
 
 import android.app.Activity;
+import android.app.AlertDialog;
 import android.app.Application;
+import android.content.ClipData;
+import android.content.ClipboardManager;
 import android.content.Context;
 import android.content.Intent;
 import android.content.SharedPreferences;
@@ -13,9 +16,13 @@ import android.net.Uri;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
+import android.widget.EditText;
+import android.widget.LinearLayout;
+import android.widget.Toast;
 
 import org.json.JSONObject;
 
+import java.lang.ref.WeakReference;
 import java.lang.reflect.Constructor;
 import java.lang.reflect.Method;
 import java.util.Collections;
@@ -93,7 +100,31 @@ public final class YouTubeUnpluggedCore {
         CHANGE_APP_NAME("change_app_name", "ytu_app_name", false, true,
                 "Change App Name", "Đổi tên ứng dụng",
                 "Renames YouTube TV on your launcher home screen.",
-                "Đổi tên hiển thị ứng dụng YouTube TV trên màn hình chính.");
+                "Đổi tên hiển thị ứng dụng YouTube TV trên màn hình chính."),
+        METERED_CELLULAR_BITRATE_GUARD("metered_cellular_bitrate_guard", "ytu_metered_cellular_bitrate_guard", true, false,
+                "Metered Cellular Bitrate Guard", "Giới hạn băng thông khi dùng 4G/5G",
+                "Caps live TV streaming bitrate on metered cellular networks to prevent excess mobile data use.",
+                "Tự giới hạn bitrate luồng phát trực tiếp khi dùng mạng di động 4G/5G để tiết kiệm dung lượng."),
+        HIGH_CONTRAST_LIVE_CAPTIONS("high_contrast_live_captions", "ytu_high_contrast_live_captions", true, false,
+                "High-Contrast Live Captions (WCAG AA)", "Phụ đề trực tiếp tương phản cao",
+                "Enforces crisp white-on-black WCAG AA live closed captions with boosted legibility scale.",
+                "Áp dụng kiểu phụ đề trực tiếp trắng trên nền đen rõ nét chuẩn WCAG AA dễ theo dõi."),
+        SLEEP_TIMER_LIVE_TV("sleep_timer_live_tv", "ytu_sleep_timer_live_tv", true, false,
+                "Sleep Timer for Live TV", "Hẹn giờ tắt phát truyền hình trực tiếp",
+                "Configurable sleep countdown timer (15–180 min) for hands-free bedtime live TV viewing.",
+                "Hẹn giờ đếm ngược (15–180 phút) tự ngắt phát truyền hình trực tiếp khi bạn ngủ quên."),
+        VOLUME_KEY_FINE_STEP("volume_key_fine_step", "ytu_volume_key_fine_step", true, false,
+                "Volume Key Fine Step", "Chỉnh âm lượng bước nhỏ siêu mượt",
+                "Uses fine-grained 3% volume increments for precise audio control on mobile devices.",
+                "Chia nhỏ bước tăng giảm âm lượng 3% để tinh chỉnh êm ái hơn khi xem ban đêm."),
+        THERMAL_STREAM_GOVERNOR("thermal_stream_governor", "ytu_thermal_stream_governor", true, false,
+                "Thermal Stream Governor", "Điều tiết luồng phát theo nhiệt độ máy",
+                "Steps down recommended video resolution when thermal throttling or low battery is detected.",
+                "Tự giảm độ phân giải đề xuất khi máy quá nóng hoặc pin yếu giúp giảm giật lag và nóng máy."),
+        LOCAL_CHANNEL_FAVORITES_NOTES("local_channel_favorites_notes", "ytu_local_channel_favorites_notes", true, false,
+                "Local Channel Favorites & Notes", "Sổ kênh yêu thích & Ghi chú cục bộ",
+                "Saves favorite channels and live show reminders strictly on-device with offline JSON backup.",
+                "Lưu danh sách kênh yêu thích và ghi chú lịch chiếu cục bộ 100% kèm sao lưu JSON ngoại tuyến.");
 
         public final String featureId;
         public final String prefKey;
@@ -122,6 +153,7 @@ public final class YouTubeUnpluggedCore {
     private static volatile SharedPreferences prefs;
     private static volatile String daiLambdaClassName = "";
     private static volatile Object lastController;
+    private static volatile WeakReference<Activity> topActivity = new WeakReference<>(null);
 
     private YouTubeUnpluggedCore() {}
 
@@ -140,20 +172,37 @@ public final class YouTubeUnpluggedCore {
         }
     }
     static void initForTests(SharedPreferences p) { prefs = p; }
-    static void clearForTests() { APPLIED.clear(); HITS.clear(); prefs = null; daiLambdaClassName = ""; }
+    static void clearForTests() {
+        APPLIED.clear(); HITS.clear(); prefs = null; daiLambdaClassName = "";
+        topActivity = new WeakReference<>(null);
+    }
 
     public static void onApplicationCreate(Application app) {
         if (app == null || !INIT.compareAndSet(false, true)) return;
         init(app);
+        YouTubeUnpluggedWaveVHelpers.init(app);
         app.registerActivityLifecycleCallbacks(new Application.ActivityLifecycleCallbacks() {
-            @Override public void onActivityCreated(Activity a, Bundle b) { init(a); handleDeepLink(a, a.getIntent()); }
+            @Override public void onActivityCreated(Activity a, Bundle b) { init(a); YouTubeUnpluggedWaveVHelpers.init(a); handleDeepLink(a, a.getIntent()); }
             @Override public void onActivityStarted(Activity a) {}
-            @Override public void onActivityResumed(Activity a) {}
-            @Override public void onActivityPaused(Activity a) {}
+            @Override public void onActivityResumed(Activity a) {
+                if (a != null && !(a instanceof YouTubeUnpluggedSettingsActivity)) {
+                    topActivity = new WeakReference<>(a);
+                }
+                YouTubeUnpluggedWaveVHelpers.onActivityResumed(a);
+            }
+            @Override public void onActivityPaused(Activity a) { YouTubeUnpluggedWaveVHelpers.onActivityPaused(a); }
             @Override public void onActivityStopped(Activity a) {}
             @Override public void onActivitySaveInstanceState(Activity a, Bundle b) {}
-            @Override public void onActivityDestroyed(Activity a) {}
+            @Override public void onActivityDestroyed(Activity a) {
+                YouTubeUnpluggedWaveVHelpers.onActivityDestroyed(a);
+                if (topActivity.get() == a) topActivity = new WeakReference<>(null);
+            }
         });
+    }
+
+    public static Activity getActiveActivity() {
+        Activity a = topActivity.get();
+        return (a != null && !a.isFinishing() && !a.isDestroyed()) ? a : null;
     }
 
     public static void onActivityNewIntent(Activity a, Intent i) { handleDeepLink(a, i); }
@@ -187,7 +236,11 @@ public final class YouTubeUnpluggedCore {
     public static String t(String en, String vi) { String l = getLanguage(); AuroraI18n.syncActiveLanguageMode(l); return AuroraI18n.selectEnViOrTr(l, en, vi); }
 
     public static boolean isMasterPaused() { SharedPreferences p = prefs; return p != null && p.getBoolean(KEY_PAUSE, false); }
-    public static void setMasterPaused(boolean v) { SharedPreferences p = prefs; if (p != null) p.edit().putBoolean(KEY_PAUSE, v).commit(); }
+    public static void setMasterPaused(boolean v) {
+        SharedPreferences p = prefs;
+        if (p != null) p.edit().putBoolean(KEY_PAUSE, v).commit();
+        YouTubeUnpluggedWaveVHelpers.syncActivityState(getActiveActivity());
+    }
 
     public static boolean isToggledOn(Feature f) {
         if (f == null) return false;
@@ -195,7 +248,11 @@ public final class YouTubeUnpluggedCore {
         return p == null ? f.defaultEnabled : (p.contains(f.prefKey) ? p.getBoolean(f.prefKey, f.defaultEnabled) : f.defaultEnabled);
     }
     public static boolean isActive(Feature f) { return f != null && isApplied(f) && !isMasterPaused() && isToggledOn(f); }
-    public static void setEnabled(Feature f, boolean on) { SharedPreferences p = prefs; if (f != null && p != null) p.edit().putBoolean(f.prefKey, on).commit(); }
+    public static void setEnabled(Feature f, boolean on) {
+        SharedPreferences p = prefs;
+        if (f != null && p != null) p.edit().putBoolean(f.prefKey, on).commit();
+        YouTubeUnpluggedWaveVHelpers.syncActivityState(getActiveActivity());
+    }
 
     public static int getActiveCount() {
         int c = 0;
@@ -225,6 +282,11 @@ public final class YouTubeUnpluggedCore {
     public static void setController(Object controller) { lastController = controller; }
 
     public static void onCuePointProvider(Object provider) {
+        Activity act = getActiveActivity();
+        if (act != null) {
+            YouTubeUnpluggedWaveVHelpers.applyMeteredCellularBitrateGuard(act);
+            YouTubeUnpluggedWaveVHelpers.applyThermalStreamGovernor(act);
+        }
         if (provider == null || !isActive(Feature.SKIP_ADS)) return;
         hit(Feature.SKIP_ADS.featureId);
         try {
@@ -289,6 +351,128 @@ public final class YouTubeUnpluggedCore {
     public static boolean isStartHighQualityActive() { return isActive(Feature.START_HIGH_QUALITY); }
     public static boolean isGesturesActive() { return isActive(Feature.GESTURE_SLIDERS); }
 
+    public static void showSleepTimerDialog(final Activity host, final Runnable onChanged) {
+        if (host == null || host.isFinishing() || host.isDestroyed()) return;
+        YouTubeUnpluggedWaveVHelpers.init(host);
+        final int[] presets = new int[]{0, 15, 30, 45, 60, 90, 120, 180};
+        String[] labels = new String[]{
+                t("Off (Cancel Timer)", "Tắt (Hủy hẹn giờ)"),
+                t("15 minutes", "15 phút"),
+                t("30 minutes", "30 phút"),
+                t("45 minutes", "45 phút"),
+                t("60 minutes", "60 phút"),
+                t("90 minutes", "90 phút"),
+                t("120 minutes", "120 phút"),
+                t("180 minutes", "180 phút")
+        };
+        long remSec = YouTubeUnpluggedWaveVHelpers.getSleepRemainingSeconds(System.currentTimeMillis());
+        String title = remSec > 0L
+                ? t("Live TV Sleep Timer (" + ((remSec + 59) / 60) + "m left)", "Hẹn giờ ngủ Live TV (còn " + ((remSec + 59) / 60) + " phút)")
+                : t("Live TV Sleep Timer", "Hẹn giờ ngủ Live TV");
+        new AlertDialog.Builder(host)
+                .setTitle(title)
+                .setItems(labels, (d, which) -> {
+                    int mins = presets[which];
+                    if (mins <= 0) {
+                        YouTubeUnpluggedWaveVHelpers.cancelSleepTimer();
+                        Toast.makeText(host, t("Sleep timer cancelled", "Đã hủy hẹn giờ ngủ"), Toast.LENGTH_SHORT).show();
+                    } else {
+                        YouTubeUnpluggedWaveVHelpers.armSleepTimerMinutes(mins, System.currentTimeMillis());
+                        Toast.makeText(host, t("Sleep timer set for " + mins + " min", "Đã hẹn giờ ngủ sau " + mins + " phút"), Toast.LENGTH_SHORT).show();
+                    }
+                    if (onChanged != null) onChanged.run();
+                })
+                .setNegativeButton(t("Close", "Đóng"), null)
+                .show();
+    }
+
+    public static void showChannelFavoritesNotesDialog(final Activity host) {
+        if (host == null || host.isFinishing() || host.isDestroyed()) return;
+        YouTubeUnpluggedWaveVHelpers.init(host);
+        final Map<String, String> notes = YouTubeUnpluggedWaveVHelpers.getChannelNotes();
+        final String[] keys = notes.keySet().toArray(new String[0]);
+        final String[] items = new String[keys.length];
+        for (int i = 0; i < keys.length; i++) {
+            items[i] = keys[i] + " — " + notes.get(keys[i]);
+        }
+        AlertDialog.Builder b = new AlertDialog.Builder(host)
+                .setTitle(t("Channel Favorites & Notes (" + keys.length + ")", "Kênh yêu thích & Ghi chú (" + keys.length + ")"))
+                .setPositiveButton(t("Add Note", "Thêm mới"), (d, w) -> showAddChannelNoteDialog(host))
+                .setNeutralButton(t("Export / Import", "Xuất / Nhập"), (d, w) -> showChannelNotesJsonDialog(host))
+                .setNegativeButton(t("Close", "Đóng"), null);
+        if (items.length == 0) {
+            b.setMessage(t("No local channel notes saved yet. Tap 'Add Note' to store favorite channel numbers or show times.",
+                    "Chưa có ghi chú kênh nào. Nhấn 'Thêm mới' để lưu kênh yêu thích hoặc lịch phát sóng."));
+        } else {
+            b.setItems(items, (d, which) -> {
+                final String targetChannel = keys[which];
+                new AlertDialog.Builder(host)
+                        .setTitle(targetChannel)
+                        .setMessage(notes.get(targetChannel))
+                        .setPositiveButton(t("Remove", "Xóa"), (dd, ww) -> {
+                            YouTubeUnpluggedWaveVHelpers.removeChannelNote(targetChannel);
+                            showChannelFavoritesNotesDialog(host);
+                        })
+                        .setNegativeButton(t("Back", "Quay lại"), (dd, ww) -> showChannelFavoritesNotesDialog(host))
+                        .show();
+            });
+        }
+        b.show();
+    }
+
+    private static void showAddChannelNoteDialog(final Activity host) {
+        LinearLayout box = new LinearLayout(host);
+        box.setOrientation(LinearLayout.VERTICAL);
+        box.setPadding(36, 18, 36, 12);
+        final EditText chInput = new EditText(host);
+        chInput.setHint(t("Channel (e.g. ESPN, NBC 4)", "Tên kênh (VD: ESPN, VTV3)"));
+        final EditText noteInput = new EditText(host);
+        noteInput.setHint(t("Schedule or note", "Lịch chiếu hoặc ghi chú"));
+        box.addView(chInput);
+        box.addView(noteInput);
+        new AlertDialog.Builder(host)
+                .setTitle(t("Add Favorite Channel Note", "Thêm ghi chú kênh yêu thích"))
+                .setView(box)
+                .setPositiveButton(t("Save", "Lưu"), (d, w) -> {
+                    boolean ok = YouTubeUnpluggedWaveVHelpers.addChannelNote(
+                            chInput.getText().toString(), noteInput.getText().toString());
+                    Toast.makeText(host, ok
+                            ? t("Channel note saved locally", "Đã lưu ghi chú kênh cục bộ")
+                            : t("Could not save note (check input or enable feature)", "Không thể lưu (kiểm tra nội dung hoặc bật tính năng)"),
+                            Toast.LENGTH_SHORT).show();
+                    showChannelFavoritesNotesDialog(host);
+                })
+                .setNegativeButton(t("Cancel", "Hủy"), null)
+                .show();
+    }
+
+    private static void showChannelNotesJsonDialog(final Activity host) {
+        final String exported = YouTubeUnpluggedWaveVHelpers.exportNotesJson();
+        final EditText jsonInput = new EditText(host);
+        jsonInput.setText(exported);
+        new AlertDialog.Builder(host)
+                .setTitle(t("Channel Notes JSON", "JSON Kênh yêu thích"))
+                .setView(jsonInput)
+                .setPositiveButton(t("Import", "Nhập JSON"), (d, w) -> {
+                    boolean ok = YouTubeUnpluggedWaveVHelpers.importNotesJson(jsonInput.getText().toString());
+                    Toast.makeText(host, ok
+                            ? t("Channel notes imported", "Đã nhập ghi chú kênh")
+                            : t("Invalid JSON schema", "Định dạng JSON không hợp lệ"), Toast.LENGTH_SHORT).show();
+                    showChannelFavoritesNotesDialog(host);
+                })
+                .setNeutralButton(t("Copy", "Sao chép"), (d, w) -> {
+                    try {
+                        ClipboardManager cm = (ClipboardManager) host.getSystemService(Context.CLIPBOARD_SERVICE);
+                        if (cm != null) {
+                            cm.setPrimaryClip(ClipData.newPlainText("zaxor_ytu_channel_notes", exported));
+                            Toast.makeText(host, t("Copied JSON", "Đã sao chép JSON"), Toast.LENGTH_SHORT).show();
+                        }
+                    } catch (Throwable ignored) {}
+                })
+                .setNegativeButton(t("Close", "Đóng"), null)
+                .show();
+    }
+
     public static String exportJson() {
         try {
             JSONObject root = new JSONObject();
@@ -326,7 +510,7 @@ public final class YouTubeUnpluggedCore {
         } catch (Throwable e) { return false; }
     }
 
-    private static void hit(String id) { HITS.computeIfAbsent(id, k -> new AtomicInteger(0)).incrementAndGet(); }
+    static void hit(String id) { HITS.computeIfAbsent(id, k -> new AtomicInteger(0)).incrementAndGet(); }
     public static String formatHits() {
         if (HITS.isEmpty()) return t("No YouTube TV hooks fired yet.", "Chưa ghi nhận lượt hook YouTube TV nào.");
         StringBuilder sb = new StringBuilder();
