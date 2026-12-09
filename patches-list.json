@@ -1,6 +1,6 @@
 {
   "NOTE": "Do NOT manually edit this file. This file is automatically updated when semantic release (release.yml) runs. Manually editing this file can break your releases and break third party tools that use this file.",
-  "version": "1.83.0",
+  "version": "1.84.0",
   "patches": [
     {
       "name": "1-tap driving profiles",
@@ -69935,7 +69935,10 @@
             "Film Charcoal": "charcoal",
             "Pastel Mint": "mint",
             "Pastel Sky": "sky",
-            "Locket Gold": "gold"
+            "Locket Gold": "gold",
+            "Cherry Cream": "cherry",
+            "Holo Prism": "holo",
+            "Peach Sorbet": "peach"
           }
         }
       ]
@@ -114391,6 +114394,10 @@
             "Y2K Chrome": "y2k_chrome",
             "Starry Night": "starry_night",
             "Floral Rose": "floral_rose",
+            "Cherry Cream": "cherry",
+            "Holo Prism": "holo",
+            "Peach Sorbet": "peach",
+            "Sky Cloud": "blue_cloud",
             "Daily Auto-Rotate": "daily_rotate"
           }
         }

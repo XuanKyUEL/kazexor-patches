@@ -1,3 +1,17 @@
+## [1.84.0](https://github.com/k4z3x0r/kazexor-patches/compare/v1.83.0...v1.84.0) (2026-12-09)
+
+### ✨ New Features
+
+* **locket:** port cherry, holo, peach, and sky cloud frames from VPS TEST into Photobooth and VIP Widget ([433648c](https://github.com/k4z3x0r/kazexor-patches/commit/433648c1200a1785e23f2835f1d09757b198ef74))
+
+### 🔧 Improvements
+
+* **locket:** coalesce Photobooth preview renders on single executor and enable widget gradient dithering ([157eb94](https://github.com/k4z3x0r/kazexor-patches/commit/157eb94e697faefbb1315c9b6d2badb1f6865f83))
+
+### 🐛 Bug Fixes
+
+* **locket:** update cached streak on self-post and guard syncFromOwnMoments fallback ([fcc5435](https://github.com/k4z3x0r/kazexor-patches/commit/fcc5435752d77fc4563ce6becb578d4f93734f2c))
+
 ## [1.83.0](https://github.com/k4z3x0r/kazexor-patches/compare/v1.82.1...v1.83.0) (2026-12-09)
 
 ### ✨ New Features
