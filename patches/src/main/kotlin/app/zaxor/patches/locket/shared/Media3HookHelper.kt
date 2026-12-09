@@ -765,7 +765,8 @@ private fun hookVideoTransformerH264Output(cropMethod: MutableMethod) {
     }
     cropMethod.addInstructions(
         buildIndex,
-        "invoke-static {${cropMethod.smaliRegisterName(builderRegister)}}, " +
+        "invoke-static/range {${cropMethod.smaliRegisterName(builderRegister)} .. " +
+            "${cropMethod.smaliRegisterName(builderRegister)}}, " +
             "$LOCKET_VIDEO_HELPER_CLASS->forceH264OutputMimeType($OBJECT_TYPE)V",
     )
 }

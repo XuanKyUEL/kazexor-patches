@@ -62,6 +62,16 @@ class LocketWave13FeaturesTest {
     }
 
     @Test
+    fun `Locket upload MIME hook supports builder registers above the invoke 35c limit`() {
+        val root = locateRepoRoot()
+        val source = File(root, "patches/src/main/kotlin/app/zaxor/patches/locket/shared/Media3HookHelper.kt").readText()
+        val hook = source.substringAfter("private fun hookVideoTransformerH264Output")
+            .substringBefore("private fun hookMedia3DefaultEncoderFactory")
+        assertTrue(hook.contains("invoke-static/range"), "The MIME hook must accept high builder register indexes")
+        assertTrue(hook.contains("forceH264OutputMimeType"), "The builder must be configured before build()")
+    }
+
+    @Test
     fun `Wave5 CommandChannel and Wave11 SpoofMusicCaption wire live music sync`() {
         val root = locateRepoRoot()
         val w5 = File(root, "patches/src/main/kotlin/app/zaxor/patches/locket/shared/hermes/Wave5Stage1Rewriter.kt").readText()
