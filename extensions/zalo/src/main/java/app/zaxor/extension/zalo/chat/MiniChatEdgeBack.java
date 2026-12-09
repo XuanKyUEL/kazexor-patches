@@ -5,6 +5,7 @@ import android.os.Build;
 import android.os.Handler;
 import android.os.Looper;
 import android.os.SystemClock;
+import android.provider.Settings;
 import android.view.InputDevice;
 import android.view.KeyCharacterMap;
 import android.view.KeyEvent;
@@ -33,7 +34,11 @@ import app.zaxor.extension.zalo.buglog.ZaxorLog;
  * itself: it closes the keyboard if the keyboard was open, otherwise it sends {@code KEYCODE_BACK}
  * to the window. When the system took the swipe over (the window got {@code ACTION_CANCEL}) but
  * its back event comes later than that, the late one is dropped so the chat does not go back twice.
- * Without a gesture area (button navigation) nothing changes.
+ * Without gesture navigation (no gesture area, and the settings do not say gestures) nothing
+ * changes.
+ *
+ * <p>Some systems report no gesture area to overlay windows even with gesture navigation; then a
+ * {@value #FALLBACK_EDGE_DP} dp edge is used when the navigation settings say gestures.
  */
 final class MiniChatEdgeBack {
     private static final String TAG = "ChatHeadAction";
@@ -45,9 +50,16 @@ final class MiniChatEdgeBack {
     /** How long a late system back is dropped after this sent one. */
     static final long LATE_BACK_DROP_MS = 1500;
     /** Inward travel that makes a swipe the window saw to its end a back swipe. */
-    static final float BACK_SWIPE_DP = 40.0f;
-    /** Inward travel a swipe needs before the system took it over. */
-    static final float TAKEN_OVER_SWIPE_DP = 12.0f;
+    static final float BACK_SWIPE_DP = 32.0f;
+    /**
+     * Inward travel a swipe needs before the system took it over. The system takes a swipe over
+     * about a touch slop in, so the window sees only a few dp of it.
+     */
+    static final float TAKEN_OVER_SWIPE_DP = 2.0f;
+    /** Edge width used when gesture navigation is on but the window gets no gesture area. */
+    static final float FALLBACK_EDGE_DP = 24.0f;
+    /** Touches this close to a side edge of the open chat are logged, to see what the window gets. */
+    private static final float LOGGED_EDGE_DP = 48.0f;
 
     /** Width of the left and right gesture areas and height of the bottom one, in pixels. */
     interface GestureArea {
@@ -74,7 +86,7 @@ final class MiniChatEdgeBack {
     private static boolean sending;
     private static boolean dropLateBack;
     private static long dropLateBackUntil;
-    private static boolean loggedNoGestureArea;
+    private static String areaSource = "";
 
     private static Runnable pending;
 
@@ -127,24 +139,36 @@ final class MiniChatEdgeBack {
     private static void startSwipe(View window, MotionEvent event) {
         swipeEdge = 0;
         if (!isOpenChat(window)) return;
+        float x = event.getX();
+        float y = event.getY();
+        float density = window.getResources().getDisplayMetrics().density;
+        float logged = LOGGED_EDGE_DP * density;
+        boolean nearEdge = x <= logged || x >= window.getWidth() - logged;
+        areaSource = "given";
         int[] area = gestureArea.of(window);
         if (area == null || (area[0] <= 0 && area[1] <= 0)) {
-            if (!loggedNoGestureArea) {
-                loggedNoGestureArea = true;
-                log("Mini Chat edge swipe: no gesture area reported (button navigation?)");
+            if (nearEdge) {
+                log("Mini Chat edge swipe: touch at " + Math.round(x) + "," + Math.round(y)
+                    + " but no gesture area (" + areaSource + "), ignored");
             }
             return;
         }
-        float x = event.getX();
-        float y = event.getY();
-        if (y >= window.getHeight() - area[2]) return;
+        String where = Math.round(x) + "," + Math.round(y) + " in " + window.getWidth() + "x"
+            + window.getHeight() + ", gesture area " + area[0] + "/" + area[1] + "/" + area[2]
+            + " px (" + areaSource + ")";
+        if (y >= window.getHeight() - area[2]) {
+            if (nearEdge) log("Mini Chat edge swipe: touch at " + where + " is in the bottom area, ignored");
+            return;
+        }
         if (area[0] > 0 && x <= area[0]) {
             swipeEdge = LEFT;
         } else if (area[1] > 0 && x >= window.getWidth() - area[1]) {
             swipeEdge = RIGHT;
         } else {
+            if (nearEdge) log("Mini Chat edge swipe: touch at " + where + " is outside the edge, ignored");
             return;
         }
+        log("Mini Chat edge swipe: started at " + where);
         swipeWindow = new WeakReference<>(window);
         downX = x;
         downY = y;
@@ -164,7 +188,14 @@ final class MiniChatEdgeBack {
         if (window != swipeWindow.get()) return;
         float density = window.getResources().getDisplayMetrics().density;
         float needed = (takenOver ? TAKEN_OVER_SWIPE_DP : BACK_SWIPE_DP) * density;
-        if (inward < needed || inward <= sideways) return;
+        String travel = (takenOver ? "taken over by the system" : "ended") + " after "
+            + Math.round(inward / density) + " dp inward, " + Math.round(sideways / density) + " dp sideways, "
+            + (SystemClock.uptimeMillis() - swipeStartedAt) + " ms";
+        if (inward < needed || inward <= sideways) {
+            log("Mini Chat edge swipe: " + travel + ", not a back swipe");
+            return;
+        }
+        log("Mini Chat edge swipe: " + travel + ", waiting for the system's back");
         final long startedAt = swipeStartedAt;
         final boolean keyboard = keyboardAtStart;
         final WeakReference<View> ref = new WeakReference<>(window);
@@ -178,7 +209,10 @@ final class MiniChatEdgeBack {
 
     private static void backIfMissing(View window, long startedAt, boolean keyboard, boolean takenOver) {
         try {
-            if (window == null || !isOpenChat(window)) return;
+            if (window == null || !isOpenChat(window)) {
+                log("Mini Chat edge swipe: the chat closed by itself");
+                return;
+            }
             if (lastSystemBackAt >= startedAt) {
                 log("Mini Chat edge swipe: the system's back arrived");
                 return;
@@ -236,12 +270,50 @@ final class MiniChatEdgeBack {
     }
 
     private static int[] systemGestureArea(View window) {
-        if (Build.VERSION.SDK_INT < 30) return null;
+        if (Build.VERSION.SDK_INT < 30) {
+            areaSource = "Android " + Build.VERSION.SDK_INT;
+            return null;
+        }
         WindowInsets insets = window.getRootWindowInsets();
-        if (insets == null) return null;
-        Insets sides = insets.getInsets(WindowInsets.Type.systemGestures());
-        Insets bottom = insets.getInsets(WindowInsets.Type.mandatorySystemGestures());
-        return new int[] { sides.left, sides.right, Math.max(sides.bottom, bottom.bottom) };
+        int left = 0;
+        int right = 0;
+        int bottom = 0;
+        if (insets != null) {
+            Insets sides = insets.getInsets(WindowInsets.Type.systemGestures());
+            Insets mandatory = insets.getInsets(WindowInsets.Type.mandatorySystemGestures());
+            left = sides.left;
+            right = sides.right;
+            bottom = Math.max(sides.bottom, mandatory.bottom);
+        }
+        if (left > 0 || right > 0) {
+            areaSource = "insets";
+            return new int[] { left, right, bottom };
+        }
+        String navigation = gestureNavigation(window);
+        if (navigation == null) {
+            areaSource = (insets == null ? "no insets" : "insets 0") + ", no gesture navigation in the settings";
+            return null;
+        }
+        float density = window.getResources().getDisplayMetrics().density;
+        int edge = Math.round(FALLBACK_EDGE_DP * density);
+        areaSource = (insets == null ? "no insets" : "insets 0") + ", fallback for " + navigation;
+        return new int[] { edge, edge, Math.max(bottom, edge) };
+    }
+
+    /** Which setting says gesture navigation is on, or null if none does (or none can be read). */
+    private static String gestureNavigation(View window) {
+        android.content.ContentResolver resolver = window.getContext().getContentResolver();
+        try {
+            if (Settings.Secure.getInt(resolver, "navigation_mode", -1) == 2) return "navigation_mode 2";
+        } catch (Throwable ignored) {
+            // Not readable here.
+        }
+        try {
+            if (Settings.Global.getInt(resolver, "force_fsg_nav_bar", 0) == 1) return "force_fsg_nav_bar 1";
+        } catch (Throwable ignored) {
+            // Not readable here.
+        }
+        return null;
     }
 
     private static void log(String message) {
@@ -262,7 +334,7 @@ final class MiniChatEdgeBack {
         lastSystemBackAt = -1;
         sending = false;
         dropLateBack = false;
-        loggedNoGestureArea = false;
+        areaSource = "";
         gestureArea = SYSTEM_GESTURE_AREA;
     }
 }
