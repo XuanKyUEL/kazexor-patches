@@ -146,39 +146,37 @@ private fun windowCallOf(instruction: Instruction): WindowCall? {
 /**
  * Hooks the start of `HostFrameLayout.dispatchTouchEvent` and `dispatchKeyEvent` so the open Mini
  * Chat can be closed by an edge swipe where the launcher keeps the back gesture (HyperOS home
- * screen). The key hook can drop an event: a late system back after the extension already sent
- * one. A method that is missing or has no free register is left alone. Returns the hooked methods.
+ * screen). Either hook can take an event from Zalo: the touch hook keeps an edge swipe it took
+ * from the chat (after sending Zalo a cancel), the key hook drops a late system back after the
+ * extension already sent one. A method that is missing or has no free register is left alone.
+ * Returns the hooked methods.
  */
 internal fun hookMiniChatHostInput(hostMethods: Iterable<MutableMethod>): List<MutableMethod> {
     val hooked = mutableListOf<MutableMethod>()
-    fun dispatcher(name: String, eventType: String) = hostMethods.firstOrNull { m ->
-        m.name == name && m.returnType == "Z" && m.parameterTypes.map(CharSequence::toString) == listOf(eventType) &&
-            m.implementation != null && !AccessFlags.STATIC.isSet(m.accessFlags)
-    }
-    dispatcher("dispatchTouchEvent", "Landroid/view/MotionEvent;")?.let { m ->
-        m.addInstruction(
-            0,
-            "invoke-static/range {p0 .. p1}, $CHAT_HEAD_ACTION->onHostTouchEvent(Landroid/view/View;Landroid/view/MotionEvent;)V",
-        )
-        hooked.add(m)
-    }
-    dispatcher("dispatchKeyEvent", "Landroid/view/KeyEvent;")?.let { m ->
+    // The hook returns true to take the event from Zalo: the method then returns true at once.
+    fun hook(name: String, eventType: String, hookName: String) {
+        val m = hostMethods.firstOrNull { m ->
+            m.name == name && m.returnType == "Z" && m.parameterTypes.map(CharSequence::toString) == listOf(eventType) &&
+                m.implementation != null && !AccessFlags.STATIC.isSet(m.accessFlags)
+        } ?: return
         val impl = m.implementation!!
         // p0 (this) and p1 (event) are the last two registers; v0 must be a free local.
-        if (impl.registerCount < 3) return@let
+        if (impl.registerCount < 3) return
         m.addInstructionsWithLabels(
             0,
             """
-                invoke-static/range {p0 .. p1}, $CHAT_HEAD_ACTION->onHostKeyEvent(Landroid/view/View;Landroid/view/KeyEvent;)Z
+                invoke-static/range {p0 .. p1}, $CHAT_HEAD_ACTION->$hookName(Landroid/view/View;$eventType)Z
                 move-result v0
-                if-eqz v0, :zaxor_host_key_continue
+                if-eqz v0, :zaxor_host_input_continue
                 const/4 v0, 0x1
                 return v0
             """.trimIndent(),
-            ExternalLabel("zaxor_host_key_continue", impl.instructions.first()),
+            ExternalLabel("zaxor_host_input_continue", impl.instructions.first()),
         )
         hooked.add(m)
     }
+    hook("dispatchTouchEvent", "Landroid/view/MotionEvent;", "onHostTouchEvent")
+    hook("dispatchKeyEvent", "Landroid/view/KeyEvent;", "onHostKeyEvent")
     return hooked
 }
 

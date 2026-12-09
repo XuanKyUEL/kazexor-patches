@@ -40,6 +40,11 @@ import app.zaxor.extension.zalo.buglog.ZaxorLog;
  * none came. After it delivered one, a late system back reaching the window is dropped so the chat
  * does not go back twice.
  *
+ * <p>Like the system, it takes a back swipe from the chat once the swipe has gone a little way
+ * inward ({@value #TAKE_SLOP_FRACTION} of a touch slop, before Zalo's own swipes start): Zalo gets
+ * {@code ACTION_CANCEL} and none of the rest, so the swipe does not also drag a message (swipe to
+ * reply) or scroll. Taps and vertical drags at the edge stay Zalo's.
+ *
  * <p>While a swipe the window gets goes on, {@link MiniChatEdgeBackIndicator} shows a back badge at
  * the edge, as the system does where it handles the swipe, and the phone ticks when the swipe
  * crosses the point where it goes back (and again if it comes back under it).
@@ -63,6 +68,8 @@ final class MiniChatEdgeBack {
      * about a touch slop in, so the window sees only a few dp of it.
      */
     static final float TAKEN_OVER_SWIPE_DP = 2.0f;
+    /** Part of a touch slop a swipe goes inward before it is taken from Zalo, as the system does. */
+    static final float TAKE_SLOP_FRACTION = 0.75f;
     /** Edge width used when gesture navigation is on but the window gets no gesture area. */
     static final float FALLBACK_EDGE_DP = 24.0f;
     /** Touches this close to a side edge of the open chat are logged, to see what the window gets. */
@@ -89,6 +96,10 @@ final class MiniChatEdgeBack {
     private static long swipeStartedAt;
     private static boolean keyboardAtStart;
     private static boolean armed;
+    /** This gesture was taken from Zalo: keep the rest of it, up to its UP or CANCEL. */
+    private static boolean holding;
+    /** Zalo is being sent the cancel for a gesture taken from it. */
+    private static boolean cancelling;
     private static MiniChatEdgeBackIndicator indicator;
 
     private static long lastSystemBackAt = -1;
@@ -101,14 +112,23 @@ final class MiniChatEdgeBack {
 
     private MiniChatEdgeBack() { }
 
-    /** Every touch Zalo's Mini Chat window gets, before Zalo handles it. */
-    static void onTouch(View window, MotionEvent event) {
-        switch (event.getActionMasked()) {
+    /**
+     * Every touch Zalo's Mini Chat window gets, before Zalo handles it. Returns true to keep it from
+     * Zalo: the rest of a gesture taken from the chat.
+     */
+    static boolean onTouch(View window, MotionEvent event) {
+        if (cancelling) return false;
+        int action = event.getActionMasked();
+        if (action == MotionEvent.ACTION_DOWN) holding = false;
+        switch (action) {
             case MotionEvent.ACTION_DOWN:
                 startSwipe(window, event);
                 break;
             case MotionEvent.ACTION_MOVE:
-                if (swipeEdge != 0) track(window, event);
+                if (swipeEdge != 0) {
+                    track(window, event);
+                    takeFromZaloIfBackSwipe(window, event);
+                }
                 break;
             case MotionEvent.ACTION_POINTER_DOWN:
                 swipeEdge = 0;
@@ -125,6 +145,26 @@ final class MiniChatEdgeBack {
                 break;
             default:
                 break;
+        }
+        boolean keep = holding;
+        if (action == MotionEvent.ACTION_UP || action == MotionEvent.ACTION_CANCEL) holding = false;
+        return keep;
+    }
+
+    /** Once the swipe has gone a little way inward, cancels it for Zalo and keeps the rest. */
+    private static void takeFromZaloIfBackSwipe(View window, MotionEvent event) {
+        if (holding || window != swipeWindow.get()) return;
+        float take = TAKE_SLOP_FRACTION * ViewConfiguration.get(window.getContext()).getScaledTouchSlop();
+        if (inward < take || inward <= sideways) return;
+        holding = true;
+        MotionEvent cancel = MotionEvent.obtain(event);
+        cancel.setAction(MotionEvent.ACTION_CANCEL);
+        cancelling = true;
+        try {
+            window.dispatchTouchEvent(cancel);
+        } finally {
+            cancelling = false;
+            cancel.recycle();
         }
     }
 
@@ -240,7 +280,8 @@ final class MiniChatEdgeBack {
         }
         float density = window.getResources().getDisplayMetrics().density;
         float needed = (takenOver ? TAKEN_OVER_SWIPE_DP : BACK_SWIPE_DP) * density;
-        String travel = (takenOver ? "taken over by the system" : "ended") + " after "
+        String travel = (takenOver ? "taken over by the system" : "ended")
+            + (holding ? " (kept from Zalo)" : "") + " after "
             + Math.round(inward / density) + " dp inward, " + Math.round(sideways / density) + " dp sideways, "
             + (SystemClock.uptimeMillis() - swipeStartedAt) + " ms";
         if (inward < needed || inward <= sideways) {
@@ -405,6 +446,8 @@ final class MiniChatEdgeBack {
         pending = null;
         removeIndicator();
         armed = false;
+        holding = false;
+        cancelling = false;
         swipeEdge = 0;
         swipeWindow = new WeakReference<>(null);
         lastSystemBackAt = -1;

@@ -379,14 +379,18 @@ public final class ChatHeadAction {
         return views;
     }
 
-    /** Hook at the start of {@code HostFrameLayout.dispatchTouchEvent}: Mini Chat edge-swipe back. */
-    public static void onHostTouchEvent(View host, android.view.MotionEvent event) {
-        if (host == null || event == null) return;
+    /**
+     * Hook at the start of {@code HostFrameLayout.dispatchTouchEvent}: Mini Chat edge-swipe back.
+     * Returns true to keep the event from Zalo: the rest of an edge swipe taken from the chat.
+     */
+    public static boolean onHostTouchEvent(View host, android.view.MotionEvent event) {
+        if (host == null || event == null) return false;
         try {
-            MiniChatEdgeBack.onTouch(host, event);
+            return MiniChatEdgeBack.onTouch(host, event);
         } catch (Throwable error) {
             ZaxorLog.swallowedOnce(Patch.CHAT_HEADS_INSTEAD_OF_ANDROID_BUBBLES, TAG,
                 "Mini Chat edge swipe tracking failed", error);
+            return false;
         }
     }
 
