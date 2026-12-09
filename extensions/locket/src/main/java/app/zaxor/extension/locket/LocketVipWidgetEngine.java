@@ -57,6 +57,10 @@ public final class LocketVipWidgetEngine {
     public static final String FRAME_Y2K_CHROME = "y2k_chrome";
     public static final String FRAME_STARRY_NIGHT = "starry_night";
     public static final String FRAME_FLORAL_ROSE = "floral_rose";
+    public static final String FRAME_CHERRY = "cherry";
+    public static final String FRAME_HOLO = "holo";
+    public static final String FRAME_PEACH = "peach";
+    public static final String FRAME_BLUE_CLOUD = "blue_cloud";
     public static final String FRAME_DAILY_ROTATE = "daily_rotate";
 
     private static final String[] DAILY_FRAME_POOL = {
@@ -69,6 +73,10 @@ public final class LocketVipWidgetEngine {
             FRAME_Y2K_CHROME,
             FRAME_STARRY_NIGHT,
             FRAME_FLORAL_ROSE,
+            FRAME_CHERRY,
+            FRAME_HOLO,
+            FRAME_PEACH,
+            FRAME_BLUE_CLOUD,
     };
 
     private static final String PREF_SLIDESHOW_IDX = "lp_vip_widget_slide_idx";
@@ -517,6 +525,22 @@ public final class LocketVipWidgetEngine {
             glow.setShader(new LinearGradient(0, 0, size, size,
                     new int[]{0xFFFF758F, 0xFFFFB3C1, 0xFFFFCCD5, 0xFFE63946},
                     new float[]{0f, 0.35f, 0.7f, 1f}, Shader.TileMode.CLAMP));
+        } else if (FRAME_CHERRY.equals(effectiveStyle)) {
+            glow.setShader(new LinearGradient(0, 0, size, size,
+                    new int[]{0xFFFFF7EC, 0xFFFFD9C8, 0xFFE62246, 0xFF960C27},
+                    new float[]{0f, 0.35f, 0.75f, 1f}, Shader.TileMode.CLAMP));
+        } else if (FRAME_HOLO.equals(effectiveStyle)) {
+            glow.setShader(new LinearGradient(0, 0, size, size,
+                    new int[]{0xFFFFE67A, 0xFFFFB3D9, 0xFF9BE7FF, 0xFFC8B6FF, 0xFFFF9AD5},
+                    new float[]{0f, 0.25f, 0.5f, 0.75f, 1f}, Shader.TileMode.CLAMP));
+        } else if (FRAME_PEACH.equals(effectiveStyle)) {
+            glow.setShader(new LinearGradient(0, 0, size, size,
+                    new int[]{0xFFFFE6C2, 0xFFFFAE70, 0xFFF27C49},
+                    new float[]{0f, 0.5f, 1f}, Shader.TileMode.CLAMP));
+        } else if (FRAME_BLUE_CLOUD.equals(effectiveStyle)) {
+            glow.setShader(new LinearGradient(0, 0, size, size,
+                    new int[]{0xFFD7F0FF, 0xFF87C9F7, 0xFF60AEEB},
+                    new float[]{0f, 0.5f, 1f}, Shader.TileMode.CLAMP));
         } else {
             // Gold / Custom Accent Glow
             int accent = LocketAccentColorEngine.getActiveAccentArgb();

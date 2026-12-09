@@ -41,6 +41,9 @@ public final class LocketBurstPhotoboothEngine {
     public static final String THEME_MINT = LocketPhotoboothDialog.THEME_MINT;
     public static final String THEME_SKY = LocketPhotoboothDialog.THEME_SKY;
     public static final String THEME_GOLD = LocketPhotoboothDialog.THEME_GOLD;
+    public static final String THEME_CHERRY = LocketPhotoboothDialog.THEME_CHERRY;
+    public static final String THEME_HOLO = LocketPhotoboothDialog.THEME_HOLO;
+    public static final String THEME_PEACH = LocketPhotoboothDialog.THEME_PEACH;
 
     static final long BUFFER_TTL_MS = 90_000L;
     private static final int LIVE_EXPORT_SIZE_PX = 2160;
@@ -267,7 +270,8 @@ public final class LocketBurstPhotoboothEngine {
     public static String normalizeTheme(String raw) {
         if (THEME_BLACK.equals(raw) || THEME_CREAM.equals(raw) || THEME_PINK.equals(raw)
                 || THEME_LAVENDER.equals(raw) || THEME_CHARCOAL.equals(raw)
-                || THEME_MINT.equals(raw) || THEME_SKY.equals(raw) || THEME_GOLD.equals(raw)) {
+                || THEME_MINT.equals(raw) || THEME_SKY.equals(raw) || THEME_GOLD.equals(raw)
+                || THEME_CHERRY.equals(raw) || THEME_HOLO.equals(raw) || THEME_PEACH.equals(raw)) {
             return raw;
         }
         return THEME_WHITE;
