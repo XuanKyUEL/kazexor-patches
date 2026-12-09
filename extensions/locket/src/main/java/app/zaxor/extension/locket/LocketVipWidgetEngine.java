@@ -51,6 +51,17 @@ public final class LocketVipWidgetEngine {
     public static final String FRAME_GOLD_GLOW = "gold_glow";
     public static final String FRAME_NEON_CYBER = "neon_cyber";
     public static final String FRAME_POLAROID = "polaroid";
+    public static final String FRAME_PASTEL_SAKURA = "pastel_sakura";
+    public static final String FRAME_RETRO_VHS = "retro_vhs";
+    public static final String FRAME_DAILY_ROTATE = "daily_rotate";
+
+    private static final String[] DAILY_FRAME_POOL = {
+            FRAME_GOLD_GLOW,
+            FRAME_NEON_CYBER,
+            FRAME_POLAROID,
+            FRAME_PASTEL_SAKURA,
+            FRAME_RETRO_VHS,
+    };
 
     private static final String PREF_SLIDESHOW_IDX = "lp_vip_widget_slide_idx";
     // 384x384 ARGB_8888 = 576 KB (strictly under Android's 1 MB Binder RemoteViews transaction limit).
@@ -399,6 +410,20 @@ public final class LocketVipWidgetEngine {
         }
     }
 
+    /** Deterministic daily frame rotation using calendar year + day-of-year (zero network dependency). */
+    public static String resolveDailyFrame(int year, int dayOfYear) {
+        int seed = Math.abs(year * 366 + dayOfYear);
+        return DAILY_FRAME_POOL[seed % DAILY_FRAME_POOL.length];
+    }
+
+    public static String resolveEffectiveFrame(String frameStyle) {
+        if (!FRAME_DAILY_ROTATE.equals(frameStyle)) {
+            return frameStyle;
+        }
+        java.util.Calendar cal = java.util.Calendar.getInstance();
+        return resolveDailyFrame(cal.get(java.util.Calendar.YEAR), cal.get(java.util.Calendar.DAY_OF_YEAR));
+    }
+
     /** Paints the requested rounded-corner decorative frame onto a square bitmap. */
     public static Bitmap applyWidgetFrame(Bitmap src, String frameStyle) {
         if (src == null || src.isRecycled()) {
@@ -408,14 +433,15 @@ public final class LocketVipWidgetEngine {
         if (size <= 0) {
             return src;
         }
-        if (frameStyle == null || frameStyle.isEmpty() || FRAME_NONE.equals(frameStyle)) {
+        String effectiveStyle = resolveEffectiveFrame(frameStyle);
+        if (effectiveStyle == null || effectiveStyle.isEmpty() || FRAME_NONE.equals(effectiveStyle)) {
             return src;
         }
         Bitmap out = Bitmap.createBitmap(size, size, Bitmap.Config.ARGB_8888);
         Canvas c = new Canvas(out);
         Paint imgPaint = new Paint(Paint.ANTI_ALIAS_FLAG | Paint.FILTER_BITMAP_FLAG);
 
-        if (FRAME_POLAROID.equals(frameStyle)) {
+        if (FRAME_POLAROID.equals(effectiveStyle)) {
             c.drawColor(0xFFFAF9F6);
             float side = size * 0.065f;
             float top = size * 0.065f;
@@ -436,6 +462,7 @@ public final class LocketVipWidgetEngine {
             lbl.setTextAlign(Paint.Align.CENTER);
             lbl.setLetterSpacing(0.10f);
             c.drawText("★  VIP  •  LOCKET", size * 0.5f, size - bottom * 0.38f, lbl);
+            drawStreakPillIfActive(c, size);
             return out;
         }
 
@@ -454,9 +481,17 @@ public final class LocketVipWidgetEngine {
         Paint glow = new Paint(Paint.ANTI_ALIAS_FLAG);
         glow.setStyle(Paint.Style.STROKE);
         glow.setStrokeWidth(stroke);
-        if (FRAME_NEON_CYBER.equals(frameStyle)) {
+        if (FRAME_NEON_CYBER.equals(effectiveStyle)) {
             glow.setShader(new LinearGradient(0, 0, size, size,
                     new int[]{0xFF00F5FF, 0xFFB829FF, 0xFFFF2E93},
+                    new float[]{0f, 0.5f, 1f}, Shader.TileMode.CLAMP));
+        } else if (FRAME_PASTEL_SAKURA.equals(effectiveStyle)) {
+            glow.setShader(new LinearGradient(0, 0, size, size,
+                    new int[]{0xFFFFB7D5, 0xFFFFE0EC, 0xFFD9B8FF, 0xFFFF9EC7},
+                    new float[]{0f, 0.35f, 0.7f, 1f}, Shader.TileMode.CLAMP));
+        } else if (FRAME_RETRO_VHS.equals(effectiveStyle)) {
+            glow.setShader(new LinearGradient(0, 0, size, size,
+                    new int[]{0xFF23252C, 0xFF3E4250, 0xFF1A1C22},
                     new float[]{0f, 0.5f, 1f}, Shader.TileMode.CLAMP));
         } else {
             // Gold / Custom Accent Glow
@@ -469,7 +504,58 @@ public final class LocketVipWidgetEngine {
         }
         c.drawRoundRect(new RectF(inset, inset, size - inset, size - inset),
                 Math.max(4f, cornerR - inset * 0.5f), Math.max(4f, cornerR - inset * 0.5f), glow);
+        if (FRAME_RETRO_VHS.equals(effectiveStyle)) {
+            Paint recDot = new Paint(Paint.ANTI_ALIAS_FLAG);
+            recDot.setColor(0xFFFF3B30);
+            float dotR = Math.max(4f, size * 0.018f);
+            float pillX = size * 0.12f;
+            float pillY = size * 0.12f;
+            c.drawCircle(pillX, pillY, dotR, recDot);
+
+            Paint recTxt = new Paint(Paint.ANTI_ALIAS_FLAG);
+            recTxt.setColor(0xFFF2F2F7);
+            recTxt.setTypeface(Typeface.create(Typeface.MONOSPACE, Typeface.BOLD));
+            recTxt.setTextSize(Math.max(12f, size * 0.036f));
+            c.drawText("REC • VIP", pillX + dotR * 1.8f, pillY + dotR * 0.85f, recTxt);
+        }
+        drawStreakPillIfActive(c, size);
         return out;
+    }
+
+    static int readCachedStreakDays() {
+        try {
+            if (LocketPatchesSettings.getOptionBoolean(LocketPatchOption.WIDGET_HIDE_BADGES)) {
+                return 0;
+            }
+            return Math.max(0, Integer.parseInt(LocketPatchesSettings.getExtraString("lp_streak_guard_last_streak", "0")));
+        } catch (Throwable ignored) {
+            return 0;
+        }
+    }
+
+    private static void drawStreakPillIfActive(Canvas c, int size) {
+        int streakDays = readCachedStreakDays();
+        if (streakDays <= 0 || c == null || size <= 0) {
+            return;
+        }
+        String label = "\uD83D\uDD25 " + streakDays;
+        Paint txt = new Paint(Paint.ANTI_ALIAS_FLAG);
+        txt.setColor(0xFFFFFFFF);
+        txt.setTypeface(Typeface.create(Typeface.DEFAULT, Typeface.BOLD));
+        txt.setTextSize(Math.max(13f, size * 0.042f));
+        float textW = txt.measureText(label);
+        float padX = Math.max(8f, size * 0.028f);
+        float pillW = textW + padX * 2f;
+        float pillH = Math.max(20f, size * 0.072f);
+        float right = size - size * 0.07f;
+        float top = size * 0.07f;
+        RectF pill = new RectF(right - pillW, top, right, top + pillH);
+        Paint bg = new Paint(Paint.ANTI_ALIAS_FLAG);
+        bg.setColor(0xB8141218);
+        c.drawRoundRect(pill, pillH * 0.5f, pillH * 0.5f, bg);
+        Paint.FontMetrics fm = txt.getFontMetrics();
+        float textY = pill.centerY() - (fm.ascent + fm.descent) * 0.5f;
+        c.drawText(label, pill.left + padX, textY, txt);
     }
 
     private static Bitmap decodeSquareThumbnail(File file, int targetPx) {

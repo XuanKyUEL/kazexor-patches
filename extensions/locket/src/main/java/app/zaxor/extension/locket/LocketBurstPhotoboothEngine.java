@@ -23,6 +23,7 @@ public final class LocketBurstPhotoboothEngine {
 
     public static final String LAYOUT_GRID_2X2 = LocketPhotoboothDialog.LAYOUT_GRID_2X2;
     public static final String LAYOUT_SPLIT_1X2 = LocketPhotoboothDialog.LAYOUT_SPLIT_1X2;
+    public static final String LAYOUT_STRIP_3 = LocketPhotoboothDialog.LAYOUT_STRIP_3;
     public static final String LAYOUT_STRIP_4 = LocketPhotoboothDialog.LAYOUT_STRIP_4;
     public static final String LAYOUT_POLAROID_DUO = LocketPhotoboothDialog.LAYOUT_POLAROID_DUO;
 
@@ -34,9 +35,11 @@ public final class LocketBurstPhotoboothEngine {
     public static final String THEME_BLACK = LocketPhotoboothDialog.THEME_BLACK;
     public static final String THEME_CREAM = LocketPhotoboothDialog.THEME_CREAM;
     public static final String THEME_PINK = LocketPhotoboothDialog.THEME_PINK;
+    public static final String THEME_LAVENDER = LocketPhotoboothDialog.THEME_LAVENDER;
+    public static final String THEME_CHARCOAL = LocketPhotoboothDialog.THEME_CHARCOAL;
 
     static final long BUFFER_TTL_MS = 90_000L;
-    private static final int LIVE_EXPORT_SIZE_PX = 1440;
+    private static final int LIVE_EXPORT_SIZE_PX = 2160;
     private static final int MAX_BUFFERED_SIDE_PX = 1080;
 
     private static final Object LOCK = LocketPhotoProcessor.CAMERA_MODE_LOCK;
@@ -249,14 +252,16 @@ public final class LocketBurstPhotoboothEngine {
     // =========================================================================
 
     public static String normalizeLayout(String raw) {
-        if (LAYOUT_STRIP_4.equals(raw) || LAYOUT_POLAROID_DUO.equals(raw) || LAYOUT_SPLIT_1X2.equals(raw)) {
+        if (LAYOUT_STRIP_3.equals(raw) || LAYOUT_STRIP_4.equals(raw)
+                || LAYOUT_POLAROID_DUO.equals(raw) || LAYOUT_SPLIT_1X2.equals(raw)) {
             return raw;
         }
         return LAYOUT_GRID_2X2;
     }
 
     public static String normalizeTheme(String raw) {
-        if (THEME_BLACK.equals(raw) || THEME_CREAM.equals(raw) || THEME_PINK.equals(raw)) {
+        if (THEME_BLACK.equals(raw) || THEME_CREAM.equals(raw) || THEME_PINK.equals(raw)
+                || THEME_LAVENDER.equals(raw) || THEME_CHARCOAL.equals(raw)) {
             return raw;
         }
         return THEME_WHITE;
@@ -264,7 +269,13 @@ public final class LocketBurstPhotoboothEngine {
 
     public static int requiredShotCount(String layoutRaw) {
         String norm = normalizeLayout(layoutRaw);
-        return (LAYOUT_POLAROID_DUO.equals(norm) || LAYOUT_SPLIT_1X2.equals(norm)) ? 2 : 4;
+        if (LAYOUT_POLAROID_DUO.equals(norm) || LAYOUT_SPLIT_1X2.equals(norm)) {
+            return 2;
+        }
+        if (LAYOUT_STRIP_3.equals(norm)) {
+            return 3;
+        }
+        return 4;
     }
 
     public static String formatProgressLabel(int current, int total, boolean vietnamese) {

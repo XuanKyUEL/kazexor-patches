@@ -15,8 +15,8 @@ import app.zaxor.patches.locket.shared.PatchOptionId
 import app.zaxor.patches.locket.shared.applyPatchDefaultInMainApplication
 import app.zaxor.patches.locket.shared.markFeatureAppliedInMainApplication
 
-internal val VALID_BURST_PHOTOBOOTH_LAYOUTS = setOf("grid_2x2", "strip_4", "polaroid_duo")
-internal val VALID_BURST_PHOTOBOOTH_THEMES = setOf("white", "black", "cream", "pink")
+internal val VALID_BURST_PHOTOBOOTH_LAYOUTS = setOf("grid_2x2", "strip_3", "strip_4", "polaroid_duo")
+internal val VALID_BURST_PHOTOBOOTH_THEMES = setOf("white", "black", "cream", "pink", "lavender", "charcoal")
 
 /**
  * Enables live sequential 2-shot or 4-shot camera capture inside `LocketPhotoProcessor` via
@@ -39,6 +39,7 @@ val burstPhotoboothPatch = patch(
         default = "grid_2x2",
         values = mapOf(
             "2×2 Grid (4 shots — Default)" to "grid_2x2",
+            "3-Shot Editorial Triptych (3 shots)" to "strip_3",
             "4-Photo Film Strip (4 shots)" to "strip_4",
             "Polaroid Duo (2 shots)" to "polaroid_duo",
         ),
@@ -55,6 +56,8 @@ val burstPhotoboothPatch = patch(
             "Darkroom Black" to "black",
             "Cream Film" to "cream",
             "Pastel Pink" to "pink",
+            "Soft Lavender" to "lavender",
+            "Film Charcoal" to "charcoal",
         ),
         title = "Default Live Burst frame palette",
         description = "Border color used for auto-composed live Photobooth collages.",

@@ -77,15 +77,26 @@ public final class LocketWave12EnginesTest {
     @Test
     public void burstPhotoboothNormalizationAndProgressFormattingWork() {
         assertEquals(LocketBurstPhotoboothEngine.LAYOUT_GRID_2X2, LocketBurstPhotoboothEngine.normalizeLayout("unknown"));
+        assertEquals(LocketBurstPhotoboothEngine.LAYOUT_STRIP_3, LocketBurstPhotoboothEngine.normalizeLayout("strip_3"));
         assertEquals(LocketBurstPhotoboothEngine.LAYOUT_STRIP_4, LocketBurstPhotoboothEngine.normalizeLayout("strip_4"));
         assertEquals(LocketBurstPhotoboothEngine.LAYOUT_POLAROID_DUO, LocketBurstPhotoboothEngine.normalizeLayout("polaroid_duo"));
 
         assertEquals(4, LocketBurstPhotoboothEngine.requiredShotCount("grid_2x2"));
+        assertEquals(3, LocketBurstPhotoboothEngine.requiredShotCount("strip_3"));
         assertEquals(4, LocketBurstPhotoboothEngine.requiredShotCount("strip_4"));
         assertEquals(2, LocketBurstPhotoboothEngine.requiredShotCount("polaroid_duo"));
 
         assertEquals(LocketBurstPhotoboothEngine.THEME_WHITE, LocketBurstPhotoboothEngine.normalizeTheme("nope"));
         assertEquals(LocketBurstPhotoboothEngine.THEME_PINK, LocketBurstPhotoboothEngine.normalizeTheme("pink"));
+        assertEquals(LocketBurstPhotoboothEngine.THEME_LAVENDER, LocketBurstPhotoboothEngine.normalizeTheme("lavender"));
+        assertEquals(LocketBurstPhotoboothEngine.THEME_CHARCOAL, LocketBurstPhotoboothEngine.normalizeTheme("charcoal"));
+
+        String daily1 = LocketVipWidgetEngine.resolveDailyFrame(2026, 100);
+        String daily2 = LocketVipWidgetEngine.resolveDailyFrame(2026, 101);
+        assertEquals(daily1, LocketVipWidgetEngine.resolveDailyFrame(2026, 100));
+        assertFalse(daily1.equals(daily2));
+        assertFalse(LocketVipWidgetEngine.FRAME_DAILY_ROTATE.equals(LocketVipWidgetEngine.resolveEffectiveFrame(LocketVipWidgetEngine.FRAME_DAILY_ROTATE)));
+        assertTrue(LocketVipWidgetEngine.readCachedStreakDays() >= 0);
 
         assertTrue(LocketBurstPhotoboothEngine.formatProgressLabel(2, 4, true).contains("2/4"));
         assertTrue(LocketBurstPhotoboothEngine.formatProgressLabel(1, 2, false).contains("1/2"));
