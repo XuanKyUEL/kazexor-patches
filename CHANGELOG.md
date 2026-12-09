@@ -1,3 +1,9 @@
+## [1.81.0](https://github.com/k4z3x0r/kazexor-patches/compare/v1.80.0...v1.81.0) (2026-12-09)
+
+### ✨ New Features
+
+* **wave-w:** add Gmail X0R (20 patches), 214+ Aurora languages, and fix Locket [#32](https://github.com/k4z3x0r/kazexor-patches/issues/32) & Zalo [#27](https://github.com/k4z3x0r/kazexor-patches/issues/27) ([0a9dce1](https://github.com/k4z3x0r/kazexor-patches/commit/0a9dce1b3b2b55ce44cae51e23802d8c75a7eabd)), closes [#33](https://github.com/k4z3x0r/kazexor-patches/issues/33)
+
 ## [1.80.0](https://github.com/k4z3x0r/kazexor-patches/compare/v1.79.0...v1.80.0) (2026-12-09)
 
 ### ✨ New Features
