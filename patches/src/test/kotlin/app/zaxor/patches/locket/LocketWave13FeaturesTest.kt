@@ -69,6 +69,9 @@ class LocketWave13FeaturesTest {
             .substringBefore("private fun hookMedia3DefaultEncoderFactory")
         assertTrue(hook.contains("invoke-static/range"), "The MIME hook must accept high builder register indexes")
         assertTrue(hook.contains("forceH264OutputMimeType"), "The builder must be configured before build()")
+        assertTrue(source.contains("MEDIA3_TRANSFORMER_PACKAGE_PREFIX"), "Builder discovery must tolerate R8-renamed classes")
+        assertTrue(source.contains("VIDEO_MIME_VALIDATION_MESSAGE"), "R8-renamed setters must be distinguished by video MIME validation")
+        assertTrue(!source.contains("MEDIA3_TRANSFORMER_BUILDER_TYPE"), "The hook must not require the unminified Builder descriptor")
     }
 
     @Test

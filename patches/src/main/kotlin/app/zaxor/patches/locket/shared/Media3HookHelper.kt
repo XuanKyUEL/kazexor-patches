@@ -31,8 +31,9 @@ private const val STRING_TYPE = "Ljava/lang/String;"
 private const val FILE_TYPE = "Ljava/io/File;"
 private const val OBJECT_TYPE = "Ljava/lang/Object;"
 private const val REACT_PROMISE_TYPE = "Lcom/facebook/react/bridge/Promise;"
-private const val MEDIA3_TRANSFORMER_BUILDER_TYPE = "Landroidx/media3/transformer/Transformer\$Builder;"
-private const val MEDIA3_TRANSFORMER_TYPE = "Landroidx/media3/transformer/Transformer;"
+private const val MEDIA3_TRANSFORMER_PACKAGE_PREFIX = "Landroidx/media3/transformer/"
+private const val ANDROID_CONTEXT_TYPE = "Landroid/content/Context;"
+private const val VIDEO_MIME_VALIDATION_MESSAGE = "Not a video MIME type"
 
 private val cropVideoFingerprint = Fingerprint(
     definingClass = VIDEO_TRANSFORMER_CLASS,
@@ -745,23 +746,71 @@ private fun hookVideoTransformerH264Output(cropMethod: MutableMethod) {
         return
     }
 
-    val buildCalls = cropMethod.instructions.withIndex().filter { (_, instruction) ->
-        val reference = (instruction as? ReferenceInstruction)?.reference as? MethodReference
-        reference != null && reference.definingClass == MEDIA3_TRANSFORMER_BUILDER_TYPE &&
-            reference.name == "build" && reference.parameterTypes.isEmpty() &&
-            reference.returnType == MEDIA3_TRANSFORMER_TYPE
+    val constructedMedia3Types = cropMethod.instructions.mapNotNull { instruction ->
+        if (instruction.opcode != Opcode.NEW_INSTANCE) return@mapNotNull null
+        ((instruction as? ReferenceInstruction)?.reference as? TypeReference)?.type
+            ?.takeIf { it.startsWith(MEDIA3_TRANSFORMER_PACKAGE_PREFIX) }
+    }.toSet()
+
+    val contextConstructedTypes = constructedMedia3Types.filter { type ->
+        cropMethod.instructions.any { instruction ->
+            val reference = (instruction as? ReferenceInstruction)?.reference as? MethodReference
+            reference != null &&
+                (instruction.opcode == Opcode.INVOKE_DIRECT || instruction.opcode == Opcode.INVOKE_DIRECT_RANGE) &&
+                reference.definingClass == type && reference.name == "<init>" &&
+                ANDROID_CONTEXT_TYPE in reference.parameterTypes
+        }
     }
-    if (buildCalls.size != 1) {
+
+    val builderCandidates = contextConstructedTypes.mapNotNull { type ->
+        val builderClass = runCatching { mutableClassDefBy(type) }.getOrNull() ?: return@mapNotNull null
+        val buildMethods = builderClass.methods.filter { method ->
+            !AccessFlags.STATIC.isSet(method.accessFlags) &&
+                AccessFlags.PUBLIC.isSet(method.accessFlags) &&
+                method.parameterTypes.isEmpty() &&
+                method.returnType != type &&
+                method.returnType.startsWith(MEDIA3_TRANSFORMER_PACKAGE_PREFIX)
+        }
+        val videoMimeSetterExists = builderClass.methods.any { method ->
+            !AccessFlags.STATIC.isSet(method.accessFlags) &&
+                AccessFlags.PUBLIC.isSet(method.accessFlags) &&
+                method.parameterTypes.singleOrNull()?.toString() == STRING_TYPE &&
+                method.returnType == type &&
+                (method.name == "setVideoMimeType" || runCatching {
+                    method.instructions.any { instruction ->
+                        val string = (instruction as? ReferenceInstruction)?.reference as? StringReference
+                        instruction.opcode == Opcode.CONST_STRING &&
+                            string?.string?.contains(VIDEO_MIME_VALIDATION_MESSAGE) == true
+                    }
+                }.getOrDefault(false))
+        }
+        if (!videoMimeSetterExists || buildMethods.isEmpty()) return@mapNotNull null
+
+        val buildCalls = cropMethod.instructions.withIndex().filter { (_, instruction) ->
+            val reference = (instruction as? ReferenceInstruction)?.reference as? MethodReference
+            reference != null && buildMethods.any { method ->
+                reference.definingClass == method.definingClass &&
+                    reference.name == method.name &&
+                    reference.parameterTypes == method.parameterTypes &&
+                    reference.returnType == method.returnType
+            }
+        }
+        if (buildCalls.size == 1) Triple(type, buildMethods, buildCalls.single()) else null
+    }
+
+    if (builderCandidates.size != 1) {
         throw PatchException(
-            "Expected 1 Media3 Transformer.Builder.build() call in VideoTransformer.cropVideo, found ${buildCalls.size}.",
+            "Expected one R8-resilient Media3 Transformer.Builder build site in VideoTransformer.cropVideo, " +
+                "found ${builderCandidates.size} candidates (constructed=${contextConstructedTypes.joinToString()}).",
         )
     }
 
-    val (buildIndex, buildInstruction) = buildCalls.single()
+    val (builderType, _, buildCall) = builderCandidates.single()
+    val (buildIndex, buildInstruction) = buildCall
     val builderRegister = when (buildInstruction) {
         is FiveRegisterInstruction -> buildInstruction.registerC
         is RegisterRangeInstruction -> buildInstruction.startRegister
-        else -> throw PatchException("Unsupported invoke shape for Media3 Transformer.Builder.build().")
+        else -> throw PatchException("Unsupported invoke shape for Media3 Transformer.Builder $builderType build().")
     }
     cropMethod.addInstructions(
         buildIndex,

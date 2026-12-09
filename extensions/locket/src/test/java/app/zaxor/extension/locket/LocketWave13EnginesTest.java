@@ -37,6 +37,13 @@ public class LocketWave13EnginesTest {
     }
 
     @Test
+    public void media3UploadTranscodeResolvesR8ObfuscatedVideoMimeSetter() {
+        ObfuscatedTransformerBuilder builder = new ObfuscatedTransformerBuilder();
+        LocketVideoHelper.forceH264OutputMimeType(builder);
+        assertEquals("video/avc", builder.outputMime);
+    }
+
+    @Test
     public void media3UploadMimeConfigurationFailureIsNotSilentlyIgnored() {
         try {
             LocketVideoHelper.forceH264OutputMimeType(new Object());
@@ -51,6 +58,15 @@ public class LocketWave13EnginesTest {
 
         public TestTransformerBuilder setVideoMimeType(String mimeType) {
             videoMimeType = mimeType;
+            return this;
+        }
+    }
+
+    public static final class ObfuscatedTransformerBuilder {
+        String outputMime;
+
+        public ObfuscatedTransformerBuilder f(String mimeType) {
+            outputMime = mimeType;
             return this;
         }
     }
@@ -167,9 +183,13 @@ public class LocketWave13EnginesTest {
         assertEquals(1.24f, LocketVideoAudioMixer.resolveVoiceFxPitch("nightcore"), 0.001f);
 
         int bps15s = LocketVideoHelper.computeAudioAwareBitrateBps(15_000L, 128_000);
+        int bps50s = LocketVideoHelper.computeAudioAwareBitrateBps(50_000L, 128_000);
         int bps120s = LocketVideoHelper.computeAudioAwareBitrateBps(120_000L, 128_000);
+        int bps180s = LocketVideoHelper.computeAudioAwareBitrateBps(180_000L, 128_000);
         assertTrue(bps15s > bps120s);
-        assertTrue(bps120s >= 500_000);
+        assertEquals(656_000, bps50s);
+        assertTrue(bps120s < 200_000);
+        assertEquals(80_000, bps180s);
         assertEquals(720, LocketVideoHelper.resolveAdaptiveLongEdgePx(2_000_000, 720));
         assertEquals(576, LocketVideoHelper.resolveAdaptiveLongEdgePx(1_200_000, 720));
         assertEquals(480, LocketVideoHelper.resolveAdaptiveLongEdgePx(800_000, 720));

@@ -50,6 +50,7 @@ public final class LocketVideoHelper {
     private static final long ADAPTIVE_BUDGET_BYTES = 5_500_000L;
     private static final long SHORT_CLIP_MAX_MS = 15_000L;
     private static final long MIN_BITRATE_BPS = 500_000L;
+    private static final long MIN_ADAPTIVE_VIDEO_BITRATE_BPS = 80_000L;
     private static final long MAX_BITRATE_BPS = 8_000_000L;
     private static final int COPY_BUFFER_BYTES = 64 * 1024;
     private static final long VIDEO_EFFECT_SESSION_TTL_MS = 600_000L;
@@ -854,11 +855,35 @@ public final class LocketVideoHelper {
             return;
         }
         try {
-            Method setVideoMimeType = transformerBuilder.getClass().getMethod("setVideoMimeType", String.class);
+            Method setVideoMimeType = findVideoMimeTypeSetter(transformerBuilder.getClass());
             setVideoMimeType.invoke(transformerBuilder, "video/avc");
         } catch (ReflectiveOperationException | RuntimeException ex) {
             LocketPatchesLogger.error("Video", "Could not set Media3 upload video MIME type to AVC", ex);
             throw new IllegalStateException("Could not configure AVC output for Locket video upload", ex);
+        }
+    }
+
+    private static Method findVideoMimeTypeSetter(Class<?> builderClass) throws NoSuchMethodException {
+        try {
+            return builderClass.getMethod("setVideoMimeType", String.class);
+        } catch (NoSuchMethodException ignored) {
+            Method resolved = null;
+            for (Method candidate : builderClass.getMethods()) {
+                if (candidate.isBridge() || candidate.isSynthetic()
+                        || candidate.getParameterCount() != 1
+                        || candidate.getParameterTypes()[0] != String.class
+                        || candidate.getReturnType() != builderClass) {
+                    continue;
+                }
+                if (resolved != null) {
+                    throw new NoSuchMethodException("Multiple R8-obfuscated video MIME setters on " + builderClass.getName());
+                }
+                resolved = candidate;
+            }
+            if (resolved == null) {
+                throw new NoSuchMethodException("No public video MIME setter on " + builderClass.getName());
+            }
+            return resolved;
         }
     }
 
@@ -877,15 +902,19 @@ public final class LocketVideoHelper {
         return (int) rawBps;
     }
 
-    /** Computes audio-aware adaptive video bitrate staying under Locket's 10 MiB upload ceiling. */
+    /**
+     * Estimates an adaptive video bitrate from the reporter's observed upload sizes. AVC output below 6 MB
+     * succeeded while 6.3 MB failed; this target leaves room for variable encoder and container overhead
+     * without claiming a documented server quota.
+     */
     static int computeAudioAwareBitrateBps(long durationMs, int audioBitrateBps) {
         long safeMs = Math.max(durationMs, 1000L);
         long safeAudio = Math.max(64_000L, Math.min(320_000L, audioBitrateBps > 0 ? audioBitrateBps : 128_000L));
-        long targetBytes = 9_200_000L; // 9.2 MiB headroom below server 10 MiB hard cap
+        long targetBytes = 5_200_000L; // Empirical headroom below the reporter's 6 MB success boundary.
         long totalBps = (targetBytes * 8L * 1000L) / safeMs;
-        long videoBps = totalBps - safeAudio - 48_000L; // MP4 mux container overhead
-        if (videoBps < MIN_BITRATE_BPS) {
-            return (int) MIN_BITRATE_BPS;
+        long videoBps = totalBps - safeAudio - 48_000L; // Reserve for audio and MP4 mux overhead.
+        if (videoBps < MIN_ADAPTIVE_VIDEO_BITRATE_BPS) {
+            return (int) MIN_ADAPTIVE_VIDEO_BITRATE_BPS;
         }
         if (videoBps > MAX_BITRATE_BPS) {
             return (int) MAX_BITRATE_BPS;
