@@ -65,6 +65,7 @@ final class LocketPhotoboothDialog extends Dialog {
 
     static final String LAYOUT_GRID_2X2 = "grid_2x2";
     static final String LAYOUT_SPLIT_1X2 = "split_1x2";
+    static final String LAYOUT_SPLIT_2X1 = "split_2x1";
     static final String LAYOUT_STRIP_3 = "strip_3";
     static final String LAYOUT_STRIP_4 = "strip_4";
     static final String LAYOUT_POLAROID_DUO = "polaroid_duo";
@@ -254,11 +255,12 @@ final class LocketPhotoboothDialog extends Dialog {
                 new String[]{
                         LocketI18n.tr("Lưới 2×2", "2×2 Grid"),
                         LocketI18n.tr("Đôi 1×2", "1×2 Split"),
+                        LocketI18n.tr("Trên-Dưới 2×1", "2×1 Top-Bottom"),
                         LocketI18n.tr("3 ảnh Triptych", "3-Shot Triptych"),
                         LocketI18n.tr("Dải 4 ảnh", "4-Strip"),
                         LocketI18n.tr("Polaroid Đôi", "Polaroid Duo"),
                 },
-                new String[]{LAYOUT_GRID_2X2, LAYOUT_SPLIT_1X2, LAYOUT_STRIP_3, LAYOUT_STRIP_4, LAYOUT_POLAROID_DUO},
+                new String[]{LAYOUT_GRID_2X2, LAYOUT_SPLIT_1X2, LAYOUT_SPLIT_2X1, LAYOUT_STRIP_3, LAYOUT_STRIP_4, LAYOUT_POLAROID_DUO},
                 true
         );
         ui.addSection(content, LocketI18n.tr("BỐ CỤC GHÉP ẢNH", "COLLAGE LAYOUT"), layoutCard);
@@ -528,6 +530,7 @@ final class LocketPhotoboothDialog extends Dialog {
     private static boolean isSupportedLayout(String layout) {
         return LAYOUT_GRID_2X2.equals(layout)
                 || LAYOUT_SPLIT_1X2.equals(layout)
+                || LAYOUT_SPLIT_2X1.equals(layout)
                 || LAYOUT_STRIP_3.equals(layout)
                 || LAYOUT_STRIP_4.equals(layout)
                 || LAYOUT_POLAROID_DUO.equals(layout);
@@ -547,6 +550,7 @@ final class LocketPhotoboothDialog extends Dialog {
 
     private static String layoutDisplayName(String layout) {
         if (LAYOUT_SPLIT_1X2.equals(layout)) return LocketI18n.tr("Đôi 1×2", "1×2 Split");
+        if (LAYOUT_SPLIT_2X1.equals(layout)) return LocketI18n.tr("Trên-Dưới 2×1", "2×1 Top-Bottom");
         if (LAYOUT_STRIP_3.equals(layout)) return LocketI18n.tr("3 ảnh Triptych", "3-Shot Triptych");
         if (LAYOUT_STRIP_4.equals(layout)) return LocketI18n.tr("Dải 4 ảnh", "4-Strip");
         if (LAYOUT_POLAROID_DUO.equals(layout)) return LocketI18n.tr("Polaroid Đôi", "Polaroid Duo");
@@ -858,6 +862,10 @@ final class LocketPhotoboothDialog extends Dialog {
             float cellW = (w - gap) * 0.5f;
             slots.add(new RectF(pad, pad, pad + cellW, pad + h));
             slots.add(new RectF(pad + cellW + gap, pad, pad + w, pad + h));
+        } else if (LAYOUT_SPLIT_2X1.equals(layout)) {
+            float cellH = (h - gap) * 0.5f;
+            slots.add(new RectF(pad, pad, pad + w, pad + cellH));
+            slots.add(new RectF(pad, pad + cellH + gap, pad + w, pad + h));
         } else if (LAYOUT_STRIP_3.equals(layout)) {
             // Editorial 3-shot triptych: 1 wide hero panel on top + 2 balanced panels below
             float topH = (h - gap) * 0.52f;

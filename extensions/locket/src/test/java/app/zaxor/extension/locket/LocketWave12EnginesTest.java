@@ -77,14 +77,17 @@ public final class LocketWave12EnginesTest {
     @Test
     public void burstPhotoboothNormalizationAndProgressFormattingWork() {
         assertEquals(LocketBurstPhotoboothEngine.LAYOUT_GRID_2X2, LocketBurstPhotoboothEngine.normalizeLayout("unknown"));
+        assertEquals(LocketBurstPhotoboothEngine.LAYOUT_SPLIT_2X1, LocketBurstPhotoboothEngine.normalizeLayout("split_2x1"));
         assertEquals(LocketBurstPhotoboothEngine.LAYOUT_STRIP_3, LocketBurstPhotoboothEngine.normalizeLayout("strip_3"));
         assertEquals(LocketBurstPhotoboothEngine.LAYOUT_STRIP_4, LocketBurstPhotoboothEngine.normalizeLayout("strip_4"));
         assertEquals(LocketBurstPhotoboothEngine.LAYOUT_POLAROID_DUO, LocketBurstPhotoboothEngine.normalizeLayout("polaroid_duo"));
 
         assertEquals(4, LocketBurstPhotoboothEngine.requiredShotCount("grid_2x2"));
+        assertEquals(2, LocketBurstPhotoboothEngine.requiredShotCount("split_2x1"));
         assertEquals(3, LocketBurstPhotoboothEngine.requiredShotCount("strip_3"));
         assertEquals(4, LocketBurstPhotoboothEngine.requiredShotCount("strip_4"));
         assertEquals(2, LocketBurstPhotoboothEngine.requiredShotCount("polaroid_duo"));
+        assertEquals(LocketCinemaFxEngine.FX_SNOWFALL, LocketCinemaFxEngine.normalizePreset("snowfall"));
 
         assertEquals(LocketBurstPhotoboothEngine.THEME_WHITE, LocketBurstPhotoboothEngine.normalizeTheme("nope"));
         assertEquals(LocketBurstPhotoboothEngine.THEME_PINK, LocketBurstPhotoboothEngine.normalizeTheme("pink"));

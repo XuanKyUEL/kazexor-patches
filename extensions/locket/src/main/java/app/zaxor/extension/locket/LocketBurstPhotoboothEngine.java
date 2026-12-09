@@ -23,6 +23,7 @@ public final class LocketBurstPhotoboothEngine {
 
     public static final String LAYOUT_GRID_2X2 = LocketPhotoboothDialog.LAYOUT_GRID_2X2;
     public static final String LAYOUT_SPLIT_1X2 = LocketPhotoboothDialog.LAYOUT_SPLIT_1X2;
+    public static final String LAYOUT_SPLIT_2X1 = LocketPhotoboothDialog.LAYOUT_SPLIT_2X1;
     public static final String LAYOUT_STRIP_3 = LocketPhotoboothDialog.LAYOUT_STRIP_3;
     public static final String LAYOUT_STRIP_4 = LocketPhotoboothDialog.LAYOUT_STRIP_4;
     public static final String LAYOUT_POLAROID_DUO = LocketPhotoboothDialog.LAYOUT_POLAROID_DUO;
@@ -256,7 +257,8 @@ public final class LocketBurstPhotoboothEngine {
 
     public static String normalizeLayout(String raw) {
         if (LAYOUT_STRIP_3.equals(raw) || LAYOUT_STRIP_4.equals(raw)
-                || LAYOUT_POLAROID_DUO.equals(raw) || LAYOUT_SPLIT_1X2.equals(raw)) {
+                || LAYOUT_POLAROID_DUO.equals(raw) || LAYOUT_SPLIT_1X2.equals(raw)
+                || LAYOUT_SPLIT_2X1.equals(raw)) {
             return raw;
         }
         return LAYOUT_GRID_2X2;
@@ -273,7 +275,7 @@ public final class LocketBurstPhotoboothEngine {
 
     public static int requiredShotCount(String layoutRaw) {
         String norm = normalizeLayout(layoutRaw);
-        if (LAYOUT_POLAROID_DUO.equals(norm) || LAYOUT_SPLIT_1X2.equals(norm)) {
+        if (LAYOUT_POLAROID_DUO.equals(norm) || LAYOUT_SPLIT_1X2.equals(norm) || LAYOUT_SPLIT_2X1.equals(norm)) {
             return 2;
         }
         if (LAYOUT_STRIP_3.equals(norm)) {

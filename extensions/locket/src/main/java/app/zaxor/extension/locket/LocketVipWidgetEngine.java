@@ -55,6 +55,8 @@ public final class LocketVipWidgetEngine {
     public static final String FRAME_RETRO_VHS = "retro_vhs";
     public static final String FRAME_MINT_SKY = "mint_sky";
     public static final String FRAME_Y2K_CHROME = "y2k_chrome";
+    public static final String FRAME_STARRY_NIGHT = "starry_night";
+    public static final String FRAME_FLORAL_ROSE = "floral_rose";
     public static final String FRAME_DAILY_ROTATE = "daily_rotate";
 
     private static final String[] DAILY_FRAME_POOL = {
@@ -65,6 +67,8 @@ public final class LocketVipWidgetEngine {
             FRAME_RETRO_VHS,
             FRAME_MINT_SKY,
             FRAME_Y2K_CHROME,
+            FRAME_STARRY_NIGHT,
+            FRAME_FLORAL_ROSE,
     };
 
     private static final String PREF_SLIDESHOW_IDX = "lp_vip_widget_slide_idx";
@@ -504,6 +508,14 @@ public final class LocketVipWidgetEngine {
         } else if (FRAME_Y2K_CHROME.equals(effectiveStyle)) {
             glow.setShader(new LinearGradient(0, 0, size, size,
                     new int[]{0xFFF5F7FA, 0xFF9BA5B4, 0xFFE6ECF5, 0xFF6B7482},
+                    new float[]{0f, 0.35f, 0.7f, 1f}, Shader.TileMode.CLAMP));
+        } else if (FRAME_STARRY_NIGHT.equals(effectiveStyle)) {
+            glow.setShader(new LinearGradient(0, 0, size, size,
+                    new int[]{0xFF141E46, 0xFF283C86, 0xFFFFD166, 0xFF141E46},
+                    new float[]{0f, 0.4f, 0.75f, 1f}, Shader.TileMode.CLAMP));
+        } else if (FRAME_FLORAL_ROSE.equals(effectiveStyle)) {
+            glow.setShader(new LinearGradient(0, 0, size, size,
+                    new int[]{0xFFFF758F, 0xFFFFB3C1, 0xFFFFCCD5, 0xFFE63946},
                     new float[]{0f, 0.35f, 0.7f, 1f}, Shader.TileMode.CLAMP));
         } else {
             // Gold / Custom Accent Glow

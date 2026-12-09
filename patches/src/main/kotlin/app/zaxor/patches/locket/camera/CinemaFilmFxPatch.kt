@@ -15,7 +15,7 @@ import app.zaxor.patches.locket.shared.PatchOptionId
 import app.zaxor.patches.locket.shared.applyPatchDefaultInMainApplication
 import app.zaxor.patches.locket.shared.markFeatureAppliedInMainApplication
 
-private val ALLOWED_CINEMA_FX = setOf("off", "halation_800t", "light_leak_warm", "rgb_prism", "cinestill_pack")
+private val ALLOWED_CINEMA_FX = setOf("off", "halation_800t", "light_leak_warm", "rgb_prism", "cinestill_pack", "snowfall")
 
 /**
  * Adds optical analog film post-processing inside `LocketPhotoProcessor`: CineStill 800T crimson
@@ -41,6 +41,7 @@ val cinemaFilmFxPatch = patch(
             "Vintage Warm Light Leak" to "light_leak_warm",
             "RGB Prism Chromatic Edge" to "rgb_prism",
             "CineStill Full Pack (Halation + Leak)" to "cinestill_pack",
+            "Winter Snowfall Overlay" to "snowfall",
         ),
         title = "Optical cinema film effect",
         description = "Default analog optical effect applied to camera captures.",
