@@ -572,6 +572,36 @@ public final class ChatHeadAction {
         }
     }
 
+    /** Last keyboard height {@link #miniChatKeyboardHeight} logged, so a steady height is logged once. */
+    private static int sLoggedMiniChatKeyboard = -1;
+
+    /**
+     * Hook after Zalo computes the soft keyboard height for a chat screen ({@code zaloHeight}, in
+     * pixels above the bottom of {@code root}'s content). Zalo measures the keyboard from the top of
+     * the navigation bar, where an activity's content ends. The Mini Chat window reaches the bottom
+     * of the screen, so its composer stayed the navigation bar's height under the keyboard. For the
+     * Mini Chat window the keyboard height is that window's IME inset. Any other window, a window
+     * without an IME inset, and Android 10 and older keep Zalo's height.
+     */
+    public static int miniChatKeyboardHeight(View root, int zaloHeight) {
+        if (root == null || Build.VERSION.SDK_INT < 30) return zaloHeight;
+        try {
+            if (!MiniChatRestMode.isHost(root)) return zaloHeight;
+            int ime = Api30Insets.imeBottom(root);
+            if (ime <= 0 || ime > root.getHeight() * 0.8f) return zaloHeight;
+            if (ime != zaloHeight && ime != sLoggedMiniChatKeyboard) {
+                sLoggedMiniChatKeyboard = ime;
+                ZaxorLog.d(Patch.CHAT_HEADS_INSTEAD_OF_ANDROID_BUBBLES, TAG,
+                    "Mini Chat keyboard height " + ime + " px (Zalo measured " + zaloHeight + ")");
+            }
+            return ime;
+        } catch (Throwable error) {
+            ZaxorLog.swallowedOnce(Patch.CHAT_HEADS_INSTEAD_OF_ANDROID_BUBBLES, TAG,
+                "Mini Chat keyboard height failed", error);
+            return zaloHeight;
+        }
+    }
+
     /** {@link MiniChatRestMode} started or stopped holding {@code view}'s window at alpha 0. */
     static void onRestModeChanged(View view) {
         reconcileOverlayWindows(view.getContext(), null, null);
@@ -964,6 +994,14 @@ public final class ChatHeadAction {
         static float getMaxObscuringOpacity(Context context) {
             InputManager im = (InputManager) context.getSystemService(Context.INPUT_SERVICE);
             return im != null ? im.getMaximumObscuringOpacityForTouch() : DEFAULT_MAX_OBSCURING_OPACITY;
+        }
+    }
+
+    private static final class Api30Insets {
+        /** Height of the soft keyboard over the bottom of {@code view}'s window, or 0. */
+        static int imeBottom(View view) {
+            android.view.WindowInsets insets = view.getRootWindowInsets();
+            return insets != null ? insets.getInsets(android.view.WindowInsets.Type.ime()).bottom : 0;
         }
     }
 

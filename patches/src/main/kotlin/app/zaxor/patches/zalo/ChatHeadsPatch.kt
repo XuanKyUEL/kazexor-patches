@@ -27,6 +27,7 @@ import com.android.tools.smali.dexlib2.iface.instruction.ReferenceInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.FiveRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.Instruction
 import com.android.tools.smali.dexlib2.iface.instruction.RegisterRangeInstruction
+import com.android.tools.smali.dexlib2.iface.instruction.TwoRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.reference.FieldReference
 import com.android.tools.smali.dexlib2.iface.reference.MethodReference
 import com.android.tools.smali.dexlib2.iface.reference.TypeReference
@@ -86,6 +87,18 @@ private object OpenCameraViewFingerprint : Fingerprint(
         string("extra_input_params"),
         string("BUNDLE_FORCE_OPEN_MAIN_APP"),
         string("ZaloCameraView"),
+    ),
+)
+
+/** Zalo's soft keyboard height for a chat screen: `(View view, KeyboardState state, int previousHeight)`. */
+private object SoftKeyboardHeightFingerprint : Fingerprint(
+    accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.STATIC),
+    returnType = "V",
+    parameters = listOf("Landroid/view/View;", "L", "I"),
+    filters = listOf(
+        methodCall(definingClass = "Landroid/view/View;", name = "getRootView"),
+        methodCall(definingClass = "Landroid/view/View;", name = "getWindowVisibleDisplayFrame"),
+        string("KeyboardUtils"),
     ),
 )
 
@@ -178,6 +191,55 @@ internal fun hookMiniChatHostInput(hostMethods: Iterable<MutableMethod>): List<M
     hook("dispatchTouchEvent", "Landroid/view/MotionEvent;", "onHostTouchEvent")
     hook("dispatchKeyEvent", "Landroid/view/KeyEvent;", "onHostKeyEvent")
     return hooked
+}
+
+/**
+ * Lets the extension correct the soft keyboard height Zalo computes for the Mini Chat window. Zalo
+ * measures the keyboard from the top of the navigation bar, where an activity's content ends, but
+ * the Mini Chat window reaches the bottom of the screen. The hook goes right after the method stores
+ * the height in its state object, the last int it stores there, and stores the corrected height.
+ * A method that does not have that shape is left alone. Returns whether the method was hooked.
+ */
+internal fun hookMiniChatKeyboardHeight(method: MutableMethod): Boolean {
+    val impl = method.implementation ?: return false
+    val stateType = method.parameterTypes.getOrNull(1)?.toString() ?: return false
+    val insns = impl.instructions.toList()
+    val rootCall = insns.indexOfFirst { ins ->
+        ins.opcode == Opcode.INVOKE_VIRTUAL &&
+            ((ins as ReferenceInstruction).reference as? MethodReference)?.let {
+                it.definingClass == "Landroid/view/View;" && it.name == "getRootView"
+            } == true
+    }
+    if (rootCall < 0 || insns.getOrNull(rootCall + 1)?.opcode != Opcode.MOVE_RESULT_OBJECT) return false
+    val rootRegister = (insns[rootCall + 1] as OneRegisterInstruction).registerA
+    val heightStore = insns.indexOfLast { ins ->
+        ins.opcode == Opcode.IPUT &&
+            ((ins as ReferenceInstruction).reference as? FieldReference)?.let {
+                it.definingClass == stateType && it.type == "I"
+            } == true
+    }
+    if (heightStore <= rootCall + 1) return false
+    // The root view must still be in its register where the height is stored.
+    for (i in rootCall + 2 until heightStore) {
+        val ins = insns[i]
+        if (!ins.opcode.setsRegister() || ins !is OneRegisterInstruction) continue
+        val written = ins.registerA
+        if (written == rootRegister || (ins.opcode.setsWideRegister() && written + 1 == rootRegister)) return false
+    }
+    val store = insns[heightStore] as TwoRegisterInstruction
+    val heightRegister = store.registerA
+    val stateRegister = store.registerB
+    if (rootRegister > 15 || heightRegister > 15) return false
+    val field = (insns[heightStore] as ReferenceInstruction).reference as FieldReference
+    method.addInstructions(
+        heightStore + 1,
+        """
+            invoke-static {v$rootRegister, v$heightRegister}, $CHAT_HEAD_ACTION->miniChatKeyboardHeight(Landroid/view/View;I)I
+            move-result v$heightRegister
+            iput v$heightRegister, v$stateRegister, ${field.definingClass}->${field.name}:I
+        """.trimIndent(),
+    )
+    return true
 }
 
 @Suppress("unused")
@@ -532,6 +594,11 @@ val chatHeadsPatch = patch(
             // 7) Edge-swipe back for the open Mini Chat where the launcher keeps the back gesture.
             for (m in hookMiniChatHostInput(mutableClassDefBy(ZALO_HOST_FRAME_LAYOUT).methods)) {
                 if (m !in wmHookedMethods) wmHookedMethods.add(m)
+            }
+
+            // 8) Mini Chat composer right above the keyboard.
+            SoftKeyboardHeightFingerprint.methodOrNull?.let { m ->
+                if (hookMiniChatKeyboardHeight(m) && m !in wmHookedMethods) wmHookedMethods.add(m)
             }
 
             registerHooks(PatchId.CHAT_HEADS_INSTEAD_OF_ANDROID_BUBBLES, initializer, service, posture, router, *wmHookedMethods.toTypedArray())
