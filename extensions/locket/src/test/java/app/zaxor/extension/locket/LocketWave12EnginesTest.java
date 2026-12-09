@@ -90,6 +90,9 @@ public final class LocketWave12EnginesTest {
         assertEquals(LocketBurstPhotoboothEngine.THEME_PINK, LocketBurstPhotoboothEngine.normalizeTheme("pink"));
         assertEquals(LocketBurstPhotoboothEngine.THEME_LAVENDER, LocketBurstPhotoboothEngine.normalizeTheme("lavender"));
         assertEquals(LocketBurstPhotoboothEngine.THEME_CHARCOAL, LocketBurstPhotoboothEngine.normalizeTheme("charcoal"));
+        assertEquals(LocketBurstPhotoboothEngine.THEME_MINT, LocketBurstPhotoboothEngine.normalizeTheme("mint"));
+        assertEquals(LocketBurstPhotoboothEngine.THEME_SKY, LocketBurstPhotoboothEngine.normalizeTheme("sky"));
+        assertEquals(LocketBurstPhotoboothEngine.THEME_GOLD, LocketBurstPhotoboothEngine.normalizeTheme("gold"));
 
         String daily1 = LocketVipWidgetEngine.resolveDailyFrame(2026, 100);
         String daily2 = LocketVipWidgetEngine.resolveDailyFrame(2026, 101);

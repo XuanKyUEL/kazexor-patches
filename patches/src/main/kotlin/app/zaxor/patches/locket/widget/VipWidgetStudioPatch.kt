@@ -16,7 +16,7 @@ import app.zaxor.patches.locket.shared.applyPatchDefaultInMainApplication
 import app.zaxor.patches.locket.shared.markFeatureAppliedInMainApplication
 
 private val ALLOWED_WIDGET_MODES = setOf("off", "vip_latest", "vip_slideshow", "favorites_slideshow")
-private val ALLOWED_WIDGET_FRAMES = setOf("none", "gold_glow", "neon_cyber", "polaroid", "pastel_sakura", "retro_vhs", "daily_rotate")
+private val ALLOWED_WIDGET_FRAMES = setOf("none", "gold_glow", "neon_cyber", "polaroid", "pastel_sakura", "retro_vhs", "mint_sky", "y2k_chrome", "daily_rotate")
 
 /**
  * Attachment: Shares `AppWidgetManager.updateAppWidget(I, RemoteViews)` hook via
@@ -64,6 +64,8 @@ val vipWidgetStudioPatch = patch(
             "Classic Polaroid VIP" to "polaroid",
             "Pastel Sakura Glow" to "pastel_sakura",
             "Retro VHS Film" to "retro_vhs",
+            "Pastel Mint Sky" to "mint_sky",
+            "Y2K Chrome" to "y2k_chrome",
             "Daily Auto-Rotate" to "daily_rotate",
         ),
         title = "Default VIP Widget frame style",

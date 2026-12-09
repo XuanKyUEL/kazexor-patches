@@ -169,6 +169,8 @@ final class LocketVipWidgetDialog extends Dialog {
                 {LocketVipWidgetEngine.FRAME_POLAROID, "Polaroid VIP"},
                 {LocketVipWidgetEngine.FRAME_PASTEL_SAKURA, "Pastel Sakura"},
                 {LocketVipWidgetEngine.FRAME_RETRO_VHS, "Retro Film"},
+                {LocketVipWidgetEngine.FRAME_MINT_SKY, "Pastel Sky"},
+                {LocketVipWidgetEngine.FRAME_Y2K_CHROME, "Y2K Chrome"},
                 {LocketVipWidgetEngine.FRAME_DAILY_ROTATE, LocketI18n.tr("Xoay theo ngày 🎲", "Daily Auto 🎲")},
         }, false);
 

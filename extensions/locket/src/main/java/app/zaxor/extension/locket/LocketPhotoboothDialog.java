@@ -75,6 +75,9 @@ final class LocketPhotoboothDialog extends Dialog {
     static final String THEME_PINK = "pink";
     static final String THEME_LAVENDER = "lavender";
     static final String THEME_CHARCOAL = "charcoal";
+    static final String THEME_MINT = "mint";
+    static final String THEME_SKY = "sky";
+    static final String THEME_GOLD = "gold";
 
     private static final int EXPORT_SIZE_PX = 2160;
     private static final int PREVIEW_SIZE_PX = 640;
@@ -271,8 +274,11 @@ final class LocketPhotoboothDialog extends Dialog {
                         LocketI18n.tr("Hồng Pastel", "Pastel Pink"),
                         LocketI18n.tr("Tím Lavender", "Soft Lavender"),
                         LocketI18n.tr("Than Film", "Film Charcoal"),
+                        LocketI18n.tr("Bạc Hà Pastel", "Pastel Mint"),
+                        LocketI18n.tr("Xanh Trời", "Pastel Sky"),
+                        LocketI18n.tr("Locket Gold", "Locket Gold"),
                 },
-                new String[]{THEME_WHITE, THEME_BLACK, THEME_CREAM, THEME_PINK, THEME_LAVENDER, THEME_CHARCOAL},
+                new String[]{THEME_WHITE, THEME_BLACK, THEME_CREAM, THEME_PINK, THEME_LAVENDER, THEME_CHARCOAL, THEME_MINT, THEME_SKY, THEME_GOLD},
                 false
         );
         ui.addSection(content, LocketI18n.tr("MÀU KHUNG PHOTOBOOTH", "FRAME PALETTE"), themeCard);
@@ -533,7 +539,10 @@ final class LocketPhotoboothDialog extends Dialog {
                 || THEME_CREAM.equals(themeId)
                 || THEME_PINK.equals(themeId)
                 || THEME_LAVENDER.equals(themeId)
-                || THEME_CHARCOAL.equals(themeId);
+                || THEME_CHARCOAL.equals(themeId)
+                || THEME_MINT.equals(themeId)
+                || THEME_SKY.equals(themeId)
+                || THEME_GOLD.equals(themeId);
     }
 
     private static String layoutDisplayName(String layout) {
@@ -759,6 +768,18 @@ final class LocketPhotoboothDialog extends Dialog {
             bgColor = 0xFF22252B;
             inkColor = 0xCCEBECEE;
             cellPlaceholder = 0xFF32363F;
+        } else if (THEME_MINT.equals(themeId)) {
+            bgColor = 0xFFE6F7F2;
+            inkColor = 0xCC1D5B4C;
+            cellPlaceholder = 0xFFCBECE2;
+        } else if (THEME_SKY.equals(themeId)) {
+            bgColor = 0xFFE8F3FC;
+            inkColor = 0xCC1D4B73;
+            cellPlaceholder = 0xFFD0E4F7;
+        } else if (THEME_GOLD.equals(themeId)) {
+            bgColor = 0xFF1B170D;
+            inkColor = 0xFFFFC13B;
+            cellPlaceholder = 0xFF2B2415;
         } else {
             bgColor = 0xFFFAF9F6;
             inkColor = 0xCC222226;
@@ -779,19 +800,40 @@ final class LocketPhotoboothDialog extends Dialog {
         Paint borderPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
         borderPaint.setStyle(Paint.Style.STROKE);
         borderPaint.setStrokeWidth(Math.max(1.5f, size * 0.002f));
-        borderPaint.setColor((THEME_BLACK.equals(themeId) || THEME_CHARCOAL.equals(themeId)) ? 0x26FFFFFF : 0x1E000000);
+        borderPaint.setColor(THEME_GOLD.equals(themeId) ? 0x66FFB000
+                : ((THEME_BLACK.equals(themeId) || THEME_CHARCOAL.equals(themeId)) ? 0x26FFFFFF : 0x1E000000));
 
+        float cellRadius = size * 0.016f;
         for (int i = 0; i < slots.size(); i++) {
             RectF dst = slots.get(i);
-            canvas.drawRect(dst, phPaint);
+            canvas.drawRoundRect(dst, cellRadius, cellRadius, phPaint);
             if (photos != null && !photos.isEmpty()) {
                 Bitmap src = photos.get(i % photos.size());
                 if (src != null && !src.isRecycled()) {
                     Rect srcRect = computeCenterCropRect(src.getWidth(), src.getHeight(), dst.width() / Math.max(1f, dst.height()));
+                    android.graphics.Path clip = new android.graphics.Path();
+                    clip.addRoundRect(dst, cellRadius, cellRadius, android.graphics.Path.Direction.CW);
+                    canvas.save();
+                    canvas.clipPath(clip);
                     canvas.drawBitmap(src, srcRect, dst, cellPaint);
+                    canvas.restore();
                 }
             }
-            canvas.drawRect(dst, borderPaint);
+            canvas.drawRoundRect(dst, cellRadius, cellRadius, borderPaint);
+        }
+
+        if (LAYOUT_STRIP_4.equals(layout)) {
+            Paint sprocket = new Paint(Paint.ANTI_ALIAS_FLAG);
+            sprocket.setColor((THEME_BLACK.equals(themeId) || THEME_CHARCOAL.equals(themeId) || THEME_GOLD.equals(themeId))
+                    ? 0x38FFFFFF : 0x28000000);
+            float holeW = size * 0.014f;
+            float holeH = size * 0.022f;
+            float leftX = pad * 0.36f;
+            float rightX = size - pad * 0.36f - holeW;
+            for (float y = pad; y < size - footerH; y += holeH * 2.2f) {
+                canvas.drawRoundRect(new RectF(leftX, y, leftX + holeW, y + holeH), holeW * 0.25f, holeW * 0.25f, sprocket);
+                canvas.drawRoundRect(new RectF(rightX, y, rightX + holeW, y + holeH), holeW * 0.25f, holeW * 0.25f, sprocket);
+            }
         }
 
         // Authentic archival photobooth footer strip
