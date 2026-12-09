@@ -24,6 +24,7 @@ import com.android.tools.smali.dexlib2.iface.instruction.NarrowLiteralInstructio
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.ReferenceInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.FiveRegisterInstruction
+import com.android.tools.smali.dexlib2.iface.instruction.Instruction
 import com.android.tools.smali.dexlib2.iface.instruction.RegisterRangeInstruction
 import com.android.tools.smali.dexlib2.iface.reference.FieldReference
 import com.android.tools.smali.dexlib2.iface.reference.MethodReference
@@ -86,6 +87,60 @@ private object OpenCameraViewFingerprint : Fingerprint(
         string("ZaloCameraView"),
     ),
 )
+
+private const val VIEW_MANAGER = "Landroid/view/ViewManager;"
+private const val WINDOW_MANAGER = "Landroid/view/WindowManager;"
+private const val VIEW_GROUP_LAYOUT_PARAMS = "Landroid/view/ViewGroup\$LayoutParams;"
+
+/** Library and extension code whose window calls are left alone. */
+private val WINDOW_CALL_EXCLUDED_PREFIXES = listOf(
+    "Lapp/zaxor/", "Landroid/", "Landroidx/", "Lkotlin/", "Lkotlinx/", "Lcom/google/", "Lj$/",
+)
+
+/**
+ * A window add/update/remove call and its two [CHAT_HEAD_ACTION] replacements. Both apply the same
+ * overlay policy and pass every non-overlay window straight through. Classes already known to
+ * manage Mini Chat windows keep the `safe*` hooks, which also swallow stale-window errors; every
+ * other Zalo class gets the strict hooks, which let errors reach Zalo exactly as without the patch.
+ */
+private enum class WindowCall(
+    private val knownManagerHook: String,
+    private val strictHook: String,
+    private val signature: String,
+) {
+    ADD("safeAddOverlayView", "addOverlayWindow", "(Landroid/view/ViewManager;Landroid/view/View;$VIEW_GROUP_LAYOUT_PARAMS)V"),
+    UPDATE("safeUpdateOverlayLayout", "updateOverlayWindow", "(Landroid/view/ViewManager;Landroid/view/View;$VIEW_GROUP_LAYOUT_PARAMS)V"),
+    REMOVE("safeRemoveOverlayView", "removeOverlayWindow", "(Landroid/view/ViewManager;Landroid/view/View;)V"),
+    REMOVE_IMMEDIATE("safeRemoveOverlayViewImmediate", "removeOverlayWindowImmediate", "(Landroid/view/WindowManager;Landroid/view/View;)V");
+
+    fun hook(knownManager: Boolean) = (if (knownManager) knownManagerHook else strictHook) + signature
+}
+
+/**
+ * The window call [ref] makes, or null. Both receivers are matched: Java and Kotlin name the
+ * receiver's static type, so code holding a `WindowManager` emits `WindowManager;->addView`, which a
+ * `ViewManager`-only match never sees.
+ */
+private fun windowCallOf(ref: MethodReference): WindowCall? {
+    if (ref.definingClass != VIEW_MANAGER && ref.definingClass != WINDOW_MANAGER) return null
+    if (ref.returnType != "V") return null
+    val params = ref.parameterTypes.map(CharSequence::toString)
+    return when {
+        ref.name == "addView" && params == listOf("Landroid/view/View;", VIEW_GROUP_LAYOUT_PARAMS) -> WindowCall.ADD
+        ref.name == "updateViewLayout" && params == listOf("Landroid/view/View;", VIEW_GROUP_LAYOUT_PARAMS) -> WindowCall.UPDATE
+        ref.name == "removeView" && params == listOf("Landroid/view/View;") -> WindowCall.REMOVE
+        ref.name == "removeViewImmediate" && ref.definingClass == WINDOW_MANAGER && params == listOf("Landroid/view/View;") ->
+            WindowCall.REMOVE_IMMEDIATE
+        else -> null
+    }
+}
+
+/** The window call [instruction] makes if it is an `invoke-interface` (plain or `/range`), or null. */
+private fun windowCallOf(instruction: Instruction): WindowCall? {
+    if (instruction.opcode != Opcode.INVOKE_INTERFACE && instruction.opcode != Opcode.INVOKE_INTERFACE_RANGE) return null
+    val ref = (instruction as? ReferenceInstruction)?.reference as? MethodReference ?: return null
+    return windowCallOf(ref)
+}
 
 @Suppress("unused")
 val chatHeadsPatch = patch(
@@ -274,12 +329,21 @@ val chatHeadsPatch = patch(
             val layoutBuilderHelpers = linkedSetOf<MethodReference>()
             var controllerClassType: String? = null
             val miniChatLiterals = setOf(65824, 65816, 8388659)
+            // Every Zalo class that adds, updates or removes a window. The overlay touch fix cannot
+            // depend on guessing which obfuscated classes manage the Mini Chat windows.
+            val windowCallSiteTypes = linkedSetOf<String>()
 
             classDefForEach { cd ->
                 if (cd.type.startsWith("Lapp/zaxor/")) return@classDefForEach
+                val hooksWindowCalls = WINDOW_CALL_EXCLUDED_PREFIXES.none { cd.type.startsWith(it) }
                 for (m in cd.methods) {
                     val impl = m.implementation ?: continue
                     val insns = impl.instructions
+                    if (hooksWindowCalls && cd.type !in windowCallSiteTypes &&
+                        insns.any { windowCallOf(it) != null }
+                    ) {
+                        windowCallSiteTypes.add(cd.type)
+                    }
                     // (a) Locate Mini Chat LayoutParams builder & its (Context, LayoutParams)V helper
                     if (m.returnType == "Landroid/view/WindowManager\$LayoutParams;") {
                         val hitLits = mutableSetOf<Int>()
@@ -399,7 +463,8 @@ val chatHeadsPatch = patch(
                 }
             }
             overlayManagerTypes.add(ZALO_HOST_FRAME_LAYOUT)
-            for (clsType in overlayManagerTypes) {
+            for (clsType in overlayManagerTypes + windowCallSiteTypes) {
+                val knownManager = clsType in overlayManagerTypes
                 val mCls = mutableClassDefBy(clsType)
                 for (m in mCls.methods) {
                     val impl = m.implementation ?: continue
@@ -407,51 +472,19 @@ val chatHeadsPatch = patch(
                     var touched = false
                     for (idx in insns.indices) {
                         val ins = insns[idx]
-                        if (ins.opcode != Opcode.INVOKE_INTERFACE && ins.opcode != Opcode.INVOKE_INTERFACE_RANGE) continue
-                        val ref = (ins as? ReferenceInstruction)?.reference as? MethodReference ?: continue
-                        val isRange = ins.opcode == Opcode.INVOKE_INTERFACE_RANGE
-                        val invokeOp = if (isRange) "invoke-static/range" else "invoke-static"
-                        val regExpr = if (isRange) {
-                            val rr = ins as RegisterRangeInstruction
-                            "{v${rr.startRegister} .. v${rr.startRegister + rr.registerCount - 1}}"
-                        } else {
-                            val fr = ins as FiveRegisterInstruction
-                            val regs = listOf("v${fr.registerC}", "v${fr.registerD}", "v${fr.registerE}").take(fr.registerCount)
-                            "{${regs.joinToString(", ")}}"
+                        val windowCall = windowCallOf(ins) ?: continue
+                        val call = when (ins) {
+                            is FiveRegisterInstruction -> {
+                                val registers = listOf(ins.registerC, ins.registerD, ins.registerE, ins.registerF, ins.registerG)
+                                    .take(ins.registerCount)
+                                "invoke-static {${registers.joinToString { "v$it" }}}"
+                            }
+                            is RegisterRangeInstruction ->
+                                "invoke-static/range {v${ins.startRegister} .. v${ins.startRegister + ins.registerCount - 1}}"
+                            else -> continue
                         }
-                        when (ref.toString()) {
-                            "Landroid/view/ViewManager;->addView(Landroid/view/View;Landroid/view/ViewGroup\$LayoutParams;)V",
-                            "Landroid/view/WindowManager;->addView(Landroid/view/View;Landroid/view/ViewGroup\$LayoutParams;)V" -> {
-                                m.replaceInstruction(
-                                    idx,
-                                    "$invokeOp $regExpr, $CHAT_HEAD_ACTION->safeAddOverlayView(Landroid/view/ViewManager;Landroid/view/View;Landroid/view/ViewGroup\$LayoutParams;)V",
-                                )
-                                touched = true
-                            }
-                            "Landroid/view/ViewManager;->updateViewLayout(Landroid/view/View;Landroid/view/ViewGroup\$LayoutParams;)V",
-                            "Landroid/view/WindowManager;->updateViewLayout(Landroid/view/View;Landroid/view/ViewGroup\$LayoutParams;)V" -> {
-                                m.replaceInstruction(
-                                    idx,
-                                    "$invokeOp $regExpr, $CHAT_HEAD_ACTION->safeUpdateOverlayLayout(Landroid/view/ViewManager;Landroid/view/View;Landroid/view/ViewGroup\$LayoutParams;)V",
-                                )
-                                touched = true
-                            }
-                            "Landroid/view/ViewManager;->removeView(Landroid/view/View;)V",
-                            "Landroid/view/WindowManager;->removeView(Landroid/view/View;)V" -> {
-                                m.replaceInstruction(
-                                    idx,
-                                    "$invokeOp $regExpr, $CHAT_HEAD_ACTION->safeRemoveOverlayView(Landroid/view/ViewManager;Landroid/view/View;)V",
-                                )
-                                touched = true
-                            }
-                            "Landroid/view/WindowManager;->removeViewImmediate(Landroid/view/View;)V" -> {
-                                m.replaceInstruction(
-                                    idx,
-                                    "$invokeOp $regExpr, $CHAT_HEAD_ACTION->safeRemoveOverlayViewImmediate(Landroid/view/WindowManager;Landroid/view/View;)V",
-                                )
-                                touched = true
-                            }
-                        }
+                        m.replaceInstruction(idx, "$call, $CHAT_HEAD_ACTION->${windowCall.hook(knownManager)}")
+                        touched = true
                     }
                     if (touched) wmHookedMethods.add(m)
                 }
