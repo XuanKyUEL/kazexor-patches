@@ -30,10 +30,13 @@ import app.zaxor.extension.zalo.buglog.ZaxorLog;
  * a home-screen folder) is the top app, so the chat never gets it and cannot be closed by swiping.
  *
  * <p>This watches swipes that start in the system gesture area at the left or right edge of the
- * open chat window. When no back event reaches the window shortly after one, it delivers the back
- * itself: it closes the keyboard if the keyboard was open, otherwise it sends {@code KEYCODE_BACK}
- * to the window. When the system took the swipe over (the window got {@code ACTION_CANCEL}) but
- * its back event comes later than that, the late one is dropped so the chat does not go back twice.
+ * open chat window. The system takes the swipes it turns into a back: the window then gets
+ * {@code ACTION_CANCEL}, or (on HyperOS with an app below) no touch at all. So a back swipe the
+ * window sees to its end gets no back from the system, and this delivers one at once: it closes the
+ * keyboard if the keyboard was open, otherwise it sends {@code KEYCODE_BACK} to the window. For a
+ * swipe the system took over, it waits a moment for the system's back and delivers one only if
+ * none came. After it delivered one, a late system back reaching the window is dropped so the chat
+ * does not go back twice.
  * Without gesture navigation (no gesture area, and the settings do not say gestures) nothing
  * changes.
  *
@@ -43,11 +46,9 @@ import app.zaxor.extension.zalo.buglog.ZaxorLog;
 final class MiniChatEdgeBack {
     private static final String TAG = "ChatHeadAction";
 
-    /** Wait for the system's own back after a swipe the window saw to its end. */
-    static final long SYSTEM_BACK_WAIT_MS = 250;
     /** Wait for the system's own back after the system took the swipe over. */
     static final long TAKEN_OVER_BACK_WAIT_MS = 400;
-    /** How long a late system back is dropped after this sent one. */
+    /** How long a late system back is dropped after this delivered one. */
     static final long LATE_BACK_DROP_MS = 1500;
     /** Inward travel that makes a swipe the window saw to its end a back swipe. */
     static final float BACK_SWIPE_DP = 32.0f;
@@ -195,19 +196,25 @@ final class MiniChatEdgeBack {
             log("Mini Chat edge swipe: " + travel + ", not a back swipe");
             return;
         }
-        log("Mini Chat edge swipe: " + travel + ", waiting for the system's back");
         final long startedAt = swipeStartedAt;
         final boolean keyboard = keyboardAtStart;
         final WeakReference<View> ref = new WeakReference<>(window);
         if (pending != null) MAIN.removeCallbacks(pending);
         pending = () -> {
             pending = null;
-            backIfMissing(ref.get(), startedAt, keyboard, takenOver);
+            deliverBack(ref.get(), startedAt, keyboard, takenOver);
         };
-        MAIN.postDelayed(pending, takenOver ? TAKEN_OVER_BACK_WAIT_MS : SYSTEM_BACK_WAIT_MS);
+        if (takenOver) {
+            log("Mini Chat edge swipe: " + travel + ", waiting for the system's back");
+            MAIN.postDelayed(pending, TAKEN_OVER_BACK_WAIT_MS);
+        } else {
+            // The system did not take it, so it sends no back: deliver one once Zalo has the UP.
+            log("Mini Chat edge swipe: " + travel + ", the system did not take it");
+            MAIN.post(pending);
+        }
     }
 
-    private static void backIfMissing(View window, long startedAt, boolean keyboard, boolean takenOver) {
+    private static void deliverBack(View window, long startedAt, boolean keyboard, boolean takenOver) {
         try {
             if (window == null || !isOpenChat(window)) {
                 log("Mini Chat edge swipe: the chat closed by itself");
@@ -217,26 +224,31 @@ final class MiniChatEdgeBack {
                 log("Mini Chat edge swipe: the system's back arrived");
                 return;
             }
+            String why = takenOver ? "no back from the system" : "back swipe";
             if (keyboard) {
                 // A system back closes the keyboard first; if it is already gone, something did.
-                if (isKeyboardVisible(window)) {
-                    InputMethodManager imm = window.getContext().getSystemService(InputMethodManager.class);
-                    if (imm != null) imm.hideSoftInputFromWindow(window.getWindowToken(), 0);
-                    log("Mini Chat edge swipe: no back from the system, closed the keyboard");
+                if (!isKeyboardVisible(window)) {
+                    log("Mini Chat edge swipe: the keyboard closed by itself");
+                    return;
                 }
+                InputMethodManager imm = window.getContext().getSystemService(InputMethodManager.class);
+                if (imm != null) imm.hideSoftInputFromWindow(window.getWindowToken(), 0);
+                dropLateBacks();
+                log("Mini Chat edge swipe: " + why + ", closed the keyboard");
                 return;
             }
-            if (takenOver) {
-                dropLateBack = true;
-                dropLateBackUntil = SystemClock.uptimeMillis() + LATE_BACK_DROP_MS;
-            }
+            dropLateBacks();
             sendBack(window);
-            log("Mini Chat edge swipe: no back from the system, sent back"
-                + (takenOver ? " (swipe taken over by the system)" : ""));
+            log("Mini Chat edge swipe: " + why + ", sent back");
         } catch (Throwable error) {
             ZaxorLog.swallowedOnce(Patch.CHAT_HEADS_INSTEAD_OF_ANDROID_BUBBLES, TAG,
                 "Mini Chat edge swipe back failed", error);
         }
+    }
+
+    private static void dropLateBacks() {
+        dropLateBack = true;
+        dropLateBackUntil = SystemClock.uptimeMillis() + LATE_BACK_DROP_MS;
     }
 
     private static void sendBack(View window) {
