@@ -21,6 +21,41 @@ import static org.junit.Assert.fail;
 public class LocketWave13EnginesTest {
 
     @Test
+    public void losslessPassthroughIsRestrictedToConfirmedH264Sources() {
+        assertTrue(LocketVideoHelper.isSafePassthroughVideoMime("video/avc"));
+        assertTrue(LocketVideoHelper.isSafePassthroughVideoMime(" VIDEO/AVC "));
+        assertFalse(LocketVideoHelper.isSafePassthroughVideoMime("video/hevc"));
+        assertFalse(LocketVideoHelper.isSafePassthroughVideoMime("video/x-vnd.on2.vp9"));
+        assertFalse(LocketVideoHelper.isSafePassthroughVideoMime(null));
+    }
+
+    @Test
+    public void media3UploadTranscodeRequestsAvcOutput() {
+        TestTransformerBuilder builder = new TestTransformerBuilder();
+        LocketVideoHelper.forceH264OutputMimeType(builder);
+        assertEquals("video/avc", builder.videoMimeType);
+    }
+
+    @Test
+    public void media3UploadMimeConfigurationFailureIsNotSilentlyIgnored() {
+        try {
+            LocketVideoHelper.forceH264OutputMimeType(new Object());
+            fail("Expected missing Media3 MIME setter to reject the transcode setup");
+        } catch (IllegalStateException expected) {
+            assertTrue(expected.getMessage().contains("AVC"));
+        }
+    }
+
+    public static final class TestTransformerBuilder {
+        String videoMimeType;
+
+        public TestTransformerBuilder setVideoMimeType(String mimeType) {
+            videoMimeType = mimeType;
+            return this;
+        }
+    }
+
+    @Test
     public void colorToneMatrixNeutralReturnsNullAndSlidersProduceValidMatrix() {
         assertNull(LocketColorToneEngine.buildToneMatrix(0, 0, 0, 0));
         float[] warm = LocketColorToneEngine.buildToneMatrix(30, 0, 20, 15);

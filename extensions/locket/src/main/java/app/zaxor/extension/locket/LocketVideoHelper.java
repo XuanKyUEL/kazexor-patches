@@ -5,6 +5,8 @@ package app.zaxor.extension.locket;
 
 import android.graphics.Bitmap;
 import android.graphics.Canvas;
+import android.media.MediaExtractor;
+import android.media.MediaFormat;
 import android.media.MediaMetadataRetriever;
 import android.net.Uri;
 import android.os.SystemClock;
@@ -671,6 +673,7 @@ public final class LocketVideoHelper {
         int displayedW = 0;
         int displayedH = 0;
         long durationMs = 0L;
+        String sourceVideoMime = null;
 
         MediaMetadataRetriever retriever = null;
         try {
@@ -707,6 +710,17 @@ public final class LocketVideoHelper {
             return false;
         } finally {
             releaseQuietly(retriever);
+        }
+
+        if (passthroughActive && sourceFile != null) {
+            sourceVideoMime = readVideoMimeType(sourceFile);
+            if (!isSafePassthroughVideoMime(sourceVideoMime)) {
+                passthroughActive = false;
+                if (LocketPatchesLogger.isDetailed()) {
+                    LocketPatchesLogger.debug("Video", "Skipped lossless passthrough (unsupported or unknown source codec: "
+                            + String.valueOf(sourceVideoMime) + "); using Media3");
+                }
+            }
         }
 
         boolean noCropNeedsTranscode = LocketPatchesSettings.isApplied(LocketPatchFeature.VIDEO_FILTERS_AND_STAMP)
@@ -800,6 +814,52 @@ public final class LocketVideoHelper {
         } catch (Throwable ignored) {
         }
         return 0L;
+    }
+
+    private static String readVideoMimeType(File sourceFile) {
+        if (sourceFile == null || !sourceFile.isFile() || !sourceFile.canRead()) {
+            return null;
+        }
+        MediaExtractor extractor = null;
+        try {
+            extractor = new MediaExtractor();
+            extractor.setDataSource(sourceFile.getAbsolutePath());
+            for (int index = 0; index < extractor.getTrackCount(); index++) {
+                MediaFormat format = extractor.getTrackFormat(index);
+                String mime = format.getString(MediaFormat.KEY_MIME);
+                if (mime != null && mime.regionMatches(true, 0, "video/", 0, 6)) {
+                    return mime.trim();
+                }
+            }
+        } catch (IOException | RuntimeException ignored) {
+            return null;
+        } finally {
+            if (extractor != null) {
+                try {
+                    extractor.release();
+                } catch (RuntimeException ignored) {
+                    // Preserve the Media3 transcode path when OEM extractor cleanup fails.
+                }
+            }
+        }
+        return null;
+    }
+
+    static boolean isSafePassthroughVideoMime(String mime) {
+        return mime != null && "video/avc".equalsIgnoreCase(mime.trim());
+    }
+
+    static void forceH264OutputMimeType(Object transformerBuilder) {
+        if (transformerBuilder == null) {
+            return;
+        }
+        try {
+            Method setVideoMimeType = transformerBuilder.getClass().getMethod("setVideoMimeType", String.class);
+            setVideoMimeType.invoke(transformerBuilder, "video/avc");
+        } catch (ReflectiveOperationException | RuntimeException ex) {
+            LocketPatchesLogger.error("Video", "Could not set Media3 upload video MIME type to AVC", ex);
+            throw new IllegalStateException("Could not configure AVC output for Locket video upload", ex);
+        }
     }
 
     /** Converts a live user kbps preset (`0` = Auto adaptive, `> 0` = clamped bps) into encoder bps. */

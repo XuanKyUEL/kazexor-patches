@@ -18,6 +18,7 @@ import com.android.tools.smali.dexlib2.Opcode
 import com.android.tools.smali.dexlib2.iface.instruction.FiveRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.NarrowLiteralInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
+import com.android.tools.smali.dexlib2.iface.instruction.RegisterRangeInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.ReferenceInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.TwoRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.reference.FieldReference
@@ -30,6 +31,8 @@ private const val STRING_TYPE = "Ljava/lang/String;"
 private const val FILE_TYPE = "Ljava/io/File;"
 private const val OBJECT_TYPE = "Ljava/lang/Object;"
 private const val REACT_PROMISE_TYPE = "Lcom/facebook/react/bridge/Promise;"
+private const val MEDIA3_TRANSFORMER_BUILDER_TYPE = "Landroidx/media3/transformer/Transformer\$Builder;"
+private const val MEDIA3_TRANSFORMER_TYPE = "Landroidx/media3/transformer/Transformer;"
 
 private val cropVideoFingerprint = Fingerprint(
     definingClass = VIDEO_TRANSFORMER_CLASS,
@@ -731,6 +734,39 @@ private fun hookVideoTransformerCropVideo(cropMethod: MutableMethod) {
             return-void
             :cond_continue_transcode
         """.trimIndent(),
+    )
+
+    hookVideoTransformerH264Output(cropMethod)
+}
+
+/** Forces uploaded transcodes to AVC so HEVC inputs are encoded in Locket-compatible format. */
+private fun hookVideoTransformerH264Output(cropMethod: MutableMethod) {
+    if (cropMethod.containsCallToMethod(LOCKET_VIDEO_HELPER_CLASS, "forceH264OutputMimeType")) {
+        return
+    }
+
+    val buildCalls = cropMethod.instructions.withIndex().filter { (_, instruction) ->
+        val reference = (instruction as? ReferenceInstruction)?.reference as? MethodReference
+        reference != null && reference.definingClass == MEDIA3_TRANSFORMER_BUILDER_TYPE &&
+            reference.name == "build" && reference.parameterTypes.isEmpty() &&
+            reference.returnType == MEDIA3_TRANSFORMER_TYPE
+    }
+    if (buildCalls.size != 1) {
+        throw PatchException(
+            "Expected 1 Media3 Transformer.Builder.build() call in VideoTransformer.cropVideo, found ${buildCalls.size}.",
+        )
+    }
+
+    val (buildIndex, buildInstruction) = buildCalls.single()
+    val builderRegister = when (buildInstruction) {
+        is FiveRegisterInstruction -> buildInstruction.registerC
+        is RegisterRangeInstruction -> buildInstruction.startRegister
+        else -> throw PatchException("Unsupported invoke shape for Media3 Transformer.Builder.build().")
+    }
+    cropMethod.addInstructions(
+        buildIndex,
+        "invoke-static {${cropMethod.smaliRegisterName(builderRegister)}}, " +
+            "$LOCKET_VIDEO_HELPER_CLASS->forceH264OutputMimeType($OBJECT_TYPE)V",
     )
 }
 
