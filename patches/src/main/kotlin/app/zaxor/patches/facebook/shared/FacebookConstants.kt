@@ -1,5 +1,5 @@
 // patches/src/main/kotlin/app/zaxor/patches/facebook/shared/FacebookConstants.kt
-// Kotlin / Morphe Patcher 2.7 (JVM 11, Android API 26) / Canonical Facebook X0R Wave O constants & 150 Zero-Stub Feature IDs
+// Kotlin / Morphe Patcher 2.7 (JVM 11, Android API 26) / Canonical Facebook X0R Wave S constants & 151 Zero-Stub Feature IDs
 
 package app.zaxor.patches.facebook.shared
 
@@ -31,6 +31,7 @@ internal object FacebookConstants {
     const val WAVE_O_PLAYER_NAV_HOOKS_CLASS = "Lapp/zaxor/extension/facebook/FacebookWaveOPlayerNavHooks;"
     const val WAVE_O_INNOVATIONS_HOOKS_CLASS = "Lapp/zaxor/extension/facebook/FacebookWaveOInnovationsHooks;"
     const val WINDOW_CONTROLLER_CLASS = "Lapp/zaxor/extension/facebook/FacebookWindowController;"
+    const val TRUSTED_SELF_CLASS = "Lapp/zaxor/extension/facebook/FacebookTrustedSelf;"
     const val SETTINGS_ACTIVITY_NAME = "app.zaxor.extension.facebook.FacebookSettingsActivity"
     const val OPEN_IN_APP_ACTIVITY_NAME = "app.zaxor.extension.facebook.FacebookOpenInAppActivity"
     const val OPEN_IN_APP_ACTIVITY_DESC = "Lapp/zaxor/extension/facebook/FacebookOpenInAppActivity;"
@@ -89,15 +90,15 @@ internal object FacebookConstants {
     val COMPATIBILITY_FACEBOOK = Compatibility(
         name = "Facebook",
         packageName = PACKAGE_NAME,
-        description = "Customize Facebook with Facebook X0R (Aurora X0R Wave O Superset, 151 zero-stub verified patches): " +
+        description = "Customize Facebook with Facebook X0R (Aurora X0R Wave P+S Superset, 159 zero-stub verified patches): " +
             "Ads & Commercial (Sponsored Feed, Stories, Reels, Marketplace, Search, Profile, Affiliate Links, Ad Prefetch, Audience Network, Instant Games, Promo Notifications), " +
             "Feed & AI Clean-Up (Suggested/PYMK, Inline Reels, Meta AI Feed/Questions/Search/Comment Summaries, AI-Detected Posts, Advanced Content/Source/Language Filters, Post Prompts, Full Text, Fold Long Text, Auto-Translation Off, See Who Shared, Photo Carousel, Action Row & Menu Customizer, Confirm Like/Follow, Profile Pictures), " +
             "Native Downloads (Photo, Video, Reel, Story), " +
             "Video & Audio (Background Play, PiP, Default Quality, Keep Feed Muted, Tap-to-Play, Resume Long Videos, Buffer & 10ms Wakeup Fix, Frame Step, Skip Silence, Pinch-to-Zoom, Keep Progress Bar), " +
-            "Reels & Stories (Double-Tap Like/Skip, Hold 2x, Remember Speed, Tap Shows Controls, Newest First, Gestures, Overlays & OLED Burn-In Guard, Force Original Audio / No AI Dubbing, Followed-Only & No Mid-Cards, Stop Story Auto-Advance, Story Taps, Rings, Suggested Stories, Round Tray, Story Viewer Cleanup), " +
-            "Comments, Search & Profiles (Default Sort, Full Height, Composer Cleanup, Auto-Expand Replies, Date Range, Posts Tab, Profile Search, Saved Button, Hide Notes, Local Friends Diff), " +
-            "Chats, Nav & Menu (Chat Cleanup, Open Messenger, Local Chat Background, Share to Chats, Hide Tabs/Reels Tab, Marketplace-Only, Start Tab, Tab Bar Layout, Remove Marketplace Gap, Menu Promos, Aurora Menu Shortcuts, Open in Facebook Share, Share Sheet Customizer), " +
-            "Appearance & System (AMOLED Pure Black, Force Dark Mode, Custom Accent, Material You, Badge/Logo Colors, System Font, Custom Header Text, Custom Launcher Icon, Hold Analytics/Papaya/Sensors, Hide Meta Upsells, Disable Transitions, Optimize GC Stalls, x86 Start, Coexist & Clone), " +
+            "Reels & Stories (Double-Tap Like/Skip, Hold 2x, Remember Speed, Tap Shows Controls, Newest First, Gestures, Overlays & OLED Burn-In Guard, Force Original Audio / No AI Dubbing, Followed-Only & No Mid-Cards, Hide Low-Like Reels, Hide Stars Support Pill, Stop Story Auto-Advance, Story Taps, Rings, Suggested Stories, Round Tray, Story Viewer Cleanup), " +
+            "Comments, Search & Profiles (Default Sort, Full Height, Composer Cleanup, Auto-Expand Replies, View-Only Comments, Date Range, Posts Tab, Profile Search, Saved Button, Hide Notes, Local Friends Diff), " +
+            "Chats, Nav & Menu (Chat Cleanup, Open Messenger, Local Chat Background, Share to Chats, Hide Tabs/Reels Tab, Marketplace-Only, Start Tab, Tab Bar Layout, Remove Marketplace Gap, Menu Promos, Aurora Menu Shortcuts, Likes & Reactions Shortcut, Route Instagram Links to Clone, Open in Facebook Share, Share Sheet Customizer), " +
+            "Appearance & System (AMOLED Pure Black, Force Dark Mode, Custom Accent, Material You, Badge/Logo Colors, System Font, Custom Header Text, Custom Launcher Icon, App Icon in Recents, Switches Meta Can See Audit Panel, Hold Analytics/Papaya/Sensors, Hide Meta Upsells, Disable Transitions, Optimize GC Stalls, x86 Start, Coexist & Clone), " +
             "plus 12 Original KazeXor Innovations (Focus Reading & Grayscale Mode, Private Bookmark Vault, Anti-Doomscroll Guard, Quiet Hours Automator, Spoiler Shield Regex/Expiry, Pre-Upload EXIF Stripper, Audio Loudness/A-B Loop/Sleep Timer, Link Forensics Sheet, VIP/Groups Feed Lenses, Battery/Thermal Governor, Smart Cache Budget Trimmer, A11y Ergonomics). " +
             "100% non-root, zero hardcoded Redex names.",
         apkFileType = ApkFileType.XAPK,
@@ -266,7 +267,7 @@ internal object FacebookFeatureId {
     const val SELLER_VIEW_PROFILE = "seller_view_profile"
     const val HIDE_GET_MESSENGER_CARD = "hide_get_messenger_card"
 
-    // 11. System, Security & Coexistence (14)
+    // 11. System, Security & Coexistence (15)
     const val AMOLED_DARK_THEME = "amoled_dark_theme"
     const val OLED_DIMMER_120HZ = "oled_dimmer_120hz"
     const val BIOMETRIC_APP_LOCK = "biometric_app_lock"
@@ -276,6 +277,7 @@ internal object FacebookFeatureId {
     const val STOP_UPDATE_PROMPTS = "stop_update_prompts"
     const val DISABLE_PLAY_STORE_UPDATES = "disable_play_store_updates"
     const val COEXIST_META_RESTORE_TRUST = "coexist_meta_restore_trust"
+    const val FIX_INTERNAL_LINKS = "fix_internal_links"
     const val CHANGE_PACKAGE_NAME = "change_package_name"
     const val HIDE_META_UPSELLS = "hide_meta_upsells"
     const val DISABLE_SCREEN_TRANSITIONS = "disable_screen_transitions"
@@ -295,6 +297,15 @@ internal object FacebookFeatureId {
     const val FB_BATTERY_THERMAL_GOVERNOR = "fb_battery_thermal_governor"
     const val FB_SMART_CACHE_TRIMMER = "fb_smart_cache_trimmer"
     const val FB_A11Y_ERGONOMICS = "fb_a11y_ergonomics"
+
+    // 13. Wave P Fresh Upstream Sync (HushFacebook Dec 7-8, 2026) (7)
+    const val FB_HIDE_LOW_LIKE_REELS = "fb_hide_low_like_reels"
+    const val FB_APP_ICON_IN_RECENTS = "fb_app_icon_in_recents"
+    const val FB_VIEW_ONLY_COMMENTS = "fb_view_only_comments"
+    const val FB_HIDE_STARS_SUPPORT_PILL = "fb_hide_stars_support_pill"
+    const val FB_LIKES_REACTIONS_SHORTCUT = "fb_likes_reactions_shortcut"
+    const val FB_ROUTE_IG_LINKS_TO_CLONE = "fb_route_ig_links_to_clone"
+    const val FB_META_VISIBILITY_AUDIT_LIST = "fb_meta_visibility_audit_list"
 
     val ALL: List<String> = listOf(
         // 1. Ads (11)
@@ -431,7 +442,7 @@ internal object FacebookFeatureId {
         HIDE_TAB_BADGES,
         SELLER_VIEW_PROFILE,
         HIDE_GET_MESSENGER_CARD,
-        // 11. System & Coexist (14)
+        // 11. System & Coexist (15)
         AMOLED_DARK_THEME,
         OLED_DIMMER_120HZ,
         BIOMETRIC_APP_LOCK,
@@ -441,6 +452,7 @@ internal object FacebookFeatureId {
         STOP_UPDATE_PROMPTS,
         DISABLE_PLAY_STORE_UPDATES,
         COEXIST_META_RESTORE_TRUST,
+        FIX_INTERNAL_LINKS,
         CHANGE_PACKAGE_NAME,
         HIDE_META_UPSELLS,
         DISABLE_SCREEN_TRANSITIONS,
@@ -459,5 +471,13 @@ internal object FacebookFeatureId {
         FB_BATTERY_THERMAL_GOVERNOR,
         FB_SMART_CACHE_TRIMMER,
         FB_A11Y_ERGONOMICS,
+        // 13. Wave P Fresh Upstream Sync (7)
+        FB_HIDE_LOW_LIKE_REELS,
+        FB_APP_ICON_IN_RECENTS,
+        FB_VIEW_ONLY_COMMENTS,
+        FB_HIDE_STARS_SUPPORT_PILL,
+        FB_LIKES_REACTIONS_SHORTCUT,
+        FB_ROUTE_IG_LINKS_TO_CLONE,
+        FB_META_VISIBILITY_AUDIT_LIST,
     )
 }

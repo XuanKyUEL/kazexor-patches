@@ -39,6 +39,13 @@ public final class CapCutSettings {
     public static final String KEY_REAL_VERSION_CODE = "capcut_real_version_code";
     public static final String KEY_PILL_X = "capcut_pill_x";
     public static final String KEY_PILL_Y = "capcut_pill_y";
+    public static final String KEY_MATTE_STYLE = "capcut_matte_style"; // 0=2.39:1, 1=1.85:1, 2=4:5, 3=1:1
+    public static final String KEY_BATTERY_MIN_PCT = "capcut_battery_min_pct"; // 5..40, default 15
+    public static final String KEY_AUTO_TRIM_MB = "capcut_auto_trim_mb"; // 128..4096, default 512
+    public static final String KEY_PINNED_DRAFTS = "capcut_pinned_drafts"; // newline-delimited draft names
+    public static final String KEY_EXPORT_HISTORY = "capcut_export_history_v1";
+    public static final String KEY_LAST_SNAPSHOT_MS = "capcut_last_snapshot_ms";
+    public static final String KEY_FONT_SCALE_PCT = "capcut_font_scale_pct";
 
     private static final String PREFIX_FEAT = "feat_";
     private static final String PREFIX_UNDO = "undo_";
@@ -134,7 +141,9 @@ public final class CapCutSettings {
         if (!isFeatureToggledOn(f)) return false;
         boolean securityCritical = f == CapCutPatchFeature.BIOMETRIC_APP_LOCK
                 || f == CapCutPatchFeature.PRIVACY_RECENTS_SHIELD
-                || f == CapCutPatchFeature.CRASH_HANDLER_LOGS;
+                || f == CapCutPatchFeature.CRASH_HANDLER_LOGS
+                || f == CapCutPatchFeature.RESTORE_SIGNING_CERTIFICATE
+                || f == CapCutPatchFeature.SCOPE_CLONE_DEEPLINKS;
         if (!securityCritical) {
             if (isMasterPaused()) return false;
             if (CapCutLogger.isSafeModeActive()) return false;
@@ -255,6 +264,73 @@ public final class CapCutSettings {
         putInt(KEY_LOUDNESS_MB, clamp(mb, 0, 900));
     }
 
+    public static int getMatteStyle() {
+        return clamp(getInt(KEY_MATTE_STYLE, 0), 0, 3);
+    }
+
+    public static void setMatteStyle(int style) {
+        putInt(KEY_MATTE_STYLE, clamp(style, 0, 3));
+    }
+
+    public static int getBatteryMinPct() {
+        return clamp(getInt(KEY_BATTERY_MIN_PCT, 15), 5, 40);
+    }
+
+    public static void setBatteryMinPct(int pct) {
+        putInt(KEY_BATTERY_MIN_PCT, clamp(pct, 5, 40));
+    }
+
+    public static int getAutoTrimThresholdMb() {
+        return clamp(getInt(KEY_AUTO_TRIM_MB, 512), 128, 4096);
+    }
+
+    public static void setAutoTrimThresholdMb(int mb) {
+        putInt(KEY_AUTO_TRIM_MB, clamp(mb, 128, 4096));
+    }
+
+    public static Set<String> getPinnedDrafts() {
+        String raw = getString(KEY_PINNED_DRAFTS, "");
+        if (raw.isEmpty()) return Collections.emptySet();
+        Set<String> out = new HashSet<>();
+        for (String line : raw.split("\n")) {
+            String trimmed = line.trim();
+            if (!trimmed.isEmpty()) out.add(trimmed);
+        }
+        return Collections.unmodifiableSet(out);
+    }
+
+    public static boolean togglePinnedDraft(String draftName) {
+        if (draftName == null) return false;
+        String clean = draftName.trim().replace('\n', ' ');
+        if (clean.isEmpty()) return false;
+        Set<String> set = new HashSet<>(getPinnedDrafts());
+        boolean pinned;
+        if (set.contains(clean)) {
+            set.remove(clean);
+            pinned = false;
+        } else {
+            if (set.size() >= 64) return false;
+            set.add(clean);
+            pinned = true;
+        }
+        StringBuilder sb = new StringBuilder();
+        for (String s : set) {
+            if (sb.length() > 0) sb.append('\n');
+            sb.append(s);
+        }
+        putString(KEY_PINNED_DRAFTS, sb.toString());
+        CapCutLogger.recordHit(CapCutPatchFeature.PINNED_PROJECTS_LEDGER.id);
+        return pinned;
+    }
+
+    public static int getFontScalePct() {
+        return clamp(getInt(KEY_FONT_SCALE_PCT, 100), 85, 125);
+    }
+
+    public static void setFontScalePct(int pct) {
+        putInt(KEY_FONT_SCALE_PCT, clamp(pct, 85, 125));
+    }
+
     public static int getRealVersionCode() {
         String raw = getString(KEY_REAL_VERSION_CODE, "0");
         try {
@@ -282,6 +358,27 @@ public final class CapCutSettings {
         }
     }
 
+    public static void recordExportHistory(long durationSec, boolean thermalWarm) {
+        if (!isFeatureActive(CapCutPatchFeature.EXPORT_HISTORY_LOG)) return;
+        String entry = new java.text.SimpleDateFormat("yyyy-MM-dd HH:mm", Locale.US).format(new java.util.Date())
+                + " • " + Math.max(1L, durationSec) + "s" + (thermalWarm ? " [warm]" : "");
+        String cur = getString(KEY_EXPORT_HISTORY, "");
+        String[] lines = cur.isEmpty() ? new String[0] : cur.split("\n");
+        StringBuilder sb = new StringBuilder(entry);
+        int limit = Math.min(lines.length, 19);
+        for (int i = 0; i < limit; i++) {
+            if (!lines[i].trim().isEmpty()) {
+                sb.append('\n').append(lines[i].trim());
+            }
+        }
+        putString(KEY_EXPORT_HISTORY, sb.toString());
+        CapCutLogger.recordHit("export_history_log");
+    }
+
+    public static String getExportHistorySummary() {
+        return getString(KEY_EXPORT_HISTORY, "");
+    }
+
     // --- Quick Profiles with Undo ---
 
     public static void saveUndoSnapshot() {
@@ -302,16 +399,42 @@ public final class CapCutSettings {
         return found;
     }
 
+    private static boolean isProtectedFromProfileOrBackup(CapCutPatchFeature f) {
+        return f == CapCutPatchFeature.BIOMETRIC_APP_LOCK
+                || f == CapCutPatchFeature.PRIVACY_RECENTS_SHIELD
+                || f == CapCutPatchFeature.RESTORE_SIGNING_CERTIFICATE
+                || f == CapCutPatchFeature.SCOPE_CLONE_DEEPLINKS;
+    }
+
+    private static String sanitizePinnedDraftsRaw(String raw) {
+        if (raw == null || raw.trim().isEmpty()) return "";
+        java.util.LinkedHashSet<String> cleanSet = new java.util.LinkedHashSet<>();
+        for (String line : raw.split("\\r?\\n")) {
+            String t = line.replaceAll("[\\p{Cntrl}]", "").trim();
+            if (t.isEmpty()) continue;
+            if (t.length() > 128) t = t.substring(0, 128);
+            cleanSet.add(t);
+            if (cleanSet.size() >= 64) break;
+        }
+        StringBuilder sb = new StringBuilder();
+        for (String s : cleanSet) {
+            if (sb.length() > 0) sb.append('\n');
+            sb.append(s);
+        }
+        return sb.toString();
+    }
+
     public static void applyProfile(String profileId) {
         saveUndoSnapshot();
         if ("creator_pro".equals(profileId)) {
             for (CapCutPatchFeature f : CapCutPatchFeature.values()) {
-                if (!f.buildTimeOnly && f != CapCutPatchFeature.BIOMETRIC_APP_LOCK) {
+                if (!f.buildTimeOnly && !isProtectedFromProfileOrBackup(f)) {
                     setFeatureToggled(f, f.section == CapCutPatchFeature.Section.EDITOR
                             || f.section == CapCutPatchFeature.Section.DRAFTS
                             || f.section == CapCutPatchFeature.Section.AUDIO
                             || f == CapCutPatchFeature.BLOCK_TELEMETRY_TRACKERS
                             || f == CapCutPatchFeature.ALLOW_FUNCTIONAL_HOSTS
+                            || f == CapCutPatchFeature.FIX_EFFECTS_FILTERS_LOADING
                             || f == CapCutPatchFeature.SANITIZE_SHARED_LINKS
                             || f == CapCutPatchFeature.CRASH_HANDLER_LOGS
                             || f == CapCutPatchFeature.DRAFT_CRASH_RECOVERY_NOTICE
@@ -320,7 +443,7 @@ public final class CapCutSettings {
             }
         } else if ("privacy_shield".equals(profileId)) {
             for (CapCutPatchFeature f : CapCutPatchFeature.values()) {
-                if (!f.buildTimeOnly && f != CapCutPatchFeature.BIOMETRIC_APP_LOCK) {
+                if (!f.buildTimeOnly && !isProtectedFromProfileOrBackup(f)) {
                     setFeatureToggled(f, f.section == CapCutPatchFeature.Section.PRIVACY
                             || f == CapCutPatchFeature.NOMEDIA_CACHE_GUARD
                             || f == CapCutPatchFeature.CRASH_HANDLER_LOGS
@@ -329,20 +452,21 @@ public final class CapCutSettings {
             }
         } else if ("battery_saver".equals(profileId)) {
             for (CapCutPatchFeature f : CapCutPatchFeature.values()) {
-                if (!f.buildTimeOnly && f != CapCutPatchFeature.BIOMETRIC_APP_LOCK) {
+                if (!f.buildTimeOnly && !isProtectedFromProfileOrBackup(f)) {
                     setFeatureToggled(f, f == CapCutPatchFeature.AMOLED_EDITOR_CANVAS
                             || f == CapCutPatchFeature.DISABLE_HAPTICS
                             || f == CapCutPatchFeature.BACKGROUND_PREVIEW_AUTOPAUSE
                             || f == CapCutPatchFeature.EXPORT_THERMAL_MONITOR
                             || f == CapCutPatchFeature.BLOCK_TELEMETRY_TRACKERS
                             || f == CapCutPatchFeature.ALLOW_FUNCTIONAL_HOSTS
+                            || f == CapCutPatchFeature.FIX_EFFECTS_FILTERS_LOADING
                             || f == CapCutPatchFeature.CRASH_HANDLER_LOGS
                             || f == CapCutPatchFeature.FLOATING_SETTINGS_PILL);
                 }
             }
         } else {
             for (CapCutPatchFeature f : CapCutPatchFeature.values()) {
-                if (f != CapCutPatchFeature.BIOMETRIC_APP_LOCK) {
+                if (!isProtectedFromProfileOrBackup(f)) {
                     setFeatureToggled(f, f.defaultEnabled);
                 }
             }
@@ -366,8 +490,15 @@ public final class CapCutSettings {
             root.put(KEY_SESSION_REMINDER_MIN, getSessionReminderMinutes());
             root.put(KEY_EAR_SAFE_PCT, getEarSafePct());
             root.put(KEY_LOUDNESS_MB, getLoudnessMb());
+            root.put(KEY_MATTE_STYLE, getMatteStyle());
+            root.put(KEY_BATTERY_MIN_PCT, getBatteryMinPct());
+            root.put(KEY_AUTO_TRIM_MB, getAutoTrimThresholdMb());
+            root.put(KEY_PINNED_DRAFTS, getString(KEY_PINNED_DRAFTS, ""));
             JSONObject feats = new JSONObject();
             for (CapCutPatchFeature f : CapCutPatchFeature.values()) {
+                if (isProtectedFromProfileOrBackup(f)) {
+                    continue;
+                }
                 feats.put(f.id, isFeatureToggledOn(f));
             }
             root.put("features", feats);
@@ -384,7 +515,11 @@ public final class CapCutSettings {
             if (!"zaxor-capcut-x0r".equals(root.optString("format", ""))) return -1;
             if (root.optInt("schema", -1) != 1) return -1;
             int updated = 0;
-            if (root.has(KEY_LANGUAGE)) { setLanguage(root.optString(KEY_LANGUAGE, "auto")); updated++; }
+            Object langObj = root.opt(KEY_LANGUAGE);
+            if (langObj instanceof String && AuroraI18n.isSupportedMode((String) langObj)) {
+                setLanguage((String) langObj);
+                updated++;
+            }
             if (root.has(KEY_DIMMER_LEVEL)) { setDimmerLevel(root.optInt(KEY_DIMMER_LEVEL, 0)); updated++; }
             if (root.has(KEY_DIMMER_WARM)) { setDimmerWarm(root.optBoolean(KEY_DIMMER_WARM, false)); updated++; }
             if (root.has(KEY_ORIENTATION_MODE)) { setOrientationMode(root.optInt(KEY_ORIENTATION_MODE, 0)); updated++; }
@@ -394,14 +529,19 @@ public final class CapCutSettings {
             if (root.has(KEY_SESSION_REMINDER_MIN)) { setSessionReminderMinutes(root.optInt(KEY_SESSION_REMINDER_MIN, 60)); updated++; }
             if (root.has(KEY_EAR_SAFE_PCT)) { setEarSafePct(root.optInt(KEY_EAR_SAFE_PCT, 75)); updated++; }
             if (root.has(KEY_LOUDNESS_MB)) { setLoudnessMb(root.optInt(KEY_LOUDNESS_MB, 300)); updated++; }
+            if (root.has(KEY_MATTE_STYLE)) { setMatteStyle(root.optInt(KEY_MATTE_STYLE, 0)); updated++; }
+            if (root.has(KEY_BATTERY_MIN_PCT)) { setBatteryMinPct(root.optInt(KEY_BATTERY_MIN_PCT, 15)); updated++; }
+            if (root.has(KEY_AUTO_TRIM_MB)) { setAutoTrimThresholdMb(root.optInt(KEY_AUTO_TRIM_MB, 512)); updated++; }
+            if (root.has(KEY_PINNED_DRAFTS)) { putString(KEY_PINNED_DRAFTS, sanitizePinnedDraftsRaw(root.optString(KEY_PINNED_DRAFTS, ""))); updated++; }
             JSONObject feats = root.optJSONObject("features");
             if (feats != null) {
                 Iterator<String> it = feats.keys();
                 while (it.hasNext()) {
                     String k = it.next();
                     CapCutPatchFeature f = CapCutPatchFeature.byId(k);
-                    if (f != null && f != CapCutPatchFeature.BIOMETRIC_APP_LOCK) {
-                        setFeatureToggled(f, feats.optBoolean(k, f.defaultEnabled));
+                    Object val = feats.opt(k);
+                    if (f != null && !isProtectedFromProfileOrBackup(f) && val instanceof Boolean) {
+                        setFeatureToggled(f, (Boolean) val);
                         updated++;
                     }
                 }

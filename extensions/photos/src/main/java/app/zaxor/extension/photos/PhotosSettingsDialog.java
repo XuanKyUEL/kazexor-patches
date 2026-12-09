@@ -76,8 +76,8 @@ public final class PhotosSettingsDialog extends Dialog {
                 ACCENT_AMBER,
                 "https://github.com/K4Z3X0R/kazexor-patches",
                 new String[]{
-                        "Aurora X0R v2 UI Engine (14 Themes, 0.25x AGSL, Bento Ring Gauge & Adaptive 120Hz)",
-                        "40 non-root patches for Google Photos 8.3.0 with Pixel Spoof, Hide AI/Promos, DCIM, Phenotype, Toolkit, Timeline Filter & App Lock",
+                        "Aurora X0R v3.6 UI Engine (14 Themes, 0.25x AGSL, Bento Ring Gauge, 80 Languages + 8 RTL & Adaptive 120Hz)",
+                        "50 non-root patches for Google Photos 8.3.0 with Viewer EXIF HUD, Orientation Lock, Video Loudness, Notes Vault, .nomedia Shield, Hide AI/Promos, DCIM, Phenotype, Toolkit & App Lock",
                         "GPL-3.0 credits: bearinmindcat, lokesh-sparrow, rushiforai, RookieEnough/De-Vanced, hmy0901 & MorpheApp"
                 }
         );
@@ -234,13 +234,13 @@ public final class PhotosSettingsDialog extends Dialog {
                 "Tạm trả về hành vi Google Photos gốc mà không mất cài đặt. Khóa ứng dụng vẫn được giữ."));
         desc.setTextColor(aurora.textSecondary);
         desc.setTextSize(TypedValue.COMPLEX_UNIT_SP, 11.5f);
-        desc.setPadding(0, dp(2), dp(8), 0);
+        desc.setTextAlignment(View.TEXT_ALIGNMENT_VIEW_START);
+        desc.setPaddingRelative(0, dp(2), dp(8), 0);
         texts.addView(desc);
 
         card.addView(texts, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
 
         final AuroraComponents.AuroraSwitch sw = new AuroraComponents.AuroraSwitch(host, aurora, PhotosSettings.isMasterPaused());
-        sw.setContentDescription(PhotosI18n.t("Master Pause", "Tạm dừng toàn bộ"));
         sw.setOnCheckedChangeListener((btn, checked) -> {
             if (PhotosAppLock.isLockEnabled()) {
                 sw.setCheckedImmediate(!checked);
@@ -256,9 +256,28 @@ public final class PhotosSettingsDialog extends Dialog {
             rebuildHeroDashboard();
             PhotosRuntime.refreshActiveWindow();
         });
-        card.setOnClickListener(v -> sw.toggle());
+        bindSingleStopSwitch(card, sw);
         card.addView(sw);
         return card;
+    }
+
+    private void bindSingleStopSwitch(View tapArea, AuroraComponents.AuroraSwitch sw) {
+        sw.setClickable(false);
+        sw.setFocusable(false);
+        sw.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
+        tapArea.setClickable(true);
+        tapArea.setFocusable(true);
+        tapArea.setMinimumHeight(dp(48));
+        tapArea.setOnClickListener(v -> sw.toggle());
+        tapArea.setAccessibilityDelegate(new View.AccessibilityDelegate() {
+            @Override
+            public void onInitializeAccessibilityNodeInfo(View hostView, android.view.accessibility.AccessibilityNodeInfo info) {
+                super.onInitializeAccessibilityNodeInfo(hostView, info);
+                info.setClassName("android.widget.Switch");
+                info.setCheckable(true);
+                info.setChecked(sw.isChecked());
+            }
+        });
     }
 
     private View buildQuickStudiosGrid() {
@@ -294,8 +313,16 @@ public final class PhotosSettingsDialog extends Dialog {
                         PhotosTimelineFilter.getMode() + " · " + PhotosTimelineFilter.getConfiguredFolders().size()},
                 {"floatingbar", PhotosI18n.t("Floating Tab Bar", "Thanh điều hướng nổi"),
                         PhotosSettings.getFloatingTabBarStyle()},
+                {"notes", PhotosI18n.t("Photo Notes Vault", "Sổ ghi chú ảnh"),
+                        PhotosNotesVault.listNotes().size() + PhotosI18n.t(" offline notes", " ghi chú offline")},
                 {"spoof", PhotosI18n.t("Pixel Spoof Profile", "Giả lập thiết bị Pixel"),
-                        PhotosSettings.getSpoofProfile()}
+                        PhotosSettings.getSpoofProfile()},
+                {"journal", PhotosI18n.t("Photo Journal Vault", "Sổ tay ghi chú ảnh"),
+                        PhotosJournalVault.listNotes().size() + " " + PhotosI18n.t("offline notes", "ghi chú nội bộ")},
+                {"proxy", PhotosI18n.t("Per-App Proxy Router", "Proxy riêng HTTP/SOCKS5"),
+                        PhotosProxyRouter.getProxyHost().isEmpty()
+                                ? PhotosI18n.t("Not configured", "Chưa cấu hình")
+                                : PhotosProxyRouter.getProxyType().toUpperCase(Locale.US) + " " + PhotosProxyRouter.getProxyHost() + ":" + PhotosProxyRouter.getProxyPort()}
         };
 
         for (int r = 0; r < items.length; r += 2) {
@@ -493,20 +520,24 @@ public final class PhotosSettingsDialog extends Dialog {
         title.setTextColor(aurora.textPrimary);
         title.setTextSize(TypedValue.COMPLEX_UNIT_SP, 13.5f);
         title.setTypeface(Typeface.DEFAULT_BOLD);
+        title.setTextAlignment(View.TEXT_ALIGNMENT_VIEW_START);
         texts.addView(title);
 
         TextView desc = new TextView(host);
         desc.setText(f.getDescription());
         desc.setTextColor(aurora.textSecondary);
         desc.setTextSize(TypedValue.COMPLEX_UNIT_SP, 11.5f);
-        desc.setPadding(0, dp(2), dp(8), 0);
+        desc.setTextAlignment(View.TEXT_ALIGNMENT_VIEW_START);
+        desc.setPaddingRelative(0, dp(2), dp(8), 0);
         texts.addView(desc);
 
-        card.addView(texts, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+        LinearLayout switchArea = new LinearLayout(host);
+        switchArea.setOrientation(LinearLayout.HORIZONTAL);
+        switchArea.setGravity(Gravity.CENTER_VERTICAL);
+        switchArea.addView(texts, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
 
         final AuroraComponents.AuroraSwitch sw = new AuroraComponents.AuroraSwitch(
                 host, aurora, PhotosSettings.isFeatureToggledOn(f));
-        sw.setContentDescription(f.getTitle());
         sw.setOnCheckedChangeListener((btn, checked) -> {
             boolean isSec = f == PhotosPatchFeature.BIOMETRIC_APP_LOCK
                     || f == PhotosPatchFeature.PRIVACY_RECENTS_SHIELD;
@@ -545,8 +576,9 @@ public final class PhotosSettingsDialog extends Dialog {
             rebuildHeroDashboard();
             PhotosRuntime.refreshActiveWindow();
         });
-        card.setOnClickListener(v -> sw.toggle());
-        card.addView(sw);
+        bindSingleStopSwitch(switchArea, sw);
+        switchArea.addView(sw);
+        card.addView(switchArea, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
         return card;
     }
 
@@ -628,12 +660,110 @@ public final class PhotosSettingsDialog extends Dialog {
             showTimelineFilterDialog();
         } else if ("floatingbar".equals(id)) {
             showFloatingTabBarDialog();
+        } else if ("notes".equals(id)) {
+            showPhotoNotesVaultDialog();
         } else if ("spoof".equals(id)) {
             showSpoofProfileDialog();
+        } else if ("journal".equals(id)) {
+            showJournalVaultDialog();
+        } else if ("proxy".equals(id)) {
+            showProxyRouterDialog();
         } else if ("about".equals(id)) {
             AuroraAboutDialog.show(host, photosBrandSpec(),
                     PhotosSettings.getActiveFeatureCount(), PhotosSettings.getAppliedCount(), isViUi());
         }
+    }
+
+    private void showPhotoNotesVaultDialog() {
+        java.util.List<PhotosNotesVault.PhotoNote> notes = PhotosNotesVault.listNotes();
+        AlertDialog.Builder b = new AlertDialog.Builder(host)
+                .setTitle(PhotosI18n.t(
+                        "Offline Photo Notes (" + notes.size() + "/" + PhotosNotesVault.MAX_NOTES + ")",
+                        "Sổ ghi chú ảnh ngoại tuyến (" + notes.size() + "/" + PhotosNotesVault.MAX_NOTES + ")"));
+        if (notes.isEmpty()) {
+            b.setMessage(PhotosI18n.t(
+                    "No offline photo/album notes yet. Tap 'Add Note' to store private captions locally.",
+                    "Chưa có ghi chú nào. Bấm 'Thêm ghi chú' để lưu ghi chú ảnh riêng tư hoàn toàn offline."));
+        } else {
+            String[] labels = new String[notes.size()];
+            for (int i = 0; i < notes.size(); i++) {
+                PhotosNotesVault.PhotoNote n = notes.get(i);
+                labels[i] = n.title + (n.body.isEmpty() ? "" : "\n" + n.body);
+            }
+            b.setItems(labels, (d, idx) -> {
+                PhotosNotesVault.PhotoNote sel = notes.get(idx);
+                AlertDialog detail = new AlertDialog.Builder(host)
+                        .setTitle(sel.title)
+                        .setMessage(sel.body.isEmpty() ? sel.title : sel.body)
+                        .setNegativeButton(PhotosI18n.t("Delete", "Xóa"), (dd, ww) -> {
+                            PhotosNotesVault.deleteNote(sel.id);
+                            rebuildUi();
+                        })
+                        .setPositiveButton(PhotosI18n.t("Close", "Đóng"), null)
+                        .create();
+                PhotosAppLock.secureDialog(detail);
+                PhotosAppLock.trackOwnedDialog(detail);
+                detail.show();
+            });
+        }
+        b.setPositiveButton(PhotosI18n.t("Add Note", "Thêm ghi chú"), (d, w) -> {
+            LinearLayout box = new LinearLayout(host);
+            box.setOrientation(LinearLayout.VERTICAL);
+            box.setPadding(dp(18), dp(10), dp(18), dp(6));
+
+            TextView tLbl = new TextView(host);
+            tLbl.setText(PhotosI18n.t("Album or photo title", "Tên album hoặc ảnh"));
+            box.addView(tLbl);
+            EditText tEt = new EditText(host);
+            int tId = View.generateViewId();
+            tEt.setId(tId);
+            tLbl.setLabelFor(tId);
+            tEt.setMinHeight(dp(48));
+            tEt.setHint(PhotosI18n.t("Album or photo title", "Tên album hoặc ảnh"));
+            box.addView(tEt);
+
+            TextView bLbl = new TextView(host);
+            bLbl.setText(PhotosI18n.t("Private offline note", "Ghi chú riêng tư ngoại tuyến"));
+            bLbl.setPadding(0, dp(8), 0, 0);
+            box.addView(bLbl);
+            EditText bEt = new EditText(host);
+            int bId = View.generateViewId();
+            bEt.setId(bId);
+            bLbl.setLabelFor(bId);
+            bEt.setMinHeight(dp(48));
+            bEt.setHint(PhotosI18n.t("Private offline note…", "Ghi chú riêng tư ngoại tuyến…"));
+            bEt.setMinLines(3);
+            box.addView(bEt);
+
+            AlertDialog addDlg = new AlertDialog.Builder(host)
+                    .setTitle(PhotosI18n.t("New Offline Note", "Thêm ghi chú mới"))
+                    .setView(box)
+                    .setNegativeButton(PhotosI18n.t("Cancel", "Hủy"), null)
+                    .setPositiveButton(PhotosI18n.t("Save", "Lưu"), null)
+                    .create();
+            addDlg.setOnShowListener(sd -> addDlg.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener(v -> {
+                String titleVal = tEt.getText() != null ? tEt.getText().toString().trim() : "";
+                String bodyVal = bEt.getText() != null ? bEt.getText().toString() : "";
+                if (titleVal.isEmpty()) {
+                    tEt.setError(PhotosI18n.t("Title is required", "Vui lòng nhập tiêu đề"));
+                    tEt.requestFocus();
+                    return;
+                }
+                if (PhotosNotesVault.addNote(titleVal, bodyVal)) {
+                    Toast.makeText(host, PhotosI18n.t("Saved offline", "Đã lưu cục bộ"), Toast.LENGTH_SHORT).show();
+                    addDlg.dismiss();
+                    rebuildUi();
+                }
+            }));
+            PhotosAppLock.secureDialog(addDlg);
+            PhotosAppLock.trackOwnedDialog(addDlg);
+            addDlg.show();
+        });
+        b.setNegativeButton(PhotosI18n.t("Close", "Đóng"), null);
+        AlertDialog dlg = b.create();
+        PhotosAppLock.secureDialog(dlg);
+        PhotosAppLock.trackOwnedDialog(dlg);
+        dlg.show();
     }
 
     private void showQuickProfilesDialog() {
@@ -669,57 +799,100 @@ public final class PhotosSettingsDialog extends Dialog {
     private void showViewerAndDimmerDialog() {
         LinearLayout box = new LinearLayout(host);
         box.setOrientation(LinearLayout.VERTICAL);
-        box.setPadding(dp(18), dp(12), dp(18), dp(8));
+
+        TextView title = new TextView(host);
+        title.setText(PhotosI18n.t("Viewer & OLED Dimmer", "Trình xem & Bộ lọc dịu mắt"));
+        title.setTextColor(aurora.textPrimary);
+        title.setTextSize(TypedValue.COMPLEX_UNIT_SP, 17f);
+        title.setTypeface(Typeface.DEFAULT_BOLD);
+        title.setTextAlignment(View.TEXT_ALIGNMENT_VIEW_START);
+        if (android.os.Build.VERSION.SDK_INT >= 28) title.setAccessibilityHeading(true);
+        title.setPadding(0, 0, 0, dp(10));
+        box.addView(title);
 
         TextView bLabel = new TextView(host);
-        bLabel.setText(PhotosI18n.t(
-                "Viewer brightness boost: " + PhotosSettings.getViewerBrightnessPct() + "%",
-                "Độ sáng khi xem ảnh: " + PhotosSettings.getViewerBrightnessPct() + "%"));
+        String bBase = PhotosI18n.t("Viewer brightness boost", "Độ sáng khi xem ảnh");
+        bLabel.setText(bBase + ": " + PhotosSettings.getViewerBrightnessPct() + "%");
         bLabel.setTextColor(aurora.textPrimary);
+        bLabel.setTextAlignment(View.TEXT_ALIGNMENT_VIEW_START);
         box.addView(bLabel);
 
         AuroraComponents.AuroraSlider bSlider = new AuroraComponents.AuroraSlider(
                 host, aurora, 40, 100, 1, PhotosSettings.getViewerBrightnessPct());
+        int bSliderId = View.generateViewId();
+        bSlider.setId(bSliderId);
+        bLabel.setLabelFor(bSliderId);
+        bSlider.setUnit("%");
+        bSlider.setContentDescription(bBase);
         bSlider.setOnSliderChangeListener((val, fromUser) -> {
-            bLabel.setText(PhotosI18n.t("Viewer brightness boost: " + val + "%", "Độ sáng khi xem ảnh: " + val + "%"));
+            bLabel.setText(bBase + ": " + val + "%");
             PhotosSettings.setViewerBrightnessPct(val);
         });
         bSlider.setOnSliderReleaseListener(PhotosRuntime::refreshActiveWindow);
         box.addView(bSlider);
 
         TextView dLabel = new TextView(host);
-        dLabel.setText(PhotosI18n.t(
-                "Night dimmer intensity: " + PhotosSettings.getDimmerIntensityPct() + "%",
-                "Cường độ lọc dịu mắt: " + PhotosSettings.getDimmerIntensityPct() + "%"));
+        String dBase = PhotosI18n.t("Night dimmer intensity", "Cường độ lọc dịu mắt");
+        dLabel.setText(dBase + ": " + PhotosSettings.getDimmerIntensityPct() + "%");
         dLabel.setTextColor(aurora.textPrimary);
+        dLabel.setTextAlignment(View.TEXT_ALIGNMENT_VIEW_START);
         dLabel.setPadding(0, dp(12), 0, 0);
         box.addView(dLabel);
 
         AuroraComponents.AuroraSlider dSlider = new AuroraComponents.AuroraSlider(
                 host, aurora, 0, 65, 1, PhotosSettings.getDimmerIntensityPct());
+        int dSliderId = View.generateViewId();
+        dSlider.setId(dSliderId);
+        dLabel.setLabelFor(dSliderId);
+        dSlider.setUnit("%");
+        dSlider.setContentDescription(dBase);
         dSlider.setOnSliderChangeListener((val, fromUser) -> {
-            dLabel.setText(PhotosI18n.t("Night dimmer intensity: " + val + "%", "Cường độ lọc dịu mắt: " + val + "%"));
+            dLabel.setText(dBase + ": " + val + "%");
             PhotosSettings.setDimmerIntensityPct(val);
         });
         dSlider.setOnSliderReleaseListener(PhotosRuntime::refreshActiveWindow);
         box.addView(dSlider);
 
-        AlertDialog dlg = new AlertDialog.Builder(host)
-                .setTitle(PhotosI18n.t("Viewer & OLED Dimmer", "Trình xem & Bộ lọc dịu mắt"))
-                .setView(box)
-                .setPositiveButton(PhotosI18n.t("Toggle Warm/Black", "Đổi Ấm/Đen"), (d, w) -> {
+        final Dialog[] modalRef = new Dialog[1];
+        TextView warmBtn = AuroraComponents.makeButton(host, aurora,
+                PhotosI18n.t("Warm Amber Tint: ", "Ám vàng dịu mắt: ") + (PhotosSettings.isDimmerWarm() ? "ON" : "OFF"),
+                1, v -> {
                     PhotosSettings.setDimmerWarm(!PhotosSettings.isDimmerWarm());
+                    if (modalRef[0] != null) modalRef[0].dismiss();
                     rebuildUi();
                     PhotosRuntime.refreshActiveWindow();
-                })
-                .setNeutralButton(PhotosI18n.t("Dusk-to-Dawn: " + (PhotosSettings.isDimmerAutoNight() ? "ON" : "OFF"),
-                        "Tự bật 20h-6h: " + (PhotosSettings.isDimmerAutoNight() ? "BẬT" : "TẮT")), (d, w) -> {
+                });
+        LinearLayout.LayoutParams wlp = new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        wlp.topMargin = dp(12);
+        box.addView(warmBtn, wlp);
+
+        TextView autoBtn = AuroraComponents.makeButton(host, aurora,
+                PhotosI18n.t("Dusk-to-Dawn: " + (PhotosSettings.isDimmerAutoNight() ? "ON" : "OFF"),
+                        "Tự bật 20h-6h: " + (PhotosSettings.isDimmerAutoNight() ? "BẬT" : "TẮT")),
+                1, v -> {
                     PhotosSettings.setDimmerAutoNight(!PhotosSettings.isDimmerAutoNight());
+                    if (modalRef[0] != null) modalRef[0].dismiss();
                     rebuildUi();
                     PhotosRuntime.refreshActiveWindow();
-                })
-                .setNegativeButton(PhotosI18n.t("Done", "Xong"), (d, w) -> rebuildUi())
-                .create();
+                });
+        LinearLayout.LayoutParams alp = new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        alp.topMargin = dp(8);
+        box.addView(autoBtn, alp);
+
+        TextView doneBtn = AuroraComponents.makeButton(host, aurora,
+                PhotosI18n.t("Done", "Xong"), 0, v -> {
+                    if (modalRef[0] != null) modalRef[0].dismiss();
+                    rebuildUi();
+                });
+        LinearLayout.LayoutParams dlp = new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        dlp.topMargin = dp(10);
+        box.addView(doneBtn, dlp);
+
+        Dialog dlg = AuroraComponents.createGlassModal(host, aurora, auroraConfig, box);
+        modalRef[0] = dlg;
         PhotosAppLock.secureDialog(dlg);
         PhotosAppLock.trackOwnedDialog(dlg);
         dlg.show();
@@ -845,13 +1018,7 @@ public final class PhotosSettingsDialog extends Dialog {
     }
 
     private TextView buildSectionLabel(String text) {
-        TextView tv = new TextView(host);
-        tv.setText(text.toUpperCase(Locale.ROOT));
-        tv.setTextColor(aurora.accentInk);
-        tv.setTextSize(TypedValue.COMPLEX_UNIT_SP, 11.5f);
-        tv.setTypeface(Typeface.DEFAULT_BOLD);
-        tv.setPadding(dp(4), dp(10), dp(4), dp(6));
-        return tv;
+        return AuroraComponents.makeSectionHeading(host, aurora, text);
     }
 
     private int dp(int v) {
@@ -1076,6 +1243,99 @@ public final class PhotosSettingsDialog extends Dialog {
                             Toast.LENGTH_SHORT).show();
                 })
                 .setNegativeButton(PhotosI18n.t("Close", "Đóng"), null)
+                .create();
+        PhotosAppLock.secureDialog(dlg);
+        PhotosAppLock.trackOwnedDialog(dlg);
+        dlg.show();
+    }
+
+    private void showJournalVaultDialog() {
+        List<PhotosJournalVault.NoteEntry> notes = PhotosJournalVault.listNotes();
+        StringBuilder body = new StringBuilder();
+        if (notes.isEmpty()) {
+            body.append(PhotosI18n.t("No offline photo notes saved yet.", "Chưa có ghi chú ảnh ngoại tuyến nào."));
+        } else {
+            for (int i = 0; i < Math.min(notes.size(), 15); i++) {
+                PhotosJournalVault.NoteEntry e = notes.get(i);
+                body.append("• ").append(e.title);
+                if (!e.body.isEmpty()) body.append("\n  ").append(e.body);
+                body.append("\n\n");
+            }
+        }
+        AlertDialog dlg = new AlertDialog.Builder(host)
+                .setTitle(PhotosI18n.t("Offline Photo Journal (" + notes.size() + ")", "Sổ tay ảnh ngoại tuyến (" + notes.size() + ")"))
+                .setMessage(body.toString().trim())
+                .setPositiveButton(PhotosI18n.t("Add Note", "Thêm ghi chú"), (d, w) -> showAddJournalNoteDialog())
+                .setNeutralButton(PhotosI18n.t("Copy Export", "Chép toàn bộ"), (d, w) -> {
+                    String txt = PhotosJournalVault.exportPlainText();
+                    if (!txt.isEmpty()) {
+                        PhotosRuntime.copySensitiveToClipboard(host, "Photos X0R Journal", txt);
+                        Toast.makeText(host, PhotosI18n.t("Exported to clipboard", "Đã chép vào bộ nhớ tạm"), Toast.LENGTH_SHORT).show();
+                    }
+                })
+                .setNegativeButton(PhotosI18n.t("Close", "Đóng"), null)
+                .create();
+        PhotosAppLock.secureDialog(dlg);
+        PhotosAppLock.trackOwnedDialog(dlg);
+        dlg.show();
+    }
+
+    private void showAddJournalNoteDialog() {
+        LinearLayout box = new LinearLayout(host);
+        box.setOrientation(LinearLayout.VERTICAL);
+        box.setPadding(dp(18), dp(10), dp(18), dp(4));
+        EditText titleIn = new EditText(host);
+        titleIn.setHint(PhotosI18n.t("Title (e.g. Da Lat Trip)", "Tiêu đề (VD: Chuyến đi Đà Lạt)"));
+        box.addView(titleIn);
+        EditText bodyIn = new EditText(host);
+        bodyIn.setHint(PhotosI18n.t("Caption / lens / album note...", "Chú thích / ống kính / ghi chú album..."));
+        box.addView(bodyIn);
+        AlertDialog dlg = new AlertDialog.Builder(host)
+                .setTitle(PhotosI18n.t("New Offline Note", "Ghi chú ngoại tuyến mới"))
+                .setView(box)
+                .setPositiveButton(PhotosI18n.t("Save", "Lưu"), (d, w) -> {
+                    if (PhotosJournalVault.addNote(titleIn.getText().toString(), bodyIn.getText().toString())) {
+                        rebuildUi();
+                        Toast.makeText(host, PhotosI18n.t("Note saved locally", "Đã lưu ghi chú trên máy"), Toast.LENGTH_SHORT).show();
+                    }
+                })
+                .setNegativeButton(PhotosI18n.t("Cancel", "Hủy"), null)
+                .create();
+        PhotosAppLock.secureDialog(dlg);
+        PhotosAppLock.trackOwnedDialog(dlg);
+        dlg.show();
+    }
+
+    private void showProxyRouterDialog() {
+        LinearLayout box = new LinearLayout(host);
+        box.setOrientation(LinearLayout.VERTICAL);
+        box.setPadding(dp(18), dp(10), dp(18), dp(4));
+        EditText typeIn = new EditText(host);
+        typeIn.setHint("http or socks");
+        typeIn.setText(PhotosProxyRouter.getProxyType());
+        box.addView(typeIn);
+        EditText hostIn = new EditText(host);
+        hostIn.setHint(PhotosI18n.t("Proxy host (e.g. 127.0.0.1)", "Địa chỉ host proxy"));
+        hostIn.setText(PhotosProxyRouter.getProxyHost());
+        box.addView(hostIn);
+        EditText portIn = new EditText(host);
+        portIn.setInputType(InputType.TYPE_CLASS_NUMBER);
+        portIn.setHint(PhotosI18n.t("Port (1-65535)", "Cổng (1-65535)"));
+        if (PhotosProxyRouter.getProxyPort() > 0) portIn.setText(String.valueOf(PhotosProxyRouter.getProxyPort()));
+        box.addView(portIn);
+        AlertDialog dlg = new AlertDialog.Builder(host)
+                .setTitle(PhotosI18n.t("Per-App Proxy Router", "Proxy riêng HTTP/SOCKS5"))
+                .setView(box)
+                .setPositiveButton(PhotosI18n.t("Apply", "Áp dụng"), (d, w) -> {
+                    int port = 0;
+                    try {
+                        port = Integer.parseInt(portIn.getText().toString().trim());
+                    } catch (Throwable ignored) {
+                    }
+                    PhotosProxyRouter.configure(typeIn.getText().toString(), hostIn.getText().toString(), port);
+                    rebuildUi();
+                })
+                .setNegativeButton(PhotosI18n.t("Cancel", "Hủy"), null)
                 .create();
         PhotosAppLock.secureDialog(dlg);
         PhotosAppLock.trackOwnedDialog(dlg);

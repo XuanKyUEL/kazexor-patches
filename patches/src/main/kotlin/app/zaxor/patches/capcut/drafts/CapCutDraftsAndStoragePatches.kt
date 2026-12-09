@@ -1,5 +1,5 @@
 // patches/src/main/kotlin/app/zaxor/patches/capcut/drafts/CapCutDraftsAndStoragePatches.kt
-// Kotlin / Morphe Patcher 2.7 (JVM 11, Android API 26) / 10 Drafts, Projects & Storage Patches (8 Original + 2 Eligible Upstream)
+// Kotlin / Morphe Patcher 2.7 (JVM 11, Android API 26) / 13 Drafts, Projects & Storage Patches (11 Original + 2 Eligible Upstream)
 
 package app.zaxor.patches.capcut.drafts
 
@@ -200,4 +200,121 @@ val capcutRemoveUnusedAdNativeLibPatch = patch(
             }
         }
     }
+}
+
+@Suppress("unused")
+val capcutExportBatteryGuardPatch = patch(
+    name = "Pre-export low-battery safety guard",
+    description = "Checks real device battery level and charging status before rendering and warns early below 15% unplugged to prevent mid-export shutdown.",
+    default = true,
+) {
+    compatibleWith(COMPATIBILITY_CAPCUT)
+    category(CATEGORY_DRAFTS)
+    dependsOn(capcutSettingsMenuPatch)
+    extendWith(EXTENSION_FILE)
+    execute { markCapCutFeatureApplied(CapCutFeatureId.EXPORT_BATTERY_GUARD) }
+}
+
+@Suppress("unused")
+val capcutAutoTrimCacheOnBgPatch = patch(
+    name = "Auto-trim temp cache on background",
+    description = "Automatically trims temporary preview/thumbnail caches when exiting to background above threshold (512 MB default) while strictly protecting Projects/ drafts.",
+    default = false,
+) {
+    compatibleWith(COMPATIBILITY_CAPCUT)
+    category(CATEGORY_DRAFTS)
+    dependsOn(capcutSettingsMenuPatch)
+    extendWith(EXTENSION_FILE)
+    execute { markCapCutFeatureApplied(CapCutFeatureId.AUTO_TRIM_CACHE_ON_BG) }
+}
+
+@Suppress("unused")
+val capcutPinnedProjectsLedgerPatch = patch(
+    name = "Pinned projects & tag ledger",
+    description = "Adds a local pin/bookmark ledger surfacing favorite CapCut drafts at the top of Draft Inspector with JSON backup integration.",
+    default = true,
+) {
+    compatibleWith(COMPATIBILITY_CAPCUT)
+    category(CATEGORY_DRAFTS)
+    dependsOn(capcutSettingsMenuPatch)
+    extendWith(EXTENSION_FILE)
+    execute { markCapCutFeatureApplied(CapCutFeatureId.PINNED_PROJECTS_LEDGER) }
+}
+
+@Suppress("unused")
+val capcutDraftHealthVerifierPatch = patch(
+    name = "Local draft health verifier",
+    description = "Scans local Projects/ folders read-only to verify valid draft metadata JSON presence and flag empty or damaged drafts.",
+    default = true,
+) {
+    compatibleWith(COMPATIBILITY_CAPCUT)
+    category(CATEGORY_DRAFTS)
+    dependsOn(capcutSettingsMenuPatch)
+    extendWith(EXTENSION_FILE)
+    execute { markCapCutFeatureApplied(CapCutFeatureId.DRAFT_HEALTH_VERIFIER) }
+}
+
+@Suppress("unused")
+val capcutAutoSnapshotDraftsPatch = patch(
+    name = "Auto-snapshot draft metadata backups",
+    description = "Creates rolling (max 5) non-root metadata ZIP snapshots on editor exit (throttled every 30 min) so draft manifests stay recoverable.",
+    default = false,
+) {
+    compatibleWith(COMPATIBILITY_CAPCUT)
+    category(CATEGORY_DRAFTS)
+    dependsOn(capcutSettingsMenuPatch)
+    extendWith(EXTENSION_FILE)
+    execute { markCapCutFeatureApplied(CapCutFeatureId.AUTO_SNAPSHOT_DRAFTS) }
+}
+
+@Suppress("unused")
+val capcutProjectStorageBreakdownPatch = patch(
+    name = "Project & cache storage breakdown",
+    description = "Displays ranked per-project disk footprint, cache share, and free storage ratios inside Draft Inspector.",
+    default = true,
+) {
+    compatibleWith(COMPATIBILITY_CAPCUT)
+    category(CATEGORY_DRAFTS)
+    dependsOn(capcutSettingsMenuPatch)
+    extendWith(EXTENSION_FILE)
+    execute { markCapCutFeatureApplied(CapCutFeatureId.PROJECT_STORAGE_BREAKDOWN) }
+}
+
+@Suppress("unused")
+val capcutPreExportChecklistPatch = patch(
+    name = "Pre-export readiness checklist summary",
+    description = "Surfaces a quick non-blocking readiness check (free storage, thermal status, battery level) when entering Export.",
+    default = false,
+) {
+    compatibleWith(COMPATIBILITY_CAPCUT)
+    category(CATEGORY_DRAFTS)
+    dependsOn(capcutSettingsMenuPatch)
+    extendWith(EXTENSION_FILE)
+    execute { markCapCutFeatureApplied(CapCutFeatureId.PRE_EXPORT_CHECKLIST) }
+}
+
+@Suppress("unused")
+val capcutExportHistoryLogPatch = patch(
+    name = "Local export render history log",
+    description = "Logs local export completion durations and timestamps (zero PII or paths) inside CapCut X0R Draft Inspector.",
+    default = true,
+) {
+    compatibleWith(COMPATIBILITY_CAPCUT)
+    category(CATEGORY_DRAFTS)
+    dependsOn(capcutSettingsMenuPatch)
+    extendWith(EXTENSION_FILE)
+    execute { markCapCutFeatureApplied(CapCutFeatureId.EXPORT_HISTORY_LOG) }
+}
+
+@Suppress("unused")
+val capcutLowBatteryExportWarningPatch = patch(
+    name = "Low-battery export safety warning",
+    description = "Warns before starting heavy video renders when device battery is at or below 20% and not charging.",
+    default = true,
+) {
+    compatibleWith(COMPATIBILITY_CAPCUT)
+    category(CATEGORY_DRAFTS)
+    dependsOn(capcutSettingsMenuPatch)
+    extendWith(EXTENSION_FILE)
+    execute { markCapCutFeatureApplied(CapCutFeatureId.LOW_BATTERY_EXPORT_WARNING) }
 }

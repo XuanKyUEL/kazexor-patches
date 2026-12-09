@@ -1,0 +1,109 @@
+{
+  "generated_at": "2026-12-09T01:30:37+07:00",
+  "wave": "Unified Wave P+Q+R+S",
+  "apps_covered": [
+    "com.zing.zalo",
+    "com.facebook.orca"
+  ],
+  "zalo_hardening": {
+    "version": "26.12.01",
+    "fixes": [
+      "Resilient structural scan for MiniChat WindowManager$LayoutParams.<init> + INVOKE_INTERFACE_RANGE (Issue #22)",
+      "Index-0 rememberOverlayContext(p0) WeakReference + narrow/wide lpClobbered guards",
+      "Hide->Show WeakHashMap touch-modality restoration (FLAG_NOT_TOUCH_MODAL | FLAG_NOT_FOCUSABLE)",
+      "WallCommentGooglePhotosPatch D8 parameter-clobber fix via bounded ThreadLocal<Deque> (Issue #22 Android 17 VerifyError)"
+    ],
+    "unit_tests": [
+      "extensions/zalo/src/test/java/app/zaxor/extension/zalo/social/WallCommentPhotoPickerTest.java"
+    ]
+  },
+  "messenger_hardening": {
+    "version": "589.0.0.118.98",
+    "fixes": [
+      "View.setVisibility(I)V hook in EnableChatHeadsAndSplitScreenPatch.kt",
+      "MessengerVoiceAndStoryHelpers.setChatHeadVisibilityAndSync(View, int) with empty plain-View touch-proxy 0x0 collapse/restore",
+      "Branch-safe D8 RETURN_VOID guard in OpenSettingsFromMenuPatch.kt"
+    ],
+    "unit_tests": [
+      "extensions/messenger/src/test/java/app/zaxor/extension/messenger/MessengerExtensionTest.java"
+    ]
+  },
+  "live_device_audits": [
+    {
+      "device_serial": "49d8c506",
+      "android_release": "15",
+      "package": "com.zing.zalo.clone",
+      "art_verify_gate_pass": true,
+      "pid": "28917",
+      "fatals": [],
+      "window_input_audit": {
+        "windows_found": 4,
+        "window_samples": [
+          "Window #12 Window{ca63705 u0 com.zing.zalo.clone/com.zing.zalo.zaxor.icon.Original}:",
+          "imeLayeringTarget in display# 0 Window{ca63705 u0 com.zing.zalo.clone/com.zing.zalo.zaxor.icon.Original}",
+          "imeInputTarget in display# 0 Window{ca63705 u0 com.zing.zalo.clone/com.zing.zalo.zaxor.icon.Original}",
+          "imeControlTarget in display# 0 Window{ca63705 u0 com.zing.zalo.clone/com.zing.zalo.zaxor.icon.Original}"
+        ],
+        "unintended_modal_overlay_blockers": 0,
+        "blocker_samples": []
+      }
+    },
+    {
+      "device_serial": "49d8c506",
+      "android_release": "15",
+      "package": "com.facebook.orca.x0r",
+      "art_verify_gate_pass": true,
+      "pid": "30629",
+      "fatals": [],
+      "window_input_audit": {
+        "windows_found": 4,
+        "window_samples": [
+          "Window #12 Window{cc0bff0 u0 com.facebook.orca.x0r/com.facebook.bloks.messenger.activity.MSGBloksActivity}:",
+          "imeLayeringTarget in display# 0 Window{cc0bff0 u0 com.facebook.orca.x0r/com.facebook.bloks.messenger.activity.MSGBloksActivity}",
+          "imeInputTarget in display# 0 Window{cc0bff0 u0 com.facebook.orca.x0r/com.facebook.bloks.messenger.activity.MSGBloksActivity}",
+          "imeControlTarget in display# 0 Window{cc0bff0 u0 com.facebook.orca.x0r/com.facebook.bloks.messenger.activity.MSGBloksActivity}"
+        ],
+        "unintended_modal_overlay_blockers": 0,
+        "blocker_samples": []
+      }
+    },
+    {
+      "device_serial": "127.0.0.1:16544",
+      "android_release": "12",
+      "package": "com.zing.zalo.clone",
+      "art_verify_gate_pass": true,
+      "pid": "6959",
+      "fatals": [],
+      "window_input_audit": {
+        "windows_found": 5,
+        "window_samples": [
+          "Window #6 Window{a3b45ad u0 com.zing.zalo.clone/com.zing.zalo.zaxor.icon.Original}:",
+          "imeLayeringTarget in display# 0 Window{a3b45ad u0 com.zing.zalo.clone/com.zing.zalo.zaxor.icon.Original}",
+          "imeInputTarget in display# 0 Window{a3b45ad u0 com.zing.zalo.clone/com.zing.zalo.zaxor.icon.Original}",
+          "imeControlTarget in display# 0 Window{a3b45ad u0 com.zing.zalo.clone/com.zing.zalo.zaxor.icon.Original}"
+        ],
+        "unintended_modal_overlay_blockers": 0,
+        "blocker_samples": []
+      }
+    },
+    {
+      "device_serial": "127.0.0.1:16544",
+      "android_release": "12",
+      "package": "com.facebook.orca.x0r",
+      "art_verify_gate_pass": true,
+      "pid": "8890",
+      "fatals": [],
+      "window_input_audit": {
+        "windows_found": 7,
+        "window_samples": [
+          "Window #6 Window{68b551f u0 com.facebook.orca.x0r/com.facebook.messaging.accountlogin.AccountLoginActivity}:",
+          "imeLayeringTarget in display# 0 Window{68b551f u0 com.facebook.orca.x0r/com.facebook.messaging.accountlogin.AccountLoginActivity}",
+          "imeInputTarget in display# 0 Window{68b551f u0 com.facebook.orca.x0r/com.facebook.messaging.accountlogin.AccountLoginActivity}",
+          "imeControlTarget in display# 0 Window{68b551f u0 com.facebook.orca.x0r/com.facebook.messaging.accountlogin.AccountLoginActivity}"
+        ],
+        "unintended_modal_overlay_blockers": 0,
+        "blocker_samples": []
+      }
+    }
+  ]
+}

@@ -1,5 +1,5 @@
 // patches/src/main/kotlin/app/zaxor/patches/capcut/editor/CapCutEditorErgonomicsPatches.kt
-// Kotlin / Morphe Patcher 2.7 (JVM 11, Android API 26) / 12 Original CapCut Timeline & Editing Ergonomics Patches
+// Kotlin / Morphe Patcher 2.7 (JVM 11, Android API 26) / 14 Original CapCut Timeline & Editing Ergonomics Patches
 
 package app.zaxor.patches.capcut.editor
 
@@ -241,4 +241,82 @@ val capcutCleanHomeBadgesPatch = patch(
     dependsOn(capcutSettingsMenuPatch)
     extendWith(EXTENSION_FILE)
     execute { markCapCutFeatureApplied(CapCutFeatureId.CLEAN_HOME_BADGES) }
+}
+
+@Suppress("unused")
+val capcutAspectRatioCinemaMattePatch = patch(
+    name = "Cinema aspect-ratio preview matte",
+    description = "Touch-passthrough preview letterbox/pillarbox framing matte (2.39:1 Anamorphic, 1.85:1 Cinema, 4:5 Portrait, 1:1 Square) inside Editor (never baked into exports).",
+    default = false,
+) {
+    compatibleWith(COMPATIBILITY_CAPCUT)
+    category(CATEGORY_EDITOR)
+    dependsOn(capcutSettingsMenuPatch)
+    extendWith(EXTENSION_FILE)
+    execute { markCapCutFeatureApplied(CapCutFeatureId.ASPECT_RATIO_CINEMA_MATTE) }
+}
+
+@Suppress("unused")
+val capcutWhiteBalanceRefPillPatch = patch(
+    name = "Color-grading 18% gray & D65 reference bar",
+    description = "Displays a compact non-interactive pure-black / 18% middle-gray / D65 white swatch strip at the top edge of Editor for mobile color grading.",
+    default = false,
+) {
+    compatibleWith(COMPATIBILITY_CAPCUT)
+    category(CATEGORY_EDITOR)
+    dependsOn(capcutSettingsMenuPatch)
+    extendWith(EXTENSION_FILE)
+    execute { markCapCutFeatureApplied(CapCutFeatureId.WHITE_BALANCE_REF_PILL) }
+}
+
+@Suppress("unused")
+val capcutCinemaMatteGuidesPatch = patch(
+    name = "Cinema 2.39:1 & 4:5 aspect matte guides",
+    description = "Touch-passthrough preview-only cinema letterbox and 4:5 framing bars inside Editor (never baked into exports).",
+    default = false,
+) {
+    compatibleWith(COMPATIBILITY_CAPCUT)
+    category(CATEGORY_EDITOR)
+    dependsOn(capcutSettingsMenuPatch)
+    extendWith(EXTENSION_FILE)
+    execute { markCapCutFeatureApplied(CapCutFeatureId.CINEMA_MATTE_GUIDES) }
+}
+
+@Suppress("unused")
+val capcutGoldenRatioOverlayPatch = patch(
+    name = "Golden ratio & center crosshair overlay",
+    description = "Touch-passthrough preview-only Fibonacci golden-ratio grid and center crosshair guide inside Editor.",
+    default = false,
+) {
+    compatibleWith(COMPATIBILITY_CAPCUT)
+    category(CATEGORY_EDITOR)
+    dependsOn(capcutSettingsMenuPatch)
+    extendWith(EXTENSION_FILE)
+    execute { markCapCutFeatureApplied(CapCutFeatureId.GOLDEN_RATIO_OVERLAY) }
+}
+
+@Suppress("unused")
+val capcutWorkspaceQuickPresetsPatch = patch(
+    name = "Workspace quick presets (Creator / Color / Battery)",
+    description = "Enables 1-tap studio workspace preset switching with atomic undo inside CapCut X0R.",
+    default = true,
+) {
+    compatibleWith(COMPATIBILITY_CAPCUT)
+    category(CATEGORY_EDITOR)
+    dependsOn(capcutSettingsMenuPatch)
+    extendWith(EXTENSION_FILE)
+    execute { markCapCutFeatureApplied(CapCutFeatureId.WORKSPACE_QUICK_PRESETS) }
+}
+
+@Suppress("unused")
+val capcutOfflineEditingBannerPatch = patch(
+    name = "Offline editing status badge",
+    description = "Shows a non-blocking corner badge inside Editor when editing offline so you know local saves remain intact.",
+    default = true,
+) {
+    compatibleWith(COMPATIBILITY_CAPCUT)
+    category(CATEGORY_EDITOR)
+    dependsOn(capcutSettingsMenuPatch)
+    extendWith(EXTENSION_FILE)
+    execute { markCapCutFeatureApplied(CapCutFeatureId.OFFLINE_EDITING_BANNER) }
 }

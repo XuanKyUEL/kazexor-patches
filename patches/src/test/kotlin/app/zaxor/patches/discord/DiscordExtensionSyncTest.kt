@@ -86,11 +86,13 @@ import app.zaxor.patches.discord.ui.discordAutoMuteNewServersPatch
 import app.zaxor.patches.discord.ui.discordAutoSpoilerUploadsPatch
 import app.zaxor.patches.discord.ui.discordCapitalizeFirstLetterPatch
 import app.zaxor.patches.discord.ui.discordCapsLockGuardPatch
+import app.zaxor.patches.discord.ui.discordChannelMuteTimerPresetsPatch
 import app.zaxor.patches.discord.ui.discordClampRepeatedCharsPatch
 import app.zaxor.patches.discord.ui.discordCleanChannelNamesPatch
 import app.zaxor.patches.discord.ui.discordCleanCopiedLinksPatch
 import app.zaxor.patches.discord.ui.discordClickableComposerMentionsPatch
 import app.zaxor.patches.discord.ui.discordClipboardSmartPastePatch
+import app.zaxor.patches.discord.ui.discordClipboardTokenLeakShieldPatch
 import app.zaxor.patches.discord.ui.discordCollapseFoldersOnLaunchPatch
 import app.zaxor.patches.discord.ui.discordComposerMarkdownPreviewPatch
 import app.zaxor.patches.discord.ui.discordConfirmCallsReactionsPatch
@@ -142,12 +144,14 @@ import app.zaxor.patches.discord.ui.discordLocalEncryptedVaultPatch
 import app.zaxor.patches.discord.ui.discordLocalMilestonesSocialPatch
 import app.zaxor.patches.discord.ui.discordLocalUserNicknamesPatch
 import app.zaxor.patches.discord.ui.discordLongMessageGuardPatch
+import app.zaxor.patches.discord.ui.discordMarkdownTableCopyExportPatch
 import app.zaxor.patches.discord.ui.discordMentionGuardPatch
 import app.zaxor.patches.discord.ui.discordMessageLinksListPatch
 import app.zaxor.patches.discord.ui.discordMessageRemindersPatch
 import app.zaxor.patches.discord.ui.discordMeteredDataSaverPatch
 import app.zaxor.patches.discord.ui.discordMobileQuickSwitcherPatch
 import app.zaxor.patches.discord.ui.discordModPauseInvitesPatch
+import app.zaxor.patches.discord.ui.discordMuteKeywordsLongMessagesPatch
 import app.zaxor.patches.discord.ui.discordMutualGroupDmsPatch
 import app.zaxor.patches.discord.ui.discordOfflineChatExporterPatch
 import app.zaxor.patches.discord.ui.discordOledBurnInGuardPatch
@@ -157,6 +161,7 @@ import app.zaxor.patches.discord.ui.discordPastelRoleColorsPatch
 import app.zaxor.patches.discord.ui.discordPerChannelDensityPatch
 import app.zaxor.patches.discord.ui.discordPermissionsViewerPatch
 import app.zaxor.patches.discord.ui.discordPersistentDraftsPatch
+import app.zaxor.patches.discord.ui.discordPersistentDraftsSafeIoPatch
 import app.zaxor.patches.discord.ui.discordPersonalNoteBadgesPatch
 import app.zaxor.patches.discord.ui.discordPiiSendGuardRailPatch
 import app.zaxor.patches.discord.ui.discordPinDmsToTopPatch
@@ -173,6 +178,7 @@ import app.zaxor.patches.discord.ui.discordReduceChatAnimationsPatch
 import app.zaxor.patches.discord.ui.discordRemovedConnectionAlertsPatch
 import app.zaxor.patches.discord.ui.discordRoleInfoMembersPatch
 import app.zaxor.patches.discord.ui.discordSafeScreenshotsRedactorPatch
+import app.zaxor.patches.discord.ui.discordScrollableExpandedBarPatch
 import app.zaxor.patches.discord.ui.discordSearchMessageWebPatch
 import app.zaxor.patches.discord.ui.discordSelectiveCopyQuotePatch
 import app.zaxor.patches.discord.ui.discordSendSafetyGuardPatch
@@ -195,6 +201,7 @@ import app.zaxor.patches.discord.ui.discordTimestampBuilderSheetPatch
 import app.zaxor.patches.discord.ui.discordTimestampShortcutsPatch
 import app.zaxor.patches.discord.ui.discordTranslateIncomingMessagesPatch
 import app.zaxor.patches.discord.ui.discordTranslateOutgoingMessagesPatch
+import app.zaxor.patches.discord.ui.discordTypingAvatarsCldrCapPatch
 import app.zaxor.patches.discord.ui.discordTypingBarAvatarsPatch
 import app.zaxor.patches.discord.ui.discordUnfriendRequestGuardPatch
 import app.zaxor.patches.discord.ui.discordUnreadMentionsInboxPatch
@@ -202,6 +209,7 @@ import app.zaxor.patches.discord.ui.discordUserActivityNotifsPatch
 import app.zaxor.patches.discord.ui.discordUserLocalTimezonesPatch
 import app.zaxor.patches.discord.ui.discordViewRawJsonDataPatch
 import app.zaxor.patches.discord.ui.discordVoiceAccessibilityAudioPatch
+import app.zaxor.patches.discord.ui.discordVoiceBitrateHealthHudPatch
 import app.zaxor.patches.discord.shared.DiscordConstants
 import app.zaxor.patches.discord.shared.DiscordFeatureId
 import java.io.File
@@ -241,7 +249,7 @@ class DiscordExtensionSyncTest {
         discordRevealMaskedLinksPatch,
         discordSafeScreenshotsRedactorPatch,
         discordUnfriendRequestGuardPatch,
-        // Clean UI & Anti-Upsell (34)
+        // Clean UI & Anti-Upsell (35)
         discordAccordionServerFoldersPatch,
         discordAlwaysExpandBiosPatch,
         discordBannersInDndPatch,
@@ -269,6 +277,7 @@ class DiscordExtensionSyncTest {
         discordHideTypingClutterPatch,
         discordLandscapeFullscreenChatPatch,
         discordMessageHighlightGutterPatch,
+        discordMuteKeywordsLongMessagesPatch,
         discordPerChannelDensityPatch,
         discordReduceChatAnimationsPatch,
         discordRemoveAnythingEditorPatch,
@@ -419,6 +428,14 @@ class DiscordExtensionSyncTest {
         discordScheduledQuietHoursPatch,
         discordStartupMemoryUploadProfilerPatch,
         discordSystemEmojiOverridePatch,
+        // Wave P Fresh fifix 0.1.17 Upstream Sync & Innovations (7)
+        discordScrollableExpandedBarPatch,
+        discordTypingAvatarsCldrCapPatch,
+        discordPersistentDraftsSafeIoPatch,
+        discordChannelMuteTimerPresetsPatch,
+        discordVoiceBitrateHealthHudPatch,
+        discordMarkdownTableCopyExportPatch,
+        discordClipboardTokenLeakShieldPatch,
     )
 
     private val optInPatches = setOf(
@@ -480,6 +497,7 @@ class DiscordExtensionSyncTest {
         discordMaterialYouColorsPatch,
         discordMessageHighlightGutterPatch,
         discordModPauseInvitesPatch,
+        discordMuteKeywordsLongMessagesPatch,
         discordOledBurnInGuardPatch,
         discordOneHandedErgonomicsPatch,
         discordOpenLinksExternallyPatch,
@@ -519,6 +537,9 @@ class DiscordExtensionSyncTest {
         discordVoiceChannelStatusEditorPatch,
         discordVoiceJoinLeaveAlertsPatch,
         discordVoiceSleepTimerPatch,
+        discordTypingAvatarsCldrCapPatch,
+        discordChannelMuteTimerPresetsPatch,
+        discordVoiceBitrateHealthHudPatch,
     )
 
     private fun locateRepoRoot(): File? {
@@ -542,8 +563,8 @@ class DiscordExtensionSyncTest {
             DiscordConstants.CATEGORY_VOICE_MEDIA,
             DiscordConstants.CATEGORY_SYSTEM,
         )
-        assertEquals(199, allPatches.size, "Expected 199 Discord patches (1 base + 198 features).")
-        assertEquals(199, allPatches.mapNotNull { it.name }.toSet().size, "All Discord patch names must be unique.")
+        assertEquals(207, allPatches.size, "Expected 207 Discord patches (1 base + 206 features).")
+        assertEquals(207, allPatches.mapNotNull { it.name }.toSet().size, "All Discord patch names must be unique.")
 
         for (patch in allPatches) {
             assertFalse(patch.name.isNullOrBlank(), "Patch name must not be blank.")
@@ -579,7 +600,7 @@ class DiscordExtensionSyncTest {
             RegexOption.DOT_MATCHES_ALL,
         )
         val javaFeatureIds = enumEntryRegex.findAll(featureJava).map { it.groupValues[1] }.toSet()
-        assertEquals(198, javaFeatureIds.size, "Expected 198 enum entries in DiscordPatchFeature.java.")
+        assertEquals(206, javaFeatureIds.size, "Expected 206 enum entries in DiscordPatchFeature.java.")
 
         val kotlinFeatureIds = setOf(
             DiscordFeatureId.BLOCK_ANALYTICS,
@@ -640,6 +661,7 @@ class DiscordExtensionSyncTest {
             DiscordFeatureId.DYSLEXIA_READING_MODE,
             DiscordFeatureId.FOCUS_WORKSPACE_MODE,
             DiscordFeatureId.PER_CHANNEL_DENSITY,
+            DiscordFeatureId.MUTE_KEYWORDS_LONG_MESSAGES,
             DiscordFeatureId.FIX_SOCIAL_EMBEDS,
             DiscordFeatureId.SPLIT_LONG_MESSAGES,
             DiscordFeatureId.SEND_SAFETY_GUARD,
@@ -780,6 +802,13 @@ class DiscordExtensionSyncTest {
             DiscordFeatureId.ENHANCED_DEV_MODE,
             DiscordFeatureId.OLED_BURNIN_GUARD,
             DiscordFeatureId.LOCAL_ENCRYPTED_VAULT,
+            DiscordFeatureId.SCROLLABLE_EXPANDED_BAR,
+            DiscordFeatureId.TYPING_AVATARS_CLDR_CAP,
+            DiscordFeatureId.PERSISTENT_DRAFTS_SAFE_IO,
+            DiscordFeatureId.CHANNEL_MUTE_TIMER_PRESETS,
+            DiscordFeatureId.VOICE_BITRATE_HEALTH_HUD,
+            DiscordFeatureId.MARKDOWN_TABLE_COPY_EXPORT,
+            DiscordFeatureId.CLIPBOARD_TOKEN_LEAK_SHIELD,
         )
         assertEquals(javaFeatureIds, kotlinFeatureIds, "Kotlin DiscordFeatureId must match Java DiscordPatchFeature 1:1.")
 
@@ -788,7 +817,20 @@ class DiscordExtensionSyncTest {
             .joinToString("\n") { it.readText() }
         val markRegex = Regex("""markDiscordFeatureApplied\(DiscordFeatureId\.([A-Z0-9_]+)""")
         val markedConsts = markRegex.findAll(combinedKotlin).map { it.groupValues[1] }.toSet()
-        assertEquals(198, markedConsts.size, "All 198 feature patches must call markDiscordFeatureApplied(...).")
+        assertEquals(206, markedConsts.size, "All 206 feature patches must call markDiscordFeatureApplied(...).")
+
+        // Anti-fake-switch CI gate: every non-build-time Discord feature key MUST be wired in bootstrap.js or runtime Java.
+        val bootstrapSrc = File(repoRoot, "patches/src/main/resources/zaxor/discord/bootstrap.js").readText(Charsets.UTF_8)
+        val runtimeJavaSrc = File(repoRoot, "extensions/discord/src/main/java/app/zaxor/extension/discord")
+            .walkTopDown()
+            .filter { it.isFile && it.extension == "java" && it.name != "DiscordPatchFeature.java" && !it.name.contains("SettingsDialog") && !it.name.contains("I18n") }
+            .joinToString("\n") { it.readText(Charsets.UTF_8) }
+        val combinedRuntime = bootstrapSrc + "\n" + runtimeJavaSrc
+        val buildTimeOnlyKeys = setOf("change_package_name", "custom_branding", "screenshare_fgs_compat_fix")
+        val unwired = javaFeatureIds.filter { key ->
+            key !in buildTimeOnlyKeys && !combinedRuntime.contains("\"$key\"") && !combinedRuntime.contains(key.uppercase())
+        }
+        assertTrue(unwired.isEmpty(), "Unwired/fake Discord feature switches detected: $unwired")
     }
 
     @Test

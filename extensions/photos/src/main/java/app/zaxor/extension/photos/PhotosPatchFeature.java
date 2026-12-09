@@ -245,6 +245,86 @@ public enum PhotosPatchFeature {
             Section.VIEWER_DISPLAY,
             true
     ),
+    VIEWER_DOUBLE_BACK_GUARD(
+            "viewer_double_back_guard",
+            "Viewer double-back exit guard",
+            "Nhấn Back 2 lần để thoát trình xem ảnh",
+            "Requires pressing Back twice within 2 seconds inside full-screen photo/video viewer to prevent accidental exits.",
+            "Yêu cầu bấm Back 2 lần trong 2 giây khi xem ảnh/video toàn màn hình để tránh thoát nhầm.",
+            false,
+            Section.VIEWER_DISPLAY,
+            true
+    ),
+    MONOCHROME_VIEWING_MODE(
+            "monochrome_viewing_mode",
+            "Grayscale monochrome viewing mode",
+            "Chế độ xem ảnh đơn sắc đen trắng",
+            "Applies a GPU hardware B&W grayscale layer for tonal composition inspection and late-night eye comfort.",
+            "Áp dụng lớp hiển thị đen trắng tăng tốc phần cứng để kiểm tra bố cục ánh sáng và dịu mắt ban đêm.",
+            false,
+            Section.VIEWER_DISPLAY,
+            true
+    ),
+    VIEWER_ORIENTATION_LOCK(
+            "viewer_orientation_lock",
+            "Viewer orientation lock",
+            "Khóa hướng xoay trong trình xem ảnh",
+            "Locks full-screen photo/video viewer orientation (Portrait / Landscape / Sensor Landscape) and restores on exit.",
+            "Khóa hướng xoay khi xem ảnh/video toàn màn hình (Dọc / Ngang / Ngang cảm biến) và trả về như cũ khi thoát.",
+            false,
+            Section.VIEWER_DISPLAY,
+            true
+    ),
+    EXIF_HUD_INSPECTOR(
+            "exif_hud_inspector",
+            "Viewer EXIF & display HUD badge",
+            "Huy hiệu EXIF & tần số quét trình xem",
+            "Shows a compact non-blocking corner HUD badge in full-screen viewer with display Hz, brightness, and 1-tap EXIF Lab.",
+            "Hiển thị huy hiệu góc gọn nhẹ trong trình xem với Hz, độ sáng và phím mở nhanh phòng EXIF.",
+            true,
+            Section.VIEWER_DISPLAY,
+            true
+    ),
+    VIDEO_LOUDNESS_NORMALIZER(
+            "video_loudness_normalizer",
+            "Video playback loudness normalizer",
+            "Tăng âm lượng nghe video nhỏ (+mB)",
+            "Applies session-local LoudnessEnhancer (+0 to +800 mB) during video viewing without altering original files.",
+            "Khuếch đại âm thanh tạm thời (+0 đến +800 mB) khi xem video nhỏ tiếng mà không sửa tệp gốc.",
+            false,
+            Section.VIEWER_DISPLAY,
+            true
+    ),
+    CUSTOM_UI_FONT_SCALE(
+            "custom_ui_font_scale",
+            "Custom UI font scale",
+            "Tùy chỉnh cỡ chữ giao diện",
+            "Scales Google Photos interface typography smoothly between 85% and 130% without changing system font size.",
+            "Điều chỉnh tỷ lệ chữ trong Google Photos từ 85% đến 130% mà không ảnh hưởng toàn hệ thống.",
+            false,
+            Section.VIEWER_DISPLAY,
+            true
+    ),
+    VIEWING_SESSION_TIMER(
+            "viewing_session_timer",
+            "Viewing session eye-rest timer",
+            "Hẹn giờ nghỉ mắt khi xem thư viện",
+            "Tracks active gallery viewing time locally and shows a gentle eye-rest reminder at your chosen interval.",
+            "Đo thời lượng xem ảnh cục bộ và nhắc nghỉ mắt nhẹ nhàng theo mốc phút đã chọn.",
+            false,
+            Section.VIEWER_DISPLAY,
+            true
+    ),
+    VIEWER_SESSION_TIMER(
+            "viewer_session_timer",
+            "Gallery session timer & eye-rest guard",
+            "Hẹn giờ xem ảnh & nhắc nghỉ mắt",
+            "Tracks offline daily gallery minutes and triggers gentle 20-second eye-rest reminders with zero telemetry.",
+            "Theo dõi thời lượng xem ảnh ngoại tuyến mỗi ngày và nhắc thư giãn mắt 20 giây hoàn toàn trên máy.",
+            false,
+            Section.VIEWER_DISPLAY,
+            true
+    ),
 
     // Privacy, Security & Sharing (6)
     BIOMETRIC_APP_LOCK(
@@ -303,6 +383,36 @@ public enum PhotosPatchFeature {
             "Dọn bộ nhớ đệm an toàn",
             "Safely inspects and clears temporary thumbnail and network caches inside Photos X0R without touching local media.",
             "Phân tích và dọn sạch bộ nhớ đệm tạm trong Photos X0R an toàn, tuyệt đối không xóa ảnh gốc.",
+            true,
+            Section.PRIVACY_SECURITY,
+            true
+    ),
+    LOCAL_PHOTO_NOTES_VAULT(
+            "local_photo_notes_vault",
+            "Offline photo & album notes vault",
+            "Sổ ghi chú ảnh & album ngoại tuyến",
+            "Stores up to 100 private offline photo/trip notes locally inside Photos X0R with zero cloud upload.",
+            "Lưu tối đa 100 ghi chú ảnh/chuyến đi riêng tư hoàn toàn offline ngay trong Photos X0R.",
+            true,
+            Section.PRIVACY_SECURITY,
+            true
+    ),
+    NOMEDIA_FOLDER_SHIELD(
+            "nomedia_folder_shield",
+            "Prevent temp cache gallery pollution (.nomedia)",
+            "Chống rác ảnh tạm vào Thư viện (.nomedia)",
+            "Maintains .nomedia markers inside Photos X0R external cache directories so temp frames never pollute Gallery.",
+            "Tạo tệp .nomedia trong thư mục cache tạm ngoài để ảnh tạm không bị lặp trong Thư viện.",
+            true,
+            Section.PRIVACY_SECURITY,
+            true
+    ),
+    PHOTO_JOURNAL_VAULT(
+            "photo_journal_vault",
+            "Offline photo journal & album notes",
+            "Sổ tay ghi chú ảnh ngoại tuyến",
+            "Stores up to 100 private local photo/trip notes & caption drafts inside Photos X0R with zero cloud upload.",
+            "Lưu trữ tối đa 100 ghi chú ảnh, chuyến đi và bản nháp chú thích riêng tư hoàn toàn ngoại tuyến.",
             true,
             Section.PRIVACY_SECURITY,
             true
@@ -405,6 +515,46 @@ public enum PhotosPatchFeature {
             "Giả lập Pixel (Sao lưu không giới hạn)",
             "Spoofs a Pixel XL / Pixel 5 / Auto device identity and system features for unlimited Google Photos backup.",
             "Giả lập danh tính thiết bị Pixel XL / Pixel 5 / Tự động và tính năng hệ thống để sao lưu không giới hạn.",
+            false,
+            Section.SYSTEM_COEXIST,
+            true
+    ),
+    HEADPHONE_AUTOPAUSE(
+            "headphone_autopause",
+            "Headphone disconnect auto-pause",
+            "Tự dừng video khi rút tai nghe",
+            "Listens for ACTION_AUDIO_BECOMING_NOISY (API 33+ NOT_EXPORTED) and pauses video playback if headphones unplug.",
+            "Tự động tạm dừng phát video ngay khi tai nghe bị ngắt kết nối để tránh phát ra loa ngoài.",
+            true,
+            Section.SYSTEM_COEXIST,
+            true
+    ),
+    METERED_BACKUP_REMINDER(
+            "metered_backup_reminder",
+            "Metered cellular backup reminder",
+            "Cảnh báo khi đang dùng mạng di động 4G/5G",
+            "Detects metered cellular networks on launch and surfaces a gentle reminder to protect mobile data.",
+            "Phát hiện đang dùng mạng di động giới hạn dung lượng để nhắc nhở tránh sao lưu tốn data.",
+            true,
+            Section.SYSTEM_COEXIST,
+            true
+    ),
+    THERMAL_BATTERY_GOVERNOR(
+            "thermal_battery_governor",
+            "Thermal & low-battery refresh governor",
+            "Tự hạ 120Hz khi máy nóng hoặc pin yếu",
+            "Automatically steps down 120Hz display negotiation when thermal status is moderate+ or unplugged battery <= 15%.",
+            "Tự hạ tần số quét về mặc định khi máy nóng (API 29+) hoặc pin dưới 15% chưa cắm sạc.",
+            true,
+            Section.SYSTEM_COEXIST,
+            true
+    ),
+    PER_APP_PROXY_ROUTER(
+            "per_app_proxy_router",
+            "Per-app HTTP & SOCKS5 proxy router",
+            "Bộ định tuyến Proxy HTTP & SOCKS5 riêng",
+            "Routes in-app Java HTTP/SOCKS5 network requests through your configured proxy endpoint without root.",
+            "Định tuyến kết nối HTTP/SOCKS5 trong Google Photos qua máy chủ proxy riêng mà không cần root.",
             false,
             Section.SYSTEM_COEXIST,
             true

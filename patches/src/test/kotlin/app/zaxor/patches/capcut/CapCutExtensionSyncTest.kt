@@ -19,7 +19,7 @@ class CapCutExtensionSyncTest {
     private val allPatches: List<Patch> = listOf(
         // Settings (1)
         capcutSettingsMenuPatch,
-        // Timeline & Editing (12)
+        // Timeline & Editing (20)
         capcutKeepScreenOnEditorPatch,
         capcutHighRefreshRatePatch,
         capcutEditorBackGuardPatch,
@@ -32,7 +32,15 @@ class CapCutExtensionSyncTest {
         capcutFramingSafeZoneGridPatch,
         capcutDefaultStartupEditTabPatch,
         capcutCleanHomeBadgesPatch,
-        // Drafts & Storage (10)
+        capcutAspectRatioCinemaMattePatch,
+        capcutWhiteBalanceRefPillPatch,
+        capcutCinemaMatteGuidesPatch,
+        capcutGoldenRatioOverlayPatch,
+        capcutWorkspaceQuickPresetsPatch,
+        capcutOfflineEditingBannerPatch,
+        capcutMonochromeLumaCheckPatch,
+        capcutCustomUiFontScalePatch,
+        // Drafts & Storage (20)
         capcutProjectNotesVaultPatch,
         capcutDraftMetadataInspectorPatch,
         capcutSafeDraftBackupExportPatch,
@@ -43,15 +51,26 @@ class CapCutExtensionSyncTest {
         capcutEditSessionTimerPatch,
         capcutRemoveExtraLanguageAssetsPatch,
         capcutRemoveUnusedAdNativeLibPatch,
+        capcutExportBatteryGuardPatch,
+        capcutAutoTrimCacheOnBgPatch,
+        capcutPinnedProjectsLedgerPatch,
+        capcutDraftHealthVerifierPatch,
+        capcutAutoSnapshotDraftsPatch,
+        capcutProjectStorageBreakdownPatch,
+        capcutPreExportChecklistPatch,
+        capcutExportHistoryLogPatch,
+        capcutLowBatteryExportWarningPatch,
+        capcutRenderSessionLedgerPatch,
         // Audio & Playback (5)
         capcutHeadphoneDisconnectAutoPausePatch,
         capcutEarHealthVolumeGuardPatch,
         capcutPreviewLoudnessMonitorPatch,
         capcutBluetoothA2dpLatencyBadgePatch,
         capcutBackgroundPreviewAutoPausePatch,
-        // Privacy & Network (9)
+        // Privacy & Network (12)
         capcutBlockTelemetryTrackersPatch,
         capcutAllowFunctionalHostsPatch,
+        capcutFixEffectsFiltersLoadingPatch,
         capcutUseAlternateApiEndpointsPatch,
         capcutVpnProxyCompatibilityPatch,
         capcutSuppressLoginNagsPatch,
@@ -59,7 +78,11 @@ class CapCutExtensionSyncTest {
         capcutSanitizeSharedLinksPatch,
         capcutBiometricAppLockPatch,
         capcutPrivacyRecentsShieldPatch,
-        // System & Coexistence (7)
+        capcutStrictPrivacyClipboardPatch,
+        capcutPerAppProxyRouterPatch,
+        // System & Coexistence (9)
+        capcutRestoreSigningCertificatePatch,
+        capcutScopeCloneDeeplinksPatch,
         capcutSuppressForcedUpdatePopupsPatch,
         capcutFloatingSettingsPillPatch,
         capcutCrashHandlerLogsPatch,
@@ -79,10 +102,10 @@ class CapCutExtensionSyncTest {
     }
 
     @Test
-    fun `capcut patch suite has 44 unique patches targeting official 20_5_0 and syncs 1-to-1 with Java extension`() {
-        assertEquals(44, allPatches.size)
+    fun `capcut patch suite has 67 unique patches targeting official 20_5_0 and syncs 1-to-1 with Java extension`() {
+        assertEquals(67, allPatches.size)
         val names = allPatches.mapNotNull { it.name }
-        assertEquals(44, names.size, "Every CapCut patch must declare a non-null name")
+        assertEquals(67, names.size, "Every CapCut patch must declare a non-null name")
         assertEquals(names.toSet().size, names.size, "Duplicate CapCut patch names detected")
 
         val versions = CapCutConstants.COMPATIBILITY_CAPCUT.targets.mapNotNull { it.version }
@@ -93,6 +116,14 @@ class CapCutExtensionSyncTest {
         val javaEnum = File(root, "extensions/capcut/src/main/java/app/zaxor/extension/capcut/CapCutPatchFeature.java").readText()
         val enumIds = Regex(""""([a-z0-9_]+)",\s*Section\.""").findAll(javaEnum).map { it.groupValues[1] }.toSet()
         assertEquals(CapCutFeatureId.ALL.toSet(), enumIds, "CapCutFeatureId.ALL must match CapCutPatchFeature 1-to-1")
+
+        // Regression guard: side-by-side clone must rename oldPkg: process suffixes, multi-entry targetProcesses, android:process, schemes, cct hosts, and pkg actions
+        val coexistKt = File(root, "patches/src/main/kotlin/app/zaxor/patches/capcut/system/CapCutSystemAndCoexistPatches.kt").readText()
+        assertTrue(coexistKt.contains("\$oldPkg:"), "CapCut clone must rename targetProcesses suffixes like com.lemon.lvoverseas:smp")
+        assertTrue(coexistKt.contains("targetProcs.split(',')"), "CapCut clone must split comma-separated android:targetProcesses lists")
+        assertTrue(coexistKt.contains("\"android:process\""), "CapCut clone must rename package-qualified android:process")
+        assertTrue(coexistKt.contains("android:scheme"), "CapCut clone must rename package-owned URI schemes")
+        assertTrue(coexistKt.contains("cct.\$oldPkg"), "CapCut clone must rename cct.<oldPkg> hosts")
     }
 
     @Test

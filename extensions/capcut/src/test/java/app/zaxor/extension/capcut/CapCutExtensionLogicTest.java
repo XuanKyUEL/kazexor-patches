@@ -25,9 +25,9 @@ public class CapCutExtensionLogicTest {
     }
 
     @Test
-    public void patchFeatureCatalogHas43UniqueToggleableFeatures() {
+    public void patchFeatureCatalogHas66UniqueToggleableFeatures() {
         CapCutPatchFeature[] all = CapCutPatchFeature.values();
-        assertEquals(43, all.length);
+        assertEquals(66, all.length);
         for (CapCutPatchFeature f : all) {
             assertSame(f, CapCutPatchFeature.byId(f.id));
             assertFalse(f.titleEn.isEmpty());
@@ -54,6 +54,9 @@ public class CapCutExtensionLogicTest {
         CapCutSettings.setLoudnessMb(400);
         String json = CapCutSettings.exportBackupJson();
         assertTrue(json.contains("\"format\": \"zaxor-capcut-x0r\""));
+        assertFalse(json.contains(CapCutPatchFeature.RESTORE_SIGNING_CERTIFICATE.id));
+        assertFalse(json.contains(CapCutPatchFeature.SCOPE_CLONE_DEEPLINKS.id));
+        assertFalse(json.contains(CapCutPatchFeature.BIOMETRIC_APP_LOCK.id));
 
         CapCutSettings.clearForTests();
         assertTrue(CapCutSettings.importBackupJson(json) > 10);
@@ -81,8 +84,16 @@ public class CapCutExtensionLogicTest {
     public void functionalHostAllowlistMatchesOfficialCapCutDomainsOnly() {
         CapCutSettings.markApplied(CapCutPatchFeature.ALLOW_FUNCTIONAL_HOSTS.id);
         assertTrue(CapCutHooks.shouldAllowFunctionalHost("editor-api.capcutapi.com"));
+        assertTrue(CapCutHooks.shouldAllowFunctionalHost("effect-sg.capcut.com"));
+        assertTrue(CapCutHooks.shouldAllowFunctionalHost("lf16-effect.byteeffecttos-g.com"));
+        assertTrue(CapCutHooks.shouldAllowFunctionalHost("sf16-va.ibytedtos.com"));
         assertTrue(CapCutHooks.shouldAllowFunctionalHost("p16-sign.ibyteimg.com"));
         assertTrue(CapCutHooks.shouldAllowFunctionalHost("v16.tiktokcdn-us.com"));
+        assertTrue(CapCutHooks.shouldAllowFunctionalHost("v16.tiktokcdn.com"));
+        assertFalse(CapCutHooks.shouldAllowFunctionalHost("mon.capcutapi.com"));
+        assertFalse(CapCutHooks.shouldAllowFunctionalHost("mon-sg.capcutapi.com"));
+        assertFalse(CapCutHooks.shouldAllowFunctionalHost("log-va.capcutapi.com"));
+        assertFalse(CapCutHooks.shouldAllowFunctionalHost("rtlog.applog.capcutapi.com"));
         assertFalse(CapCutHooks.shouldAllowFunctionalHost("evil-capcutapi.com"));
         assertFalse(CapCutHooks.shouldAllowFunctionalHost("tracker.example.com"));
     }
@@ -99,6 +110,31 @@ public class CapCutExtensionLogicTest {
         CapCutSettings.clearForTests();
         assertEquals(2, CapCutNotesVault.importJson(json));
         assertEquals(2, CapCutNotesVault.getNotes().size());
+    }
+
+    @Test
+    public void waveRProxyRouterLedgerAndFontScaleWorkCleanly() throws Exception {
+        CapCutSettings.markApplied(CapCutPatchFeature.PER_APP_PROXY_ROUTER.id);
+        CapCutSettings.setFeatureToggled(CapCutPatchFeature.PER_APP_PROXY_ROUTER, true);
+        CapCutProxyRouter.configure("http", "10.1.2.3", 8080);
+        List<java.net.Proxy> ext = CapCutProxyRouter.resolveForUri(new java.net.URI("https://capcut.com/"), null);
+        assertEquals(java.net.Proxy.Type.HTTP, ext.get(0).type());
+        List<java.net.Proxy> local = CapCutProxyRouter.resolveForUri(new java.net.URI("http://localhost:9000/"), null);
+        assertEquals(java.net.Proxy.NO_PROXY, local.get(0));
+
+        CapCutSettings.markApplied(CapCutPatchFeature.RENDER_SESSION_LEDGER.id);
+        CapCutSessionLedger.recordEditorEntry();
+        CapCutSessionLedger.recordEditorDurationSec(180);
+        CapCutSessionLedger.recordCompletedExport(42);
+        assertEquals(1, CapCutSessionLedger.getTodayEditSessions());
+        assertEquals(3L, CapCutSessionLedger.getTodayEditMinutes());
+        assertEquals(1, CapCutSessionLedger.getTodayExportCount());
+        assertEquals(42L, CapCutSessionLedger.getLastExportSeconds());
+
+        CapCutSettings.setFontScalePct(150);
+        assertEquals(125, CapCutSettings.getFontScalePct());
+        CapCutSettings.setFontScalePct(60);
+        assertEquals(85, CapCutSettings.getFontScalePct());
     }
 
     @Test
@@ -121,5 +157,157 @@ public class CapCutExtensionLogicTest {
         assertNotNull(h1);
         assertEquals(h1, h2);
         assertNotEquals(h1, h3);
+    }
+
+    @Test
+    public void signatureCertDerMatchesOfficialByteDanceSha256AndFiltersUnsafePkgModalOnly() throws Exception {
+        byte[] der = java.util.Base64.getDecoder().decode(CapCutSignature.OFFICIAL_CERT_BASE64);
+        byte[] digest = java.security.MessageDigest.getInstance("SHA-256").digest(der);
+        StringBuilder hex = new StringBuilder();
+        StringBuilder colon = new StringBuilder();
+        for (int i = 0; i < digest.length; i++) {
+            int b = digest[i] & 0xFF;
+            hex.append(String.format("%02x", b));
+            if (i > 0) colon.append(':');
+            colon.append(String.format("%02X", b));
+        }
+        assertEquals(CapCutSignature.OFFICIAL_CERT_SHA256, hex.toString());
+        assertEquals(CapCutSignature.OFFICIAL_CERT_SHA256_COLON, colon.toString());
+        assertEquals(CapCutSignature.OFFICIAL_CERT_SHA256_COLON, CapCutSignature.getOfficialSha256Colon("fallback"));
+
+        String unsafeSchema = "capcut://main/lynx?channel=image_lynx_global_unsafe_pkg_modal&bundle=template.js";
+        assertEquals("", CapCutSignature.filterUnsafePkgSchema(unsafeSchema));
+        String normalSchema = "capcut://main/lynx?channel=image_lynx_credits_center&bundle=template.js";
+        assertEquals(normalSchema, CapCutSignature.filterUnsafePkgSchema(normalSchema));
+
+        assertTrue(CapCutSignature.isInternalCapCutScheme("capcut"));
+        assertTrue(CapCutSignature.isInternalCapCutScheme("snssdk3006"));
+        assertFalse(CapCutSignature.isInternalCapCutScheme("https"));
+        assertFalse(CapCutSignature.isInternalCapCutScheme("capcutlogintt"));
+    }
+
+    @Test
+    public void wavePSettingsMatteBatteryAutoTrimAndPinnedDraftsWorkCleanly() {
+        CapCutSettings.setMatteStyle(2);
+        assertEquals(2, CapCutSettings.getMatteStyle());
+        CapCutSettings.setBatteryMinPct(20);
+        assertEquals(20, CapCutSettings.getBatteryMinPct());
+        CapCutSettings.setAutoTrimThresholdMb(1024);
+        assertEquals(1024, CapCutSettings.getAutoTrimThresholdMb());
+
+        CapCutSettings.markApplied(CapCutPatchFeature.PINNED_PROJECTS_LEDGER.id);
+        assertTrue(CapCutSettings.togglePinnedDraft("Project_B"));
+        assertTrue(CapCutSettings.getPinnedDrafts().contains("Project_B"));
+        List<CapCutDraftManager.DraftSummary> sorted = CapCutDraftManager.sortDraftsPinnedFirst(
+                java.util.Arrays.asList(
+                        new CapCutDraftManager.DraftSummary("Project_A", 100L, 2, true),
+                        new CapCutDraftManager.DraftSummary("Project_B", 200L, 4, true)
+                )
+        );
+        assertEquals("Project_B", sorted.get(0).name);
+        CapCutSettings.setFeatureToggled(CapCutPatchFeature.PINNED_PROJECTS_LEDGER, false);
+        List<CapCutDraftManager.DraftSummary> unsortedWhenOff = CapCutDraftManager.sortDraftsPinnedFirst(
+                java.util.Arrays.asList(
+                        new CapCutDraftManager.DraftSummary("Project_A", 100L, 2, true),
+                        new CapCutDraftManager.DraftSummary("Project_B", 200L, 4, true)
+                )
+        );
+        assertEquals("Project_A", unsortedWhenOff.get(0).name);
+        CapCutSettings.setFeatureToggled(CapCutPatchFeature.PINNED_PROJECTS_LEDGER, true);
+        assertFalse(CapCutSettings.togglePinnedDraft("Project_B"));
+        assertTrue(CapCutSettings.getPinnedDrafts().isEmpty());
+
+        // Issue #24 functional host allowlist (hardened telemetry exclusions) & EffectManager Shark WAF normalization
+        CapCutSettings.markApplied(CapCutPatchFeature.ALLOW_FUNCTIONAL_HOSTS.id);
+        CapCutSettings.markApplied(CapCutPatchFeature.FIX_EFFECTS_FILTERS_LOADING.id);
+        assertTrue(CapCutHooks.shouldAllowFunctionalHost("feed-api.capcutapi.com"));
+        assertTrue(CapCutHooks.shouldAllowFunctionalHost("feed-api.capcutapi.com:443"));
+        assertTrue(CapCutHooks.shouldAllowFunctionalHost("feed-api.capcutapi.com."));
+        assertTrue(CapCutHooks.shouldAllowFunctionalHost("sf16-effectcdn-sg.byteeffecttos-g.com"));
+        assertTrue(CapCutHooks.shouldAllowFunctionalHost("lf16-capcut.capcutstatic.com"));
+        assertTrue(CapCutHooks.shouldAllowFunctionalHost("p16-sign-sg.tiktokcdn.com"));
+        assertTrue(CapCutHooks.shouldAllowFunctionalHost("p16-sign-eu.tiktokcdn-eu.com"));
+        assertTrue(CapCutHooks.shouldAllowFunctionalHost("lf16-gecko-source.bytegecko.com"));
+        assertFalse(CapCutHooks.shouldAllowFunctionalHost("mon.capcutapi.com"));
+        assertFalse(CapCutHooks.shouldAllowFunctionalHost("sg.mon.capcutapi.com"));
+        assertFalse(CapCutHooks.shouldAllowFunctionalHost("mon-va.byteoversea.com"));
+        assertFalse(CapCutHooks.shouldAllowFunctionalHost("log-va.tiktokv.com"));
+        assertFalse(CapCutHooks.shouldAllowFunctionalHost("rtlog-sg.byteoversea.com"));
+        assertFalse(CapCutHooks.shouldAllowFunctionalHost("i.byteoversea.com"));
+        assertFalse(CapCutHooks.shouldAllowFunctionalHost("pitaya.tiktokv.com"));
+        assertFalse(CapCutHooks.shouldAllowFunctionalHost("tt-gecko-sg.capcutapi.com"));
+        assertFalse(CapCutHooks.shouldAllowFunctionalHost("slardar-va.byteoversea.com"));
+        assertFalse(CapCutHooks.shouldAllowFunctionalHost("apm-sg.capcutapi.com"));
+        assertFalse(CapCutHooks.shouldAllowFunctionalHost("log.byteoversea.com"));
+        assertFalse(CapCutHooks.shouldAllowFunctionalHost("log16-normal-c-useast1a.tiktokv.com"));
+        assertFalse(CapCutHooks.shouldAllowFunctionalHost("mon16-normal.byteoversea.com"));
+        assertFalse(CapCutHooks.shouldAllowFunctionalHost("sg-mon.capcutapi.com"));
+        assertFalse(CapCutHooks.shouldAllowFunctionalHost("sg-rtlog.byteoversea.com"));
+        assertFalse(CapCutHooks.shouldAllowFunctionalHost("foo/bar.capcut.com"));
+        assertFalse(CapCutHooks.shouldAllowFunctionalHost("bad..capcut.com"));
+        assertFalse(CapCutHooks.shouldAllowFunctionalHost("untrusted.example.com"));
+
+        assertEquals("windows", CapCutHooks.resolveEffectPlatform("android"));
+        assertEquals("0", CapCutHooks.resolveEffectDeviceId("7716892433669604884"));
+        CapCutSettings.setFeatureToggled(CapCutPatchFeature.FIX_EFFECTS_FILTERS_LOADING, false);
+        assertEquals("android", CapCutHooks.resolveEffectPlatform("android"));
+        assertEquals("7716892433669604884", CapCutHooks.resolveEffectDeviceId("7716892433669604884"));
+
+        // Quick Profiles must NEVER disable #23 RESTORE_SIGNING_CERTIFICATE, SCOPE_CLONE_DEEPLINKS, or #24 FIX_EFFECTS_FILTERS_LOADING
+        CapCutSettings.markApplied(CapCutPatchFeature.RESTORE_SIGNING_CERTIFICATE.id);
+        CapCutSettings.markApplied(CapCutPatchFeature.SCOPE_CLONE_DEEPLINKS.id);
+        CapCutSettings.setFeatureToggled(CapCutPatchFeature.RESTORE_SIGNING_CERTIFICATE, true);
+        CapCutSettings.setFeatureToggled(CapCutPatchFeature.SCOPE_CLONE_DEEPLINKS, true);
+        for (String prof : new String[] { "creator_pro", "privacy_shield", "battery_saver" }) {
+            CapCutSettings.applyProfile(prof);
+            assertTrue("Profile " + prof + " must preserve RESTORE_SIGNING_CERTIFICATE",
+                    CapCutSettings.isFeatureToggledOn(CapCutPatchFeature.RESTORE_SIGNING_CERTIFICATE));
+            assertTrue("Profile " + prof + " must preserve SCOPE_CLONE_DEEPLINKS",
+                    CapCutSettings.isFeatureToggledOn(CapCutPatchFeature.SCOPE_CLONE_DEEPLINKS));
+            assertTrue("Profile " + prof + " must keep FIX_EFFECTS_FILTERS_LOADING active",
+                    CapCutSettings.isFeatureToggledOn(CapCutPatchFeature.FIX_EFFECTS_FILTERS_LOADING));
+        }
+
+        // importBackupJson must cap pinned drafts <= 64 and never disable protected security/clone features
+        StringBuilder manyDrafts = new StringBuilder();
+        for (int i = 0; i < 100; i++) manyDrafts.append("Draft_").append(i).append('\n');
+        String maliciousJson = "{\"format\":\"zaxor-capcut-x0r\",\"schema\":1,"
+                + "\"capcut_pinned_drafts\":\"" + manyDrafts.toString().replace("\n", "\\n") + "\","
+                + "\"features\":{\"restore_signing_certificate\":false,\"scope_clone_deeplinks\":false}}";
+        assertTrue(CapCutSettings.importBackupJson(maliciousJson) > 0);
+        assertEquals(64, CapCutSettings.getPinnedDrafts().size());
+        assertTrue(CapCutSettings.isFeatureToggledOn(CapCutPatchFeature.RESTORE_SIGNING_CERTIFICATE));
+        assertTrue(CapCutSettings.isFeatureToggledOn(CapCutPatchFeature.SCOPE_CLONE_DEEPLINKS));
+
+        // shouldScopeCloneDeeplinks must stay false when unapplied
+        CapCutSettings.clearForTests();
+        assertFalse(CapCutSignature.shouldScopeCloneDeeplinks());
+    }
+
+    @Test
+    public void wavePDraftHealthBreakdownAndExportHistoryWorkCleanly() {
+        CapCutSettings.markApplied(CapCutPatchFeature.EXPORT_HISTORY_LOG.id);
+        CapCutSettings.recordExportHistory(42L, false);
+        CapCutSettings.recordExportHistory(95L, true);
+        String hist = CapCutSettings.getExportHistorySummary();
+        assertTrue(hist.contains("95s [warm]"));
+        assertTrue(hist.contains("42s"));
+
+        List<CapCutDraftManager.DraftSummary> drafts = java.util.Arrays.asList(
+                new CapCutDraftManager.DraftSummary("Vlog_4K", 120L * 1024L * 1024L, 28, true),
+                new CapCutDraftManager.DraftSummary("BrokenDraft", 4096L, 2, false),
+                new CapCutDraftManager.DraftSummary("EmptyFolder", 0L, 0, false)
+        );
+        CapCutDraftManager.DraftHealthReport hr = CapCutDraftManager.evaluateDraftHealth(drafts);
+        assertEquals(3, hr.totalDrafts);
+        assertEquals(1, hr.healthyDrafts);
+        assertEquals(1, hr.missingMetaCount);
+        assertEquals(1, hr.emptyDraftCount);
+
+        CapCutDraftManager.StorageReport st = new CapCutDraftManager.StorageReport(
+                4L * 1024L * 1024L * 1024L, 30L * 1024L * 1024L, 120L * 1024L * 1024L, 3);
+        String breakdown = CapCutDraftManager.formatStorageBreakdown(st, drafts);
+        assertTrue(breakdown.contains("Vlog_4K"));
+        assertTrue(breakdown.contains("80%"));
     }
 }

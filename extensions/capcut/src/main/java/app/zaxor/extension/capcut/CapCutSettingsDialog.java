@@ -1,5 +1,5 @@
 // extensions/capcut/src/main/java/app/zaxor/extension/capcut/CapCutSettingsDialog.java
-// Java / Android API 26+ / Aurora X0R v3.5 Cyan-Obsidian Studio Control Hub for CapCut X0R (53 languages + 4 RTL)
+// Java / Android API 26+ / Aurora X0R v3.5 Cyan-Obsidian Studio Control Hub for CapCut X0R (96 languages + 9 RTL)
 
 package app.zaxor.extension.capcut;
 
@@ -88,8 +88,8 @@ public final class CapCutSettingsDialog extends Dialog {
                 ACCENT_AMBER,
                 "https://github.com/k4z3x0r/kazexor-patches",
                 new String[] {
-                        "Aurora X0R v3.5 Engine (Follow System, 53 Languages, 4 RTL, Support Center Export & Crash Recovery)",
-                        "44 policy-clean non-root patches for CapCut 20.5.0: Editor Ergonomics, Drafts Vault, Safe Cleaner, Audio Guard & Privacy",
+                        "Aurora X0R v4.0 Engine (Follow System, 96 Languages, 9 RTL, Support Center Export & Crash Recovery)",
+                        "67 policy-clean non-root patches for CapCut 20.5.0: Signing Fix (#23/#25), Filters/Effects WAF Fix (#24), Clone Deeplink Scope, Cinema Matte & Golden Guides, Draft Health, Auto-Snapshots, Export History, Pinned Vault, Safe Cleaner, Audio Guard & Privacy",
                         "Honest Licensing Boundary: paid Pro/Ultra tiers, paid templates/4K exports, watermarks, and Play Billing remain intact",
                         "GPL-3.0 credits: kveld9/kveld-extra-morphe-patches & durgesh0505/chiggi_morphe_patches"
                 }
@@ -497,30 +497,78 @@ public final class CapCutSettingsDialog extends Dialog {
     private void showDraftsModal() {
         final Context appCtx = host.getApplicationContext() != null ? host.getApplicationContext() : host;
         IO_EXEC.execute(() -> {
-            List<CapCutDraftManager.DraftSummary> list = CapCutDraftManager.scanLocalDrafts(appCtx);
+            List<CapCutDraftManager.DraftSummary> list = CapCutDraftManager.sortDraftsPinnedFirst(
+                    CapCutDraftManager.scanLocalDrafts(appCtx));
+            Set<String> pinned = CapCutSettings.getPinnedDrafts();
             CapCutDraftManager.StorageReport st = CapCutDraftManager.inspectStorage(appCtx);
             cachedStorageReport = st;
+            boolean canPin = CapCutSettings.isFeatureActive(CapCutPatchFeature.PINNED_PROJECTS_LEDGER);
             StringBuilder sb = new StringBuilder();
-            sb.append(CapCutI18n.t("Free device storage: ", "Bộ nhớ trống: "))
-                    .append(CapCutDraftManager.formatBytes(st.freeBytes)).append('\n');
-            sb.append(CapCutI18n.t("Drafts found: ", "Số dự án cục bộ: ")).append(list.size()).append("\n\n");
-            if (list.isEmpty()) {
-                sb.append(CapCutI18n.t("No local drafts detected in app storage yet.", "Chưa phát hiện dự án nháp cục bộ."));
+            if (CapCutSettings.isFeatureActive(CapCutPatchFeature.PROJECT_STORAGE_BREAKDOWN)) {
+                sb.append(CapCutDraftManager.formatStorageBreakdown(st, list)).append('\n');
             } else {
-                for (int i = 0; i < Math.min(15, list.size()); i++) {
-                    CapCutDraftManager.DraftSummary d = list.get(i);
-                    sb.append("• ").append(d.name).append(" — ")
-                            .append(CapCutDraftManager.formatBytes(d.sizeBytes))
-                            .append(" (").append(d.fileCount).append(" files)\n");
-                }
+                sb.append(CapCutI18n.t("Free device storage: ", "Bộ nhớ trống: "))
+                        .append(CapCutDraftManager.formatBytes(st.freeBytes)).append('\n');
             }
-            final String text = sb.toString();
+            if (CapCutSettings.isFeatureActive(CapCutPatchFeature.DRAFT_HEALTH_VERIFIER)) {
+                CapCutDraftManager.DraftHealthReport hr = CapCutDraftManager.evaluateDraftHealth(list);
+                sb.append(CapCutI18n.t(
+                        "Draft Health: " + hr.healthyDrafts + "/" + hr.totalDrafts + " intact"
+                                + (hr.missingMetaCount > 0 ? ", " + hr.missingMetaCount + " missing JSON" : "")
+                                + (hr.emptyDraftCount > 0 ? ", " + hr.emptyDraftCount + " empty" : ""),
+                        "Sức khỏe nháp: " + hr.healthyDrafts + "/" + hr.totalDrafts + " toàn vẹn"
+                                + (hr.missingMetaCount > 0 ? ", " + hr.missingMetaCount + " thiếu JSON" : "")
+                                + (hr.emptyDraftCount > 0 ? ", " + hr.emptyDraftCount + " trống" : ""))).append('\n');
+            }
+            sb.append(CapCutI18n.t("Drafts found: ", "Số dự án cục bộ: ")).append(list.size())
+                    .append(" (★ ").append(pinned.size()).append(")")
+                    .append(canPin ? (" — " + CapCutI18n.t("Tap any draft to pin/unpin.", "Chạm dự án để ghim/bỏ ghim.")) : "");
+            String exportHist = CapCutSettings.getExportHistorySummary();
+            if (!exportHist.isEmpty()) {
+                sb.append("\n\n").append(CapCutI18n.t("Recent Exports:\n", "Lịch sử xuất gần đây:\n")).append(exportHist);
+            }
+            final String summary = sb.toString();
             host.runOnUiThread(() -> {
                 if (host.isFinishing() || host.isDestroyed()) return;
                 LinearLayout box = new LinearLayout(host);
                 box.setOrientation(LinearLayout.VERTICAL);
-                addModalText(box, CapCutI18n.t("On-Device Draft Inspector", "Soi Dự án nháp cục bộ"), text);
-                showSimpleModal(box);
+                addModalText(box, CapCutI18n.t("On-Device Draft Inspector", "Soi Dự án nháp cục bộ"), summary);
+                Dialog[] modalRef = new Dialog[1];
+                if (list.isEmpty()) {
+                    TextView empty = new TextView(host);
+                    empty.setText(CapCutI18n.t("No local drafts detected in app storage yet.", "Chưa phát hiện dự án nháp cục bộ."));
+                    empty.setTextColor(aurora.textSecondary);
+                    empty.setTextSize(TypedValue.COMPLEX_UNIT_SP, 12.5f);
+                    empty.setPadding(0, dp(8), 0, dp(4));
+                    box.addView(empty);
+                } else {
+                    for (int i = 0; i < Math.min(20, list.size()); i++) {
+                        CapCutDraftManager.DraftSummary d = list.get(i);
+                        boolean isPinned = pinned.contains(d.name);
+                        TextView row = new TextView(host);
+                        row.setText((isPinned ? "★ " : "☆ ") + d.name + " — "
+                                + CapCutDraftManager.formatBytes(d.sizeBytes)
+                                + " (" + d.fileCount + " files)");
+                        row.setTextColor(isPinned ? aurora.accent : aurora.textPrimary);
+                        row.setTextSize(TypedValue.COMPLEX_UNIT_SP, 12.5f);
+                        row.setPadding(dp(8), dp(8), dp(8), dp(8));
+                        if (canPin) {
+                            row.setOnClickListener(v -> {
+                                boolean nowPinned = CapCutSettings.togglePinnedDraft(d.name);
+                                Toast.makeText(host,
+                                        nowPinned
+                                                ? CapCutI18n.t("Pinned: ", "Đã ghim: ") + d.name
+                                                : CapCutI18n.t("Unpinned: ", "Đã bỏ ghim: ") + d.name,
+                                        Toast.LENGTH_SHORT).show();
+                                if (modalRef[0] != null) modalRef[0].dismiss();
+                                showDraftsModal();
+                            });
+                        }
+                        box.addView(row);
+                    }
+                }
+                modalRef[0] = AuroraComponents.createGlassModal(host, aurora, auroraConfig, box);
+                modalRef[0].show();
             });
         });
     }
@@ -642,12 +690,24 @@ public final class CapCutSettingsDialog extends Dialog {
         box.setOrientation(LinearLayout.VERTICAL);
         addModalHeader(box, CapCutI18n.t("OLED Dimmer, Grid & Orientation", "Lọc đêm, Lưới & Xoay màn hình"));
 
+        TextView dimLabel = new TextView(host);
+        String dimBase = CapCutI18n.t("OLED night dimmer intensity", "Cường độ lọc đêm OLED");
+        dimLabel.setText(dimBase + ": " + CapCutSettings.getDimmerLevel() + "%");
+        dimLabel.setTextColor(aurora.textSecondary);
+        dimLabel.setTextAlignment(View.TEXT_ALIGNMENT_VIEW_START);
+        box.addView(dimLabel);
+
         AuroraComponents.AuroraSlider dim = new AuroraComponents.AuroraSlider(
                 host, aurora, 0, 65, 5, CapCutSettings.getDimmerLevel());
+        int dimId = View.generateViewId();
+        dim.setId(dimId);
+        dimLabel.setLabelFor(dimId);
         dim.setUnit("%");
+        dim.setContentDescription(dimBase);
         dim.setOnSliderChangeListener((v, fromUser) -> {
             if (fromUser) {
                 CapCutSettings.setDimmerLevel(v);
+                dimLabel.setText(dimBase + ": " + v + "%");
                 CapCutRuntime.refreshActiveWindow();
             }
         });
@@ -665,7 +725,18 @@ public final class CapCutSettingsDialog extends Dialog {
                     ((TextView) v).setText(CapCutI18n.t("Cycle Grid: ", "Đổi lưới: ") + gridLabel(CapCutSettings.getGridStyle()));
                     CapCutRuntime.refreshActiveWindow();
                 });
-        box.addView(gridBtn);
+        LinearLayout.LayoutParams glp = new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        glp.bottomMargin = dp(8);
+        box.addView(gridBtn, glp);
+
+        TextView matteBtn = AuroraComponents.makeButton(host, aurora,
+                CapCutI18n.t("Cycle Cinema Matte: ", "Đổi khung điện ảnh: ") + matteLabel(CapCutSettings.getMatteStyle()), 1, v -> {
+                    CapCutSettings.setMatteStyle((CapCutSettings.getMatteStyle() + 1) % 4);
+                    ((TextView) v).setText(CapCutI18n.t("Cycle Cinema Matte: ", "Đổi khung điện ảnh: ") + matteLabel(CapCutSettings.getMatteStyle()));
+                    CapCutRuntime.refreshActiveWindow();
+                });
+        box.addView(matteBtn);
         showSimpleModal(box);
     }
 
@@ -675,34 +746,44 @@ public final class CapCutSettingsDialog extends Dialog {
         addModalHeader(box, CapCutI18n.t("Studio Audio Controls", "Điều khiển Âm thanh Dựng phim"));
 
         TextView l1 = new TextView(host);
-        l1.setText(CapCutI18n.t("Ear-health max headphone volume: " + CapCutSettings.getEarSafePct() + "%",
-                "Giới hạn âm lượng tai nghe an toàn: " + CapCutSettings.getEarSafePct() + "%"));
+        String earBase = CapCutI18n.t("Ear-health max headphone volume", "Giới hạn âm lượng tai nghe an toàn");
+        l1.setText(earBase + ": " + CapCutSettings.getEarSafePct() + "%");
         l1.setTextColor(aurora.textSecondary);
+        l1.setTextAlignment(View.TEXT_ALIGNMENT_VIEW_START);
         box.addView(l1);
         AuroraComponents.AuroraSlider ear = new AuroraComponents.AuroraSlider(
                 host, aurora, 40, 95, 5, CapCutSettings.getEarSafePct());
+        int earId = View.generateViewId();
+        ear.setId(earId);
+        l1.setLabelFor(earId);
+        ear.setUnit("%");
+        ear.setContentDescription(earBase);
         ear.setOnSliderChangeListener((v, fromUser) -> {
             if (fromUser) {
                 CapCutSettings.setEarSafePct(v);
-                l1.setText(CapCutI18n.t("Ear-health max headphone volume: " + v + "%",
-                        "Giới hạn âm lượng tai nghe an toàn: " + v + "%"));
+                l1.setText(earBase + ": " + v + "%");
             }
         });
         box.addView(ear);
 
         TextView l2 = new TextView(host);
-        l2.setText(CapCutI18n.t("Preview loudness boost: +" + CapCutSettings.getLoudnessMb() + " mB",
-                "Khuếch đại nghe thử: +" + CapCutSettings.getLoudnessMb() + " mB"));
+        String loudBase = CapCutI18n.t("Preview loudness boost", "Khuếch đại nghe thử");
+        l2.setText(loudBase + ": +" + CapCutSettings.getLoudnessMb() + " mB");
         l2.setTextColor(aurora.textSecondary);
+        l2.setTextAlignment(View.TEXT_ALIGNMENT_VIEW_START);
         box.addView(l2);
         AuroraComponents.AuroraSlider loud = new AuroraComponents.AuroraSlider(
                 host, aurora, 0, 900, 100, CapCutSettings.getLoudnessMb());
+        int loudId = View.generateViewId();
+        loud.setId(loudId);
+        l2.setLabelFor(loudId);
+        loud.setUnit(" mB");
+        loud.setContentDescription(loudBase);
         loud.setOnSliderChangeListener((v, fromUser) -> {
             if (fromUser) {
                 CapCutSettings.setLoudnessMb(v);
                 CapCutAudioController.syncPreviewLoudness();
-                l2.setText(CapCutI18n.t("Preview loudness boost: +" + v + " mB",
-                        "Khuếch đại nghe thử: +" + v + " mB"));
+                l2.setText(loudBase + ": +" + v + " mB");
             }
         });
         box.addView(loud);
@@ -780,7 +861,8 @@ public final class CapCutSettingsDialog extends Dialog {
                 CapCutI18n.t("Copy JSON to Clipboard", "Sao chép JSON vào Clipboard"), 0, v -> {
                     ClipboardManager cm = (ClipboardManager) host.getSystemService(Context.CLIPBOARD_SERVICE);
                     if (cm != null) {
-                        cm.setPrimaryClip(ClipData.newPlainText("CapCut X0R Backup", CapCutSettings.exportBackupJson()));
+                        ClipData clip = ClipData.newPlainText("CapCut X0R Backup", CapCutSettings.exportBackupJson());
+                        CapCutPrivacyBridge.setSensitivePrimaryClip(cm, clip);
                         Toast.makeText(host, CapCutI18n.t("Backup copied", "Đã sao chép bản sao lưu"), Toast.LENGTH_SHORT).show();
                     }
                 });
@@ -868,6 +950,13 @@ public final class CapCutSettingsDialog extends Dialog {
         if (style == 1) return CapCutI18n.t("Golden Ratio", "Tỷ lệ vàng");
         if (style == 2) return "9:16 Safe";
         return "3x3";
+    }
+
+    private String matteLabel(int style) {
+        if (style == 1) return "1.85:1";
+        if (style == 2) return "4:5";
+        if (style == 3) return "1:1";
+        return "2.39:1";
     }
 
     private int dp(int v) {

@@ -152,7 +152,8 @@ public final class FacebookWaveOFeedMediaHooks {
         boolean hideAds = isWaveOActive("hide_sponsored_reels");
         boolean hideAi = isWaveOActive("hide_ai_detected_posts");
         boolean qualityFilter = isWaveOActive("reels_feed_quality_filter");
-        if (!hideAds && !hideAi && !qualityFilter) return page;
+        boolean hideLowLike = isWaveOActive("fb_hide_low_like_reels");
+        if (!hideAds && !hideAi && !qualityFilter && !hideLowLike) return page;
         try {
             String adBaseName = FacebookSettings.getBuildDefault("reel_ad_base");
             List<Object> kept = new ArrayList<>(page.size());
@@ -174,6 +175,10 @@ public final class FacebookWaveOFeedMediaHooks {
                 }
                 if (qualityFilter && isReelMidCardItem(item)) {
                     FacebookLogger.recordHit("reel_midcard_filtered");
+                    changed = true;
+                    continue;
+                }
+                if (hideLowLike && isLowLikeReelUnit(item, false)) {
                     changed = true;
                     continue;
                 }
@@ -451,8 +456,41 @@ public final class FacebookWaveOFeedMediaHooks {
                 FacebookLogger.recordHit("advanced_feed_filtered");
                 return true;
             }
+            if (isWaveOActive("fb_hide_low_like_reels") && isLowLikeReelUnit(feedUnitObj, true)) {
+                return true;
+            }
         } catch (Throwable ignored) {}
         return false;
+    }
+
+    private static boolean isLowLikeReelUnit(Object unit, boolean requireReelHint) {
+        if (unit == null) return false;
+        String repr = String.valueOf(unit).toLowerCase(Locale.ROOT);
+        if (requireReelHint && !repr.contains("reel") && !repr.contains("short_form_video") && !repr.contains("fb_shorts")) {
+            return false;
+        }
+        int likeCount = extractReactionCount(readStoryFeedback(unit), repr);
+        if (likeCount < 0) return false;
+        int threshold = 100;
+        try {
+            String rawMin = FacebookSettings.getStringSetting("fb_min_reel_likes", "100");
+            threshold = Integer.parseInt(rawMin.trim());
+        } catch (Throwable ignored) {}
+        return FacebookWaveOInnovationsHooks.shouldHideLowLikeReel(likeCount, threshold);
+    }
+
+    private static int extractReactionCount(Object feedback, String fallbackRepr) {
+        String text = feedback != null ? String.valueOf(feedback) : fallbackRepr;
+        if (text == null) return -1;
+        java.util.regex.Matcher m = java.util.regex.Pattern.compile(
+                "(?:like_count|reaction_count|reactors_count)[\"':=\\s]+(\\d{1,7})",
+                java.util.regex.Pattern.CASE_INSENSITIVE).matcher(text);
+        if (m.find()) {
+            try {
+                return Integer.parseInt(m.group(1));
+            } catch (Throwable ignored) {}
+        }
+        return -1;
     }
 
     private static boolean isAiDetectedObject(Object unit) {
@@ -538,6 +576,11 @@ public final class FacebookWaveOFeedMediaHooks {
         if (isWaveOActive("hide_meta_upsells")
                 && matchesAnySuffix(pluginName, META_UPSELL_PLUGINS)) {
             FacebookLogger.recordHit("meta_upsell_plugin_hidden");
+            return true;
+        }
+        if (isWaveOActive("fb_hide_stars_support_pill")
+                && pluginName.toLowerCase(Locale.ROOT).contains("starssupport")) {
+            FacebookLogger.recordHit("fb_hide_stars_support_pill");
             return true;
         }
         return false;

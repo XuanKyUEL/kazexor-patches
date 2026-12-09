@@ -97,6 +97,36 @@ public enum TinderPatchFeature {
             "Bilingual curated & custom conversation openers with 1-tap sensitive-safe clipboard copy.",
             "Kho câu mở đầu song ngữ kèm tự thêm mẫu riêng, sao chép 1 chạm an toàn vào bộ nhớ tạm."
     ),
+    PASS_UNMATCH_CONFIRM_GUARD(
+            "pass_unmatch_confirm_guard",
+            "tinder_pass_unmatch_confirm_guard",
+            false,
+            Section.SWIPE,
+            "Confirm before Pass tap",
+            "Hỏi xác nhận trước khi bấm Bỏ qua (Pass)",
+            "Prompts a quick confirmation before dispatching a Pass button tap on the swipe deck.",
+            "Hiện hộp thoại xác nhận nhanh khi bấm nút Bỏ qua (X) để tránh trượt nhầm hồ sơ ưng ý."
+    ),
+    SWIPE_SESSION_BREAK_TIMER(
+            "swipe_session_break_timer",
+            "tinder_swipe_session_break_timer",
+            false,
+            Section.SWIPE,
+            "Swipe session break timer",
+            "Hẹn giờ nghỉ mắt phiên quẹt",
+            "Tracks active browsing duration locally and surfaces a gentle break reminder after your chosen interval.",
+            "Theo dõi thời gian lướt hồ sơ cục bộ và nhắc nghỉ mắt nhẹ nhàng theo mốc phút bạn chọn."
+    ),
+    PROFILE_BIO_COPY_SHORTCUT(
+            "profile_bio_copy_shortcut",
+            "tinder_profile_bio_copy_shortcut",
+            true,
+            Section.SWIPE,
+            "Profile bio & prompt copy shortcut",
+            "Sao chép tiểu sử & câu hỏi hồ sơ",
+            "Adds a 1-tap Profile Bio Copy utility inside Tinder X0R to copy visible card text cleanly.",
+            "Thêm tiện ích sao chép nhanh tiểu sử đang hiển thị trên thẻ hồ sơ ngay trong Tinder X0R."
+    ),
 
     // ---- Ads & Upsells (10) ----
     REMOVE_SWIPE_ADS(
@@ -293,6 +323,46 @@ public enum TinderPatchFeature {
             "Answers Tinder's official signing certificate on own-app PackageInfo queries so FCM push works on non-root builds.",
             "Trả về chứng chỉ gốc chính chủ cho truy vấn chữ ký nội bộ để thông báo đẩy FCM hoạt động ổn định (không cần root)."
     ),
+    GMSCORE_SUPPORT(
+            "gmscore_support",
+            "tinder_gmscore_support",
+            false,
+            Section.SYSTEM,
+            "GmsCore support (Google Login & Push)",
+            "Hỗ trợ GmsCore / MicroG-RE (Đăng nhập Google & FCM)",
+            "Redirects Google Play Services, Google Sign-In, CredentialManager, and C2DM push to MicroG-RE / ReVanced GmsCore on non-root builds (Issue #21).",
+            "Chuyển hướng Google Play Services, Đăng nhập Google, CredentialManager và thông báo đẩy C2DM sang MicroG-RE / ReVanced GmsCore (Issue #21)."
+    ),
+    LOGIN_COMPATIBILITY_HELPER(
+            "login_compatibility_helper",
+            "tinder_login_compatibility_helper",
+            true,
+            Section.SYSTEM,
+            "Login compatibility helper (Phone / Email)",
+            "Trợ lý đăng nhập an toàn (SĐT / Email OTP)",
+            "Shows a non-blocking Auth screen Login Guide & diagnostics for reliable Phone/Email OTP sign-in on non-root builds.",
+            "Hiện thanh hướng dẫn đăng nhập qua SĐT/Email OTP và kiểm tra tương thích ngay tại màn hình đăng nhập."
+    ),
+    HEADPHONE_AUTOPAUSE(
+            "headphone_autopause",
+            "tinder_headphone_autopause",
+            true,
+            Section.SYSTEM,
+            "Headphone disconnect auto-pause",
+            "Tự dừng phát khi rút tai nghe",
+            "Pauses profile videos and audio cleanly when headphones unplug (API 33+ NOT_EXPORTED).",
+            "Tự động tạm dừng âm thanh/video hồ sơ khi tai nghe bị ngắt kết nối."
+    ),
+    THERMAL_BATTERY_GOVERNOR(
+            "thermal_battery_governor",
+            "tinder_thermal_battery_governor",
+            true,
+            Section.SYSTEM,
+            "Thermal & low-battery refresh governor",
+            "Tự hạ 120Hz khi máy nóng hoặc pin yếu",
+            "Steps down 120Hz display negotiation to system default when thermal status is moderate+ or battery <= 15%.",
+            "Tự động hạ tần số quét về mặc định khi máy nóng hoặc pin dưới 15% không cắm sạc."
+    ),
     FLOATING_SETTINGS_PILL(
             "floating_settings_pill",
             "tinder_floating_settings_pill",
@@ -402,6 +472,56 @@ public enum TinderPatchFeature {
             "Chặn CH Play tự động cập nhật đè (Build-time)",
             "Sets manifest versionCode to Int.MAX_VALUE while restoring the real versionCode to in-app PackageInfo queries.",
             "Đặt versionCode tối đa để CH Play không cập nhật đè, vẫn giữ nguyên versionCode thật cho app."
+    ),
+    GRAYSCALE_MINDFUL_MODE(
+            "grayscale_mindful_mode",
+            "tinder_grayscale_mindful_mode",
+            false,
+            Section.SYSTEM,
+            "Grayscale mindful swipe mode",
+            "Chế độ quẹt thẻ đơn sắc dịu mắt",
+            "Applies a GPU hardware B&W grayscale layer across Tinder screens to reduce glare and mindless swiping.",
+            "Áp dụng lớp hiển thị đen trắng tăng tốc phần cứng giúp quẹt thẻ có kiểm soát và dịu mắt ban đêm."
+    ),
+    OUTDOOR_CARD_BRIGHTNESS(
+            "outdoor_card_brightness",
+            "tinder_outdoor_card_brightness",
+            false,
+            Section.SYSTEM,
+            "Outdoor swipe card brightness boost",
+            "Tăng độ sáng thẻ hồ sơ ngoài trời",
+            "Boosts screen brightness (50-100%) on active swipe screens in daylight and restores system brightness on exit.",
+            "Tăng độ sáng cửa sổ lên mức tùy chọn (50-100%) khi xem thẻ ngoài trời nắng và tự khôi phục khi thoát."
+    ),
+    CUSTOM_UI_FONT_SCALE(
+            "custom_ui_font_scale",
+            "tinder_custom_ui_font_scale",
+            false,
+            Section.SYSTEM,
+            "Custom UI font scale",
+            "Tùy chỉnh cỡ chữ giao diện",
+            "Scales Tinder profile bio and chat text cleanly between 85% and 130% without changing system font size.",
+            "Điều chỉnh tỷ lệ chữ phần tiểu sử và khung chat Tinder từ 85% đến 130% độc lập hệ thống."
+    ),
+    STORAGE_CACHE_CLEANER(
+            "storage_cache_cleaner",
+            "tinder_storage_cache_cleaner",
+            true,
+            Section.SYSTEM,
+            "Storage & media cache cleaner",
+            "Trình dọn bộ nhớ đệm ảnh & WebView",
+            "Measures and clears temporary image and WebView caches safely without affecting login sessions or matches.",
+            "Đo và dọn sạch bộ nhớ đệm ảnh/WebView tạm an toàn, tuyệt đối không làm mất đăng nhập hay tương hợp."
+    ),
+    PER_APP_PROXY_ROUTER(
+            "per_app_proxy_router",
+            "tinder_per_app_proxy_router",
+            false,
+            Section.PRIVACY,
+            "Per-app HTTP & SOCKS5 proxy router",
+            "Bộ định tuyến Proxy HTTP & SOCKS5 riêng",
+            "Routes in-app Java HTTP/SOCKS5 requests through your custom proxy host/port while bypassing localhost without root.",
+            "Định tuyến lưu lượng mạng HTTP/SOCKS5 trong Tinder qua máy chủ proxy riêng mà không cần root."
     );
 
     public enum Section {
@@ -465,7 +585,10 @@ public enum TinderPatchFeature {
     }
 
     public boolean isBuildTimeOnly() {
-        return this == CUSTOM_APP_NAME || this == CHANGE_PACKAGE_NAME || this == DISABLE_PLAY_AUTO_UPDATES;
+        return this == CUSTOM_APP_NAME
+                || this == CHANGE_PACKAGE_NAME
+                || this == DISABLE_PLAY_AUTO_UPDATES
+                || this == GMSCORE_SUPPORT;
     }
 
     public static TinderPatchFeature fromFeatureId(String id) {

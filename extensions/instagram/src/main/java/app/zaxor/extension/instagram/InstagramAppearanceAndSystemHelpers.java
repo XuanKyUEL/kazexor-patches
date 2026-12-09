@@ -1376,7 +1376,9 @@ public final class InstagramAppearanceAndSystemHelpers {
         onTouchCoords(event.getActionMasked(), event.getRawX(), event.getRawY(), nowElapsed());
         InstagramWaveOFeedCommentsHelpers.onTouchEventResetAutoScroll();
         InstagramWaveOSystemInnovationsHelpers.onOledTouchActivity();
-        InstagramWaveOSystemInnovationsHelpers.onReelsEdgeGestureTouch(InstagramRuntime.getCurrentResumedActivity(), event);
+        Activity topAct = InstagramRuntime.getCurrentResumedActivity();
+        InstagramWaveOSystemInnovationsHelpers.onReelsEdgeGestureTouch(topAct, event);
+        InstagramWaveOSystemInnovationsHelpers.onReelsLongPressGuardTouch(topAct, event);
     }
 
     private static float getTapMaxDragPxSq() {
@@ -1471,6 +1473,10 @@ public final class InstagramAppearanceAndSystemHelpers {
     }
 
     public static int shouldHoldSwipeToCreate(float target, float current, String reason) {
+        if (InstagramWaveTSupersetHelpers.shouldRestoreReelSwipeLeftProfile()
+                && InstagramWaveOSystemInnovationsHelpers.isReelsScreenActive(InstagramRuntime.getCurrentResumedActivity())) {
+            return 0;
+        }
         if (!InstagramSettings.isActive(InstagramPatchFeature.STOP_SWIPE_TO_CREATE)) {
             return 0;
         }
@@ -1572,10 +1578,19 @@ public final class InstagramAppearanceAndSystemHelpers {
                 followedBy = userFollowedBy(user);
             }
             if (followedBy == null) {
-                return null;
-            }
-            if (following == null) {
-                following = friendshipFollowing(user);
+                int cached = InstagramWaveTSupersetHelpers.mergeFriendshipStatus(uid, 0);
+                if (cached > 0) {
+                    followedBy = cached >= 2;
+                    following = cached == 3;
+                } else {
+                    return null;
+                }
+            } else {
+                if (following == null) {
+                    following = friendshipFollowing(user);
+                }
+                int encoded = !followedBy ? 1 : (Boolean.TRUE.equals(following) ? 3 : 2);
+                InstagramWaveTSupersetHelpers.mergeFriendshipStatus(uid, encoded);
             }
             return computeFriendshipLabel(followedBy, following);
         } catch (Throwable t) {

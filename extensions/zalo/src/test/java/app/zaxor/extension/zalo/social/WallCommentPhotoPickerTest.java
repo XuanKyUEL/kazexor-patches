@@ -37,12 +37,75 @@ public class WallCommentPhotoPickerTest {
     }
 
     @Test
+    public void rememberCommentRootAndAttachPendingHandleNullsSafelyWithoutLeakingThreadLocal() {
+        WallCommentPhotoPicker.rememberCommentRoot(null, null);
+        assertEquals(0, WallCommentPhotoPicker.pendingRootDepthForTest());
+        WallCommentPhotoPicker.attachPending();
+        assertEquals(0, WallCommentPhotoPicker.pendingRootDepthForTest());
+        WallCommentPhotoPicker.rememberCommentRoot(new Object(), null);
+        assertEquals(0, WallCommentPhotoPicker.pendingRootDepthForTest());
+        WallCommentPhotoPicker.attachPending();
+        assertEquals(0, WallCommentPhotoPicker.pendingRootDepthForTest());
+    }
+
+    @Test
+    public void securityGuardsRejectOwnAuthorityAndVerifyImageMagicBytes() {
+        assertTrue(WallCommentPhotoPicker.isOwnAuthority("com.zing.zalo.fileprovider", "com.zing.zalo"));
+        assertTrue(WallCommentPhotoPicker.isOwnAuthority("com.zing.zalo", "com.zing.zalo"));
+        assertTrue(WallCommentPhotoPicker.isOwnAuthority("", "com.zing.zalo"));
+        assertFalse(WallCommentPhotoPicker.isOwnAuthority("com.google.android.apps.photos.contentprovider", "com.zing.zalo"));
+
+        byte[] jpeg = new byte[] { (byte) 0xFF, (byte) 0xD8, (byte) 0xFF, (byte) 0xE0 };
+        byte[] png = new byte[] { (byte) 0x89, 0x50, 0x4E, 0x47, 0x0D, 0x0A };
+        byte[] gif = "GIF89a".getBytes();
+        byte[] webp = "RIFF1234WEBP".getBytes();
+        byte[] elf = new byte[] { 0x7F, 'E', 'L', 'F', 2, 1 };
+        byte[] text = "<html>secret</html>".getBytes();
+        assertTrue(WallCommentPhotoPicker.hasAllowedImageMagicBytes(jpeg, jpeg.length));
+        assertTrue(WallCommentPhotoPicker.hasAllowedImageMagicBytes(png, png.length));
+        assertTrue(WallCommentPhotoPicker.hasAllowedImageMagicBytes(gif, gif.length));
+        assertTrue(WallCommentPhotoPicker.hasAllowedImageMagicBytes(webp, webp.length));
+        assertFalse(WallCommentPhotoPicker.hasAllowedImageMagicBytes(elf, elf.length));
+        assertFalse(WallCommentPhotoPicker.hasAllowedImageMagicBytes(text, text.length));
+    }
+
+    @Test
     public void extractSelectedUriHandlesNullDataAndValidatesContentScheme() {
         assertNull(WallCommentPhotoPicker.extractSelectedUri(null));
         assertNull(WallCommentPhotoPicker.extractSelectedUri(new Intent()));
         assertFalse(WallCommentPhotoPicker.isAllowedContentUri(null));
     }
 
+    @Test
+    public void rememberAndAttachPendingHandlesNullAndClearsThreadLocalSafely() {
+        // Issue #22 regression guard: entry-point capture + 0-arg exit hook must never throw on null/uninitialized state
+        WallCommentPhotoPicker.rememberCommentRoot(null, null);
+        WallCommentPhotoPicker.attachPending();
+        WallCommentPhotoPicker.rememberCommentRoot(new Object(), null);
+        WallCommentPhotoPicker.attachPending();
+        // Second call after clear must be a safe no-op
+        WallCommentPhotoPicker.attachPending();
+    }
+
+    interface DefaultMediaReceiver {
+        default void onPicked(java.util.List<?> items) {}
+    }
+
+    static class SubMediaReceiver implements DefaultMediaReceiver {}
+
+    @Test
+    public void validatesImageMagicBytesAndFindsInterfaceDefaultCallback() {
+        assertTrue(WallCommentPhotoPicker.isValidImageHeader(new byte[]{(byte) 0xFF, (byte) 0xD8, (byte) 0xFF, (byte) 0xE0}, 4));
+        assertTrue(WallCommentPhotoPicker.isValidImageHeader(new byte[]{(byte) 0x89, 'P', 'N', 'G', 0x0D, 0x0A, 0x1A, 0x0A}, 8));
+        assertTrue(WallCommentPhotoPicker.isValidImageHeader("GIF89a".getBytes(), 6));
+        assertTrue(WallCommentPhotoPicker.isValidImageHeader("RIFF1234WEBP".getBytes(), 12));
+        assertTrue(WallCommentPhotoPicker.isValidImageHeader(new byte[]{0, 0, 0, 0x18, 'f', 't', 'y', 'p', 'h', 'e', 'i', 'c'}, 12));
+        assertFalse(WallCommentPhotoPicker.isValidImageHeader("<html>secret</html>".getBytes(), 19));
+        assertFalse(WallCommentPhotoPicker.isValidImageHeader(new byte[]{0x7F, 'E', 'L', 'F'}, 4));
+        assertFalse(WallCommentPhotoPicker.isValidImageHeader(null, 0));
+
+        assertNotNull(WallCommentPhotoPicker.findMediaCallbackMethod(SubMediaReceiver.class, "onPicked"));
+    }
     @Test
     public void cleanupStaleTempFilesOnlyDeletesExpiredZaxorCommentFiles() throws Exception {
         File dir = Files.createTempDirectory("zaxor_wall_cmt_test").toFile();

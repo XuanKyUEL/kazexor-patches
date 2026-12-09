@@ -10,3 +10,8 @@
   - `CapCutHookEngine.isPatchableBytecode()` strictly skips every `AccessFlags.NATIVE` method and avoids R8 single-letter method names, ensuring 100% safe DEX verification and zero JNI registration breakage.
 - **Side-by-Side Coexistence:**
   - Optional `Change package name (Side-by-side install)` rewrites `com.lemon.lvoverseas` → `com.lemon.lvoverseas.x0r` cleanly so users can run CapCut X0R alongside official stock CapCut without losing drafts or Play Store installs.
+- **Pure Non-Root Certificate Restoration & Clone Scoping (GitHub Issues #23 & #25):**
+  - Re-signed non-root CapCut `20.5.0` builds trigger Java `PackageManager`/`SigningInfo` & `AppSignUtils.getSignature` checks and `image_lynx_global_unsafe_pkg_modal` deep links.
+  - `Restore signing certificate` (`capcutRestoreSigningCertificatePatch`) + `Scope clone deep links` (`capcutScopeCloneDeeplinksPatch`) restore the official ByteDance certificate bytes strictly at the Java `PackageManager`/`AppSignUtils` boundary (mirroring Google Maps/Photos `RestoreCertificate`), while leaving `libluster.so`, `CrackingInterceptor`, `com.pgl.ssdk`, Pro/VIP entitlements, watermarks, and Play Billing 100% untouched.
+- **Effects & Filters WAF Loading Fix (GitHub Issue #24):**
+  - `Fix Effects & Filters loading` (`capcutFixEffectsFiltersLoadingPatch`) normalizes `EffectManager` platform/device metadata (`platform="windows"`, `device_id="0"`), hooks Helios `ValidDomainManager.d`, and pairs with hardened `Allow functional CapCut hosts` across 14 official CDN domains with strict telemetry exclusions.

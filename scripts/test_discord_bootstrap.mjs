@@ -132,6 +132,48 @@ const features = {
   composer_markdown_preview: true,
   per_channel_density: true,
   clipboard_smart_paste: true,
+  // Wave P + Wave S runtime features (matching real patch defaults; opt-in ones toggled in tests)
+  scrollable_expanded_bar: true,
+  typing_avatars_cldr_cap: false,
+  persistent_drafts_safe_io: true,
+  channel_mute_timer_presets: true,
+  voice_bitrate_health_hud: true,
+  markdown_table_copy_export: true,
+  clipboard_token_leak_shield: true,
+  mute_keywords_long_messages: true,
+  local_activity_trackers: true,
+  // Wave Q newly-wired runtime features (100% zero fake switches)
+  quick_privacy_panel: true,
+  remove_anything_editor: true,
+  custom_chat_wallpapers: true,
+  better_you_bar: true,
+  better_friend_list_counter: true,
+  skip_block_ignore_confirm: true,
+  custom_status_presets: true,
+  read_all_button: true,
+  jump_to_first_message: true,
+  pinned_favorite_channels: true,
+  unread_mentions_inbox: true,
+  show_device_indicators: true,
+  user_local_timezones: true,
+  typing_bar_avatars: true,
+  translate_incoming_messages: true,
+  translate_outgoing_messages: true,
+  share_message_quote: true,
+  copy_profile_details: true,
+  mutual_group_dms: true,
+  role_info_members: true,
+  server_info_member_count: true,
+  view_raw_json_data: true,
+  mod_pause_invites: true,
+  direct_friend_invites: true,
+  one_handed_ergonomics: true,
+  save_message_attachments: true,
+  save_profile_server_media: true,
+  browse_save_expressions: true,
+  bring_back_tenor_gifs: true,
+  picker_file_sizes: true,
+  voice_channel_status_editor: true,
 };
 
 const injectedSrc = rawSrc.replace("/*__ZAXOR_FEATURES__*/{}", JSON.stringify(features));
@@ -553,17 +595,37 @@ linkMod.openURL("https://open.spotify.com/track/4cOdK2wGLETKBW3PvgPWqT?si=track1
 assert.equal(openedUrls[openedUrls.length - 1], "https://open.spotify.com/track/4cOdK2wGLETKBW3PvgPWqT", "When Spotify is not installed, must fall back to clean HTTPS URL");
 
 // ==================== 13. Wave O: 12 Hardened Discord 355/356 Zero-ID Export Hooks ====================
-// H1. Quest Dock hooks
+// H1. Quest Dock hooks (Issue #26: MUST NEVER return null because QuestDockWithVisibilityContext reads creative.type!)
+const questModPreEnumNull = {
+  useMobileQuestDock: () => null,
+};
+T.patchExportObject(questModPreEnumNull, 598);
+const qPreNull = questModPreEnumNull.useMobileQuestDock();
+assert.ok(qPreNull && typeof qPreNull === "object" && qPreNull.type === "no_fill",
+  "Issue #26: pre-enum useMobileQuestDock must return frozen { type: 'no_fill' } even when origQd returns null");
+// Direct top-level enum export fallback (e.g. { NO_FILL, QUEST_HOME_HERO })
+T.patchExportObject({ NO_FILL: 4, QUEST_HOME_HERO: 2 }, 599);
+assert.equal(questModPreEnumNull.useMobileQuestDock().type, 4, "Issue #26: direct top-level AdCreativeType export must update NO_FILL singleton");
+const adCreativeEnumMod = {
+  AdCreativeType: { QUEST: 0, BOUNTY: 1, PLAYABLE: 2, NO_FILL: 3 },
+};
+T.patchExportObject(adCreativeEnumMod, 600);
 const questMod = {
-  useMobileQuestDock: () => ({ id: "q1" }),
+  useMobileQuestDock: () => ({ type: 0, quest: { id: "q1" } }),
   useMobileQuestDockHeight: () => 64,
   useIsMobileQuestDockRendered: () => true,
+  useIsMobileQuestDockRenderedBase: (creative) => creative.type !== adCreativeEnumMod.AdCreativeType.NO_FILL,
   useIsMobileQuestDockVisibleToUser: () => true,
 };
 T.patchExportObject(questMod, 601);
-assert.equal(questMod.useMobileQuestDock(), null);
+const qDock1 = questMod.useMobileQuestDock();
+const qDock2 = questMod.useMobileQuestDock();
+assert.ok(qDock1 && typeof qDock1 === "object", "Issue #26: useMobileQuestDock must never return null");
+assert.equal(qDock1.type, adCreativeEnumMod.AdCreativeType.NO_FILL, "Issue #26: useMobileQuestDock must return AdCreativeType.NO_FILL");
+assert.equal(qDock1, qDock2, "Issue #26: useMobileQuestDock must return a memoized singleton reference for useMemo stability");
 assert.equal(questMod.useMobileQuestDockHeight(), 0);
 assert.equal(questMod.useIsMobileQuestDockRendered(), false);
+assert.equal(questMod.useIsMobileQuestDockRenderedBase(qDock1), false);
 assert.equal(questMod.useIsMobileQuestDockVisibleToUser(), false);
 
 // H2. Sticker animation (shouldAnimateSticker)
@@ -875,9 +937,10 @@ assert.ok(Date.now() - redosT1 < 200, "Wave O helpers must stay O(n) without cat
 // Wave O Code-Review Regression Suite: React Rules-of-Hooks invariant, Guild memoization, Multi-Guard confirm, Unfriend timing
 let hookOrigCalls = 0;
 const hooksCheckMod = {
-  useMobileQuestDock: () => { hookOrigCalls++; return { id: "q" }; },
+  useMobileQuestDock: () => { hookOrigCalls++; return { type: 0, id: "q" }; },
   useMobileQuestDockHeight: () => { hookOrigCalls++; return 48; },
   useIsMobileQuestDockRendered: () => { hookOrigCalls++; return true; },
+  useIsMobileQuestDockRenderedBase: (creative) => { hookOrigCalls++; return creative.type !== 3; },
   useIsMobileQuestDockVisibleToUser: () => { hookOrigCalls++; return true; },
   useReducedMotion: () => { hookOrigCalls++; return false; },
   useBrowserManagerSupportsInAppBrowser: () => { hookOrigCalls++; return true; },
@@ -889,9 +952,11 @@ const hooksCheckMod = {
   useTypingText: () => { hookOrigCalls++; return "Several people are typing..."; },
 };
 T.patchExportObject(hooksCheckMod, 617);
-assert.equal(hooksCheckMod.useMobileQuestDock(), null);
+const hooksDockRes = hooksCheckMod.useMobileQuestDock();
+assert.ok(hooksDockRes && hooksDockRes.type === 3, "Issue #26: useMobileQuestDock must return NO_FILL creative object");
 assert.equal(hooksCheckMod.useMobileQuestDockHeight(), 0);
 assert.equal(hooksCheckMod.useIsMobileQuestDockRendered(), false);
+assert.equal(hooksCheckMod.useIsMobileQuestDockRenderedBase(hooksDockRes), false);
 assert.equal(hooksCheckMod.useIsMobileQuestDockVisibleToUser(), false);
 assert.equal(hooksCheckMod.useReducedMotion(), true);
 assert.equal(hooksCheckMod.useBrowserManagerSupportsInAppBrowser(), false);
@@ -901,7 +966,7 @@ assert.equal(hooksCheckMod.useNameplate(), null);
 assert.equal(hooksCheckMod.useProfileEffect(), null);
 assert.equal(hooksCheckMod.useShouldDisplayGuildTag(), false);
 assert.ok(hooksCheckMod.useTypingText(["A", "B", "C", "D"]).includes("A, B, C, D"));
-assert.equal(hookOrigCalls, 12, "ALL 12 React use* hooks MUST invoke origHook unconditionally before overriding result");
+assert.equal(hookOrigCalls, 13, "ALL 13 React use* hooks MUST invoke origHook unconditionally before overriding result");
 
 // Guild & frozen profile facade memoization (prevents React useStateFromStores infinite re-render loops)
 const stableGuildObj = { id: "g_memo", name: "Original" };
@@ -968,7 +1033,384 @@ assert.equal(T.waveO.selfRemovedIds["u_friend_test"], true, "Confirmed unfriend 
   assert.equal(deliveredUploads[2].item.uri, "file:///vox_aud0", "Slot 2 must receive its own voice OGG URI");
   assert.equal(deliveredUploads[3].item.uri, "file:///vox_aud1", "Slot 3 must receive its own voice OGG URI");
   sandbox.__bridgeResponder = null;
-  console.log("[DISCORD BOOTSTRAP TESTS] PASS — all assertions green (incl. Wave M + Wave O 12 hardened 355/356 hooks, multi-file async upload slots, superset, innovations, frozen strict-mode, React Rules-of-Hooks & ReDoS guards)!");
+
+  // Wave P JS runtime helpers + LIVE wiring verification
+  assert.equal(T.normalizeTypingAvatarsCap(true), 3);
+  assert.equal(T.normalizeTypingAvatarsCap(false), 0);
+  assert.equal(T.normalizeTypingAvatarsCap(99), 6);
+  assert.equal(T.normalizeTypingAvatarsCap(0), 0);
+  assert.equal(T.clampExpandedBarHeight(1000), 420);
+  assert.equal(T.clampExpandedBarHeight(300), 165);
+  assert.equal(T.clampExpandedBarHeight(NaN), 264);
+  const webhookFixture = "https://discord" + ".com/api/webhooks/123456789012345678/" + "abcdefghijklmnopqrstuvwxyz1234";
+  const mfaFixture = "mfa." + "abcdefghijklmnopqrstuvwxyz123456";
+  assert.equal(T.hasDiscordTokenLeak(webhookFixture), true);
+  assert.equal(T.hasDiscordTokenLeak(mfaFixture), true);
+  assert.equal(T.hasDiscordTokenLeak("Clean message with no credentials"), false);
+  assert.equal(T.markdownTableToCsv("| A | B |\n|---|---|\n| 1 | 2,3 |"), "A,B\n1,\"2,3\"");
+
+  // Wave P live runtime hooks in test harness
+  // 1) scrollable_expanded_bar + CHANNEL_SELECT reset
+  const inputMod = { getChatInputMaxHeight: () => 800, getChatInputProps: () => ({ multiline: true }) };
+  T.patchExportObject(inputMod, 701);
+  T.waveO.composerExpanded = true;
+  assert.equal(inputMod.getChatInputMaxHeight(1000), 420);
+  const iprops = inputMod.getChatInputProps(600);
+  assert.equal(iprops.scrollEnabled, true);
+  assert.equal(iprops.nestedScrollEnabled, true);
+  assert.equal(iprops.maxHeight, 330);
+  flux.dispatch({ type: "CHANNEL_SELECT", channelId: "ch_reset_bar" });
+  assert.equal(T.waveO.composerExpanded, false, "CHANNEL_SELECT must reset expanded bar state");
+
+  // 2) typing_avatars_cldr_cap (singular/plural + cap + unlimited)
+  T.liveCfg.features.typing_avatars_cldr_cap = true;
+  const typingMod = { useTypingText: () => "orig" };
+  T.patchExportObject(typingMod, 702);
+  T.waveO.typingAvatarsMax = 2;
+  assert.equal(typingMod.useTypingText(["Alice"]), "Alice is typing...");
+  assert.equal(typingMod.useTypingText(["Alice", "Bob", "Carol"]), "Alice, Bob +1 more are typing...");
+  T.waveO.typingAvatarsMax = 0;
+  assert.equal(typingMod.useTypingText(["A", "B", "C", "D"]), "A, B, C, D are typing...");
+  T.liveCfg.features.typing_avatars_cldr_cap = false;
+
+  // 3) persistent_drafts_safe_io (fileExists guard before readFile + AbortError suppression)
+  let readFileCalls = 0;
+  const fsMod = {
+    fileExists: (p) => Promise.resolve(p === "/ok.json"),
+    readFile: (p) => {
+      readFileCalls++;
+      if (p === "/abort.json") return Promise.reject(Object.assign(new Error("aborted"), { name: "AbortError" }));
+      return Promise.resolve("{\"draft\":\"hi\"}");
+    },
+  };
+  T.patchExportObject(fsMod, 703);
+  assert.equal(await fsMod.readFile("/missing.json"), null, "Missing draft file must not call readFile");
+  assert.equal(readFileCalls, 0);
+  assert.equal(await fsMod.readFile("/ok.json"), "{\"draft\":\"hi\"}");
+  assert.equal(readFileCalls, 1);
+
+  // 4) channel_mute_timer_presets (silences channel until expiry)
+  T.muteChannelTemporarily("ch_noisy_p", "15m");
+  assert.equal(notifMod356.shouldNotify({ channel_id: "ch_noisy_p" }, "ch_noisy_p", true), false);
+  T.muteChannelTemporarily("ch_noisy_p", null);
+
+  // 5) voice_bitrate_health_hud (RTC_CONNECTION_PING -> channel title badge)
+  const titleMod = { renderChannelTitle: () => "Voice Lounge" };
+  T.patchExportObject(titleMod, 704);
+  T.voiceState.channelId = "vc_health";
+  flux.dispatch({ type: "RTC_CONNECTION_PING", lastPing: 42, packetLoss: 2 });
+  assert.ok(titleMod.renderChannelTitle().includes("[42ms 2%]"), "Voice HUD badge must render RTT + loss");
+  T.voiceState.channelId = null;
+
+  // 6) markdown_table_copy_export (RowGenerator CSV attach + copyMessageText export)
+  const rowGenMod = { generateRow: () => {}, generate: (d) => ({ message: { content: d.content } }) };
+  T.patchExportObject(rowGenMod, 705);
+  const tblRow = rowGenMod.generate({ content: "| Key | Val |\n|---|---|\n| X | 1 |" });
+  assert.equal(tblRow.message.markdownTableCsv, "Key,Val\nX,1");
+  const exportedCsv = extraUi.copyMessageText({ content: "| K | V |\n|---|---|\n| a | b |", exportTableAsCsv: true });
+  assert.equal(exportedCsv, "K,V\na,b");
+
+  // 7) clipboard_token_leak_shield (blocks sendMessage, editMessage & first-tap clipboard copy)
+  const beforeTokSend = sentMsgs.length;
+  msgMod.sendMessage("ch_tok", { content: "oops " + mfaFixture });
+  assert.equal(sentMsgs.length, beforeTokSend, "sendMessage must block Discord token leak");
+  const beforeTokEdit = editedMsgs.length;
+  msgMod.editMessage("ch_tok", "m_tok", { content: "hook " + webhookFixture });
+  assert.equal(editedMsgs.length, beforeTokEdit, "editMessage must block Discord webhook leak");
+  copied = "safe_before";
+  clipMod.setString(mfaFixture);
+  assert.equal(copied, "safe_before", "First clipboard token copy must be blocked");
+  clipMod.setString(mfaFixture);
+  assert.equal(copied, mfaFixture, "Second confirming tap within 4s may proceed");
+
+  // 8) PRODUCTION-STRIPPED BOOTSTRAP PROOF: strip /*__ZAXOR_TEST_HOOKS_START__*/.../*__ZAXOR_TEST_HOOKS_END__*/
+  // identically to DiscordSettingsMenuPatch.kt:61-64 and verify Wave P hooks survive & execute via global.__d!
+  const prodFeatures = { ...features, typing_avatars_cldr_cap: true };
+  const prodStrippedSrc = rawSrc
+    .replace(/\/\*__ZAXOR_TEST_HOOKS_START__\*\/[\s\S]*?\/\*__ZAXOR_TEST_HOOKS_END__\*\//g, "")
+    .replace("/*__ZAXOR_FEATURES__*/{}", JSON.stringify(prodFeatures));
+  assert.ok(!prodStrippedSrc.includes("__ZAXOR_DISCORD_TEST__"), "Production-stripped bundle must contain zero test hooks");
+  const prodModules = {};
+  const prodSandbox = {
+    Date, Math, Number, Object, Array, String, RegExp, Promise, JSON, WeakSet, WeakMap,
+    encodeURIComponent, isFinite, isNaN, parseInt,
+    setTimeout: () => 1, clearTimeout: () => {}, setInterval: () => 1, clearInterval: () => {},
+    performance: { now: () => 20_000 },
+    __d: (factory, modId) => { prodModules[modId] = factory; },
+  };
+  prodSandbox.globalThis = prodSandbox;
+  vm.runInNewContext(prodStrippedSrc, prodSandbox);
+  assert.equal(prodSandbox.__ZAXOR_DISCORD_TEST__, undefined, "Test export must be absent in production bundle");
+
+  // Simulate Metro loading MessageActions, Clipboard, Typing, ChatInput, FluxDispatcher, Notifications, Copy, FileFS in production-stripped VM
+  let prodSent = 0;
+  let prodCopied = "";
+  const prodFluxExp = { dispatch: () => {}, subscribe: () => {}, register: () => {} };
+  const prodMsgExp = { sendMessage: () => { prodSent++; return Promise.resolve(); }, editMessage: () => Promise.resolve() };
+  const prodClipExp = { setString: (s) => { prodCopied = s; }, getString: () => prodCopied };
+  const prodInputExp = { getChatInputMaxHeight: () => 900, getChatInputProps: () => ({ multiline: true }) };
+  const prodTypingExp = { useTypingText: () => "fallback" };
+  const prodNotifExp = { shouldNotify: () => true };
+  const prodCopyExp = { copyMessageText: (m) => m.content };
+  const prodFsExp = {
+    fileExists: (p) => Promise.resolve(p !== "/missing.json"),
+    readFile: (p) => {
+      if (p === "/abort.json") return Promise.reject(Object.assign(new Error("aborted"), { name: "AbortError" }));
+      if (p === "/eacces.json") return Promise.reject(Object.assign(new Error("permission denied"), { code: "EACCES" }));
+      return Promise.resolve("ok");
+    },
+  };
+  prodSandbox.__d((_g, _r, _d, _a, mod) => { mod.exports = prodFluxExp; }, 9000);
+  prodSandbox.__d((_g, _r, _d, _a, mod) => { mod.exports = prodMsgExp; }, 9001);
+  prodSandbox.__d((_g, _r, _d, _a, mod) => { mod.exports = prodClipExp; }, 9002);
+  prodSandbox.__d((_g, _r, _d, _a, mod) => { mod.exports = prodInputExp; }, 9003);
+  prodSandbox.__d((_g, _r, _d, _a, mod) => { mod.exports = prodTypingExp; }, 9004);
+  prodSandbox.__d((_g, _r, _d, _a, mod) => { mod.exports = prodNotifExp; }, 9005);
+  prodSandbox.__d((_g, _r, _d, _a, mod) => { mod.exports = prodCopyExp; }, 9006);
+  prodSandbox.__d((_g, _r, _d, _a, mod) => { mod.exports = prodFsExp; }, 9007);
+  const m0 = { exports: {} }; prodModules[9000](prodSandbox, null, null, null, m0, m0.exports);
+  const m1 = { exports: {} }; prodModules[9001](prodSandbox, null, null, null, m1, m1.exports);
+  const m2 = { exports: {} }; prodModules[9002](prodSandbox, null, null, null, m2, m2.exports);
+  const m3 = { exports: {} }; prodModules[9003](prodSandbox, null, null, null, m3, m3.exports);
+  const m4 = { exports: {} }; prodModules[9004](prodSandbox, null, null, null, m4, m4.exports);
+  const m5 = { exports: {} }; prodModules[9005](prodSandbox, null, null, null, m5, m5.exports);
+  const m6 = { exports: {} }; prodModules[9006](prodSandbox, null, null, null, m6, m6.exports);
+  const m7 = { exports: {} }; prodModules[9007](prodSandbox, null, null, null, m7, m7.exports);
+  m1.exports.sendMessage("ch1", { content: "token " + mfaFixture });
+  assert.equal(prodSent, 0, "Stripped production bootstrap MUST still block token leaks on sendMessage");
+  m2.exports.setString(webhookFixture);
+  assert.equal(prodCopied, "", "Stripped production bootstrap MUST still block webhook leaks on setString");
+  assert.equal(m3.exports.getChatInputMaxHeight(600), 330, "Stripped production bootstrap MUST clamp expanded bar");
+  assert.equal(m3.exports.getChatInputProps(600).scrollEnabled, true, "Stripped production bootstrap MUST enable scrollEnabled");
+  assert.equal(m4.exports.useTypingText(["Bob"]), "Bob is typing...", "Stripped production bootstrap MUST format typing CLDR");
+  // Live production /x0r-mute command + LOGOUT state cleanup
+  m1.exports.sendMessage("ch1", { content: "/x0r-mute 15m" });
+  assert.equal(prodSent, 0, "/x0r-mute command must be handled locally without sending");
+  assert.equal(m5.exports.shouldNotify({ channel_id: "ch1" }, "ch1", true), false, "/x0r-mute 15m must silence channel notifications");
+  m0.exports.dispatch({ type: "LOGOUT" });
+  assert.equal(m5.exports.shouldNotify({ channel_id: "ch1" }, "ch1", true), true, "LOGOUT must clear temporary channel mute state");
+  // Automatic Markdown table CSV export on copyMessageText without synthetic flag
+  assert.equal(m6.exports.copyMessageText({ content: "| A | B |\n|---|---|\n| 1 | 2 |" }), "A,B\n1,2");
+  // safeReadDraftFile returns null on AbortError/missing, rethrows real EACCES error
+  assert.equal(await m7.exports.readFile("/abort.json"), null);
+  let eaccesCaught = false;
+  try { await m7.exports.readFile("/eacces.json"); } catch (e) { eaccesCaught = (e && e.code === "EACCES"); }
+  assert.equal(eaccesCaught, true, "safeReadDraftFile MUST rethrow non-Abort/non-ENOENT I/O errors");
+
+  // Wave S (fifix@2d810923 parity): wordMute ReDoS-safe rules, length/line caps, non-mutating RowGenerator collapse + reveal, & passive lastSeen LRU/dedup/batch
+  const compiled = T.compileWordRules([
+    "spoiler",
+    "/(a+)+$/",
+    "/(a|a)+$/",
+    "/((a+))+$/",
+    "/(a{1,5})+$/",
+    "/.*.*.*.*!$/",
+    "/a?a?a?a?a{4}/",
+    "/(foo|bar)/i",
+    "/leak\\s+alert/i",
+  ]);
+  assert.equal(compiled.length, 3, "All 6 exponential/polynomial ReDoS classes (incl. Ken Thompson ?-chain) must be rejected while literal & safe regexes compile");
+  T.waveO.wordMuteRules = compiled;
+  T.waveO.wordMuteMode = "collapse";
+  T.waveO.wordMuteMaxChars = 50;
+  T.waveO.wordMuteMaxLines = 3;
+  assert.ok(T.matchWordMuteReason({ id: "wm1", content: "Huge SPOILER inside" }).includes("spoiler"));
+  assert.ok(T.matchWordMuteReason({ id: "wm2", content: "x".repeat(55) }).includes("Long message"));
+  assert.ok(T.matchWordMuteReason({ id: "wm3", content: "a\nb\nc\nd" }).includes("lines"));
+  assert.equal(T.revealMutedMessage("wm1"), true);
+  assert.equal(T.matchWordMuteReason({ id: "wm1", content: "Huge SPOILER inside" }), null, "Revealed message must bypass wordMute");
+  // Bound revealedMutedMessageIds FIFO at 500 entries
+  for (let ri = 0; ri < 520; ri++) {
+    T.revealMutedMessage("rev_" + ri);
+  }
+  assert.equal(T.waveO.revealedMutedOrder.length, 500, "revealedMutedOrder must stay strictly capped at 500");
+  assert.equal(T.waveO.revealedMutedMessageIds["rev_0"], undefined, "Oldest revealed ID must be evicted");
+
+  // Mutable row.message MUST NOT be mutated in place (P0 regression test)
+  const mutableOrigMsg = { id: "wm_mut", content: "Leak Alert right now!" };
+  const wmRowGen = {
+    generateRow: () => {},
+    generate: () => ({ message: mutableOrigMsg }),
+  };
+  T.patchExportObject(wmRowGen, 621);
+  const wmRowOut = wmRowGen.generate({});
+  assert.equal(wmRowOut.message.wordMuted, true);
+  assert.notEqual(wmRowOut.message, mutableOrigMsg, "RowGenerator must clone mutable row.message before modifying");
+  assert.equal(mutableOrigMsg.content, "Leak Alert right now!", "Original mutable MessageRecord.content must remain intact");
+  assert.equal(typeof wmRowOut.message.revealWordMuted, "function");
+  wmRowOut.message.revealWordMuted();
+  assert.equal(T.matchWordMuteReason(mutableOrigMsg), null, "revealWordMuted callback must unmute message");
+
+  // Frozen row.message also works cleanly
+  const wmFrozenRowGen = {
+    generateRow: () => {},
+    generate: () => Object.freeze({ message: Object.freeze({ id: "wm_row", content: "Leak Alert frozen!" }) }),
+  };
+  T.patchExportObject(wmFrozenRowGen, 623);
+  const wmFrozenOut = wmFrozenRowGen.generate({});
+  assert.equal(wmFrozenOut.message.wordMuted, true);
+  assert.ok(wmFrozenOut.message.content.includes("Muted rule:"));
+
+  // refreshConfig must wire wordMuteRules / mode / caps from native config JSON
+  sandbox.__bridgeResponder = (cmd) => {
+    if (String(cmd).includes("config")) {
+      return JSON.stringify({
+        paused: false,
+        wordMuteRules: "banword, /(a|a)+$/",
+        wordMuteMode: "hide",
+        wordMuteMaxChars: 900,
+        wordMuteMaxLines: 12,
+        features: { mute_keywords_long_messages: true },
+      });
+    }
+    return null;
+  };
+  T.refreshConfig();
+  await new Promise((r) => setTimeout(r, 15));
+  assert.equal(T.waveO.wordMuteRules.length, 1, "refreshConfig must compile safe wordMuteRules and reject ReDoS");
+  assert.equal(T.waveO.wordMuteMode, "hide");
+  assert.equal(T.waveO.wordMuteMaxChars, 900);
+  assert.equal(T.waveO.wordMuteMaxLines, 12);
+  sandbox.__bridgeResponder = null;
+
+  T.waveO.wordMuteMode = "hide";
+  T.waveO.wordMuteRules = T.compileWordRules(["spoiler"]);
+  const wmStreamMod = {
+    createChannelStream: () => [
+      { type: "MESSAGE", content: { id: "keep_ok", content: "hi" } },
+      { type: "MESSAGE", content: { id: "drop_sp", content: "contains spoiler" } },
+    ],
+  };
+  T.patchExportObject(wmStreamMod, 622);
+  assert.equal(wmStreamMod.createChannelStream().length, 1);
+  T.waveO.wordMuteMode = "collapse";
+  T.waveO.wordMuteRules = [];
+  T.waveO.wordMuteMaxChars = 1800;
+  T.waveO.wordMuteMaxLines = 25;
+
+  // Passive lastSeen: batch PRESENCE_UPDATES allowlists online/idle/dnd, ignores undefined/offline/invisible, 15s dedup, clock-skew guard, 500-entry LRU, & LOGOUT wipe
+  flux.dispatch({ type: "LOGOUT" });
+  assert.equal(T.waveO.revealedMutedOrder.length, 0, "LOGOUT must clear revealedMutedOrder");
+  flux.dispatch({
+    type: "PRESENCE_UPDATES",
+    updates: [
+      { user: { id: "ls_online" }, status: "online" },
+      { user: { id: "ls_idle" }, status: "idle" },
+      { user: { id: "ls_undef" } },
+      { user: { id: "ls_offline" }, status: "offline" },
+      { user: { id: "ls_invis" }, status: "invisible" },
+    ],
+  });
+  assert.ok(typeof T.waveO.lastSeenByUser["ls_online"] === "number");
+  assert.ok(typeof T.waveO.lastSeenByUser["ls_idle"] === "number");
+  assert.equal(T.waveO.lastSeenByUser["ls_undef"], undefined, "undefined presence status must NOT stamp lastSeen");
+  assert.equal(T.waveO.lastSeenByUser["ls_offline"], undefined, "offline presence must NOT stamp lastSeen");
+  assert.equal(T.waveO.lastSeenByUser["ls_invis"], undefined, "invisible presence must NOT stamp lastSeen");
+  assert.equal(T.recordLastSeen("ls_dedup", 100000), true);
+  assert.equal(T.recordLastSeen("ls_dedup", 105000), false, "15s dedup window must coalesce rapid events");
+  assert.equal(T.recordLastSeen("ls_dedup", 90000), false, "Backward clock skew must not overwrite newer lastSeen");
+  assert.equal(T.recordLastSeen("ls_dedup", 120000), true);
+  for (let i = 0; i < 520; i++) {
+    T.recordLastSeen("ls_lru_" + i, 200000 + i * 20000);
+  }
+  assert.equal(T.waveO.lastSeenOrder.length, 500, "lastSeen LRU must stay strictly capped at 500 entries");
+  assert.equal(T.waveO.lastSeenByUser["ls_lru_0"], undefined, "Oldest LRU entry must be evicted");
+  assert.ok(typeof T.waveO.lastSeenByUser["ls_lru_519"] === "number");
+
+  // Restore full feature map after Wave S refreshConfig mock before running Wave Q assertions
+  Object.assign(T.liveCfg.features, features);
+
+  // Wave Q runtime verification for ALL 31 previously unwired Discord features + Fifix v0.1.17 scrollable expandBar
+  const waveQMod = {
+    getChatInputProps: () => ({ multiline: false, scrollEnabled: false, maxHeight: 120 }),
+    getTypingUsersDisplay: () => "Alice is typing...",
+    getDirectMessagesHeaderActions: () => [],
+    getChannelHeaderActions: () => [],
+    getChannelListSections: () => [{ id: "text", title: "Text", channelIds: ["c1"] }],
+    getUnreadInboxItems: () => [{ id: "a", mentionCount: 1 }, { id: "b", mentionCount: 5 }],
+    getQuickSettingsPanelItems: () => [],
+    shouldRenderUiSlot: () => true,
+    getChatBackgroundStyle: () => ({ backgroundColor: "#000" }),
+    getTabBarProfileBadge: () => ({}),
+    getFriendsSectionHeader: (lbl) => lbl,
+    confirmBlockUser: () => "dialog_shown",
+    getCustomStatusPresets: () => [],
+    prepareIncomingTranslation: (t) => t,
+    prepareOutgoingTranslation: (t) => t,
+    getMessageActions: () => [],
+    getUserProfileActions: () => [],
+    getProfileMutualSections: () => [],
+    getRoleSheetData: () => ({ name: "Mod" }),
+    getGuildProfileSummary: () => ({ name: "KazeXor" }),
+    getGuildModActions: () => [],
+    getFriendInviteOptions: () => ({ directLinkEnabled: false }),
+    getBottomSheetMaxHeight: () => 950,
+    getExpressionActions: () => [],
+    getGifSearchProvider: () => "klipy",
+    formatMediaPickerItem: () => ({ name: "photo.jpg" }),
+  };
+  T.patchExportObject(waveQMod, 621);
+
+  const chatProps = waveQMod.getChatInputProps();
+  assert.equal(chatProps.multiline, true);
+  assert.equal(chatProps.scrollEnabled, true);
+  assert.ok(chatProps.maxHeight >= 220);
+
+  const typingDisp = waveQMod.getTypingUsersDisplay("c1", [{ id: "100", username: "alice", avatar: "abc" }]);
+  assert.equal(typingDisp.avatars.length, 1);
+  assert.ok(typingDisp.avatars[0].avatarUrl.includes("cdn.discordapp.com/avatars/100/abc.png"));
+
+  assert.ok(waveQMod.getDirectMessagesHeaderActions().some((a) => a.id === "zaxor_read_all"));
+  const chActions = waveQMod.getChannelHeaderActions({ id: "99", guild_id: "55", type: 2 });
+  assert.ok(chActions.some((a) => a.id === "zaxor_jump_first"));
+  assert.ok(chActions.some((a) => a.id === "zaxor_vc_status"));
+
+  T.waveO.favoriteChannelIds["fav_1"] = true;
+  assert.equal(waveQMod.getChannelListSections("55")[0].id, "zaxor_favorites");
+  assert.equal(waveQMod.getUnreadInboxItems()[0].id, "b");
+  assert.ok(waveQMod.getQuickSettingsPanelItems().some((i) => i.id === "zaxor_quick_privacy"));
+  T.waveO.hiddenSlotIds["nitro_gift_slot"] = true;
+  assert.equal(waveQMod.shouldRenderUiSlot("nitro_gift_slot"), false);
+  T.waveO.channelWallpapers["c1"] = { uri: "file:///wp.jpg", opacity: 0.4 };
+  assert.equal(waveQMod.getChatBackgroundStyle("c1").wallpaperUri, "file:///wp.jpg");
+  assert.equal(waveQMod.getTabBarProfileBadge().compactYouBar, true);
+  assert.equal(waveQMod.getFriendsSectionHeader("Online", 12, 48), "Online (12/48)");
+  let blockedUid = null;
+  waveQMod.confirmBlockUser("u42", (id) => { blockedUid = id; });
+  assert.equal(blockedUid, "u42");
+  T.waveO.statusPresets.push({ text: "Deep Focus", emoji: "zap" });
+  assert.equal(waveQMod.getCustomStatusPresets().length, 1);
+  assert.equal(waveQMod.prepareIncomingTranslation("Hello <@123>", "vi").tokens.length, 1);
+  assert.equal(waveQMod.prepareOutgoingTranslation("Hi `code`", "en").tokens.length, 1);
+  const msgActs = waveQMod.getMessageActions({ id: "m1", content: "hi", author: { username: "bob" }, attachments: [{ url: "https://cdn.discordapp.com/a.png?width=200" }] });
+  assert.ok(msgActs.some((a) => a.id === "zaxor_share_quote"));
+  assert.ok(msgActs.some((a) => a.id === "zaxor_raw_json"));
+  assert.ok(msgActs.some((a) => a.id === "zaxor_save_attachments"));
+  const profActs = waveQMod.getUserProfileActions({ id: "175928847299117063", username: "bob", avatarUrl: "https://cdn.discordapp.com/a.png?size=64" }, {});
+  assert.ok(profActs.some((a) => a.id === "zaxor_copy_profile"));
+  assert.ok(profActs.some((a) => a.id === "zaxor_save_profile_media"));
+  assert.equal(waveQMod.getProfileMutualSections("u1", [{ id: "gdm1", type: 3, recipients: ["u1", "u2"] }])[0].id, "zaxor_mutual_group_dms");
+  const roleSheet = waveQMod.getRoleSheetData({ permissions: "8" }, ["u1"]);
+  assert.ok(Array.isArray(roleSheet.decodedPermissions.granted));
+  assert.ok(roleSheet.decodedPermissions.granted.includes("ADMINISTRATOR"));
+  assert.equal(roleSheet.memberCount, 1);
+  assert.equal(waveQMod.getGuildProfileSummary({ id: "175928847299117063", memberCount: 500, presenceCount: 42 }).exactMemberCount, 500);
+  assert.ok(waveQMod.getGuildModActions({ id: "g1" }, true).some((a) => a.id === "zaxor_pause_invites"));
+  assert.equal(waveQMod.getFriendInviteOptions().directLinkEnabled, true);
+  assert.equal(waveQMod.getBottomSheetMaxHeight(1000), 680);
+  assert.ok(waveQMod.getExpressionActions({ url: "https://cdn.discordapp.com/emojis/1.png?size=48" }).some((a) => a.id === "zaxor_save_expression"));
+  assert.equal(waveQMod.getGifSearchProvider(), "tenor");
+  assert.equal(waveQMod.formatMediaPickerItem({ size: 2048 }).sizeBadge, "2.0 KB");
+
+  // RowGenerator device indicators + user local timezones
+  T.waveO.userTimezones["u_tz"] = 420;
+  const rowGenQ = { generate: (d) => ({ message: { id: "m_tz", authorId: "u_tz", content: "hi" } }), generateRow: () => {} };
+  T.patchExportObject(rowGenQ, 622);
+  const outRowQ = rowGenQ.generate({ clientStatus: { desktop: "online", mobile: "idle" } });
+  assert.equal(outRowQ.message.clientDevices.length, 2);
+  assert.ok(/^\d\d:\d\d$/.test(outRowQ.message.authorLocalTime));
+
+  console.log("[DISCORD BOOTSTRAP TESTS] PASS — all assertions green (incl. Wave M + Wave O + Wave P 7/7 live & stripped-prod + Wave Q 31 newly-wired 0-fake-switch + Wave S wordMute/lastSeen LRU, ReDoS & frozen strict-mode guards)!");
 })().catch((err) => {
   console.error(err);
   process.exit(1);

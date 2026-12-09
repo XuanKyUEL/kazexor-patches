@@ -29,9 +29,9 @@ public class FacebookExtensionLogicTest {
     }
 
     @Test
-    public void testCanonical150ZeroStubFeatureRegistry() {
+    public void testCanonical158ZeroStubFeatureRegistry() {
         FacebookPatchFeature[] all = FacebookPatchFeature.values();
-        assertEquals(150, all.length);
+        assertEquals(158, all.length);
         Set<String> ids = new HashSet<>();
         for (FacebookPatchFeature f : all) {
             assertTrue("Duplicate feature id: " + f.id, ids.add(f.id));
@@ -186,6 +186,18 @@ public class FacebookExtensionLogicTest {
                 "android.permission.INTERNET",
                 FacebookHooks.renameSharedPermission("android.permission.INTERNET")
         );
+
+        // Clone package must namespace shared Meta permissions per-clone to prevent INSTALL_FAILED_DUPLICATE_PERMISSION beside patched com.facebook.katana
+        FacebookHooks.setRunningPackage("com.facebook.katana.x0r");
+        assertEquals(
+                "app.zaxor.com.facebook.katana.x0r.permission.prod.FB_APP_COMMUNICATION",
+                FacebookHooks.renameSharedPermission("com.facebook.permission.prod.FB_APP_COMMUNICATION")
+        );
+        assertEquals(
+                "app.zaxor.com.facebook.katana.x0r.receiver.permission.ACCESS",
+                FacebookHooks.renameSharedPermission("com.facebook.receiver.permission.ACCESS")
+        );
+        FacebookHooks.setRunningPackage("com.facebook.katana");
     }
 
     @Test
@@ -279,5 +291,90 @@ public class FacebookExtensionLogicTest {
         // Safe bounded regex & plain-text rules continue matching cleanly
         assertTrue(FacebookWaveOInnovationsHooks.evaluateSpoilerRules("Huge movie ENDING leaked!", "/spoiler|ending/i", now));
         assertFalse(FacebookWaveOInnovationsHooks.evaluateSpoilerRules("Normal sunny morning post", "/spoiler|ending/i", now));
+    }
+
+    @Test
+    public void testWavePFreshUpstreamHelpers() {
+        FacebookSettings.markApplied(FacebookPatchFeature.FB_HIDE_LOW_LIKE_REELS.id);
+        FacebookSettings.setBuildDefault("feat_" + FacebookPatchFeature.FB_HIDE_LOW_LIKE_REELS.id, "true");
+        assertTrue(FacebookWaveOInnovationsHooks.shouldHideLowLikeReel(25, 100));
+        assertFalse(FacebookWaveOInnovationsHooks.shouldHideLowLikeReel(150, 100));
+        java.util.Collection<?> filteredReels = FacebookWaveOFeedMediaHooks.filterReelPage(
+                java.util.Arrays.asList("ReelItem(like_count=12)", "ReelItem(like_count=540)"));
+        assertEquals(1, filteredReels.size());
+
+        FacebookSettings.markApplied(FacebookPatchFeature.FB_HIDE_STARS_SUPPORT_PILL.id);
+        FacebookSettings.setBuildDefault("feat_" + FacebookPatchFeature.FB_HIDE_STARS_SUPPORT_PILL.id, "true");
+        assertTrue(FacebookWaveOInnovationsHooks.isStarsSupportPillLabel("Show your support"));
+        assertFalse(FacebookWaveOInnovationsHooks.isStarsSupportPillLabel("Original Audio"));
+
+        FacebookSettings.markApplied(FacebookPatchFeature.FB_ROUTE_IG_LINKS_TO_CLONE.id);
+        assertTrue(FacebookWaveOInnovationsHooks.shouldClearHardcodedInstagramTarget(
+                "https://www.instagram.com/reel/abc123/", "com.instagram.android"));
+        assertTrue(FacebookWaveOInnovationsHooks.shouldClearHardcodedInstagramTarget(
+                "https://m.instagram.com/p/xyz/", "com.instagram.android"));
+        assertFalse(FacebookWaveOInnovationsHooks.shouldClearHardcodedInstagramTarget(
+                "https://example.com/page", "com.instagram.android"));
+        // Strict URI host / userinfo spoofing regression checks
+        assertFalse(FacebookWaveOInnovationsHooks.shouldClearHardcodedInstagramTarget(
+                "https://instagram.com.evil.tld/phish", "com.instagram.android"));
+        assertFalse(FacebookWaveOInnovationsHooks.shouldClearHardcodedInstagramTarget(
+                "https://instagram.com@evil.tld/phish", "com.instagram.android"));
+        assertFalse(FacebookWaveOInnovationsHooks.shouldClearHardcodedInstagramTarget(
+                "https://@instagram.com/p/1", "com.instagram.android"));
+        assertFalse(FacebookWaveOInnovationsHooks.shouldClearHardcodedInstagramTarget(
+                "https://instagram.com:8443/p/1", "com.instagram.android"));
+        assertFalse(FacebookWaveOInnovationsHooks.shouldClearHardcodedInstagramTarget(
+                "javascript://instagram.com/%0aalert(1)", "com.instagram.android"));
+
+        assertTrue(FacebookWaveOInnovationsHooks.isServerVisibleMetaFeature("hide_chat_read_receipts"));
+        assertFalse(FacebookWaveOInnovationsHooks.isServerVisibleMetaFeature("amoled_dark_theme"));
+        assertTrue(FacebookWaveOInnovationsHooks.buildMetaVisibilityAuditSummary().length() > 10);
+    }
+
+    @Test
+    public void testTrustedSelfInternalLinksChecksFamilyCertsAndFailsClosed() {
+        Set<String> family = new HashSet<>(Arrays.asList("META_CERT_A", "META_CERT_B"));
+        Set<String> allPkgWithMeta = new HashSet<>(Arrays.asList("META_CERT_A"));
+        Set<String> thirdPartyOnly = new HashSet<>(Arrays.asList("EVIL_CERT_X"));
+        java.util.Map<String, Set<String>> perPkg = new java.util.HashMap<>();
+        perPkg.put("META_CERT_B", new HashSet<>(Arrays.asList("com.facebook.katana")));
+        List<String> ownPkgs = Arrays.asList("com.facebook.katana");
+        List<String> otherPkgs = Arrays.asList("com.example.other");
+
+        // Feature not applied yet -> fail-closed false
+        assertFalse(FacebookTrustedSelf.isTrustedSelf(allPkgWithMeta, null, ownPkgs, family));
+
+        FacebookSettings.markApplied(FacebookPatchFeature.FIX_INTERNAL_LINKS.id);
+        assertTrue(FacebookTrustedSelf.isTrustedSelf(allPkgWithMeta, null, ownPkgs, family));
+        assertTrue(FacebookTrustedSelf.isTrustedSelf(null, perPkg, ownPkgs, family));
+        assertFalse(FacebookTrustedSelf.isTrustedSelf(thirdPartyOnly, null, ownPkgs, family));
+        assertFalse(FacebookTrustedSelf.isTrustedSelf(null, perPkg, otherPkgs, family));
+        assertFalse(FacebookTrustedSelf.isTrustedSelf(allPkgWithMeta, null, ownPkgs, null));
+    }
+
+    @Test
+    public void testWaveQStoryAutoAdvanceAndPipAndPromptsHooks() {
+        FacebookSettings.markApplied(FacebookPatchFeature.STOP_STORY_AUTO_ADVANCE.id);
+        FacebookSettings.markApplied(FacebookPatchFeature.VIDEO_PICTURE_IN_PICTURE.id);
+        FacebookSettings.markApplied(FacebookPatchFeature.HIDE_POST_PROMPTS.id);
+
+        // forceStoryAutoPlayOff preserves native true and honors stop_story_auto_advance when enabled
+        assertTrue(FacebookWaveOPlayerNavHooks.forceStoryAutoPlayOff(true));
+        FacebookSettings.setBuildDefault("feat_" + FacebookPatchFeature.STOP_STORY_AUTO_ADVANCE.id, "true");
+        assertTrue(FacebookWaveOPlayerNavHooks.forceStoryAutoPlayOff(false));
+        FacebookSettings.setBuildDefault("feat_" + FacebookPatchFeature.STOP_STORY_AUTO_ADVANCE.id, "false");
+        assertFalse(FacebookWaveOPlayerNavHooks.forceStoryAutoPlayOff(false));
+
+        // enablePictureInPicture unlocks Reels/Video PiP surface checks when enabled
+        assertTrue(FacebookWaveOPlayerNavHooks.enablePictureInPicture(true));
+        FacebookSettings.setBuildDefault("feat_" + FacebookPatchFeature.VIDEO_PICTURE_IN_PICTURE.id, "true");
+        assertTrue(FacebookWaveOPlayerNavHooks.enablePictureInPicture(false));
+
+        // hidePostPrompt suppresses NTFeedStoryBumperComponent when enabled
+        FacebookSettings.setBuildDefault("feat_" + FacebookPatchFeature.HIDE_POST_PROMPTS.id, "true");
+        assertFalse(FacebookWaveOFeedMediaHooks.hidePostPrompt(true));
+        FacebookSettings.setBuildDefault("feat_" + FacebookPatchFeature.HIDE_POST_PROMPTS.id, "false");
+        assertTrue(FacebookWaveOFeedMediaHooks.hidePostPrompt(true));
     }
 }
