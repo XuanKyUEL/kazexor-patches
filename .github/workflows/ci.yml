@@ -13,11 +13,19 @@ on:
       - 'extensions/**'
       - 'patches/**'
       - 'shared-ui/**'
+      - 'docs/l10n/**'
+      - 'docs/compatibility/**'
+      - 'docs/LOCALIZATION_GUIDE.md'
+      - 'docs/PORTFOLIO_COMPATIBILITY.md'
+      - 'docs/RELEASE_CHECKLIST.md'
       - 'scripts/**'
       - 'gradle/**'
+      - 'package.json'
+      - 'package-lock.json'
       - '*.gradle.kts'
       - 'gradle.properties'
       - '.github/workflows/ci.yml'
+      - '.github/workflows/upstream-version-watch.yml'
       - '.github/dependabot.yml'
   workflow_dispatch:
 
@@ -37,6 +45,18 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v7
+
+      - name: Setup Node for compatibility watcher
+        uses: actions/setup-node@v7
+        with:
+          node-version: '22.12'
+          cache: npm
+
+      - name: Install compatibility watcher dependencies
+        run: npm ci
+
+      - name: Check compatibility watcher syntax
+        run: node --check scripts/upstream_version_watch.mjs
 
       - name: Setup Java
         uses: actions/setup-java@v6
@@ -66,10 +86,13 @@ jobs:
             ./gradlew $GRADLE_ARGS
           fi
 
-      - name: Run All 9 Portfolio, Security, Bytecode & Localization Quality Gates
+      - name: Run All 12 Portfolio, Security, Bytecode & Localization Quality Gates
         run: |
           python3 scripts/portfolio_quality_gate.py --root . --strict-warnings
           python3 scripts/localization_quality_gate.py --root . --strict
+          python3 scripts/translation_review_gate.py --root .
+          python3 scripts/aurora_performance_gate.py --root .
+          python3 scripts/portfolio_compatibility_report.py --root .
           python3 scripts/support_center_gate.py --root . --strict
           python3 scripts/feature_gap_gate.py --root . --strict
           python3 scripts/verify_return_hooks_audit.py --root . --strict

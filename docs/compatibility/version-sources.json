@@ -1,0 +1,428 @@
+{
+  "schemaVersion": 1,
+  "source": "public-app-listings",
+  "country": "us",
+  "language": "en",
+  "packageChannels": [
+    {
+      "packageName": "com.adobe.lrmobile",
+      "appName": "Lightroom Mobile",
+      "sourceType": "google-play",
+      "country": "us",
+      "language": "en",
+      "url": "https://play.google.com/store/apps/details?id=com.adobe.lrmobile&hl=en&gl=us"
+    },
+    {
+      "packageName": "com.alightcreative.motion",
+      "appName": "Alight Motion",
+      "sourceType": "google-play",
+      "country": "us",
+      "language": "en",
+      "url": "https://play.google.com/store/apps/details?id=com.alightcreative.motion&hl=en&gl=us"
+    },
+    {
+      "packageName": "com.bigwinepot.nwdn.international",
+      "appName": "Remini",
+      "sourceType": "google-play",
+      "country": "us",
+      "language": "en",
+      "url": "https://play.google.com/store/apps/details?id=com.bigwinepot.nwdn.international&hl=en&gl=us"
+    },
+    {
+      "packageName": "com.brave.browser",
+      "appName": "Brave Browser",
+      "sourceType": "google-play",
+      "country": "us",
+      "language": "en",
+      "url": "https://play.google.com/store/apps/details?id=com.brave.browser&hl=en&gl=us"
+    },
+    {
+      "packageName": "com.brave.browser_beta",
+      "appName": "Brave Beta",
+      "sourceType": "google-play",
+      "country": "us",
+      "language": "en",
+      "url": "https://play.google.com/store/apps/details?id=com.brave.browser_beta&hl=en&gl=us"
+    },
+    {
+      "packageName": "com.brave.browser_nightly",
+      "appName": "Brave Nightly",
+      "sourceType": "google-play",
+      "country": "us",
+      "language": "en",
+      "url": "https://play.google.com/store/apps/details?id=com.brave.browser_nightly&hl=en&gl=us"
+    },
+    {
+      "packageName": "com.camerasideas.instashot",
+      "appName": "InShot",
+      "sourceType": "google-play",
+      "country": "us",
+      "language": "en",
+      "url": "https://play.google.com/store/apps/details?id=com.camerasideas.instashot&hl=en&gl=us"
+    },
+    {
+      "packageName": "com.chess",
+      "appName": "Chess.com",
+      "sourceType": "google-play",
+      "country": "us",
+      "language": "en",
+      "url": "https://play.google.com/store/apps/details?id=com.chess&hl=en&gl=us"
+    },
+    {
+      "packageName": "com.cloudflare.onedotonedotonedotone",
+      "appName": "1.1.1.1",
+      "sourceType": "google-play",
+      "country": "us",
+      "language": "en",
+      "url": "https://play.google.com/store/apps/details?id=com.cloudflare.onedotonedotonedotone&hl=en&gl=us"
+    },
+    {
+      "packageName": "com.discord",
+      "appName": "Discord",
+      "sourceType": "google-play",
+      "country": "us",
+      "language": "en",
+      "url": "https://play.google.com/store/apps/details?id=com.discord&hl=en&gl=us"
+    },
+    {
+      "packageName": "com.duolingo",
+      "appName": "Duolingo",
+      "sourceType": "google-play",
+      "country": "us",
+      "language": "en",
+      "url": "https://play.google.com/store/apps/details?id=com.duolingo&hl=en&gl=us"
+    },
+    {
+      "packageName": "com.facebook.katana",
+      "appName": "Facebook",
+      "sourceType": "google-play",
+      "country": "us",
+      "language": "en",
+      "url": "https://play.google.com/store/apps/details?id=com.facebook.katana&hl=en&gl=us"
+    },
+    {
+      "packageName": "com.facebook.lite",
+      "appName": "Facebook Lite",
+      "sourceType": "google-play",
+      "country": "us",
+      "language": "en",
+      "url": "https://play.google.com/store/apps/details?id=com.facebook.lite&hl=en&gl=us"
+    },
+    {
+      "packageName": "com.facebook.orca",
+      "appName": "Messenger",
+      "sourceType": "google-play",
+      "country": "us",
+      "language": "en",
+      "url": "https://play.google.com/store/apps/details?id=com.facebook.orca&hl=en&gl=us"
+    },
+    {
+      "packageName": "com.google.android.apps.maps",
+      "appName": "Google Maps",
+      "sourceType": "google-play",
+      "country": "us",
+      "language": "en",
+      "url": "https://play.google.com/store/apps/details?id=com.google.android.apps.maps&hl=en&gl=us"
+    },
+    {
+      "packageName": "com.google.android.apps.photos",
+      "appName": "Google Photos",
+      "sourceType": "google-play",
+      "country": "us",
+      "language": "en",
+      "url": "https://play.google.com/store/apps/details?id=com.google.android.apps.photos&hl=en&gl=us"
+    },
+    {
+      "packageName": "com.google.android.apps.youtube.kids",
+      "appName": "YouTube Kids",
+      "sourceType": "google-play",
+      "country": "us",
+      "language": "en",
+      "url": "https://play.google.com/store/apps/details?id=com.google.android.apps.youtube.kids&hl=en&gl=us"
+    },
+    {
+      "packageName": "com.google.android.apps.youtube.unplugged",
+      "appName": "YouTube TV",
+      "sourceType": "google-play",
+      "country": "us",
+      "language": "en",
+      "url": "https://play.google.com/store/apps/details?id=com.google.android.apps.youtube.unplugged&hl=en&gl=us"
+    },
+    {
+      "packageName": "com.google.android.apps.youtube.vr.oculus",
+      "appName": "YouTube VR",
+      "sourceType": "meta-store",
+      "country": "us",
+      "language": "en",
+      "url": "https://www.meta.com/experiences/youtube/2002317119880945/",
+      "sourceNote": "Official Meta Quest Store listing; it does not expose an Android version string."
+    },
+    {
+      "packageName": "com.google.android.gm",
+      "appName": "Gmail",
+      "sourceType": "google-play",
+      "country": "us",
+      "language": "en",
+      "url": "https://play.google.com/store/apps/details?id=com.google.android.gm&hl=en&gl=us"
+    },
+    {
+      "packageName": "com.google.android.inputmethod.latin",
+      "appName": "Gboard",
+      "sourceType": "google-play",
+      "country": "us",
+      "language": "en",
+      "url": "https://play.google.com/store/apps/details?id=com.google.android.inputmethod.latin&hl=en&gl=us"
+    },
+    {
+      "packageName": "com.google.android.youtube.tv",
+      "appName": "YouTube for Android TV",
+      "sourceType": "google-play",
+      "country": "us",
+      "language": "en",
+      "url": "https://play.google.com/store/apps/details?id=com.google.android.youtube.tv&hl=en&gl=us"
+    },
+    {
+      "packageName": "com.google.android.youtube.tvunplugged",
+      "appName": "YouTube TV (Android TV)",
+      "sourceType": "google-play",
+      "country": "us",
+      "language": "en",
+      "url": "https://play.google.com/store/apps/details?id=com.google.android.youtube.tvunplugged&hl=en&gl=us"
+    },
+    {
+      "packageName": "com.instagram.android",
+      "appName": "Instagram",
+      "sourceType": "google-play",
+      "country": "us",
+      "language": "en",
+      "url": "https://play.google.com/store/apps/details?id=com.instagram.android&hl=en&gl=us"
+    },
+    {
+      "packageName": "com.instagram.barcelona",
+      "appName": "Threads",
+      "sourceType": "google-play",
+      "country": "us",
+      "language": "en",
+      "url": "https://play.google.com/store/apps/details?id=com.instagram.barcelona&hl=en&gl=us"
+    },
+    {
+      "packageName": "com.intsig.camscanner",
+      "appName": "CamScanner",
+      "sourceType": "google-play",
+      "country": "us",
+      "language": "en",
+      "url": "https://play.google.com/store/apps/details?id=com.intsig.camscanner&hl=en&gl=us"
+    },
+    {
+      "packageName": "com.kiloo.subwaysurf",
+      "appName": "Subway Surfers",
+      "sourceType": "google-play",
+      "country": "us",
+      "language": "en",
+      "url": "https://play.google.com/store/apps/details?id=com.kiloo.subwaysurf&hl=en&gl=us"
+    },
+    {
+      "packageName": "com.king.candycrushsaga",
+      "appName": "Candy Crush Saga",
+      "sourceType": "google-play",
+      "country": "us",
+      "language": "en",
+      "url": "https://play.google.com/store/apps/details?id=com.king.candycrushsaga&hl=en&gl=us"
+    },
+    {
+      "packageName": "com.lemon.lvoverseas",
+      "appName": "CapCut",
+      "sourceType": "google-play",
+      "country": "us",
+      "language": "en",
+      "url": "https://play.google.com/store/apps/details?id=com.lemon.lvoverseas&hl=en&gl=us"
+    },
+    {
+      "packageName": "com.locket.Locket",
+      "appName": "Locket Widget",
+      "sourceType": "google-play",
+      "country": "us",
+      "language": "en",
+      "url": "https://play.google.com/store/apps/details?id=com.locket.Locket&hl=en&gl=us"
+    },
+    {
+      "packageName": "com.netflix.mediaclient",
+      "appName": "Netflix",
+      "sourceType": "google-play",
+      "country": "us",
+      "language": "en",
+      "url": "https://play.google.com/store/apps/details?id=com.netflix.mediaclient&hl=en&gl=us"
+    },
+    {
+      "packageName": "com.netflix.ninja",
+      "appName": "Netflix (Android TV)",
+      "sourceType": "google-play",
+      "country": "us",
+      "language": "en",
+      "url": "https://play.google.com/store/apps/details?id=com.netflix.ninja&hl=en&gl=us"
+    },
+    {
+      "packageName": "com.nexstreaming.app.kinemasterfree",
+      "appName": "KineMaster",
+      "sourceType": "google-play",
+      "country": "us",
+      "language": "en",
+      "url": "https://play.google.com/store/apps/details?id=com.nexstreaming.app.kinemasterfree&hl=en&gl=us"
+    },
+    {
+      "packageName": "com.picsart.studio",
+      "appName": "PicsArt",
+      "sourceType": "google-play",
+      "country": "us",
+      "language": "en",
+      "url": "https://play.google.com/store/apps/details?id=com.picsart.studio&hl=en&gl=us"
+    },
+    {
+      "packageName": "com.pinterest",
+      "appName": "Pinterest",
+      "sourceType": "google-play",
+      "country": "us",
+      "language": "en",
+      "url": "https://play.google.com/store/apps/details?id=com.pinterest&hl=en&gl=us"
+    },
+    {
+      "packageName": "com.reddit.frontpage",
+      "appName": "Reddit",
+      "sourceType": "google-play",
+      "country": "us",
+      "language": "en",
+      "url": "https://play.google.com/store/apps/details?id=com.reddit.frontpage&hl=en&gl=us"
+    },
+    {
+      "packageName": "com.snapchat.android",
+      "appName": "Snapchat",
+      "sourceType": "google-play",
+      "country": "us",
+      "language": "en",
+      "url": "https://play.google.com/store/apps/details?id=com.snapchat.android&hl=en&gl=us"
+    },
+    {
+      "packageName": "com.soundcloud.android",
+      "appName": "SoundCloud",
+      "sourceType": "google-play",
+      "country": "us",
+      "language": "en",
+      "url": "https://play.google.com/store/apps/details?id=com.soundcloud.android&hl=en&gl=us"
+    },
+    {
+      "packageName": "com.spotify.music",
+      "appName": "Spotify",
+      "sourceType": "google-play",
+      "country": "us",
+      "language": "en",
+      "url": "https://play.google.com/store/apps/details?id=com.spotify.music&hl=en&gl=us"
+    },
+    {
+      "packageName": "com.tinder",
+      "appName": "Tinder",
+      "sourceType": "google-play",
+      "country": "us",
+      "language": "en",
+      "url": "https://play.google.com/store/apps/details?id=com.tinder&hl=en&gl=us"
+    },
+    {
+      "packageName": "com.truecaller",
+      "appName": "Truecaller",
+      "sourceType": "google-play",
+      "country": "us",
+      "language": "en",
+      "url": "https://play.google.com/store/apps/details?id=com.truecaller&hl=en&gl=us"
+    },
+    {
+      "packageName": "com.twitter.android",
+      "appName": "X (Twitter)",
+      "sourceType": "google-play",
+      "country": "us",
+      "language": "en",
+      "url": "https://play.google.com/store/apps/details?id=com.twitter.android&hl=en&gl=us"
+    },
+    {
+      "packageName": "com.vsco.cam",
+      "appName": "VSCO",
+      "sourceType": "google-play",
+      "country": "us",
+      "language": "en",
+      "url": "https://play.google.com/store/apps/details?id=com.vsco.cam&hl=en&gl=us"
+    },
+    {
+      "packageName": "com.whatsapp",
+      "appName": "WhatsApp",
+      "sourceType": "google-play",
+      "country": "us",
+      "language": "en",
+      "url": "https://play.google.com/store/apps/details?id=com.whatsapp&hl=en&gl=us"
+    },
+    {
+      "packageName": "com.zhiliaoapp.musically",
+      "appName": "TikTok",
+      "sourceType": "google-play",
+      "country": "us",
+      "language": "en",
+      "url": "https://play.google.com/store/apps/details?id=com.zhiliaoapp.musically&hl=en&gl=us"
+    },
+    {
+      "packageName": "com.zhiliaoapp.musically.go",
+      "appName": "TikTok Lite",
+      "sourceType": "google-play",
+      "country": "pt",
+      "language": "pt-PT",
+      "url": "https://play.google.com/store/apps/details?id=com.zhiliaoapp.musically.go&hl=pt-PT&gl=PT",
+      "sourceNote": "Official public listing is available in Portugal; the US listing is unavailable."
+    },
+    {
+      "packageName": "com.zing.zalo",
+      "appName": "Zalo",
+      "sourceType": "google-play",
+      "country": "us",
+      "language": "en",
+      "url": "https://play.google.com/store/apps/details?id=com.zing.zalo&hl=en&gl=us"
+    },
+    {
+      "packageName": "deezer.android.app",
+      "appName": "Deezer",
+      "sourceType": "google-play",
+      "country": "us",
+      "language": "en",
+      "url": "https://play.google.com/store/apps/details?id=deezer.android.app&hl=en&gl=us"
+    },
+    {
+      "packageName": "jp.naver.line.android",
+      "appName": "LINE",
+      "sourceType": "google-play",
+      "country": "us",
+      "language": "en",
+      "url": "https://play.google.com/store/apps/details?id=jp.naver.line.android&hl=en&gl=us"
+    },
+    {
+      "packageName": "org.telegram.messenger",
+      "appName": "Telegram",
+      "sourceType": "google-play",
+      "country": "us",
+      "language": "en",
+      "url": "https://play.google.com/store/apps/details?id=org.telegram.messenger&hl=en&gl=us"
+    },
+    {
+      "packageName": "org.telegram.messenger.web",
+      "appName": "Telegram (Direct Web APK)",
+      "sourceType": "official-page",
+      "country": "us",
+      "language": "en",
+      "url": "https://telegram.org/android?setln=en",
+      "downloadUrl": "https://telegram.org/dl/android/apk",
+      "sourceNote": "Official Telegram Android direct-download page; it does not publish the APK version in page metadata."
+    },
+    {
+      "packageName": "tv.twitch.android.app",
+      "appName": "Twitch",
+      "sourceType": "google-play",
+      "country": "us",
+      "language": "en",
+      "url": "https://play.google.com/store/apps/details?id=tv.twitch.android.app&hl=en&gl=us"
+    }
+  ]
+}

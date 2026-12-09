@@ -1,5 +1,7 @@
 # Pre-Release Engineering & Verification Checklist (`RELEASE_CHECKLIST.md`)
 
+> **Historical snapshot:** The verification results below describe the repository state on 2026-12-09. They are not the current release status. Use the live [CI workflow](../.github/workflows/ci.yml) and [README](../README.md) for current checks and project counts, and rerun release gates against the current checkout.
+
 > **Verification Cycle:** **Unified Wave P + Wave Q + Wave R + Wave S — Ultimate Master Edition** (`1,749` Live Verified Non-Root Patches across **22 Apps / 23 Extensions**, **Aurora X0R v4.0**: **80 Global Languages + 8 RTL = `15,360` Verified Strings**, WCAG 2.2 AA Triple Round 2 Approved, Google Photos Zero-Scratch ART Fix, SoundCloud `WholeCoverPlayerPatch` ART Fix, Tinder #21 GmsCore + Login Helper, Zalo #22 ART Fix, CapCut #24 Helios CDN Fix, Wave Q Zero-Fake-Switch Discord/FB/IG Upgrades, & Permanent `scripts/art_verify_gate.py`)  
 > **Verification Date:** `2026-12-09 (UTC+7)`  
 > **Overall Release Readiness:** **GO / VERIFIED**
