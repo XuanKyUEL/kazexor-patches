@@ -297,22 +297,21 @@ public final class ChatHeadAction {
 
     /**
      * True when {@code view} puts no pixels on screen: hidden, fully transparent, or an empty
-     * container without background, foreground or custom drawing. Conservative: any view that might
-     * draw (an {@code ImageView}, a custom view, a container with {@code setWillNotDraw(false)}) counts.
+     * container without a visible background or foreground and without drawing code of its own.
+     * A fully transparent color background (Zalo's {@code HostFrameLayout} sets one) draws nothing.
+     * Conservative: any view that might draw (an {@code ImageView}, a custom view) counts.
      */
     static boolean drawsNothing(View view) {
         if (view.getVisibility() != View.VISIBLE || view.getAlpha() <= 0.0f) return true;
-        if (view.getBackground() != null) return false;
-        if (Build.VERSION.SDK_INT >= 23 && view.getForeground() != null) return false;
+        if (MiniChatRestMode.drawsOwnContent(view)) return false;
         if (view instanceof ViewGroup) {
-            if (!view.willNotDraw()) return false;
             ViewGroup group = (ViewGroup) view;
             for (int i = 0, count = group.getChildCount(); i < count; i++) {
                 if (!drawsNothing(group.getChildAt(i))) return false;
             }
             return true;
         }
-        return view.getClass() == View.class;
+        return true;
     }
 
     /** Flag and size rules for Mini Chat overlay windows; alpha is left to {@link #reconcileOverlayWindows}. */
@@ -346,6 +345,7 @@ public final class ChatHeadAction {
             }
         }
         installOverlayGuard(window, view);
+        MiniChatRestMode.onWindowTracked(view);
         return window;
     }
 
@@ -361,6 +361,35 @@ public final class ChatHeadAction {
             } catch (Throwable ignored) { }
             window.guard = null;
         }
+        MiniChatRestMode.onWindowReleased(view);
+    }
+
+    /** Views of the attached overlay windows that receive their own touches. */
+    static java.util.List<View> touchableOverlayViews() {
+        java.util.List<View> views = new java.util.ArrayList<>();
+        synchronized (OVERLAY_WINDOWS) {
+            for (View view : OVERLAY_WINDOWS.keySet()) {
+                if (view == null || !view.isAttachedToWindow()) continue;
+                ViewGroup.LayoutParams rawLp = view.getLayoutParams();
+                if (isOverlayParams(rawLp) && (((WindowManager.LayoutParams) rawLp).flags & FLAG_NOT_TOUCHABLE) == 0) {
+                    views.add(view);
+                }
+            }
+        }
+        return views;
+    }
+
+    /** The alpha Zalo itself asked for on {@code view}'s window, before any cap. */
+    static float requestedOverlayAlpha(View view) {
+        synchronized (OVERLAY_WINDOWS) {
+            OverlayWindow window = OVERLAY_WINDOWS.get(view);
+            return window != null ? window.requestedAlpha : 0.0f;
+        }
+    }
+
+    /** {@link MiniChatRestMode} started or stopped holding {@code view}'s window at alpha 0. */
+    static void onRestModeChanged(View view) {
+        reconcileOverlayWindows(view.getContext(), null, null);
     }
 
     /**
@@ -424,7 +453,8 @@ public final class ChatHeadAction {
             views[i] = view;
             params[i] = lp;
             notTouchable[i] = (lp.flags & FLAG_NOT_TOUCHABLE) != 0;
-            empty[i] = notTouchable[i] && drawsNothing(view);
+            // A resting bubble window shows nothing itself: its copy is in the touch window.
+            empty[i] = notTouchable[i] && (MiniChatRestMode.keepsTransparent(view) || drawsNothing(view));
             if (present && notTouchable[i] && !empty[i] && window.requestedAlpha > 0.0f) {
                 passthroughWindows++;
             }
