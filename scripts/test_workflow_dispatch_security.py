@@ -26,13 +26,12 @@ class WorkflowDispatchSecurityTests(unittest.TestCase):
         self.assertIn("git rev-parse HEAD > candidate/source-commit.txt", workflow)
 
     def test_gradle_action_is_pinned_and_canary_cache_is_disabled(self):
-        for relative_path in (
-            ".github/workflows/ci.yml",
-            ".github/workflows/canary-rollback.yml",
-        ):
-            workflow = (ROOT / relative_path).read_text(encoding="utf-8")
+        workflows = sorted((ROOT / ".github/workflows").glob("*.yml"))
+        self.assertTrue(workflows, "No GitHub Actions workflows found")
+        for path in workflows:
+            relative_path = path.relative_to(ROOT).as_posix()
+            workflow = path.read_text(encoding="utf-8")
             refs = re.findall(r"uses: gradle/actions/setup-gradle@([^\s]+)", workflow)
-            self.assertTrue(refs, f"No setup-gradle action found in {relative_path}")
             self.assertTrue(
                 all(ref == GRADLE_ACTION_SHA for ref in refs),
                 f"Unpinned setup-gradle action in {relative_path}: {refs}",
