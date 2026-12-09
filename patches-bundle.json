@@ -1,7 +1,7 @@
 {
-  "created_at": "2026-12-09T11:30:21",
-  "description": "## [1.82.1](https://github.com/k4z3x0r/kazexor-patches/compare/v1.82.0...v1.82.1) (2026-12-09)\n\n### 🐛 Bug Fixes\n\n* **locket:** guard LocketMicrophone RECORD_AUDIO permission & refresh l10n ledger ([383ef20](https://github.com/k4z3x0r/kazexor-patches/commit/383ef2097945976838aad165abfc348d7000590f)), closes [#32](https://github.com/k4z3x0r/kazexor-patches/issues/32)",
-  "download_url": "https://github.com/k4z3x0r/kazexor-patches/releases/download/v1.82.1/patches-1.82.1.mpp",
+  "created_at": "2026-12-09T21:23:43",
+  "description": "## [1.83.0](https://github.com/k4z3x0r/kazexor-patches/compare/v1.82.1...v1.83.0) (2026-12-09)\n\n### ✨ New Features\n\n* **locket:** add 3-shot triptych, 2160px XL auto-armed photobooth, and daily/streak VIP widget frames ([70b853f](https://github.com/k4z3x0r/kazexor-patches/commit/70b853f8d16c6dbd2dfed7b1cc601be83659c674))\n* **locket:** add mint/sky/gold photobooth palettes, film sprockets, and Y2K/MintSky widget frames ([14e3172](https://github.com/k4z3x0r/kazexor-patches/commit/14e3172104179e39e02255dab67032c5466d6cbd))\n* **locket:** add split_2x1 photobooth, starry/floral widget frames, and winter snowfall FX ([4c5c574](https://github.com/k4z3x0r/kazexor-patches/commit/4c5c574045ed31299179468f152d473aef7e8e01))",
+  "download_url": "https://github.com/k4z3x0r/kazexor-patches/releases/download/v1.83.0/patches-1.83.0.mpp",
   "signature_download_url": "",
-  "version": "1.82.1"
+  "version": "1.83.0"
 }
