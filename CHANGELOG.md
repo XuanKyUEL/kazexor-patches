@@ -1,3 +1,9 @@
+## [1.82.0](https://github.com/k4z3x0r/kazexor-patches/compare/v1.81.0...v1.82.0) (2026-12-09)
+
+### ✨ New Features
+
+* **wave-w:** harden Gmail X0R (20 patches), expand Aurora v5.0 to 222 distinct offline languages & Patch Banner Studio, and remediate P0/P1 security & code-review findings ([c6533cf](https://github.com/k4z3x0r/kazexor-patches/commit/c6533cf1219cca47cddaf4f683e1b8effa239228))
+
 ## [1.81.0](https://github.com/k4z3x0r/kazexor-patches/compare/v1.80.0...v1.81.0) (2026-12-09)
 
 ### ✨ New Features
