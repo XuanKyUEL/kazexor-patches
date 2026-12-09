@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-KazeXor Patches — Global In-App Support Center, Redaction & 15-App Coverage Gate.
+KazeXor Patches — Global In-App Support Center, Redaction & Full-Portfolio Coverage Gate.
 
 Verifies:
   1. AuroraSupportConfig.java contains exact verified GitHub Issues / Project URLs and developer
@@ -10,7 +10,7 @@ Verifies:
   3. AuroraRedactor.java enforces all required PII & secret redaction categories.
   4. AuroraDiagnosticReport.java uses ACTION_SENDTO mailto:, enforces URL length ceiling fallback,
      supports API 33+ EXTRA_IS_SENSITIVE clipboard masking, and never invokes su/logcat.
-  5. ALL 15 in-scope applications wire BOTH Global 96-Language + 9 RTL (applyLayoutDirection) AND
+  5. ALL 49 in-scope applications wire BOTH Global 200+-Language + RTL (applyLayoutDirection) AND
      the Global In-App Support Center (either via AuroraHubChrome.buildHeroDashboard or direct
      AuroraSupportCenterDialog + AuroraLanguagePickerDialog integration).
 """
@@ -212,7 +212,7 @@ def main() -> int:
         if not has_support:
             errors.append(f"[{app}] Missing Global In-App Support Center wiring")
         if not has_picker:
-            errors.append(f"[{app}] Missing Global 200+-Language Picker wiring")
+            errors.append(f"[{app}] Missing Global 200+-Language Center wiring")
         if not has_rtl:
             errors.append(f"[{app}] Missing AuroraI18n.applyLayoutDirection RTL wiring")
 
@@ -232,7 +232,7 @@ def main() -> int:
     else:
         print(
             f"[support_center_gate] {status} — {len(app_coverage)}/{len(REQUIRED_APPS)} apps verified "
-            f"(Support Center + 200+-Language Picker + RTL + Redaction + Truthful Telegram); "
+            f"(Support Center + 200+-Language Center + RTL + Redaction + Truthful Telegram); "
             f"errors={len(errors)}, warnings={len(warnings)}"
         )
         for w in warnings:

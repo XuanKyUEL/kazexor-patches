@@ -596,28 +596,14 @@ public final class MessengerVoiceAndStoryHelpers {
     }
 
     /**
-     * Returns {@code true} for plain transparent touch-proxy {@link View}s or empty transparent
-     * {@link ViewGroup} containers with zero visible non-proxy children.
+     * Returns {@code true} strictly for leaf plain transparent touch-proxy {@link View}s
+     * ({@code view.getClass() == View.class} with a transparent background), preventing empty
+     * {@link ViewGroup} containers from collapsing permanently to 0x0 before child inflation.
      */
     static boolean isTransparentEmptyChatHeadProxy(View view) {
-        return isTransparentEmptyChatHeadProxy(view, 0);
-    }
-
-    private static boolean isTransparentEmptyChatHeadProxy(View view, int depth) {
-        if (view == null || depth > 4) return false;
-        if (!isTransparentDrawable(view.getBackground())) return false;
-        if (view.getClass() == View.class) return true;
-        if (view instanceof ViewGroup) {
-            ViewGroup group = (ViewGroup) view;
-            int childCount = group.getChildCount();
-            for (int i = 0; i < childCount; i++) {
-                View child = group.getChildAt(i);
-                if (child == null || child.getVisibility() != View.VISIBLE) continue;
-                if (!isTransparentEmptyChatHeadProxy(child, depth + 1)) return false;
-            }
-            return true;
-        }
-        return false;
+        if (view == null) return false;
+        if (view.getClass() != View.class) return false;
+        return isTransparentDrawable(view.getBackground());
     }
 
     static float computeSafeChatHeadAlpha(
@@ -764,8 +750,18 @@ public final class MessengerVoiceAndStoryHelpers {
         synchronized (ACTIVE_PASSTHROUGH_CHAT_HEADS) {
             ACTIVE_PASSTHROUGH_CHAT_HEADS.remove(viewToken);
         }
+        SavedChatHeadState saved;
         synchronized (SAVED_CHAT_HEAD_STATES) {
-            SAVED_CHAT_HEAD_STATES.remove(viewToken);
+            saved = SAVED_CHAT_HEAD_STATES.remove(viewToken);
+        }
+        if (saved != null && viewToken instanceof View && (saved.width != 0 || saved.height != 0)) {
+            try {
+                ViewGroup.LayoutParams lp = ((View) viewToken).getLayoutParams();
+                if (lp != null && lp.width == 0 && lp.height == 0) {
+                    lp.width = saved.width;
+                    lp.height = saved.height;
+                }
+            } catch (Throwable ignored) {}
         }
     }
 
@@ -782,11 +778,17 @@ public final class MessengerVoiceAndStoryHelpers {
                 }
             } catch (Throwable ignored) {}
         }
+        int[] fwh = { lp.flags, lp.width, lp.height };
+        float[] alphaArr = { lp.alpha };
+        // Compute restored safeFlags BEFORE tracking ACTIVE_PASSTHROUGH_CHAT_HEADS so Hide->Show
+        // touchable chat heads never pollute the stacked passthrough counter.
+        applyChatHeadSanitization(
+                view, Build.VERSION.SDK_INT, maxOpacity, isVisible, isEmptyProxy, fwh, alphaArr);
+        boolean isPassthrough = isVisible && !isEmptyProxy && (fwh[0] & CHAT_HEAD_FLAG_NOT_TOUCHABLE) != 0;
         int passthroughCount = 1;
         if (view != null) {
-            boolean willBePassthrough = isVisible && !isEmptyProxy && (lp.flags & CHAT_HEAD_FLAG_NOT_TOUCHABLE) != 0;
             synchronized (ACTIVE_PASSTHROUGH_CHAT_HEADS) {
-                if (willBePassthrough) {
+                if (isPassthrough) {
                     ACTIVE_PASSTHROUGH_CHAT_HEADS.put(view, Boolean.TRUE);
                     passthroughCount = Math.max(1, ACTIVE_PASSTHROUGH_CHAT_HEADS.size());
                 } else {
@@ -794,11 +796,11 @@ public final class MessengerVoiceAndStoryHelpers {
                 }
             }
         }
-        float effectiveCap = computeStackedChatHeadOpacityCap(maxOpacity, passthroughCount);
-        int[] fwh = { lp.flags, lp.width, lp.height };
-        float[] alphaArr = { lp.alpha };
-        applyChatHeadSanitization(
-                view, Build.VERSION.SDK_INT, effectiveCap, isVisible, isEmptyProxy, fwh, alphaArr);
+        if (isPassthrough && passthroughCount > 1) {
+            float effectiveCap = computeStackedChatHeadOpacityCap(maxOpacity, passthroughCount);
+            alphaArr[0] = computeSafeChatHeadAlpha(
+                    Build.VERSION.SDK_INT, alphaArr[0], effectiveCap, true, true, false);
+        }
         lp.flags = fwh[0];
         lp.width = fwh[1];
         lp.height = fwh[2];

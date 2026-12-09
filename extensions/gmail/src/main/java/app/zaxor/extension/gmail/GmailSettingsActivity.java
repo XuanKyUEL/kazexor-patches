@@ -21,19 +21,43 @@ public final class GmailSettingsActivity extends Activity {
     public static final int REQ_IMPORT_JSON = 7802;
     private static final int MAX_JSON_BYTES = 64 * 1024;
 
+    private static final String STATE_LEGACY_LAUNCHED = "zaxor_legacy_unlock_launched";
+
     private GmailSettingsDialog dialog;
+    private boolean legacyUnlockOnly;
+    private boolean legacyUnlockLaunched;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         GmailSettings.init(this);
         GmailWindowController.applyToActivity(this);
+        legacyUnlockOnly = getIntent() != null
+                && getIntent().getBooleanExtra(GmailAppLock.EXTRA_LEGACY_UNLOCK_ONLY, false);
+        if (savedInstanceState != null) {
+            legacyUnlockLaunched = savedInstanceState.getBoolean(STATE_LEGACY_LAUNCHED, false);
+        }
+    }
+
+    @Override
+    protected void onSaveInstanceState(Bundle outState) {
+        super.onSaveInstanceState(outState);
+        if (legacyUnlockOnly) {
+            outState.putBoolean(STATE_LEGACY_LAUNCHED, legacyUnlockLaunched);
+        }
     }
 
     @Override
     protected void onResume() {
         super.onResume();
         if (isFinishing() || isDestroyed()) return;
+        if (legacyUnlockOnly) {
+            if (!legacyUnlockLaunched) {
+                legacyUnlockLaunched = true;
+                GmailAppLock.launchKeyguardCredentialOnLockHost(this);
+            }
+            return;
+        }
         if (dialog == null) {
             dialog = new GmailSettingsDialog(this);
             dialog.setOnDismissListener(d -> {
@@ -45,6 +69,9 @@ public final class GmailSettingsActivity extends Activity {
 
     @Override
     protected void onDestroy() {
+        if (legacyUnlockOnly && !isChangingConfigurations()) {
+            GmailAppLock.onLegacyHostDestroyed(this);
+        }
         if (dialog != null) {
             try {
                 dialog.setOnDismissListener(null);

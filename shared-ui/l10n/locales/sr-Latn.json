@@ -191,8 +191,16 @@
   "support_safe_recovery_desc": "Pauziraj opcione zakrpe i vrati bezbedne podrazumevane vrednosti pri sledećem otvaranju",
   "support_troubleshooting": "Vodič za rešavanje problema",
   "support_troubleshooting_desc": "Kontrolna lista za pokretanje, instalaciju klona, teme i provere bez root-a",
-  "lang_quick_switch": "Kuick Svitch",
-  "lang_browse_all": "Pregledaj sve jezike (ZKSK0KKSZ jezici • ZKSK1KKSZ varijante) (%1$d) (%2$d)",
-  "lang_collapse_all": "Sakrij sve jezike",
-  "lang_recommended": "Preporučeno"
+  "banner_style_title": "Patch Banner Presentation",
+  "banner_style_glass": "Aurora Glass",
+  "banner_style_compact": "Compact Pill",
+  "banner_style_minimal": "Minimalna linija",
+  "banner_glow_title": "Patch Banner Aurora Glov",
+  "banner_glow_desc": "Meki animirani ambijentalni sjaj iza banera heroja podešavanja zakrpe",
+  "lang_quick_switch": "Primarni jezici (1 dodir)",
+  "lang_browse_all": "Pregledaj sve jezike",
+  "lang_browse_all_desc": "KSPH0Ks različiti jezici • KSPH1Ks regionalne varijante • 100% van mreže %1$d %2$d",
+  "lang_collapse_all": "Sakrij punu listu jezika",
+  "lang_recommended": "Preporučeno",
+  "lang_offline_badge": "100% van mreže"
 }

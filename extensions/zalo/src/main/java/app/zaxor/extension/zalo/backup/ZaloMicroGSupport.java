@@ -253,6 +253,11 @@ public final class ZaloMicroGSupport {
         return null;
     }
 
+    static void clearPendingAuthAccount() {
+        pendingAuthAccount = null;
+        pendingAuthAccountAtMs = 0L;
+    }
+
     private static String findSingleVisibleMicroGAccount(Context context) {
         if (context == null) return null;
         try {
@@ -313,28 +318,79 @@ public final class ZaloMicroGSupport {
     }
 
     /**
+     * Validates an OAuth consent {@link Intent} extracted from {@code UserRecoverableAuthException}
+     * before forwarding it with Zalo's identity: strips URI grant flags, blocks Intent Redirection
+     * to Zalo's own package, and restricts target package to trusted microG / GMS providers.
+     */
+    public static Intent sanitizeConsentIntent(Context context, Intent raw) {
+        if (raw == null || context == null) return null;
+        Intent copy = new Intent(raw);
+        copy.removeFlags(
+                Intent.FLAG_GRANT_READ_URI_PERMISSION
+                        | Intent.FLAG_GRANT_WRITE_URI_PERMISSION
+                        | Intent.FLAG_GRANT_PERSISTABLE_URI_PERMISSION
+                        | Intent.FLAG_GRANT_PREFIX_URI_PERMISSION
+        );
+        String ownPkg = context.getPackageName();
+        String explicitPkg = copy.getPackage();
+        if (copy.getComponent() != null) {
+            String compPkg = copy.getComponent().getPackageName();
+            if (ownPkg != null && ownPkg.equals(compPkg)) return null;
+            if (!isTrustedGmsConsentPackage(compPkg)) return null;
+        } else if (explicitPkg != null) {
+            if (ownPkg != null && ownPkg.equals(explicitPkg)) return null;
+            if (!isTrustedGmsConsentPackage(explicitPkg)) return null;
+        }
+        try {
+            android.content.pm.PackageManager pm = context.getPackageManager();
+            if (pm != null) {
+                android.content.pm.ResolveInfo ri = pm.resolveActivity(copy, 0);
+                if (ri != null && ri.activityInfo != null) {
+                    String resolvedPkg = ri.activityInfo.packageName;
+                    if (ownPkg != null && ownPkg.equals(resolvedPkg)) return null;
+                    if (!isTrustedGmsConsentPackage(resolvedPkg)) return null;
+                }
+            }
+        } catch (Throwable ignored) {
+        }
+        return copy;
+    }
+
+    private static boolean isTrustedGmsConsentPackage(String pkg) {
+        return "app.revanced.android.gms".equals(pkg)
+                || "com.mgoogle.android.gms".equals(pkg)
+                || "com.google.android.gms".equals(pkg);
+    }
+
+    /**
      * Launches microG's OAuth consent {@link Intent} directly on the live foreground Activity when
      * Zalo is in the foreground, avoiding silent notification drops on Android 13–15 (#27).
      *
      * @return {@code true} if a foreground consent launch was scheduled; {@code false} otherwise.
      */
     public static boolean tryLaunchConsentActivity(Context context, Intent consent) {
-        if (consent == null) return false;
+        final Intent launchIntent = sanitizeConsentIntent(context, consent);
+        if (launchIntent == null) return false;
         ZaloEnv.ensureActivityTracking(context);
-        final Activity host = ZaloEnv.topActivity(context);
+        // Require a genuinely RESUMED foreground Activity so Android 10-16 Background Activity
+        // Launch (BAL) restrictions never silently drop consent without posting a notification.
+        final Activity host = ZaloEnv.resumedActivity(context);
         if (host == null || host.isFinishing() || host.isDestroyed()) {
             return false;
         }
         long now = System.currentTimeMillis();
-        if (now - lastConsentLaunchAtMs < CONSENT_LAUNCH_DEBOUNCE_MS) {
+        long prev = lastConsentLaunchAtMs;
+        if (now - prev < CONSENT_LAUNCH_DEBOUNCE_MS) {
             return true;
         }
         lastConsentLaunchAtMs = now;
-        final Intent launchIntent = new Intent(consent);
         final WeakReference<Activity> hostRef = new WeakReference<>(host);
+        final Context appCtx = context.getApplicationContext();
         MAIN.post(() -> {
             Activity target = hostRef.get();
-            if (target == null || target.isFinishing() || target.isDestroyed()) {
+            if (target == null || target.isFinishing() || target.isDestroyed()
+                    || ZaloEnv.resumedActivity(appCtx) != target) {
+                DriveTokenRecovery.notifyConsentNeeded(launchIntent);
                 return;
             }
             try {
@@ -347,7 +403,8 @@ public final class ZaloMicroGSupport {
                     target.startActivity(launchIntent);
                 } catch (Throwable fallbackErr) {
                     ZaxorLog.w(Patch.DRIVE_BACKUP_VIA_MICROG, "ZaloMicroGSupport",
-                            "Direct microG OAuth consent launch failed", fallbackErr);
+                            "Direct microG OAuth consent launch failed; falling back to notification", fallbackErr);
+                    DriveTokenRecovery.notifyConsentNeeded(launchIntent);
                 }
             }
         });

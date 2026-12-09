@@ -29,7 +29,6 @@ import app.zaxor.patches.capcut.shared.capcutLocalRegisterCount
 import app.zaxor.patches.capcut.shared.capcutMethodRef
 import app.zaxor.patches.capcut.shared.capcutStringRef
 import app.zaxor.patches.capcut.shared.ensureCapCutClipboardWrapped
-import app.zaxor.patches.capcut.shared.hookCapCutEarlyReturnDefaultInstance
 import app.zaxor.patches.capcut.shared.hookCapCutEarlyReturnFalse
 import app.zaxor.patches.capcut.shared.hookCapCutEarlyReturnVoid
 import app.zaxor.patches.capcut.shared.isPatchableBytecode
@@ -439,28 +438,13 @@ val capcutSuppressLoginNagsPatch = patch(
 }
 
 // ---------------------------------------------------------------------------
-// 6. Hide Startup Splash & Non-Reward Ads (Clean-Room Non-Reward Ad Blocker ONLY — zero rewarded-ad spoofing!)
+// 6. Hide Startup Splash Ads (Clean-Room Non-Reward Splash Ad Gate ONLY — zero rewarded-ad spoofing!)
 // ---------------------------------------------------------------------------
-private val CAPCUT_NON_REWARD_AD_ACTIVITY_SUFFIXES = setOf(
-    "/HotStartSplashAdActivity;",
-    "/FullScreenNativeAdActivity;",
-    "/AdInterceptActivity;",
-)
-
-private val CAPCUT_NON_REWARD_AD_CONFIG_TYPES = setOf(
-    "Lcom/vega/adapi/config/SplashAdConfigData;",
-    "Lcom/vega/adapi/config/T4InterstitialAdConfig;",
-    "Lcom/vega/adapi/config/ExportAdConfigData;",
-    "Lcom/vega/adapi/config/FeedAdConfigData;",
-    "Lcom/vega/adapi/config/DrawAdConfigData;",
-    "Lcom/vega/adapi/config/AlbumAdConfigData;",
-)
-
 @Suppress("unused")
 val capcutHideStartupSplashAdsPatch = patch(
     name = "Hide startup splash ads",
-    description = "Blocks non-reward CapCut ads (cold/hot startup splash, full-screen native, interstitial intercept, Feed, Draw, Album/Edit-Album banners, and non-reward export ads) while strictly preserving all rewarded-ad callbacks, paid tiers, and licensing.",
-    default = true,
+    description = "Skips non-reward hot-start splash ad screen while strictly preserving all rewarded-ad callbacks, paid tiers, and licensing.",
+    default = false,
 ) {
     compatibleWith(COMPATIBILITY_CAPCUT)
     category(CATEGORY_PRIVACY)
@@ -469,201 +453,41 @@ val capcutHideStartupSplashAdsPatch = patch(
 
     execute {
         markCapCutFeatureApplied(CapCutFeatureId.HIDE_STARTUP_SPLASH_ADS)
-        var activityHooks = 0
-        var configHooks = 0
-        var gateHooks = 0
-
-        val adActivities = mutableListOf<String>()
-        val targetManagers = mutableListOf<String>()
-
+        var hooked = 0
         classDefForEach { cls ->
-            when {
-                CAPCUT_NON_REWARD_AD_ACTIVITY_SUFFIXES.any { cls.type.endsWith(it) } -> adActivities += cls.type
-                cls.type == "Lcom/vega/business/ad/config/CapCutAdManager;" ||
-                    cls.type == "Lcom/vega/business/ad/impl/AdServiceImpl;" ||
-                    cls.type == "Lcom/vega/ad/impl/AdLaunchServiceImpl;" ||
-                    cls.type == "Lcom/vega/business/ad/base/CCSplashAdManagerWrapper;" ||
-                    cls.type == "Lcom/vega/adapi/config/SplashAdConfigData;" ||
-                    cls.type == "Lcom/vega/adapi/config/T4InterstitialAdConfig;" ||
-                    cls.type == "Lcom/vega/feedx/main/ad/loader/FeedAdHelper;" ||
-                    cls.type == "Lcom/vega/feedx/main/ad/loader/DrawAdHelper;" ||
-                    cls.type == "Lcom/vega/ad/impl/cutsamealbum/AlbumAdHelper;" ||
-                    cls.type == "Lcom/vega/ad/impl/tempexport/TemplateInterstitialADService;" -> targetManagers += cls.type
-            }
-        }
-
-        // Layer 1: Immediately finish non-reward ad Activities cleanly in onCreate(Bundle)V
-        for (clsType in adActivities) {
-            val mut = mutableClassDefBy(clsType)
-            val onCreate = mut.methods.firstOrNull {
-                it.name == "onCreate" &&
-                    it.parameterTypes.map(CharSequence::toString) == listOf("Landroid/os/Bundle;") &&
-                    it.returnType == "V" &&
-                    it.isPatchableBytecode() &&
-                    it.capcutLocalRegisterCount() >= 1
-            } ?: continue
-            val insns = onCreate.implementation!!.instructions.toList()
-            val superOwner = insns.firstOrNull {
-                it.opcode == Opcode.INVOKE_SUPER && it.capcutMethodRef()?.name == "onCreate"
-            }?.capcutMethodRef()?.definingClass ?: mut.superclass ?: "Landroid/app/Activity;"
-            val targetInsn = onCreate.getInstruction(0)
-            onCreate.addInstructionsWithLabels(
-                0,
-                """
-                    invoke-static {}, $HOOKS_CLASS->shouldHideStartupSplashAds()Z
-                    move-result v0
-                    if-eqz v0, :capcut_show_ad_activity
-                    invoke-super/range { p0 .. p1 }, $superOwner->onCreate(Landroid/os/Bundle;)V
-                    invoke-virtual/range { p0 .. p0 }, Landroid/app/Activity;->finish()V
-                    return-void
-                """.trimIndent(),
-                ExternalLabel("capcut_show_ad_activity", targetInsn),
-            )
-            activityHooks++
-        }
-
-        // Layer 2 & 3: Structural non-reward ad config factories & decision/preload gates (zero hardcoded R8 names)
-        for (clsType in targetManagers) {
-            val mut = mutableClassDefBy(clsType)
-            when (clsType) {
-                "Lcom/vega/business/ad/config/CapCutAdManager;" -> {
-                    for (m in mut.methods) {
-                        if (m.parameterTypes.isEmpty() && m.returnType in CAPCUT_NON_REWARD_AD_CONFIG_TYPES) {
-                            if (hookCapCutEarlyReturnDefaultInstance(m, "shouldHideStartupSplashAds", m.returnType)) {
-                                configHooks++
-                            }
-                        }
-                    }
+            if (cls.type.endsWith("/HotStartSplashAdActivity;")) {
+                val mut = mutableClassDefBy(cls.type)
+                val onCreate = mut.methods.firstOrNull {
+                    it.name == "onCreate" &&
+                        it.parameterTypes.map(CharSequence::toString) == listOf("Landroid/os/Bundle;") &&
+                        it.returnType == "V" &&
+                        it.isPatchableBytecode() &&
+                        it.capcutLocalRegisterCount() >= 1
                 }
-                "Lcom/vega/business/ad/impl/AdServiceImpl;" -> {
-                    for (m in mut.methods) {
-                        if (m.returnType == "Z" &&
-                            m.parameterTypes.map(CharSequence::toString) == listOf("Z", "Z") &&
-                            m.isPatchableBytecode()
-                        ) {
-                            val refsSplash = m.implementation!!.instructions.any {
-                                it.capcutMethodRef()?.definingClass == "Lcom/vega/business/ad/base/CCSplashAdManagerWrapper;"
-                            }
-                            if (refsSplash && hookCapCutEarlyReturnFalse(m, "shouldHideStartupSplashAds")) gateHooks++
-                        }
-                    }
-                }
-                "Lcom/vega/ad/impl/AdLaunchServiceImpl;" -> {
-                    for (m in mut.methods) {
-                        if (m.returnType == "Z" &&
-                            m.parameterTypes.map(CharSequence::toString) == listOf("Z", "Z") &&
-                            m.isPatchableBytecode()
-                        ) {
-                            val refsAdService = m.implementation!!.instructions.any {
-                                it.capcutMethodRef()?.definingClass == "Lcom/vega/business/ad/api/IAdService;"
-                            }
-                            if (refsAdService && hookCapCutEarlyReturnFalse(m, "shouldHideStartupSplashAds")) gateHooks++
-                        }
-                    }
-                }
-                "Lcom/vega/business/ad/base/CCSplashAdManagerWrapper;" -> {
-                    for (m in mut.methods) {
-                        if (!m.isPatchableBytecode()) continue
-                        val params = m.parameterTypes.map(CharSequence::toString)
-                        when {
-                            m.returnType == "Z" &&
-                                "Lcom/vega/adapi/constant/SplashScene;" in params &&
-                                "Lcom/vega/adapi/config/splash/SplashPreloadConfig;" in params -> {
-                                if (hookCapCutEarlyReturnFalse(m, "shouldHideStartupSplashAds")) gateHooks++
-                            }
-                            m.returnType == "Z" &&
-                                "Lcom/vega/business/ad/view/ISplashAdView;" in params &&
-                                "Lcom/vega/business/ad/base/CCSplashAdManagerWrapper\$AdShowListener;" in params -> {
-                                if (hookCapCutEarlyReturnFalse(m, "shouldHideStartupSplashAds")) gateHooks++
-                            }
-                            m.returnType == "V" &&
-                                params == listOf(
-                                    "Lcom/vega/adapi/constant/AdSDK;",
-                                    "Lcom/vega/adapi/constant/SplashScene;",
-                                    "Lcom/vega/adapi/config/splash/SplashPreloadConfig;",
-                                ) -> {
-                                if (hookCapCutEarlyReturnVoid(m, "shouldHideStartupSplashAds")) gateHooks++
-                            }
-                        }
-                    }
-                }
-                "Lcom/vega/adapi/config/SplashAdConfigData;" -> {
-                    for (m in mut.methods) {
-                        if (!m.isPatchableBytecode() || m.returnType != "Z") continue
-                        val params = m.parameterTypes.map(CharSequence::toString)
-                        val isOpenCheck = params.isEmpty() && m.implementation!!.instructions.any {
-                            it.capcutStringRef()?.contains("splashAdConfig") == true
-                        }
-                        val isSceneLimitCheck = params == listOf("Lcom/vega/adapi/constant/SplashScene;")
-                        if ((isOpenCheck || isSceneLimitCheck) &&
-                            hookCapCutEarlyReturnFalse(m, "shouldHideStartupSplashAds")
-                        ) {
-                            gateHooks++
-                        }
-                    }
-                }
-                "Lcom/vega/adapi/config/T4InterstitialAdConfig;" -> {
-                    for (m in mut.methods) {
-                        if (m.returnType == "Z" &&
-                            m.parameterTypes.map(CharSequence::toString) == listOf("Lcom/vega/adapi/api/T4AdScene;") &&
-                            m.isPatchableBytecode()
-                        ) {
-                            if (hookCapCutEarlyReturnFalse(m, "shouldHideStartupSplashAds")) gateHooks++
-                        }
-                    }
-                }
-                "Lcom/vega/feedx/main/ad/loader/FeedAdHelper;" -> {
-                    for (m in mut.methods) {
-                        if (m.returnType == "Z" &&
-                            m.parameterTypes.map(CharSequence::toString) == listOf("Z") &&
-                            m.isPatchableBytecode() &&
-                            m.implementation!!.instructions.any { it.capcutStringRef()?.contains("feed_ad: needShowAd") == true }
-                        ) {
-                            if (hookCapCutEarlyReturnFalse(m, "shouldHideStartupSplashAds")) gateHooks++
-                        }
-                    }
-                }
-                "Lcom/vega/feedx/main/ad/loader/DrawAdHelper;" -> {
-                    for (m in mut.methods) {
-                        if (m.returnType == "Z" &&
-                            m.parameterTypes.map(CharSequence::toString) == listOf("Z") &&
-                            m.isPatchableBytecode() &&
-                            m.implementation!!.instructions.any { it.capcutStringRef()?.contains("draw:needShowAd") == true }
-                        ) {
-                            if (hookCapCutEarlyReturnFalse(m, "shouldHideStartupSplashAds")) gateHooks++
-                        }
-                    }
-                }
-                "Lcom/vega/ad/impl/cutsamealbum/AlbumAdHelper;" -> {
-                    for (m in mut.methods) {
-                        if (m.returnType == "Z" && m.parameterTypes.isEmpty() && m.isPatchableBytecode()) {
-                            val insns = m.implementation!!.instructions
-                            val isAdGate = insns.any { insn ->
-                                insn.capcutStringRef()?.contains("templateIntent.isNull()") == true ||
-                                    insn.capcutMethodRef()?.definingClass == "Lcom/vega/business/ad/loader/BaseAdLoader;"
-                            }
-                            if (isAdGate && hookCapCutEarlyReturnFalse(m, "shouldHideStartupSplashAds")) gateHooks++
-                        }
-                    }
-                }
-                "Lcom/vega/ad/impl/tempexport/TemplateInterstitialADService;" -> {
-                    for (m in mut.methods) {
-                        if (m.returnType == "Z" &&
-                            m.parameterTypes.isEmpty() &&
-                            m.isPatchableBytecode() &&
-                            m.implementation!!.instructions.any { it.capcutStringRef()?.contains("allowAd false") == true }
-                        ) {
-                            if (hookCapCutEarlyReturnFalse(m, "shouldHideStartupSplashAds")) gateHooks++
-                        }
-                    }
+                if (onCreate != null) {
+                    val insns = onCreate.implementation!!.instructions.toList()
+                    val superOwner = insns.firstOrNull {
+                        it.opcode == Opcode.INVOKE_SUPER && it.capcutMethodRef()?.name == "onCreate"
+                    }?.capcutMethodRef()?.definingClass ?: mut.superclass ?: "Landroid/app/Activity;"
+                    val targetInsn = onCreate.getInstruction(0)
+                    onCreate.addInstructionsWithLabels(
+                        0,
+                        """
+                            invoke-static {}, $HOOKS_CLASS->shouldHideStartupSplashAds()Z
+                            move-result v0
+                            if-eqz v0, :capcut_show_splash
+                            invoke-super/range { p0 .. p1 }, $superOwner->onCreate(Landroid/os/Bundle;)V
+                            invoke-virtual/range { p0 .. p0 }, Landroid/app/Activity;->finish()V
+                            return-void
+                        """.trimIndent(),
+                        ExternalLabel("capcut_show_splash", targetInsn),
+                    )
+                    hooked++
                 }
             }
         }
-
-        if (activityHooks == 0 || (configHooks + gateHooks) == 0) {
-            throw PatchException(
-                "CapCut: Ad blocker target mismatch (activities=$activityHooks, configs=$configHooks, gates=$gateHooks).",
-            )
+        if (hooked == 0) {
+            throw PatchException("CapCut: Could not locate HotStartSplashAdActivity.onCreate(Bundle)V.")
         }
     }
 }

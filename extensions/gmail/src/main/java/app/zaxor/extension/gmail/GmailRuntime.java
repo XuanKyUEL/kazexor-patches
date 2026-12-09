@@ -1,5 +1,5 @@
 // extensions/gmail/src/main/java/app/zaxor/extension/gmail/GmailRuntime.java
-// Java / Android API 26+ / Non-root Activity lifecycle, Deep-Link Hub, Bottom-Tab & Confirm-Guard Controller
+// Java / Android API 26+ / Lifecycle coordinator, Dynamic Shortcut, Deep-Link, Settings Menu, Avatar Long-Press, Bottom Tab & App Lock for Gmail X0R
 
 package app.zaxor.extension.gmail;
 
@@ -12,9 +12,14 @@ import android.content.ClipboardManager;
 import android.content.Context;
 import android.content.ContextWrapper;
 import android.content.Intent;
+import android.content.pm.ShortcutInfo;
+import android.content.pm.ShortcutManager;
+import android.graphics.drawable.Icon;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
+import android.os.Handler;
+import android.os.Looper;
 import android.os.PersistableBundle;
 import android.view.Menu;
 import android.view.MenuItem;
@@ -22,58 +27,234 @@ import android.view.View;
 import android.view.ViewGroup;
 
 import java.lang.ref.WeakReference;
-import java.util.WeakHashMap;
+import java.util.Collections;
+import java.util.Locale;
 import java.util.concurrent.atomic.AtomicBoolean;
+import java.util.concurrent.atomic.AtomicInteger;
 
 @SuppressWarnings("unused")
 public final class GmailRuntime {
 
-    private static final int MENU_ID_SETTINGS = 0x5A584701;
-    private static final int MENU_ID_ACCOUNTS = 0x5A584702;
+    public static final String SHORTCUT_ID = "zaxor_gmail_x0r_settings";
+    public static final String DEEP_LINK_SCHEME = "zaxor-gmail";
+    public static final String DEEP_LINK_HOST = "settings";
+    public static final String EXTRA_OPEN_HUB = "zaxor_open_gmail_x0r_hub";
+    private static final int MENU_ID_SETTINGS_HUB = 0x5A0A6D01;
+    private static final int TAG_MEET_CHAT_HIDDEN = 0x5A0A6D02;
     private static final int TAG_CONFIRM_GUARD = 0x5A584722;
 
-    private static final AtomicBoolean INSTALLED = new AtomicBoolean(false);
-    private static final WeakHashMap<Activity, Long> ACCOUNT_REVISIONS = new WeakHashMap<>();
-    private static volatile WeakReference<Activity> activeActivityRef = new WeakReference<>(null);
-    private static volatile int startedActivities;
+    private static final AtomicBoolean INITIALIZED = new AtomicBoolean(false);
+    private static final AtomicInteger STARTED_ACTIVITIES = new AtomicInteger(0);
+    private static volatile WeakReference<Activity> topActivity = new WeakReference<>(null);
+    private static volatile WeakReference<Activity> lastHostActivity = new WeakReference<>(null);
 
     private GmailRuntime() {
     }
 
-    /** Called from Application.onCreate() hooked by GmailSettingsMenuPatch. */
+    private static boolean isIsolatedProcess() {
+        try {
+            return Build.VERSION.SDK_INT >= 28 && android.os.Process.isIsolated();
+        } catch (Throwable ignored) {
+            return true;
+        }
+    }
+
     public static void onApplicationCreate(Application app) {
-        if (app == null) return;
-        GmailSettings.init(app);
-        GmailLogger.installCrashGuard(app);
-        if (!INSTALLED.compareAndSet(false, true)) return;
+        if (app == null || isIsolatedProcess() || !INITIALIZED.compareAndSet(false, true)) return;
+        try {
+            GmailSettings.init(app);
+            GmailLogger.init(app);
+            GmailLogger.installCrashHandler(app);
+            registerActivityLifecycleCallbacks(app);
+            registerDynamicShortcut(app);
+            GmailLogger.info("Gmail X0R initialized (version=" + BuildConfig.BUNDLE_VERSION
+                    + ", applied=" + GmailSettings.getAppliedCount()
+                    + ", safeMode=" + GmailLogger.isSafeModeActive()
+                    + ", pkg=" + app.getPackageName() + ")");
+        } catch (Throwable ignored) {
+        }
+    }
+
+    public static void onActivityNewIntent(Activity activity, Intent intent) {
+        if (activity == null) return;
+        handleHubLaunchIntentIfPresent(activity, intent);
+    }
+
+    public static void onPrepareSettingsMenu(Menu menu) {
+        if (menu == null) return;
+        try {
+            if (menu.findItem(MENU_ID_SETTINGS_HUB) == null) {
+                MenuItem item = menu.add(
+                        Menu.NONE,
+                        MENU_ID_SETTINGS_HUB,
+                        Menu.NONE,
+                        GmailI18n.t("Gmail X0R Settings", "Cài đặt Gmail X0R")
+                );
+                item.setShowAsAction(MenuItem.SHOW_AS_ACTION_NEVER);
+            }
+        } catch (Throwable ignored) {
+        }
+    }
+
+    public static boolean onSettingsMenuSelected(Activity activity, MenuItem item) {
+        if (activity == null || item == null || item.getItemId() != MENU_ID_SETTINGS_HUB) {
+            return false;
+        }
+        openSettingsHub(activity);
+        return true;
+    }
+
+    public static void attachAvatarLongPress(View discView) {
+        if (discView == null) return;
+        try {
+            discView.setLongClickable(true);
+            discView.setOnLongClickListener(v -> {
+                Activity act = resolveActivity(v.getContext());
+                if (act != null && !act.isFinishing() && !act.isDestroyed()) {
+                    openSettingsHub(act);
+                    return true;
+                }
+                return false;
+            });
+        } catch (Throwable ignored) {
+        }
+    }
+
+    public static void applyMeetChatTabVisibility(Activity activity) {
+        if (activity == null || activity.isFinishing() || activity.isDestroyed()) return;
+        if (activity instanceof GmailSettingsActivity || activity instanceof GmailNeedsMicrogActivity) return;
+        try {
+            View decor = activity.getWindow() != null ? activity.getWindow().getDecorView() : null;
+            if (!(decor instanceof ViewGroup)) return;
+            boolean hide = GmailSettings.isFeatureActive(GmailPatchFeature.HIDE_MEET_CHAT_TABS);
+            syncBottomNavTabs((ViewGroup) decor, hide, 0);
+        } catch (Throwable ignored) {
+        }
+    }
+
+    private static void syncBottomNavTabs(ViewGroup group, boolean hide, int depth) {
+        if (group == null || depth > 10) return;
+        int count = group.getChildCount();
+        for (int i = 0; i < count; i++) {
+            View child = group.getChildAt(i);
+            if (child == null) continue;
+            String cls = child.getClass().getName().toLowerCase(Locale.ROOT);
+            boolean isBottomBar = cls.contains("bottomnavigationview") || cls.contains("navigationbarview");
+            if (isBottomBar) {
+                if (hide) {
+                    if (child.getVisibility() != View.GONE) {
+                        child.setTag(TAG_MEET_CHAT_HIDDEN, Boolean.TRUE);
+                        child.setVisibility(View.GONE);
+                    }
+                } else if (Boolean.TRUE.equals(child.getTag(TAG_MEET_CHAT_HIDDEN))) {
+                    child.setTag(TAG_MEET_CHAT_HIDDEN, null);
+                    child.setVisibility(View.VISIBLE);
+                }
+                continue;
+            }
+            if (child instanceof ViewGroup) {
+                syncBottomNavTabs((ViewGroup) child, hide, depth + 1);
+            }
+        }
+    }
+
+    public static Activity resolveActivity(Context ctx) {
+        Context cur = ctx;
+        for (int depth = 0; cur != null && depth < 10; depth++) {
+            if (cur instanceof Activity) return (Activity) cur;
+            if (cur instanceof ContextWrapper) cur = ((ContextWrapper) cur).getBaseContext();
+            else break;
+        }
+        return topActivity.get();
+    }
+
+    private static void handleHubLaunchIntentIfPresent(Activity activity, Intent intent) {
+        if (intent == null || activity instanceof GmailSettingsActivity) return;
+        boolean shouldOpen = intent.getBooleanExtra(EXTRA_OPEN_HUB, false);
+        Uri data = intent.getData();
+        if (!shouldOpen && data != null
+                && DEEP_LINK_SCHEME.equalsIgnoreCase(data.getScheme())
+                && DEEP_LINK_HOST.equalsIgnoreCase(data.getHost())) {
+            shouldOpen = true;
+        }
+        if (shouldOpen) {
+            intent.removeExtra(EXTRA_OPEN_HUB);
+            if (data != null && DEEP_LINK_SCHEME.equalsIgnoreCase(data.getScheme())) {
+                intent.setData(null);
+            }
+            new Handler(Looper.getMainLooper()).post(() -> {
+                if (!activity.isFinishing() && !activity.isDestroyed()) {
+                    openSettingsHub(activity);
+                }
+            });
+        }
+    }
+
+    public static void openSettingsHub(Context context) {
+        if (context == null) return;
+        try {
+            Intent intent = new Intent(context, GmailSettingsActivity.class);
+            if (!(context instanceof Activity)) intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+            context.startActivity(intent);
+        } catch (Throwable e) {
+            GmailLogger.warn("Failed to open GmailSettingsActivity", e);
+        }
+    }
+
+    public static void refreshActiveWindow() {
+        Activity host = lastHostActivity.get();
+        if (host != null && !host.isFinishing() && !host.isDestroyed()) {
+            host.runOnUiThread(() -> GmailWindowController.applyToActivity(host));
+        }
+        Activity top = topActivity.get();
+        if (top != null && top != host && !top.isFinishing() && !top.isDestroyed()) {
+            top.runOnUiThread(() -> GmailWindowController.applyToActivity(top));
+        }
+    }
+
+    public static boolean copySensitiveToClipboard(Context ctx, String label, String text) {
+        if (ctx == null || text == null) return false;
+        try {
+            ClipboardManager cm = (ClipboardManager) ctx.getSystemService(Context.CLIPBOARD_SERVICE);
+            if (cm == null) return false;
+            ClipData clip = ClipData.newPlainText(label != null ? label : "Gmail X0R", text);
+            PersistableBundle extras = new PersistableBundle();
+            extras.putBoolean("android.content.extra.IS_SENSITIVE", true);
+            if (Build.VERSION.SDK_INT >= 33) {
+                extras.putBoolean(ClipDescription.EXTRA_IS_SENSITIVE, true);
+            }
+            clip.getDescription().setExtras(extras);
+            cm.setPrimaryClip(clip);
+            return true;
+        } catch (Throwable ignored) {
+            return false;
+        }
+    }
+
+    private static void registerActivityLifecycleCallbacks(Application app) {
         app.registerActivityLifecycleCallbacks(new Application.ActivityLifecycleCallbacks() {
             @Override
             public void onActivityCreated(Activity activity, Bundle savedInstanceState) {
                 GmailSettings.init(activity);
-                ACCOUNT_REVISIONS.put(activity, GmailAccountVisibility.getRevision(activity));
                 GmailWindowController.applyToActivity(activity);
-                maybeHandleSettingsDeepLink(activity, activity.getIntent());
+                handleHubLaunchIntentIfPresent(activity, activity.getIntent());
             }
 
             @Override
             public void onActivityStarted(Activity activity) {
-                startedActivities++;
-                activeActivityRef = new WeakReference<>(activity);
+                STARTED_ACTIVITIES.incrementAndGet();
+                topActivity = new WeakReference<>(activity);
+                if (!(activity instanceof GmailSettingsActivity)) lastHostActivity = new WeakReference<>(activity);
                 GmailWindowController.applyToActivity(activity);
-                GmailAppLock.enforceIfNeeded(activity);
             }
 
             @Override
             public void onActivityResumed(Activity activity) {
-                activeActivityRef = new WeakReference<>(activity);
+                topActivity = new WeakReference<>(activity);
+                if (!(activity instanceof GmailSettingsActivity)) lastHostActivity = new WeakReference<>(activity);
                 GmailWindowController.applyToActivity(activity);
-                scheduleViewTreeSync(activity);
-                Long prevRev = ACCOUNT_REVISIONS.put(activity, GmailAccountVisibility.getRevision(activity));
-                if (prevRev != null && prevRev != GmailAccountVisibility.getRevision(activity)
-                        && !(activity instanceof GmailSettingsActivity)
-                        && !activity.isFinishing() && !activity.isDestroyed()) {
-                    activity.recreate();
-                }
+                scheduleActionConfirmSync(activity);
+                GmailAppLock.enforceIfNeeded(activity);
             }
 
             @Override
@@ -82,9 +263,12 @@ public final class GmailRuntime {
 
             @Override
             public void onActivityStopped(Activity activity) {
-                startedActivities = Math.max(0, startedActivities - 1);
-                if (startedActivities == 0) {
-                    GmailAppLock.onAppBackgrounded();
+                int remaining = STARTED_ACTIVITIES.decrementAndGet();
+                if (remaining <= 0) {
+                    STARTED_ACTIVITIES.set(0);
+                    if (!activity.isChangingConfigurations()) {
+                        GmailAppLock.onAppBackgrounded();
+                    }
                 }
             }
 
@@ -94,205 +278,90 @@ public final class GmailRuntime {
 
             @Override
             public void onActivityDestroyed(Activity activity) {
-                ACCOUNT_REVISIONS.remove(activity);
+                GmailAppLock.onActivityDestroyed(activity);
+                if (topActivity.get() == activity) topActivity = new WeakReference<>(null);
+                if (lastHostActivity.get() == activity) lastHostActivity = new WeakReference<>(null);
             }
         });
     }
 
-    /** Called from Gmail launcher activities' onNewIntent(Intent). */
-    public static void onActivityNewIntent(Activity activity, Intent intent) {
-        if (activity == null || intent == null) return;
-        maybeHandleSettingsDeepLink(activity, intent);
-    }
-
-    private static void maybeHandleSettingsDeepLink(Activity activity, Intent intent) {
-        if (activity == null || intent == null || activity instanceof GmailSettingsActivity) return;
-        Uri data = intent.getData();
-        if (data != null && "zaxor-gmail".equalsIgnoreCase(data.getScheme())) {
-            openSettingsHub(activity);
-        }
-    }
-
-    /** Called from SelectedAccountDisc constructor so long-pressing the avatar opens Gmail X0R Hub. */
-    public static void attachAvatarLongPress(View avatarView) {
-        if (avatarView == null) return;
-        GmailSettings.init(avatarView.getContext());
-        avatarView.setLongClickable(true);
-        avatarView.setOnLongClickListener(v -> {
-            Activity act = resolveActivity(v.getContext());
-            if (act == null || act.isFinishing() || act.isDestroyed()) return false;
-            openSettingsHub(act);
-            return true;
-        });
-    }
-
-    /** Called from HubPreferenceActivity.onPrepareOptionsMenu(Menu). */
-    public static void onPrepareSettingsMenu(Menu menu) {
-        if (menu == null) return;
-        if (menu.findItem(MENU_ID_SETTINGS) == null) {
-            MenuItem item = menu.add(Menu.NONE, MENU_ID_SETTINGS, 0,
-                    GmailI18n.t("Gmail X0R Settings", "Cài đặt Gmail X0R"));
-            item.setShowAsAction(MenuItem.SHOW_AS_ACTION_IF_ROOM);
-        }
-        if (GmailSettings.isApplied(GmailPatchFeature.ACCOUNT_SWITCHER_VISIBILITY)
-                && menu.findItem(MENU_ID_ACCOUNTS) == null) {
-            MenuItem acc = menu.add(Menu.NONE, MENU_ID_ACCOUNTS, 1,
-                    GmailI18n.t("Account visibility", "Ẩn/hiện tài khoản"));
-            acc.setShowAsAction(MenuItem.SHOW_AS_ACTION_NEVER);
-        }
-    }
-
-    /** Called from HubPreferenceActivity.onOptionsItemSelected(MenuItem). */
-    public static boolean onSettingsMenuSelected(Activity activity, MenuItem item) {
-        if (activity == null || item == null) return false;
-        int id = item.getItemId();
-        if (id == MENU_ID_SETTINGS) {
-            openSettingsHub(activity);
-            return true;
-        }
-        if (id == MENU_ID_ACCOUNTS) {
-            GmailAccountVisibility.showDialog(activity);
-            return true;
-        }
-        return false;
-    }
-
-    public static void openSettingsHub(Activity activity) {
-        if (activity == null || activity.isFinishing() || activity.isDestroyed()) return;
-        GmailSettings.init(activity);
+    private static void registerDynamicShortcut(Application app) {
         try {
-            if (!(activity instanceof GmailSettingsActivity)) {
-                Intent i = new Intent(activity, GmailSettingsActivity.class);
-                activity.startActivity(i);
-                return;
-            }
-            new GmailSettingsDialog(activity).show();
-        } catch (Throwable t) {
-            try {
-                new GmailSettingsDialog(activity).show();
-            } catch (Throwable inner) {
-                GmailLogger.warn("Failed to open Gmail X0R Hub", inner);
-            }
-        }
-    }
+            ShortcutManager sm = app.getSystemService(ShortcutManager.class);
+            if (sm == null) return;
+            Intent launch = app.getPackageManager().getLaunchIntentForPackage(app.getPackageName());
+            if (launch == null) return;
+            launch.setAction(Intent.ACTION_VIEW);
+            launch.setData(Uri.parse(DEEP_LINK_SCHEME + "://" + DEEP_LINK_HOST));
+            launch.putExtra(EXTRA_OPEN_HUB, true);
+            launch.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_SINGLE_TOP);
 
-    public static Activity getActiveActivity() {
-        Activity a = activeActivityRef.get();
-        if (a != null && !a.isFinishing() && !a.isDestroyed()) {
-            return a;
-        }
-        return null;
-    }
-
-    public static void refreshActiveWindow() {
-        Activity act = getActiveActivity();
-        if (act == null) return;
-        act.runOnUiThread(() -> {
-            GmailWindowController.applyToActivity(act);
-            scheduleViewTreeSync(act);
-        });
-    }
-
-    public static Activity resolveActivity(Context context) {
-        Context cur = context;
-        int hops = 0;
-        while (cur instanceof ContextWrapper && !(cur instanceof Activity) && hops++ < 10) {
-            Context next = ((ContextWrapper) cur).getBaseContext();
-            if (next == cur) break;
-            cur = next;
-        }
-        return cur instanceof Activity ? (Activity) cur : getActiveActivity();
-    }
-
-    public static void copySensitiveToClipboard(Context ctx, String label, String text) {
-        if (ctx == null || text == null) return;
-        try {
-            ClipboardManager cm = (ClipboardManager) ctx.getSystemService(Context.CLIPBOARD_SERVICE);
-            if (cm == null) return;
-            ClipData clip = ClipData.newPlainText(label == null ? "Gmail X0R" : label, text);
-            if (Build.VERSION.SDK_INT >= 33) {
-                PersistableBundle extras = new PersistableBundle();
-                extras.putBoolean(ClipDescription.EXTRA_IS_SENSITIVE, true);
-                clip.getDescription().setExtras(extras);
-            }
-            cm.setPrimaryClip(clip);
+            int iconRes = app.getApplicationInfo().icon;
+            ShortcutInfo.Builder b = new ShortcutInfo.Builder(app, SHORTCUT_ID)
+                    .setShortLabel("Gmail X0R")
+                    .setLongLabel("Gmail X0R · " + GmailI18n.t("Control Hub", "Trung tâm điều khiển"))
+                    .setIntent(launch);
+            if (iconRes != 0) b.setIcon(Icon.createWithResource(app, iconRes));
+            sm.addDynamicShortcuts(Collections.singletonList(b.build()));
         } catch (Throwable ignored) {
         }
     }
 
-    /** Hides/restores Gmail's bottom Mail/Chat/Spaces/Meet navigation bar cleanly inside its view tree. */
-    public static void applyMeetChatTabVisibility(Activity activity) {
+    private static void scheduleActionConfirmSync(Activity activity) {
         if (activity == null || activity.isFinishing() || activity.isDestroyed()) return;
-        if (activity.getWindow() == null) return;
-        View decor = activity.getWindow().getDecorView();
-        if (!(decor instanceof ViewGroup)) return;
-        final boolean hide = GmailSettings.isFeatureActive(GmailPatchFeature.HIDE_MEET_CHAT_TABS);
-        decor.post(() -> {
-            if (activity.isFinishing() || activity.isDestroyed()) return;
-            syncBottomNavigationVisibility(decor, hide);
-        });
-    }
-
-    static void syncBottomNavigationVisibility(View root, boolean hide) {
-        if (!(root instanceof ViewGroup)) return;
-        walkViews((ViewGroup) root, 0, v -> {
-            String cls = v.getClass().getName();
-            if (cls.contains("BottomNavigationView")
-                    || cls.contains("NavigationBarView")
-                    || cls.contains("HubBottomNavigation")) {
-                int target = hide ? View.GONE : View.VISIBLE;
-                if (v.getVisibility() != target) {
-                    v.setVisibility(target);
-                }
-            }
-        });
-    }
-
-    private static void scheduleViewTreeSync(Activity activity) {
-        if (activity == null || activity.isFinishing() || activity.isDestroyed()) return;
+        if (activity instanceof GmailSettingsActivity || activity instanceof GmailNeedsMicrogActivity) return;
+        if (!GmailSettings.isFeatureActive(GmailPatchFeature.CONFIRM_SEND_DELETE)) return;
         View decor = activity.getWindow() != null ? activity.getWindow().getDecorView() : null;
-        if (decor == null) return;
+        if (!(decor instanceof ViewGroup)) return;
         decor.post(() -> {
             if (activity.isFinishing() || activity.isDestroyed()) return;
             if (GmailSettings.isFeatureActive(GmailPatchFeature.CONFIRM_SEND_DELETE)) {
-                installActionConfirmGuards(activity, decor);
+                installActionConfirmGuards(activity, (ViewGroup) decor, 0);
             }
         });
     }
 
-    private static void installActionConfirmGuards(Activity activity, View root) {
-        if (!(root instanceof ViewGroup)) return;
-        walkViews((ViewGroup) root, 0, v -> {
-            if (!v.isClickable()) return;
-            String idName = resolveViewIdName(v);
-            if (!"send".equals(idName) && !"delete".equals(idName)) return;
-            if (Boolean.TRUE.equals(v.getTag(TAG_CONFIRM_GUARD))) return;
-            v.setTag(TAG_CONFIRM_GUARD, Boolean.TRUE);
-            final View.OnClickListener original = extractOnClickListener(v);
-            if (original == null) return;
-            final boolean isSend = "send".equals(idName);
-            v.setOnClickListener(clicked -> {
-                if (!GmailSettings.isFeatureActive(GmailPatchFeature.CONFIRM_SEND_DELETE)) {
-                    original.onClick(clicked);
-                    return;
+    private static void installActionConfirmGuards(Activity activity, ViewGroup group, int depth) {
+        if (group == null || depth > 10) return;
+        int count = group.getChildCount();
+        for (int i = 0; i < count; i++) {
+            View v = group.getChildAt(i);
+            if (v == null) continue;
+            if (v.isClickable() && !Boolean.TRUE.equals(v.getTag(TAG_CONFIRM_GUARD))) {
+                String idName = resolveViewIdName(v);
+                if ("send".equals(idName) || "delete".equals(idName)) {
+                    final View.OnClickListener original = extractOnClickListener(v);
+                    if (original != null) {
+                        v.setTag(TAG_CONFIRM_GUARD, Boolean.TRUE);
+                        final boolean isSend = "send".equals(idName);
+                        v.setOnClickListener(clicked -> {
+                            if (!GmailSettings.isFeatureActive(GmailPatchFeature.CONFIRM_SEND_DELETE)
+                                    || activity.isFinishing() || activity.isDestroyed()) {
+                                original.onClick(clicked);
+                                return;
+                            }
+                            new AlertDialog.Builder(activity)
+                                    .setTitle(isSend
+                                            ? GmailI18n.t("Confirm send email?", "Xác nhận gửi thư?")
+                                            : GmailI18n.t("Confirm delete?", "Xác nhận xóa thư?"))
+                                    .setMessage(isSend
+                                            ? GmailI18n.t("Double-check recipients and attachments before sending.",
+                                                    "Kiểm tra lại người nhận và tệp đính kèm trước khi gửi.")
+                                            : GmailI18n.t("This conversation will be moved to Trash.",
+                                                    "Thư sẽ được chuyển vào Thùng rác."))
+                                    .setNegativeButton(android.R.string.cancel, null)
+                                    .setPositiveButton(isSend
+                                            ? GmailI18n.t("Send", "Gửi ngay")
+                                            : GmailI18n.t("Delete", "Xóa"), (d, w) -> original.onClick(clicked))
+                                    .show();
+                        });
+                    }
                 }
-                boolean vi = GmailI18n.isVietnamese();
-                new AlertDialog.Builder(activity)
-                        .setTitle(isSend
-                                ? (vi ? "Xác nhận gửi thư?" : "Confirm send email?")
-                                : (vi ? "Xác nhận xóa thư?" : "Confirm delete?"))
-                        .setMessage(isSend
-                                ? (vi ? "Kiểm tra lại người nhận và tệp đính kèm trước khi gửi."
-                                        : "Double-check recipients and attachments before sending.")
-                                : (vi ? "Thư sẽ được chuyển vào Thùng rác."
-                                        : "This conversation will be moved to Trash."))
-                        .setNegativeButton(android.R.string.cancel, null)
-                        .setPositiveButton(isSend
-                                ? (vi ? "Gửi ngay" : "Send")
-                                : (vi ? "Xóa" : "Delete"), (d, w) -> original.onClick(clicked))
-                        .show();
-            });
-        });
+            }
+            if (v instanceof ViewGroup) {
+                installActionConfirmGuards(activity, (ViewGroup) v, depth + 1);
+            }
+        }
     }
 
     private static String resolveViewIdName(View v) {
@@ -317,23 +386,6 @@ public final class GmailRuntime {
             return listener instanceof View.OnClickListener ? (View.OnClickListener) listener : null;
         } catch (Throwable ignored) {
             return null;
-        }
-    }
-
-    private interface ViewVisitor {
-        void visit(View view);
-    }
-
-    private static void walkViews(ViewGroup group, int depth, ViewVisitor visitor) {
-        if (group == null || depth > 10) return;
-        int count = group.getChildCount();
-        for (int i = 0; i < count; i++) {
-            View child = group.getChildAt(i);
-            if (child == null) continue;
-            visitor.visit(child);
-            if (child instanceof ViewGroup) {
-                walkViews((ViewGroup) child, depth + 1, visitor);
-            }
         }
     }
 }

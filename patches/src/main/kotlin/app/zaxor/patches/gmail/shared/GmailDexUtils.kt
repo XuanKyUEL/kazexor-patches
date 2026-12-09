@@ -9,8 +9,8 @@ import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.replaceInstruction
+import app.morphe.patcher.patch.BytecodePatch
 import app.morphe.patcher.patch.BytecodePatchContext
-import app.morphe.patcher.patch.Option
 import app.morphe.patcher.patch.PatchBuilder
 import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.patch.booleanOption
@@ -104,24 +104,6 @@ internal fun MutableMethod.gmailParamRegisterCount(): Int {
 internal fun MutableMethod.gmailLocalRegisterCount(): Int {
     val impl = implementation ?: return 0
     return (impl.registerCount - gmailParamRegisterCount()).coerceAtLeast(0)
-}
-
-/**
- * Returns true if parameter register [paramIndex] (e.g., 0 for {@code p0}) is never overwritten
- * by any instruction in this method, making it safe to reference right before a {@code return*}.
- */
-internal fun isParamIntact(method: MutableMethod, paramIndex: Int): Boolean {
-    val impl = method.implementation ?: return false
-    val targetReg = impl.registerCount - method.gmailParamRegisterCount() + paramIndex
-    if (targetReg < 0 || targetReg >= impl.registerCount) return false
-    for (insn in impl.instructions) {
-        if (!insn.opcode.setsRegister() && !insn.opcode.setsWideRegister()) continue
-        if (insn is com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction) {
-            if (insn.registerA == targetReg) return false
-            if (insn.opcode.setsWideRegister() && insn.registerA + 1 == targetReg) return false
-        }
-    }
-    return true
 }
 
 /**
@@ -302,8 +284,8 @@ internal object GmailMicrogRe {
         description = "No microG badge on the icon and no \"microG\" in the name. Still a separate app.",
     )
 
-    fun keepsIconAndName(option: Option<Boolean>?): Boolean =
-        option?.value == true
+    fun keepsIconAndName(patch: BytecodePatch): Boolean =
+        patch.options[KEEP_ICON_AND_NAME_KEY]?.value == true
 
     fun PatchBuilder<*>.addMicrogPackageNameOption(app: String, default: String, stock: String) = stringOption(
         key = MICROG_PACKAGE_NAME_KEY,
@@ -313,8 +295,8 @@ internal object GmailMicrogRe {
         required = true,
     ) { it != null && it.matches(PACKAGE_NAME_REGEX) }
 
-    fun resolvePackageName(option: Option<String>?, default: String, stock: String, stockAllowed: Boolean = true): String {
-        val chosen = option?.value?.trim().takeUnless { it.isNullOrEmpty() } ?: default
+    fun resolvePackageName(patch: BytecodePatch, default: String, stock: String, stockAllowed: Boolean = true): String {
+        val chosen = (patch.options[MICROG_PACKAGE_NAME_KEY]?.value as? String)?.trim().takeUnless { it.isNullOrEmpty() } ?: default
         if (!chosen.matches(PACKAGE_NAME_REGEX)) throw PatchException("\"$chosen\" is not a valid package name")
         if (chosen == stock && !stockAllowed) throw PatchException("the package name must differ from $stock")
         return chosen

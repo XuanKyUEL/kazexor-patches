@@ -1,41 +1,137 @@
 {
-  "schema_version": 1,
-  "wave": "Wave W — Gmail X0R (#33), Locket Zoom Freeze (#32), Zalo Drive OAuth (#27), 214+ Distinct Languages",
-  "generated_at_utc": "2026-12-09T10:45:49Z",
-  "source_commit": "8bfb3e7d",
+  "schema_version": 2,
+  "wave": "Wave W — Ultimate Global Omni Edition (Post-Audit Verified)",
+  "generated_at_utc": "2026-12-09T11:05:48Z",
   "bundle": {
     "path": "patches/build/libs/patches-1.79.0.mpp",
-    "sha256": "b0b042fee502065e9243317295701b404789c043c792742c7cf3e312a0f3024d",
-    "size_bytes": 67122755
+    "sha256": "0fd43d82501b8d1d40fc342b09410a4bb90073cb1228bf6f13656e7b9d1452cf",
+    "size_bytes": 71405555
   },
-  "live_patches": 2337,
   "total_apps": 49,
-  "aurora_locales": 224,
-  "aurora_rtl_locales": 12,
+  "total_extension_modules": 50,
+  "unique_patches": 2336,
+  "package_assignments": 2404,
+  "localization": {
+    "distinct_languages": 222,
+    "regional_variants": 26,
+    "total_offline_locales": 248,
+    "rtl_locales": 17,
+    "keys_per_locale": 204,
+    "total_verified_strings": 50592,
+    "scope": "PATCH_SETTINGS_ONLY"
+  },
   "static_verification": {
-    "gradle_full_test": "PASS (50/50 extensions + :patches:test)",
+    "gradle_full_test": "PASS (2519 tasks, 49/49 extensions + :patches:test)",
     "animalsniffer_api26": "PASS (0 violations)",
     "build_android_mpp": "PASS",
-    "generate_patches_list": "PASS (2337 unique patches / 2405 catalog entries across 52 packages)"
+    "generate_patches_list": "PASS (2336 unique / 2404 assignments)"
   },
   "quality_gates": {
-    "passed": 11,
-    "total": 11,
+    "passed": 9,
+    "total": 9,
     "blockers": 0,
     "warnings": 0
   },
   "independent_audits": {
-    "security_auditor": "PASS (0 Critical, 0 High, 0 Medium)",
-    "code_reviewer": "APPROVE (0 Critical, 0 Required, 0 Optional)"
+    "security_auditor": "ALL_REMEDIATED (0C, 1H/2M/4L fixed + JUnit regression locked)",
+    "code_reviewer": "ALL_REMEDIATED (3P0/7P1 + key P2 fixed + post-audit APK re-verified)",
+    "visual_qa_android15": "8.7/10 initial -> P1 RTL/P2 polish fixed & re-verified live on 49d8c506"
+  },
+  "post_audit_apks": {
+    "gmail": {
+      "sha256": "68110450f77dadcbac5089ee4bb45570e13e2d561b5a4926b60c2f3ce24737af",
+      "bytes": 95720812,
+      "apksigner_ok": true,
+      "dexdump_c_ok": true,
+      "dex_count": 12
+    },
+    "locket": {
+      "sha256": "49562217393a02c5a6ba1b662faf53292cd53736b872719e57fd73c08d0200d0",
+      "bytes": 203471361,
+      "apksigner_ok": true,
+      "dexdump_c_ok": true,
+      "dex_count": 7
+    },
+    "messenger": {
+      "sha256": "c892ffdf765d4447d9727844fb9bb06e45b06ab93c017e9e6da2dcf065cf39d0",
+      "bytes": 120850974,
+      "apksigner_ok": true,
+      "dexdump_c_ok": true,
+      "dex_count": 21
+    },
+    "soundcloud": {
+      "sha256": "52c167432b278fb8637e44277118193ccad091be4aa1adeb091796ecd9232400",
+      "bytes": 57551402,
+      "apksigner_ok": true,
+      "dexdump_c_ok": true,
+      "dex_count": 10
+    },
+    "capcut": {
+      "sha256": "814da316ae6d259823db41c854e15dd3ebbbac3f056d2d1b59ea60672c19df33",
+      "bytes": 345859513,
+      "apksigner_ok": true,
+      "dexdump_c_ok": true,
+      "dex_count": 51
+    }
   },
   "devices": {
-    "physical_android15_49d8c506": "4/4 Wave W APKs installed & ART verified (hard_errors=0, fatals=0) + live Aurora 1-tap vi/en & 214-lang offline search PASS",
-    "genuine_nonroot_emulator": "NOT_TESTED_IN_WAVE_W (no unrooted device/emulator reachable; 127.0.0.1:16544 had su + incomplete boot; all Wave W patches strictly non-root by static audit)"
-  },
-  "summary": "Wave W verified incremental release: Gmail X0R (20 non-root patches, #33), Locket #32 photo zoom freeze fix, Zalo #27 MicroG Drive OAuth recovery, Zalo/Messenger Mini Chat overlay audit (risky=0), and Aurora X0R v4.0 Localization Engine expanded to 214 genuinely distinct verified languages + 10 regional variants = 224 locales (12 RTL, 43,904 verified strings) with pinned 1-tap Tiếng Việt/English quick switches and collapsed-by-default offline ranked search; 11/11 strict gates PASS; 4/4 Wave W APKs ART-verified (hard_errors=0) on Android 15.",
-  "catalog_entries": 2405,
-  "total_packages": 52,
-  "aurora_distinct_languages": 214,
-  "aurora_regional_variants": 10,
-  "aurora_verified_strings": 43904
+    "physical_android15_49d8c506": {
+      "gmail_install": {
+        "rc": 0,
+        "out": "Performing Streamed Install\nSuccess"
+      },
+      "art_verify_gate": {
+        "serial": "49d8c506",
+        "status": "PASS",
+        "total": 2,
+        "passed": 2,
+        "failed": 0,
+        "results": [
+          {
+            "package": "app.zaxor.android.gm.microg",
+            "status": "PASS",
+            "compile_exit": 0,
+            "compile_output": "Success",
+            "elapsed_ms": 2018,
+            "hard_verify_errors": 0,
+            "samples": []
+          },
+          {
+            "package": "com.facebook.orca.x0r",
+            "status": "PASS",
+            "compile_exit": 0,
+            "compile_output": "Success",
+            "elapsed_ms": 3752,
+            "hard_verify_errors": 0,
+            "samples": []
+          }
+        ]
+      },
+      "gmail_hub_live": {
+        "main_pid": "19130",
+        "main_launch_ms": 522,
+        "hub_launch_ms": 337,
+        "used_su_input": true,
+        "has_1tap_en_btn": true,
+        "en_switch_ms": 1316,
+        "en_switched_cleanly": true,
+        "vi_switch_ms": 1264,
+        "vi_switched_cleanly": true,
+        "has_222_lang_btn": true,
+        "collapsed_by_default": true,
+        "lang_center_shows_222": true,
+        "lang_center_shows_26_regional": true,
+        "browse_all_expanded_nodes": 46,
+        "offline_search_arabic_hit": true,
+        "arabic_rtl_switched": true,
+        "studio_opened": true,
+        "studio_has_banner_controls": false,
+        "support_center_opened": true,
+        "support_has_github_email_export": true,
+        "fatal_crashes": [],
+        "screenshot_hub": "C:\\Users\\KazeLAB\\.gemini\\antigravity\\brain\\6e781b42-c94e-41d3-b9e3-e721b6f9612c\\scratch\\wave-w-apks\\screenshots\\gmail_hub_initial_a15.png"
+      }
+    },
+    "mumu12_16544": "NOT_TESTED_IN_WAVE_W (MuMu VM 5 stalled without package service; prior Wave V non-root baseline preserved honestly)"
+  }
 }

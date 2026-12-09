@@ -129,37 +129,14 @@ public final class ChatHeadAction {
     }
 
     /**
-     * Returns {@code true} when {@code view} is a plain transparent touch-proxy {@link View} or an
-     * empty transparent {@link ViewGroup} with zero visible non-proxy children, which should collapse
-     * to 0x0 / 0.0f alpha whenever passthrough so it never obstructs surrounding input.
+     * Returns {@code true} strictly for leaf plain transparent touch-proxy {@link View}s
+     * ({@code view.getClass() == View.class} with a transparent background), so empty
+     * {@link ViewGroup} containers awaiting child inflation are never permanently collapsed to 0x0.
      */
     static boolean isTransparentEmptyProxyView(View view) {
-        return isTransparentEmptyProxyView(view, 0);
-    }
-
-    private static boolean isTransparentEmptyProxyView(View view, int depth) {
-        if (view == null || depth > 4) return false;
-        if (!isFullyTransparentDrawable(view.getBackground())) {
-            return false;
-        }
-        if (view.getClass() == View.class) {
-            return true;
-        }
-        if (view instanceof ViewGroup) {
-            ViewGroup group = (ViewGroup) view;
-            int childCount = group.getChildCount();
-            for (int i = 0; i < childCount; i++) {
-                View child = group.getChildAt(i);
-                if (child == null || child.getVisibility() != View.VISIBLE) {
-                    continue;
-                }
-                if (!isTransparentEmptyProxyView(child, depth + 1)) {
-                    return false;
-                }
-            }
-            return true;
-        }
-        return false;
+        if (view == null) return false;
+        if (view.getClass() != View.class) return false;
+        return isFullyTransparentDrawable(view.getBackground());
     }
 
     /**
@@ -374,11 +351,16 @@ public final class ChatHeadAction {
         boolean isVisible = (view == null || view.getVisibility() == View.VISIBLE);
         boolean isEmptyProxy = isTransparentEmptyProxyView(view);
         float maxOpacity = resolveMaxObscuringOpacity(context);
+        int[] fwh = { lp.flags, lp.width, lp.height };
+        float[] alphaArr = { lp.alpha };
+        // Restore/compute safeFlags BEFORE updating ACTIVE_PASSTHROUGH_OVERLAYS so a touchable
+        // floating chat transitioning Hide->Show does not pollute the stacked passthrough counter.
+        applyOverlaySanitization(view, Build.VERSION.SDK_INT, maxOpacity, isVisible, isEmptyProxy, fwh, alphaArr);
+        boolean isPassthrough = isVisible && !isEmptyProxy && (fwh[0] & FLAG_NOT_TOUCHABLE) != 0;
         int passthroughCount = 1;
         if (view != null) {
-            boolean willBePassthrough = isVisible && !isEmptyProxy && (lp.flags & FLAG_NOT_TOUCHABLE) != 0;
             synchronized (ACTIVE_PASSTHROUGH_OVERLAYS) {
-                if (willBePassthrough) {
+                if (isPassthrough) {
                     ACTIVE_PASSTHROUGH_OVERLAYS.put(view, Boolean.TRUE);
                     passthroughCount = Math.max(1, ACTIVE_PASSTHROUGH_OVERLAYS.size());
                 } else {
@@ -386,10 +368,12 @@ public final class ChatHeadAction {
                 }
             }
         }
-        float effectiveOpacityCap = computeStackedOverlayOpacityCap(maxOpacity, passthroughCount);
-        int[] fwh = { lp.flags, lp.width, lp.height };
-        float[] alphaArr = { lp.alpha };
-        applyOverlaySanitization(view, Build.VERSION.SDK_INT, effectiveOpacityCap, isVisible, isEmptyProxy, fwh, alphaArr);
+        if (isPassthrough && passthroughCount > 1) {
+            float effectiveOpacityCap = computeStackedOverlayOpacityCap(maxOpacity, passthroughCount);
+            alphaArr[0] = computeSafeOverlayAlpha(
+                Build.VERSION.SDK_INT, alphaArr[0], effectiveOpacityCap, true, true, false
+            );
+        }
         lp.flags = fwh[0];
         lp.width = fwh[1];
         lp.height = fwh[2];

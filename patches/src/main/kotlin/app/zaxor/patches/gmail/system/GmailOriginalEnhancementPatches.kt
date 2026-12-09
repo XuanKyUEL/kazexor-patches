@@ -1,5 +1,5 @@
 // patches/src/main/kotlin/app/zaxor/patches/gmail/system/GmailOriginalEnhancementPatches.kt
-// Kotlin / Morphe Patcher 2.7 / Original KazeXor non-root privacy, security, inbox & display comfort patches for Gmail X0R
+// Kotlin / Morphe Patcher 2.7 / Original KazeXor non-root privacy, inbox & display comfort patches for Gmail X0R
 
 package app.zaxor.patches.gmail.system
 
@@ -12,6 +12,22 @@ import app.zaxor.patches.gmail.shared.GmailConstants.COMPATIBILITY_GMAIL
 import app.zaxor.patches.gmail.shared.GmailConstants.EXTENSION_MPE
 import app.zaxor.patches.gmail.shared.GmailFeatureId
 import app.zaxor.patches.gmail.shared.markGmailFeatureApplied
+
+@Suppress("unused")
+val gmailHideMeetChatTabsPatch = bytecodePatch(
+    name = "Hide bottom Meet & Chat tabs",
+    description = "Original X0R live-toggleable option hiding Gmail's bottom Chat, Spaces, and Meet navigation bar for a clean Mail-focused inbox.",
+    default = false,
+) {
+    compatibleWith(COMPATIBILITY_GMAIL)
+    category(CATEGORY_INBOX)
+    dependsOn(gmailSettingsMenuPatch)
+    extendWith(EXTENSION_MPE)
+
+    execute {
+        markGmailFeatureApplied(GmailFeatureId.HIDE_MEET_CHAT_TABS)
+    }
+}
 
 @Suppress("unused")
 val gmailBiometricAppLockPatch = bytecodePatch(
@@ -42,22 +58,6 @@ val gmailPrivacyRecentsShieldPatch = bytecodePatch(
 
     execute {
         markGmailFeatureApplied(GmailFeatureId.PRIVACY_RECENTS_SHIELD)
-    }
-}
-
-@Suppress("unused")
-val gmailHideMeetChatTabsPatch = bytecodePatch(
-    name = "Hide bottom Meet & Chat tabs",
-    description = "Original X0R live-toggleable declutter hiding Gmail's bottom Mail/Chat/Spaces/Meet navigation bar for a clean, distraction-free inbox.",
-    default = false,
-) {
-    compatibleWith(COMPATIBILITY_GMAIL)
-    category(CATEGORY_INBOX)
-    dependsOn(gmailSettingsMenuPatch)
-    extendWith(EXTENSION_MPE)
-
-    execute {
-        markGmailFeatureApplied(GmailFeatureId.HIDE_MEET_CHAT_TABS)
     }
 }
 

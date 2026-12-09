@@ -9,21 +9,18 @@ import java.text.Collator;
 import java.text.DateFormat;
 import java.text.Normalizer;
 import java.text.NumberFormat;
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.Comparator;
 import java.util.Date;
-import java.util.List;
 import java.util.Locale;
 
 /**
- * Shared global multilingual localization engine (38 verified languages + full RTL layout support)
- * and diacritic-/script-aware live search normalizer for Aurora X0R v3.0 across all 14 patched
- * applications.
+ * Shared global Patch-Settings-only multilingual localization engine (200+ genuinely distinct living
+ * languages + regional/script variants + full RTL layout support) and diacritic-/script-aware live
+ * search normalizer for Aurora X0R across all patched applications.
  *
- * <p>100% pure Java / Android API 24–38 compatible (zero Java 11+ APIs, strictly {@link Locale#ROOT}
- * case-folding so Turkish dotted/dotless {@code İ}/{@code ı} never corrupt keys or search queries,
- * and 100% binary compatible with all legacy {@code boolean vi} and {@code auto|en|vi|tr} callers).
+ * <p>Strictly isolated to XOR Patch Settings: never mutates host application resources, host app
+ * language, or device system locale. 100% pure Java / Android API 24–38 compatible (strictly
+ * {@link Locale#ROOT} case-folding and 100% binary compatible with all legacy {@code boolean vi}
+ * and {@code auto|en|vi|tr} callers).
  */
 public final class AuroraI18n {
     public static final String LANG_AUTO = "auto";
@@ -36,9 +33,9 @@ public final class AuroraI18n {
     private AuroraI18n() { }
 
     /**
-     * Normalizes any language preference string into {@code auto} or one of the 38 verified
-     * canonical BCP-47 locale codes (e.g. {@code en}, {@code vi}, {@code tr}, {@code ar},
-     * {@code zh-CN}, {@code pt-BR}, {@code ja}, {@code ko}, {@code hi}, {@code he}, etc.).
+     * Normalizes any language preference string into {@code auto} or one of the 200+ verified
+     * canonical BCP-47 locale codes (e.g. {@code en}, {@code vi}, {@code en-GB}, {@code zh-TW},
+     * {@code pt-BR}, {@code sr-Latn}, {@code ar}, {@code ja}, {@code ko}, {@code hi}, {@code he}).
      */
     public static String normalizeMode(String raw) {
         if (raw == null) return LANG_AUTO;
@@ -73,24 +70,39 @@ public final class AuroraI18n {
     }
 
     /**
-     * Resolves the current Android/JVM default {@link Locale} to the best matching verified
-     * locale across all 38 supported languages (preserving regional/script variants like
-     * {@code zh-CN}/{@code zh-TW} and {@code pt-BR}/{@code pt-PT}), falling back to {@code en}.
+     * Resolves the current Android/JVM preferred {@link LocaleList} to the best matching verified
+     * locale across all 200+ distinct supported languages and regional/script variants, honoring
+     * preferred-locale order and preventing incompatible script fallback before falling back to {@code en}.
      */
     public static String resolveSystemLanguage() {
         if (Build.VERSION.SDK_INT >= 24) {
             try {
                 LocaleList list = LocaleList.getDefault();
-                if (list != null) {
+                if (list != null && list.size() > 0) {
+                    Locale[] arr = new Locale[list.size()];
                     for (int i = 0; i < list.size(); i++) {
-                        String hit = matchLocale(list.get(i));
-                        if (hit != null) return hit;
+                        arr[i] = list.get(i);
                     }
+                    return resolveFromLocaleList(arr);
                 }
             } catch (Throwable ignored) { }
         }
-        String hit = matchLocale(Locale.getDefault());
-        return hit != null ? hit : LANG_EN;
+        return resolveFromLocaleList(Locale.getDefault());
+    }
+
+    /**
+     * Resolves an ordered list of preferred {@link Locale} entries using strict Part 15.7 priority:
+     * exact {@code lang-script-region} &rarr; {@code lang-script} &rarr; {@code lang-region} &rarr;
+     * script-compatible parent/base language &rarr; next preferred locale &rarr; {@code en}.
+     */
+    public static String resolveFromLocaleList(Locale... locales) {
+        if (locales != null) {
+            for (Locale loc : locales) {
+                String hit = matchLocale(loc);
+                if (hit != null) return hit;
+            }
+        }
+        return LANG_EN;
     }
 
     private static String matchLocale(Locale loc) {
@@ -101,36 +113,64 @@ public final class AuroraI18n {
         String country = loc.getCountry() != null ? loc.getCountry().toLowerCase(Locale.ROOT) : "";
         String script = loc.getScript() != null ? loc.getScript().toLowerCase(Locale.ROOT) : "";
 
-        // 1. Check exact language-script-region tag first (e.g. zh-Hant-HK -> zh-HK, sr-Latn-RS -> sr-Latn).
+        // 1. Exact lang-script-region match (e.g. zh-Hant-HK -> zh-HK, sr-Latn-RS -> sr-Latn).
         if (!script.isEmpty() && !country.isEmpty()) {
-            String byAll = AuroraGlobalStrings.canonicalize(lowerLang + "-" + script + "-" + country);
-            if (byAll != null) return byAll;
+            String fullHit = AuroraGlobalStrings.canonicalizeExact(lowerLang + "-" + script + "-" + country);
+            if (fullHit != null) return fullHit;
+            // Traditional Chinese regional disambiguation (zh-Hant-HK vs zh-Hant-TW).
+            if ("zh".equals(lowerLang) && "hant".equals(script)) {
+                if ("hk".equals(country) || "mo".equals(country)) {
+                    String hk = AuroraGlobalStrings.canonicalizeExact("zh-hk");
+                    if (hk != null) return hk;
+                }
+                String tw = AuroraGlobalStrings.canonicalizeExact("zh-tw");
+                if (tw != null) return tw;
+            }
+            if ("zh".equals(lowerLang) && "hans".equals(script)) {
+                String cn = AuroraGlobalStrings.canonicalizeExact("zh-cn");
+                if (cn != null) return cn;
+            }
         }
-        // 2. Check script-qualified tag next (e.g. zh-Hant -> zh-TW, zh-Hans -> zh-CN, sr-Latn -> sr-Latn).
+
+        // 2. Exact lang-script match (e.g. sr-Latn, sr-Cyrl, uz-Cyrl, pa-Arab, ms-Arab, zh-Hans, zh-Hant).
         if (!script.isEmpty()) {
-            String byScript = AuroraGlobalStrings.canonicalize(lowerLang + "-" + script);
+            String byScript = AuroraGlobalStrings.canonicalizeExact(lowerLang + "-" + script);
             if (byScript != null) return byScript;
         }
-        // 3. Check region-qualified tag next (e.g. en-GB, en-AU, pt-PT, pt-BR, es-MX, fr-CA, zh-HK, zh-TW, ar-EG, de-CH).
+
+        // 3. Exact lang-region match (e.g. en-GB, en-AU, pt-BR, pt-PT, es-MX, es-AR, fr-CA, de-CH, zh-HK).
         if (!country.isEmpty()) {
-            String byRegion = AuroraGlobalStrings.canonicalize(lowerLang + "-" + country);
-            if (byRegion != null) return byRegion;
+            String byRegion = AuroraGlobalStrings.canonicalizeExact(lowerLang + "-" + country);
+            if (byRegion != null && isScriptCompatible(byRegion, script)) return byRegion;
         }
-        // 4. Check parent-locale chain from universal registry (e.g. es-419 -> es-MX/es).
+
+        // 4. CLDR parent-locale inheritance (respecting explicit script compatibility).
         if (!country.isEmpty()) {
             AuroraLocaleRegistry.GlobalLocaleEntry entry = AuroraLocaleRegistry.find(lowerLang + "-" + country);
             if (entry != null && entry.parentLocale != null) {
-                String parentCanon = AuroraGlobalStrings.canonicalize(entry.parentLocale);
-                if (parentCanon != null) return parentCanon;
+                String parentCanon = AuroraGlobalStrings.canonicalizeExact(entry.parentLocale);
+                if (parentCanon != null && isScriptCompatible(parentCanon, script)) return parentCanon;
             }
         }
-        // 5. Fall back to base language (handles legacy ISO aliases in->id, iw->he, tl->fil, no->nb).
-        return AuroraGlobalStrings.canonicalize(lowerLang);
+
+        // 5. Base language match ONLY when script is compatible (prevents e.g. sr-Latn -> Cyrillic or zh-Hant -> Simplified).
+        String baseExact = AuroraGlobalStrings.canonicalizeExact(lowerLang);
+        if (baseExact != null && isScriptCompatible(baseExact, script)) {
+            return baseExact;
+        }
+        return null;
+    }
+
+    private static boolean isScriptCompatible(String canonicalCode, String requestedScriptLower) {
+        if (requestedScriptLower == null || requestedScriptLower.isEmpty()) return true;
+        AuroraGlobalStrings.LocaleInfo info = AuroraGlobalStrings.findLocale(canonicalCode);
+        if (info == null || info.script == null || info.script.isEmpty()) return true;
+        return info.script.toLowerCase(Locale.ROOT).equals(requestedScriptLower);
     }
 
     /**
      * Resolves the effective Aurora UI language while preserving full binary compatibility with
-     * legacy {@code boolean vi} callers across all 14 applications.
+     * legacy {@code boolean vi} callers across all patched applications.
      */
     public static String resolveForAurora(boolean legacyViFlag) {
         if (legacyViFlag) return LANG_VI;
@@ -140,8 +180,8 @@ public final class AuroraI18n {
     /**
      * Context-aware overload that restores persisted {@link AuroraConfig#getLanguageMode(Context)}.
      * An explicit non-{@code auto} global selection in {@link AuroraConfig} takes precedence over
-     * the legacy {@code boolean vi} flag so users on a Vietnamese device can switch to Arabic,
-     * Japanese, English, or any of the 38 supported languages immediately.
+     * the legacy {@code boolean vi} flag so users on any device can switch to any of the 200+
+     * distinct supported languages immediately without affecting the host application's language.
      */
     public static String resolveForAurora(Context ctx, boolean legacyViFlag) {
         if (ctx != null) {
@@ -239,7 +279,7 @@ public final class AuroraI18n {
         } catch (Throwable ignored) { }
     }
 
-    /** Returns all 38 verified supported locale descriptors for searchable language pickers. */
+    /** Returns all verified offline-bundled locale descriptors for searchable language pickers. */
     public static AuroraGlobalStrings.LocaleInfo[] supportedLocales() {
         return AuroraGlobalStrings.supportedLocales();
     }
@@ -273,12 +313,12 @@ public final class AuroraI18n {
         return s(eff, AuroraGlobalStrings.K_LANG_FOLLOW_SYSTEM) + " (" + eff.toUpperCase(Locale.ROOT) + ")";
     }
 
-    /** Looks up a verified localized string across all 38 supported locales by key ID. */
+    /** Looks up a verified localized string across all 200+ supported locales by key ID. */
     public static String s(String lang, int keyId) {
         return AuroraGlobalStrings.get(resolveEffective(lang), keyId);
     }
 
-    /** Formats a verified localized string across all 38 supported locales safely (never throws). */
+    /** Formats a verified localized string across all 200+ supported locales safely (never throws). */
     public static String sf(String lang, int keyId, Object... args) {
         String eff = resolveEffective(lang);
         String template = AuroraGlobalStrings.get(eff, keyId);
@@ -349,7 +389,7 @@ public final class AuroraI18n {
     /**
      * Folds Vietnamese ({@code đ/Đ}), Turkish ({@code ı/İ/ş/ğ/ç/ö/ü}), Polish ({@code ł/Ł}),
      * German ({@code ß}), Nordic ({@code ø/æ}), Arabic diacritics/Alef variants, and combining marks
-     * for instant diacritic-free live search across all 38 languages and all 14 apps.
+     * for instant diacritic-free live search across all 200+ languages and all patched apps.
      */
     public static String foldForSearch(String input) {
         if (input == null || input.isEmpty()) return "";
@@ -424,169 +464,6 @@ public final class AuroraI18n {
             }
         }
         return out.toString().trim();
-    }
-
-    /**
-     * Ranks a supported locale against a user search query offline.
-     * Returns -1 for no match, or a non-negative relevance tier (lower = stronger match):
-     *   0 = Exact match on code, distinct language, native name, English name, Vietnamese name, or alias
-     *   1 = Prefix match on code, native/English/Vietnamese name, country, or alias
-     *   2 = Country, territory, region, or alias token match
-     *   3 = Substring match on native/English/Vietnamese name or code
-     *   4 = Conservative bounded fuzzy match (edit distance <= 1 for len 4..6, <= 2 for len >= 7)
-     */
-    public static int rankLocaleSearch(String rawQuery, AuroraGlobalStrings.LocaleInfo info) {
-        if (info == null) return -1;
-        String q = foldForSearch(rawQuery);
-        if (q.isEmpty()) return 0;
-
-        String code = foldForSearch(info.code);
-        String dist = foldForSearch(info.distinctLanguage);
-        String nat = foldForSearch(info.nativeName);
-        String eng = foldForSearch(info.englishName);
-        String vi = foldForSearch(info.vietnameseName);
-        String reg = foldForSearch(info.region);
-        String countries = foldForSearch(info.countries);
-        String aliases = foldForSearch(info.searchAliases);
-
-        // Tier 0: exact match
-        if (q.equals(code) || q.equals(dist) || q.equals(nat) || q.equals(eng) || q.equals(vi)) {
-            return 0;
-        }
-        if (tokenExactMatch(aliases, q) || tokenExactMatch(countries, q)) {
-            return 0;
-        }
-
-        // Tier 1: prefix match
-        if (code.startsWith(q) || nat.startsWith(q) || eng.startsWith(q) || vi.startsWith(q)
-                || tokenPrefixMatch(aliases, q) || tokenPrefixMatch(countries, q) || wordPrefixMatch(eng, q)
-                || wordPrefixMatch(vi, q) || wordPrefixMatch(nat, q)) {
-            return 1;
-        }
-
-        // Tier 2: country / region / alias substring match
-        if (countries.contains(q) || reg.contains(q) || aliases.contains(q)) {
-            return 2;
-        }
-
-        // Tier 3: general substring match
-        if (nat.contains(q) || eng.contains(q) || vi.contains(q) || code.contains(q)) {
-            return 3;
-        }
-
-        // Tier 4: conservative typo tolerance (only for queries >= 4 chars to never merge short codes)
-        int qLen = q.length();
-        if (qLen >= 4) {
-            int maxDist = qLen >= 7 ? 2 : 1;
-            if (fuzzyMatchAnyWord(eng, q, maxDist)
-                    || fuzzyMatchAnyWord(nat, q, maxDist)
-                    || fuzzyMatchAnyWord(vi, q, maxDist)
-                    || fuzzyMatchAnyWord(countries, q, maxDist)
-                    || fuzzyMatchAnyWord(aliases, q, maxDist)) {
-                return 4;
-            }
-        }
-        return -1;
-    }
-
-    /** Offline ranked search across all verified bundled locales (100% pure-JVM testable). */
-    public static List<AuroraGlobalStrings.LocaleInfo> searchSupportedLocales(String rawQuery) {
-        AuroraGlobalStrings.LocaleInfo[] all = supportedLocales();
-        String q = foldForSearch(rawQuery);
-        if (q.isEmpty()) {
-            ArrayList<AuroraGlobalStrings.LocaleInfo> copy = new ArrayList<>(all.length);
-            Collections.addAll(copy, all);
-            return copy;
-        }
-        ArrayList<Object[]> scored = new ArrayList<>();
-        for (int i = 0; i < all.length; i++) {
-            int rank = rankLocaleSearch(q, all[i]);
-            if (rank >= 0) {
-                scored.add(new Object[] { rank, i, all[i] });
-            }
-        }
-        Collections.sort(scored, new Comparator<Object[]>() {
-            @Override
-            public int compare(Object[] a, Object[] b) {
-                int r = Integer.compare((Integer) a[0], (Integer) b[0]);
-                if (r != 0) return r;
-                // Prefer distinct languages over regional variants at equal rank unless code matched
-                AuroraGlobalStrings.LocaleInfo la = (AuroraGlobalStrings.LocaleInfo) a[2];
-                AuroraGlobalStrings.LocaleInfo lb = (AuroraGlobalStrings.LocaleInfo) b[2];
-                if (la.isVariant != lb.isVariant && (Integer) a[0] > 0) {
-                    return la.isVariant ? 1 : -1;
-                }
-                return Integer.compare((Integer) a[1], (Integer) b[1]);
-            }
-        });
-        ArrayList<AuroraGlobalStrings.LocaleInfo> out = new ArrayList<>(scored.size());
-        for (Object[] row : scored) {
-            out.add((AuroraGlobalStrings.LocaleInfo) row[2]);
-        }
-        return out;
-    }
-
-    private static boolean tokenExactMatch(String csv, String q) {
-        if (csv == null || csv.isEmpty()) return false;
-        String[] parts = csv.split(",");
-        for (String p : parts) {
-            if (q.equals(p.trim())) return true;
-        }
-        return false;
-    }
-
-    private static boolean tokenPrefixMatch(String csv, String q) {
-        if (csv == null || csv.isEmpty()) return false;
-        String[] parts = csv.split(",");
-        for (String p : parts) {
-            if (p.trim().startsWith(q)) return true;
-        }
-        return false;
-    }
-
-    private static boolean wordPrefixMatch(String text, String q) {
-        if (text == null || text.isEmpty()) return false;
-        String[] words = text.split("[\\s(),/\\-]+");
-        for (String w : words) {
-            if (w.startsWith(q)) return true;
-        }
-        return false;
-    }
-
-    private static boolean fuzzyMatchAnyWord(String text, String q, int maxDist) {
-        if (text == null || text.isEmpty()) return false;
-        String[] words = text.split("[\\s(),/\\-]+");
-        for (String w : words) {
-            if (w.length() < 4) continue;
-            if (Math.abs(w.length() - q.length()) > maxDist) continue;
-            if (boundedLevenshtein(w, q, maxDist) <= maxDist) return true;
-        }
-        return false;
-    }
-
-    private static int boundedLevenshtein(String a, String b, int maxDist) {
-        int n = a.length();
-        int m = b.length();
-        if (Math.abs(n - m) > maxDist) return maxDist + 1;
-        int[] prev = new int[m + 1];
-        int[] cur = new int[m + 1];
-        for (int j = 0; j <= m; j++) prev[j] = j;
-        for (int i = 1; i <= n; i++) {
-            cur[0] = i;
-            int rowMin = cur[0];
-            char ca = a.charAt(i - 1);
-            for (int j = 1; j <= m; j++) {
-                int cost = (ca == b.charAt(j - 1)) ? 0 : 1;
-                int v = Math.min(Math.min(prev[j] + 1, cur[j - 1] + 1), prev[j - 1] + cost);
-                cur[j] = v;
-                if (v < rowMin) rowMin = v;
-            }
-            if (rowMin > maxDist) return maxDist + 1;
-            int[] tmp = prev;
-            prev = cur;
-            cur = tmp;
-        }
-        return prev[m];
     }
 
     /** Resets volatile active language state for pure-JVM unit tests. */

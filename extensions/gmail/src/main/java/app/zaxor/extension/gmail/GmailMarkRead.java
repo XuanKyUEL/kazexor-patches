@@ -42,7 +42,7 @@ public final class GmailMarkRead {
     }
 
     public static void add(Context context, int id, Notification notification, int icon, int label) {
-        if (!GmailHooks.isMarkReadActive()) return;
+        if (!GmailSettings.isActive(GmailPatchFeature.MARK_AS_READ_NOTIFICATION)) return;
         try {
             Object[] conversation;
             synchronized (CONVERSATIONS) {

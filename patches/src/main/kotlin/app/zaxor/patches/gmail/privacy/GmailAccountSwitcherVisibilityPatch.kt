@@ -25,15 +25,10 @@ import com.android.tools.smali.dexlib2.immutable.ImmutableMethodImplementation
 
 private const val ACCOUNT_MENU_MANAGER_PREFIX = "AccountMenuManager{applicationContext="
 
-/**
- * Discovers OneGoogle's AccountMenuManager -> AccountsModelWrapper -> AccountsModelImpl structurally
- * (zero hardcoded R8 names) and wraps its getAccounts() method with GmailAccountVisibility.filterSwitcherAccounts.
- * Never alters AccountManager, mail sync, notifications, or Android accounts.
- */
 @Suppress("unused")
 val gmailAccountSwitcherVisibilityPatch = bytecodePatch(
     name = "Account switcher visibility",
-    description = "Hide or show individual accounts in Gmail's account switcher via Aurora X0R Settings without removing accounts or stopping mail sync (GPL-3.0 credit: Mlkem/Morphe).",
+    description = "Hide or show individual accounts in Gmail's account switcher via Gmail X0R Settings without removing accounts or stopping mail sync (GPL-3.0 credit: Mlkem/Morphe).",
     default = true,
 ) {
     compatibleWith(COMPATIBILITY_GMAIL)
@@ -44,40 +39,42 @@ val gmailAccountSwitcherVisibilityPatch = bytecodePatch(
     execute {
         markGmailFeatureApplied(GmailFeatureId.ACCOUNT_SWITCHER_VISIBILITY)
 
-        // 1. Find AutoValue AccountMenuManager by its toString() prefix
         val managerClass = gmailMethodsUsing(setOf(ACCOUNT_MENU_MANAGER_PREFIX))
             .gmailSingle(ACCOUNT_MENU_MANAGER_PREFIX, "OneGoogle AccountMenuManager")
             .classDef
         val managerCtor = managerClass.methods.firstOrNull {
             it.name == "<init>" && it.parameterTypes.size >= 4 &&
                 it.parameterTypes[0].toString() == "Landroid/content/Context;"
-        } ?: throw PatchException("Gmail Account visibility: AccountMenuManager constructor shape changed")
+        } ?: throw PatchException("Gmail Account visibility: AccountMenuManager constructor changed shape")
 
-        // Parameter 1 = AccountsModelWrapper, Parameter 2 = AccountConverter
         val wrapperType = managerCtor.parameterTypes[1].toString()
         val converterType = managerCtor.parameterTypes[2].toString()
         val wrapperClass = classDefByOrNull(wrapperType)
-            ?: throw PatchException("Gmail Account visibility: AccountsModelWrapper class $wrapperType not found")
+            ?: throw PatchException("Gmail Account visibility: AccountsModelWrapper $wrapperType not found")
 
-        // 2. AccountsModelWrapper delegates to a single AccountsModelImpl field
         val implField = wrapperClass.fields.singleOrNull { !AccessFlags.STATIC.isSet(it.accessFlags) }
             ?: throw PatchException("Gmail Account visibility: AccountsModelWrapper delegate field changed")
         val implType = implField.type
         val implClass = mutableClassDefBy(implType)
 
-        // 3. Locate AccountsModelImpl's converter field, selected-account getter ()Object, and getAccounts() list getter
         val converterField = implClass.fields.firstOrNull {
             !AccessFlags.STATIC.isSet(it.accessFlags) && it.type == converterType
-        } ?: throw PatchException("Gmail Account visibility: AccountsModelImpl ($implType) lacks converter field")
+        } ?: throw PatchException("Gmail Account visibility: AccountsModelImpl lacks converter $converterType")
 
         val selectedGetter = implClass.methods.firstOrNull {
-            !AccessFlags.STATIC.isSet(it.accessFlags) && it.parameterTypes.isEmpty() &&
+            !AccessFlags.STATIC.isSet(it.accessFlags) &&
+                it.implementation != null &&
+                it.parameterTypes.isEmpty() &&
                 it.returnType == "Ljava/lang/Object;"
-        } ?: throw PatchException("Gmail Account visibility: AccountsModelImpl ($implType) lacks selected-account getter")
+        } ?: throw PatchException("Gmail Account visibility: AccountsModelImpl lacks ()Object selected-account getter")
 
         data class ListTarget(val method: MutableMethod, val listType: String, val copyOfName: String)
         val listCandidates = implClass.methods.mapNotNull { m ->
-            if (AccessFlags.STATIC.isSet(m.accessFlags) || m.parameterTypes.isNotEmpty() || m.name == "<init>") return@mapNotNull null
+            if (AccessFlags.STATIC.isSet(m.accessFlags) ||
+                m.implementation == null ||
+                m.parameterTypes.isNotEmpty() ||
+                m.name == "<init>"
+            ) return@mapNotNull null
             val ret = m.returnType
             if (!ret.startsWith("L") || ret == "Ljava/lang/Object;" || ret == "Ljava/lang/String;") return@mapNotNull null
             val retCls = classDefByOrNull(ret) ?: return@mapNotNull null
@@ -89,10 +86,12 @@ val gmailAccountSwitcherVisibilityPatch = bytecodePatch(
             ListTarget(m, ret, copyOf.name)
         }
         val target = listCandidates.singleOrNull()
-            ?: throw PatchException("Gmail Account visibility: expected 1 ImmutableList getAccounts() in $implType, found ${listCandidates.size}")
+            ?: throw PatchException("Gmail Account visibility: expected 1 ImmutableList getter, found ${listCandidates.size}")
 
         val originalName = target.method.name
         val originalMethod = target.method
+        val allInvokeOp = if (AccessFlags.PRIVATE.isSet(originalMethod.accessFlags)) "invoke-direct" else "invoke-virtual"
+        val selectedInvokeOp = if (AccessFlags.PRIVATE.isSet(selectedGetter.accessFlags)) "invoke-direct" else "invoke-virtual"
         val wrapperMethod = MutableMethod(
             ImmutableMethod(
                 originalMethod.definingClass,
@@ -108,9 +107,9 @@ val gmailAccountSwitcherVisibilityPatch = bytecodePatch(
             addInstructions(
                 0,
                 """
-                    invoke-virtual { p0 }, $implType->zaxorAllAccounts()${target.listType}
+                    $allInvokeOp { p0 }, $implType->zaxorAllAccounts()${target.listType}
                     move-result-object v0
-                    invoke-virtual { p0 }, $implType->${selectedGetter.name}()Ljava/lang/Object;
+                    $selectedInvokeOp { p0 }, $implType->${selectedGetter.name}()Ljava/lang/Object;
                     move-result-object v1
                     iget-object v2, p0, $implType->${converterField.name}:$converterType
                     invoke-static { v0, v1, v2 }, $ACCOUNT_VIS_CLASS->filterSwitcherAccounts(Ljava/util/List;Ljava/lang/Object;Ljava/lang/Object;)Ljava/util/List;

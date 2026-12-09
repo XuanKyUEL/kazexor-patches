@@ -9,7 +9,6 @@ import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
 import app.morphe.patcher.extensions.InstructionExtensions.replaceInstruction
 import app.morphe.patcher.patch.BytecodePatch
-import app.morphe.patcher.patch.Option
 import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.patch.ResourcePatch
 import app.morphe.patcher.patch.booleanOption
@@ -297,7 +296,7 @@ val gmailHideUpsellsPatch = bytecodePatch(
                 ?: throw PatchException("Gmail Hide upsells: expected one storage banner bind, found ${binds.size}")
             val state = bind.parameterTypes[0].toString()
             val instructions = bind.implementation!!.instructions.toList()
-            val parameter = bind.implementation!!.registerCount - 2
+            val parameter = bind.gmailLocalRegisterCount() + 1
             val read = instructions.indexOfFirst { insn ->
                 insn.opcode == Opcode.IGET_OBJECT && (insn as TwoRegisterInstruction).registerB == parameter &&
                     ((insn as ReferenceInstruction).reference as FieldReference).definingClass == state
@@ -305,7 +304,24 @@ val gmailHideUpsellsPatch = bytecodePatch(
             if (read < 0) throw PatchException("Gmail Hide upsells: storage banner bind no longer reads state first")
             val register = (instructions[read] as TwoRegisterInstruction).registerA
             if (register > 15) throw PatchException("Gmail Hide upsells: storage banner register v$register out of range")
-            bind.addInstruction(read + 1, "const/4 v$register, 0x0")
+            val nextInsn = instructions.getOrNull(read + 1)
+            val freeLocal = if (bind.gmailLocalRegisterCount() >= 1) {
+                (0 until bind.gmailLocalRegisterCount()).firstOrNull { it != register && it <= 15 }
+            } else null
+            if (nextInsn != null && freeLocal != null) {
+                bind.addInstructionsWithLabels(
+                    read + 1,
+                    """
+                        invoke-static {}, $HOOKS_CLASS->isHideUpsellsActive()Z
+                        move-result v$freeLocal
+                        if-eqz v$freeLocal, :zaxor_keep_storage_banner
+                        const/4 v$register, 0x0
+                    """.trimIndent(),
+                    ExternalLabel("zaxor_keep_storage_banner", nextInsn),
+                )
+            } else {
+                bind.addInstruction(read + 1, "const/4 v$register, 0x0")
+            }
         }
 
         // 2. Account menu storage card
@@ -456,7 +472,7 @@ private val gmailBlackThemeResourcePatch: ResourcePatch = resourcePatch {
 
         var sheets = 0
         for (path in BLACK_CSS_FILES) {
-            val file = this[path]
+            val file = get(path)
             if (!file.exists()) throw PatchException("Gmail Black theme: $path not found")
             val css = file.readText()
             val start = css.indexOf(DARK_CSS_BLOCK)
@@ -567,13 +583,11 @@ private fun isCanvasDrawCircle(insn: Instruction): Boolean {
         ref.parameterTypes.map(CharSequence::toString) == listOf("F", "F", "F", "Landroid/graphics/Paint;")
 }
 
-private var squareAvatarsOption: Option<Boolean>? = null
-
 private val gmailSquareAvatarsBytecodePatch: BytecodePatch = bytecodePatch {
     extendWith(EXTENSION_MPE)
 
     execute {
-        if (squareAvatarsOption?.value != true) return@execute
+        if (gmailExtraCompactListPatch.options["squareAvatars"]?.value != true) return@execute
         markGmailFeatureApplied(GmailFeatureId.SQUARE_AVATARS)
         val candidates = mutableListOf<String>()
         classDefForEach { c ->
@@ -623,7 +637,7 @@ val gmailExtraCompactListPatch: BytecodePatch = bytecodePatch(
     category(CATEGORY_UI)
     dependsOn(gmailSettingsMenuPatch, gmailCompactRowResourcePatch, gmailSquareAvatarsBytecodePatch)
 
-    squareAvatarsOption = booleanOption(
+    booleanOption(
         key = "squareAvatars",
         default = false,
         title = "Square sender pictures",
@@ -714,11 +728,13 @@ val gmailMarkAsReadNotificationPatch = bytecodePatch(
         val handler = gmailClassesLogging(NOTIFICATIONS_HANDLER).singleOrNull()
             ?: throw PatchException("Gmail Mark as read: handler $NOTIFICATIONS_HANDLER not found")
         val post = mutableClassDefBy(handler.type).methods.singleOrNull {
-            it.returnType == "V" &&
+            AccessFlags.STATIC.isSet(it.accessFlags) &&
+                it.implementation != null &&
+                it.returnType == "V" &&
                 it.parameterTypes.map(CharSequence::toString) == listOf("Landroid/content/Context;", "I", "Landroid/app/Notification;")
-        } ?: throw PatchException("Gmail Mark as read: notification post(Context, int, Notification) not found")
-        if (post.implementation!!.registerCount !in 5..16) {
-            throw PatchException("Gmail Mark as read: notification post registerCount changed")
+        } ?: throw PatchException("Gmail Mark as read: static notification post(Context, int, Notification) not found")
+        if (post.gmailLocalRegisterCount() < 2 || post.implementation!!.registerCount > 16) {
+            throw PatchException("Gmail Mark as read: notification post register shape changed")
         }
         val icon = resourceId(ResourceType.DRAWABLE, "ic_mark_read_wht_24dp").toInt()
         val label = resourceId(ResourceType.STRING, "bt_action_mark_as_read").toInt()
@@ -744,11 +760,9 @@ private fun escapeAndroidStringResource(name: String): String {
     return if (escaped.startsWith("@") || escaped.startsWith("?")) "\\$escaped" else escaped
 }
 
-private var changeAppNameOption: Option<String>? = null
-
 private val gmailChangeAppNameResourcePatch: ResourcePatch = resourcePatch {
     execute {
-        val chosen = changeAppNameOption?.value?.trim()
+        val chosen = (gmailChangeAppNamePatch.options["appName"]?.value as? String)?.trim()
             .takeUnless { it.isNullOrEmpty() } ?: "Mail"
         var relabeled = 0
         document("AndroidManifest.xml").use { manifest ->
@@ -785,7 +799,7 @@ val gmailChangeAppNamePatch: BytecodePatch = bytecodePatch(
     category(CATEGORY_SYSTEM)
     dependsOn(gmailSettingsMenuPatch, gmailChangeAppNameResourcePatch)
 
-    changeAppNameOption = stringOption(
+    stringOption(
         key = "appName",
         default = "Mail",
         title = "App name",

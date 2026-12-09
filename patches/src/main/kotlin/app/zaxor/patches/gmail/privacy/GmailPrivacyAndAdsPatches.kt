@@ -169,9 +169,11 @@ private val gmailTelemetryManifestPatch = resourcePatch(
         var assets = 0
         for (pkg in PHENOTYPE_PACKAGES) {
             val path = "assets/phenotype/${pkg.replace('.', '_')}_package_metadata.binarypb"
-            if (!this[path].exists()) continue
-            delete(path)
-            assets++
+            val f = get(path)
+            if (!f.exists()) continue
+            if (f.delete()) {
+                assets++
+            }
         }
 
         if (keys < 3 * PHENOTYPE_PACKAGES.size - 1 || assets < PHENOTYPE_PACKAGES.size ||

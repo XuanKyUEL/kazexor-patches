@@ -1,8 +1,13 @@
 // extensions/gmail/src/main/java/app/zaxor/extension/gmail/GmailLinks.java
 // Portions derived from bearinmindcat/morphe-patches (GPL-3.0): org.ungoogled.gmail.Links
-// Upgraded for Gmail X0R with live Settings toggle, expanded tracker parameters & link preview extraction.
+// Upgraded for Gmail X0R with live Settings toggle, expanded tracker parameters & external browser routing.
 
 package app.zaxor.extension.gmail;
+
+import android.content.Context;
+import android.content.Intent;
+import android.net.Uri;
+import android.webkit.WebView;
 
 import java.util.Locale;
 
@@ -26,9 +31,14 @@ public final class GmailLinks {
      * preserving suspicious-link phishing warnings ({@code safeRedirectReason=}).
      */
     public static String clean(String url) {
-        if (url == null || !GmailHooks.isStripLinkTrackersActive()) {
+        if (url == null || !GmailSettings.isActive(GmailPatchFeature.STRIP_LINK_TRACKERS)) {
             return url;
         }
+        return cleanUnconditional(url);
+    }
+
+    /** Pure-JVM testable cleaner without Settings dependency. */
+    public static String cleanAlways(String url) {
         return cleanUnconditional(url);
     }
 
@@ -43,7 +53,7 @@ public final class GmailLinks {
         }
     }
 
-    /** Returns true when a gmail-link carries Google's suspicious-link/phishing warning reason. */
+    /** Returns true when a gmail-link:// URL carries Gmail's phishing/suspicious-link warning flag. */
     public static boolean hasPhishingWarning(String url) {
         if (url == null || !url.startsWith(GMAIL_LINK)) return false;
         int q = url.indexOf('?');
@@ -56,9 +66,87 @@ public final class GmailLinks {
         return false;
     }
 
-    /** Extracts a cleaned http(s) preview destination URL, returning null if phishing warning is present. */
+    /** Extracts and cleans the destination http(s) URL for the External Link Safety Guard preview. */
     public static String extractCleanPreviewUrl(String url) {
         return extractSafeExternalTarget(url);
+    }
+
+    /**
+     * When External Link Safety Guard is active and a link has no phishing warning, opens clean http(s) URLs
+     * via the user's system browser handler if explicitly requested.
+     */
+    public static boolean maybeOpenExternalBrowser(WebView webView, String url) {
+        if (webView == null || url == null || !GmailSettings.isActive(GmailPatchFeature.EXTERNAL_LINK_GUARD)) {
+            return false;
+        }
+        try {
+            String target = extractSafeExternalTarget(url);
+            if (target == null) return false;
+            Context ctx = webView.getContext();
+            if (ctx == null) return false;
+            Intent intent = new Intent(Intent.ACTION_VIEW, Uri.parse(target));
+            intent.addCategory(Intent.CATEGORY_BROWSABLE);
+            intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+            ctx.startActivity(intent);
+            return true;
+        } catch (Throwable t) {
+            GmailLogger.warn("GmailLinks", "External browser launch fell back to Gmail", t);
+            return false;
+        }
+    }
+
+    /**
+     * Strictly validates an external http(s) URL against WHATWG backslash/userinfo authority
+     * confusion (e.g. {@code https://evil.com\@accounts.google.com/}) and formats Punycode
+     * indicators for non-ASCII IDN hosts. Returns {@code null} on any malformed or ambiguous URL.
+     */
+    public static String extractVerifiedDisplayHost(String url) {
+        if (!isHttpUrl(url)) return null;
+        int schemeEnd = url.indexOf("://");
+        if (schemeEnd < 0) return null;
+        int authStart = schemeEnd + 3;
+        int authEnd = url.length();
+        for (int i = authStart; i < url.length(); i++) {
+            char c = url.charAt(i);
+            if (c == '/' || c == '?' || c == '#') {
+                authEnd = i;
+                break;
+            }
+            // Reject control chars, whitespace, backslashes (\), or userinfo (@) in raw authority
+            if (c <= 0x20 || c == '\\' || c == '@') {
+                return null;
+            }
+        }
+        if (authEnd <= authStart) return null;
+        java.net.URI strictUri;
+        try {
+            strictUri = new java.net.URI(url);
+        } catch (Throwable ignored) {
+            return null;
+        }
+        if (strictUri.getRawUserInfo() != null) return null;
+        String strictHost = strictUri.getHost();
+        if (strictHost == null || strictHost.isEmpty()) return null;
+        String lowerScheme = strictUri.getScheme() == null ? "" : strictUri.getScheme().toLowerCase(Locale.ROOT);
+        if (!"http".equals(lowerScheme) && !"https".equals(lowerScheme)) return null;
+        try {
+            String androidHost = Uri.parse(url).getHost();
+            if (androidHost != null && !strictHost.equalsIgnoreCase(androidHost)) {
+                return null;
+            }
+        } catch (Throwable ignored) {
+            // Pure JVM unit tests without Robolectric Android Uri stub
+        }
+        try {
+            String asciiHost = java.net.IDN.toASCII(strictHost);
+            String unicodeHost = java.net.IDN.toUnicode(asciiHost);
+            if (!asciiHost.equalsIgnoreCase(unicodeHost) || asciiHost.toLowerCase(Locale.ROOT).contains("xn--")) {
+                return unicodeHost + " (Punycode: " + asciiHost + ")";
+            }
+            return asciiHost;
+        } catch (Throwable ignored) {
+            return strictHost;
+        }
     }
 
     static String extractSafeExternalTarget(String url) {
@@ -79,10 +167,10 @@ public final class GmailLinks {
             }
             if (inner == null) return null;
             String cleaned = cleanWeb(inner);
-            return isHttpUrl(cleaned) ? cleaned : null;
+            return extractVerifiedDisplayHost(cleaned) != null ? cleaned : null;
         }
         String cleaned = cleanWeb(url);
-        return isHttpUrl(cleaned) ? cleaned : null;
+        return extractVerifiedDisplayHost(cleaned) != null ? cleaned : null;
     }
 
     private static boolean isHttpUrl(String s) {
@@ -95,7 +183,13 @@ public final class GmailLinks {
         int at = url.indexOf('?');
         if (at < 0) return url;
         String[] pairs = url.substring(at + 1).split("&");
-        boolean warning = hasPhishingWarning(url);
+        boolean warning = false;
+        for (String pair : pairs) {
+            if (pair.startsWith("safeRedirectReason=")) {
+                warning = true;
+                break;
+            }
+        }
         StringBuilder out = new StringBuilder(url.substring(0, at + 1));
         boolean first = true;
         for (String pair : pairs) {

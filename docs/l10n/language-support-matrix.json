@@ -1,12 +1,12 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-09T10:20:50Z",
+  "generatedAt": "2026-12-09T10:18:08Z",
   "applications": [
     {
       "app": "alightmotion",
       "sharedUiIntegrated": true,
-      "verifiedLocales": 224,
-      "inheritedRegionalLocales": 289,
+      "verifiedLocales": 248,
+      "inheritedRegionalLocales": 279,
       "discoveredRegistryLanguages": 8278,
       "languageDiscoveryCoverage": 1.0,
       "localeAccountability": 1.0
@@ -14,8 +14,8 @@
     {
       "app": "brave",
       "sharedUiIntegrated": true,
-      "verifiedLocales": 224,
-      "inheritedRegionalLocales": 289,
+      "verifiedLocales": 248,
+      "inheritedRegionalLocales": 279,
       "discoveredRegistryLanguages": 8278,
       "languageDiscoveryCoverage": 1.0,
       "localeAccountability": 1.0
@@ -23,8 +23,8 @@
     {
       "app": "camscanner",
       "sharedUiIntegrated": true,
-      "verifiedLocales": 224,
-      "inheritedRegionalLocales": 289,
+      "verifiedLocales": 248,
+      "inheritedRegionalLocales": 279,
       "discoveredRegistryLanguages": 8278,
       "languageDiscoveryCoverage": 1.0,
       "localeAccountability": 1.0
@@ -32,8 +32,8 @@
     {
       "app": "candycrushsaga",
       "sharedUiIntegrated": true,
-      "verifiedLocales": 224,
-      "inheritedRegionalLocales": 289,
+      "verifiedLocales": 248,
+      "inheritedRegionalLocales": 279,
       "discoveredRegistryLanguages": 8278,
       "languageDiscoveryCoverage": 1.0,
       "localeAccountability": 1.0
@@ -41,8 +41,8 @@
     {
       "app": "capcut",
       "sharedUiIntegrated": true,
-      "verifiedLocales": 224,
-      "inheritedRegionalLocales": 289,
+      "verifiedLocales": 248,
+      "inheritedRegionalLocales": 279,
       "discoveredRegistryLanguages": 8278,
       "languageDiscoveryCoverage": 1.0,
       "localeAccountability": 1.0
@@ -50,8 +50,8 @@
     {
       "app": "chess",
       "sharedUiIntegrated": true,
-      "verifiedLocales": 224,
-      "inheritedRegionalLocales": 289,
+      "verifiedLocales": 248,
+      "inheritedRegionalLocales": 279,
       "discoveredRegistryLanguages": 8278,
       "languageDiscoveryCoverage": 1.0,
       "localeAccountability": 1.0
@@ -59,8 +59,8 @@
     {
       "app": "cloudflare1111",
       "sharedUiIntegrated": true,
-      "verifiedLocales": 224,
-      "inheritedRegionalLocales": 289,
+      "verifiedLocales": 248,
+      "inheritedRegionalLocales": 279,
       "discoveredRegistryLanguages": 8278,
       "languageDiscoveryCoverage": 1.0,
       "localeAccountability": 1.0
@@ -68,8 +68,8 @@
     {
       "app": "deezer",
       "sharedUiIntegrated": true,
-      "verifiedLocales": 224,
-      "inheritedRegionalLocales": 289,
+      "verifiedLocales": 248,
+      "inheritedRegionalLocales": 279,
       "discoveredRegistryLanguages": 8278,
       "languageDiscoveryCoverage": 1.0,
       "localeAccountability": 1.0
@@ -77,8 +77,8 @@
     {
       "app": "discord",
       "sharedUiIntegrated": true,
-      "verifiedLocales": 224,
-      "inheritedRegionalLocales": 289,
+      "verifiedLocales": 248,
+      "inheritedRegionalLocales": 279,
       "discoveredRegistryLanguages": 8278,
       "languageDiscoveryCoverage": 1.0,
       "localeAccountability": 1.0
@@ -86,8 +86,8 @@
     {
       "app": "duolingo",
       "sharedUiIntegrated": true,
-      "verifiedLocales": 224,
-      "inheritedRegionalLocales": 289,
+      "verifiedLocales": 248,
+      "inheritedRegionalLocales": 279,
       "discoveredRegistryLanguages": 8278,
       "languageDiscoveryCoverage": 1.0,
       "localeAccountability": 1.0
@@ -95,8 +95,8 @@
     {
       "app": "facebook",
       "sharedUiIntegrated": true,
-      "verifiedLocales": 224,
-      "inheritedRegionalLocales": 289,
+      "verifiedLocales": 248,
+      "inheritedRegionalLocales": 279,
       "discoveredRegistryLanguages": 8278,
       "languageDiscoveryCoverage": 1.0,
       "localeAccountability": 1.0
@@ -104,8 +104,8 @@
     {
       "app": "facebooklite",
       "sharedUiIntegrated": true,
-      "verifiedLocales": 224,
-      "inheritedRegionalLocales": 289,
+      "verifiedLocales": 248,
+      "inheritedRegionalLocales": 279,
       "discoveredRegistryLanguages": 8278,
       "languageDiscoveryCoverage": 1.0,
       "localeAccountability": 1.0
@@ -113,8 +113,8 @@
     {
       "app": "gboard",
       "sharedUiIntegrated": true,
-      "verifiedLocales": 224,
-      "inheritedRegionalLocales": 289,
+      "verifiedLocales": 248,
+      "inheritedRegionalLocales": 279,
       "discoveredRegistryLanguages": 8278,
       "languageDiscoveryCoverage": 1.0,
       "localeAccountability": 1.0
@@ -122,8 +122,8 @@
     {
       "app": "gmail",
       "sharedUiIntegrated": true,
-      "verifiedLocales": 224,
-      "inheritedRegionalLocales": 289,
+      "verifiedLocales": 248,
+      "inheritedRegionalLocales": 279,
       "discoveredRegistryLanguages": 8278,
       "languageDiscoveryCoverage": 1.0,
       "localeAccountability": 1.0
@@ -131,8 +131,8 @@
     {
       "app": "inshot",
       "sharedUiIntegrated": true,
-      "verifiedLocales": 224,
-      "inheritedRegionalLocales": 289,
+      "verifiedLocales": 248,
+      "inheritedRegionalLocales": 279,
       "discoveredRegistryLanguages": 8278,
       "languageDiscoveryCoverage": 1.0,
       "localeAccountability": 1.0
@@ -140,8 +140,8 @@
     {
       "app": "instagram",
       "sharedUiIntegrated": true,
-      "verifiedLocales": 224,
-      "inheritedRegionalLocales": 289,
+      "verifiedLocales": 248,
+      "inheritedRegionalLocales": 279,
       "discoveredRegistryLanguages": 8278,
       "languageDiscoveryCoverage": 1.0,
       "localeAccountability": 1.0
@@ -149,8 +149,8 @@
     {
       "app": "kinemaster",
       "sharedUiIntegrated": true,
-      "verifiedLocales": 224,
-      "inheritedRegionalLocales": 289,
+      "verifiedLocales": 248,
+      "inheritedRegionalLocales": 279,
       "discoveredRegistryLanguages": 8278,
       "languageDiscoveryCoverage": 1.0,
       "localeAccountability": 1.0
@@ -158,8 +158,8 @@
     {
       "app": "lightroom",
       "sharedUiIntegrated": true,
-      "verifiedLocales": 224,
-      "inheritedRegionalLocales": 289,
+      "verifiedLocales": 248,
+      "inheritedRegionalLocales": 279,
       "discoveredRegistryLanguages": 8278,
       "languageDiscoveryCoverage": 1.0,
       "localeAccountability": 1.0
@@ -167,8 +167,8 @@
     {
       "app": "line",
       "sharedUiIntegrated": true,
-      "verifiedLocales": 224,
-      "inheritedRegionalLocales": 289,
+      "verifiedLocales": 248,
+      "inheritedRegionalLocales": 279,
       "discoveredRegistryLanguages": 8278,
       "languageDiscoveryCoverage": 1.0,
       "localeAccountability": 1.0
@@ -176,8 +176,8 @@
     {
       "app": "locket",
       "sharedUiIntegrated": true,
-      "verifiedLocales": 224,
-      "inheritedRegionalLocales": 289,
+      "verifiedLocales": 248,
+      "inheritedRegionalLocales": 279,
       "discoveredRegistryLanguages": 8278,
       "languageDiscoveryCoverage": 1.0,
       "localeAccountability": 1.0
@@ -185,8 +185,8 @@
     {
       "app": "maps",
       "sharedUiIntegrated": true,
-      "verifiedLocales": 224,
-      "inheritedRegionalLocales": 289,
+      "verifiedLocales": 248,
+      "inheritedRegionalLocales": 279,
       "discoveredRegistryLanguages": 8278,
       "languageDiscoveryCoverage": 1.0,
       "localeAccountability": 1.0
@@ -194,8 +194,8 @@
     {
       "app": "messenger",
       "sharedUiIntegrated": true,
-      "verifiedLocales": 224,
-      "inheritedRegionalLocales": 289,
+      "verifiedLocales": 248,
+      "inheritedRegionalLocales": 279,
       "discoveredRegistryLanguages": 8278,
       "languageDiscoveryCoverage": 1.0,
       "localeAccountability": 1.0
@@ -203,8 +203,8 @@
     {
       "app": "netflix",
       "sharedUiIntegrated": true,
-      "verifiedLocales": 224,
-      "inheritedRegionalLocales": 289,
+      "verifiedLocales": 248,
+      "inheritedRegionalLocales": 279,
       "discoveredRegistryLanguages": 8278,
       "languageDiscoveryCoverage": 1.0,
       "localeAccountability": 1.0
@@ -212,8 +212,8 @@
     {
       "app": "netflixtv",
       "sharedUiIntegrated": true,
-      "verifiedLocales": 224,
-      "inheritedRegionalLocales": 289,
+      "verifiedLocales": 248,
+      "inheritedRegionalLocales": 279,
       "discoveredRegistryLanguages": 8278,
       "languageDiscoveryCoverage": 1.0,
       "localeAccountability": 1.0
@@ -221,8 +221,8 @@
     {
       "app": "photos",
       "sharedUiIntegrated": true,
-      "verifiedLocales": 224,
-      "inheritedRegionalLocales": 289,
+      "verifiedLocales": 248,
+      "inheritedRegionalLocales": 279,
       "discoveredRegistryLanguages": 8278,
       "languageDiscoveryCoverage": 1.0,
       "localeAccountability": 1.0
@@ -230,8 +230,8 @@
     {
       "app": "picsart",
       "sharedUiIntegrated": true,
-      "verifiedLocales": 224,
-      "inheritedRegionalLocales": 289,
+      "verifiedLocales": 248,
+      "inheritedRegionalLocales": 279,
       "discoveredRegistryLanguages": 8278,
       "languageDiscoveryCoverage": 1.0,
       "localeAccountability": 1.0
@@ -239,8 +239,8 @@
     {
       "app": "pinterest",
       "sharedUiIntegrated": true,
-      "verifiedLocales": 224,
-      "inheritedRegionalLocales": 289,
+      "verifiedLocales": 248,
+      "inheritedRegionalLocales": 279,
       "discoveredRegistryLanguages": 8278,
       "languageDiscoveryCoverage": 1.0,
       "localeAccountability": 1.0
@@ -248,8 +248,8 @@
     {
       "app": "reddit",
       "sharedUiIntegrated": true,
-      "verifiedLocales": 224,
-      "inheritedRegionalLocales": 289,
+      "verifiedLocales": 248,
+      "inheritedRegionalLocales": 279,
       "discoveredRegistryLanguages": 8278,
       "languageDiscoveryCoverage": 1.0,
       "localeAccountability": 1.0
@@ -257,8 +257,8 @@
     {
       "app": "remini",
       "sharedUiIntegrated": true,
-      "verifiedLocales": 224,
-      "inheritedRegionalLocales": 289,
+      "verifiedLocales": 248,
+      "inheritedRegionalLocales": 279,
       "discoveredRegistryLanguages": 8278,
       "languageDiscoveryCoverage": 1.0,
       "localeAccountability": 1.0
@@ -266,8 +266,8 @@
     {
       "app": "snapchat",
       "sharedUiIntegrated": true,
-      "verifiedLocales": 224,
-      "inheritedRegionalLocales": 289,
+      "verifiedLocales": 248,
+      "inheritedRegionalLocales": 279,
       "discoveredRegistryLanguages": 8278,
       "languageDiscoveryCoverage": 1.0,
       "localeAccountability": 1.0
@@ -275,8 +275,8 @@
     {
       "app": "soundcloud",
       "sharedUiIntegrated": true,
-      "verifiedLocales": 224,
-      "inheritedRegionalLocales": 289,
+      "verifiedLocales": 248,
+      "inheritedRegionalLocales": 279,
       "discoveredRegistryLanguages": 8278,
       "languageDiscoveryCoverage": 1.0,
       "localeAccountability": 1.0
@@ -284,8 +284,8 @@
     {
       "app": "spotify",
       "sharedUiIntegrated": true,
-      "verifiedLocales": 224,
-      "inheritedRegionalLocales": 289,
+      "verifiedLocales": 248,
+      "inheritedRegionalLocales": 279,
       "discoveredRegistryLanguages": 8278,
       "languageDiscoveryCoverage": 1.0,
       "localeAccountability": 1.0
@@ -293,8 +293,8 @@
     {
       "app": "subwaysurfers",
       "sharedUiIntegrated": true,
-      "verifiedLocales": 224,
-      "inheritedRegionalLocales": 289,
+      "verifiedLocales": 248,
+      "inheritedRegionalLocales": 279,
       "discoveredRegistryLanguages": 8278,
       "languageDiscoveryCoverage": 1.0,
       "localeAccountability": 1.0
@@ -302,8 +302,8 @@
     {
       "app": "telegram",
       "sharedUiIntegrated": true,
-      "verifiedLocales": 224,
-      "inheritedRegionalLocales": 289,
+      "verifiedLocales": 248,
+      "inheritedRegionalLocales": 279,
       "discoveredRegistryLanguages": 8278,
       "languageDiscoveryCoverage": 1.0,
       "localeAccountability": 1.0
@@ -311,8 +311,8 @@
     {
       "app": "threads",
       "sharedUiIntegrated": true,
-      "verifiedLocales": 224,
-      "inheritedRegionalLocales": 289,
+      "verifiedLocales": 248,
+      "inheritedRegionalLocales": 279,
       "discoveredRegistryLanguages": 8278,
       "languageDiscoveryCoverage": 1.0,
       "localeAccountability": 1.0
@@ -320,8 +320,8 @@
     {
       "app": "tiktok",
       "sharedUiIntegrated": true,
-      "verifiedLocales": 224,
-      "inheritedRegionalLocales": 289,
+      "verifiedLocales": 248,
+      "inheritedRegionalLocales": 279,
       "discoveredRegistryLanguages": 8278,
       "languageDiscoveryCoverage": 1.0,
       "localeAccountability": 1.0
@@ -329,8 +329,8 @@
     {
       "app": "tiktoklite",
       "sharedUiIntegrated": true,
-      "verifiedLocales": 224,
-      "inheritedRegionalLocales": 289,
+      "verifiedLocales": 248,
+      "inheritedRegionalLocales": 279,
       "discoveredRegistryLanguages": 8278,
       "languageDiscoveryCoverage": 1.0,
       "localeAccountability": 1.0
@@ -338,8 +338,8 @@
     {
       "app": "tinder",
       "sharedUiIntegrated": true,
-      "verifiedLocales": 224,
-      "inheritedRegionalLocales": 289,
+      "verifiedLocales": 248,
+      "inheritedRegionalLocales": 279,
       "discoveredRegistryLanguages": 8278,
       "languageDiscoveryCoverage": 1.0,
       "localeAccountability": 1.0
@@ -347,8 +347,8 @@
     {
       "app": "truecaller",
       "sharedUiIntegrated": true,
-      "verifiedLocales": 224,
-      "inheritedRegionalLocales": 289,
+      "verifiedLocales": 248,
+      "inheritedRegionalLocales": 279,
       "discoveredRegistryLanguages": 8278,
       "languageDiscoveryCoverage": 1.0,
       "localeAccountability": 1.0
@@ -356,8 +356,8 @@
     {
       "app": "twitch",
       "sharedUiIntegrated": true,
-      "verifiedLocales": 224,
-      "inheritedRegionalLocales": 289,
+      "verifiedLocales": 248,
+      "inheritedRegionalLocales": 279,
       "discoveredRegistryLanguages": 8278,
       "languageDiscoveryCoverage": 1.0,
       "localeAccountability": 1.0
@@ -365,8 +365,8 @@
     {
       "app": "twitter",
       "sharedUiIntegrated": true,
-      "verifiedLocales": 224,
-      "inheritedRegionalLocales": 289,
+      "verifiedLocales": 248,
+      "inheritedRegionalLocales": 279,
       "discoveredRegistryLanguages": 8278,
       "languageDiscoveryCoverage": 1.0,
       "localeAccountability": 1.0
@@ -374,8 +374,8 @@
     {
       "app": "vsco",
       "sharedUiIntegrated": true,
-      "verifiedLocales": 224,
-      "inheritedRegionalLocales": 289,
+      "verifiedLocales": 248,
+      "inheritedRegionalLocales": 279,
       "discoveredRegistryLanguages": 8278,
       "languageDiscoveryCoverage": 1.0,
       "localeAccountability": 1.0
@@ -383,8 +383,8 @@
     {
       "app": "whatsapp",
       "sharedUiIntegrated": true,
-      "verifiedLocales": 224,
-      "inheritedRegionalLocales": 289,
+      "verifiedLocales": 248,
+      "inheritedRegionalLocales": 279,
       "discoveredRegistryLanguages": 8278,
       "languageDiscoveryCoverage": 1.0,
       "localeAccountability": 1.0
@@ -392,8 +392,8 @@
     {
       "app": "youtubekids",
       "sharedUiIntegrated": true,
-      "verifiedLocales": 224,
-      "inheritedRegionalLocales": 289,
+      "verifiedLocales": 248,
+      "inheritedRegionalLocales": 279,
       "discoveredRegistryLanguages": 8278,
       "languageDiscoveryCoverage": 1.0,
       "localeAccountability": 1.0
@@ -401,8 +401,8 @@
     {
       "app": "youtubetv",
       "sharedUiIntegrated": true,
-      "verifiedLocales": 224,
-      "inheritedRegionalLocales": 289,
+      "verifiedLocales": 248,
+      "inheritedRegionalLocales": 279,
       "discoveredRegistryLanguages": 8278,
       "languageDiscoveryCoverage": 1.0,
       "localeAccountability": 1.0
@@ -410,8 +410,8 @@
     {
       "app": "youtubetvunplugged",
       "sharedUiIntegrated": true,
-      "verifiedLocales": 224,
-      "inheritedRegionalLocales": 289,
+      "verifiedLocales": 248,
+      "inheritedRegionalLocales": 279,
       "discoveredRegistryLanguages": 8278,
       "languageDiscoveryCoverage": 1.0,
       "localeAccountability": 1.0
@@ -419,8 +419,8 @@
     {
       "app": "youtubeunplugged",
       "sharedUiIntegrated": true,
-      "verifiedLocales": 224,
-      "inheritedRegionalLocales": 289,
+      "verifiedLocales": 248,
+      "inheritedRegionalLocales": 279,
       "discoveredRegistryLanguages": 8278,
       "languageDiscoveryCoverage": 1.0,
       "localeAccountability": 1.0
@@ -428,8 +428,8 @@
     {
       "app": "youtubevr",
       "sharedUiIntegrated": true,
-      "verifiedLocales": 224,
-      "inheritedRegionalLocales": 289,
+      "verifiedLocales": 248,
+      "inheritedRegionalLocales": 279,
       "discoveredRegistryLanguages": 8278,
       "languageDiscoveryCoverage": 1.0,
       "localeAccountability": 1.0
@@ -437,8 +437,8 @@
     {
       "app": "zalo",
       "sharedUiIntegrated": true,
-      "verifiedLocales": 224,
-      "inheritedRegionalLocales": 289,
+      "verifiedLocales": 248,
+      "inheritedRegionalLocales": 279,
       "discoveredRegistryLanguages": 8278,
       "languageDiscoveryCoverage": 1.0,
       "localeAccountability": 1.0

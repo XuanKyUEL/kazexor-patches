@@ -46,7 +46,11 @@ public final class GmailNeedsMicrogActivity extends Activity {
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
-        setTheme(android.R.style.Theme_DeviceDefault_DayNight);
+        if (android.os.Build.VERSION.SDK_INT >= 29) {
+            setTheme(android.R.style.Theme_DeviceDefault_DayNight);
+        } else {
+            setTheme(android.R.style.Theme_DeviceDefault);
+        }
         requestWindowFeature(Window.FEATURE_NO_TITLE);
         super.onCreate(savedInstanceState);
         new AlertDialog.Builder(this)

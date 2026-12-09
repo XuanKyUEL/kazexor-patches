@@ -15,6 +15,7 @@ public final class ZaloEnv {
     private ZaloEnv() { }
 
     private static volatile WeakReference<Activity> topActivityRef = new WeakReference<>(null);
+    private static volatile WeakReference<Activity> resumedActivityRef = new WeakReference<>(null);
     private static volatile boolean lifecycleTrackerRegistered;
     private static volatile long lastActivityPausedAtMs;
 
@@ -38,15 +39,34 @@ public final class ZaloEnv {
             app.registerActivityLifecycleCallbacks(new Application.ActivityLifecycleCallbacks() {
                 @Override public void onActivityCreated(Activity a, Bundle b) { topActivityRef = new WeakReference<>(a); }
                 @Override public void onActivityStarted(Activity a) { topActivityRef = new WeakReference<>(a); }
-                @Override public void onActivityResumed(Activity a) { topActivityRef = new WeakReference<>(a); }
-                @Override public void onActivityPaused(Activity a) { lastActivityPausedAtMs = System.currentTimeMillis(); }
-                @Override public void onActivityStopped(Activity a) { }
+                @Override public void onActivityResumed(Activity a) {
+                    topActivityRef = new WeakReference<>(a);
+                    resumedActivityRef = new WeakReference<>(a);
+                }
+                @Override public void onActivityPaused(Activity a) {
+                    lastActivityPausedAtMs = System.currentTimeMillis();
+                    if (resumedActivityRef.get() == a) resumedActivityRef = new WeakReference<>(null);
+                }
+                @Override public void onActivityStopped(Activity a) {
+                    if (resumedActivityRef.get() == a) resumedActivityRef = new WeakReference<>(null);
+                }
                 @Override public void onActivitySaveInstanceState(Activity a, Bundle b) { }
                 @Override public void onActivityDestroyed(Activity a) {
                     if (topActivityRef.get() == a) topActivityRef = new WeakReference<>(null);
+                    if (resumedActivityRef.get() == a) resumedActivityRef = new WeakReference<>(null);
                 }
             });
         }
+    }
+
+    /** Returns the currently resumed foreground Activity (never a stopped background Activity), or null. */
+    public static Activity resumedActivity(Context fallbackContext) {
+        ensureActivityTracking(fallbackContext != null ? fallbackContext : appContext(Patch.CORE));
+        Activity resumed = resumedActivityRef.get();
+        if (resumed != null && !resumed.isFinishing() && !resumed.isDestroyed()) {
+            return resumed;
+        }
+        return null;
     }
 
     /** Returns the current foreground Activity if alive, or null. */

@@ -191,8 +191,16 @@
   "support_safe_recovery_desc": "Sæt valgfrie patches på pause og gendan sikre standarder",
   "support_troubleshooting": "Fejlfindingsguide",
   "support_troubleshooting_desc": "Tjekliste til opstart, klon, temaer og uden root",
-  "lang_quick_switch": "Hurtig skift",
-  "lang_browse_all": "Gennemse alle sprog (%1$d sprog • %2$d varianter)",
-  "lang_collapse_all": "Skjul alle sprog",
-  "lang_recommended": "Anbefales"
+  "banner_style_title": "Patch Banner Præsentation",
+  "banner_style_glass": "Aurora glas",
+  "banner_style_compact": "Kompakt pille",
+  "banner_style_minimal": "Minimal linje",
+  "banner_glow_title": "Patch Banner Aurora Glow",
+  "banner_glow_desc": "Blødt animeret ambient glød bag Patch Settings-heltebanneret",
+  "lang_quick_switch": "Primære sprog (1-tryk)",
+  "lang_browse_all": "Gennemse alle sprog",
+  "lang_browse_all_desc": "%1$d forskellige sprog • %2$d regionale varianter • 100 % offline",
+  "lang_collapse_all": "Skjul fuld sprogliste",
+  "lang_recommended": "Anbefales",
+  "lang_offline_badge": "100 % offline"
 }

@@ -544,7 +544,6 @@ public final class LocketPhotoProcessor {
             if (prev != null && prev.booleanValue() == wantCompat) {
                 return;
             }
-            LAST_PREVIEW_COMPAT_MODE.put(previewView, wantCompat);
         }
         Runnable applyMode = () -> {
             try {
@@ -553,6 +552,9 @@ public final class LocketPhotoProcessor {
                 Object modeValue = Enum.valueOf((Class<Enum>) modeEnum, wantCompat ? "COMPATIBLE" : "PERFORMANCE");
                 java.lang.reflect.Method setter = previewView.getClass().getMethod("setImplementationMode", modeEnum);
                 setter.invoke(previewView, modeValue);
+                synchronized (FILTER_SYNC_LOCK) {
+                    LAST_PREVIEW_COMPAT_MODE.put(previewView, wantCompat);
+                }
                 Object rawView = previewView.getClass().getMethod("getView").invoke(previewView);
                 if (rawView instanceof View) {
                     View v = (View) rawView;

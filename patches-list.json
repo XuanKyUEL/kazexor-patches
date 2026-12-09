@@ -2611,20 +2611,17 @@
     },
     {
       "name": "Account switcher visibility",
-      "description": "Hide or show individual accounts in Gmail's account switcher via Aurora X0R Settings without removing accounts or stopping mail sync (GPL-3.0 credit: Mlkem/Morphe).",
+      "description": "Hide or show individual accounts in Gmail's account switcher via Gmail X0R Settings without removing accounts or stopping mail sync (GPL-3.0 credit: Mlkem/Morphe).",
       "default": true,
       "category": "Privacy & Security",
       "compatiblePackages": [
         {
           "packageName": "com.google.android.gm",
           "name": "Gmail",
-          "description": "Privacy-first Gmail X0R suite with Ad/AI/Upsell/Telemetry removal, tracker stripping, Account Switcher Visibility, AMOLED Black theme, Aurora X0R Settings Hub (200+ languages), and standalone MicroG-RE support.",
+          "description": null,
           "apkFileType": "APKM",
-          "appIconColor": "#EA4335",
-          "signatures": [
-            "f0fd6c5b410f25cb25c3b53346c8972fae30f8ee7411df910480ad6b2d60db83",
-            "7ce83c1b71f3d572fed04c8d40c5cb10ff75e6d87d9df6fbd53f0468c2905053"
-          ],
+          "appIconColor": "#FFFFFF",
+          "signatures": null,
           "formFactor": "MOBILE",
           "targets": [
             {
@@ -2644,7 +2641,7 @@
             {
               "version": null,
               "versionCodes": null,
-              "isExperimental": true,
+              "isExperimental": false,
               "minSdk": 26,
               "description": null
             }
@@ -2739,18 +2736,15 @@
       "name": "Add microG-RE support",
       "description": "Builds Gmail X0R side-by-side next to stock Gmail with MicroG-RE sign-in, push routing, and background sync (strictly preserves Play Protect checks; non-root; GPL-3.0 credit: bearinmindcat/morphe-patches).",
       "default": false,
-      "category": "microG",
+      "category": "MicroG-RE",
       "compatiblePackages": [
         {
           "packageName": "com.google.android.gm",
           "name": "Gmail",
-          "description": "Privacy-first Gmail X0R suite with Ad/AI/Upsell/Telemetry removal, tracker stripping, Account Switcher Visibility, AMOLED Black theme, Aurora X0R Settings Hub (200+ languages), and standalone MicroG-RE support.",
+          "description": null,
           "apkFileType": "APKM",
-          "appIconColor": "#EA4335",
-          "signatures": [
-            "f0fd6c5b410f25cb25c3b53346c8972fae30f8ee7411df910480ad6b2d60db83",
-            "7ce83c1b71f3d572fed04c8d40c5cb10ff75e6d87d9df6fbd53f0468c2905053"
-          ],
+          "appIconColor": "#FFFFFF",
+          "signatures": null,
           "formFactor": "MOBILE",
           "targets": [
             {
@@ -2770,7 +2764,7 @@
             {
               "version": null,
               "versionCodes": null,
-              "isExperimental": true,
+              "isExperimental": false,
               "minSdk": 26,
               "description": null
             }
@@ -9253,13 +9247,10 @@
         {
           "packageName": "com.google.android.gm",
           "name": "Gmail",
-          "description": "Privacy-first Gmail X0R suite with Ad/AI/Upsell/Telemetry removal, tracker stripping, Account Switcher Visibility, AMOLED Black theme, Aurora X0R Settings Hub (200+ languages), and standalone MicroG-RE support.",
+          "description": null,
           "apkFileType": "APKM",
-          "appIconColor": "#EA4335",
-          "signatures": [
-            "f0fd6c5b410f25cb25c3b53346c8972fae30f8ee7411df910480ad6b2d60db83",
-            "7ce83c1b71f3d572fed04c8d40c5cb10ff75e6d87d9df6fbd53f0468c2905053"
-          ],
+          "appIconColor": "#FFFFFF",
+          "signatures": null,
           "formFactor": "MOBILE",
           "targets": [
             {
@@ -9279,7 +9270,7 @@
             {
               "version": null,
               "versionCodes": null,
-              "isExperimental": true,
+              "isExperimental": false,
               "minSdk": 26,
               "description": null
             }
@@ -9887,18 +9878,15 @@
       "name": "Black theme",
       "description": "Pure #000000 AMOLED dark mode for Gmail Material 3 surfaces and message WebView stylesheets (GPL-3.0 credit: bearinmindcat/morphe-patches).",
       "default": false,
-      "category": "Appearance & Layout",
+      "category": "Theme & Layout",
       "compatiblePackages": [
         {
           "packageName": "com.google.android.gm",
           "name": "Gmail",
-          "description": "Privacy-first Gmail X0R suite with Ad/AI/Upsell/Telemetry removal, tracker stripping, Account Switcher Visibility, AMOLED Black theme, Aurora X0R Settings Hub (200+ languages), and standalone MicroG-RE support.",
+          "description": null,
           "apkFileType": "APKM",
-          "appIconColor": "#EA4335",
-          "signatures": [
-            "f0fd6c5b410f25cb25c3b53346c8972fae30f8ee7411df910480ad6b2d60db83",
-            "7ce83c1b71f3d572fed04c8d40c5cb10ff75e6d87d9df6fbd53f0468c2905053"
-          ],
+          "appIconColor": "#FFFFFF",
+          "signatures": null,
           "formFactor": "MOBILE",
           "targets": [
             {
@@ -9918,7 +9906,7 @@
             {
               "version": null,
               "versionCodes": null,
-              "isExperimental": true,
+              "isExperimental": false,
               "minSdk": 26,
               "description": null
             }
@@ -11828,13 +11816,10 @@
         {
           "packageName": "com.google.android.gm",
           "name": "Gmail",
-          "description": "Privacy-first Gmail X0R suite with Ad/AI/Upsell/Telemetry removal, tracker stripping, Account Switcher Visibility, AMOLED Black theme, Aurora X0R Settings Hub (200+ languages), and standalone MicroG-RE support.",
+          "description": null,
           "apkFileType": "APKM",
-          "appIconColor": "#EA4335",
-          "signatures": [
-            "f0fd6c5b410f25cb25c3b53346c8972fae30f8ee7411df910480ad6b2d60db83",
-            "7ce83c1b71f3d572fed04c8d40c5cb10ff75e6d87d9df6fbd53f0468c2905053"
-          ],
+          "appIconColor": "#FFFFFF",
+          "signatures": null,
           "formFactor": "MOBILE",
           "targets": [
             {
@@ -11854,7 +11839,7 @@
             {
               "version": null,
               "versionCodes": null,
-              "isExperimental": true,
+              "isExperimental": false,
               "minSdk": 26,
               "description": null
             }
@@ -15637,18 +15622,15 @@
       "name": "Change app name",
       "description": "Renames Gmail cleanly on the home screen and app switcher without disturbing localized in-app text (GPL-3.0 credit: bearinmindcat/morphe-patches).",
       "default": false,
-      "category": "System & Comfort",
+      "category": "Display & System",
       "compatiblePackages": [
         {
           "packageName": "com.google.android.gm",
           "name": "Gmail",
-          "description": "Privacy-first Gmail X0R suite with Ad/AI/Upsell/Telemetry removal, tracker stripping, Account Switcher Visibility, AMOLED Black theme, Aurora X0R Settings Hub (200+ languages), and standalone MicroG-RE support.",
+          "description": null,
           "apkFileType": "APKM",
-          "appIconColor": "#EA4335",
-          "signatures": [
-            "f0fd6c5b410f25cb25c3b53346c8972fae30f8ee7411df910480ad6b2d60db83",
-            "7ce83c1b71f3d572fed04c8d40c5cb10ff75e6d87d9df6fbd53f0468c2905053"
-          ],
+          "appIconColor": "#FFFFFF",
+          "signatures": null,
           "formFactor": "MOBILE",
           "targets": [
             {
@@ -15668,7 +15650,7 @@
             {
               "version": null,
               "versionCodes": null,
-              "isExperimental": true,
+              "isExperimental": false,
               "minSdk": 26,
               "description": null
             }
@@ -21850,13 +21832,10 @@
         {
           "packageName": "com.google.android.gm",
           "name": "Gmail",
-          "description": "Privacy-first Gmail X0R suite with Ad/AI/Upsell/Telemetry removal, tracker stripping, Account Switcher Visibility, AMOLED Black theme, Aurora X0R Settings Hub (200+ languages), and standalone MicroG-RE support.",
+          "description": null,
           "apkFileType": "APKM",
-          "appIconColor": "#EA4335",
-          "signatures": [
-            "f0fd6c5b410f25cb25c3b53346c8972fae30f8ee7411df910480ad6b2d60db83",
-            "7ce83c1b71f3d572fed04c8d40c5cb10ff75e6d87d9df6fbd53f0468c2905053"
-          ],
+          "appIconColor": "#FFFFFF",
+          "signatures": null,
           "formFactor": "MOBILE",
           "targets": [
             {
@@ -21876,7 +21855,7 @@
             {
               "version": null,
               "versionCodes": null,
-              "isExperimental": true,
+              "isExperimental": false,
               "minSdk": 26,
               "description": null
             }
@@ -37894,18 +37873,15 @@
       "name": "Display comfort & Floating X0R pill",
       "description": "Original X0R OLED warm eye-comfort dimmer, Keep Screen Awake, 120Hz+ preferred refresh rate, non-blocking draggable X0R launcher pill, and CrashGuard Safe Mode diagnostics.",
       "default": true,
-      "category": "System & Comfort",
+      "category": "Display & System",
       "compatiblePackages": [
         {
           "packageName": "com.google.android.gm",
           "name": "Gmail",
-          "description": "Privacy-first Gmail X0R suite with Ad/AI/Upsell/Telemetry removal, tracker stripping, Account Switcher Visibility, AMOLED Black theme, Aurora X0R Settings Hub (200+ languages), and standalone MicroG-RE support.",
+          "description": null,
           "apkFileType": "APKM",
-          "appIconColor": "#EA4335",
-          "signatures": [
-            "f0fd6c5b410f25cb25c3b53346c8972fae30f8ee7411df910480ad6b2d60db83",
-            "7ce83c1b71f3d572fed04c8d40c5cb10ff75e6d87d9df6fbd53f0468c2905053"
-          ],
+          "appIconColor": "#FFFFFF",
+          "signatures": null,
           "formFactor": "MOBILE",
           "targets": [
             {
@@ -37925,7 +37901,7 @@
             {
               "version": null,
               "versionCodes": null,
-              "isExperimental": true,
+              "isExperimental": false,
               "minSdk": 26,
               "description": null
             }
@@ -42343,13 +42319,10 @@
         {
           "packageName": "com.google.android.gm",
           "name": "Gmail",
-          "description": "Privacy-first Gmail X0R suite with Ad/AI/Upsell/Telemetry removal, tracker stripping, Account Switcher Visibility, AMOLED Black theme, Aurora X0R Settings Hub (200+ languages), and standalone MicroG-RE support.",
+          "description": null,
           "apkFileType": "APKM",
-          "appIconColor": "#EA4335",
-          "signatures": [
-            "f0fd6c5b410f25cb25c3b53346c8972fae30f8ee7411df910480ad6b2d60db83",
-            "7ce83c1b71f3d572fed04c8d40c5cb10ff75e6d87d9df6fbd53f0468c2905053"
-          ],
+          "appIconColor": "#FFFFFF",
+          "signatures": null,
           "formFactor": "MOBILE",
           "targets": [
             {
@@ -42369,7 +42342,7 @@
             {
               "version": null,
               "versionCodes": null,
-              "isExperimental": true,
+              "isExperimental": false,
               "minSdk": 26,
               "description": null
             }
@@ -42430,18 +42403,15 @@
       "name": "Extra compact list",
       "description": "Tightens the conversation list across all densities so more mail fits on screen, with optional live-toggleable square avatars (GPL-3.0 credit: bearinmindcat/morphe-patches).",
       "default": false,
-      "category": "Appearance & Layout",
+      "category": "Theme & Layout",
       "compatiblePackages": [
         {
           "packageName": "com.google.android.gm",
           "name": "Gmail",
-          "description": "Privacy-first Gmail X0R suite with Ad/AI/Upsell/Telemetry removal, tracker stripping, Account Switcher Visibility, AMOLED Black theme, Aurora X0R Settings Hub (200+ languages), and standalone MicroG-RE support.",
+          "description": null,
           "apkFileType": "APKM",
-          "appIconColor": "#EA4335",
-          "signatures": [
-            "f0fd6c5b410f25cb25c3b53346c8972fae30f8ee7411df910480ad6b2d60db83",
-            "7ce83c1b71f3d572fed04c8d40c5cb10ff75e6d87d9df6fbd53f0468c2905053"
-          ],
+          "appIconColor": "#FFFFFF",
+          "signatures": null,
           "formFactor": "MOBILE",
           "targets": [
             {
@@ -42461,7 +42431,7 @@
             {
               "version": null,
               "versionCodes": null,
-              "isExperimental": true,
+              "isExperimental": false,
               "minSdk": 26,
               "description": null
             }
@@ -49416,18 +49386,15 @@
       "name": "Hide AI",
       "description": "Hides Gemini, Help me write, Polish, summaries, AI inbox, search/toolbar/Meet Gemini buttons while keeping scheduling & calendar detection (GPL-3.0 credit: bearinmindcat/morphe-patches).",
       "default": true,
-      "category": "Inbox & Layout",
+      "category": "Inbox & AI",
       "compatiblePackages": [
         {
           "packageName": "com.google.android.gm",
           "name": "Gmail",
-          "description": "Privacy-first Gmail X0R suite with Ad/AI/Upsell/Telemetry removal, tracker stripping, Account Switcher Visibility, AMOLED Black theme, Aurora X0R Settings Hub (200+ languages), and standalone MicroG-RE support.",
+          "description": null,
           "apkFileType": "APKM",
-          "appIconColor": "#EA4335",
-          "signatures": [
-            "f0fd6c5b410f25cb25c3b53346c8972fae30f8ee7411df910480ad6b2d60db83",
-            "7ce83c1b71f3d572fed04c8d40c5cb10ff75e6d87d9df6fbd53f0468c2905053"
-          ],
+          "appIconColor": "#FFFFFF",
+          "signatures": null,
           "formFactor": "MOBILE",
           "targets": [
             {
@@ -49447,7 +49414,7 @@
             {
               "version": null,
               "versionCodes": null,
-              "isExperimental": true,
+              "isExperimental": false,
               "minSdk": 26,
               "description": null
             }
@@ -54557,13 +54524,10 @@
         {
           "packageName": "com.google.android.gm",
           "name": "Gmail",
-          "description": "Privacy-first Gmail X0R suite with Ad/AI/Upsell/Telemetry removal, tracker stripping, Account Switcher Visibility, AMOLED Black theme, Aurora X0R Settings Hub (200+ languages), and standalone MicroG-RE support.",
+          "description": null,
           "apkFileType": "APKM",
-          "appIconColor": "#EA4335",
-          "signatures": [
-            "f0fd6c5b410f25cb25c3b53346c8972fae30f8ee7411df910480ad6b2d60db83",
-            "7ce83c1b71f3d572fed04c8d40c5cb10ff75e6d87d9df6fbd53f0468c2905053"
-          ],
+          "appIconColor": "#FFFFFF",
+          "signatures": null,
           "formFactor": "MOBILE",
           "targets": [
             {
@@ -54583,7 +54547,7 @@
             {
               "version": null,
               "versionCodes": null,
-              "isExperimental": true,
+              "isExperimental": false,
               "minSdk": 26,
               "description": null
             }
@@ -55236,20 +55200,17 @@
     },
     {
       "name": "Hide bottom Meet & Chat tabs",
-      "description": "Original X0R live-toggleable declutter hiding Gmail's bottom Mail/Chat/Spaces/Meet navigation bar for a clean, distraction-free inbox.",
+      "description": "Original X0R live-toggleable option hiding Gmail's bottom Chat, Spaces, and Meet navigation bar for a clean Mail-focused inbox.",
       "default": false,
-      "category": "Inbox & Layout",
+      "category": "Inbox & AI",
       "compatiblePackages": [
         {
           "packageName": "com.google.android.gm",
           "name": "Gmail",
-          "description": "Privacy-first Gmail X0R suite with Ad/AI/Upsell/Telemetry removal, tracker stripping, Account Switcher Visibility, AMOLED Black theme, Aurora X0R Settings Hub (200+ languages), and standalone MicroG-RE support.",
+          "description": null,
           "apkFileType": "APKM",
-          "appIconColor": "#EA4335",
-          "signatures": [
-            "f0fd6c5b410f25cb25c3b53346c8972fae30f8ee7411df910480ad6b2d60db83",
-            "7ce83c1b71f3d572fed04c8d40c5cb10ff75e6d87d9df6fbd53f0468c2905053"
-          ],
+          "appIconColor": "#FFFFFF",
+          "signatures": null,
           "formFactor": "MOBILE",
           "targets": [
             {
@@ -55269,7 +55230,7 @@
             {
               "version": null,
               "versionCodes": null,
-              "isExperimental": true,
+              "isExperimental": false,
               "minSdk": 26,
               "description": null
             }
@@ -60554,8 +60515,8 @@
     },
     {
       "name": "Hide startup splash ads",
-      "description": "Blocks non-reward CapCut ads (cold/hot startup splash, full-screen native, interstitial intercept, Feed, Draw, Album/Edit-Album banners, and non-reward export ads) while strictly preserving all rewarded-ad callbacks, paid tiers, and licensing.",
-      "default": true,
+      "description": "Skips non-reward hot-start splash ad screen while strictly preserving all rewarded-ad callbacks, paid tiers, and licensing.",
+      "default": false,
       "category": "Privacy & Network",
       "compatiblePackages": [
         {
@@ -62018,18 +61979,15 @@
       "name": "Hide upsells",
       "description": "Hides dismissible storage nags, Google One storage cards, Gemini AI Pro promos, and Workspace offers while preserving critical storage-full alerts (GPL-3.0 credit: bearinmindcat/morphe-patches).",
       "default": true,
-      "category": "Inbox & Layout",
+      "category": "Inbox & AI",
       "compatiblePackages": [
         {
           "packageName": "com.google.android.gm",
           "name": "Gmail",
-          "description": "Privacy-first Gmail X0R suite with Ad/AI/Upsell/Telemetry removal, tracker stripping, Account Switcher Visibility, AMOLED Black theme, Aurora X0R Settings Hub (200+ languages), and standalone MicroG-RE support.",
+          "description": null,
           "apkFileType": "APKM",
-          "appIconColor": "#EA4335",
-          "signatures": [
-            "f0fd6c5b410f25cb25c3b53346c8972fae30f8ee7411df910480ad6b2d60db83",
-            "7ce83c1b71f3d572fed04c8d40c5cb10ff75e6d87d9df6fbd53f0468c2905053"
-          ],
+          "appIconColor": "#FFFFFF",
+          "signatures": null,
           "formFactor": "MOBILE",
           "targets": [
             {
@@ -62049,7 +62007,7 @@
             {
               "version": null,
               "versionCodes": null,
-              "isExperimental": true,
+              "isExperimental": false,
               "minSdk": 26,
               "description": null
             }
@@ -73433,18 +73391,15 @@
       "name": "Mark as read in notifications",
       "description": "Live-toggleably adds a native Mark as read button to new-mail notifications for Exchange, IMAP, and POP3 accounts (GPL-3.0 credit: bearinmindcat/morphe-patches).",
       "default": true,
-      "category": "Inbox & Layout",
+      "category": "Inbox & AI",
       "compatiblePackages": [
         {
           "packageName": "com.google.android.gm",
           "name": "Gmail",
-          "description": "Privacy-first Gmail X0R suite with Ad/AI/Upsell/Telemetry removal, tracker stripping, Account Switcher Visibility, AMOLED Black theme, Aurora X0R Settings Hub (200+ languages), and standalone MicroG-RE support.",
+          "description": null,
           "apkFileType": "APKM",
-          "appIconColor": "#EA4335",
-          "signatures": [
-            "f0fd6c5b410f25cb25c3b53346c8972fae30f8ee7411df910480ad6b2d60db83",
-            "7ce83c1b71f3d572fed04c8d40c5cb10ff75e6d87d9df6fbd53f0468c2905053"
-          ],
+          "appIconColor": "#FFFFFF",
+          "signatures": null,
           "formFactor": "MOBILE",
           "targets": [
             {
@@ -73464,7 +73419,7 @@
             {
               "version": null,
               "versionCodes": null,
-              "isExperimental": true,
+              "isExperimental": false,
               "minSdk": 26,
               "description": null
             }
@@ -87365,13 +87320,10 @@
         {
           "packageName": "com.google.android.gm",
           "name": "Gmail",
-          "description": "Privacy-first Gmail X0R suite with Ad/AI/Upsell/Telemetry removal, tracker stripping, Account Switcher Visibility, AMOLED Black theme, Aurora X0R Settings Hub (200+ languages), and standalone MicroG-RE support.",
+          "description": null,
           "apkFileType": "APKM",
-          "appIconColor": "#EA4335",
-          "signatures": [
-            "f0fd6c5b410f25cb25c3b53346c8972fae30f8ee7411df910480ad6b2d60db83",
-            "7ce83c1b71f3d572fed04c8d40c5cb10ff75e6d87d9df6fbd53f0468c2905053"
-          ],
+          "appIconColor": "#FFFFFF",
+          "signatures": null,
           "formFactor": "MOBILE",
           "targets": [
             {
@@ -87391,7 +87343,7 @@
             {
               "version": null,
               "versionCodes": null,
-              "isExperimental": true,
+              "isExperimental": false,
               "minSdk": 26,
               "description": null
             }
@@ -92752,13 +92704,10 @@
         {
           "packageName": "com.google.android.gm",
           "name": "Gmail",
-          "description": "Privacy-first Gmail X0R suite with Ad/AI/Upsell/Telemetry removal, tracker stripping, Account Switcher Visibility, AMOLED Black theme, Aurora X0R Settings Hub (200+ languages), and standalone MicroG-RE support.",
+          "description": null,
           "apkFileType": "APKM",
-          "appIconColor": "#EA4335",
-          "signatures": [
-            "f0fd6c5b410f25cb25c3b53346c8972fae30f8ee7411df910480ad6b2d60db83",
-            "7ce83c1b71f3d572fed04c8d40c5cb10ff75e6d87d9df6fbd53f0468c2905053"
-          ],
+          "appIconColor": "#FFFFFF",
+          "signatures": null,
           "formFactor": "MOBILE",
           "targets": [
             {
@@ -92778,7 +92727,7 @@
             {
               "version": null,
               "versionCodes": null,
-              "isExperimental": true,
+              "isExperimental": false,
               "minSdk": 26,
               "description": null
             }
@@ -98593,20 +98542,17 @@
     },
     {
       "name": "Settings menu",
-      "description": "Integrates the Aurora X0R Control Hub (Global Offline Localization + RTL, 5-Mode Theme Studio, Support Center, Quick Profiles & CrashGuard) into Gmail via zaxor-gmail://settings, launcher shortcut, and floating X0R pill.",
+      "description": "Integrates the Aurora X0R Control Hub (Global Offline Localization + RTL, 5-Mode Theme Studio, Support Center, Quick Profiles & CrashGuard) into Gmail via Settings overflow menu, account avatar long-press, zaxor-gmail://settings, launcher shortcut, and floating X0R pill.",
       "default": true,
       "category": "Settings",
       "compatiblePackages": [
         {
           "packageName": "com.google.android.gm",
           "name": "Gmail",
-          "description": "Privacy-first Gmail X0R suite with Ad/AI/Upsell/Telemetry removal, tracker stripping, Account Switcher Visibility, AMOLED Black theme, Aurora X0R Settings Hub (200+ languages), and standalone MicroG-RE support.",
+          "description": null,
           "apkFileType": "APKM",
-          "appIconColor": "#EA4335",
-          "signatures": [
-            "f0fd6c5b410f25cb25c3b53346c8972fae30f8ee7411df910480ad6b2d60db83",
-            "7ce83c1b71f3d572fed04c8d40c5cb10ff75e6d87d9df6fbd53f0468c2905053"
-          ],
+          "appIconColor": "#FFFFFF",
+          "signatures": null,
           "formFactor": "MOBILE",
           "targets": [
             {
@@ -98626,7 +98572,7 @@
             {
               "version": null,
               "versionCodes": null,
-              "isExperimental": true,
+              "isExperimental": false,
               "minSdk": 26,
               "description": null
             }
@@ -107482,13 +107428,10 @@
         {
           "packageName": "com.google.android.gm",
           "name": "Gmail",
-          "description": "Privacy-first Gmail X0R suite with Ad/AI/Upsell/Telemetry removal, tracker stripping, Account Switcher Visibility, AMOLED Black theme, Aurora X0R Settings Hub (200+ languages), and standalone MicroG-RE support.",
+          "description": null,
           "apkFileType": "APKM",
-          "appIconColor": "#EA4335",
-          "signatures": [
-            "f0fd6c5b410f25cb25c3b53346c8972fae30f8ee7411df910480ad6b2d60db83",
-            "7ce83c1b71f3d572fed04c8d40c5cb10ff75e6d87d9df6fbd53f0468c2905053"
-          ],
+          "appIconColor": "#FFFFFF",
+          "signatures": null,
           "formFactor": "MOBILE",
           "targets": [
             {
@@ -107508,7 +107451,7 @@
             {
               "version": null,
               "versionCodes": null,
-              "isExperimental": true,
+              "isExperimental": false,
               "minSdk": 26,
               "description": null
             }
@@ -111491,13 +111434,10 @@
         {
           "packageName": "com.google.android.gm",
           "name": "Gmail",
-          "description": "Privacy-first Gmail X0R suite with Ad/AI/Upsell/Telemetry removal, tracker stripping, Account Switcher Visibility, AMOLED Black theme, Aurora X0R Settings Hub (200+ languages), and standalone MicroG-RE support.",
+          "description": null,
           "apkFileType": "APKM",
-          "appIconColor": "#EA4335",
-          "signatures": [
-            "f0fd6c5b410f25cb25c3b53346c8972fae30f8ee7411df910480ad6b2d60db83",
-            "7ce83c1b71f3d572fed04c8d40c5cb10ff75e6d87d9df6fbd53f0468c2905053"
-          ],
+          "appIconColor": "#FFFFFF",
+          "signatures": null,
           "formFactor": "MOBILE",
           "targets": [
             {
@@ -111517,7 +111457,7 @@
             {
               "version": null,
               "versionCodes": null,
-              "isExperimental": true,
+              "isExperimental": false,
               "minSdk": 26,
               "description": null
             }

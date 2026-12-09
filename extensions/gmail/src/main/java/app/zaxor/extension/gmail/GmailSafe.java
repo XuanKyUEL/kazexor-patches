@@ -3,8 +3,12 @@
 
 package app.zaxor.extension.gmail;
 
+import android.content.pm.PackageInfo;
+
 @SuppressWarnings("unused")
 public final class GmailSafe {
+
+    public static final String MICROG_GMS_PACKAGE = "app.revanced.android.gms";
 
     private GmailSafe() {
     }
@@ -15,5 +19,13 @@ public final class GmailSafe {
      */
     public static char charAt(String s, int index) {
         return s != null && index >= 0 && index < s.length() ? s.charAt(index) : (char) 0;
+    }
+
+    /**
+     * Scopes GoogleSignatureVerifier's MicroG-RE exception strictly to {@code app.revanced.android.gms}
+     * so all other packages continue through Gmail's stock signature verification intact.
+     */
+    public static boolean isMicrogPackage(PackageInfo info) {
+        return info != null && MICROG_GMS_PACKAGE.equals(info.packageName);
     }
 }

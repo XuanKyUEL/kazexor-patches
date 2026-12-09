@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-09T10:20:50Z",
+  "generatedAt": "2026-12-09T10:18:08Z",
   "rtlScripts": [
     "Adlm",
     "Arab",
@@ -14,15 +14,20 @@
     "Thaa",
     "Yezi"
   ],
-  "totalRtlLocalesDiscovered": 66,
+  "totalRtlLocalesDiscovered": 68,
   "verifiedRtlLocalesInXor": [
     "ar",
     "ar-EG",
+    "ar-MA",
+    "ar-SA",
     "bal",
+    "bm-Nkoo",
     "ckb",
     "dv",
     "fa",
     "he",
+    "ms-Arab",
+    "pa-Arab",
     "ps",
     "sd",
     "ug",
@@ -138,8 +143,8 @@
     {
       "bcp47": "ar-MA",
       "script": "Arab",
-      "status": "PARTIALLY_SUPPORTED",
-      "rtlDeclaredInXor": false,
+      "status": "VERIFIED",
+      "rtlDeclaredInXor": true,
       "bidiIsolationRequired": true
     },
     {
@@ -173,8 +178,8 @@
     {
       "bcp47": "ar-SA",
       "script": "Arab",
-      "status": "PARTIALLY_SUPPORTED",
-      "rtlDeclaredInXor": false,
+      "status": "VERIFIED",
+      "rtlDeclaredInXor": true,
       "bidiIsolationRequired": true
     },
     {
@@ -229,6 +234,13 @@
     {
       "bcp47": "bal",
       "script": "Arab",
+      "status": "VERIFIED",
+      "rtlDeclaredInXor": true,
+      "bidiIsolationRequired": true
+    },
+    {
+      "bcp47": "bm-Nkoo",
+      "script": "Nkoo",
       "status": "VERIFIED",
       "rtlDeclaredInXor": true,
       "bidiIsolationRequired": true
@@ -395,6 +407,13 @@
       "bidiIsolationRequired": true
     },
     {
+      "bcp47": "ms-Arab",
+      "script": "Arab",
+      "status": "VERIFIED",
+      "rtlDeclaredInXor": true,
+      "bidiIsolationRequired": true
+    },
+    {
       "bcp47": "mzn",
       "script": "Arab",
       "status": "PARTIALLY_SUPPORTED",
@@ -404,15 +423,15 @@
     {
       "bcp47": "nqo",
       "script": "Nkoo",
-      "status": "PARTIALLY_SUPPORTED",
+      "status": "VERIFIED",
       "rtlDeclaredInXor": false,
       "bidiIsolationRequired": true
     },
     {
       "bcp47": "pa-Arab",
       "script": "Arab",
-      "status": "DISCOVERED",
-      "rtlDeclaredInXor": false,
+      "status": "VERIFIED",
+      "rtlDeclaredInXor": true,
       "bidiIsolationRequired": true
     },
     {

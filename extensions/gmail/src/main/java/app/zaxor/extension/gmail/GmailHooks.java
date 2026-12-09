@@ -93,21 +93,15 @@ public final class GmailHooks {
             if (previewUrl == null) {
                 return false;
             }
-            Uri parsed = Uri.parse(previewUrl);
-            String scheme = parsed.getScheme();
-            if (scheme == null) return false;
-            String lowerScheme = scheme.toLowerCase(Locale.ROOT);
-            if (!"http".equals(lowerScheme) && !"https".equals(lowerScheme)) {
+            final String safeHost = GmailLinks.extractVerifiedDisplayHost(previewUrl);
+            if (safeHost == null || safeHost.isEmpty()) {
                 return false;
             }
-            String host = parsed.getHost();
-            if (host == null || host.isEmpty()) return false;
 
             Activity act = GmailRuntime.resolveActivity(webView.getContext());
             if (act == null || act.isFinishing() || act.isDestroyed()) {
                 return false;
             }
-            final String safeHost = host;
             final String displayUrl = previewUrl.length() > 360 ? previewUrl.substring(0, 357) + "..." : previewUrl;
             act.runOnUiThread(() -> {
                 if (act.isFinishing() || act.isDestroyed()) return;

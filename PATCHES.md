@@ -245,7 +245,7 @@
 | **Golden ratio &amp; center crosshair overlay** | Touch-passthrough preview-only Fibonacci golden-ratio grid and center crosshair guide inside Editor. |
 | **Granular storage &amp; cache cleaner** | Symlink-safe cache analyzer and cleaner that strictly whitelists and protects Projects/ user drafts. |
 | **Headphone disconnect auto-pause** | Listens to ACTION_AUDIO_BECOMING_NOISY (API 33+ RECEIVER_NOT_EXPORTED) and pauses playback immediately if headphones unplug. |
-| **Hide startup splash ads** | Blocks non-reward CapCut ads (cold/hot startup splash, full-screen native, interstitial intercept, Feed, Draw, Album/Edit-Album banners, and non-reward export ads) while strictly preserving all rewarded-ad callbacks, paid tiers, and licensing. |
+| **Hide startup splash ads** | Skips non-reward hot-start splash ad screen while strictly preserving all rewarded-ad callbacks, paid tiers, and licensing. |
 | **High-contrast timeline accessibility mode** | Boosts Editor playhead hairline, timeline border contrast, and overlay labels to WCAG AAA (&gt;7:1) on bright displays. |
 | **Keep screen on in editor** | Holds per-window tracked FLAG_KEEP_SCREEN_ON inside Editor, Timeline, Preview, and Export screens so sessions never sleep. |
 | **Keyboard &amp; stylus editing shortcuts bridge** | Maps hardware keyboard and stylus keys (Space, J, K, L, Left, Right) inside Editor windows while never intercepting text input fields. |
@@ -912,7 +912,7 @@
 
 | Patch | Details |
 |---|---|
-| **Account switcher visibility** | Hide or show individual accounts in Gmail's account switcher via Aurora X0R Settings without removing accounts or stopping mail sync (GPL-3.0 credit: Mlkem/Morphe). |
+| **Account switcher visibility** | Hide or show individual accounts in Gmail's account switcher via Gmail X0R Settings without removing accounts or stopping mail sync (GPL-3.0 credit: Mlkem/Morphe). |
 | **Add microG-RE support** | Builds Gmail X0R side-by-side next to stock Gmail with MicroG-RE sign-in, push routing, and background sync (strictly preserves Play Protect checks; non-root; GPL-3.0 credit: bearinmindcat/morphe-patches).<br><sub>Options: Keep Gmail's icon and name, Package name, Background sync (minutes)</sub> |
 | **Biometric &amp; PIN app lock** | Original X0R non-root local BiometricPrompt and Android Device-Credential lock for Gmail with configurable grace period (excluded from JSON backups). |
 | **Black theme** | Pure #000000 AMOLED dark mode for Gmail Material 3 surfaces and message WebView stylesheets (GPL-3.0 credit: bearinmindcat/morphe-patches). |
@@ -924,12 +924,12 @@
 | **Extra compact list** | Tightens the conversation list across all densities so more mail fits on screen, with optional live-toggleable square avatars (GPL-3.0 credit: bearinmindcat/morphe-patches).<br><sub>Options: Square sender pictures</sub> |
 | **Hide AI** | Hides Gemini, Help me write, Polish, summaries, AI inbox, search/toolbar/Meet Gemini buttons while keeping scheduling &amp; calendar detection (GPL-3.0 credit: bearinmindcat/morphe-patches). |
 | **Hide ads** | Live-toggleable removal of sponsored mail from Primary, Promotions, and Social tabs (GPL-3.0 credit: bearinmindcat/morphe-patches). |
-| **Hide bottom Meet &amp; Chat tabs** | Original X0R live-toggleable declutter hiding Gmail's bottom Mail/Chat/Spaces/Meet navigation bar for a clean, distraction-free inbox. |
+| **Hide bottom Meet &amp; Chat tabs** | Original X0R live-toggleable option hiding Gmail's bottom Chat, Spaces, and Meet navigation bar for a clean Mail-focused inbox. |
 | **Hide upsells** | Hides dismissible storage nags, Google One storage cards, Gemini AI Pro promos, and Workspace offers while preserving critical storage-full alerts (GPL-3.0 credit: bearinmindcat/morphe-patches). |
 | **Mark as read in notifications** | Live-toggleably adds a native Mark as read button to new-mail notifications for Exchange, IMAP, and POP3 accounts (GPL-3.0 credit: bearinmindcat/morphe-patches). |
 | **Privacy recents shield** | Original X0R live-toggleable FLAG_SECURE privacy shield hiding sensitive Gmail messages in Android Recents and screenshots. |
 | **Remove telemetry** | Stops Clearcut/Primes/Cronet telemetry, surveys, promo fetches, GrowthKit, and live-toggleable link-click tracking (GPL-3.0 credit: bearinmindcat/morphe-patches). |
-| **Settings menu** | Integrates the Aurora X0R Control Hub (Global Offline Localization + RTL, 5-Mode Theme Studio, Support Center, Quick Profiles &amp; CrashGuard) into Gmail via zaxor-gmail://settings, launcher shortcut, and floating X0R pill. |
+| **Settings menu** | Integrates the Aurora X0R Control Hub (Global Offline Localization + RTL, 5-Mode Theme Studio, Support Center, Quick Profiles &amp; CrashGuard) into Gmail via Settings overflow menu, account avatar long-press, zaxor-gmail://settings, launcher shortcut, and floating X0R pill. |
 | **Strip link trackers** | Live-toggleably opens links without Google's redirect and without utm/click-tracking parameters while preserving phishing warnings (GPL-3.0 credit: bearinmindcat/morphe-patches). |
 | **Turn off Smart Compose** | Live-toggleably turns off Smart Compose and Smart Reply so typed drafts are not sent to Google for suggestions (GPL-3.0 credit: bearinmindcat/morphe-patches). |
 

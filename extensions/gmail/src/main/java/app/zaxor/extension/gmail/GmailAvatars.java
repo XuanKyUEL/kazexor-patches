@@ -16,7 +16,7 @@ public final class GmailAvatars {
     /** Replaces Canvas.drawCircle in Gmail's sender picture drawable with rounded squares when enabled live. */
     public static void drawCircle(Canvas canvas, float cx, float cy, float radius, Paint paint) {
         if (canvas == null || paint == null) return;
-        if (!GmailHooks.isSquareAvatarsActive()) {
+        if (!GmailSettings.isActive(GmailPatchFeature.SQUARE_AVATARS)) {
             canvas.drawCircle(cx, cy, radius, paint);
             return;
         }

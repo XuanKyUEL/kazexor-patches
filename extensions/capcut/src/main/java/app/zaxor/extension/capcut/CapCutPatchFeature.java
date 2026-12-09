@@ -298,10 +298,10 @@ public enum CapCutPatchFeature {
             "Ẩn hộp thoại giục đăng nhập lặp lại nhưng vẫn giữ nguyên chức năng đăng nhập tài khoản thật."
     ),
     HIDE_STARTUP_SPLASH_ADS(
-            "hide_startup_splash_ads", Section.PRIVACY, true, false,
-            "Block non-reward ads (Splash, Feed, Album & Export)", "Chặn quảng cáo không trả thưởng (Mở app, Feed, Album, Xuất)",
-            "Blocks non-reward cold/hot splash, full-screen native, interstitial, Feed, Draw, Album banner, and non-reward export ads while preserving rewarded ads and entitlements.",
-            "Chặn sạch quảng cáo màn hình chờ, xen kẽ, Feed, Draw, banner Album và quảng cáo không trả thưởng lúc xuất (giữ nguyên toàn bộ luồng bản quyền & tài khoản)."
+            "hide_startup_splash_ads", Section.PRIVACY, false, false,
+            "Hide startup splash ads", "Ẩn quảng cáo màn hình chờ khởi động",
+            "Skips non-reward cold/hot startup splash ads while strictly preserving rewarded ads and paid entitlements.",
+            "Bỏ qua quảng cáo màn hình chờ mở app (giữ nguyên toàn bộ luồng bản quyền & tài khoản)."
     ),
     SANITIZE_SHARED_LINKS(
             "sanitize_shared_links", Section.PRIVACY, true, false,

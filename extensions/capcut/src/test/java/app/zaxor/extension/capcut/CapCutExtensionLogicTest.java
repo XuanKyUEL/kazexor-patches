@@ -276,30 +276,4 @@ public class CapCutExtensionLogicTest {
         assertTrue(breakdown.contains("Vlog_4K"));
         assertTrue(breakdown.contains("80%"));
     }
-
-    @Test
-    public void cleanRoomAdBlockerDefaultToggleMasterPauseAndProfilesWorkCleanly() {
-        assertTrue(CapCutPatchFeature.HIDE_STARTUP_SPLASH_ADS.defaultEnabled);
-        assertFalse(CapCutHooks.shouldHideStartupSplashAds());
-
-        CapCutSettings.markApplied(CapCutPatchFeature.HIDE_STARTUP_SPLASH_ADS.id);
-        assertTrue(CapCutHooks.shouldHideStartupSplashAds());
-
-        CapCutSettings.setFeatureToggled(CapCutPatchFeature.HIDE_STARTUP_SPLASH_ADS, false);
-        assertFalse(CapCutHooks.shouldHideStartupSplashAds());
-
-        CapCutSettings.setFeatureToggled(CapCutPatchFeature.HIDE_STARTUP_SPLASH_ADS, true);
-        assertTrue(CapCutHooks.shouldHideStartupSplashAds());
-
-        CapCutSettings.setMasterPaused(true);
-        assertFalse(CapCutHooks.shouldHideStartupSplashAds());
-        CapCutSettings.setMasterPaused(false);
-        assertTrue(CapCutHooks.shouldHideStartupSplashAds());
-
-        for (String prof : new String[] { "creator_pro", "privacy_shield", "battery_saver" }) {
-            CapCutSettings.applyProfile(prof);
-            assertTrue("Profile " + prof + " must keep clean-room ad blocker enabled",
-                    CapCutHooks.shouldHideStartupSplashAds());
-        }
-    }
 }

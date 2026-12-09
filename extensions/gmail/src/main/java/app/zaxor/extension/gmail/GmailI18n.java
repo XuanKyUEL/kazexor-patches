@@ -5,6 +5,7 @@ package app.zaxor.extension.gmail;
 
 import app.zaxor.aurora.AuroraI18n;
 
+import java.text.Normalizer;
 import java.util.Locale;
 
 @SuppressWarnings("unused")
@@ -43,8 +44,23 @@ public final class GmailI18n {
         return isVietnamese() ? feature.descVi : feature.descEn;
     }
 
-    public static String sectionTitle(GmailPatchFeature.Section section) {
-        if (section == null) return "";
-        return isVietnamese() ? section.titleVi : section.titleEn;
+    public static String sectionTitle(GmailPatchFeature.Category category) {
+        if (category == null) return "";
+        return isVietnamese() ? category.vi : category.en;
+    }
+
+    public static String foldForSearch(String input) {
+        if (input == null || input.isEmpty()) return "";
+        String norm = Normalizer.normalize(input, Normalizer.Form.NFKD);
+        StringBuilder sb = new StringBuilder(norm.length());
+        for (int i = 0; i < norm.length(); i++) {
+            char c = norm.charAt(i);
+            if (c == '\u0111' || c == '\u0110') {
+                sb.append('d');
+            } else if (Character.getType(c) != Character.NON_SPACING_MARK) {
+                sb.append(Character.toLowerCase(c));
+            }
+        }
+        return sb.toString();
     }
 }

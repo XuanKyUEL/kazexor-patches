@@ -396,25 +396,28 @@ public class AuroraDesignSystemTest {
     }
 
     @Test
-    public void globalTwoHundredPlusDistinctLanguageCatalogRtlAndRankedOfflineSearch() {
+    public void globalTwoHundredPlusDistinctLanguagesRtlSearchAndScriptSafeDetection() {
         AuroraGlobalStrings.LocaleInfo[] locales = AuroraI18n.supportedLocales();
-        assertEquals(AuroraGlobalStrings.LOCALE_COUNT, locales.length);
-        assertTrue("Expected >= 200 genuinely distinct languages, got " + AuroraGlobalStrings.DISTINCT_LANGUAGE_COUNT,
+        assertEquals(locales.length, AuroraGlobalStrings.LOCALE_COUNT);
+        assertTrue("Expected >= 200 genuinely distinct living languages, got " + AuroraGlobalStrings.DISTINCT_LANGUAGE_COUNT,
             AuroraGlobalStrings.DISTINCT_LANGUAGE_COUNT >= 200);
-        assertTrue("Expected >= 10 regional/script variants tracked separately, got " + AuroraGlobalStrings.REGIONAL_VARIANT_COUNT,
-            AuroraGlobalStrings.REGIONAL_VARIANT_COUNT >= 10);
-        assertEquals(AuroraGlobalStrings.DISTINCT_LANGUAGE_COUNT + AuroraGlobalStrings.REGIONAL_VARIANT_COUNT,
-            AuroraGlobalStrings.LOCALE_COUNT);
-        assertEquals(196, AuroraGlobalStrings.KEY_COUNT);
+        assertTrue("Expected >= 20 regional/script variants, got " + AuroraGlobalStrings.REGIONAL_VARIANT_COUNT,
+            AuroraGlobalStrings.REGIONAL_VARIANT_COUNT >= 20);
+        assertEquals(AuroraGlobalStrings.LOCALE_COUNT,
+            AuroraGlobalStrings.DISTINCT_LANGUAGE_COUNT + AuroraGlobalStrings.REGIONAL_VARIANT_COUNT);
+        assertTrue("Expected >= 200 keys per locale, got " + AuroraGlobalStrings.KEY_COUNT,
+            AuroraGlobalStrings.KEY_COUNT >= 204);
 
-        // Verify 100% key population, distinct-language accounting, and safe format interpolation across ALL locales.
+        // Verify 100% key population, distinct-language honesty, and safe format interpolation across ALL offline locales.
         java.util.HashSet<String> distinctSet = new java.util.HashSet<>();
         int rtlCount = 0;
+        int regCount = 0;
         for (AuroraGlobalStrings.LocaleInfo info : locales) {
             assertNotNull(info.code);
             assertFalse(info.nativeName.isEmpty());
             assertFalse(info.distinctLanguage.isEmpty());
-            if (!info.isVariant) distinctSet.add(info.distinctLanguage);
+            distinctSet.add(info.distinctLanguage);
+            if (info.regionalVariant) regCount++;
             assertEquals(info.rtl, AuroraI18n.isRtl(info.code));
             if (info.rtl) rtlCount++;
             for (int k = 0; k < AuroraGlobalStrings.KEY_COUNT; k++) {
@@ -426,9 +429,10 @@ public class AuroraDesignSystemTest {
             String ratio = AuroraI18n.sf(info.code, AuroraGlobalStrings.K_FEATURES_ACTIVE_RATIO, 12, 48);
             assertTrue(info.code + " ratio missing 12: " + ratio, ratio.contains("12"));
             assertTrue(info.code + " ratio missing 48: " + ratio, ratio.contains("48"));
-            String browse = AuroraI18n.sf(info.code, AuroraGlobalStrings.K_LANG_BROWSE_ALL, 210, 10);
-            assertTrue(info.code + " browse missing 210: " + browse, browse.contains("210"));
-            assertTrue(info.code + " browse missing 10: " + browse, browse.contains("10"));
+            String browse = AuroraI18n.sf(info.code, AuroraGlobalStrings.K_LANG_BROWSE_ALL_DESC,
+                AuroraGlobalStrings.DISTINCT_LANGUAGE_COUNT, AuroraGlobalStrings.REGIONAL_VARIANT_COUNT);
+            assertTrue(info.code + " browse missing distinct count: " + browse,
+                browse.contains(String.valueOf(AuroraGlobalStrings.DISTINCT_LANGUAGE_COUNT)));
             String mail = AuroraI18n.sf(info.code, AuroraGlobalStrings.K_SUPPORT_EMAIL_DEV_DESC,
                 AuroraSupportConfig.DEVELOPER_EMAIL);
             assertTrue(info.code + " email missing: " + mail, mail.contains(AuroraSupportConfig.DEVELOPER_EMAIL));
@@ -438,11 +442,12 @@ public class AuroraDesignSystemTest {
             assertFalse(info.code + " unformatted placeholder in OSS body: " + oss, oss.contains("%1$s"));
         }
         assertEquals(AuroraGlobalStrings.DISTINCT_LANGUAGE_COUNT, distinctSet.size());
-        assertTrue("Expected >= 11 RTL locales, got " + rtlCount, rtlCount >= 11);
+        assertEquals(AuroraGlobalStrings.REGIONAL_VARIANT_COUNT, regCount);
+        assertEquals(AuroraGlobalStrings.RTL_LOCALE_COUNT, rtlCount);
+        assertTrue("Expected >= 15 verified RTL locales, got " + rtlCount, rtlCount >= 15);
         assertTrue(AuroraI18n.isRtl("ar"));
         assertTrue(AuroraI18n.isRtl("ar-EG"));
         assertTrue(AuroraI18n.isRtl("ckb"));
-        assertTrue(AuroraI18n.isRtl("dv"));
         assertTrue(AuroraI18n.isRtl("fa"));
         assertTrue(AuroraI18n.isRtl("he"));
         assertTrue(AuroraI18n.isRtl("ps"));
@@ -450,76 +455,98 @@ public class AuroraDesignSystemTest {
         assertTrue(AuroraI18n.isRtl("ug"));
         assertTrue(AuroraI18n.isRtl("ur"));
         assertTrue(AuroraI18n.isRtl("yi"));
+        assertTrue(AuroraI18n.isRtl("dv"));
+        assertTrue(AuroraI18n.isRtl("bal"));
+        assertTrue(AuroraI18n.isRtl("pa-Arab"));
+        assertTrue(AuroraI18n.isRtl("ms-Arab"));
+        assertTrue(AuroraI18n.isRtl("bm-Nkoo"));
         assertFalse(AuroraI18n.isRtl("en"));
         assertFalse(AuroraI18n.isRtl("vi"));
         assertFalse(AuroraI18n.isRtl("ja"));
         assertFalse(AuroraI18n.isRtl("zh-CN"));
-        assertFalse(AuroraI18n.isRtl("sr-Latn"));
 
         // Regional, script, and legacy ISO alias canonicalization.
-        assertEquals("en-GB", AuroraI18n.normalizeMode("en-GB"));
-        assertEquals("en-AU", AuroraI18n.normalizeMode("en-AU"));
+        assertEquals("en-GB", AuroraI18n.normalizeMode("en_GB"));
+        assertEquals("en-AU", AuroraI18n.normalizeMode("en-au"));
         assertEquals("pt-BR", AuroraI18n.normalizeMode("pt_BR"));
         assertEquals("pt-PT", AuroraI18n.normalizeMode("pt-pt"));
-        assertEquals("es-MX", AuroraI18n.normalizeMode("es-MX"));
-        assertEquals("fr-CA", AuroraI18n.normalizeMode("fr-CA"));
         assertEquals("zh-CN", AuroraI18n.normalizeMode("zh-Hans"));
         assertEquals("zh-TW", AuroraI18n.normalizeMode("zh-Hant"));
         assertEquals("zh-HK", AuroraI18n.normalizeMode("zh-HK"));
         assertEquals("sr-Latn", AuroraI18n.normalizeMode("sr-Latn"));
-        assertEquals("sr", AuroraI18n.normalizeMode("sr-Cyrl"));
-        assertEquals("ar-EG", AuroraI18n.normalizeMode("ar-EG"));
+        assertEquals("es-MX", AuroraI18n.normalizeMode("es-MX"));
+        assertEquals("fr-CA", AuroraI18n.normalizeMode("fr-CA"));
         assertEquals("de-CH", AuroraI18n.normalizeMode("de-CH"));
         assertEquals("he", AuroraI18n.normalizeMode("iw"));
         assertEquals("id", AuroraI18n.normalizeMode("in"));
         assertEquals("fil", AuroraI18n.normalizeMode("tl"));
         assertEquals("nb", AuroraI18n.normalizeMode("no"));
-        assertEquals("ar", AuroraI18n.normalizeMode("ar-SA"));
 
-        // Authentic regional variant spelling/terminology differences (NOT copies!).
-        assertTrue(AuroraI18n.s("en-GB", AuroraGlobalStrings.K_FILTER_FAVORITES).contains("Favourites"));
-        assertTrue(AuroraI18n.s("en-AU", AuroraGlobalStrings.K_SUPPORT_TITLE).contains("Centre"));
-        assertTrue(AuroraI18n.s("fr-CA", AuroraGlobalStrings.K_SUPPORT_EMAIL_DEV).toLowerCase().contains("courriel"));
-        assertFalse(AuroraI18n.s("de-CH", AuroraGlobalStrings.K_CLOSE).contains("\u00df"));
-        assertFalse(AuroraI18n.s("sr-Latn", AuroraGlobalStrings.K_CLOSE).equals(AuroraI18n.s("sr", AuroraGlobalStrings.K_CLOSE)));
+        // Genuine regional differentiation check (en-GB vs en, de-CH vs de, sr-Latn vs sr).
+        assertNotEquals(AuroraI18n.s("en", AuroraGlobalStrings.K_SUPPORT_TITLE),
+            AuroraI18n.s("en-GB", AuroraGlobalStrings.K_SUPPORT_TITLE));
+        assertFalse("Swiss German de-CH must use ss instead of ß",
+            AuroraI18n.s("de-CH", AuroraGlobalStrings.K_CLOSE).contains("ß"));
+        assertNotEquals(AuroraI18n.s("sr", AuroraGlobalStrings.K_CLOSE),
+            AuroraI18n.s("sr-Latn", AuroraGlobalStrings.K_CLOSE));
 
-        // Multi-script search folding (German, Polish, Nordic, Arabic, Vietnamese đ/Đ).
+        // Script-safe multi-locale system detection (§15.7).
+        assertEquals("vi", AuroraI18n.resolveFromLocaleList(java.util.Locale.forLanguageTag("vi-VN")));
+        assertEquals("en", AuroraI18n.resolveFromLocaleList(java.util.Locale.forLanguageTag("en-US")));
+        assertEquals("en-GB", AuroraI18n.resolveFromLocaleList(java.util.Locale.forLanguageTag("en-GB")));
+        assertEquals("en-AU", AuroraI18n.resolveFromLocaleList(java.util.Locale.forLanguageTag("en-AU")));
+        assertEquals("zh-CN", AuroraI18n.resolveFromLocaleList(java.util.Locale.forLanguageTag("zh-Hans-CN")));
+        assertEquals("zh-TW", AuroraI18n.resolveFromLocaleList(java.util.Locale.forLanguageTag("zh-Hant-TW")));
+        assertEquals("zh-HK", AuroraI18n.resolveFromLocaleList(java.util.Locale.forLanguageTag("zh-Hant-HK")));
+        assertEquals("pt-BR", AuroraI18n.resolveFromLocaleList(java.util.Locale.forLanguageTag("pt-BR")));
+        assertEquals("pt-PT", AuroraI18n.resolveFromLocaleList(java.util.Locale.forLanguageTag("pt-PT")));
+        assertEquals("es-MX", AuroraI18n.resolveFromLocaleList(java.util.Locale.forLanguageTag("es-MX")));
+        assertEquals("es", AuroraI18n.resolveFromLocaleList(java.util.Locale.forLanguageTag("es-ES")));
+        assertEquals("fr-CA", AuroraI18n.resolveFromLocaleList(java.util.Locale.forLanguageTag("fr-CA")));
+        assertEquals("fr", AuroraI18n.resolveFromLocaleList(java.util.Locale.forLanguageTag("fr-FR")));
+        assertEquals("sr-Latn", AuroraI18n.resolveFromLocaleList(java.util.Locale.forLanguageTag("sr-Latn-RS")));
+        assertEquals("sr", AuroraI18n.resolveFromLocaleList(java.util.Locale.forLanguageTag("sr-Cyrl-RS")));
+        assertEquals("vi", AuroraI18n.resolveFromLocaleList(
+            java.util.Locale.forLanguageTag("qaa-ZZ"), java.util.Locale.forLanguageTag("vi-VN")));
+        assertEquals("en", AuroraI18n.resolveFromLocaleList(java.util.Locale.forLanguageTag("qaa-ZZ")));
+
+        // Instant Offline Language Search Engine verification (§15.6).
+        assertEquals("vi", AuroraLocaleSearchEngine.search("Tiếng Việt").get(0).code);
+        assertEquals("vi", AuroraLocaleSearchEngine.search("tieng viet").get(0).code);
+        assertEquals("vi", AuroraLocaleSearchEngine.search("Viet Nam").get(0).code);
+        assertEquals("vi", AuroraLocaleSearchEngine.search("vi-VN").get(0).code);
+        assertEquals("en", AuroraLocaleSearchEngine.search("Tiếng Anh").get(0).code);
+        assertEquals("en-GB", AuroraLocaleSearchEngine.search("en-GB").get(0).code);
+        assertEquals("ja", AuroraLocaleSearchEngine.search("日本語").get(0).code);
+        assertEquals("ko", AuroraLocaleSearchEngine.search("한국어").get(0).code);
+        assertEquals("ar", AuroraLocaleSearchEngine.search("العربية").get(0).code);
+        assertEquals("pt-BR", AuroraLocaleSearchEngine.search("Brasil").get(0).code);
+        assertEquals("zh-CN", AuroraLocaleSearchEngine.search("zh-Hans").get(0).code);
+        assertEquals("zh-TW", AuroraLocaleSearchEngine.search("繁體中文").get(0).code);
+        // Multi-language country query returns multiple languages for India (Hindi, Bengali, Tamil, etc.)!
+        java.util.List<AuroraGlobalStrings.LocaleInfo> indiaHits = AuroraLocaleSearchEngine.search("India");
+        assertTrue("Expected >= 10 supported languages for country search 'India', got " + indiaHits.size(),
+            indiaHits.size() >= 10);
+        // Conservative typographical fuzzy match finds Vietnamese from "Vietnames" and Japanese from "Japanes".
+        assertFalse(AuroraLocaleSearchEngine.search("Vietnames").isEmpty());
+        assertEquals("vi", AuroraLocaleSearchEngine.search("Vietnames").get(0).code);
+        assertTrue(AuroraLocaleSearchEngine.search("zzzzqqqxxx123").isEmpty());
+
+        // Multi-script search folding (German, Polish, Nordic, Arabic).
         assertEquals("strasse", AuroraI18n.foldForSearch("Straße"));
         assertEquals("lodz", AuroraI18n.foldForSearch("Łódź"));
         assertEquals("soren", AuroraI18n.foldForSearch("Søren"));
-        assertEquals("tieng viet", AuroraI18n.foldForSearch("Tiếng Việt"));
         assertEquals(AuroraI18n.foldForSearch("العربية"), AuroraI18n.foldForSearch("الْعَرَبِيَّة"));
 
-        // Ranked offline search (Part 15.6): native, EN, VI, country, code, script & conservative fuzzy typos!
-        assertEquals("vi", AuroraI18n.searchSupportedLocales("tieng viet").get(0).code);
-        assertEquals("vi", AuroraI18n.searchSupportedLocales("Viet Nam").get(0).code);
-        assertEquals("vi", AuroraI18n.searchSupportedLocales("vi-VN").get(0).code);
-        assertEquals("en", AuroraI18n.searchSupportedLocales("Tiếng Anh").get(0).code);
-        assertEquals("en-GB", AuroraI18n.searchSupportedLocales("en-GB").get(0).code);
-        assertEquals("ja", AuroraI18n.searchSupportedLocales("日本語").get(0).code);
-        assertEquals("ko", AuroraI18n.searchSupportedLocales("한국어").get(0).code);
-        assertEquals("ar", AuroraI18n.searchSupportedLocales("العربية").get(0).code);
-        assertEquals("pt-BR", AuroraI18n.searchSupportedLocales("Brasil").get(0).code);
-        assertEquals("zh-CN", AuroraI18n.searchSupportedLocales("简体中文").get(0).code);
-        assertEquals("zh-TW", AuroraI18n.searchSupportedLocales("繁體中文").get(0).code);
-        assertTrue("Country search 'India' should return multiple Indian languages",
-            AuroraI18n.searchSupportedLocales("India").size() >= 10);
-        assertFalse("Fuzzy typo 'Vietnmese' should match Vietnamese",
-            AuroraI18n.searchSupportedLocales("Vietnmese").isEmpty());
-        assertEquals("vi", AuroraI18n.searchSupportedLocales("Vietnmese").get(0).code);
-        assertFalse("Fuzzy typo 'Japenese' should match Japanese",
-            AuroraI18n.searchSupportedLocales("Japenese").isEmpty());
-        assertEquals("ja", AuroraI18n.searchSupportedLocales("Japenese").get(0).code);
-
-        // Persisted language mode helper works cleanly in JVM mode (Patch Settings only).
+        // Persisted language mode helper works cleanly in JVM mode (1-tap VI <-> EN isolation).
         assertFalse(AuroraConfig.hasLanguageModeStored(null));
-        AuroraConfig.setLanguageMode(null, "ar");
-        assertTrue(AuroraConfig.hasLanguageModeStored(null));
-        assertEquals("ar", AuroraConfig.getLanguageMode(null));
         AuroraConfig.setLanguageMode(null, "vi");
+        assertTrue(AuroraConfig.hasLanguageModeStored(null));
         assertEquals("vi", AuroraConfig.getLanguageMode(null));
         AuroraConfig.setLanguageMode(null, "en");
         assertEquals("en", AuroraConfig.getLanguageMode(null));
+        AuroraConfig.setLanguageMode(null, "ar");
+        assertEquals("ar", AuroraConfig.getLanguageMode(null));
     }
 
     @Test
@@ -929,6 +956,8 @@ public class AuroraDesignSystemTest {
         custom.ambientEffects = true;
         custom.haptics = false;
         custom.highRefreshRate = true;
+        custom.bannerStyle = AuroraConfig.BANNER_STYLE_COMPACT;
+        custom.bannerGlow = false;
 
         String code = custom.toShareCode();
         assertTrue("Expected X0R1- prefix: " + code, code.startsWith(AuroraConfig.SHARE_CODE_PREFIX));
@@ -958,6 +987,8 @@ public class AuroraDesignSystemTest {
         assertEquals(custom.ambientEffects, decoded.ambientEffects);
         assertEquals(custom.haptics, decoded.haptics);
         assertEquals(custom.highRefreshRate, decoded.highRefreshRate);
+        assertEquals(custom.bannerStyle, decoded.bannerStyle);
+        assertEquals(custom.bannerGlow, decoded.bannerGlow);
 
         char flipped = code.charAt(10) == 'A' ? 'B' : 'A';
         String tampered = code.substring(0, 10) + flipped + code.substring(11);

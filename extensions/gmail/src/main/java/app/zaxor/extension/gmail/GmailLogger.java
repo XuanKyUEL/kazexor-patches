@@ -34,6 +34,16 @@ public final class GmailLogger {
     private GmailLogger() {
     }
 
+    public static void init(Context context) {
+        if (context != null) {
+            GmailSettings.init(context);
+        }
+    }
+
+    public static void installCrashHandler(Context context) {
+        installCrashGuard(context);
+    }
+
     public static void installCrashGuard(Context context) {
         if (context == null || handlerInstalled) return;
         final Context app = context.getApplicationContext() != null ? context.getApplicationContext() : context;
@@ -138,6 +148,10 @@ public final class GmailLogger {
             if (RING.size() >= MAX_RING) RING.removeFirst();
             RING.addLast(line);
         }
+    }
+
+    public static String dumpDiagnostics() {
+        return dumpLogs();
     }
 
     public static String dumpLogs() {

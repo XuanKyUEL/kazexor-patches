@@ -4,26 +4,38 @@
 package app.zaxor.patches.gmail.settings
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstruction
+import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
+import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
 import app.morphe.patcher.patch.PatchException
+import app.morphe.patcher.patch.classDefByOrNull
 import app.morphe.patcher.patch.document
+import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.patcher.patch.mutableClassDefByOrNull
 import app.morphe.patcher.patch.patch
+import app.morphe.patcher.util.smali.ExternalLabel
 import app.zaxor.patches.gmail.shared.GmailConstants.CATEGORY_SETTINGS
 import app.zaxor.patches.gmail.shared.GmailConstants.COMPATIBILITY_GMAIL
 import app.zaxor.patches.gmail.shared.GmailConstants.EXTENSION_MPE
 import app.zaxor.patches.gmail.shared.GmailConstants.PACKAGE_GMAIL
 import app.zaxor.patches.gmail.shared.GmailConstants.RUNTIME_CLASS
 import app.zaxor.patches.gmail.shared.GmailConstants.SETTINGS_ACTIVITY_NAME
+import app.zaxor.patches.gmail.shared.addGmailInstructionsAtLabel
 import app.zaxor.patches.gmail.shared.gmailMethodsUsing
 import app.zaxor.patches.shared.attachVerifiedSettingsHubManifest
+import app.zaxor.patches.shared.isParamRegisterClobbered
+import com.android.tools.smali.dexlib2.Opcode
 import org.w3c.dom.Element
 
 private const val GMAIL_APP_TRACE = "HubTikTokApplication"
+private const val HUB_PREFERENCE_ACTIVITY =
+    "Lcom/google/android/apps/gmail/featurelibraries/settingsv2/impl/activity/HubPreferenceActivity;"
+private const val SELECTED_ACCOUNT_DISC =
+    "Lcom/google/android/libraries/onegoogle/accountmenu/SelectedAccountDisc;"
 
 @Suppress("unused")
 val gmailSettingsMenuPatch = patch(
     name = "Settings menu",
-    description = "Integrates the Aurora X0R Control Hub (Global Offline Localization + RTL, 5-Mode Theme Studio, Support Center, Quick Profiles & CrashGuard) into Gmail via zaxor-gmail://settings, launcher shortcut, and floating X0R pill.",
+    description = "Integrates the Aurora X0R Control Hub (Global Offline Localization + RTL, 5-Mode Theme Studio, Support Center, Quick Profiles & CrashGuard) into Gmail via Settings overflow menu, account avatar long-press, zaxor-gmail://settings, launcher shortcut, and floating X0R pill.",
     default = true,
 ) {
     compatibleWith(COMPATIBILITY_GMAIL)
@@ -53,7 +65,6 @@ val gmailSettingsMenuPatch = patch(
                 settingsActivityClass = SETTINGS_ACTIVITY_NAME,
             )
 
-            // Collect main conversation/launcher activities for onNewIntent hook
             val acts = appEl.getElementsByTagName("activity")
             for (i in 0 until acts.length) {
                 val act = acts.item(i) as? Element ?: continue
@@ -108,55 +119,51 @@ val gmailSettingsMenuPatch = patch(
             )
         }
 
-        // 4. Best-effort long-press entry on OneGoogle SelectedAccountDisc avatar
-        mutableClassDefByOrNull("Lcom/google/android/libraries/onegoogle/accountmenu/SelectedAccountDisc;")?.methods
-            ?.filter { it.name == "<init>" && it.implementation != null }
-            ?.forEach { ctor ->
-                val insns = ctor.implementation!!.instructions.toList()
-                val retIdx = insns.indexOfLast { it.opcode == com.android.tools.smali.dexlib2.Opcode.RETURN_VOID }
-                if (retIdx >= 0 && app.zaxor.patches.gmail.shared.isParamIntact(ctor, 0)) {
-                    ctor.addInstruction(
-                        retIdx,
-                        "invoke-static/range { p0 .. p0 }, $RUNTIME_CLASS->attachAvatarLongPress(Landroid/view/View;)V",
-                    )
-                }
-            }
-
-        // 5. Best-effort Gmail Settings Activity toolbar entry (HubPreferenceActivity on Gmail 2026+)
-        val prefActivities = listOf(
-            "Lcom/google/android/apps/gmail/featurelibraries/settingsv2/impl/activity/HubPreferenceActivity;",
-            "Lcom/google/android/gm/preference/GmailPreferenceActivity;",
-        )
-        for (prefDesc in prefActivities) {
-            val prefCls = mutableClassDefByOrNull(prefDesc) ?: continue
-            prefCls.methods.firstOrNull {
+        // 4. Optional native entry: Gmail Settings overflow menu (HubPreferenceActivity)
+        classDefByOrNull(HUB_PREFERENCE_ACTIVITY)?.let { cls ->
+            val hubSettings = mutableClassDefBy(cls.type)
+            hubSettings.methods.firstOrNull {
                 it.name == "onPrepareOptionsMenu" &&
-                    it.parameterTypes.map(CharSequence::toString) == listOf("Landroid/view/Menu;") &&
-                    it.returnType == "Z" && it.implementation != null
-            }?.addInstruction(
+                    it.parameterTypes.map(CharSequence::toString) == listOf("Landroid/view/Menu;")
+            }?.addInstructions(
                 0,
                 "invoke-static/range { p1 .. p1 }, $RUNTIME_CLASS->onPrepareSettingsMenu(Landroid/view/Menu;)V",
             )
-            prefCls.methods.firstOrNull {
+            val selectMenu = hubSettings.methods.firstOrNull {
                 it.name == "onOptionsItemSelected" &&
-                    it.parameterTypes.map(CharSequence::toString) == listOf("Landroid/view/MenuItem;") &&
-                    it.returnType == "Z" && it.implementation != null
-            }?.let { m ->
-                if (m.implementation!!.registerCount >= 3) {
-                    val orig = m.implementation!!.instructions.first()
-                    app.morphe.patcher.extensions.InstructionExtensions.run {
-                        m.addInstructionsWithLabels(
-                            0,
-                            """
-                                invoke-static/range { p0 .. p1 }, $RUNTIME_CLASS->onSettingsMenuSelected(Landroid/app/Activity;Landroid/view/MenuItem;)Z
-                                move-result v0
-                                if-eqz v0, :zaxor_gmail_menu_orig
-                                const/4 v0, 0x1
-                                return v0
-                            """.trimIndent(),
-                            app.morphe.patcher.util.smali.ExternalLabel("zaxor_gmail_menu_orig", orig),
-                        )
-                    }
+                    it.parameterTypes.map(CharSequence::toString) == listOf("Landroid/view/MenuItem;")
+            }
+            if (selectMenu != null && (selectMenu.implementation?.registerCount ?: 0) >= 3) {
+                selectMenu.addInstructionsWithLabels(
+                    0,
+                    """
+                        invoke-static/range { p0 .. p1 }, $RUNTIME_CLASS->onSettingsMenuSelected(Landroid/app/Activity;Landroid/view/MenuItem;)Z
+                        move-result v0
+                        if-eqz v0, :zaxor_gmail_stock_menu
+                        const/4 v0, 0x1
+                        return v0
+                    """.trimIndent(),
+                    ExternalLabel("zaxor_gmail_stock_menu", selectMenu.implementation!!.instructions.first()),
+                )
+            }
+        }
+
+        // 5. Optional native entry: long-press on top-right SelectedAccountDisc avatar (D8 p0-clobber guarded)
+        classDefByOrNull(SELECTED_ACCOUNT_DISC)?.let { cls ->
+            val discCtor = mutableClassDefBy(cls.type).methods.firstOrNull {
+                it.name == "<init>" &&
+                    it.parameterTypes.map(CharSequence::toString) ==
+                    listOf("Landroid/content/Context;", "Landroid/util/AttributeSet;", "I")
+            }
+            if (discCtor != null && !isParamRegisterClobbered(discCtor, 0)) {
+                val returns = discCtor.implementation!!.instructions.withIndex()
+                    .filter { it.value.opcode == Opcode.RETURN_VOID }
+                    .map { it.index }
+                for (idx in returns.reversed()) {
+                    discCtor.addGmailInstructionsAtLabel(
+                        idx,
+                        "invoke-static/range { p0 .. p0 }, $RUNTIME_CLASS->attachAvatarLongPress(Landroid/view/View;)V",
+                    )
                 }
             }
         }

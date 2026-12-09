@@ -148,7 +148,7 @@ public final class DriveTokenRecovery {
             Throwable cause = e.getCause() != null ? e.getCause() : e;
             logTokenFailure(context, account, cause);
             if (isUserRecoverable(cause)) {
-                Intent consent = extractConsentIntent(cause);
+                Intent consent = ZaloMicroGSupport.sanitizeConsentIntent(context, extractConsentIntent(cause));
                 if (consent != null) {
                     LAST_CONSENT_INTENT.set(new Intent(consent));
                     scheduleForegroundConsentFallback(context, consent, System.currentTimeMillis());
@@ -368,6 +368,7 @@ public final class DriveTokenRecovery {
             if (failed) logRefreshOutcome(state, retries);
             if (state == STATE_OK) {
                 LAST_CONSENT_INTENT.set(null);
+                ZaloMicroGSupport.clearPendingAuthAccount();
                 cancelConsentNotification();
             } else if (state == STATE_NEEDS_USER) {
                 Intent consent = intentField(result);
@@ -376,7 +377,9 @@ public final class DriveTokenRecovery {
                 }
                 if (consent != null) {
                     Context appCtx = ZaloEnv.appContext(Patch.DRIVE_BACKUP_VIA_MICROG);
-                    if (!ZaloMicroGSupport.tryLaunchConsentActivity(appCtx, consent)) {
+                    if (ZaloEnv.resumedActivity(appCtx) != null) {
+                        scheduleForegroundConsentFallback(appCtx, consent, System.currentTimeMillis());
+                    } else {
                         notifyConsentNeeded(consent);
                     }
                 }
@@ -563,7 +566,7 @@ public final class DriveTokenRecovery {
         return Looper.myLooper() == Looper.getMainLooper();
     }
 
-    private static void notifyConsentNeeded(Intent consent) {
+    static void notifyConsentNeeded(Intent consent) {
         Context context = ZaloEnv.appContext(Patch.DRIVE_BACKUP_VIA_MICROG);
         if (context == null || consent == null) return;
         SharedPreferences prefs = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE);
@@ -619,7 +622,9 @@ public final class DriveTokenRecovery {
                 vietnamese ? "Sao lưu Google Drive" : "Google Drive backup",
                 NotificationManager.IMPORTANCE_HIGH));
         }
-        Intent launch = new Intent(target).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+        Intent safeTarget = ZaloMicroGSupport.sanitizeConsentIntent(context, target);
+        if (safeTarget == null) return false;
+        Intent launch = new Intent(safeTarget).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
         PendingIntent pending = PendingIntent.getActivity(context, id, launch,
             PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
         Notification notification = new Notification.Builder(context, CHANNEL_ID)

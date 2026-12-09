@@ -191,8 +191,16 @@
   "support_safe_recovery_desc": "توقف پچ‌های اختیاری و بازگردانی تنظیمات امن",
   "support_troubleshooting": "راهنمای رفع مشکل",
   "support_troubleshooting_desc": "بررسی اجرا، کلون، پوسته و سازگاری بدون روت",
-  "lang_quick_switch": "سوئیچ سریع",
-  "lang_browse_all": "مرور همه زبان‌ها (زبان‌های %1$d • انواع %2$d)",
-  "lang_collapse_all": "پنهان کردن همه زبان ها",
-  "lang_recommended": "توصیه می شود"
+  "banner_style_title": "پچ بنر ارائه",
+  "banner_style_glass": "شیشه شفق قطبی",
+  "banner_style_compact": "قرص فشرده",
+  "banner_style_minimal": "خط حداقل",
+  "banner_glow_title": "پچ بنر Aurora Glow",
+  "banner_glow_desc": "درخشش محیط متحرک نرم پشت بنر قهرمان Patch Settings",
+  "lang_quick_switch": "زبان های اصلی (1-ضربه)",
+  "lang_browse_all": "همه زبان ها را مرور کنید",
+  "lang_browse_all_desc": "زبان‌های متمایز %1$d • انواع منطقه‌ای %2$d • ۱۰۰٪ آفلاین",
+  "lang_collapse_all": "فهرست کامل زبان را پنهان کنید",
+  "lang_recommended": "توصیه می شود",
+  "lang_offline_badge": "100% آفلاین"
 }

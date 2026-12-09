@@ -11,7 +11,6 @@ import app.morphe.patcher.extensions.InstructionExtensions.replaceInstruction
 import app.morphe.patcher.patch.AvailabilityResolver
 import app.morphe.patcher.patch.BytecodePatch
 import app.morphe.patcher.patch.InstallerType
-import app.morphe.patcher.patch.Option
 import app.morphe.patcher.patch.PatchAvailability
 import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.patch.ResourcePatch
@@ -39,6 +38,7 @@ import app.zaxor.patches.gmail.shared.GmailMicrogRe.addKeepIconAndNameOption
 import app.zaxor.patches.gmail.shared.GmailMicrogRe.addMicrogPackageNameOption
 import app.zaxor.patches.gmail.shared.addGmailInstructionsAtLabel
 import app.zaxor.patches.gmail.shared.gmailClassesLogging
+import app.zaxor.patches.gmail.shared.gmailLocalRegisterCount
 import app.zaxor.patches.gmail.shared.gmailMethodsUsing
 import app.zaxor.patches.gmail.shared.gmailMutable
 import app.zaxor.patches.gmail.shared.gmailSingle
@@ -46,6 +46,7 @@ import app.zaxor.patches.gmail.shared.gmailStringOrNull
 import app.zaxor.patches.gmail.shared.isOwnGmailExtension
 import app.zaxor.patches.gmail.shared.markGmailFeatureApplied
 import app.zaxor.patches.gmail.ui.GMAIL_CUSTOM_APP_NAME_RES
+import app.zaxor.patches.shared.isParamIntact
 import com.android.tools.smali.dexlib2.Opcode
 import com.android.tools.smali.dexlib2.iface.instruction.Instruction
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
@@ -59,8 +60,6 @@ import java.io.File
 
 private const val MICROG_GMAIL_DEFAULT = "app.zaxor.android.gm.microg"
 private var microgGmailPkg = MICROG_GMAIL_DEFAULT
-private var keepIconAndNameOption: Option<Boolean>? = null
-private var microgPackageNameOption: Option<String>? = null
 private const val STOCK_CERT_SHA1 = "38918a453d07199354f8b19af05ec6562ced5788"
 private const val APP_NAME_MICROG = "Gmail X0R"
 private const val STOCK_LABEL = "@string/ag_app_name"
@@ -106,17 +105,13 @@ private fun movedGmailName(name: String): String = when {
     else -> "$microgGmailPkg.$name"
 }
 
-private val dynamicAuthorities = linkedSetOf<String>().apply { addAll(GMAIL_AUTHORITIES) }
-private val dynamicPermissions = linkedSetOf<String>().apply { addAll(GMAIL_PERMISSIONS) }
-
 private var cachedPkgKey: String? = null
 private var cachedOwnNames: Map<String, String> = emptyMap()
 private val ownNamesMap: Map<String, String>
     get() {
-        val key = "$microgGmailPkg:${dynamicAuthorities.size}:${dynamicPermissions.size}"
-        if (cachedPkgKey != key) {
-            cachedOwnNames = (dynamicAuthorities + dynamicPermissions + GMAIL_ACCOUNT_TYPES).associateWith(::movedGmailName)
-            cachedPkgKey = key
+        if (cachedPkgKey != microgGmailPkg) {
+            cachedOwnNames = (GMAIL_AUTHORITIES + GMAIL_PERMISSIONS + GMAIL_ACCOUNT_TYPES).associateWith(::movedGmailName)
+            cachedPkgKey = microgGmailPkg
         }
         return cachedOwnNames
     }
@@ -126,7 +121,7 @@ private fun renameOwnGmailName(value: String): String? {
     if (value.startsWith("content://")) {
         val rest = value.removePrefix("content://")
         val authority = rest.substringBefore('/')
-        if (authority in dynamicAuthorities) {
+        if (authority in GMAIL_AUTHORITIES) {
             return "content://" + movedGmailName(authority) + rest.substring(authority.length)
         }
     }
@@ -146,9 +141,9 @@ private val gmailMicrogResourcesPatch: ResourcePatch = resourcePatch(
     description = "Moves Gmail package, providers, permissions, and account types for side-by-side MicroG-RE operation.",
 ) {
     execute {
-        val keep = GmailMicrogRe.keepsIconAndName(keepIconAndNameOption)
+        val keep = GmailMicrogRe.keepsIconAndName(gmailMicrogSupportPatch)
         microgGmailPkg = GmailMicrogRe.resolvePackageName(
-            microgPackageNameOption,
+            gmailMicrogSupportPatch,
             MICROG_GMAIL_DEFAULT,
             PACKAGE_GMAIL,
             stockAllowed = true,
@@ -165,14 +160,10 @@ private val gmailMicrogResourcesPatch: ResourcePatch = resourcePatch(
             }
             root.setAttribute("package", microgGmailPkg)
 
-            val declared = manifest.xmlElements("permission").map { it.getAttribute("android:name") }.filter { it.isNotEmpty() }.toSet()
-            if (declared.size < GMAIL_PERMISSIONS.size) {
-                throw PatchException("Gmail MicroG-RE: expected >= ${GMAIL_PERMISSIONS.size} own permissions, found ${declared.size}")
+            val declared = manifest.xmlElements("permission").map { it.getAttribute("android:name") }.toSet()
+            if (declared != GMAIL_PERMISSIONS.toSet()) {
+                throw PatchException("Gmail MicroG-RE: own permissions changed: ${declared - GMAIL_PERMISSIONS.toSet()}")
             }
-            dynamicPermissions.clear()
-            dynamicPermissions.addAll(GMAIL_PERMISSIONS)
-            dynamicPermissions.addAll(declared)
-            cachedPkgKey = null
             for (element in manifest.xmlElements("*")) {
                 val attributes = when (element.tagName) {
                     "permission", "uses-permission" -> listOf("android:name")
@@ -204,21 +195,16 @@ private val gmailMicrogResourcesPatch: ResourcePatch = resourcePatch(
                 authorities += list
                 provider.setAttribute("android:authorities", list.joinToString(";") { movedGmailName(it) })
             }
-            if (authorities.toSet().size < GMAIL_AUTHORITIES.size) {
-                throw PatchException("Gmail MicroG-RE: expected >= ${GMAIL_AUTHORITIES.size} provider authorities, found ${authorities.toSet().size}")
+            if (authorities.toSet() != GMAIL_AUTHORITIES.toSet()) {
+                throw PatchException("Gmail MicroG-RE: provider authorities changed: ${authorities.toSet() - GMAIL_AUTHORITIES.toSet()}")
             }
-            dynamicAuthorities.clear()
-            dynamicAuthorities.addAll(GMAIL_AUTHORITIES)
-            dynamicAuthorities.addAll(authorities)
-            cachedPkgKey = null
 
-            // Register NeedsMicrogActivity (non-exported)
             if (manifest.xmlElements("activity").none { it.getAttribute("android:name") == NEEDS_MICROG_ACTIVITY_NAME }) {
                 application.appendChild(
                     manifest.createElement("activity").apply {
                         setAttribute("android:name", NEEDS_MICROG_ACTIVITY_NAME)
                         setAttribute("android:exported", "false")
-                        setAttribute("android:theme", "@android:style/Theme.DeviceDefault.DayNight")
+                        setAttribute("android:theme", "@android:style/Theme.DeviceDefault")
                     },
                 )
             }
@@ -349,8 +335,8 @@ val gmailMicrogSupportPatch: BytecodePatch = bytecodePatch(
 ) {
     compatibleWith(COMPATIBILITY_GMAIL)
     category(CATEGORY_MICROG)
-    keepIconAndNameOption = addKeepIconAndNameOption("Gmail")
-    microgPackageNameOption = addMicrogPackageNameOption("Gmail", MICROG_GMAIL_DEFAULT, PACKAGE_GMAIL)
+    addKeepIconAndNameOption("Gmail")
+    addMicrogPackageNameOption("Gmail", MICROG_GMAIL_DEFAULT, PACKAGE_GMAIL)
     val syncMinutes = intOption(
         key = "syncMinutes",
         default = 15,
@@ -363,27 +349,44 @@ val gmailMicrogSupportPatch: BytecodePatch = bytecodePatch(
             if (installer == InstallerType.MOUNT) PatchAvailability.UNAVAILABLE else PatchAvailability.DISABLED
         },
     )
-    // Explicitly depends ONLY on Settings Hub and MicroG resources — NEVER Play Protect bypass!
     dependsOn(gmailSettingsMenuPatch, gmailMicrogResourcesPatch)
     extendWith(EXTENSION_MPE)
 
     execute {
         markGmailFeatureApplied(GmailFeatureId.MICROG_SUPPORT)
 
-        // 1. Allow GMS client library to bind to MicroG-RE package
         val anchors = gmailMethodsUsing(setOf(SIGNATURE_HISTORY, GMS_VERSION_KEY))
         gmailMutable(anchors.gmailSingle(SIGNATURE_HISTORY, "Play services signature check")).apply {
             if (returnType != "Z" || parameterTypes.map(CharSequence::toString) != listOf("Landroid/content/pm/PackageInfo;", "Z")) {
                 throw PatchException("Gmail MicroG-RE: Play services signature check changed shape")
             }
-            addInstructions(0, "const/4 v0, 0x1\nreturn v0")
+            val isStatic = com.android.tools.smali.dexlib2.AccessFlags.STATIC.isSet(accessFlags)
+            val paramSlots = parameterTypes.size + if (isStatic) 0 else 1
+            val impl = implementation
+                ?: throw PatchException("Gmail MicroG-RE: Play services signature check missing body")
+            if (impl.registerCount <= paramSlots) {
+                throw PatchException("Gmail MicroG-RE: Play services signature check has no free local register")
+            }
+            val pkgParam = if (isStatic) "p0" else "p1"
+            val firstInsn = impl.instructions.firstOrNull()
+                ?: throw PatchException("Gmail MicroG-RE: Play services signature check empty body")
+            addInstructionsWithLabels(
+                0,
+                """
+                    invoke-static/range { $pkgParam .. $pkgParam }, $SAFE_CLASS->isMicrogPackage(Landroid/content/pm/PackageInfo;)Z
+                    move-result v0
+                    if-eqz v0, :zaxor_stock_sig_verify
+                    const/4 v0, 0x1
+                    return v0
+                """.trimIndent(),
+                ExternalLabel("zaxor_stock_sig_verify", firstInsn),
+            )
         }
         val availability = anchors[GMS_VERSION_KEY].orEmpty().filter {
             it.method.returnType == "I" && it.method.parameterTypes.map(CharSequence::toString) == listOf("Landroid/content/Context;", "I")
         }.singleOrNull() ?: throw PatchException("Gmail MicroG-RE: Play services availability check not found")
         gmailMutable(availability).addInstructions(0, "const/4 v0, 0x0\nreturn v0")
 
-        // 2. Guard MenuInflater String.charAt against empty XML-roundtripped Delete shortcut
         var shortcuts = 0
         val inflaters = mutableListOf<String>()
         classDefForEach { c -> if (c.superclass == "Landroid/view/MenuInflater;") inflaters += c.type }
@@ -404,7 +407,6 @@ val gmailMicrogSupportPatch: BytecodePatch = bytecodePatch(
         }
         if (shortcuts != 2) throw PatchException("Gmail MicroG-RE: expected 2 menu shortcut reads, found $shortcuts")
 
-        // 3. Quietly ignore API_UNAVAILABLE from optional first-party APIs absent in MicroG-RE
         val helper = gmailClassesLogging(PLAY_SERVICES_HELPER).singleOrNull()
             ?: throw PatchException("Gmail MicroG-RE: Play services helper not found")
         val failed = helper.methods.singleOrNull { m ->
@@ -419,11 +421,14 @@ val gmailMicrogSupportPatch: BytecodePatch = bytecodePatch(
                     insn.opcode == Opcode.IGET && it.definingClass == CONNECTION_RESULT && it.type == "I"
                 }
             } ?: throw PatchException("Gmail MicroG-RE: connection-failure error code field not found")
-            if (implementation!!.registerCount < 4) throw PatchException("Gmail MicroG-RE: connection-failure handler has no free registers")
+            if (gmailLocalRegisterCount() < 2) {
+                throw PatchException("Gmail MicroG-RE: connection-failure handler has no free local registers")
+            }
             addInstructionsWithLabels(
                 0,
                 """
-                    iget v0, p1, $CONNECTION_RESULT->${code.name}:I
+                    move-object/from16 v0, p1
+                    iget v0, v0, $CONNECTION_RESULT->${code.name}:I
                     const/16 v1, $API_UNAVAILABLE
                     if-ne v0, v1, :report
                     return-void
@@ -432,7 +437,6 @@ val gmailMicrogSupportPatch: BytecodePatch = bytecodePatch(
             )
         }
 
-        // 4. CoreComponentFactory: NeedsMicrog guidance & background sync starter
         val factory = mutableClassDefBy(COMPONENT_FACTORY)
         factory.methods.singleOrNull {
             it.name == "instantiateApplication" && it.returnType == "Landroid/app/Application;"
@@ -441,20 +445,20 @@ val gmailMicrogSupportPatch: BytecodePatch = bytecodePatch(
             val ret = returns.singleOrNull()
                 ?: throw PatchException("Gmail MicroG-RE: instantiateApplication return count=${returns.size}")
             val register = (ret.value as OneRegisterInstruction).registerA
-            val totalRegs = implementation!!.registerCount
-            if (parameterTypes.size != 2 || totalRegs < 2 || register > 15) {
-                throw PatchException(
-                    "Gmail MicroG-RE: instantiateApplication changed shape (params=${parameterTypes.size}, regs=$totalRegs, retReg=v$register)",
-                )
+            val regCount = implementation!!.registerCount
+            // Immediately before return-object v$register, all other registers are dead (never read again).
+            // CoreComponentFactory.instantiateApplication often has 0 locals (regs=3: p0..p2, ret=v0).
+            val syncRegIdx = if (register == 0) 1 else 0
+            if (parameterTypes.size != 2 || regCount < 2 || register > 15 || syncRegIdx >= regCount) {
+                throw PatchException("Gmail MicroG-RE: instantiateApplication changed shape (regs=$regCount, ret=v$register)")
             }
-            val syncRegIdx = (0 until totalRegs.coerceAtMost(16)).firstOrNull { it != register }
-                ?: throw PatchException("Gmail MicroG-RE: instantiateApplication has no scratch register != v$register")
+            val syncReg = "v$syncRegIdx"
             addGmailInstructionsAtLabel(
                 ret.index,
                 """
-                    invoke-static { v$register }, $NEEDS_MICROG_CLASS->app(Landroid/app/Application;)V
-                    const v$syncRegIdx, ${syncMinutes.value!!.coerceAtLeast(0)}
-                    invoke-static { v$register, v$syncRegIdx }, $BG_SYNC_CLASS->start(Landroid/app/Application;I)V
+                    invoke-static/range { v$register .. v$register }, $NEEDS_MICROG_CLASS->app(Landroid/app/Application;)V
+                    const $syncReg, ${syncMinutes.value!!.coerceAtLeast(0)}
+                    invoke-static { v$register, $syncReg }, $BG_SYNC_CLASS->start(Landroid/app/Application;I)V
                 """.trimIndent(),
             )
         } ?: throw PatchException("Gmail MicroG-RE: CoreComponentFactory.instantiateApplication not found")
@@ -465,19 +469,18 @@ val gmailMicrogSupportPatch: BytecodePatch = bytecodePatch(
         }?.addInstructions(
             0,
             """
-                invoke-static { p2 }, $NEEDS_MICROG_CLASS->activity(Ljava/lang/String;)Ljava/lang/String;
+                invoke-static/range { p2 .. p2 }, $NEEDS_MICROG_CLASS->activity(Ljava/lang/String;)Ljava/lang/String;
                 move-result-object p2
             """.trimIndent(),
         ) ?: throw PatchException("Gmail MicroG-RE: CoreComponentFactory.instantiateActivity not found")
 
-        // 5. MicroG-RE 7.4.0+ Push token refresh & GNP target package routing
         val application = gmailMethodsUsing(setOf(APPLICATION_TRACE))[APPLICATION_TRACE].orEmpty().singleOrNull {
             it.method.name == "attachBaseContext" &&
                 it.method.parameterTypes.map(CharSequence::toString) == listOf("Landroid/content/Context;")
         } ?: throw PatchException("Gmail MicroG-RE: Application.attachBaseContext not found")
         gmailMutable(application).addInstructions(
             0,
-            "invoke-static { p1 }, $PUSH_CLASS->prepare(Landroid/content/Context;)V",
+            "invoke-static/range { p1 .. p1 }, $PUSH_CLASS->prepare(Landroid/content/Context;)V",
         )
 
         val tokenGetter = gmailMethodsUsing(setOf(GNP_TOKEN_GETTER)).gmailSingle(GNP_TOKEN_GETTER, "GNP registration token")

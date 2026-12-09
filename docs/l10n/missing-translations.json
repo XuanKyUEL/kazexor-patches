@@ -1,8 +1,8 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-09T10:22:11Z",
+  "generatedAt": "2026-12-09T10:18:31Z",
   "verifiedCatalogMissingKeys": 0,
-  "pendingGlobalLocalesCount": 205,
+  "pendingGlobalLocalesCount": 202,
   "pendingGlobalLocales": [
     {
       "bcp47": "ady-JO",
@@ -16,13 +16,6 @@
       "englishName": "Adyghe (Türkiye)",
       "script": "Cyrl",
       "parentLocale": "ady",
-      "status": "DISCOVERED"
-    },
-    {
-      "bcp47": "az-Cyrl",
-      "englishName": "Azerbaijani",
-      "script": "Cyrl",
-      "parentLocale": "und",
       "status": "DISCOVERED"
     },
     {
@@ -810,13 +803,6 @@
       "status": "DISCOVERED"
     },
     {
-      "bcp47": "es-AR",
-      "englishName": "Spanish (Argentina)",
-      "script": "Latn",
-      "parentLocale": "es-419",
-      "status": "DISCOVERED"
-    },
-    {
       "bcp47": "es-BO",
       "englishName": "Spanish (Bolivia)",
       "script": "Latn",
@@ -1153,6 +1139,13 @@
       "status": "DISCOVERED"
     },
     {
+      "bcp47": "kok-Deva",
+      "englishName": "Konkani",
+      "script": "Deva",
+      "parentLocale": "kok",
+      "status": "DISCOVERED"
+    },
+    {
       "bcp47": "kok-Latn",
       "englishName": "Konkani",
       "script": "Latn",
@@ -1265,13 +1258,6 @@
       "status": "DISCOVERED"
     },
     {
-      "bcp47": "pa-Arab",
-      "englishName": "Punjabi",
-      "script": "Arab",
-      "parentLocale": "und",
-      "status": "DISCOVERED"
-    },
-    {
       "bcp47": "sd-Deva",
       "englishName": "Sindhi",
       "script": "Deva",
@@ -1338,13 +1324,6 @@
       "bcp47": "uz-Arab",
       "englishName": "Uzbek",
       "script": "Arab",
-      "parentLocale": "und",
-      "status": "DISCOVERED"
-    },
-    {
-      "bcp47": "uz-Cyrl",
-      "englishName": "Uzbek",
-      "script": "Cyrl",
       "parentLocale": "und",
       "status": "DISCOVERED"
     },

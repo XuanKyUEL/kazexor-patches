@@ -1,6 +1,6 @@
 {
   "schema": "kazexor-mini-chat-regression-report-v2",
-  "generated_at": "2026-12-09T10:45:58Z",
+  "generated_at": "2026-12-09T11:11:04Z",
   "status": "PASS",
   "mini_chat": {
     "zalo": {

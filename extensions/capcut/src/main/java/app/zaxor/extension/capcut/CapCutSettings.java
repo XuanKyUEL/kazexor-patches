@@ -471,7 +471,6 @@ public final class CapCutSettings {
                             || f.section == CapCutPatchFeature.Section.AUDIO
                             || f == CapCutPatchFeature.BLOCK_TELEMETRY_TRACKERS
                             || f == CapCutPatchFeature.ALLOW_FUNCTIONAL_HOSTS
-                            || f == CapCutPatchFeature.HIDE_STARTUP_SPLASH_ADS
                             || f == CapCutPatchFeature.SANITIZE_SHARED_LINKS
                             || f == CapCutPatchFeature.CRASH_HANDLER_LOGS
                             || f == CapCutPatchFeature.DRAFT_CRASH_RECOVERY_NOTICE
@@ -496,7 +495,6 @@ public final class CapCutSettings {
                             || f == CapCutPatchFeature.EXPORT_THERMAL_MONITOR
                             || f == CapCutPatchFeature.BLOCK_TELEMETRY_TRACKERS
                             || f == CapCutPatchFeature.ALLOW_FUNCTIONAL_HOSTS
-                            || f == CapCutPatchFeature.HIDE_STARTUP_SPLASH_ADS
                             || f == CapCutPatchFeature.CRASH_HANDLER_LOGS
                             || f == CapCutPatchFeature.FLOATING_SETTINGS_PILL);
                 }

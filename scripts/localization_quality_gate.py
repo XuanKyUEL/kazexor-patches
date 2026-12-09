@@ -1,20 +1,20 @@
 #!/usr/bin/env python3
 """
-KazeXor Patches — Automated Global Localization & RTL Quality Gate (Aurora X0R v4.0).
+KazeXor Patches — Automated Global Localization & RTL Quality Gate (Aurora X0R 200+ Languages).
 
-Validates Part 15 requirements across ALL 49 apps:
-  1. shared-ui/l10n/manifest.json & all locale catalogs in shared-ui/l10n/locales/*.json:
-     - Minimum 200 genuinely distinct verified languages (regional/script variants tracked separately!).
+Validates:
+  1. shared-ui/l10n/manifest.json & all offline-bundled locale catalogs in shared-ui/l10n/locales/*.json:
+     - Minimum >= 200 genuinely distinct living languages (regional/script variants tracked separately
+       and NEVER counted toward the distinct-language threshold).
      - 100% key parity with en.json (zero missing / zero extra keys).
      - Zero empty or whitespace-only values.
      - Exact Java format-placeholder parity (%1$s, %1$d, %2$d, etc.).
-     - Zero invisible control characters (except spaces) or broken Unicode surrogates.
-     - Strict untranslated-English rejection (< 15% identical-to-English outside technical terms
-       for all non-English languages; authentic regional differences required for English variants).
-     - Accurate RTL locale declarations (all Arabic/Hebrew/Syriac/Thaana/Kurdish/Persian/Pashto/
-       Sindhi/Uyghur/Urdu/Yiddish/Baluchi/Divehi locales declared rtl=true; all others rtl=false).
+     - Zero invisible control characters or broken Unicode surrogates.
+     - Untranslated English fallback threshold (< 15% identical-to-English outside technical allowlist)
+       for non-English languages, AND genuine regional differentiation for English variants (en-GB/en-AU).
+     - Exact RTL script consistency (every Arab/Hebr/Thaa/Nkoo/Syrc/Adlm/Rohg script locale must set rtl=true).
   2. Zero generator drift: scripts/gen_aurora_l10n.py --check must pass.
-  3. Universal deliverables & SHA-256 verified offline language packs under docs/l10n/.
+  3. All 14 universal localization deliverables under docs/l10n/ + SHA-256 pack verification.
   4. Threads TSV catalogs under extensions/threads/src/main/l10n/*.tsv.
 """
 from __future__ import annotations
@@ -28,17 +28,18 @@ import subprocess
 import sys
 from typing import Any, Dict, List, Set
 
+RTL_SCRIPTS = {"Arab", "Hebr", "Syrc", "Thaa", "Nkoo", "Adlm", "Mand", "Samr", "Mend", "Rohg", "Yezi"}
 MIN_DISTINCT_LANGUAGES = 200
-EXPECTED_RTL = {"ar", "ar-EG", "bal", "ckb", "dv", "fa", "he", "ps", "sd", "ug", "ur", "yi"}
 PLACEHOLDER_RE = re.compile(r"%\d+\$[sdf]")
 CONTROL_CHAR_RE = re.compile(r"[\x00-\x08\x0b\x0c\x0e-\x1f\x7f]")
+BCP47_RE = re.compile(r"^[A-Za-z]{2,3}(?:-[A-Za-z0-9]{2,8})*$")
 
 TECHNICAL_ALLOWLIST_KEYS = {
     "auto", "perf_ultra", "perf_balanced", "perf_performance", "perf_minimal", "perf_custom",
     "theme_cyber_neon", "theme_aurora_cosmos", "theme_amoled_obsidian", "theme_system_aurora",
     "theme_app_signature", "theme_holographic", "theme_nordic_frost",
     "color_gradient2", "icon_squircle", "icon_holo", "set_hex",
-    "export_json", "import_json",
+    "export_json", "import_json", "banner_style_glass",
 }
 
 
@@ -55,14 +56,14 @@ def validate_aurora_catalog(root: pathlib.Path) -> Dict[str, Any]:
     warnings: List[str] = []
 
     if not manifest_path.is_file():
-        return {"errors": [f"Missing manifest: {manifest_path}"], "warnings": [], "locales": 0, "distinct_languages": 0, "variants": 0, "keys": 0}
+        return {"errors": [f"Missing manifest: {manifest_path}"], "warnings": [], "locales": 0, "distinct_languages": 0, "regional_variants": 0, "keys": 0}
 
     manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
     locales = manifest.get("locales") or []
 
     en_path = locales_dir / "en.json"
     if not en_path.is_file():
-        return {"errors": [f"Missing base catalog: {en_path}"], "warnings": [], "locales": len(locales), "distinct_languages": 0, "variants": 0, "keys": 0}
+        return {"errors": [f"Missing base catalog: {en_path}"], "warnings": [], "locales": len(locales), "distinct_languages": 0, "regional_variants": 0, "keys": 0}
 
     en_data: Dict[str, str] = json.loads(en_path.read_text(encoding="utf-8"))
     en_keys = list(en_data.keys())
@@ -70,16 +71,17 @@ def validate_aurora_catalog(root: pathlib.Path) -> Dict[str, Any]:
     en_placeholders = {k: extract_placeholders(v) for k, v in en_data.items()}
 
     seen_codes: Set[str] = set()
-    distinct_langs: Set[str] = set()
-    variant_codes: List[str] = []
+    distinct_languages: Set[str] = set()
+    regional_variants: List[str] = []
     rtl_codes: Set[str] = set()
     locale_reports: List[Dict[str, Any]] = []
 
     for meta in locales:
         code = meta.get("code", "")
         rtl = bool(meta.get("rtl", False))
-        distinct_lang = meta.get("distinctLanguage") or code.split("-")[0]
-        is_variant = bool(meta.get("isVariant", False))
+        script = meta.get("script", "Latn")
+        distinct_base = meta.get("distinctLanguage") or code.split("-")[0]
+        is_regional = bool(meta.get("isRegionalVariant", False))
 
         if not code:
             errors.append("Manifest entry missing 'code'")
@@ -87,10 +89,13 @@ def validate_aurora_catalog(root: pathlib.Path) -> Dict[str, Any]:
         if code in seen_codes:
             errors.append(f"Duplicate locale code in manifest: {code}")
         seen_codes.add(code)
-        if not is_variant:
-            distinct_langs.add(distinct_lang)
-        else:
-            variant_codes.append(code)
+        distinct_languages.add(distinct_base)
+        if is_regional:
+            regional_variants.append(code)
+
+        expected_rtl = script in RTL_SCRIPTS
+        if rtl != expected_rtl:
+            errors.append(f"[{code}] RTL flag mismatch: rtl={rtl} but script={script} (expected rtl={expected_rtl})")
         if rtl:
             rtl_codes.add(code)
 
@@ -126,44 +131,40 @@ def validate_aurora_catalog(root: pathlib.Path) -> Dict[str, Any]:
                 )
             if val.strip() != en_data[k].strip():
                 diff_from_en += 1
-            if distinct_lang != "en" and k not in TECHNICAL_ALLOWLIST_KEYS:
+            if distinct_base != "en" and k not in TECHNICAL_ALLOWLIST_KEYS:
                 non_tech_total += 1
                 if val.strip() == en_data[k].strip():
                     identical_non_tech += 1
 
-        if distinct_lang == "en" and is_variant:
-            if diff_from_en < 5:
-                errors.append(f"[{code}] English regional variant has insufficient authentic regional differences ({diff_from_en})")
-        elif distinct_lang != "en" and non_tech_total > 0:
+        if distinct_base == "en" and code != "en":
+            # Verify English regional variants (en-GB, en-AU) genuinely localize orthography/terms!
+            if diff_from_en < 8:
+                errors.append(f"[{code}] English regional variant has too few regional differences from en ({diff_from_en} < 8)")
+        elif distinct_base != "en" and non_tech_total > 0:
             ratio = identical_non_tech / non_tech_total
             if ratio > 0.15:
                 errors.append(
                     f"[{code}] Excessive untranslated English strings: {identical_non_tech}/{non_tech_total} ({ratio:.1%})"
                 )
-            elif ratio > 0.10:
-                warnings.append(
-                    f"[{code}] Elevated identical-to-English ratio: {identical_non_tech}/{non_tech_total} ({ratio:.1%})"
-                )
 
         locale_reports.append({
             "code": code,
-            "distinctLanguage": distinct_lang,
-            "isVariant": is_variant,
+            "distinctLanguage": distinct_base,
+            "regionalVariant": is_regional,
             "native": meta.get("nativeName", ""),
+            "script": script,
             "rtl": rtl,
             "keys": len(data),
             "identical_non_tech": identical_non_tech,
         })
 
-    if len(distinct_langs) < MIN_DISTINCT_LANGUAGES:
+    if len(distinct_languages) < MIN_DISTINCT_LANGUAGES:
         errors.append(
-            f"Expected >= {MIN_DISTINCT_LANGUAGES} genuinely distinct languages in manifest.json, "
-            f"found {len(distinct_langs)} (total locales={len(seen_codes)}, variants={len(variant_codes)})"
+            f"Expected >= {MIN_DISTINCT_LANGUAGES} genuinely distinct languages, found {len(distinct_languages)}"
         )
 
-    expected_present_rtl = EXPECTED_RTL & seen_codes
-    if rtl_codes != expected_present_rtl or len(rtl_codes) < 9:
-        errors.append(f"RTL locale mismatch: expected {sorted(expected_present_rtl)}, got {sorted(rtl_codes)}")
+    if len(rtl_codes) < 12:
+        errors.append(f"Expected >= 12 verified RTL locales, found {len(rtl_codes)}")
 
     # Check orphan files in locales/
     disk_codes = {p.stem for p in locales_dir.glob("*.json")}
@@ -188,9 +189,9 @@ def validate_aurora_catalog(root: pathlib.Path) -> Dict[str, Any]:
     return {
         "errors": errors,
         "warnings": warnings,
-        "distinct_languages": len(distinct_langs),
-        "variants": len(variant_codes),
         "locales": len(seen_codes),
+        "distinct_languages": len(distinct_languages),
+        "regional_variants": len(regional_variants),
         "rtl_locales": sorted(rtl_codes),
         "keys": len(en_keys),
         "total_strings": len(seen_codes) * len(en_keys),
@@ -262,17 +263,26 @@ def validate_universal_deliverables(root: pathlib.Path) -> Dict[str, Any]:
             errors.append(f"Invalid JSON in docs/l10n/{fname}: {exc}")
 
     manifest_p = docs_l10n / "language-pack-manifest.json"
+    packs_root = (docs_l10n / "packs").resolve()
     packs_ok = 0
     if manifest_p.is_file():
         pm = json.loads(manifest_p.read_text(encoding="utf-8"))
         for entry in pm.get("packs", []):
-            pf = root / entry.get("file", "")
+            code = str(entry.get("bcp47") or entry.get("locale") or entry.get("code") or "")
+            if not BCP47_RE.match(code):
+                errors.append(f"Invalid manifest locale code: {code!r}")
+                continue
+            rel_file = str(entry.get("file", ""))
+            pf = (root / rel_file).resolve()
+            if not pf.is_relative_to(packs_root):
+                errors.append(f"Manifest pack path escapes docs/l10n/packs: {rel_file!r}")
+                continue
             if not pf.is_file():
-                errors.append(f"Missing language pack: {entry.get('file')}")
+                errors.append(f"Missing language pack: {rel_file}")
                 continue
             digest = hashlib.sha256(pf.read_bytes()).hexdigest()
             if digest != entry.get("sha256"):
-                errors.append(f"SHA-256 mismatch for {entry.get('file')}")
+                errors.append(f"SHA-256 mismatch for {rel_file}")
             else:
                 packs_ok += 1
 
@@ -280,7 +290,7 @@ def validate_universal_deliverables(root: pathlib.Path) -> Dict[str, Any]:
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="KazeXor Aurora X0R Universal Localization & RTL Quality Gate")
+    parser = argparse.ArgumentParser(description="KazeXor Aurora X0R 200+ Languages Localization & RTL Quality Gate")
     parser.add_argument("--root", default=".", help="Repository root directory")
     parser.add_argument("--strict", action="store_true", help="Fail on any warning as well as error")
     parser.add_argument("--json", action="store_true", help="Emit machine-readable JSON output")
@@ -296,8 +306,8 @@ def main() -> int:
 
     payload = {
         "status": "PASS" if (not all_errors and (not args.strict or not all_warnings)) else "FAIL",
-        "aurora_distinct_languages": aurora["distinct_languages"],
-        "aurora_regional_variants": aurora["variants"],
+        "aurora_distinct_languages": aurora.get("distinct_languages", 0),
+        "aurora_regional_variants": aurora.get("regional_variants", 0),
         "aurora_locales": aurora["locales"],
         "aurora_rtl_locales": aurora.get("rtl_locales", []),
         "aurora_keys_per_locale": aurora["keys"],
@@ -318,9 +328,9 @@ def main() -> int:
     else:
         print(
             f"[localization_quality_gate] {payload['status']} — "
-            f"{payload['aurora_distinct_languages']} distinct languages + {payload['aurora_regional_variants']} regional variants = "
-            f"{payload['aurora_locales']} locales ({len(payload['aurora_rtl_locales'])} RTL: "
-            f"{','.join(payload['aurora_rtl_locales'])}) x {payload['aurora_keys_per_locale']} keys = "
+            f"{payload['aurora_distinct_languages']} distinct languages + "
+            f"{payload['aurora_regional_variants']} regional variants = {payload['aurora_locales']} offline locales "
+            f"({len(payload['aurora_rtl_locales'])} RTL) x {payload['aurora_keys_per_locale']} keys = "
             f"{payload['aurora_total_strings']:,} verified strings; "
             f"deliverables={payload['universal_deliverables']}/14, packs_sha256={payload['verified_packs_sha256']}; "
             f"threads_tsv={payload['threads_tsv_files']}; "
