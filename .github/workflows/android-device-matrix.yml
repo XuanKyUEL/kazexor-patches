@@ -1,0 +1,60 @@
+name: Android Device & Localization Smoke
+
+on:
+  workflow_dispatch:
+    inputs:
+      apk_url:
+        description: HTTPS download URL for the patched APK built by the compatibility pipeline
+        required: true
+        type: string
+      apk_sha256:
+        description: Expected 64-character SHA-256 digest for the APK
+        required: true
+        type: string
+      package_name:
+        description: Installed target app package (the stock app must already be present)
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  device-smoke:
+    name: API ${{ matrix.api }} APK and locale smoke
+    strategy:
+      fail-fast: false
+      max-parallel: 5
+      matrix:
+        api: [24, 29, 32, 35, 38]
+    runs-on: [self-hosted, android-device, "android-api-${{ matrix.api }}"]
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - name: Run install, launch, crash and screenshot checks
+        shell: bash
+        env:
+          APK_URL: ${{ inputs.apk_url }}
+          APK_SHA256: ${{ inputs.apk_sha256 }}
+          PACKAGE_NAME: ${{ inputs.package_name }}
+          EXPECTED_API: ${{ matrix.api }}
+        run: |
+          case "$APK_URL" in https://*) ;; *) echo "APK URL must use HTTPS"; exit 1;; esac
+          mkdir -p artifacts
+          curl --fail --location --retry 3 "$APK_URL" -o artifacts/patched.apk
+          printf '%s  %s\n' "$APK_SHA256" artifacts/patched.apk | sha256sum --check --status
+          ACTUAL_API="$(adb shell getprop ro.build.version.sdk | tr -d '\r')"
+          test "$ACTUAL_API" = "$EXPECTED_API" || { echo "Expected API $EXPECTED_API, got $ACTUAL_API"; exit 1; }
+          SERIAL="$(adb devices | awk '$2 == "device" {print $1; exit}')"
+          test -n "$SERIAL" || { echo "No authorized device attached"; exit 1; }
+          python3 scripts/apk_device_smoke.py --serial "$SERIAL" --apk artifacts/patched.apk \
+            --package "$PACKAGE_NAME" --locales "en-US,vi-VN,ar" \
+            --screenshots "artifacts/screenshots/api-${EXPECTED_API}" \
+            --report "artifacts/device-api-${EXPECTED_API}.json"
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: android-api-${{ matrix.api }}-smoke
+          path: artifacts/
+          if-no-files-found: ignore
+          retention-days: 14
