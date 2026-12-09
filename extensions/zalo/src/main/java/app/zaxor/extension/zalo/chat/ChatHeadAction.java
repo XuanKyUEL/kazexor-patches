@@ -468,6 +468,36 @@ public final class ChatHeadAction {
         return views;
     }
 
+    /**
+     * Hook at the start of {@code HostFrameLayout.dispatchTouchEvent}: Mini Chat edge-swipe back.
+     * Returns true to keep the event from Zalo: the rest of an edge swipe taken from the chat.
+     */
+    public static boolean onHostTouchEvent(View host, android.view.MotionEvent event) {
+        if (host == null || event == null) return false;
+        try {
+            return MiniChatEdgeBack.onTouch(host, event);
+        } catch (Throwable error) {
+            ZaxorLog.swallowedOnce(Patch.CHAT_HEADS_INSTEAD_OF_ANDROID_BUBBLES, TAG,
+                "Mini Chat edge swipe tracking failed", error);
+            return false;
+        }
+    }
+
+    /**
+     * Hook at the start of {@code HostFrameLayout.dispatchKeyEvent}. Returns true to drop the event:
+     * only a late system back after {@link MiniChatEdgeBack} already sent one.
+     */
+    public static boolean onHostKeyEvent(View host, android.view.KeyEvent event) {
+        if (host == null || event == null) return false;
+        try {
+            return MiniChatEdgeBack.onKey(host, event);
+        } catch (Throwable error) {
+            ZaxorLog.swallowedOnce(Patch.CHAT_HEADS_INSTEAD_OF_ANDROID_BUBBLES, TAG,
+                "Mini Chat edge swipe key check failed", error);
+            return false;
+        }
+    }
+
     /** {@link MiniChatRestMode} started or stopped holding {@code view}'s window at alpha 0. */
     static void onRestModeChanged(View view) {
         reconcileOverlayWindows(view.getContext(), null, null);
