@@ -3,10 +3,6 @@ name: Canary & Rollback Artifact
 on:
   workflow_dispatch:
     inputs:
-      ref:
-        description: Branch, tag, or commit to build as a non-production validation artifact
-        required: true
-        type: string
       mode:
         description: Build a canary candidate or a rollback candidate from a known-good ref
         required: true
@@ -23,19 +19,24 @@ jobs:
     steps:
       - uses: actions/checkout@v7
         with:
-          ref: ${{ inputs.ref }}
+          ref: ${{ github.sha }}
+          persist-credentials: false
       - uses: actions/setup-java@v6
         with:
           distribution: temurin
           java-version: '21'
-      - uses: gradle/actions/setup-gradle@v6
+      - uses: gradle/actions/setup-gradle@3f5f9adaf7d9fecd50b5935e54106014257a94e6
+        with:
+          cache-disabled: true
       - name: Build and record candidate provenance
+        env:
+          BUILD_MODE: ${{ inputs.mode }}
         run: |
           ./gradlew :patches:buildAndroid --no-daemon --console=plain
           mkdir -p candidate
           cp patches/build/libs/patches-*.mpp candidate/
           git rev-parse HEAD > candidate/source-commit.txt
-          printf '%s\n' '${{ inputs.mode }}' > candidate/mode.txt
+          printf '%s\n' "$BUILD_MODE" > candidate/mode.txt
           sha256sum candidate/*.mpp > candidate/SHA256SUMS
       - uses: actions/upload-artifact@v7
         with:

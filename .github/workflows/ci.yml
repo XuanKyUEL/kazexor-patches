@@ -75,6 +75,7 @@ jobs:
           python3 scripts/test_crash_triage_engine.py
           python3 scripts/test_diagnostic_processor.py
           python3 scripts/test_apk_device_smoke.py
+          python3 scripts/test_workflow_dispatch_security.py
       - name: Check compatibility watcher syntax
         run: node --check scripts/upstream_version_watch.mjs
       - name: Audit release tooling and publish machine-readable status
@@ -110,7 +111,7 @@ jobs:
           java-version: '21'
 
       - name: Setup Gradle
-        uses: gradle/actions/setup-gradle@v6
+        uses: gradle/actions/setup-gradle@3f5f9adaf7d9fecd50b5935e54106014257a94e6
 
       - name: Cache Robolectric Android SDK jars
         uses: actions/cache@v4
