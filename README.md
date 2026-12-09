@@ -112,7 +112,7 @@ gh attestation verify patches-<version>.mpp --repo k4z3x0r/kazexor-patches
 <summary><strong>Click to expand / collapse the live 52-package index (auto-synced from <code>patches-list.json</code> on every release)</strong></summary>
 
 <!-- PATCHES_START -->
-> **[v1.82.1](https://github.com/k4z3x0r/kazexor-patches/releases/tag/v1.82.1)**&nbsp;&nbsp;&middot;&nbsp;&nbsp;`main`&nbsp;&nbsp;&middot;&nbsp;&nbsp;**2405 patches** across **52 apps**&nbsp;&nbsp;&middot;&nbsp;&nbsp;[Full details](PATCHES.md)
+> **[v1.83.0](https://github.com/k4z3x0r/kazexor-patches/releases/tag/v1.83.0)**&nbsp;&nbsp;&middot;&nbsp;&nbsp;`main`&nbsp;&nbsp;&middot;&nbsp;&nbsp;**2405 patches** across **52 apps**&nbsp;&nbsp;&middot;&nbsp;&nbsp;[Full details](PATCHES.md)
 
 | # | App | Patches | Version | Package |
 |---|---|---|---|---|

@@ -1,3 +1,11 @@
+## [1.83.0](https://github.com/k4z3x0r/kazexor-patches/compare/v1.82.1...v1.83.0) (2026-12-09)
+
+### ✨ New Features
+
+* **locket:** add 3-shot triptych, 2160px XL auto-armed photobooth, and daily/streak VIP widget frames ([70b853f](https://github.com/k4z3x0r/kazexor-patches/commit/70b853f8d16c6dbd2dfed7b1cc601be83659c674))
+* **locket:** add mint/sky/gold photobooth palettes, film sprockets, and Y2K/MintSky widget frames ([14e3172](https://github.com/k4z3x0r/kazexor-patches/commit/14e3172104179e39e02255dab67032c5466d6cbd))
+* **locket:** add split_2x1 photobooth, starry/floral widget frames, and winter snowfall FX ([4c5c574](https://github.com/k4z3x0r/kazexor-patches/commit/4c5c574045ed31299179468f152d473aef7e8e01))
+
 ## [1.82.1](https://github.com/k4z3x0r/kazexor-patches/compare/v1.82.0...v1.82.1) (2026-12-09)
 
 ### 🐛 Bug Fixes
