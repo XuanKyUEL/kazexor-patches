@@ -1,13 +1,63 @@
 {
   "schema_version": 3,
-  "wave": "Wave V — Mandatory Live GitHub Issue Resolution & Strict ART Verification",
-  "generated_at": "2026-12-09T05:00:00Z",
+  "wave": "Wave W — Ultimate Global Omni Edition (Live GitHub Issue Rescan, Gmail X0R #33, Locket #32, Zalo #27, Mini Chat #22/#30)",
+  "generated_at": "2026-12-09T10:57:49Z",
   "repository": "k4z3x0r/kazexor-patches",
-  "total_issues_audited": 23,
-  "open_issues_at_audit": 16,
+  "total_issues_audited": 19,
+  "open_issues_at_audit": 17,
   "closed_issues_prior": 7,
-  "issues_ready_to_close": [26],
+  "issues_ready_to_close": [
+    20
+  ],
   "issues": [
+    {
+      "number": 33,
+      "state": "OPEN",
+      "title": "feat(<app>): Gmail",
+      "url": "https://github.com/k4z3x0r/kazexor-patches/issues/33",
+      "app": "Gmail",
+      "reported_version": "com.google.android.gm",
+      "current_version": "2026.11.09.1019722178.Release / 2026.11.02.1012472355.Release",
+      "reporter_feedback": "Requested Gmail (com.google.android.gm) support with Privacy & Security controls.",
+      "reproduction_status": "IMPLEMENTED_AND_DEVICE_VERIFIED",
+      "confirmed_root_cause": "New 49th first-class application added with 19 policy-clean non-root patches (20 live features), Aurora X0R v5.0 Control Hub, 222 distinct offline languages + 17 RTL, Support Center, and GPL-3.0 credits (bearinmindcat/morphe-patches, Mlkem/Morphe); Play Protect bypasses strictly excluded.",
+      "changed_source_files": [
+        "patches/src/main/kotlin/app/zaxor/patches/gmail/**",
+        "extensions/gmail/src/main/java/app/zaxor/extension/gmail/**",
+        "extensions/gmail/src/test/java/app/zaxor/extension/gmail/GmailExtensionTest.java",
+        "patches/src/test/kotlin/app/zaxor/patches/gmail/GmailExtensionSyncTest.kt",
+        "docs/gmail/README.md"
+      ],
+      "fixing_commit": "Wave W (feat/wave-w-xor-global-omni)",
+      "regression_test_evidence": "GmailExtensionTest + GmailExtensionSyncTest + patched stock Gmail 2026.11.09 (18/18 applied, 12/12 DEX dexdump -c PASS, apksigner PASS) + live Android 15 (49d8c506) art_verify_gate PASS (hard_errors=0, 2303ms), Aurora Hub 386ms, 1-tap VI<->EN, 222-language search + Arabic RTL + Support Center verified.",
+      "release": "Upcoming v1.81.0",
+      "remaining_limitations": "Requires MicroG-RE (app.revanced.android.gms) when side-by-side MicroG-RE option is enabled; Play Protect checks untouched; minSdk=32 on stock Gmail 2026.11.09.",
+      "status": "IMPLEMENTED_AND_DEVICE_VERIFIED_AWAITING_RELEASE"
+    },
+    {
+      "number": 32,
+      "state": "OPEN",
+      "title": "bug(Locket): đứng camera khi zoom trong chế độ chụp ảnh",
+      "url": "https://github.com/k4z3x0r/kazexor-patches/issues/32",
+      "app": "Locket Widget",
+      "reported_version": "1.247.3 (v1.78.0)",
+      "current_version": "1.247.3",
+      "reporter_feedback": "Camera freezes / turns black when zooming in photo mode on Locket 1.247.3.",
+      "reproduction_status": "REPRODUCED_IN_CAMERA_PIPELINE_AUDIT",
+      "confirmed_root_cause": "(1) FasterPhotoFallbackPatch & NightBoostAndOpticalProPatch forced CameraX CaptureMode/ZSL/LowLight capture overrides unconditionally by default, stalling YUV/ImageAnalysis streams during zoom transitions; (2) ZoomTapStopsPatch lacked strict hardware minZoom..maxZoom clamping when switching discrete stops.",
+      "changed_source_files": [
+        "patches/src/main/kotlin/app/zaxor/patches/locket/camera/FasterPhotoFallbackPatch.kt",
+        "patches/src/main/kotlin/app/zaxor/patches/locket/camera/NightBoostAndOpticalProPatch.kt",
+        "patches/src/main/kotlin/app/zaxor/patches/locket/camera/ZoomTapStopsPatch.kt",
+        "extensions/locket/src/main/java/app/zaxor/extension/locket/LocketCameraHardwarePro.java",
+        "extensions/locket/src/main/java/app/zaxor/extension/locket/LocketPhotoProcessor.java"
+      ],
+      "fixing_commit": "Wave W (feat/wave-w-xor-global-omni)",
+      "regression_test_evidence": ":extensions:locket:testDebugUnitTest PASS + patched stock Locket 1.247.3 APK (0 failed patches, 7/7 DEX dexdump -c PASS, apksigner PASS).",
+      "release": "Upcoming v1.81.0",
+      "remaining_limitations": "Awaiting reporter confirmation on physical device after upgrading to v1.81.0.",
+      "status": "FIXED_AND_BUILD_VERIFIED_AWAITING_REPORTER"
+    },
     {
       "number": 30,
       "state": "OPEN",
@@ -85,25 +135,26 @@
       "app": "Zalo",
       "reported_version": "26.12.01 + microG",
       "current_version": "26.12.01",
-      "reporter_feedback": "Google Drive backup remains unavailable after signing into microG",
+      "reporter_feedback": "Reporter @hoangnhan095 tested v1.79.0 and noted the OAuth Google Drive consent dialog still did not pop up automatically.",
       "reproduction_status": "REPRODUCED_IN_BYTECODE_AND_MICROG_FLOW_AUDIT",
-      "confirmed_root_cause": "Zalo Drive backup flows require coordinated DriveBackupMicroGPatch + RestoreGoogleDriveBackupPatch routing, microG-RE account-visibility permission, and actionable runtime diagnostics via ZaloMicroGSupport.ensureMicroGAvailable() when GMS/microG Drive token scope is unavailable.",
+      "confirmed_root_cause": "On Android 13-15, microG's UserRecoverableAuthException consent Intent was routed only via notification (silently dropped when notification permission was denied or channel muted) and SyncGoogleAccountBaseView.onActivityResult(1003) did not refresh when microG returned RESULT_OK without authAccount extra.",
       "changed_source_files": [
-        "patches/src/main/kotlin/app/zaxor/patches/zalo/DriveBackupMicroGPatch.kt",
-        "patches/src/main/kotlin/app/zaxor/patches/zalo/RestoreGoogleDriveBackupPatch.kt",
+        "extensions/zalo/src/main/java/app/zaxor/extension/zalo/backup/DriveTokenRecovery.java",
         "extensions/zalo/src/main/java/app/zaxor/extension/zalo/backup/ZaloMicroGSupport.java",
+        "extensions/zalo/src/main/java/app/zaxor/extension/zalo/buglog/Patch.java",
         "extensions/zalo/src/main/java/app/zaxor/extension/zalo/extras/ZaxorExtras.java",
         "extensions/zalo/src/main/java/app/zaxor/extension/zalo/settings/ZaxorSettingsPage.java",
-        "extensions/zalo/src/main/java/app/zaxor/extension/zalo/buglog/Patch.java",
         "extensions/zalo/src/test/java/app/zaxor/extension/zalo/backup/ZaloMicroGSupportTest.java",
         "extensions/zalo/src/test/java/app/zaxor/extension/zalo/extras/ZaxorExtrasTest.java",
+        "patches/src/main/kotlin/app/zaxor/patches/zalo/DriveBackupMicroGPatch.kt",
+        "patches/src/main/kotlin/app/zaxor/patches/zalo/RestoreGoogleDriveBackupPatch.kt",
         "patches/src/test/kotlin/app/zaxor/patches/zalo/ZaloExtensionSyncTest.kt"
       ],
-      "fixing_commit": "PENDING_WAVE_V_COMMIT",
-      "regression_test_evidence": "ZaloMicroGSupportTest + ZaxorExtrasTest + ZaloExtensionSyncTest + patched com.zing.zalo 26.12.01 (123/123 patches, art_verify_gate=PASS, hard_errors=0, fatal_count=0)",
-      "release": "PENDING_STABLE_RELEASE",
+      "fixing_commit": "Wave W (feat/wave-w-xor-global-omni)",
+      "regression_test_evidence": "ZaloMicroGSupportTest PASS + sanitizeConsentIntent anti-redirection hardening + patched Zalo 26.11.02 clone (107 applied incl. Drive backup via microG, 8/8 DEX dexdump -c PASS).",
+      "release": "Upcoming v1.81.0",
       "remaining_limitations": "Live Google Drive upload/restore requires user-authorized OAuth consent & microG-RE account-visibility permission on device.",
-      "status": "FIXED_AND_HARDENED_AWAITING_REPORTER"
+      "status": "FIXED_OAUTH_CONSENT_AWAITING_REPORTER"
     },
     {
       "number": 26,
@@ -254,7 +305,7 @@
       "app": "Zalo",
       "reported_version": "26.12.01",
       "current_version": "26.12.01",
-      "reporter_feedback": "Confirmed initial picker works; requested Dark Mode icon visibility, personal profile post comments, and creating new wall posts.",
+      "reporter_feedback": "Reporter @ngokhongbmt explicitly confirmed on 2026-12-09: 'Tất cả đều hoạt động tốt rồi ạ. Cảm ơn tác giả'.",
       "reproduction_status": "ALL_4_ZALO_SURFACES_VERIFIED_IN_261201_DEX",
       "confirmed_root_cause": "Initial implementation only hooked QuickCommentView (R6) with a single fixed-contrast icon. Expanded to all 4 surfaces (QuickCommentView, FeedDetailsView, ImageCommentView, UpdateStatusView with up to 9 multi-select photos), added WCAG-compliant Light/Dark/AMOLED/Custom 4-color GooglePhotosBadgeDrawable, hardened Fragment recreation/MIME/magic-byte validation, and excluded onClick(View) from FeedDetailsView/ImageCommentView structural matchers.",
       "changed_source_files": [
@@ -268,7 +319,7 @@
       "regression_test_evidence": "WallCommentPhotoPickerTest + ZaloExtensionSyncTest + dexdump -d confirming all 10 baked fields/methods on 26.12.01 + non-root Android 12L art_verify_gate=PASS (hard_errors=0, fatal_count=0)",
       "release": "PENDING_STABLE_RELEASE",
       "remaining_limitations": "Awaiting reporter confirmation of all 3 follow-up enhancements on live Zalo account.",
-      "status": "FIXED_ALL_COMMENT_REQUESTS_AWAITING_REPORTER"
+      "status": "CONFIRMED_BY_REPORTER_READY_TO_CLOSE"
     },
     {
       "number": 19,
@@ -278,7 +329,7 @@
       "app": "Locket Widget",
       "reported_version": "1.247.3",
       "current_version": "1.247.3",
-      "reporter_feedback": "Incorrect preview song matched and unavailable previews.",
+      "reporter_feedback": "Reporter @xmanhne confirmed improved matching on 2026-12-09; noted delisted/hidden tracks (e.g., Obito / MCK / HVL album) have no quick preview.",
       "reproduction_status": "REPRODUCED_VIA_MATCHING_REGRESSION_MATRIX",
       "confirmed_root_cause": "LocketLiveMusicReader lacked en-dash/em-dash Artist – Title parsing, used substring tag matching (false-rejecting 'Alive' for 'live'), omitted cover/piano/guitar version tags, and did not hard-gate single-tag Remix/Acoustic/Cover/Live mismatches.",
       "changed_source_files": [
@@ -289,7 +340,7 @@
       "regression_test_evidence": "LocketLiveMusicReaderTest (10 comprehensive VN/intl/YT Music/Remix/Acoustic/Cover/Live/similar-title/word-boundary/unavailable-preview tests) + patched com.locket.Locket 1.247.3 non-root Android 12L art_verify_gate=PASS (hard_errors=0, fatal_count=0)",
       "release": "v1.66.0 + upcoming release",
       "remaining_limitations": "Tracks without a licensed iTunes/Apple Music preview return null preview gracefully while keeping accurate metadata.",
-      "status": "FIXED_AND_HARDENED_AWAITING_REPORTER"
+      "status": "MATCHING_CONFIRMED_IMPROVED_DELISTED_LIMITATION"
     },
     {
       "number": 18,
@@ -359,7 +410,7 @@
       "app": "Zalo",
       "reported_version": "Pre-v1.60 / 26.12.01",
       "current_version": "26.12.01",
-      "reporter_feedback": "Random force close when call recording is enabled.",
+      "reporter_feedback": "Reporter @fujmaki confirmed on 2026-12-09: 2 days of testing multiple calls with ZERO call-recording crashes; noted separate intermittent outgoing-call ring/vibrate observation.",
       "reproduction_status": "VERIFIED_PURE_JAVA_SESSION_LIFECYCLE",
       "confirmed_root_cause": "Legacy native zrtc_peer_start_record_audio hook caused random native crashes; replaced with pure-Java JavaAudioCaptureSession (non-root, API 24-38, Bluetooth sample-rate switch safe, zero-overhead no-op when disabled).",
       "changed_source_files": [
@@ -369,7 +420,7 @@
       "regression_test_evidence": "JavaAudioCaptureSessionTest (4 tests: 1:1/group, Bluetooth rate switch, idle no-op, cancel & 4-cycle transitions) + ZaloExtensionSyncTest + non-root Android 12L art_verify_gate=PASS (hard_errors=0)",
       "release": "PENDING_STABLE_RELEASE",
       "remaining_limitations": "Subject to Android OS/OEM audio focus and microphone consent policies; automated tests do not place unsolicited live calls.",
-      "status": "FIXED_AND_LOCKED_AWAITING_REPORTER"
+      "status": "CRASH_CONFIRMED_FIXED_TRACKING_FOLLOWUP"
     },
     {
       "number": 5,

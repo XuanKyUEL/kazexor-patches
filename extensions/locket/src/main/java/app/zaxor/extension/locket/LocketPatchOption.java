@@ -1850,10 +1850,10 @@ public enum LocketPatchOption {
             Type.BOOL,
             0,
             1,
-            "true",
+            "false",
             "",
             "Night Low-Light Boost",
-            "Enables hardware low-light camera boost in dim lighting when supported by the active sensor",
+            "Enables hardware low-light camera boost in dim lighting when supported by the active sensor (opt-in for Android 15–17 zoom stability)",
             new Preset[0],
             true
     ),

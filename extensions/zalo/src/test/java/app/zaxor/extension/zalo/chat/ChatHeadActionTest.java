@@ -466,4 +466,42 @@ public class ChatHeadActionTest {
         assertEquals(0.0f, ChatHeadAction.sanitizeRequestedAlpha(-1.0f), 0.0f);
         assertEquals(0.6f, ChatHeadAction.sanitizeRequestedAlpha(0.6f), 0.0f);
     }
+
+    @Test
+    public void dimBehindStrippedOnHiddenAndPassthroughAndStackedOpacityRespectsAospCeiling() {
+        // 1) FLAG_DIM_BEHIND stripped on hidden and passthrough overlays, restored on show
+        int hiddenDim = ChatHeadAction.computeSafeOverlayFlags(
+            ChatHeadAction.FLAG_DIM_BEHIND | ChatHeadAction.FLAG_NOT_TOUCH_MODAL, 720, 960, false);
+        assertEquals(0, hiddenDim & ChatHeadAction.FLAG_DIM_BEHIND);
+        assertTrue((hiddenDim & ChatHeadAction.FLAG_NOT_TOUCHABLE) != 0);
+
+        int passthroughDim = ChatHeadAction.computeSafeOverlayFlags(
+            ChatHeadAction.FLAG_NOT_TOUCHABLE | ChatHeadAction.FLAG_DIM_BEHIND, 720, 960, true);
+        assertEquals(0, passthroughDim & ChatHeadAction.FLAG_DIM_BEHIND);
+        assertTrue((passthroughDim & ChatHeadAction.FLAG_NOT_FOCUSABLE) != 0);
+
+        Object dimToken = new Object();
+        int[] dfwh = { ChatHeadAction.FLAG_DIM_BEHIND | ChatHeadAction.FLAG_NOT_TOUCH_MODAL, 720, 960 };
+        float[] dalpha = { 1.0f };
+        ChatHeadAction.applyOverlaySanitization(dimToken, 35, 0.8f, false, false, dfwh, dalpha);
+        assertEquals(0, dfwh[0] & ChatHeadAction.FLAG_DIM_BEHIND);
+        ChatHeadAction.applyOverlaySanitization(dimToken, 35, 0.8f, true, false, dfwh, dalpha);
+        assertTrue("FLAG_DIM_BEHIND must restore cleanly on visible touchable window",
+            (dfwh[0] & ChatHeadAction.FLAG_DIM_BEHIND) != 0);
+
+        // 2) Stacked passthrough overlay opacity satisfies 1 - (1 - a)^n <= maxObscuringOpacity
+        float singleCap = ChatHeadAction.computeStackedOverlayOpacityCap(0.8f, 1);
+        assertEquals(0.8f, singleCap, 0.001f);
+        for (int count = 2; count <= 4; count++) {
+            float perWin = ChatHeadAction.computeStackedOverlayOpacityCap(0.8f, count);
+            double combined = 1.0d - Math.pow(1.0d - perWin, count);
+            assertTrue("Combined obscuring opacity for n=" + count + " must stay <= 0.8f, got " + combined,
+                combined <= 0.8001d && perWin > 0.0f && perWin < 0.8f);
+        }
+
+        // 3) Empty transparent ViewGroup counts as proxy; opaque/populated ViewGroup does not
+        FakeOverlayView customLeaf = new FakeOverlayView();
+        assertFalse(ChatHeadAction.isTransparentEmptyProxyView(customLeaf));
+        assertFalse(ChatHeadAction.isTransparentEmptyProxyView(null));
+    }
 }

@@ -167,6 +167,17 @@ final class LocketVipWidgetDialog extends Dialog {
                 {LocketVipWidgetEngine.FRAME_GOLD_GLOW, "Gold Glow"},
                 {LocketVipWidgetEngine.FRAME_NEON_CYBER, "Neon Cyber"},
                 {LocketVipWidgetEngine.FRAME_POLAROID, "Polaroid VIP"},
+                {LocketVipWidgetEngine.FRAME_PASTEL_SAKURA, "Pastel Sakura"},
+                {LocketVipWidgetEngine.FRAME_RETRO_VHS, "Retro Film"},
+                {LocketVipWidgetEngine.FRAME_MINT_SKY, "Pastel Sky"},
+                {LocketVipWidgetEngine.FRAME_Y2K_CHROME, "Y2K Chrome"},
+                {LocketVipWidgetEngine.FRAME_STARRY_NIGHT, "Starry Night"},
+                {LocketVipWidgetEngine.FRAME_FLORAL_ROSE, "Floral Rose"},
+                {LocketVipWidgetEngine.FRAME_CHERRY, "Cherry Cream 🍒"},
+                {LocketVipWidgetEngine.FRAME_HOLO, "Holo Prism 🌈"},
+                {LocketVipWidgetEngine.FRAME_PEACH, "Peach Sorbet 🍑"},
+                {LocketVipWidgetEngine.FRAME_BLUE_CLOUD, "Sky Cloud ☁️"},
+                {LocketVipWidgetEngine.FRAME_DAILY_ROTATE, LocketI18n.tr("Xoay theo ngày 🎲", "Daily Auto 🎲")},
         }, false);
 
         TextView pushBtn = new TextView(hostActivity);

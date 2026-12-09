@@ -265,6 +265,7 @@ class ExtensionBridgeVerificationTest {
             "TikTokConstants", "TwitterConstants", "TwitchConstants", "LineConstants",
             "TruecallerConstants", "FacebookLiteConstants", "DuolingoConstants",
             "CamScannerConstants", "NetflixTvConstants", "PicsArtConstants", "Cloudflare1111Constants",
+            "GmailConstants",
         )
         val dollarSentinel = "\u0001"
 

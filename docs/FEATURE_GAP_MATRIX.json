@@ -1,11 +1,11 @@
 {
   "schema_version": "1.0.0",
-  "wave": "Wave V Ultimate Portfolio Integration",
-  "generated_at": "2026-12-09T03:46:59Z",
+  "wave": "Wave W (Global Omni + Gmail X0R + 222 Distinct Languages)",
+  "generated_at": "2026-12-09T10:24:08Z",
   "repositories_probed": 332,
   "active_external_providers": 263,
-  "portfolio_apps_count": 48,
-  "total_live_kazexor_patches": 2306,
+  "portfolio_apps_count": 49,
+  "total_live_kazexor_patches": 2336,
   "total_unique_external_candidates": 2869,
   "global_status_counts": {
     "ALREADY_IMPLEMENTED": 948,
@@ -30561,7 +30561,7 @@
     "com.lemon.lvoverseas": {
       "app_name": "CapCut",
       "package_name": "com.lemon.lvoverseas",
-      "our_patch_count": 79,
+      "our_patch_count": 90,
       "external_providers_count": 2,
       "external_providers": [
         {
@@ -56543,10 +56543,190 @@
         "EXCLUDED": 1,
         "VERIFIED": 1
       }
+    },
+    "com.google.android.gm": {
+      "app_name": "Gmail",
+      "package_name": "com.google.android.gm",
+      "our_patch_count": 20,
+      "external_providers_count": 2,
+      "external_providers": [
+        {
+          "repo": "bearinmindcat/morphe-patches",
+          "url": "https://github.com/bearinmindcat/morphe-patches",
+          "head_sha": "304897985853",
+          "head_date": "2026-12-09T00:00:00Z",
+          "license": "GPL-3.0",
+          "patch_count": 13,
+          "source_files_count": 14
+        },
+        {
+          "repo": "Mlkem/Morphe",
+          "url": "https://github.com/Mlkem/Morphe",
+          "head_sha": "ea1c9eca1336",
+          "head_date": "2026-12-09T00:00:00Z",
+          "license": "GPL-3.0",
+          "patch_count": 1,
+          "source_files_count": 3
+        }
+      ],
+      "candidates": [
+        {
+          "external_patch_name": "Hide ads",
+          "primary_provider": "bearinmindcat/morphe-patches",
+          "primary_commit_sha": "304897985853",
+          "license": "GPL-3.0",
+          "status": "INTEGRATED",
+          "kazexor_patch_names": [
+            "Hide ads"
+          ],
+          "rationale": "Integrated with live-toggleable Aurora Hub switch in GmailPrivacyAndAdsPatches.kt (AdItemsCoordinatorImpl fetch bypass)."
+        },
+        {
+          "external_patch_name": "Remove telemetry",
+          "primary_provider": "bearinmindcat/morphe-patches",
+          "primary_commit_sha": "304897985853",
+          "license": "GPL-3.0",
+          "status": "INTEGRATED",
+          "kazexor_patch_names": [
+            "Remove telemetry"
+          ],
+          "rationale": "Integrated Clearcut/Primes/Cronet/AD_ID manifest cleanup + RFC 2606 .invalid survey/promo routing + live-toggleable link-click & GrowthKit hooks."
+        },
+        {
+          "external_patch_name": "Block remote images",
+          "primary_provider": "bearinmindcat/morphe-patches",
+          "primary_commit_sha": "304897985853",
+          "license": "GPL-3.0",
+          "status": "INTEGRATED",
+          "kazexor_patch_names": [
+            "Block remote images"
+          ],
+          "rationale": "Integrated straight-line RETURN_VOID filterShowImagesSetting hook with clobber guard and live Aurora toggle."
+        },
+        {
+          "external_patch_name": "Strip link trackers",
+          "primary_provider": "bearinmindcat/morphe-patches",
+          "primary_commit_sha": "304897985853",
+          "license": "GPL-3.0",
+          "status": "INTEGRATED",
+          "kazexor_patch_names": [
+            "Strip link trackers"
+          ],
+          "rationale": "Integrated google.com/url unwrapper and utm_*/fbclid/gclid stripper preserving safeRedirectReason= phishing warnings."
+        },
+        {
+          "external_patch_name": "Turn off Smart Compose",
+          "primary_provider": "bearinmindcat/morphe-patches",
+          "primary_commit_sha": "304897985853",
+          "license": "GPL-3.0",
+          "status": "INTEGRATED",
+          "kazexor_patch_names": [
+            "Turn off Smart Compose"
+          ],
+          "rationale": "Integrated live-toggleable sc_enabled / sr-enabled preference getter hooks."
+        },
+        {
+          "external_patch_name": "Hide AI",
+          "primary_provider": "bearinmindcat/morphe-patches",
+          "primary_commit_sha": "304897985853",
+          "license": "GPL-3.0",
+          "status": "INTEGRATED",
+          "kazexor_patch_names": [
+            "Hide AI"
+          ],
+          "rationale": "Integrated GenAiEligibilityInfo, SidekickEligibilityCheckerImpl, search/toolbar/Meet Gemini suppression preserving calendar detection."
+        },
+        {
+          "external_patch_name": "Hide upsells",
+          "primary_provider": "bearinmindcat/morphe-patches",
+          "primary_commit_sha": "304897985853",
+          "license": "GPL-3.0",
+          "status": "INTEGRATED",
+          "kazexor_patch_names": [
+            "Hide upsells"
+          ],
+          "rationale": "Integrated dismissible storage banner, Google One card, Gemini AI Pro upsell, and Workspace offer hiding preserving full-storage alerts."
+        },
+        {
+          "external_patch_name": "Black theme",
+          "primary_provider": "bearinmindcat/morphe-patches",
+          "primary_commit_sha": "304897985853",
+          "license": "GPL-3.0",
+          "status": "INTEGRATED",
+          "kazexor_patch_names": [
+            "Black theme"
+          ],
+          "rationale": "Integrated pure #000000 AMOLED Material 3 colors.xml and WebView conv.css/compose.css dark blocks."
+        },
+        {
+          "external_patch_name": "Extra compact list",
+          "primary_provider": "bearinmindcat/morphe-patches",
+          "primary_commit_sha": "304897985853",
+          "license": "GPL-3.0",
+          "status": "INTEGRATED",
+          "kazexor_patch_names": [
+            "Extra compact list"
+          ],
+          "rationale": "Integrated compact conversation row layout/dimens tightening plus live-toggleable square sender avatars."
+        },
+        {
+          "external_patch_name": "Mark as read in notifications",
+          "primary_provider": "bearinmindcat/morphe-patches",
+          "primary_commit_sha": "304897985853",
+          "license": "GPL-3.0",
+          "status": "INTEGRATED",
+          "kazexor_patch_names": [
+            "Mark as read in notifications"
+          ],
+          "rationale": "Integrated native Mark as read notification action for Exchange/IMAP/POP3 with parameter clobber verification."
+        },
+        {
+          "external_patch_name": "Change app name",
+          "primary_provider": "bearinmindcat/morphe-patches",
+          "primary_commit_sha": "304897985853",
+          "license": "GPL-3.0",
+          "status": "INTEGRATED",
+          "kazexor_patch_names": [
+            "Change app name"
+          ],
+          "rationale": "Integrated clean launcher label customization without mutating localized in-app strings."
+        },
+        {
+          "external_patch_name": "Add microG-RE support",
+          "primary_provider": "bearinmindcat/morphe-patches",
+          "primary_commit_sha": "304897985853",
+          "license": "GPL-3.0",
+          "status": "INTEGRATED",
+          "kazexor_patch_names": [
+            "Add microG-RE support"
+          ],
+          "rationale": "Integrated side-by-side MicroG-RE packaging, push routing, and background sync strictly without Play Protect bypasses."
+        },
+        {
+          "external_patch_name": "Hide accounts in switcher",
+          "primary_provider": "Mlkem/Morphe",
+          "primary_commit_sha": "ea1c9eca1336",
+          "license": "GPL-3.0",
+          "status": "INTEGRATED",
+          "kazexor_patch_names": [
+            "Account switcher visibility"
+          ],
+          "rationale": "Integrated SHA-256 local account switcher visibility filter (GmailAccountSwitcherVisibilityPatch.kt & GmailAccountVisibility.java)."
+        },
+        {
+          "external_patch_name": "Skip Play Protect screen",
+          "primary_provider": "bearinmindcat/morphe-patches",
+          "primary_commit_sha": "304897985853",
+          "license": "GPL-3.0",
+          "status": "EXCLUDED",
+          "kazexor_patch_names": [],
+          "rationale": "Explicitly excluded by KazeXor security policy (Part 31): Play Protect / device certification integrity checks must never be bypassed."
+        }
+      ]
     }
   },
-  "total_live_patches": 1832,
-  "portfolio_packages_count": 50,
+  "total_live_patches": 2336,
+  "portfolio_packages_count": 51,
   "source_commit": "8bfb3e7d",
   "status_breakdown": {
     "ALREADY_IMPLEMENTED": 958,

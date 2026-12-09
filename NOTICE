@@ -487,6 +487,23 @@ projects under GPL-3.0:
     26.49 Issue #28 fix (dynamic `HIDDEN` enum resolution in `HideExploreFeedPatch` +
     Placemark `hasAd()Z` reflection in `SearchAds` / `HideAdsPatch`).
 
+  - Gmail X0R (com.google.android.gm 2026.11.09.1019722178.Release / 2026.11.02.1012472355.Release,
+    19 policy-clean non-root patches; strictly excluding Play Protect certification bypasses):
+    bearinmindcat/morphe-patches (GPL-3.0: Hide ads, Hide AI, Hide upsells, Block remote images,
+    Strip link trackers preserving phishing warnings, Remove telemetry, Turn off Smart Compose,
+    Pure Black AMOLED theme, Extra compact list & live-toggleable square avatars, Mark as read
+    notification action for Exchange/IMAP/POP3, Change app name, and side-by-side MicroG-RE
+    support with push routing & background sync), Mlkem/Morphe (GPL-3.0: structural Account
+    switcher visibility filter), plus original KazeXor Aurora Control Hub, Hide bottom Meet &
+    Chat tabs, Biometric & PIN App Lock, External Link Safety Guard, Recents FLAG_SECURE shield,
+    and OLED Display Comfort / Floating X0R Pill.
+
+Unicode CLDR Data (Language, Script & Territory Metadata):
+  Localization metadata (ISO 639/BCP 47 language names, scripts, and territory indices for
+  the 222+ distinct offline Patch Settings languages) references Unicode CLDR data,
+  Copyright © 1991-2026 Unicode, Inc., licensed under the Unicode License v3
+  (https://www.unicode.org/license.txt), which is GPL-3.0 compatible.
+
 Portions of the Zalo Liquid glass navigation bar extension
 (extensions/zalo/src/main/java/app/zaxor/extension/zalo/navigation/liquidglass/)
 are derived from QWEA0/Liquid-Glass-Android, Copyright (c) 2025-2026 pandadog,

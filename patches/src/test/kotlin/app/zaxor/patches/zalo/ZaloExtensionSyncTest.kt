@@ -135,6 +135,10 @@ class ZaloExtensionSyncTest {
             drivePatch.contains("GMS_AUTH_AVAILABILITY_MIN_VERSION") && drivePatch.contains("->ensureMicroGAvailable(Landroid/content/Context;)Z"),
             "DriveBackupMicroGPatch must guard GoogleAuthUtil.ensurePlayServicesAvailable (8400000) with ZaloMicroGSupport.ensureMicroGAvailable",
         )
+        assertTrue(
+            drivePatch.contains("->interceptSyncActivityResult(Ljava/lang/Object;IILandroid/content/Intent;)Z"),
+            "DriveBackupMicroGPatch must intercept SyncGoogleAccountBaseView.onActivityResult so microG OAuth consent RESULT_OK without authAccount extra recovers cleanly (#27)",
+        )
         val extrasSrc = File(repoRoot, "extensions/zalo/src/main/java/app/zaxor/extension/zalo/extras/ZaxorExtras.java").readText()
         assertTrue(
             extrasSrc.contains("ZaxorPrefs.bool(context, ZaxorPrefs.RESTORE_GOOGLE_DRIVE_BACKUP, true)"),

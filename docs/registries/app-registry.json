@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-09T03:46:59Z",
+  "generated_at": "2026-12-09T10:57:49Z",
   "applications": [
     {
       "package": "com.instagram.android",
@@ -59,7 +59,7 @@
       "package": "com.lemon.lvoverseas",
       "app_name": "CapCut",
       "priority": true,
-      "kazexor_live_patch_count": 81,
+      "kazexor_live_patch_count": 90,
       "morphe_total_collections": 3,
       "morphe_external_collections": 2,
       "morphe_total_external_patch_defs": 36,
@@ -814,11 +814,25 @@
         "name": "KineMaster",
         "category": "Video Players & Editors"
       }
+    },
+    {
+      "package": "com.google.android.gm",
+      "app_name": "Gmail",
+      "priority": true,
+      "kazexor_live_patch_count": 19,
+      "morphe_total_collections": 3,
+      "morphe_external_collections": 2,
+      "morphe_total_external_patch_defs": 20,
+      "morphe_unique_external_names": 19,
+      "verified_target_version": "2026.11.09.1019722178.Release",
+      "policy_notes": "Zero Play Protect/certification bypasses; GPL-3.0 credits bearinmindcat/morphe-patches & Mlkem/Morphe"
     }
   ],
-  "wave": "Wave V",
+  "wave": "Wave W — Ultimate Global Omni Edition (49 Apps / 50 Extensions / 222 Distinct Languages)",
   "total_live_patches": 2308,
   "total_patches": 2308,
   "active_app_count": 50,
-  "total_apps": 50
+  "total_apps": 50,
+  "total_unique_patches": 2336,
+  "total_package_assignments": 2404
 }
