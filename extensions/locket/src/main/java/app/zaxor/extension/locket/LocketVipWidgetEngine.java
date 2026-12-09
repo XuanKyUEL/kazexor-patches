@@ -455,7 +455,7 @@ public final class LocketVipWidgetEngine {
         }
         Bitmap out = Bitmap.createBitmap(size, size, Bitmap.Config.ARGB_8888);
         Canvas c = new Canvas(out);
-        Paint imgPaint = new Paint(Paint.ANTI_ALIAS_FLAG | Paint.FILTER_BITMAP_FLAG);
+        Paint imgPaint = new Paint(Paint.ANTI_ALIAS_FLAG | Paint.FILTER_BITMAP_FLAG | Paint.DITHER_FLAG);
 
         if (FRAME_POLAROID.equals(effectiveStyle)) {
             c.drawColor(0xFFFAF9F6);
@@ -494,7 +494,7 @@ public final class LocketVipWidgetEngine {
         c.drawBitmap(src, null, full, imgPaint);
         c.restore();
 
-        Paint glow = new Paint(Paint.ANTI_ALIAS_FLAG);
+        Paint glow = new Paint(Paint.ANTI_ALIAS_FLAG | Paint.DITHER_FLAG);
         glow.setStyle(Paint.Style.STROKE);
         glow.setStrokeWidth(stroke);
         if (FRAME_NEON_CYBER.equals(effectiveStyle)) {
