@@ -379,14 +379,6 @@ public final class ChatHeadAction {
         return views;
     }
 
-    /** The alpha Zalo itself asked for on {@code view}'s window, before any cap. */
-    static float requestedOverlayAlpha(View view) {
-        synchronized (OVERLAY_WINDOWS) {
-            OverlayWindow window = OVERLAY_WINDOWS.get(view);
-            return window != null ? window.requestedAlpha : 0.0f;
-        }
-    }
-
     /** {@link MiniChatRestMode} started or stopped holding {@code view}'s window at alpha 0. */
     static void onRestModeChanged(View view) {
         reconcileOverlayWindows(view.getContext(), null, null);

@@ -41,8 +41,8 @@ import app.zaxor.extension.zalo.buglog.ZaxorLog;
  * help there: only alpha 0 does.
  *
  * <p>So while the bubble sits still, this copies its pixels into the small touch window and sets
- * the full-screen window's alpha to 0. The touch window shows the copy first, so the bubble never
- * disappears. Any change to what the full-screen window draws, a move, a new badge, the chat
+ * the full-screen window's alpha to 0. The touch window shows the copy first, at the alpha the
+ * full-screen window had, so the bubble neither disappears nor changes how it looks. Any change to what the full-screen window draws, a move, a new badge, the chat
  * opening, makes Zalo's own window visible again before the copy is removed, and the bubble rests
  * again once it has been still for {@link #IDLE_MS}. Without {@code PixelCopy} for windows (before
  * Android 14), or when anything does not match exactly, nothing changes.
@@ -53,9 +53,11 @@ final class MiniChatRestMode {
     private static final String BUBBLE_CLASS_SUFFIX = ".ChatHead";
 
     /** How long the bubble must stay unchanged before it rests. */
-    static final long IDLE_MS = 350;
-    /** How long a window swap may take to reach the screen; both copies show meanwhile. */
+    static final long IDLE_MS = 150;
+    /** Longest a window swap may take to reach the screen; both copies show meanwhile. */
     static final long HANDOVER_MS = 100;
+    /** Time the system needs after a window's frame to apply its new window alpha. */
+    static final long FRAME_SETTLE_MS = 32;
     /** How often a resting bubble re-checks windows no frame of the host reports on. */
     static final long WATCHDOG_MS = 1000;
     private static final float SLOP_PX = 2.0f;
@@ -253,7 +255,7 @@ final class MiniChatRestMode {
                 done[0] = true;
                 finishEnter(captureGeneration);
             };
-            plan.proxy.getViewTreeObserver().registerFrameCommitCallback(handover);
+            afterNextFrame(plan.proxy, handover);
             MAIN.postDelayed(handover, HANDOVER_MS);
         } catch (Throwable error) {
             fail("snapshot", error);
@@ -304,8 +306,19 @@ final class MiniChatRestMode {
         }
         if (snapshot != null) {
             if (wasResting && !now) {
+                // Keep the copy until Zalo's window is back on screen: its next frame plus the
+                // time the system takes to apply the window alpha, at most HANDOVER_MS.
                 MAIN.removeCallbacks(CLEAR_SNAPSHOT);
                 MAIN.postDelayed(CLEAR_SNAPSHOT, HANDOVER_MS);
+                if (host != null && host.isAttachedToWindow()) {
+                    final int exitGeneration = generation;
+                    afterNextFrame(host, () -> {
+                        if (exitGeneration != generation) return;
+                        MAIN.removeCallbacks(CLEAR_SNAPSHOT);
+                        MAIN.postDelayed(CLEAR_SNAPSHOT, FRAME_SETTLE_MS);
+                    });
+                    host.invalidate();
+                }
             } else {
                 clearSnapshotNow();
             }
@@ -363,7 +376,7 @@ final class MiniChatRestMode {
         bitmap.setDensity(Bitmap.DENSITY_NONE);
         SnapshotDrawable drawable = new SnapshotDrawable(bitmap,
             plan.captureRect.left - plan.proxyRect.left, plan.captureRect.top - plan.proxyRect.top);
-        drawable.setAlpha(Math.round(255 * Math.max(0.0f, Math.min(1.0f, plan.hostAlpha))));
+        drawable.setAlpha(Math.round(255 * plan.shownAlpha));
         snapshot = drawable;
         proxy.setBackground(drawable);
         if (proxyRef.get() != proxy) {
@@ -462,7 +475,7 @@ final class MiniChatRestMode {
         List<Drawn> drawn;
         Rect proxyRect;
         Rect captureRect;
-        float hostAlpha;
+        float shownAlpha;
     }
 
     /** A view that puts pixels on screen, where it does so in host window coordinates. */
@@ -482,8 +495,9 @@ final class MiniChatRestMode {
     private static String evaluate(View host, Plan plan) {
         String hostProblem = hostProblem(host);
         if (hostProblem != null) return hostProblem;
-        float hostAlpha = ChatHeadAction.requestedOverlayAlpha(host);
-        if (hostAlpha <= 0.0f) return "bubble window is transparent";
+        // The copy keeps the alpha the window shows now, so resting changes nothing on screen.
+        float shownAlpha = ((WindowManager.LayoutParams) host.getLayoutParams()).alpha;
+        if (!(shownAlpha > 0.0f)) return "bubble window is transparent";
         List<Drawn> drawn = collectDrawn(host);
         if (drawn.isEmpty()) return "nothing drawn";
         RectF union = new RectF();
@@ -525,7 +539,7 @@ final class MiniChatRestMode {
         plan.drawn = drawn;
         plan.proxyRect = proxyRect;
         plan.captureRect = capture;
-        plan.hostAlpha = hostAlpha;
+        plan.shownAlpha = Math.min(1.0f, shownAlpha);
         return null;
     }
 
@@ -686,6 +700,17 @@ final class MiniChatRestMode {
 
     private static boolean onMainThread() {
         return Looper.myLooper() == Looper.getMainLooper();
+    }
+
+    /** Runs {@code action} on the main thread once {@code view}'s window has submitted its next frame. */
+    private static void afterNextFrame(View view, Runnable action) {
+        view.getViewTreeObserver().registerFrameCommitCallback(() -> {
+            if (onMainThread()) {
+                action.run();
+            } else {
+                MAIN.post(action);
+            }
+        });
     }
 
     /** Copies window pixels with {@link PixelCopy} (Android 14+). */
