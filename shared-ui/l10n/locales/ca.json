@@ -190,5 +190,9 @@
   "support_safe_recovery": "Mode de recuperació segura",
   "support_safe_recovery_desc": "Pausa els pegats opcionals i restaura valors segurs en la propera obertura",
   "support_troubleshooting": "Guia de resolució de problemes",
-  "support_troubleshooting_desc": "Llista de comprovació per a inici, instal·lació clonada, temes i sense root"
+  "support_troubleshooting_desc": "Llista de comprovació per a inici, instal·lació clonada, temes i sense root",
+  "lang_quick_switch": "Canvi ràpid",
+  "lang_browse_all": "Explora tots els idiomes (idiomes %1$d • variants %2$d)",
+  "lang_collapse_all": "Amaga tots els idiomes",
+  "lang_recommended": "Recomanat"
 }

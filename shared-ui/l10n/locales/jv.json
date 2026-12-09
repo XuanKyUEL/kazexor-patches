@@ -190,5 +190,9 @@
   "support_safe_recovery": "Mode Pamulihan Aman",
   "support_safe_recovery_desc": "Lèrènaké patch opsional lan balèkna setèlan gawan aman nalika mbukak manèh",
   "support_troubleshooting": "Pandhuan Ngatasi Masalah",
-  "support_troubleshooting_desc": "Dhaptar priksa kanggo miwiti, pasang klon, téma, lan priksa tanpa root"
+  "support_troubleshooting_desc": "Dhaptar priksa kanggo miwiti, pasang klon, téma, lan priksa tanpa root",
+  "lang_quick_switch": "Ngalih cepet",
+  "lang_browse_all": "Telusuri Kabeh Basa (Basa %1$d • Varian %2$d)",
+  "lang_collapse_all": "Singidaken Kabeh Basa",
+  "lang_recommended": "Dianjurake"
 }

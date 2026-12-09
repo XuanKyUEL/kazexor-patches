@@ -1,9 +1,14 @@
 {
   "status": "PASS",
-  "aurora_locales": 96,
+  "aurora_distinct_languages": 214,
+  "aurora_regional_variants": 10,
+  "aurora_locales": 224,
   "aurora_rtl_locales": [
     "ar",
+    "ar-EG",
+    "bal",
     "ckb",
+    "dv",
     "fa",
     "he",
     "ps",
@@ -12,11 +17,11 @@
     "ur",
     "yi"
   ],
-  "aurora_keys_per_locale": 192,
-  "aurora_total_strings": 18432,
+  "aurora_keys_per_locale": 196,
+  "aurora_total_strings": 43904,
   "threads_tsv_files": 11,
   "universal_deliverables": 14,
-  "verified_packs_sha256": 96,
+  "verified_packs_sha256": 224,
   "errors": [],
   "warnings": []
 }

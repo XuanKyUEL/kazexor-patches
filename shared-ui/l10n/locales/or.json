@@ -190,5 +190,9 @@
   "support_safe_recovery": "ନିରାପଦ ପୁନରୁଦ୍ଧାର ମୋଡ୍",
   "support_safe_recovery_desc": "ବୈକଳ୍ପିକ ପ୍ୟାଚ୍ ସ୍ଥଗିତ ରଖନ୍ତୁ ଓ ପରବର୍ତ୍ତୀ ଖୋଲାରେ ନିରାପଦ ଡିଫଲ୍ଟ ଫେରାନ୍ତୁ",
   "support_troubleshooting": "ସମସ୍ୟା ସମାଧାନ ମାର୍ଗଦର୍ଶିକା",
-  "support_troubleshooting_desc": "ଆରମ୍ଭ, କ୍ଲୋନ୍ ସଂସ୍ଥାପନ, ଥିମ୍ ଓ ରୁଟ୍ ବିହୀନ ଯାଞ୍ଚ ତାଲିକା"
+  "support_troubleshooting_desc": "ଆରମ୍ଭ, କ୍ଲୋନ୍ ସଂସ୍ଥାପନ, ଥିମ୍ ଓ ରୁଟ୍ ବିହୀନ ଯାଞ୍ଚ ତାଲିକା",
+  "lang_quick_switch": "ଦ୍ରୁତ ସୁଇଚ୍",
+  "lang_browse_all": "ସମସ୍ତ ଭାଷା ବ୍ରାଉଜ୍ କରନ୍ତୁ (%1$d ଭାଷା • %2$d ପ୍ରକାର)",
+  "lang_collapse_all": "ସମସ୍ତ ଭାଷା ଲୁଚାନ୍ତୁ |",
+  "lang_recommended": "ପରାମର୍ଶିତ"
 }

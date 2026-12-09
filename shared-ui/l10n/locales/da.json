@@ -190,5 +190,9 @@
   "support_safe_recovery": "Sikker gendannelsestilstand",
   "support_safe_recovery_desc": "Sæt valgfrie patches på pause og gendan sikre standarder",
   "support_troubleshooting": "Fejlfindingsguide",
-  "support_troubleshooting_desc": "Tjekliste til opstart, klon, temaer og uden root"
+  "support_troubleshooting_desc": "Tjekliste til opstart, klon, temaer og uden root",
+  "lang_quick_switch": "Hurtig skift",
+  "lang_browse_all": "Gennemse alle sprog (%1$d sprog • %2$d varianter)",
+  "lang_collapse_all": "Skjul alle sprog",
+  "lang_recommended": "Anbefales"
 }

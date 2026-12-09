@@ -190,5 +190,9 @@
   "support_safe_recovery": "안전 복구 모드",
   "support_safe_recovery_desc": "선택 패치를 일시 중지하고 안전한 기본값으로 복원",
   "support_troubleshooting": "문제 해결 가이드",
-  "support_troubleshooting_desc": "실행, 복제 설치, 테마 및 비루팅 점검 목록"
+  "support_troubleshooting_desc": "실행, 복제 설치, 테마 및 비루팅 점검 목록",
+  "lang_quick_switch": "퀵 스위치",
+  "lang_browse_all": "모든 언어 찾아보기(%1$d 언어 • %2$d 변형)",
+  "lang_collapse_all": "모든 언어 숨기기",
+  "lang_recommended": "추천"
 }

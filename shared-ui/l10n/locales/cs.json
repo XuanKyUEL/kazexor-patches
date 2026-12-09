@@ -190,5 +190,9 @@
   "support_safe_recovery": "Bezpečný režim obnovy",
   "support_safe_recovery_desc": "Pozastavit volitelné záplaty a obnovit bezpečný výchozí stav",
   "support_troubleshooting": "Průvodce řešením problémů",
-  "support_troubleshooting_desc": "Kontrolní seznam pro spuštění, klon, motivy a bez rootu"
+  "support_troubleshooting_desc": "Kontrolní seznam pro spuštění, klon, motivy a bez rootu",
+  "lang_quick_switch": "Rychlý přepínač",
+  "lang_browse_all": "Procházet všechny jazyky (jazyky %1$d • varianty %2$d)",
+  "lang_collapse_all": "Skrýt všechny jazyky",
+  "lang_recommended": "Doporučeno"
 }

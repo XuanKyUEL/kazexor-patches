@@ -190,5 +190,9 @@
   "support_safe_recovery": "د خوندي رغونې حالت",
   "support_safe_recovery_desc": "اختیاري پیچونه وځنډوئ او په بل پرانیستلو کې خوندي اصلي تنظیمات بېرته راولئ",
   "support_troubleshooting": "د ستونزو د حل لارښود",
-  "support_troubleshooting_desc": "د پیل، کلون نصب، تمونو او بې روټه کتنو چک لېست"
+  "support_troubleshooting_desc": "د پیل، کلون نصب، تمونو او بې روټه کتنو چک لېست",
+  "lang_quick_switch": "چټک سویچ",
+  "lang_browse_all": "ټولې ژبې براوز کړئ (%1$d ژبې • %2$d ډولونه)",
+  "lang_collapse_all": "ټولې ژبې پټ کړئ",
+  "lang_recommended": "وړاندیز شوی"
 }

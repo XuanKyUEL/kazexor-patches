@@ -190,5 +190,9 @@
   "support_safe_recovery": "Veilige Herstelmodus",
   "support_safe_recovery_desc": "Onderbreek opsionele regstellings en herstel veilige verstekwaardes by volgende oopmaak",
   "support_troubleshooting": "Foutsporingsgids",
-  "support_troubleshooting_desc": "Kontrolelys vir opstart, klooninstallasie, temas en sonder-root kontroles"
+  "support_troubleshooting_desc": "Kontrolelys vir opstart, klooninstallasie, temas en sonder-root kontroles",
+  "lang_quick_switch": "Vinnige skakelaar",
+  "lang_browse_all": "Blaai deur alle tale (%1$d tale • %2$d variante)",
+  "lang_collapse_all": "Versteek alle tale",
+  "lang_recommended": "Aanbeveel"
 }

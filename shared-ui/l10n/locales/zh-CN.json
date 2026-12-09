@@ -190,5 +190,9 @@
   "support_safe_recovery": "安全恢复模式",
   "support_safe_recovery_desc": "暂停可选补丁并在下次打开时恢复安全默认设置",
   "support_troubleshooting": "故障排查指南",
-  "support_troubleshooting_desc": "启动、双开安装、主题与免 Root 检查清单"
+  "support_troubleshooting_desc": "启动、双开安装、主题与免 Root 检查清单",
+  "lang_quick_switch": "快速切换",
+  "lang_browse_all": "浏览所有语言（%1$d 语言 • %2$d 变体）",
+  "lang_collapse_all": "隐藏所有语言",
+  "lang_recommended": "推荐"
 }

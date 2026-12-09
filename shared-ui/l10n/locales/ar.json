@@ -190,5 +190,9 @@
   "support_safe_recovery": "وضع الاسترداد الآمن",
   "support_safe_recovery_desc": "إيقاف التصحيحات الاختيارية مؤقتاً واستعادة الإعدادات الآمنة",
   "support_troubleshooting": "دليل استكشاف الأخطاء",
-  "support_troubleshooting_desc": "قائمة فحص التشغيل والنسخ والسمات والعمل دون روت"
+  "support_troubleshooting_desc": "قائمة فحص التشغيل والنسخ والسمات والعمل دون روت",
+  "lang_quick_switch": "التبديل السريع",
+  "lang_browse_all": "تصفح جميع اللغات (لغات %1$d • متغيرات %2$d)",
+  "lang_collapse_all": "إخفاء كافة اللغات",
+  "lang_recommended": "موصى به"
 }

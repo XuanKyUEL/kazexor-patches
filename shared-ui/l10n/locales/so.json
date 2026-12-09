@@ -190,5 +190,9 @@
   "support_safe_recovery": "Habka Soo-kabashada Ammaan",
   "support_safe_recovery_desc": "Haki hagaajinta ikhtiyaariga ah oo soo celi dejinta ammaanka furitaanka xiga",
   "support_troubleshooting": "Hagaha Xallinta Dhibaatooyinka",
-  "support_troubleshooting_desc": "Liiska hubinta bilowga, rakibidda nuqulka, mawduucyada iyo hubinta root la'aanta"
+  "support_troubleshooting_desc": "Liiska hubinta bilowga, rakibidda nuqulka, mawduucyada iyo hubinta root la'aanta",
+  "lang_quick_switch": "Degdeg ah",
+  "lang_browse_all": "Baadh Dhammaan Luqadaha ( Luuqadaha %1$d • Kala duwanaanshaha %2$d)",
+  "lang_collapse_all": "Qari Dhammaan Luqadaha",
+  "lang_recommended": "lagu taliyay"
 }

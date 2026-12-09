@@ -11,7 +11,10 @@ import android.content.Intent;
 import android.content.res.AssetFileDescriptor;
 import android.content.res.Resources;
 import android.graphics.Insets;
+import android.graphics.PixelFormat;
 import android.graphics.Rect;
+import android.graphics.drawable.ColorDrawable;
+import android.graphics.drawable.Drawable;
 import android.hardware.input.InputManager;
 import android.net.Uri;
 import android.os.Build;
@@ -556,11 +559,66 @@ public final class MessengerVoiceAndStoryHelpers {
                 || type == WindowManager.LayoutParams.TYPE_PRIORITY_PHONE
                 || type == WindowManager.LayoutParams.TYPE_SYSTEM_ERROR;
     }
+    static final int CHAT_HEAD_FLAG_DIM_BEHIND = WindowManager.LayoutParams.FLAG_DIM_BEHIND;
     static final int CHAT_HEAD_FLAG_NOT_FOCUSABLE = WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE;
     static final int CHAT_HEAD_FLAG_NOT_TOUCHABLE = WindowManager.LayoutParams.FLAG_NOT_TOUCHABLE;
     static final int CHAT_HEAD_FLAG_NOT_TOUCH_MODAL = WindowManager.LayoutParams.FLAG_NOT_TOUCH_MODAL;
     private static final int CUTOUT_SHORT_EDGES = 1;
     private static final int CUTOUT_ALWAYS = 3;
+
+    /**
+     * Computes the per-overlay opacity ceiling for {@code overlayCount} stacked passthrough
+     * Chat Head overlays under Android 12–18 {@code InputDispatcher}'s combined opacity rule
+     * ({@code 1 - prod(1 - alpha_i) <= maxObscuringOpacity}).
+     */
+    static float computeStackedChatHeadOpacityCap(float maxObscuringOpacity, int overlayCount) {
+        float cap = (maxObscuringOpacity > 0.0f && maxObscuringOpacity <= 1.0f)
+                ? maxObscuringOpacity
+                : DEFAULT_MAX_OBSCURING_OPACITY;
+        if (overlayCount <= 1) return cap;
+        double perWindow = 1.0d - Math.pow(Math.max(0.0d, 1.0d - cap), 1.0d / overlayCount);
+        float computed = (float) Math.max(0.01d, Math.min(cap, perWindow - 0.005d));
+        return Float.isNaN(computed) ? cap : computed;
+    }
+
+    private static boolean isTransparentDrawable(Drawable bg) {
+        if (bg == null) return true;
+        try {
+            if (bg instanceof ColorDrawable) {
+                return (((ColorDrawable) bg).getColor() >>> 24) == 0;
+            }
+            @SuppressWarnings("deprecation")
+            int opacity = bg.getOpacity();
+            return opacity == PixelFormat.TRANSPARENT;
+        } catch (Throwable ignored) {
+            return false;
+        }
+    }
+
+    /**
+     * Returns {@code true} for plain transparent touch-proxy {@link View}s or empty transparent
+     * {@link ViewGroup} containers with zero visible non-proxy children.
+     */
+    static boolean isTransparentEmptyChatHeadProxy(View view) {
+        return isTransparentEmptyChatHeadProxy(view, 0);
+    }
+
+    private static boolean isTransparentEmptyChatHeadProxy(View view, int depth) {
+        if (view == null || depth > 4) return false;
+        if (!isTransparentDrawable(view.getBackground())) return false;
+        if (view.getClass() == View.class) return true;
+        if (view instanceof ViewGroup) {
+            ViewGroup group = (ViewGroup) view;
+            int childCount = group.getChildCount();
+            for (int i = 0; i < childCount; i++) {
+                View child = group.getChildAt(i);
+                if (child == null || child.getVisibility() != View.VISIBLE) continue;
+                if (!isTransparentEmptyChatHeadProxy(child, depth + 1)) return false;
+            }
+            return true;
+        }
+        return false;
+    }
 
     static float computeSafeChatHeadAlpha(
             int sdkInt,
@@ -586,11 +644,11 @@ public final class MessengerVoiceAndStoryHelpers {
     static int computeSafeChatHeadFlags(int flags, int width, int height, boolean isVisible) {
         if (!isVisible) {
             return (flags | CHAT_HEAD_FLAG_NOT_TOUCHABLE | CHAT_HEAD_FLAG_NOT_FOCUSABLE)
-                    & ~CHAT_HEAD_FLAG_NOT_TOUCH_MODAL;
+                    & ~(CHAT_HEAD_FLAG_NOT_TOUCH_MODAL | CHAT_HEAD_FLAG_DIM_BEHIND);
         }
         boolean notTouchable = (flags & CHAT_HEAD_FLAG_NOT_TOUCHABLE) != 0;
         if (notTouchable) {
-            return flags | CHAT_HEAD_FLAG_NOT_FOCUSABLE;
+            return (flags | CHAT_HEAD_FLAG_NOT_FOCUSABLE) & ~CHAT_HEAD_FLAG_DIM_BEHIND;
         }
         boolean focusable = (flags & CHAT_HEAD_FLAG_NOT_FOCUSABLE) == 0;
         boolean fullScreen = (width == ViewGroup.LayoutParams.MATCH_PARENT
@@ -602,20 +660,21 @@ public final class MessengerVoiceAndStoryHelpers {
     }
 
     private static final class SavedChatHeadState {
-        final int addedFlags;
-        final int clearedFlags;
+        final int addedFlagsMask;
+        final int clearedFlagsMask;
         final int width;
         final int height;
 
-        SavedChatHeadState(int addedFlags, int clearedFlags, int width, int height) {
-            this.addedFlags = addedFlags;
-            this.clearedFlags = clearedFlags;
+        SavedChatHeadState(int addedFlagsMask, int clearedFlagsMask, int width, int height) {
+            this.addedFlagsMask = addedFlagsMask;
+            this.clearedFlagsMask = clearedFlagsMask;
             this.width = width;
             this.height = height;
         }
     }
 
     private static final WeakHashMap<Object, SavedChatHeadState> SAVED_CHAT_HEAD_STATES = new WeakHashMap<>();
+    private static final WeakHashMap<Object, Boolean> ACTIVE_PASSTHROUGH_CHAT_HEADS = new WeakHashMap<>();
     private static final WeakHashMap<View, Boolean> DETACH_CLEANUP_ATTACHED = new WeakHashMap<>();
 
     static float computeSafeChatHeadAlpha(
@@ -672,7 +731,7 @@ public final class MessengerVoiceAndStoryHelpers {
             }
             if (saved != null) {
                 // Undo ONLY the bitmask deltas we injected while preserving any unrelated flags Messenger updated
-                origFlags = (origFlags & ~saved.addedFlags) | saved.clearedFlags;
+                origFlags = (origFlags & ~saved.addedFlagsMask) | saved.clearedFlagsMask;
                 if (origWidth == 0 && origHeight == 0 && (saved.width != 0 || saved.height != 0)) {
                     origWidth = saved.width;
                     origHeight = saved.height;
@@ -702,6 +761,9 @@ public final class MessengerVoiceAndStoryHelpers {
 
     static void clearSavedChatHeadState(Object viewToken) {
         if (viewToken == null) return;
+        synchronized (ACTIVE_PASSTHROUGH_CHAT_HEADS) {
+            ACTIVE_PASSTHROUGH_CHAT_HEADS.remove(viewToken);
+        }
         synchronized (SAVED_CHAT_HEAD_STATES) {
             SAVED_CHAT_HEAD_STATES.remove(viewToken);
         }
@@ -710,7 +772,7 @@ public final class MessengerVoiceAndStoryHelpers {
     public static void sanitizeChatHeadLayoutParams(View view, WindowManager.LayoutParams lp) {
         if (lp == null || !isOverlayWindowType(lp.type)) return;
         boolean isVisible = (view == null || view.getVisibility() == View.VISIBLE);
-        boolean isPlainViewClass = (view != null && view.getClass() == View.class);
+        boolean isEmptyProxy = isTransparentEmptyChatHeadProxy(view);
         float maxOpacity = DEFAULT_MAX_OBSCURING_OPACITY;
         if (Build.VERSION.SDK_INT >= 31 && view != null && view.getContext() != null) {
             try {
@@ -720,10 +782,23 @@ public final class MessengerVoiceAndStoryHelpers {
                 }
             } catch (Throwable ignored) {}
         }
+        int passthroughCount = 1;
+        if (view != null) {
+            boolean willBePassthrough = isVisible && !isEmptyProxy && (lp.flags & CHAT_HEAD_FLAG_NOT_TOUCHABLE) != 0;
+            synchronized (ACTIVE_PASSTHROUGH_CHAT_HEADS) {
+                if (willBePassthrough) {
+                    ACTIVE_PASSTHROUGH_CHAT_HEADS.put(view, Boolean.TRUE);
+                    passthroughCount = Math.max(1, ACTIVE_PASSTHROUGH_CHAT_HEADS.size());
+                } else {
+                    ACTIVE_PASSTHROUGH_CHAT_HEADS.remove(view);
+                }
+            }
+        }
+        float effectiveCap = computeStackedChatHeadOpacityCap(maxOpacity, passthroughCount);
         int[] fwh = { lp.flags, lp.width, lp.height };
         float[] alphaArr = { lp.alpha };
         applyChatHeadSanitization(
-                view, Build.VERSION.SDK_INT, maxOpacity, isVisible, isPlainViewClass, fwh, alphaArr);
+                view, Build.VERSION.SDK_INT, effectiveCap, isVisible, isEmptyProxy, fwh, alphaArr);
         lp.flags = fwh[0];
         lp.width = fwh[1];
         lp.height = fwh[2];

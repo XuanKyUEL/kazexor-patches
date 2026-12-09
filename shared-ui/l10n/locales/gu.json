@@ -190,5 +190,9 @@
   "support_safe_recovery": "સુરક્ષિત રિકવરી મોડ",
   "support_safe_recovery_desc": "વૈકલ્પિક પૅચ થોભાવો અને આગલી વખતે સુરક્ષિત ડિફૉલ્ટ પુનઃસ્થાપિત કરો",
   "support_troubleshooting": "મુશ્કેલી નિવારણ માર્ગદર્શિકા",
-  "support_troubleshooting_desc": "સ્ટાર્ટઅપ, ક્લોન ઇન્સ્ટૉલ, થીમ અને રૂટ વગરની તપાસ સૂચિ"
+  "support_troubleshooting_desc": "સ્ટાર્ટઅપ, ક્લોન ઇન્સ્ટૉલ, થીમ અને રૂટ વગરની તપાસ સૂચિ",
+  "lang_quick_switch": "ઝડપી સ્વિચ",
+  "lang_browse_all": "બધી ભાષાઓ બ્રાઉઝ કરો (%1$d ભાષાઓ • %2$d ચલ)",
+  "lang_collapse_all": "બધી ભાષાઓ છુપાવો",
+  "lang_recommended": "ભલામણ કરેલ"
 }

@@ -190,5 +190,9 @@
   "support_safe_recovery": "Yanayin Farfaɗowa Mai Aminci",
   "support_safe_recovery_desc": "Dakatar da facin zaɓi kuma maido da saituna masu aminci a buɗewa ta gaba",
   "support_troubleshooting": "Jagorar Magance Matsaloli",
-  "support_troubleshooting_desc": "Jerin dubawa don farawa, sanya kwafi, jigogi da gwajin ba tare da root ba"
+  "support_troubleshooting_desc": "Jerin dubawa don farawa, sanya kwafi, jigogi da gwajin ba tare da root ba",
+  "lang_quick_switch": "Sauya Sauri",
+  "lang_browse_all": "Nemo Duk Harsuna (harsunan %1$d • bambance-bambancen %2$d)",
+  "lang_collapse_all": "Boye Duk Harsuna",
+  "lang_recommended": "Nasiha"
 }

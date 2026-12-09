@@ -190,5 +190,9 @@
   "support_safe_recovery": "Drošais atkopšanas režīms",
   "support_safe_recovery_desc": "Apturēt papildu ielāpus un nākamajā atvēršanā atjaunot drošos noklusējumus",
   "support_troubleshooting": "Problēmu novēršanas ceļvedis",
-  "support_troubleshooting_desc": "Kontrolsaraksts palaišanai, klona instalēšanai, motīviem un darbam bez root"
+  "support_troubleshooting_desc": "Kontrolsaraksts palaišanai, klona instalēšanai, motīviem un darbam bez root",
+  "lang_quick_switch": "Ātrā pārslēgšana",
+  "lang_browse_all": "Browse All Languages (%1$d languages • %2$d variants)",
+  "lang_collapse_all": "Slēpt visas valodas",
+  "lang_recommended": "Ieteicams"
 }

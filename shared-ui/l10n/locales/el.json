@@ -190,5 +190,9 @@
   "support_safe_recovery": "Ασφαλής λειτουργία επαναφοράς",
   "support_safe_recovery_desc": "Παύση προαιρετικών παρεμβάσεων και επαναφορά ασφαλών προεπιλογών",
   "support_troubleshooting": "Οδηγός αντιμετώπισης προβλημάτων",
-  "support_troubleshooting_desc": "Έλεγχοι εκκίνησης, κλώνου, θεμάτων και λειτουργίας χωρίς root"
+  "support_troubleshooting_desc": "Έλεγχοι εκκίνησης, κλώνου, θεμάτων και λειτουργίας χωρίς root",
+  "lang_quick_switch": "Γρήγορος διακόπτης",
+  "lang_browse_all": "Περιήγηση σε όλες τις γλώσσες (Γλώσσες %1$d • Παραλλαγές %2$d)",
+  "lang_collapse_all": "Απόκρυψη όλων των γλωσσών",
+  "lang_recommended": "Συνιστάται"
 }

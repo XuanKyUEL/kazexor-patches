@@ -190,5 +190,9 @@
   "support_safe_recovery": "Biztonságos helyreállítási mód",
   "support_safe_recovery_desc": "Opcionális javítások szüneteltetése és biztonságos alaphelyzet",
   "support_troubleshooting": "Hibaelhárítási útmutató",
-  "support_troubleshooting_desc": "Ellenőrzőlista indításhoz, klónozáshoz, témákhoz és root nélkül"
+  "support_troubleshooting_desc": "Ellenőrzőlista indításhoz, klónozáshoz, témákhoz és root nélkül",
+  "lang_quick_switch": "Gyors váltás",
+  "lang_browse_all": "Tallózás az összes nyelven (%1$d nyelvek • %2$d változatok)",
+  "lang_collapse_all": "Minden nyelv elrejtése",
+  "lang_recommended": "Ajánlott"
 }

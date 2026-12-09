@@ -190,5 +190,9 @@
   "support_safe_recovery": "โหมดกู้คืนปลอดภัย",
   "support_safe_recovery_desc": "หยุดแพตช์เสริมชั่วคราวและคืนค่าเริ่มต้นที่ปลอดภัย",
   "support_troubleshooting": "คู่มือแก้ปัญหาเบื้องต้น",
-  "support_troubleshooting_desc": "รายการตรวจการเปิดแอป โคลน ธีม และการใช้งานไม่รูท"
+  "support_troubleshooting_desc": "รายการตรวจการเปิดแอป โคลน ธีม และการใช้งานไม่รูท",
+  "lang_quick_switch": "สวิตช์ด่วน",
+  "lang_browse_all": "เรียกดูทุกภาษา (ภาษา %1$d • ตัวแปร %2$d)",
+  "lang_collapse_all": "ซ่อนทุกภาษา",
+  "lang_recommended": "แนะนำ"
 }

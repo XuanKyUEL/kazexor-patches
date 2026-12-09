@@ -190,5 +190,9 @@
   "support_safe_recovery": "Рэжым бяспечнага аднаўлення",
   "support_safe_recovery_desc": "Прыпыніць дадатковыя патчы і вярнуць бяспечныя налады пры наступным адкрыцці",
   "support_troubleshooting": "Даведнік па вырашэнні праблем",
-  "support_troubleshooting_desc": "Спіс праверак для запуску, усталявання клона, тэм і рэжыму без Root"
+  "support_troubleshooting_desc": "Спіс праверак для запуску, усталявання клона, тэм і рэжыму без Root",
+  "lang_quick_switch": "Хуткае пераключэнне",
+  "lang_browse_all": "Праглядзець усе мовы (%1$d мовы • %2$d варыянты)",
+  "lang_collapse_all": "Схаваць усе мовы",
+  "lang_recommended": "Рэкамендуецца"
 }

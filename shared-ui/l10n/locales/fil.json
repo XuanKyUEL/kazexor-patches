@@ -190,5 +190,9 @@
   "support_safe_recovery": "Ligtas na Recovery Mode",
   "support_safe_recovery_desc": "I-pause ang opsyonal na patch at ibalik ang ligtas na default",
   "support_troubleshooting": "Gabay sa Pag-troubleshoot",
-  "support_troubleshooting_desc": "Checklist para sa startup, clone, tema, at walang root"
+  "support_troubleshooting_desc": "Checklist para sa startup, clone, tema, at walang root",
+  "lang_quick_switch": "Mabilis na Lumipat",
+  "lang_browse_all": "I-browse ang Lahat ng Wika (%1$d wika • %2$d variant)",
+  "lang_collapse_all": "Itago ang Lahat ng Wika",
+  "lang_recommended": "Inirerekomenda"
 }

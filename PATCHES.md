@@ -1,6 +1,6 @@
 # Patches
 
-> Generated from `patches-list.json` — **v1.80.0** (`main`) · **2385 patches** across **51 apps** · back to [README](README.md)
+> Generated from `patches-list.json` — **v1.80.0** (`main`) · **2405 patches** across **52 apps** · back to [README](README.md)
 
 ---
 
@@ -245,7 +245,7 @@
 | **Golden ratio &amp; center crosshair overlay** | Touch-passthrough preview-only Fibonacci golden-ratio grid and center crosshair guide inside Editor. |
 | **Granular storage &amp; cache cleaner** | Symlink-safe cache analyzer and cleaner that strictly whitelists and protects Projects/ user drafts. |
 | **Headphone disconnect auto-pause** | Listens to ACTION_AUDIO_BECOMING_NOISY (API 33+ RECEIVER_NOT_EXPORTED) and pauses playback immediately if headphones unplug. |
-| **Hide startup splash ads** | Skips non-reward hot-start splash ad screen while strictly preserving all rewarded-ad callbacks, paid tiers, and licensing. |
+| **Hide startup splash ads** | Blocks non-reward CapCut ads (cold/hot startup splash, full-screen native, interstitial intercept, Feed, Draw, Album/Edit-Album banners, and non-reward export ads) while strictly preserving all rewarded-ad callbacks, paid tiers, and licensing. |
 | **High-contrast timeline accessibility mode** | Boosts Editor playhead hairline, timeline border contrast, and overlay labels to WCAG AAA (&gt;7:1) on bright displays. |
 | **Keep screen on in editor** | Holds per-window tracked FLAG_KEEP_SCREEN_ON inside Editor, Timeline, Preview, and Export screens so sessions never sleep. |
 | **Keyboard &amp; stylus editing shortcuts bridge** | Maps hardware keyboard and stylus keys (Space, J, K, L, Left, Right) inside Editor windows while never intercepting text input fields. |
@@ -904,6 +904,37 @@
 
 ---
 
+## Gmail (com.google.android.gm)
+
+<img src="https://publicmetadata.co.uk/com.google.android.gm" width="48" height="48" alt="">
+
+**Supported versions:** `2026.11.09.1019722178.Release` `2026.11.02.1012472355.Release`
+
+| Patch | Details |
+|---|---|
+| **Account switcher visibility** | Hide or show individual accounts in Gmail's account switcher via Aurora X0R Settings without removing accounts or stopping mail sync (GPL-3.0 credit: Mlkem/Morphe). |
+| **Add microG-RE support** | Builds Gmail X0R side-by-side next to stock Gmail with MicroG-RE sign-in, push routing, and background sync (strictly preserves Play Protect checks; non-root; GPL-3.0 credit: bearinmindcat/morphe-patches).<br><sub>Options: Keep Gmail's icon and name, Package name, Background sync (minutes)</sub> |
+| **Biometric &amp; PIN app lock** | Original X0R non-root local BiometricPrompt and Android Device-Credential lock for Gmail with configurable grace period (excluded from JSON backups). |
+| **Black theme** | Pure #000000 AMOLED dark mode for Gmail Material 3 surfaces and message WebView stylesheets (GPL-3.0 credit: bearinmindcat/morphe-patches). |
+| **Block remote images** | Live-toggleably sets account external images to Ask before displaying so tracking pixels do not load automatically (GPL-3.0 credit: bearinmindcat/morphe-patches). |
+| **Change app name** | Renames Gmail cleanly on the home screen and app switcher without disturbing localized in-app text (GPL-3.0 credit: bearinmindcat/morphe-patches).<br><sub>Options: App name</sub> |
+| **Confirm before Send &amp; Delete** | Original X0R live-toggleable confirmation guard preventing accidental email sends or conversation deletions. |
+| **Display comfort &amp; Floating X0R pill** | Original X0R OLED warm eye-comfort dimmer, Keep Screen Awake, 120Hz+ preferred refresh rate, non-blocking draggable X0R launcher pill, and CrashGuard Safe Mode diagnostics. |
+| **External link safety guard** | Original X0R opt-in link preview dialog displaying the cleaned destination host before opening external http(s) links from email messages. |
+| **Extra compact list** | Tightens the conversation list across all densities so more mail fits on screen, with optional live-toggleable square avatars (GPL-3.0 credit: bearinmindcat/morphe-patches).<br><sub>Options: Square sender pictures</sub> |
+| **Hide AI** | Hides Gemini, Help me write, Polish, summaries, AI inbox, search/toolbar/Meet Gemini buttons while keeping scheduling &amp; calendar detection (GPL-3.0 credit: bearinmindcat/morphe-patches). |
+| **Hide ads** | Live-toggleable removal of sponsored mail from Primary, Promotions, and Social tabs (GPL-3.0 credit: bearinmindcat/morphe-patches). |
+| **Hide bottom Meet &amp; Chat tabs** | Original X0R live-toggleable declutter hiding Gmail's bottom Mail/Chat/Spaces/Meet navigation bar for a clean, distraction-free inbox. |
+| **Hide upsells** | Hides dismissible storage nags, Google One storage cards, Gemini AI Pro promos, and Workspace offers while preserving critical storage-full alerts (GPL-3.0 credit: bearinmindcat/morphe-patches). |
+| **Mark as read in notifications** | Live-toggleably adds a native Mark as read button to new-mail notifications for Exchange, IMAP, and POP3 accounts (GPL-3.0 credit: bearinmindcat/morphe-patches). |
+| **Privacy recents shield** | Original X0R live-toggleable FLAG_SECURE privacy shield hiding sensitive Gmail messages in Android Recents and screenshots. |
+| **Remove telemetry** | Stops Clearcut/Primes/Cronet telemetry, surveys, promo fetches, GrowthKit, and live-toggleable link-click tracking (GPL-3.0 credit: bearinmindcat/morphe-patches). |
+| **Settings menu** | Integrates the Aurora X0R Control Hub (Global Offline Localization + RTL, 5-Mode Theme Studio, Support Center, Quick Profiles &amp; CrashGuard) into Gmail via zaxor-gmail://settings, launcher shortcut, and floating X0R pill. |
+| **Strip link trackers** | Live-toggleably opens links without Google's redirect and without utm/click-tracking parameters while preserving phishing warnings (GPL-3.0 credit: bearinmindcat/morphe-patches). |
+| **Turn off Smart Compose** | Live-toggleably turns off Smart Compose and Smart Reply so typed drafts are not sent to Google for suggestions (GPL-3.0 credit: bearinmindcat/morphe-patches). |
+
+---
+
 ## Google Maps (com.google.android.apps.maps)
 
 <img src="https://publicmetadata.co.uk/com.google.android.apps.maps" width="48" height="48" alt="">
@@ -1540,7 +1571,7 @@
 | **Extended zoom tap stops** | Customize the camera zoom pill stop cycle (e.g. 0.5x / 1x / 3x or 0.5x / 1x / 2x / 3x) with live presets &amp; custom lists, safely clamped to each lens's hardware range. [Toggle in Settings: Restart]<br><sub>Options: Default zoom tap stops</sub> |
 | **Extra caption presets** | Adds 8 decorative emoji &amp; gradient caption cards (Fit check, Coffee run, On my way, Weekend, Good vibes, Photo dump, Sunset, Late night) to the caption picker. [Patch-time only] |
 | **Faster camera shutter** | Uses fast preview snapshots on Android 14+ (API 34+) instead of full-capture takePhoto. Trades HDR/low-light quality for shutter speed. [Toggle in Settings: Restart] |
-| **Faster photo fallback** | Uses speed-first ZSL camera capture when Remote Config omits photo tuning and adds a live JPEG quality control (60–100%) on VisionCamera's PhotoOutputOptions. [Toggle in Settings: Live]<br><sub>Options: Default camera JPEG quality (%)</sub> |
+| **Faster photo fallback** | Adds live JPEG quality control (60–100%) on VisionCamera's PhotoOutputOptions while keeping safe low-latency capture by default (opt-in ZSL speed mode available). [Toggle in Settings: Live]<br><sub>Options: Default camera JPEG quality (%), Enable ZSL speed-first capture (experimental)</sub> |
 | **Fix Weather &amp; Location overlays** | Restores live Weather (MET Norway / wttr.in / Open-Meteo failover) and Location search (OpenStreetMap Photon / Nominatim) overlays broken by App Check on re-signed APKs. [Toggle in Settings: Live] |
 | **Fix reactions in History** | Includes from_memory: true in History reaction requests so reactions register on the server. [Patch-time only] |
 | **FlashList fast gallery** | Enables Locket's high-performance FlashList gallery grid recycler for smoother 120Hz scrolling in History. [Toggle in Settings: Restart] |
@@ -1583,7 +1614,7 @@
 | **Minimalist home-screen widget** | Turns Locket's home-screen widget into a clean minimalist photo frame by selectively hiding caption overlays, sender avatar, unread/streak badges, or decorative frames live. [Toggle in Settings: Live, default OFF]<br><sub>Options: Hide widget captions &amp; overlays, Hide sender avatar badge, Hide unread &amp; streak badges, +1 more</sub> |
 | **Monthly Rewind 24/7** | Unlocks Locket's Monthly Rewind video recap generator and Journal banner every day of the month instead of only during the brief end-of-month window. [Toggle in Settings: Restart] |
 | **Native UI Polish &amp; Hidden UX Flags** | Enables smooth Catch Up skeleton dismissal, smart username suggestions, native festive Year of the Horse icon &amp; suppresses repetitive QR discovery tooltips with independent Settings toggles. [Toggle in Settings: Restart]<br><sub>Options: Hide QR discovery tooltips, Enable smart username suggestions, Enable festive Year of the Horse icon</sub> |
-| **Night Low-Light Boost &amp; optical pro controls** | Unlocks VisionCamera 5 hardware Night Low-Light Boost, Smooth Auto-Focus, Lens Distortion Correction, adjustable LED Torch strength (10–100%), and live AE/AF Lock in Camera Hardware Pro Studio. [Toggle in Settings: Live]<br><sub>Options: Enable Night Low-Light Boost, Enable smooth cinematic auto-focus, Enable optical distortion correction, +1 more</sub> |
+| **Night Low-Light Boost &amp; optical pro controls** | Unlocks VisionCamera 5 hardware Night Low-Light Boost (opt-in), Smooth Auto-Focus, Lens Distortion Correction, adjustable LED Torch strength (10–100%), and live AE/AF Lock in Camera Hardware Pro Studio. [Toggle in Settings: Live]<br><sub>Options: Enable Night Low-Light Boost (opt-in), Enable smooth cinematic auto-focus, Enable optical distortion correction, +1 more</sub> |
 | **No-Crop gallery blur fit &amp; Polaroid** | Keeps full portrait/landscape gallery photos uncropped inside a 1:1 Gaussian-blurred background or white/black Polaroid frame instead of slicing them square. [Toggle in Settings: Live, default OFF]<br><sub>Options: Default No-Crop frame style</sub> |
 | **Notification privacy shield** | Masks sender names, DM text, captions, and preview thumbnails on incoming push notifications (Lockscreen-only or Always Stealth mode) while keeping notification taps working. [Toggle in Settings: Live, default OFF]<br><sub>Options: Default privacy masking mode, Default masked text</sub> |
 | **Now Playing Music spoofer** | Auto-detects live Now Playing tracks from YouTube Music, Spotify, SoundCloud, Zing MP3 &amp; more (with HD album art &amp; 30s audio preview) plus instant custom song spoofing in Settings Studio. [Toggle in Settings: Live]<br><sub>Options: Spoofed music platform</sub> |

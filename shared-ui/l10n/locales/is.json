@@ -190,5 +190,9 @@
   "support_safe_recovery": "Öruggur endurheimtarhamur",
   "support_safe_recovery_desc": "Gera hlé á valfrjálsum bótum og endurheimta öruggar stillingar næst",
   "support_troubleshooting": "Úrræðaleitarleiðbeiningar",
-  "support_troubleshooting_desc": "Gátlisti fyrir ræsingu, klónauppsetningu, þemu og prófanir án root"
+  "support_troubleshooting_desc": "Gátlisti fyrir ræsingu, klónauppsetningu, þemu og prófanir án root",
+  "lang_quick_switch": "Quick Switch",
+  "lang_browse_all": "Skoðaðu öll tungumál (%1$d tungumál • %2$d afbrigði)",
+  "lang_collapse_all": "Fela öll tungumál",
+  "lang_recommended": "Mælt er með"
 }

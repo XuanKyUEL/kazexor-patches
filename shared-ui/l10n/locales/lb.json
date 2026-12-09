@@ -190,5 +190,9 @@
   "support_safe_recovery": "Séchere Wiederhierstellungsmodus",
   "support_safe_recovery_desc": "Optional Patches pauséieren a sécher Standardwäerter beim nächste Start erëm hierstellen",
   "support_troubleshooting": "Guide fir d'Feelerbehebung",
-  "support_troubleshooting_desc": "Checklëscht fir Start, Klon-Installatioun, Theemen a Kontrollen ouni Root"
+  "support_troubleshooting_desc": "Checklëscht fir Start, Klon-Installatioun, Theemen a Kontrollen ouni Root",
+  "lang_quick_switch": "Schnellschalter",
+  "lang_browse_all": "Browst All Languages (%1$d Sproochen • %2$d Varianten)",
+  "lang_collapse_all": "Verstoppen All Sproochen",
+  "lang_recommended": "Recommandéiert"
 }

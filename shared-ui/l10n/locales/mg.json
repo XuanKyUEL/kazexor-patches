@@ -190,5 +190,9 @@
   "support_safe_recovery": "Maody Famerenana Azo Antoka",
   "support_safe_recovery_desc": "Atsaharo ny fanamboarana tsy voatery ary avereno ny fikirana azo antoka amin'ny fanokafana manaraka",
   "support_troubleshooting": "Torolalana Famahana Olana",
-  "support_troubleshooting_desc": "Lisitra fanamarinana ho an'ny fanombohana, dika mitovy, lohahevitra ary tsy mila root"
+  "support_troubleshooting_desc": "Lisitra fanamarinana ho an'ny fanombohana, dika mitovy, lohahevitra ary tsy mila root",
+  "lang_quick_switch": "Quick Switch",
+  "lang_browse_all": "Hijery ny fiteny rehetra (fiteny %1$d • variana %2$d)",
+  "lang_collapse_all": "Afeno ny fiteny rehetra",
+  "lang_recommended": "Recommended"
 }

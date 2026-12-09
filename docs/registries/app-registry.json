@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-09T03:46:59Z",
+  "generated_at": "2026-12-09T10:19:08Z",
   "applications": [
     {
       "package": "com.instagram.android",
@@ -813,6 +813,21 @@
       "store_meta": {
         "name": "KineMaster",
         "category": "Video Players & Editors"
+      }
+    },
+    {
+      "package": "com.google.android.gm",
+      "app_name": "Gmail",
+      "priority": true,
+      "kazexor_live_patch_count": 20,
+      "morphe_total_collections": 2,
+      "morphe_external_collections": 2,
+      "morphe_total_external_patch_defs": 14,
+      "morphe_unique_external_names": 14,
+      "store_meta": {
+        "name": "Gmail",
+        "category": "Communication",
+        "description": "Connect, create, and collaborate with Gmail, part of Google Workspace."
       }
     }
   ],

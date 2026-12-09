@@ -190,5 +190,9 @@
   "support_safe_recovery": "Säkert återställningsläge",
   "support_safe_recovery_desc": "Pausa valfria patchar och återställ säkra standarder",
   "support_troubleshooting": "Felsökningsguide",
-  "support_troubleshooting_desc": "Checklista för start, kloning, teman och utan root"
+  "support_troubleshooting_desc": "Checklista för start, kloning, teman och utan root",
+  "lang_quick_switch": "Snabbväxling",
+  "lang_browse_all": "Bläddra bland alla språk (%1$d-språk • %2$d-varianter)",
+  "lang_collapse_all": "Dölj alla språk",
+  "lang_recommended": "Rekommenderas"
 }

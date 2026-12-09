@@ -190,5 +190,9 @@
   "support_safe_recovery": "Sigurni način oporavka",
   "support_safe_recovery_desc": "Pauziraj dodatne zakrpe i vrati sigurne zadane postavke",
   "support_troubleshooting": "Vodič za rješavanje problema",
-  "support_troubleshooting_desc": "Provjera pokretanja, klona, tema i rada bez roota"
+  "support_troubleshooting_desc": "Provjera pokretanja, klona, tema i rada bez roota",
+  "lang_quick_switch": "Brzo prebacivanje",
+  "lang_browse_all": "Browse All Languages (%1$d languages • %2$d variants)",
+  "lang_collapse_all": "Sakrij sve jezike",
+  "lang_recommended": "Preporučeno"
 }

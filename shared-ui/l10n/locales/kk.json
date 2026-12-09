@@ -190,5 +190,9 @@
   "support_safe_recovery": "Қауіпсіз қалпына келтіру режімі",
   "support_safe_recovery_desc": "Қосымша патчтарды кідіртіп, келесі ашуда қауіпсіз әдепкі мәндерді қалпына келтіру",
   "support_troubleshooting": "Ақауларды жою нұсқаулығы",
-  "support_troubleshooting_desc": "Іске қосу, клон орнату, тақырыптар және root-сыз тексеру тізімі"
+  "support_troubleshooting_desc": "Іске қосу, клон орнату, тақырыптар және root-сыз тексеру тізімі",
+  "lang_quick_switch": "Жылдам ауысу",
+  "lang_browse_all": "Барлық тілдерді шолу (%1$d тілдері • %2$d нұсқалары)",
+  "lang_collapse_all": "Барлық тілдерді жасыру",
+  "lang_recommended": "Ұсынылады"
 }

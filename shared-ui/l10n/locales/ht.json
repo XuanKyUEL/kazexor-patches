@@ -190,5 +190,9 @@
   "support_safe_recovery": "Mòd Rekiperasyon Sekirize",
   "support_safe_recovery_desc": "Fè poz sou koreksyon opsyonèl yo epi retabli paramèt sekirize nan pwochen ouvèti",
   "support_troubleshooting": "Gid Depanaj",
-  "support_troubleshooting_desc": "Lis verifikasyon pou demaraj, enstalasyon klòn, tèm ak verifikasyon san root"
+  "support_troubleshooting_desc": "Lis verifikasyon pou demaraj, enstalasyon klòn, tèm ak verifikasyon san root",
+  "lang_quick_switch": "Chanjman rapid",
+  "lang_browse_all": "Browse tout lang (lang %1$d • varyant %2$d)",
+  "lang_collapse_all": "Kache tout lang yo",
+  "lang_recommended": "Rekòmande"
 }

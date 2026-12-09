@@ -1,26 +1,26 @@
 {
   "schema_version": 1,
-  "wave": "Wave V Ultimate Portfolio Integration (Post-Audit Final)",
-  "generated_at_utc": "2026-12-09T03:47:00Z",
+  "wave": "Wave W — Gmail X0R (#33), Locket Zoom Freeze (#32), Zalo Drive OAuth (#27), 214+ Distinct Languages",
+  "generated_at_utc": "2026-12-09T10:45:49Z",
   "source_commit": "8bfb3e7d",
   "bundle": {
-    "path": "patches/build/libs/patches-1.75.0.mpp",
-    "sha256": "269b17a1e2efcb3701722adce3a820a115e190f85bdbe4af86336a39ff939963",
-    "size_bytes": 52247602
+    "path": "patches/build/libs/patches-1.79.0.mpp",
+    "sha256": "b0b042fee502065e9243317295701b404789c043c792742c7cf3e312a0f3024d",
+    "size_bytes": 67122755
   },
-  "live_patches": 2308,
-  "total_apps": 50,
-  "aurora_locales": 96,
-  "aurora_rtl_locales": 9,
+  "live_patches": 2337,
+  "total_apps": 49,
+  "aurora_locales": 224,
+  "aurora_rtl_locales": 12,
   "static_verification": {
-    "gradle_full_test": "PASS (22/22 extensions + :patches:test)",
+    "gradle_full_test": "PASS (50/50 extensions + :patches:test)",
     "animalsniffer_api26": "PASS (0 violations)",
     "build_android_mpp": "PASS",
-    "generate_patches_list": "PASS (1987 patches)"
+    "generate_patches_list": "PASS (2337 unique patches / 2405 catalog entries across 52 packages)"
   },
   "quality_gates": {
-    "passed": 8,
-    "total": 8,
+    "passed": 11,
+    "total": 11,
     "blockers": 0,
     "warnings": 0
   },
@@ -29,8 +29,13 @@
     "code_reviewer": "APPROVE (0 Critical, 0 Required, 0 Optional)"
   },
   "devices": {
-    "physical_android15_49d8c506": "18/20 ART PASS (0 fatals; stock apps preserved)",
-    "genuine_nonroot_12l_16544": "17/20 PASS (su=NO_SU; 5/5 final rebuilt APKs verified)"
+    "physical_android15_49d8c506": "4/4 Wave W APKs installed & ART verified (hard_errors=0, fatals=0) + live Aurora 1-tap vi/en & 214-lang offline search PASS",
+    "genuine_nonroot_emulator": "NOT_TESTED_IN_WAVE_W (no unrooted device/emulator reachable; 127.0.0.1:16544 had su + incomplete boot; all Wave W patches strictly non-root by static audit)"
   },
-  "summary": "Wave V final verified release merged with Wave U 36-app catalog: 2308 non-root patches across 50 apps, 20/20 real APKs patched with Morphe --validate + apksigner, 8/8 strict quality gates PASS, Security Auditor PASS, Code Reviewer APPROVE."
+  "summary": "Wave W verified incremental release: Gmail X0R (20 non-root patches, #33), Locket #32 photo zoom freeze fix, Zalo #27 MicroG Drive OAuth recovery, Zalo/Messenger Mini Chat overlay audit (risky=0), and Aurora X0R v4.0 Localization Engine expanded to 214 genuinely distinct verified languages + 10 regional variants = 224 locales (12 RTL, 43,904 verified strings) with pinned 1-tap Tiếng Việt/English quick switches and collapsed-by-default offline ranked search; 11/11 strict gates PASS; 4/4 Wave W APKs ART-verified (hard_errors=0) on Android 15.",
+  "catalog_entries": 2405,
+  "total_packages": 52,
+  "aurora_distinct_languages": 214,
+  "aurora_regional_variants": 10,
+  "aurora_verified_strings": 43904
 }

@@ -190,5 +190,9 @@
   "support_safe_recovery": "Mode sa Luwas nga Pagbawi",
   "support_safe_recovery_desc": "Ihupot una ang opsyonal nga mga patch ug ibalik ang luwas nga kinaiya sa sunod abli",
   "support_troubleshooting": "Giya sa Pagsulbad sa Problema",
-  "support_troubleshooting_desc": "Listahan para sa pagsugod, pag-install og clone, mga tema, ug pagsusi nga walay root"
+  "support_troubleshooting_desc": "Listahan para sa pagsugod, pag-install og clone, mga tema, ug pagsusi nga walay root",
+  "lang_quick_switch": "Dali nga Pagbalhin",
+  "lang_browse_all": "Pag-browse sa Tanang Pinulongan (%1$d nga mga pinulongan • %2$d nga mga variant)",
+  "lang_collapse_all": "Tagoa ang Tanang Pinulongan",
+  "lang_recommended": "Girekomenda"
 }

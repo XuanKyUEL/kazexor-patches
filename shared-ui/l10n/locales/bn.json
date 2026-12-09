@@ -190,5 +190,9 @@
   "support_safe_recovery": "নিরাপদ রিকভারি মোড",
   "support_safe_recovery_desc": "ঐচ্ছিক প্যাচ বিরতি দিয়ে নিরাপদ ডিফল্ট ফিরিয়ে আনুন",
   "support_troubleshooting": "সমস্যা সমাধান নির্দেশিকা",
-  "support_troubleshooting_desc": "স্টার্টআপ, ক্লোন, থিম ও রুট-মুক্ত যাচাই তালিকা"
+  "support_troubleshooting_desc": "স্টার্টআপ, ক্লোন, থিম ও রুট-মুক্ত যাচাই তালিকা",
+  "lang_quick_switch": "দ্রুত সুইচ",
+  "lang_browse_all": "সমস্ত ভাষা ব্রাউজ করুন (%1$d ভাষা • %2$d রূপ)",
+  "lang_collapse_all": "সমস্ত ভাষা লুকান",
+  "lang_recommended": "প্রস্তাবিত"
 }

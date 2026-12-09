@@ -190,5 +190,9 @@
   "support_safe_recovery": "Ҳолати барқарорсозии бехатар",
   "support_safe_recovery_desc": "Таваққуфи патчҳои ихтиёрӣ ва барқарори пешфарзҳои бехатар ҳангоми кушодани навбатӣ",
   "support_troubleshooting": "Дастури ҳалли мушкилот",
-  "support_troubleshooting_desc": "Рӯйхати санҷиш барои оғозёбӣ, насби клон, мавзӯъҳо ва санҷиши бе root"
+  "support_troubleshooting_desc": "Рӯйхати санҷиш барои оғозёбӣ, насби клон, мавзӯъҳо ва санҷиши бе root",
+  "lang_quick_switch": "Гузариши зуд",
+  "lang_browse_all": "Ҳама забонҳоро паймоиш кунед (забонҳои %1$d • вариантҳои %2$d)",
+  "lang_collapse_all": "Ҳама забонҳоро пинҳон кунед",
+  "lang_recommended": "Тавсия дода мешавад"
 }

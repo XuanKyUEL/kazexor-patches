@@ -277,6 +277,38 @@ internal fun hookCapCutEarlyReturnFalse(method: MutableMethod, hooksBoolMethod: 
     return true
 }
 
+internal fun hookCapCutEarlyReturnDefaultInstance(
+    method: MutableMethod,
+    hooksBoolMethod: String,
+    instanceType: String,
+): Boolean {
+    if (!method.isPatchableBytecode() || method.capcutLocalRegisterCount() < 1) return false
+    if (method.returnType != instanceType) return false
+    val clsDef = classDefByOrNull(instanceType) ?: return false
+    val hasAccessibleNoArgCtor = clsDef.methods.any { ctor ->
+        ctor.name == "<init>" &&
+            ctor.parameterTypes.isEmpty() &&
+            ctor.returnType == "V" &&
+            !AccessFlags.PRIVATE.isSet(ctor.accessFlags) &&
+            !AccessFlags.ABSTRACT.isSet(ctor.accessFlags)
+    }
+    if (!hasAccessibleNoArgCtor) return false
+    val original = method.getInstruction(0)
+    method.addInstructionsWithLabels(
+        0,
+        """
+            invoke-static {}, $HOOKS_CLASS->$hooksBoolMethod()Z
+            move-result v0
+            if-eqz v0, :capcut_x0r_continue
+            new-instance v0, $instanceType
+            invoke-direct { v0 }, $instanceType-><init>()V
+            return-object v0
+        """.trimIndent(),
+        ExternalLabel("capcut_x0r_continue", original),
+    )
+    return true
+}
+
 internal fun findCapCutClasses(predicate: (ClassDef) -> Boolean): List<String> {
     val result = mutableListOf<String>()
     classDefForEach { cls ->

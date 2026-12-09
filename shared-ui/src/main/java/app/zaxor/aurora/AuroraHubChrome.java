@@ -299,6 +299,48 @@ public final class AuroraHubChrome {
         }
         col.addView(globalRow, grLp);
 
+        // Action Dock Row 3 (Mandatory Part 15.4): 1-Tap Tiếng Việt & English Quick Switch
+        // Permanently accessible on Patch Settings homepage across ALL 49 apps (offline, zero dialog,
+        // zero Apply button, strictly Patch Settings only — never modifies host app language).
+        LinearLayout quickLangRow = new LinearLayout(activity);
+        quickLangRow.setOrientation(LinearLayout.HORIZONTAL);
+        quickLangRow.setGravity(Gravity.CENTER_VERTICAL);
+        LinearLayout.LayoutParams qlLp = new LinearLayout.LayoutParams(
+            ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        qlLp.topMargin = AuroraMotion.dp(activity, 8);
+
+        boolean viActive = AuroraI18n.LANG_VI.equalsIgnoreCase(lang);
+        boolean enActive = AuroraI18n.LANG_EN.equalsIgnoreCase(lang)
+            || lang.toLowerCase(Locale.ROOT).startsWith("en-");
+        TextView viQuick = AuroraComponents.makeChip(activity, p,
+            (viActive ? "✓ " : "") + "Tiếng Việt", viActive, 0, v -> {
+                AuroraConfig.setLanguageMode(activity, AuroraI18n.LANG_VI);
+                AuroraI18n.syncActiveLanguageMode(AuroraI18n.LANG_VI);
+                if (onThemeChanged != null) onThemeChanged.run();
+            });
+        TextView enQuick = AuroraComponents.makeChip(activity, p,
+            (enActive ? "✓ " : "") + "English", enActive, 0, v -> {
+                AuroraConfig.setLanguageMode(activity, AuroraI18n.LANG_EN);
+                AuroraI18n.syncActiveLanguageMode(AuroraI18n.LANG_EN);
+                if (onThemeChanged != null) onThemeChanged.run();
+            });
+        TextView moreLangs = AuroraComponents.makeChip(activity, p,
+            "+" + AuroraGlobalStrings.DISTINCT_LANGUAGE_COUNT + " ▾", false, p.accentSecondary, v ->
+                AuroraLanguagePickerDialog.show(activity, brand, currentLangMode, chosen -> {
+                    if (onThemeChanged != null) onThemeChanged.run();
+                }));
+
+        LinearLayout.LayoutParams q1 = new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f);
+        q1.setMarginEnd(AuroraMotion.dp(activity, 6));
+        LinearLayout.LayoutParams q2 = new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f);
+        q2.setMarginEnd(AuroraMotion.dp(activity, 6));
+        LinearLayout.LayoutParams q3 = new LinearLayout.LayoutParams(
+            ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        quickLangRow.addView(viQuick, q1);
+        quickLangRow.addView(enQuick, q2);
+        quickLangRow.addView(moreLangs, q3);
+        col.addView(quickLangRow, qlLp);
+
         hero.addView(col);
         AuroraMotion.animateEntrance(hero, 0, p);
         return hero;

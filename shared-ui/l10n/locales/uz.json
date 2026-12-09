@@ -190,5 +190,9 @@
   "support_safe_recovery": "Xavfsiz tiklash rejimi",
   "support_safe_recovery_desc": "Ixtiyoriy patchlarni toʻxtatib, keyingi ochishda xavfsiz standartlarni tiklash",
   "support_troubleshooting": "Muammolarni bartaraf etish qoʻllanmasi",
-  "support_troubleshooting_desc": "Ishga tushirish, klon oʻrnatish, mavzular va root-siz tekshiruv roʻyxati"
+  "support_troubleshooting_desc": "Ishga tushirish, klon oʻrnatish, mavzular va root-siz tekshiruv roʻyxati",
+  "lang_quick_switch": "Tez almashtirish",
+  "lang_browse_all": "Barcha tillarni koʻrib chiqish (%1$d tillari • %2$d variantlari)",
+  "lang_collapse_all": "Barcha tillarni yashirish",
+  "lang_recommended": "Tavsiya etilgan"
 }

@@ -42,6 +42,7 @@ GUARD_MARKERS = (
     "rememberOverlayContext",
     "rememberCommentRoot",
     "isParamClobbered",
+    "isParamIntact",
 )
 ENTRY_INJECT_RE = re.compile(
     r"(?:addInstruction|addInstructions|addInstructionsWithLabels|addInstructionsAtLabel)\s*\(\s*(?:0\s*,|superIdx\s*\+\s*1|injectIdx\s*,)"

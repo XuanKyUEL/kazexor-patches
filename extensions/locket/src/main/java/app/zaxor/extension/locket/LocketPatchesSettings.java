@@ -291,6 +291,7 @@ public final class LocketPatchesSettings {
     public static void setPaused(Context context, boolean paused) {
         setBoolean(context, KEY_PAUSED, paused);
         LocketPatchesEntry.applyWindowPreferences(LocketPatchesEntry.getCurrentActivity());
+        LocketPhotoProcessor.syncPreviewImplementationMode();
         LocketGridDrawable.refreshAll();
         if (paused) {
             LocketBridgeDispatcher.cancelTimerCountdown();
@@ -418,7 +419,9 @@ public final class LocketPatchesSettings {
                 || feature == LocketPatchFeature.VIP_WIDGET_STUDIO
                 || feature == LocketPatchFeature.WIDGET_PRO_ENCRYPTED_BACKUP) {
             LocketCleanWidget.requestWidgetRefresh(appContext);
-        } else if (feature == LocketPatchFeature.PRO_COLOR_TONE_STUDIO) {
+        } else if (feature == LocketPatchFeature.PRO_COLOR_TONE_STUDIO
+                || feature == LocketPatchFeature.CUSTOM_LUT_3D_STUDIO) {
+            LocketPhotoProcessor.syncPreviewImplementationMode();
             LocketGridDrawable.refreshAll();
         } else if (feature == LocketPatchFeature.LIVE_NOW_PLAYING_SYNC
                 || feature == LocketPatchFeature.MUSIC_CAPTION_SPOOFER) {
@@ -450,6 +453,7 @@ public final class LocketPatchesSettings {
             LocketPatchesEntry.applyWindowPreferences(LocketPatchesEntry.getCurrentActivity());
             LocketGridDrawable.refreshAll();
         } else if (feature == LocketPatchFeature.LIVE_CAMERA_FILTERS) {
+            LocketPhotoProcessor.syncPreviewImplementationMode();
             LocketGridDrawable.refreshAll();
         } else if (feature == LocketPatchFeature.CAMERA_EXPOSURE_FOCUS) {
             LocketCameraProController.applyCurrentExposureBiasLive();
@@ -801,6 +805,11 @@ public final class LocketPatchesSettings {
                 || option == LocketPatchOption.FILTER_QUICK_TOGGLE
                 || option == LocketPatchOption.EXPOSURE_QUICK_TOGGLE
                 || option == LocketPatchOption.FRONT_CAMERA_FILTER_PRESET) {
+            if (option == LocketPatchOption.CAMERA_FILTER_PRESET
+                    || option == LocketPatchOption.CAMERA_FILTER_INTENSITY_PCT
+                    || option == LocketPatchOption.FRONT_CAMERA_FILTER_PRESET) {
+                LocketPhotoProcessor.syncPreviewImplementationMode();
+            }
             LocketGridDrawable.refreshAll();
         } else if (option == LocketPatchOption.CAMERA_EXPOSURE_EV_TENTHS) {
             LocketCameraProController.applyCurrentExposureBiasLive();
@@ -821,6 +830,7 @@ public final class LocketPatchesSettings {
             LocketCleanWidget.requestWidgetRefresh(appContext);
         } else if (option.feature == LocketPatchFeature.PRO_COLOR_TONE_STUDIO
                 || option.feature == LocketPatchFeature.CUSTOM_LUT_3D_STUDIO) {
+            LocketPhotoProcessor.syncPreviewImplementationMode();
             LocketGridDrawable.refreshAll();
         } else if (option.feature == LocketPatchFeature.LIVE_NOW_PLAYING_SYNC
                 || option.feature == LocketPatchFeature.MUSIC_CAPTION_SPOOFER) {
@@ -1246,6 +1256,7 @@ public final class LocketPatchesSettings {
         }
         LocketPatchesLogger.applyMode(getLogMode());
         LocketPatchesEntry.applyWindowPreferences(LocketPatchesEntry.getCurrentActivity());
+        LocketPhotoProcessor.syncPreviewImplementationMode();
         LocketGridDrawable.refreshAll();
         LocketBridgeDispatcher.cancelTimerCountdown();
         LocketWidgetController.rescheduleNow(appContext);

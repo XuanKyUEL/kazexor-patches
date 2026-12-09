@@ -190,5 +190,9 @@
   "support_safe_recovery": "Güvenli Kurtarma Modu",
   "support_safe_recovery_desc": "İsteğe bağlı yamaları duraklat ve güvenli varsayılanları yükle",
   "support_troubleshooting": "Sorun Giderme Kılavuzu",
-  "support_troubleshooting_desc": "Başlatma, klon kurulumu, tema ve rootsuz kontrol listesi"
+  "support_troubleshooting_desc": "Başlatma, klon kurulumu, tema ve rootsuz kontrol listesi",
+  "lang_quick_switch": "Hızlı Geçiş",
+  "lang_browse_all": "Tüm Dillere Göz Atın (%1$d dilleri • %2$d çeşitleri)",
+  "lang_collapse_all": "Tüm Dilleri Gizle",
+  "lang_recommended": "Önerilen"
 }

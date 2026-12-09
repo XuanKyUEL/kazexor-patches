@@ -190,5 +190,9 @@
   "support_safe_recovery": "Tryb bezpiecznego odzyskiwania",
   "support_safe_recovery_desc": "Wstrzymaj opcjonalne łatki i przywróć bezpieczne ustawienia",
   "support_troubleshooting": "Rozwiązywanie problemów",
-  "support_troubleshooting_desc": "Lista kontrolna uruchamiania, klona, motywów i trybu bez root"
+  "support_troubleshooting_desc": "Lista kontrolna uruchamiania, klona, motywów i trybu bez root",
+  "lang_quick_switch": "Szybki przełącznik",
+  "lang_browse_all": "Przeglądaj wszystkie języki (języki %1$d • warianty %2$d)",
+  "lang_collapse_all": "Ukryj wszystkie języki",
+  "lang_recommended": "Zalecane"
 }

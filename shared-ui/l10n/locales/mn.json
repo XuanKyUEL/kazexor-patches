@@ -190,5 +190,9 @@
   "support_safe_recovery": "Аюулгүй сэргээх горим",
   "support_safe_recovery_desc": "Нэмэлт засваруудыг түр зогсоож дараагийн нээлтээр аюулгүй үндсэн тохиргоог сэргээх",
   "support_troubleshooting": "Алдаа засах гарын авлага",
-  "support_troubleshooting_desc": "Асаах, клон суулгах, загвар ба root-гүй шалгах жагсаалт"
+  "support_troubleshooting_desc": "Асаах, клон суулгах, загвар ба root-гүй шалгах жагсаалт",
+  "lang_quick_switch": "Түргэн шилжүүлэгч",
+  "lang_browse_all": "Бүх хэлийг үзэх (%1$d хэл • %2$d хувилбарууд)",
+  "lang_collapse_all": "Бүх хэлийг нуух",
+  "lang_recommended": "Санал болгож байна"
 }

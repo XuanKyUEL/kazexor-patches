@@ -1,102 +1,3987 @@
 {
-  "schemaVersion": 1,
+  "schemaVersion": 2,
   "defaultLocale": "en",
+  "distinctLanguageCount": 214,
+  "regionalVariantCount": 10,
+  "totalVerifiedLocales": 224,
   "locales": [
-    { "code": "en",    "nativeName": "English",              "englishName": "English",                "region": "Global",       "rtl": false, "aliases": ["en-US", "en-GB"] },
-    { "code": "vi",    "nativeName": "Tiếng Việt",           "englishName": "Vietnamese",             "region": "SE Asia",      "rtl": false, "aliases": ["vi-VN"] },
-    { "code": "tr",    "nativeName": "Türkçe",               "englishName": "Turkish",                "region": "Europe/ME",    "rtl": false, "aliases": ["tr-TR"] },
-    { "code": "es",    "nativeName": "Español",              "englishName": "Spanish",                "region": "Europe/LatAm", "rtl": false, "aliases": ["es-ES", "es-MX", "es-419"] },
-    { "code": "pt-BR", "nativeName": "Português (Brasil)",   "englishName": "Portuguese (Brazil)",    "region": "Americas",     "rtl": false, "aliases": ["pt", "pt_BR"] },
-    { "code": "pt-PT", "nativeName": "Português (Portugal)", "englishName": "Portuguese (Portugal)",  "region": "Europe",       "rtl": false, "aliases": ["pt_PT"] },
-    { "code": "fr",    "nativeName": "Français",             "englishName": "French",                 "region": "Europe",       "rtl": false, "aliases": ["fr-FR", "fr-CA"] },
-    { "code": "de",    "nativeName": "Deutsch",              "englishName": "German",                 "region": "Europe",       "rtl": false, "aliases": ["de-DE", "de-AT", "de-CH"] },
-    { "code": "it",    "nativeName": "Italiano",             "englishName": "Italian",                "region": "Europe",       "rtl": false, "aliases": ["it-IT"] },
-    { "code": "nl",    "nativeName": "Nederlands",           "englishName": "Dutch",                  "region": "Europe",       "rtl": false, "aliases": ["nl-NL", "nl-BE"] },
-    { "code": "ru",    "nativeName": "Русский",              "englishName": "Russian",                "region": "E Europe",     "rtl": false, "aliases": ["ru-RU"] },
-    { "code": "uk",    "nativeName": "Українська",           "englishName": "Ukrainian",              "region": "E Europe",     "rtl": false, "aliases": ["uk-UA"] },
-    { "code": "pl",    "nativeName": "Polski",               "englishName": "Polish",                 "region": "Europe",       "rtl": false, "aliases": ["pl-PL"] },
-    { "code": "ro",    "nativeName": "Română",               "englishName": "Romanian",               "region": "Europe",       "rtl": false, "aliases": ["ro-RO"] },
-    { "code": "cs",    "nativeName": "Čeština",              "englishName": "Czech",                  "region": "Europe",       "rtl": false, "aliases": ["cs-CZ"] },
-    { "code": "hu",    "nativeName": "Magyar",               "englishName": "Hungarian",              "region": "Europe",       "rtl": false, "aliases": ["hu-HU"] },
-    { "code": "el",    "nativeName": "Ελληνικά",             "englishName": "Greek",                  "region": "Europe",       "rtl": false, "aliases": ["el-GR"] },
-    { "code": "sv",    "nativeName": "Svenska",              "englishName": "Swedish",                "region": "Nordics",      "rtl": false, "aliases": ["sv-SE"] },
-    { "code": "nb",    "nativeName": "Norsk bokmål",         "englishName": "Norwegian Bokmål",       "region": "Nordics",      "rtl": false, "aliases": ["no", "nb-NO"] },
-    { "code": "da",    "nativeName": "Dansk",                "englishName": "Danish",                 "region": "Nordics",      "rtl": false, "aliases": ["da-DK"] },
-    { "code": "fi",    "nativeName": "Suomi",                "englishName": "Finnish",                "region": "Nordics",      "rtl": false, "aliases": ["fi-FI"] },
-    { "code": "bg",    "nativeName": "Български",            "englishName": "Bulgarian",              "region": "E Europe",     "rtl": false, "aliases": ["bg-BG"] },
-    { "code": "hr",    "nativeName": "Hrvatski",             "englishName": "Croatian",               "region": "Europe",       "rtl": false, "aliases": ["hr-HR"] },
-    { "code": "zh-CN", "nativeName": "简体中文",              "englishName": "Chinese (Simplified)",   "region": "East Asia",    "rtl": false, "aliases": ["zh", "zh_CN", "zh-Hans", "zh-SG"] },
-    { "code": "zh-TW", "nativeName": "繁體中文",              "englishName": "Chinese (Traditional)",  "region": "East Asia",    "rtl": false, "aliases": ["zh_TW", "zh-Hant", "zh-HK", "zh-MO"] },
-    { "code": "ja",    "nativeName": "日本語",                "englishName": "Japanese",               "region": "East Asia",    "rtl": false, "aliases": ["ja-JP"] },
-    { "code": "ko",    "nativeName": "한국어",                "englishName": "Korean",                 "region": "East Asia",    "rtl": false, "aliases": ["ko-KR"] },
-    { "code": "id",    "nativeName": "Bahasa Indonesia",     "englishName": "Indonesian",             "region": "SE Asia",      "rtl": false, "aliases": ["in", "id-ID"] },
-    { "code": "ms",    "nativeName": "Bahasa Melayu",        "englishName": "Malay",                  "region": "SE Asia",      "rtl": false, "aliases": ["ms-MY"] },
-    { "code": "th",    "nativeName": "ไทย",                  "englishName": "Thai",                   "region": "SE Asia",      "rtl": false, "aliases": ["th-TH"] },
-    { "code": "fil",   "nativeName": "Filipino",             "englishName": "Filipino",               "region": "SE Asia",      "rtl": false, "aliases": ["tl", "fil-PH", "tl-PH"] },
-    { "code": "hi",    "nativeName": "हिन्दी",                "englishName": "Hindi",                  "region": "South Asia",   "rtl": false, "aliases": ["hi-IN"] },
-    { "code": "bn",    "nativeName": "বাংলা",                 "englishName": "Bengali",                "region": "South Asia",   "rtl": false, "aliases": ["bn-BD", "bn-IN"] },
-    { "code": "ar",    "nativeName": "العربية",              "englishName": "Arabic",                 "region": "Middle East",  "rtl": true,  "aliases": ["ar-SA", "ar-EG", "ar-AE"] },
-    { "code": "fa",    "nativeName": "فارسی",                "englishName": "Persian",                "region": "Middle East",  "rtl": true,  "aliases": ["fa-IR"] },
-    { "code": "he",    "nativeName": "עברית",                "englishName": "Hebrew",                 "region": "Middle East",  "rtl": true,  "aliases": ["iw", "he-IL", "iw-IL"] },
-    { "code": "ur",    "nativeName": "اردو",                 "englishName": "Urdu",                   "region": "South Asia",   "rtl": true,  "aliases": ["ur-PK", "ur-IN"] },
-    { "code": "sw",    "nativeName": "Kiswahili",            "englishName": "Swahili",                "region": "Africa",       "rtl": false, "aliases": ["sw-KE", "sw-TZ"] },
-    { "code": "sk",    "nativeName": "Slovenčina",           "englishName": "Slovak",                 "region": "Europe",       "rtl": false, "aliases": ["sk-SK"] },
-    { "code": "sr",    "nativeName": "Српски",               "englishName": "Serbian",                "region": "Europe",       "rtl": false, "aliases": ["sr-RS", "sr-Latn", "sr-Cyrl"] },
-    { "code": "my",    "nativeName": "မြန်မာဘာသာ",          "englishName": "Burmese",                "region": "SE Asia",      "rtl": false, "aliases": ["my-MM"] },
-    { "code": "km",    "nativeName": "ភាសាខ្មែរ",            "englishName": "Khmer",                  "region": "SE Asia",      "rtl": false, "aliases": ["km-KH"] },
-    { "code": "lo",    "nativeName": "ພາສາລາວ",             "englishName": "Lao",                    "region": "SE Asia",      "rtl": false, "aliases": ["lo-LA"] },
-    { "code": "ta",    "nativeName": "தமிழ்",                "englishName": "Tamil",                  "region": "South Asia",   "rtl": false, "aliases": ["ta-IN", "ta-LK", "ta-SG"] },
-    { "code": "te",    "nativeName": "తెలుగు",               "englishName": "Telugu",                 "region": "South Asia",   "rtl": false, "aliases": ["te-IN"] },
-    { "code": "mr",    "nativeName": "मराठी",                "englishName": "Marathi",                "region": "South Asia",   "rtl": false, "aliases": ["mr-IN"] },
-    { "code": "gu",    "nativeName": "ગુજરાતી",              "englishName": "Gujarati",               "region": "South Asia",   "rtl": false, "aliases": ["gu-IN"] },
-    { "code": "pa",    "nativeName": "ਪੰਜਾਬੀ",               "englishName": "Punjabi",                "region": "South Asia",   "rtl": false, "aliases": ["pa-IN", "pa-Guru"] },
-    { "code": "kn",    "nativeName": "ಕನ್ನಡ",                "englishName": "Kannada",                "region": "South Asia",   "rtl": false, "aliases": ["kn-IN"] },
-    { "code": "ml",    "nativeName": "മലയാളം",               "englishName": "Malayalam",              "region": "South Asia",   "rtl": false, "aliases": ["ml-IN"] },
-    { "code": "ne",    "nativeName": "नेपाली",               "englishName": "Nepali",                 "region": "South Asia",   "rtl": false, "aliases": ["ne-NP"] },
-    { "code": "si",    "nativeName": "සිංහල",                "englishName": "Sinhala",                "region": "South Asia",   "rtl": false, "aliases": ["si-LK"] },
-    { "code": "am",    "nativeName": "አማርኛ",                 "englishName": "Amharic",                "region": "Africa",       "rtl": false, "aliases": ["am-ET"] },
-    { "code": "sq",    "nativeName": "Shqip",                "englishName": "Albanian",               "region": "Europe",       "rtl": false, "aliases": ["sq-AL", "sq-XK"] },
-    { "code": "hy",    "nativeName": "Հայերեն",              "englishName": "Armenian",               "region": "Caucasus",     "rtl": false, "aliases": ["hy-AM"] },
-    { "code": "az",    "nativeName": "Azərbaycan dili",      "englishName": "Azerbaijani",            "region": "Caucasus",     "rtl": false, "aliases": ["az-AZ", "az-Latn"] },
-    { "code": "eu",    "nativeName": "Euskara",              "englishName": "Basque",                 "region": "Europe",       "rtl": false, "aliases": ["eu-ES"] },
-    { "code": "be",    "nativeName": "Беларуская",           "englishName": "Belarusian",             "region": "E Europe",     "rtl": false, "aliases": ["be-BY"] },
-    { "code": "bs",    "nativeName": "Bosanski",             "englishName": "Bosnian",                "region": "Europe",       "rtl": false, "aliases": ["bs-BA", "bs-Latn"] },
-    { "code": "ca",    "nativeName": "Català",               "englishName": "Catalan",                "region": "Europe",       "rtl": false, "aliases": ["ca-ES", "ca-AD"] },
-    { "code": "et",    "nativeName": "Eesti",                "englishName": "Estonian",               "region": "Europe",       "rtl": false, "aliases": ["et-EE"] },
-    { "code": "gl",    "nativeName": "Galego",               "englishName": "Galician",               "region": "Europe",       "rtl": false, "aliases": ["gl-ES"] },
-    { "code": "ka",    "nativeName": "ქართული",              "englishName": "Georgian",               "region": "Caucasus",     "rtl": false, "aliases": ["ka-GE"] },
-    { "code": "is",    "nativeName": "Íslenska",             "englishName": "Icelandic",              "region": "Nordics",      "rtl": false, "aliases": ["is-IS"] },
-    { "code": "ga",    "nativeName": "Gaeilge",              "englishName": "Irish",                  "region": "Europe",       "rtl": false, "aliases": ["ga-IE"] },
-    { "code": "lv",    "nativeName": "Latviešu",             "englishName": "Latvian",                "region": "Europe",       "rtl": false, "aliases": ["lv-LV"] },
-    { "code": "lt",    "nativeName": "Lietuvių",             "englishName": "Lithuanian",             "region": "Europe",       "rtl": false, "aliases": ["lt-LT"] },
-    { "code": "lb",    "nativeName": "Lëtzebuergesch",       "englishName": "Luxembourgish",          "region": "Europe",       "rtl": false, "aliases": ["lb-LU"] },
-    { "code": "mk",    "nativeName": "Македонски",           "englishName": "Macedonian",             "region": "Europe",       "rtl": false, "aliases": ["mk-MK"] },
-    { "code": "mt",    "nativeName": "Malti",                "englishName": "Maltese",                "region": "Europe",       "rtl": false, "aliases": ["mt-MT"] },
-    { "code": "sl",    "nativeName": "Slovenščina",          "englishName": "Slovenian",              "region": "Europe",       "rtl": false, "aliases": ["sl-SI"] },
-    { "code": "cy",    "nativeName": "Cymraeg",              "englishName": "Welsh",                  "region": "Europe",       "rtl": false, "aliases": ["cy-GB"] },
-    { "code": "ps",    "nativeName": "پښتو",                 "englishName": "Pashto",                 "region": "Central Asia", "rtl": true,  "aliases": ["ps-AF", "ps-PK"] },
-    { "code": "ckb",   "nativeName": "کوردیی ناوەندی",       "englishName": "Central Kurdish",        "region": "Middle East",  "rtl": true,  "aliases": ["ckb-IQ", "ckb-IR", "ckb-Arab", "ku-Arab"] },
-    { "code": "sd",    "nativeName": "سنڌي",                 "englishName": "Sindhi",                 "region": "South Asia",   "rtl": true,  "aliases": ["sd-PK", "sd-Arab"] },
-    { "code": "ug",    "nativeName": "ئۇيغۇرچە",             "englishName": "Uyghur",                 "region": "Central Asia", "rtl": true,  "aliases": ["ug-CN", "ug-Arab"] },
-    { "code": "yi",    "nativeName": "ייִדיש",               "englishName": "Yiddish",                "region": "Global",       "rtl": true,  "aliases": ["ji", "yi-001"] },
-    { "code": "ceb",   "nativeName": "Cebuano",              "englishName": "Cebuano",                "region": "SE Asia",      "rtl": false, "aliases": ["ceb-PH"] },
-    { "code": "jv",    "nativeName": "Basa Jawa",            "englishName": "Javanese",               "region": "SE Asia",      "rtl": false, "aliases": ["jv-ID", "jw"] },
-    { "code": "su",    "nativeName": "Basa Sunda",           "englishName": "Sundanese",              "region": "SE Asia",      "rtl": false, "aliases": ["su-ID", "su-Latn"] },
-    { "code": "kk",    "nativeName": "Қазақ тілі",           "englishName": "Kazakh",                 "region": "Central Asia", "rtl": false, "aliases": ["kk-KZ", "kk-Cyrl"] },
-    { "code": "ky",    "nativeName": "Кыргызча",             "englishName": "Kyrgyz",                 "region": "Central Asia", "rtl": false, "aliases": ["ky-KG"] },
-    { "code": "mn",    "nativeName": "Монгол",               "englishName": "Mongolian",              "region": "East Asia",    "rtl": false, "aliases": ["mn-MN", "mn-Cyrl"] },
-    { "code": "tg",    "nativeName": "Тоҷикӣ",               "englishName": "Tajik",                  "region": "Central Asia", "rtl": false, "aliases": ["tg-TJ"] },
-    { "code": "uz",    "nativeName": "Oʻzbekcha",            "englishName": "Uzbek",                  "region": "Central Asia", "rtl": false, "aliases": ["uz-UZ", "uz-Latn"] },
-    { "code": "or",    "nativeName": "ଓଡ଼ିଆ",                 "englishName": "Odia",                   "region": "South Asia",   "rtl": false, "aliases": ["or-IN"] },
-    { "code": "mi",    "nativeName": "Te Reo Māori",         "englishName": "Māori",                  "region": "Oceania",      "rtl": false, "aliases": ["mi-NZ"] },
-    { "code": "af",    "nativeName": "Afrikaans",            "englishName": "Afrikaans",              "region": "Africa",       "rtl": false, "aliases": ["af-ZA", "af-NA"] },
-    { "code": "ha",    "nativeName": "Hausa",                "englishName": "Hausa",                  "region": "Africa",       "rtl": false, "aliases": ["ha-NG", "ha-Latn"] },
-    { "code": "ig",    "nativeName": "Asụsụ Igbo",           "englishName": "Igbo",                   "region": "Africa",       "rtl": false, "aliases": ["ig-NG"] },
-    { "code": "mg",    "nativeName": "Malagasy",             "englishName": "Malagasy",               "region": "Africa",       "rtl": false, "aliases": ["mg-MG"] },
-    { "code": "so",    "nativeName": "Soomaali",             "englishName": "Somali",                 "region": "Africa",       "rtl": false, "aliases": ["so-SO", "so-KE"] },
-    { "code": "yo",    "nativeName": "Èdè Yorùbá",           "englishName": "Yoruba",                 "region": "Africa",       "rtl": false, "aliases": ["yo-NG", "yo-BJ"] },
-    { "code": "zu",    "nativeName": "isiZulu",              "englishName": "Zulu",                   "region": "Africa",       "rtl": false, "aliases": ["zu-ZA"] },
-    { "code": "ht",    "nativeName": "Kreyòl ayisyen",       "englishName": "Haitian Creole",         "region": "Americas",     "rtl": false, "aliases": ["ht-HT"] },
-    { "code": "eo",    "nativeName": "Esperanto",            "englishName": "Esperanto",              "region": "Global",       "rtl": false, "aliases": ["eo-001"] }
+    {
+      "code": "en",
+      "distinctLanguage": "en",
+      "isVariant": false,
+      "nativeName": "English",
+      "englishName": "English",
+      "vietnameseName": "Tiếng Anh",
+      "region": "Global",
+      "rtl": false,
+      "aliases": [
+        "en-US"
+      ],
+      "countries": [
+        "United States",
+        "Global",
+        "USA"
+      ]
+    },
+    {
+      "code": "vi",
+      "distinctLanguage": "vi",
+      "isVariant": false,
+      "nativeName": "Tiếng Việt",
+      "englishName": "Vietnamese",
+      "vietnameseName": "Tiếng Việt",
+      "region": "SE Asia",
+      "rtl": false,
+      "aliases": [
+        "vi-VN"
+      ],
+      "countries": [
+        "Vietnam",
+        "Viet Nam",
+        "Việt Nam"
+      ]
+    },
+    {
+      "code": "tr",
+      "distinctLanguage": "tr",
+      "isVariant": false,
+      "nativeName": "Türkçe",
+      "englishName": "Turkish",
+      "vietnameseName": "Tiếng Thổ Nhĩ Kỳ",
+      "region": "Europe/ME",
+      "rtl": false,
+      "aliases": [
+        "tr-TR"
+      ],
+      "countries": [
+        "Turkey",
+        "Türkiye"
+      ]
+    },
+    {
+      "code": "es",
+      "distinctLanguage": "es",
+      "isVariant": false,
+      "nativeName": "Español",
+      "englishName": "Spanish",
+      "vietnameseName": "Tiếng Tây Ban Nha",
+      "region": "Europe/LatAm",
+      "rtl": false,
+      "aliases": [
+        "es-ES",
+        "es-419"
+      ],
+      "countries": [
+        "Spain",
+        "España"
+      ]
+    },
+    {
+      "code": "pt-BR",
+      "distinctLanguage": "pt",
+      "isVariant": false,
+      "nativeName": "Português (Brasil)",
+      "englishName": "Portuguese (Brazil)",
+      "vietnameseName": "Tiếng Bồ Đào Nha",
+      "region": "Americas",
+      "rtl": false,
+      "aliases": [
+        "pt",
+        "pt_BR"
+      ],
+      "countries": [
+        "Brazil",
+        "Brasil"
+      ]
+    },
+    {
+      "code": "pt-PT",
+      "distinctLanguage": "pt",
+      "isVariant": true,
+      "nativeName": "Português (Portugal)",
+      "englishName": "Portuguese (Portugal)",
+      "vietnameseName": "Tiếng Bồ Đào Nha (Châu Âu)",
+      "region": "Europe",
+      "rtl": false,
+      "aliases": [
+        "pt_PT"
+      ],
+      "countries": [
+        "Portugal"
+      ]
+    },
+    {
+      "code": "fr",
+      "distinctLanguage": "fr",
+      "isVariant": false,
+      "nativeName": "Français",
+      "englishName": "French",
+      "vietnameseName": "Tiếng Pháp",
+      "region": "Europe",
+      "rtl": false,
+      "aliases": [
+        "fr-FR"
+      ],
+      "countries": [
+        "France"
+      ]
+    },
+    {
+      "code": "de",
+      "distinctLanguage": "de",
+      "isVariant": false,
+      "nativeName": "Deutsch",
+      "englishName": "German",
+      "vietnameseName": "Tiếng Đức",
+      "region": "Europe",
+      "rtl": false,
+      "aliases": [
+        "de-DE",
+        "de-AT"
+      ],
+      "countries": [
+        "Germany",
+        "Deutschland",
+        "Austria"
+      ]
+    },
+    {
+      "code": "it",
+      "distinctLanguage": "it",
+      "isVariant": false,
+      "nativeName": "Italiano",
+      "englishName": "Italian",
+      "vietnameseName": "Tiếng Ý",
+      "region": "Europe",
+      "rtl": false,
+      "aliases": [
+        "it-IT"
+      ],
+      "countries": [
+        "Italy",
+        "Italia"
+      ]
+    },
+    {
+      "code": "nl",
+      "distinctLanguage": "nl",
+      "isVariant": false,
+      "nativeName": "Nederlands",
+      "englishName": "Dutch",
+      "vietnameseName": "Tiếng Hà Lan",
+      "region": "Europe",
+      "rtl": false,
+      "aliases": [
+        "nl-NL",
+        "nl-BE"
+      ],
+      "countries": [
+        "Netherlands",
+        "Belgium",
+        "Holland"
+      ]
+    },
+    {
+      "code": "ru",
+      "distinctLanguage": "ru",
+      "isVariant": false,
+      "nativeName": "Русский",
+      "englishName": "Russian",
+      "vietnameseName": "Tiếng Nga",
+      "region": "E Europe",
+      "rtl": false,
+      "aliases": [
+        "ru-RU"
+      ],
+      "countries": [
+        "Russia",
+        "Россия"
+      ]
+    },
+    {
+      "code": "uk",
+      "distinctLanguage": "uk",
+      "isVariant": false,
+      "nativeName": "Українська",
+      "englishName": "Ukrainian",
+      "vietnameseName": "Tiếng Ukraina",
+      "region": "E Europe",
+      "rtl": false,
+      "aliases": [
+        "uk-UA"
+      ],
+      "countries": [
+        "Ukraine",
+        "Україна"
+      ]
+    },
+    {
+      "code": "pl",
+      "distinctLanguage": "pl",
+      "isVariant": false,
+      "nativeName": "Polski",
+      "englishName": "Polish",
+      "vietnameseName": "Tiếng Ba Lan",
+      "region": "Europe",
+      "rtl": false,
+      "aliases": [
+        "pl-PL"
+      ],
+      "countries": [
+        "Poland",
+        "Polska"
+      ]
+    },
+    {
+      "code": "ro",
+      "distinctLanguage": "ro",
+      "isVariant": false,
+      "nativeName": "Română",
+      "englishName": "Romanian",
+      "vietnameseName": "Tiếng Romania",
+      "region": "Europe",
+      "rtl": false,
+      "aliases": [
+        "ro-RO"
+      ],
+      "countries": [
+        "Romania",
+        "Moldova"
+      ]
+    },
+    {
+      "code": "cs",
+      "distinctLanguage": "cs",
+      "isVariant": false,
+      "nativeName": "Čeština",
+      "englishName": "Czech",
+      "vietnameseName": "Tiếng Séc",
+      "region": "Europe",
+      "rtl": false,
+      "aliases": [
+        "cs-CZ"
+      ],
+      "countries": [
+        "Czechia",
+        "Czech Republic"
+      ]
+    },
+    {
+      "code": "hu",
+      "distinctLanguage": "hu",
+      "isVariant": false,
+      "nativeName": "Magyar",
+      "englishName": "Hungarian",
+      "vietnameseName": "Tiếng Hungary",
+      "region": "Europe",
+      "rtl": false,
+      "aliases": [
+        "hu-HU"
+      ],
+      "countries": [
+        "Hungary"
+      ]
+    },
+    {
+      "code": "el",
+      "distinctLanguage": "el",
+      "isVariant": false,
+      "nativeName": "Ελληνικά",
+      "englishName": "Greek",
+      "vietnameseName": "Tiếng Hy Lạp",
+      "region": "Europe",
+      "rtl": false,
+      "aliases": [
+        "el-GR"
+      ],
+      "countries": [
+        "Greece",
+        "Cyprus"
+      ]
+    },
+    {
+      "code": "sv",
+      "distinctLanguage": "sv",
+      "isVariant": false,
+      "nativeName": "Svenska",
+      "englishName": "Swedish",
+      "vietnameseName": "Tiếng Thụy Điển",
+      "region": "Nordics",
+      "rtl": false,
+      "aliases": [
+        "sv-SE"
+      ],
+      "countries": [
+        "Sweden"
+      ]
+    },
+    {
+      "code": "nb",
+      "distinctLanguage": "nb",
+      "isVariant": false,
+      "nativeName": "Norsk bokmål",
+      "englishName": "Norwegian Bokmål",
+      "vietnameseName": "Tiếng Na Uy (Bokmål)",
+      "region": "Nordics",
+      "rtl": false,
+      "aliases": [
+        "no",
+        "nb-NO"
+      ],
+      "countries": [
+        "Norway"
+      ]
+    },
+    {
+      "code": "da",
+      "distinctLanguage": "da",
+      "isVariant": false,
+      "nativeName": "Dansk",
+      "englishName": "Danish",
+      "vietnameseName": "Tiếng Đan Mạch",
+      "region": "Nordics",
+      "rtl": false,
+      "aliases": [
+        "da-DK"
+      ],
+      "countries": [
+        "Denmark"
+      ]
+    },
+    {
+      "code": "fi",
+      "distinctLanguage": "fi",
+      "isVariant": false,
+      "nativeName": "Suomi",
+      "englishName": "Finnish",
+      "vietnameseName": "Tiếng Phần Lan",
+      "region": "Nordics",
+      "rtl": false,
+      "aliases": [
+        "fi-FI"
+      ],
+      "countries": [
+        "Finland"
+      ]
+    },
+    {
+      "code": "bg",
+      "distinctLanguage": "bg",
+      "isVariant": false,
+      "nativeName": "Български",
+      "englishName": "Bulgarian",
+      "vietnameseName": "Tiếng Bulgaria",
+      "region": "E Europe",
+      "rtl": false,
+      "aliases": [
+        "bg-BG"
+      ],
+      "countries": [
+        "Bulgaria"
+      ]
+    },
+    {
+      "code": "hr",
+      "distinctLanguage": "hr",
+      "isVariant": false,
+      "nativeName": "Hrvatski",
+      "englishName": "Croatian",
+      "vietnameseName": "Tiếng Croatia",
+      "region": "Europe",
+      "rtl": false,
+      "aliases": [
+        "hr-HR"
+      ],
+      "countries": [
+        "Croatia"
+      ]
+    },
+    {
+      "code": "zh-CN",
+      "distinctLanguage": "zh",
+      "isVariant": false,
+      "nativeName": "简体中文",
+      "englishName": "Chinese (Simplified)",
+      "vietnameseName": "Tiếng Trung",
+      "region": "East Asia",
+      "rtl": false,
+      "aliases": [
+        "zh",
+        "zh_CN",
+        "zh-Hans",
+        "zh-SG"
+      ],
+      "countries": [
+        "China",
+        "Singapore",
+        "Trung Quốc"
+      ]
+    },
+    {
+      "code": "zh-TW",
+      "distinctLanguage": "zh",
+      "isVariant": true,
+      "nativeName": "繁體中文",
+      "englishName": "Chinese (Traditional)",
+      "vietnameseName": "Tiếng Trung",
+      "region": "East Asia",
+      "rtl": false,
+      "aliases": [
+        "zh_TW",
+        "zh-Hant",
+        "zh-MO"
+      ],
+      "countries": [
+        "Taiwan",
+        "Đài Loan"
+      ]
+    },
+    {
+      "code": "ja",
+      "distinctLanguage": "ja",
+      "isVariant": false,
+      "nativeName": "日本語",
+      "englishName": "Japanese",
+      "vietnameseName": "Tiếng Nhật",
+      "region": "East Asia",
+      "rtl": false,
+      "aliases": [
+        "ja-JP"
+      ],
+      "countries": [
+        "Japan",
+        "Nhật Bản"
+      ]
+    },
+    {
+      "code": "ko",
+      "distinctLanguage": "ko",
+      "isVariant": false,
+      "nativeName": "한국어",
+      "englishName": "Korean",
+      "vietnameseName": "Tiếng Hàn",
+      "region": "East Asia",
+      "rtl": false,
+      "aliases": [
+        "ko-KR"
+      ],
+      "countries": [
+        "South Korea",
+        "Korea",
+        "Hàn Quốc"
+      ]
+    },
+    {
+      "code": "id",
+      "distinctLanguage": "id",
+      "isVariant": false,
+      "nativeName": "Bahasa Indonesia",
+      "englishName": "Indonesian",
+      "vietnameseName": "Tiếng Indonesia",
+      "region": "SE Asia",
+      "rtl": false,
+      "aliases": [
+        "in",
+        "id-ID"
+      ],
+      "countries": [
+        "Indonesia"
+      ]
+    },
+    {
+      "code": "ms",
+      "distinctLanguage": "ms",
+      "isVariant": false,
+      "nativeName": "Bahasa Melayu",
+      "englishName": "Malay",
+      "vietnameseName": "Tiếng Mã Lai",
+      "region": "SE Asia",
+      "rtl": false,
+      "aliases": [
+        "ms-MY"
+      ],
+      "countries": [
+        "Malaysia",
+        "Brunei"
+      ]
+    },
+    {
+      "code": "th",
+      "distinctLanguage": "th",
+      "isVariant": false,
+      "nativeName": "ไทย",
+      "englishName": "Thai",
+      "vietnameseName": "Tiếng Thái",
+      "region": "SE Asia",
+      "rtl": false,
+      "aliases": [
+        "th-TH"
+      ],
+      "countries": [
+        "Thailand",
+        "Thái Lan"
+      ]
+    },
+    {
+      "code": "fil",
+      "distinctLanguage": "fil",
+      "isVariant": false,
+      "nativeName": "Filipino",
+      "englishName": "Filipino",
+      "vietnameseName": "Tiếng Philippines",
+      "region": "SE Asia",
+      "rtl": false,
+      "aliases": [
+        "tl",
+        "fil-PH",
+        "tl-PH"
+      ],
+      "countries": [
+        "Philippines"
+      ]
+    },
+    {
+      "code": "hi",
+      "distinctLanguage": "hi",
+      "isVariant": false,
+      "nativeName": "हिन्दी",
+      "englishName": "Hindi",
+      "vietnameseName": "Tiếng Hindi",
+      "region": "South Asia",
+      "rtl": false,
+      "aliases": [
+        "hi-IN"
+      ],
+      "countries": [
+        "India",
+        "Ấn Độ"
+      ]
+    },
+    {
+      "code": "bn",
+      "distinctLanguage": "bn",
+      "isVariant": false,
+      "nativeName": "বাংলা",
+      "englishName": "Bengali",
+      "vietnameseName": "Tiếng Bangla",
+      "region": "South Asia",
+      "rtl": false,
+      "aliases": [
+        "bn-BD",
+        "bn-IN"
+      ],
+      "countries": [
+        "Bangladesh",
+        "India"
+      ]
+    },
+    {
+      "code": "ar",
+      "distinctLanguage": "ar",
+      "isVariant": false,
+      "nativeName": "العربية",
+      "englishName": "Arabic",
+      "vietnameseName": "Tiếng Ả Rập",
+      "region": "Middle East",
+      "rtl": true,
+      "aliases": [
+        "ar-SA",
+        "ar-AE"
+      ],
+      "countries": [
+        "Saudi Arabia",
+        "UAE",
+        "Middle East",
+        "Ả Rập"
+      ]
+    },
+    {
+      "code": "fa",
+      "distinctLanguage": "fa",
+      "isVariant": false,
+      "nativeName": "فارسی",
+      "englishName": "Persian",
+      "vietnameseName": "Tiếng Ba Tư",
+      "region": "Middle East",
+      "rtl": true,
+      "aliases": [
+        "fa-IR"
+      ],
+      "countries": [
+        "Iran",
+        "Afghanistan"
+      ]
+    },
+    {
+      "code": "he",
+      "distinctLanguage": "he",
+      "isVariant": false,
+      "nativeName": "עברית",
+      "englishName": "Hebrew",
+      "vietnameseName": "Tiếng Do Thái",
+      "region": "Middle East",
+      "rtl": true,
+      "aliases": [
+        "iw",
+        "he-IL",
+        "iw-IL"
+      ],
+      "countries": [
+        "Israel"
+      ]
+    },
+    {
+      "code": "ur",
+      "distinctLanguage": "ur",
+      "isVariant": false,
+      "nativeName": "اردو",
+      "englishName": "Urdu",
+      "vietnameseName": "Tiếng Urdu",
+      "region": "South Asia",
+      "rtl": true,
+      "aliases": [
+        "ur-PK",
+        "ur-IN"
+      ],
+      "countries": [
+        "Pakistan",
+        "India"
+      ]
+    },
+    {
+      "code": "sw",
+      "distinctLanguage": "sw",
+      "isVariant": false,
+      "nativeName": "Kiswahili",
+      "englishName": "Swahili",
+      "vietnameseName": "Tiếng Swahili",
+      "region": "Africa",
+      "rtl": false,
+      "aliases": [
+        "sw-KE",
+        "sw-TZ"
+      ],
+      "countries": [
+        "Kenya",
+        "Tanzania"
+      ]
+    },
+    {
+      "code": "sk",
+      "distinctLanguage": "sk",
+      "isVariant": false,
+      "nativeName": "Slovenčina",
+      "englishName": "Slovak",
+      "vietnameseName": "Tiếng Slovak",
+      "region": "Europe",
+      "rtl": false,
+      "aliases": [
+        "sk-SK"
+      ],
+      "countries": [
+        "Slovakia"
+      ]
+    },
+    {
+      "code": "sr",
+      "distinctLanguage": "sr",
+      "isVariant": false,
+      "nativeName": "Српски",
+      "englishName": "Serbian",
+      "vietnameseName": "Tiếng Serbia",
+      "region": "Europe",
+      "rtl": false,
+      "aliases": [
+        "sr-RS",
+        "sr-Cyrl"
+      ],
+      "countries": [
+        "Serbia"
+      ]
+    },
+    {
+      "code": "my",
+      "distinctLanguage": "my",
+      "isVariant": false,
+      "nativeName": "မြန်မာဘာသာ",
+      "englishName": "Burmese",
+      "vietnameseName": "Tiếng Miến Điện",
+      "region": "SE Asia",
+      "rtl": false,
+      "aliases": [
+        "my-MM"
+      ],
+      "countries": [
+        "Myanmar",
+        "Burma"
+      ]
+    },
+    {
+      "code": "km",
+      "distinctLanguage": "km",
+      "isVariant": false,
+      "nativeName": "ភាសាខ្មែរ",
+      "englishName": "Khmer",
+      "vietnameseName": "Tiếng Khmer",
+      "region": "SE Asia",
+      "rtl": false,
+      "aliases": [
+        "km-KH"
+      ],
+      "countries": [
+        "Cambodia",
+        "Campuchia"
+      ]
+    },
+    {
+      "code": "lo",
+      "distinctLanguage": "lo",
+      "isVariant": false,
+      "nativeName": "ພາສາລາວ",
+      "englishName": "Lao",
+      "vietnameseName": "Tiếng Lào",
+      "region": "SE Asia",
+      "rtl": false,
+      "aliases": [
+        "lo-LA"
+      ],
+      "countries": [
+        "Laos",
+        "Lào"
+      ]
+    },
+    {
+      "code": "ta",
+      "distinctLanguage": "ta",
+      "isVariant": false,
+      "nativeName": "தமிழ்",
+      "englishName": "Tamil",
+      "vietnameseName": "Tiếng Tamil",
+      "region": "South Asia",
+      "rtl": false,
+      "aliases": [
+        "ta-IN",
+        "ta-LK",
+        "ta-SG"
+      ],
+      "countries": [
+        "India",
+        "Sri Lanka",
+        "Singapore"
+      ]
+    },
+    {
+      "code": "te",
+      "distinctLanguage": "te",
+      "isVariant": false,
+      "nativeName": "తెలుగు",
+      "englishName": "Telugu",
+      "vietnameseName": "Tiếng Telugu",
+      "region": "South Asia",
+      "rtl": false,
+      "aliases": [
+        "te-IN"
+      ],
+      "countries": [
+        "India"
+      ]
+    },
+    {
+      "code": "mr",
+      "distinctLanguage": "mr",
+      "isVariant": false,
+      "nativeName": "मराठी",
+      "englishName": "Marathi",
+      "vietnameseName": "Tiếng Marathi",
+      "region": "South Asia",
+      "rtl": false,
+      "aliases": [
+        "mr-IN"
+      ],
+      "countries": [
+        "India"
+      ]
+    },
+    {
+      "code": "gu",
+      "distinctLanguage": "gu",
+      "isVariant": false,
+      "nativeName": "ગુજરાતી",
+      "englishName": "Gujarati",
+      "vietnameseName": "Tiếng Gujarati",
+      "region": "South Asia",
+      "rtl": false,
+      "aliases": [
+        "gu-IN"
+      ],
+      "countries": [
+        "India"
+      ]
+    },
+    {
+      "code": "pa",
+      "distinctLanguage": "pa",
+      "isVariant": false,
+      "nativeName": "ਪੰਜਾਬੀ",
+      "englishName": "Punjabi",
+      "vietnameseName": "Tiếng Punjab",
+      "region": "South Asia",
+      "rtl": false,
+      "aliases": [
+        "pa-IN",
+        "pa-Guru"
+      ],
+      "countries": [
+        "India",
+        "Pakistan"
+      ]
+    },
+    {
+      "code": "kn",
+      "distinctLanguage": "kn",
+      "isVariant": false,
+      "nativeName": "ಕನ್ನಡ",
+      "englishName": "Kannada",
+      "vietnameseName": "Tiếng Kannada",
+      "region": "South Asia",
+      "rtl": false,
+      "aliases": [
+        "kn-IN"
+      ],
+      "countries": [
+        "India"
+      ]
+    },
+    {
+      "code": "ml",
+      "distinctLanguage": "ml",
+      "isVariant": false,
+      "nativeName": "മലയാളം",
+      "englishName": "Malayalam",
+      "vietnameseName": "Tiếng Malayalam",
+      "region": "South Asia",
+      "rtl": false,
+      "aliases": [
+        "ml-IN"
+      ],
+      "countries": [
+        "India"
+      ]
+    },
+    {
+      "code": "ne",
+      "distinctLanguage": "ne",
+      "isVariant": false,
+      "nativeName": "नेपाली",
+      "englishName": "Nepali",
+      "vietnameseName": "Tiếng Nepal",
+      "region": "South Asia",
+      "rtl": false,
+      "aliases": [
+        "ne-NP"
+      ],
+      "countries": [
+        "Nepal"
+      ]
+    },
+    {
+      "code": "si",
+      "distinctLanguage": "si",
+      "isVariant": false,
+      "nativeName": "සිංහල",
+      "englishName": "Sinhala",
+      "vietnameseName": "Tiếng Sinhala",
+      "region": "South Asia",
+      "rtl": false,
+      "aliases": [
+        "si-LK"
+      ],
+      "countries": [
+        "Sri Lanka"
+      ]
+    },
+    {
+      "code": "am",
+      "distinctLanguage": "am",
+      "isVariant": false,
+      "nativeName": "አማርኛ",
+      "englishName": "Amharic",
+      "vietnameseName": "Tiếng Amharic",
+      "region": "Africa",
+      "rtl": false,
+      "aliases": [
+        "am-ET"
+      ],
+      "countries": [
+        "Ethiopia"
+      ]
+    },
+    {
+      "code": "sq",
+      "distinctLanguage": "sq",
+      "isVariant": false,
+      "nativeName": "Shqip",
+      "englishName": "Albanian",
+      "vietnameseName": "Tiếng Albania",
+      "region": "Europe",
+      "rtl": false,
+      "aliases": [
+        "sq-AL",
+        "sq-XK"
+      ],
+      "countries": [
+        "Albania",
+        "Kosovo"
+      ]
+    },
+    {
+      "code": "hy",
+      "distinctLanguage": "hy",
+      "isVariant": false,
+      "nativeName": "Հայերեն",
+      "englishName": "Armenian",
+      "vietnameseName": "Tiếng Armenia",
+      "region": "Caucasus",
+      "rtl": false,
+      "aliases": [
+        "hy-AM"
+      ],
+      "countries": [
+        "Armenia"
+      ]
+    },
+    {
+      "code": "az",
+      "distinctLanguage": "az",
+      "isVariant": false,
+      "nativeName": "Azərbaycan dili",
+      "englishName": "Azerbaijani",
+      "vietnameseName": "Tiếng Azerbaijan",
+      "region": "Caucasus",
+      "rtl": false,
+      "aliases": [
+        "az-AZ",
+        "az-Latn"
+      ],
+      "countries": [
+        "Azerbaijan"
+      ]
+    },
+    {
+      "code": "eu",
+      "distinctLanguage": "eu",
+      "isVariant": false,
+      "nativeName": "Euskara",
+      "englishName": "Basque",
+      "vietnameseName": "Tiếng Basque",
+      "region": "Europe",
+      "rtl": false,
+      "aliases": [
+        "eu-ES"
+      ],
+      "countries": [
+        "Spain",
+        "Basque Country"
+      ]
+    },
+    {
+      "code": "be",
+      "distinctLanguage": "be",
+      "isVariant": false,
+      "nativeName": "Беларуская",
+      "englishName": "Belarusian",
+      "vietnameseName": "Tiếng Belarus",
+      "region": "E Europe",
+      "rtl": false,
+      "aliases": [
+        "be-BY"
+      ],
+      "countries": [
+        "Belarus"
+      ]
+    },
+    {
+      "code": "bs",
+      "distinctLanguage": "bs",
+      "isVariant": false,
+      "nativeName": "Bosanski",
+      "englishName": "Bosnian",
+      "vietnameseName": "Tiếng Bosnia",
+      "region": "Europe",
+      "rtl": false,
+      "aliases": [
+        "bs-BA",
+        "bs-Latn"
+      ],
+      "countries": [
+        "Bosnia and Herzegovina"
+      ]
+    },
+    {
+      "code": "ca",
+      "distinctLanguage": "ca",
+      "isVariant": false,
+      "nativeName": "Català",
+      "englishName": "Catalan",
+      "vietnameseName": "Tiếng Catalan",
+      "region": "Europe",
+      "rtl": false,
+      "aliases": [
+        "ca-ES",
+        "ca-AD"
+      ],
+      "countries": [
+        "Spain",
+        "Andorra",
+        "Catalonia"
+      ]
+    },
+    {
+      "code": "et",
+      "distinctLanguage": "et",
+      "isVariant": false,
+      "nativeName": "Eesti",
+      "englishName": "Estonian",
+      "vietnameseName": "Tiếng Estonia",
+      "region": "Europe",
+      "rtl": false,
+      "aliases": [
+        "et-EE"
+      ],
+      "countries": [
+        "Estonia"
+      ]
+    },
+    {
+      "code": "gl",
+      "distinctLanguage": "gl",
+      "isVariant": false,
+      "nativeName": "Galego",
+      "englishName": "Galician",
+      "vietnameseName": "Tiếng Galician",
+      "region": "Europe",
+      "rtl": false,
+      "aliases": [
+        "gl-ES"
+      ],
+      "countries": [
+        "Spain",
+        "Galicia"
+      ]
+    },
+    {
+      "code": "ka",
+      "distinctLanguage": "ka",
+      "isVariant": false,
+      "nativeName": "ქართული",
+      "englishName": "Georgian",
+      "vietnameseName": "Tiếng Georgia",
+      "region": "Caucasus",
+      "rtl": false,
+      "aliases": [
+        "ka-GE"
+      ],
+      "countries": [
+        "Georgia"
+      ]
+    },
+    {
+      "code": "is",
+      "distinctLanguage": "is",
+      "isVariant": false,
+      "nativeName": "Íslenska",
+      "englishName": "Icelandic",
+      "vietnameseName": "Tiếng Iceland",
+      "region": "Nordics",
+      "rtl": false,
+      "aliases": [
+        "is-IS"
+      ],
+      "countries": [
+        "Iceland"
+      ]
+    },
+    {
+      "code": "ga",
+      "distinctLanguage": "ga",
+      "isVariant": false,
+      "nativeName": "Gaeilge",
+      "englishName": "Irish",
+      "vietnameseName": "Tiếng Ireland",
+      "region": "Europe",
+      "rtl": false,
+      "aliases": [
+        "ga-IE"
+      ],
+      "countries": [
+        "Ireland"
+      ]
+    },
+    {
+      "code": "lv",
+      "distinctLanguage": "lv",
+      "isVariant": false,
+      "nativeName": "Latviešu",
+      "englishName": "Latvian",
+      "vietnameseName": "Tiếng Latvia",
+      "region": "Europe",
+      "rtl": false,
+      "aliases": [
+        "lv-LV"
+      ],
+      "countries": [
+        "Latvia"
+      ]
+    },
+    {
+      "code": "lt",
+      "distinctLanguage": "lt",
+      "isVariant": false,
+      "nativeName": "Lietuvių",
+      "englishName": "Lithuanian",
+      "vietnameseName": "Tiếng Litva",
+      "region": "Europe",
+      "rtl": false,
+      "aliases": [
+        "lt-LT"
+      ],
+      "countries": [
+        "Lithuania"
+      ]
+    },
+    {
+      "code": "lb",
+      "distinctLanguage": "lb",
+      "isVariant": false,
+      "nativeName": "Lëtzebuergesch",
+      "englishName": "Luxembourgish",
+      "vietnameseName": "Tiếng Luxembourg",
+      "region": "Europe",
+      "rtl": false,
+      "aliases": [
+        "lb-LU"
+      ],
+      "countries": [
+        "Luxembourg"
+      ]
+    },
+    {
+      "code": "mk",
+      "distinctLanguage": "mk",
+      "isVariant": false,
+      "nativeName": "Македонски",
+      "englishName": "Macedonian",
+      "vietnameseName": "Tiếng Macedonia",
+      "region": "Europe",
+      "rtl": false,
+      "aliases": [
+        "mk-MK"
+      ],
+      "countries": [
+        "North Macedonia"
+      ]
+    },
+    {
+      "code": "mt",
+      "distinctLanguage": "mt",
+      "isVariant": false,
+      "nativeName": "Malti",
+      "englishName": "Maltese",
+      "vietnameseName": "Tiếng Malta",
+      "region": "Europe",
+      "rtl": false,
+      "aliases": [
+        "mt-MT"
+      ],
+      "countries": [
+        "Malta"
+      ]
+    },
+    {
+      "code": "sl",
+      "distinctLanguage": "sl",
+      "isVariant": false,
+      "nativeName": "Slovenščina",
+      "englishName": "Slovenian",
+      "vietnameseName": "Tiếng Slovenia",
+      "region": "Europe",
+      "rtl": false,
+      "aliases": [
+        "sl-SI"
+      ],
+      "countries": [
+        "Slovenia"
+      ]
+    },
+    {
+      "code": "cy",
+      "distinctLanguage": "cy",
+      "isVariant": false,
+      "nativeName": "Cymraeg",
+      "englishName": "Welsh",
+      "vietnameseName": "Tiếng Wales",
+      "region": "Europe",
+      "rtl": false,
+      "aliases": [
+        "cy-GB"
+      ],
+      "countries": [
+        "Wales",
+        "United Kingdom"
+      ]
+    },
+    {
+      "code": "ps",
+      "distinctLanguage": "ps",
+      "isVariant": false,
+      "nativeName": "پښتو",
+      "englishName": "Pashto",
+      "vietnameseName": "Tiếng Pashto",
+      "region": "Central Asia",
+      "rtl": true,
+      "aliases": [
+        "ps-AF",
+        "ps-PK"
+      ],
+      "countries": [
+        "Afghanistan",
+        "Pakistan"
+      ]
+    },
+    {
+      "code": "ckb",
+      "distinctLanguage": "ckb",
+      "isVariant": false,
+      "nativeName": "کوردیی ناوەندی",
+      "englishName": "Central Kurdish",
+      "vietnameseName": "Tiếng Kurd Miền Trung",
+      "region": "Middle East",
+      "rtl": true,
+      "aliases": [
+        "ckb-IQ",
+        "ckb-IR",
+        "ckb-Arab",
+        "ku-Arab"
+      ],
+      "countries": [
+        "Iraq",
+        "Iran",
+        "Kurdistan"
+      ]
+    },
+    {
+      "code": "sd",
+      "distinctLanguage": "sd",
+      "isVariant": false,
+      "nativeName": "سنڌي",
+      "englishName": "Sindhi",
+      "vietnameseName": "Tiếng Sindhi",
+      "region": "South Asia",
+      "rtl": true,
+      "aliases": [
+        "sd-PK",
+        "sd-Arab"
+      ],
+      "countries": [
+        "Pakistan",
+        "India"
+      ]
+    },
+    {
+      "code": "ug",
+      "distinctLanguage": "ug",
+      "isVariant": false,
+      "nativeName": "ئۇيغۇرچە",
+      "englishName": "Uyghur",
+      "vietnameseName": "Tiếng Uyghur",
+      "region": "Central Asia",
+      "rtl": true,
+      "aliases": [
+        "ug-CN",
+        "ug-Arab"
+      ],
+      "countries": [
+        "China",
+        "Xinjiang"
+      ]
+    },
+    {
+      "code": "yi",
+      "distinctLanguage": "yi",
+      "isVariant": false,
+      "nativeName": "ייִדיש",
+      "englishName": "Yiddish",
+      "vietnameseName": "Tiếng Yiddish",
+      "region": "Global",
+      "rtl": true,
+      "aliases": [
+        "ji",
+        "yi-001"
+      ],
+      "countries": [
+        "Global"
+      ]
+    },
+    {
+      "code": "ceb",
+      "distinctLanguage": "ceb",
+      "isVariant": false,
+      "nativeName": "Cebuano",
+      "englishName": "Cebuano",
+      "vietnameseName": "Tiếng Cebuano",
+      "region": "SE Asia",
+      "rtl": false,
+      "aliases": [
+        "ceb-PH"
+      ],
+      "countries": [
+        "Philippines"
+      ]
+    },
+    {
+      "code": "jv",
+      "distinctLanguage": "jv",
+      "isVariant": false,
+      "nativeName": "Basa Jawa",
+      "englishName": "Javanese",
+      "vietnameseName": "Tiếng Java",
+      "region": "SE Asia",
+      "rtl": false,
+      "aliases": [
+        "jv-ID",
+        "jw"
+      ],
+      "countries": [
+        "Indonesia"
+      ]
+    },
+    {
+      "code": "su",
+      "distinctLanguage": "su",
+      "isVariant": false,
+      "nativeName": "Basa Sunda",
+      "englishName": "Sundanese",
+      "vietnameseName": "Tiếng Sunda",
+      "region": "SE Asia",
+      "rtl": false,
+      "aliases": [
+        "su-ID",
+        "su-Latn"
+      ],
+      "countries": [
+        "Indonesia"
+      ]
+    },
+    {
+      "code": "kk",
+      "distinctLanguage": "kk",
+      "isVariant": false,
+      "nativeName": "Қазақ тілі",
+      "englishName": "Kazakh",
+      "vietnameseName": "Tiếng Kazakh",
+      "region": "Central Asia",
+      "rtl": false,
+      "aliases": [
+        "kk-KZ",
+        "kk-Cyrl"
+      ],
+      "countries": [
+        "Kazakhstan"
+      ]
+    },
+    {
+      "code": "ky",
+      "distinctLanguage": "ky",
+      "isVariant": false,
+      "nativeName": "Кыргызча",
+      "englishName": "Kyrgyz",
+      "vietnameseName": "Tiếng Kyrgyz",
+      "region": "Central Asia",
+      "rtl": false,
+      "aliases": [
+        "ky-KG"
+      ],
+      "countries": [
+        "Kyrgyzstan"
+      ]
+    },
+    {
+      "code": "mn",
+      "distinctLanguage": "mn",
+      "isVariant": false,
+      "nativeName": "Монгол",
+      "englishName": "Mongolian",
+      "vietnameseName": "Tiếng Mông Cổ",
+      "region": "East Asia",
+      "rtl": false,
+      "aliases": [
+        "mn-MN",
+        "mn-Cyrl"
+      ],
+      "countries": [
+        "Mongolia"
+      ]
+    },
+    {
+      "code": "tg",
+      "distinctLanguage": "tg",
+      "isVariant": false,
+      "nativeName": "Тоҷикӣ",
+      "englishName": "Tajik",
+      "vietnameseName": "Tiếng Tajik",
+      "region": "Central Asia",
+      "rtl": false,
+      "aliases": [
+        "tg-TJ"
+      ],
+      "countries": [
+        "Tajikistan"
+      ]
+    },
+    {
+      "code": "uz",
+      "distinctLanguage": "uz",
+      "isVariant": false,
+      "nativeName": "Oʻzbekcha",
+      "englishName": "Uzbek",
+      "vietnameseName": "Tiếng Uzbek",
+      "region": "Central Asia",
+      "rtl": false,
+      "aliases": [
+        "uz-UZ",
+        "uz-Latn"
+      ],
+      "countries": [
+        "Uzbekistan"
+      ]
+    },
+    {
+      "code": "or",
+      "distinctLanguage": "or",
+      "isVariant": false,
+      "nativeName": "ଓଡ଼ିଆ",
+      "englishName": "Odia",
+      "vietnameseName": "Tiếng Odia",
+      "region": "South Asia",
+      "rtl": false,
+      "aliases": [
+        "or-IN"
+      ],
+      "countries": [
+        "India"
+      ]
+    },
+    {
+      "code": "mi",
+      "distinctLanguage": "mi",
+      "isVariant": false,
+      "nativeName": "Te Reo Māori",
+      "englishName": "Māori",
+      "vietnameseName": "Tiếng Māori",
+      "region": "Oceania",
+      "rtl": false,
+      "aliases": [
+        "mi-NZ"
+      ],
+      "countries": [
+        "New Zealand"
+      ]
+    },
+    {
+      "code": "af",
+      "distinctLanguage": "af",
+      "isVariant": false,
+      "nativeName": "Afrikaans",
+      "englishName": "Afrikaans",
+      "vietnameseName": "Tiếng Hà Lan (Nam Phi)",
+      "region": "Africa",
+      "rtl": false,
+      "aliases": [
+        "af-ZA",
+        "af-NA"
+      ],
+      "countries": [
+        "South Africa",
+        "Namibia"
+      ]
+    },
+    {
+      "code": "ha",
+      "distinctLanguage": "ha",
+      "isVariant": false,
+      "nativeName": "Hausa",
+      "englishName": "Hausa",
+      "vietnameseName": "Tiếng Hausa",
+      "region": "Africa",
+      "rtl": false,
+      "aliases": [
+        "ha-NG",
+        "ha-Latn"
+      ],
+      "countries": [
+        "Nigeria",
+        "Niger"
+      ]
+    },
+    {
+      "code": "ig",
+      "distinctLanguage": "ig",
+      "isVariant": false,
+      "nativeName": "Asụsụ Igbo",
+      "englishName": "Igbo",
+      "vietnameseName": "Tiếng Igbo",
+      "region": "Africa",
+      "rtl": false,
+      "aliases": [
+        "ig-NG"
+      ],
+      "countries": [
+        "Nigeria"
+      ]
+    },
+    {
+      "code": "mg",
+      "distinctLanguage": "mg",
+      "isVariant": false,
+      "nativeName": "Malagasy",
+      "englishName": "Malagasy",
+      "vietnameseName": "Tiếng Malagasy",
+      "region": "Africa",
+      "rtl": false,
+      "aliases": [
+        "mg-MG"
+      ],
+      "countries": [
+        "Madagascar"
+      ]
+    },
+    {
+      "code": "so",
+      "distinctLanguage": "so",
+      "isVariant": false,
+      "nativeName": "Soomaali",
+      "englishName": "Somali",
+      "vietnameseName": "Tiếng Somali",
+      "region": "Africa",
+      "rtl": false,
+      "aliases": [
+        "so-SO",
+        "so-KE"
+      ],
+      "countries": [
+        "Somalia",
+        "Kenya"
+      ]
+    },
+    {
+      "code": "yo",
+      "distinctLanguage": "yo",
+      "isVariant": false,
+      "nativeName": "Èdè Yorùbá",
+      "englishName": "Yoruba",
+      "vietnameseName": "Tiếng Yoruba",
+      "region": "Africa",
+      "rtl": false,
+      "aliases": [
+        "yo-NG",
+        "yo-BJ"
+      ],
+      "countries": [
+        "Nigeria",
+        "Benin"
+      ]
+    },
+    {
+      "code": "zu",
+      "distinctLanguage": "zu",
+      "isVariant": false,
+      "nativeName": "isiZulu",
+      "englishName": "Zulu",
+      "vietnameseName": "Tiếng Zulu",
+      "region": "Africa",
+      "rtl": false,
+      "aliases": [
+        "zu-ZA"
+      ],
+      "countries": [
+        "South Africa"
+      ]
+    },
+    {
+      "code": "ht",
+      "distinctLanguage": "ht",
+      "isVariant": false,
+      "nativeName": "Kreyòl ayisyen",
+      "englishName": "Haitian Creole",
+      "vietnameseName": "Tiếng Haiti",
+      "region": "Americas",
+      "rtl": false,
+      "aliases": [
+        "ht-HT"
+      ],
+      "countries": [
+        "Haiti"
+      ]
+    },
+    {
+      "code": "eo",
+      "distinctLanguage": "eo",
+      "isVariant": false,
+      "nativeName": "Esperanto",
+      "englishName": "Esperanto",
+      "vietnameseName": "Tiếng Quốc Tế Ngữ",
+      "region": "Global",
+      "rtl": false,
+      "aliases": [
+        "eo-001"
+      ],
+      "countries": [
+        "Global"
+      ]
+    },
+    {
+      "code": "en-GB",
+      "distinctLanguage": "en",
+      "nativeName": "English (UK)",
+      "englishName": "English (United Kingdom)",
+      "region": "Europe",
+      "script": "Latn",
+      "rtl": false,
+      "aliases": [
+        "en_GB"
+      ],
+      "countries": [
+        "United Kingdom",
+        "England",
+        "Britain"
+      ],
+      "isVariant": true,
+      "vietnameseName": "Tiếng Anh (Anh)"
+    },
+    {
+      "code": "en-AU",
+      "distinctLanguage": "en",
+      "nativeName": "English (Australia)",
+      "englishName": "English (Australia)",
+      "region": "Oceania",
+      "script": "Latn",
+      "rtl": false,
+      "aliases": [
+        "en_AU"
+      ],
+      "countries": [
+        "Australia"
+      ],
+      "isVariant": true,
+      "vietnameseName": "Tiếng Anh"
+    },
+    {
+      "code": "es-MX",
+      "distinctLanguage": "es",
+      "nativeName": "Español (México)",
+      "englishName": "Spanish (Mexico)",
+      "region": "Americas",
+      "script": "Latn",
+      "rtl": false,
+      "aliases": [
+        "es_MX",
+        "es-419"
+      ],
+      "countries": [
+        "Mexico",
+        "Latin America"
+      ],
+      "isVariant": true,
+      "vietnameseName": "Tiếng Tây Ban Nha"
+    },
+    {
+      "code": "fr-CA",
+      "distinctLanguage": "fr",
+      "nativeName": "Français (Canada)",
+      "englishName": "French (Canada)",
+      "region": "Americas",
+      "script": "Latn",
+      "rtl": false,
+      "aliases": [
+        "fr_CA"
+      ],
+      "countries": [
+        "Canada",
+        "Quebec"
+      ],
+      "isVariant": true,
+      "vietnameseName": "Tiếng Pháp"
+    },
+    {
+      "code": "zh-HK",
+      "distinctLanguage": "zh",
+      "nativeName": "繁體中文（香港）",
+      "englishName": "Chinese (Hong Kong)",
+      "region": "East Asia",
+      "script": "Hant",
+      "rtl": false,
+      "aliases": [
+        "zh_HK",
+        "zh-Hant-HK"
+      ],
+      "countries": [
+        "Hong Kong",
+        "Macao"
+      ],
+      "isVariant": true,
+      "vietnameseName": "Tiếng Trung"
+    },
+    {
+      "code": "sr-Latn",
+      "distinctLanguage": "sr",
+      "nativeName": "Srpski (latinica)",
+      "englishName": "Serbian (Latin)",
+      "region": "Europe",
+      "script": "Latn",
+      "rtl": false,
+      "aliases": [
+        "sr_Latn",
+        "sr-Latn-RS"
+      ],
+      "countries": [
+        "Serbia",
+        "Montenegro"
+      ],
+      "isVariant": true,
+      "vietnameseName": "Tiếng Serbia"
+    },
+    {
+      "code": "ar-EG",
+      "distinctLanguage": "ar",
+      "nativeName": "العربية (مصر)",
+      "englishName": "Arabic (Egypt)",
+      "region": "Middle East",
+      "script": "Arab",
+      "rtl": true,
+      "aliases": [
+        "ar_EG"
+      ],
+      "countries": [
+        "Egypt"
+      ],
+      "isVariant": true,
+      "vietnameseName": "Tiếng Ả Rập"
+    },
+    {
+      "code": "de-CH",
+      "distinctLanguage": "de",
+      "nativeName": "Deutsch (Schweiz)",
+      "englishName": "German (Switzerland)",
+      "region": "Europe",
+      "script": "Latn",
+      "rtl": false,
+      "aliases": [
+        "de_CH"
+      ],
+      "countries": [
+        "Switzerland"
+      ],
+      "isVariant": true,
+      "vietnameseName": "Tiếng Thượng Giéc-man (Thụy Sĩ)"
+    },
+    {
+      "code": "aa",
+      "distinctLanguage": "aa",
+      "isVariant": false,
+      "nativeName": "Qafar af",
+      "englishName": "Afar",
+      "vietnameseName": "Tiếng Afar",
+      "region": "Africa",
+      "script": "Latn",
+      "rtl": false,
+      "aliases": [
+        "aar",
+        "aa-ET",
+        "aa-DJ"
+      ],
+      "countries": [
+        "Ethiopia",
+        "Djibouti",
+        "Eritrea"
+      ]
+    },
+    {
+      "code": "ach",
+      "distinctLanguage": "ach",
+      "isVariant": false,
+      "nativeName": "Lwo (Acholi)",
+      "englishName": "Acholi",
+      "vietnameseName": "Tiếng Acoli",
+      "region": "Africa",
+      "script": "Latn",
+      "rtl": false,
+      "aliases": [
+        "ach-UG"
+      ],
+      "countries": [
+        "Uganda",
+        "South Sudan"
+      ]
+    },
+    {
+      "code": "ak",
+      "distinctLanguage": "ak",
+      "isVariant": false,
+      "nativeName": "Akan",
+      "englishName": "Akan",
+      "vietnameseName": "Tiếng Akan",
+      "region": "Africa",
+      "script": "Latn",
+      "rtl": false,
+      "aliases": [
+        "aka",
+        "tw",
+        "twi",
+        "ak-GH"
+      ],
+      "countries": [
+        "Ghana"
+      ]
+    },
+    {
+      "code": "alz",
+      "distinctLanguage": "alz",
+      "isVariant": false,
+      "nativeName": "DhuAlur",
+      "englishName": "Alur",
+      "vietnameseName": "Alur",
+      "region": "Africa",
+      "script": "Latn",
+      "rtl": false,
+      "aliases": [
+        "alz-UG",
+        "alz-CD"
+      ],
+      "countries": [
+        "Uganda",
+        "DR Congo"
+      ]
+    },
+    {
+      "code": "bci",
+      "distinctLanguage": "bci",
+      "isVariant": false,
+      "nativeName": "Wawle (Baoulé)",
+      "englishName": "Baoulé",
+      "vietnameseName": "Baoulé",
+      "region": "Africa",
+      "script": "Latn",
+      "rtl": false,
+      "aliases": [
+        "bci-CI",
+        "baoule"
+      ],
+      "countries": [
+        "Ivory Coast"
+      ]
+    },
+    {
+      "code": "bem",
+      "distinctLanguage": "bem",
+      "isVariant": false,
+      "nativeName": "Ichibemba",
+      "englishName": "Bemba",
+      "vietnameseName": "Tiếng Bemba",
+      "region": "Africa",
+      "script": "Latn",
+      "rtl": false,
+      "aliases": [
+        "bem-ZM"
+      ],
+      "countries": [
+        "Zambia"
+      ]
+    },
+    {
+      "code": "ber",
+      "distinctLanguage": "ber",
+      "isVariant": false,
+      "nativeName": "ⵜⴰⵎⴰⵣⵉⵖⵜ",
+      "englishName": "Tamazight (Tifinagh)",
+      "vietnameseName": "Tamazight (Tifinagh)",
+      "region": "Africa",
+      "script": "Tfng",
+      "rtl": false,
+      "aliases": [
+        "zgh",
+        "tzm",
+        "tamazight",
+        "ber-MA"
+      ],
+      "countries": [
+        "Morocco",
+        "Algeria"
+      ]
+    },
+    {
+      "code": "bm",
+      "distinctLanguage": "bm",
+      "isVariant": false,
+      "nativeName": "Bamanankan",
+      "englishName": "Bambara",
+      "vietnameseName": "Tiếng Bambara",
+      "region": "Africa",
+      "script": "Latn",
+      "rtl": false,
+      "aliases": [
+        "bam",
+        "bm-ML"
+      ],
+      "countries": [
+        "Mali"
+      ]
+    },
+    {
+      "code": "cgg",
+      "distinctLanguage": "cgg",
+      "isVariant": false,
+      "nativeName": "Rukiga",
+      "englishName": "Kiga",
+      "vietnameseName": "Tiếng Chiga",
+      "region": "Africa",
+      "script": "Latn",
+      "rtl": false,
+      "aliases": [
+        "cgg-UG",
+        "chiga"
+      ],
+      "countries": [
+        "Uganda"
+      ]
+    },
+    {
+      "code": "din",
+      "distinctLanguage": "din",
+      "isVariant": false,
+      "nativeName": "Thuɔŋjäŋ",
+      "englishName": "Dinka",
+      "vietnameseName": "Tiếng Dinka",
+      "region": "Africa",
+      "script": "Latn",
+      "rtl": false,
+      "aliases": [
+        "din-SS"
+      ],
+      "countries": [
+        "South Sudan"
+      ]
+    },
+    {
+      "code": "dyu",
+      "distinctLanguage": "dyu",
+      "isVariant": false,
+      "nativeName": "Julakan",
+      "englishName": "Dyula",
+      "vietnameseName": "Tiếng Dyula",
+      "region": "Africa",
+      "script": "Latn",
+      "rtl": false,
+      "aliases": [
+        "dyu-CI",
+        "dyu-BF"
+      ],
+      "countries": [
+        "Ivory Coast",
+        "Burkina Faso"
+      ]
+    },
+    {
+      "code": "ee",
+      "distinctLanguage": "ee",
+      "isVariant": false,
+      "nativeName": "Eʋegbe",
+      "englishName": "Ewe",
+      "vietnameseName": "Tiếng Ewe",
+      "region": "Africa",
+      "script": "Latn",
+      "rtl": false,
+      "aliases": [
+        "ewe",
+        "ee-GH",
+        "ee-TG"
+      ],
+      "countries": [
+        "Ghana",
+        "Togo"
+      ]
+    },
+    {
+      "code": "ff",
+      "distinctLanguage": "ff",
+      "isVariant": false,
+      "nativeName": "Fulfulde",
+      "englishName": "Fulah",
+      "vietnameseName": "Tiếng Fulah",
+      "region": "Africa",
+      "script": "Latn",
+      "rtl": false,
+      "aliases": [
+        "ful",
+        "fuv",
+        "pulaar",
+        "ff-SN"
+      ],
+      "countries": [
+        "Senegal",
+        "Guinea",
+        "Nigeria"
+      ]
+    },
+    {
+      "code": "fon",
+      "distinctLanguage": "fon",
+      "isVariant": false,
+      "nativeName": "Fɔngbè",
+      "englishName": "Fon",
+      "vietnameseName": "Tiếng Fon",
+      "region": "Africa",
+      "script": "Latn",
+      "rtl": false,
+      "aliases": [
+        "fon-BJ"
+      ],
+      "countries": [
+        "Benin"
+      ]
+    },
+    {
+      "code": "gaa",
+      "distinctLanguage": "gaa",
+      "isVariant": false,
+      "nativeName": "Gã",
+      "englishName": "Ga",
+      "vietnameseName": "Tiếng Ga",
+      "region": "Africa",
+      "script": "Latn",
+      "rtl": false,
+      "aliases": [
+        "gaa-GH"
+      ],
+      "countries": [
+        "Ghana"
+      ]
+    },
+    {
+      "code": "kg",
+      "distinctLanguage": "kg",
+      "isVariant": false,
+      "nativeName": "Kikongo",
+      "englishName": "Kongo",
+      "vietnameseName": "Tiếng Kongo",
+      "region": "Africa",
+      "script": "Latn",
+      "rtl": false,
+      "aliases": [
+        "kon",
+        "kg-CD"
+      ],
+      "countries": [
+        "DR Congo",
+        "Republic of the Congo"
+      ]
+    },
+    {
+      "code": "kr",
+      "distinctLanguage": "kr",
+      "isVariant": false,
+      "nativeName": "Kanuri",
+      "englishName": "Kanuri",
+      "vietnameseName": "Tiếng Kanuri",
+      "region": "Africa",
+      "script": "Latn",
+      "rtl": false,
+      "aliases": [
+        "kau",
+        "kr-NG"
+      ],
+      "countries": [
+        "Nigeria",
+        "Niger",
+        "Chad"
+      ]
+    },
+    {
+      "code": "ktu",
+      "distinctLanguage": "ktu",
+      "isVariant": false,
+      "nativeName": "Kituba",
+      "englishName": "Kituba",
+      "vietnameseName": "Kituba",
+      "region": "Africa",
+      "script": "Latn",
+      "rtl": false,
+      "aliases": [
+        "ktu-CD"
+      ],
+      "countries": [
+        "DR Congo",
+        "Republic of the Congo"
+      ]
+    },
+    {
+      "code": "lg",
+      "distinctLanguage": "lg",
+      "isVariant": false,
+      "nativeName": "Luganda",
+      "englishName": "Ganda",
+      "vietnameseName": "Tiếng Ganda",
+      "region": "Africa",
+      "script": "Latn",
+      "rtl": false,
+      "aliases": [
+        "lug",
+        "lg-UG"
+      ],
+      "countries": [
+        "Uganda"
+      ]
+    },
+    {
+      "code": "ln",
+      "distinctLanguage": "ln",
+      "isVariant": false,
+      "nativeName": "Lingála",
+      "englishName": "Lingala",
+      "vietnameseName": "Tiếng Lingala",
+      "region": "Africa",
+      "script": "Latn",
+      "rtl": false,
+      "aliases": [
+        "lin",
+        "ln-CD",
+        "ln-CG"
+      ],
+      "countries": [
+        "DR Congo",
+        "Republic of the Congo"
+      ]
+    },
+    {
+      "code": "lua",
+      "distinctLanguage": "lua",
+      "isVariant": false,
+      "nativeName": "Tshiluba",
+      "englishName": "Luba-Lulua",
+      "vietnameseName": "Tiếng Luba-Lulua",
+      "region": "Africa",
+      "script": "Latn",
+      "rtl": false,
+      "aliases": [
+        "lua-CD"
+      ],
+      "countries": [
+        "DR Congo"
+      ]
+    },
+    {
+      "code": "luo",
+      "distinctLanguage": "luo",
+      "isVariant": false,
+      "nativeName": "Dholuo",
+      "englishName": "Luo",
+      "vietnameseName": "Tiếng Luo",
+      "region": "Africa",
+      "script": "Latn",
+      "rtl": false,
+      "aliases": [
+        "luo-KE"
+      ],
+      "countries": [
+        "Kenya",
+        "Tanzania"
+      ]
+    },
+    {
+      "code": "mfe",
+      "distinctLanguage": "mfe",
+      "isVariant": false,
+      "nativeName": "Kreol morisien",
+      "englishName": "Morisyen",
+      "vietnameseName": "Tiếng Morisyen",
+      "region": "Africa",
+      "script": "Latn",
+      "rtl": false,
+      "aliases": [
+        "mfe-MU",
+        "mauritian"
+      ],
+      "countries": [
+        "Mauritius"
+      ]
+    },
+    {
+      "code": "nr",
+      "distinctLanguage": "nr",
+      "isVariant": false,
+      "nativeName": "isiNdebele",
+      "englishName": "South Ndebele",
+      "vietnameseName": "Tiếng Ndebele Miền Nam",
+      "region": "Africa",
+      "script": "Latn",
+      "rtl": false,
+      "aliases": [
+        "nbl",
+        "nr-ZA"
+      ],
+      "countries": [
+        "South Africa"
+      ]
+    },
+    {
+      "code": "nso",
+      "distinctLanguage": "nso",
+      "isVariant": false,
+      "nativeName": "Sesotho sa Leboa",
+      "englishName": "Northern Sotho",
+      "vietnameseName": "Tiếng Bắc Sotho",
+      "region": "Africa",
+      "script": "Latn",
+      "rtl": false,
+      "aliases": [
+        "nso-ZA",
+        "sepedi"
+      ],
+      "countries": [
+        "South Africa"
+      ]
+    },
+    {
+      "code": "nus",
+      "distinctLanguage": "nus",
+      "isVariant": false,
+      "nativeName": "Thok Naath",
+      "englishName": "Nuer",
+      "vietnameseName": "Tiếng Nuer",
+      "region": "Africa",
+      "script": "Latn",
+      "rtl": false,
+      "aliases": [
+        "nus-SS"
+      ],
+      "countries": [
+        "South Sudan"
+      ]
+    },
+    {
+      "code": "ny",
+      "distinctLanguage": "ny",
+      "isVariant": false,
+      "nativeName": "Chichewa",
+      "englishName": "Nyanja",
+      "vietnameseName": "Tiếng Nyanja",
+      "region": "Africa",
+      "script": "Latn",
+      "rtl": false,
+      "aliases": [
+        "nya",
+        "ny-MW"
+      ],
+      "countries": [
+        "Malawi",
+        "Zambia"
+      ]
+    },
+    {
+      "code": "om",
+      "distinctLanguage": "om",
+      "isVariant": false,
+      "nativeName": "Afaan Oromoo",
+      "englishName": "Oromo",
+      "vietnameseName": "Tiếng Oromo",
+      "region": "Africa",
+      "script": "Latn",
+      "rtl": false,
+      "aliases": [
+        "orm",
+        "om-ET"
+      ],
+      "countries": [
+        "Ethiopia",
+        "Kenya"
+      ]
+    },
+    {
+      "code": "rn",
+      "distinctLanguage": "rn",
+      "isVariant": false,
+      "nativeName": "Ikirundi",
+      "englishName": "Rundi",
+      "vietnameseName": "Tiếng Rundi",
+      "region": "Africa",
+      "script": "Latn",
+      "rtl": false,
+      "aliases": [
+        "run",
+        "rn-BI"
+      ],
+      "countries": [
+        "Burundi"
+      ]
+    },
+    {
+      "code": "rw",
+      "distinctLanguage": "rw",
+      "isVariant": false,
+      "nativeName": "Ikinyarwanda",
+      "englishName": "Kinyarwanda",
+      "vietnameseName": "Tiếng Kinyarwanda",
+      "region": "Africa",
+      "script": "Latn",
+      "rtl": false,
+      "aliases": [
+        "kin",
+        "rw-RW"
+      ],
+      "countries": [
+        "Rwanda"
+      ]
+    },
+    {
+      "code": "sg",
+      "distinctLanguage": "sg",
+      "isVariant": false,
+      "nativeName": "Sängö",
+      "englishName": "Sango",
+      "vietnameseName": "Tiếng Sango",
+      "region": "Africa",
+      "script": "Latn",
+      "rtl": false,
+      "aliases": [
+        "sag",
+        "sg-CF"
+      ],
+      "countries": [
+        "Central African Republic"
+      ]
+    },
+    {
+      "code": "ss",
+      "distinctLanguage": "ss",
+      "isVariant": false,
+      "nativeName": "siSwati",
+      "englishName": "Swati",
+      "vietnameseName": "Tiếng Swati",
+      "region": "Africa",
+      "script": "Latn",
+      "rtl": false,
+      "aliases": [
+        "ssw",
+        "ss-SZ",
+        "ss-ZA"
+      ],
+      "countries": [
+        "Eswatini",
+        "South Africa"
+      ]
+    },
+    {
+      "code": "st",
+      "distinctLanguage": "st",
+      "isVariant": false,
+      "nativeName": "Sesotho",
+      "englishName": "Southern Sotho",
+      "vietnameseName": "Tiếng Nam Sotho",
+      "region": "Africa",
+      "script": "Latn",
+      "rtl": false,
+      "aliases": [
+        "sot",
+        "st-LS",
+        "st-ZA"
+      ],
+      "countries": [
+        "Lesotho",
+        "South Africa"
+      ]
+    },
+    {
+      "code": "ti",
+      "distinctLanguage": "ti",
+      "isVariant": false,
+      "nativeName": "ትግርኛ",
+      "englishName": "Tigrinya",
+      "vietnameseName": "Tiếng Tigrinya",
+      "region": "Africa",
+      "script": "Ethi",
+      "rtl": false,
+      "aliases": [
+        "tir",
+        "ti-ER",
+        "ti-ET"
+      ],
+      "countries": [
+        "Eritrea",
+        "Ethiopia"
+      ]
+    },
+    {
+      "code": "tiv",
+      "distinctLanguage": "tiv",
+      "isVariant": false,
+      "nativeName": "Tiv",
+      "englishName": "Tiv",
+      "vietnameseName": "Tiếng Tiv",
+      "region": "Africa",
+      "script": "Latn",
+      "rtl": false,
+      "aliases": [
+        "tiv-NG"
+      ],
+      "countries": [
+        "Nigeria"
+      ]
+    },
+    {
+      "code": "tn",
+      "distinctLanguage": "tn",
+      "isVariant": false,
+      "nativeName": "Setswana",
+      "englishName": "Tswana",
+      "vietnameseName": "Tiếng Tswana",
+      "region": "Africa",
+      "script": "Latn",
+      "rtl": false,
+      "aliases": [
+        "tsn",
+        "tn-BW",
+        "tn-ZA"
+      ],
+      "countries": [
+        "Botswana",
+        "South Africa"
+      ]
+    },
+    {
+      "code": "ts",
+      "distinctLanguage": "ts",
+      "isVariant": false,
+      "nativeName": "Xitsonga",
+      "englishName": "Tsonga",
+      "vietnameseName": "Tiếng Tsonga",
+      "region": "Africa",
+      "script": "Latn",
+      "rtl": false,
+      "aliases": [
+        "tso",
+        "ts-ZA"
+      ],
+      "countries": [
+        "South Africa",
+        "Mozambique"
+      ]
+    },
+    {
+      "code": "tum",
+      "distinctLanguage": "tum",
+      "isVariant": false,
+      "nativeName": "chiTumbuka",
+      "englishName": "Tumbuka",
+      "vietnameseName": "Tiếng Tumbuka",
+      "region": "Africa",
+      "script": "Latn",
+      "rtl": false,
+      "aliases": [
+        "tum-MW"
+      ],
+      "countries": [
+        "Malawi",
+        "Zambia"
+      ]
+    },
+    {
+      "code": "ve",
+      "distinctLanguage": "ve",
+      "isVariant": false,
+      "nativeName": "Tshivenḓa",
+      "englishName": "Venda",
+      "vietnameseName": "Tiếng Venda",
+      "region": "Africa",
+      "script": "Latn",
+      "rtl": false,
+      "aliases": [
+        "ven",
+        "ve-ZA"
+      ],
+      "countries": [
+        "South Africa"
+      ]
+    },
+    {
+      "code": "wo",
+      "distinctLanguage": "wo",
+      "isVariant": false,
+      "nativeName": "Wolof",
+      "englishName": "Wolof",
+      "vietnameseName": "Tiếng Wolof",
+      "region": "Africa",
+      "script": "Latn",
+      "rtl": false,
+      "aliases": [
+        "wol",
+        "wo-SN"
+      ],
+      "countries": [
+        "Senegal",
+        "Gambia"
+      ]
+    },
+    {
+      "code": "xh",
+      "distinctLanguage": "xh",
+      "isVariant": false,
+      "nativeName": "isiXhosa",
+      "englishName": "Xhosa",
+      "vietnameseName": "Tiếng Xhosa",
+      "region": "Africa",
+      "script": "Latn",
+      "rtl": false,
+      "aliases": [
+        "xho",
+        "xh-ZA"
+      ],
+      "countries": [
+        "South Africa"
+      ]
+    },
+    {
+      "code": "ab",
+      "distinctLanguage": "ab",
+      "isVariant": false,
+      "nativeName": "Аԥсуа бызшәа",
+      "englishName": "Abkhazian",
+      "vietnameseName": "Tiếng Abkhazia",
+      "region": "Caucasus",
+      "script": "Cyrl",
+      "rtl": false,
+      "aliases": [
+        "abk",
+        "ab-GE"
+      ],
+      "countries": [
+        "Georgia",
+        "Abkhazia"
+      ]
+    },
+    {
+      "code": "ace",
+      "distinctLanguage": "ace",
+      "isVariant": false,
+      "nativeName": "Bahsa Acèh",
+      "englishName": "Achinese",
+      "vietnameseName": "Tiếng Achinese",
+      "region": "SE Asia",
+      "script": "Latn",
+      "rtl": false,
+      "aliases": [
+        "ace-ID",
+        "acehnese"
+      ],
+      "countries": [
+        "Indonesia"
+      ]
+    },
+    {
+      "code": "as",
+      "distinctLanguage": "as",
+      "isVariant": false,
+      "nativeName": "অসমীয়া",
+      "englishName": "Assamese",
+      "vietnameseName": "Tiếng Assam",
+      "region": "South Asia",
+      "script": "Beng",
+      "rtl": false,
+      "aliases": [
+        "asm",
+        "as-IN"
+      ],
+      "countries": [
+        "India"
+      ]
+    },
+    {
+      "code": "av",
+      "distinctLanguage": "av",
+      "isVariant": false,
+      "nativeName": "Авар мацӀ",
+      "englishName": "Avaric",
+      "vietnameseName": "Tiếng Avaric",
+      "region": "Caucasus",
+      "script": "Cyrl",
+      "rtl": false,
+      "aliases": [
+        "ava",
+        "av-RU"
+      ],
+      "countries": [
+        "Russia",
+        "Dagestan"
+      ]
+    },
+    {
+      "code": "awa",
+      "distinctLanguage": "awa",
+      "isVariant": false,
+      "nativeName": "अवधी",
+      "englishName": "Awadhi",
+      "vietnameseName": "Tiếng Awadhi",
+      "region": "South Asia",
+      "script": "Deva",
+      "rtl": false,
+      "aliases": [
+        "awa-IN"
+      ],
+      "countries": [
+        "India",
+        "Nepal"
+      ]
+    },
+    {
+      "code": "ba",
+      "distinctLanguage": "ba",
+      "isVariant": false,
+      "nativeName": "Башҡорт теле",
+      "englishName": "Bashkir",
+      "vietnameseName": "Tiếng Bashkir",
+      "region": "Central Asia",
+      "script": "Cyrl",
+      "rtl": false,
+      "aliases": [
+        "bak",
+        "ba-RU"
+      ],
+      "countries": [
+        "Russia"
+      ]
+    },
+    {
+      "code": "bal",
+      "distinctLanguage": "bal",
+      "isVariant": false,
+      "nativeName": "بلوچی",
+      "englishName": "Baluchi",
+      "vietnameseName": "Tiếng Baloch",
+      "region": "South Asia",
+      "script": "Arab",
+      "rtl": true,
+      "aliases": [
+        "bal-PK",
+        "bal-IR",
+        "balochi"
+      ],
+      "countries": [
+        "Pakistan",
+        "Iran"
+      ]
+    },
+    {
+      "code": "ban",
+      "distinctLanguage": "ban",
+      "isVariant": false,
+      "nativeName": "Basa Bali",
+      "englishName": "Balinese",
+      "vietnameseName": "Tiếng Bali",
+      "region": "SE Asia",
+      "script": "Latn",
+      "rtl": false,
+      "aliases": [
+        "ban-ID"
+      ],
+      "countries": [
+        "Indonesia"
+      ]
+    },
+    {
+      "code": "bbc",
+      "distinctLanguage": "bbc",
+      "isVariant": false,
+      "nativeName": "Hata Batak Toba",
+      "englishName": "Batak Toba",
+      "vietnameseName": "Tiếng Batak Toba",
+      "region": "SE Asia",
+      "script": "Latn",
+      "rtl": false,
+      "aliases": [
+        "bbc-ID"
+      ],
+      "countries": [
+        "Indonesia"
+      ]
+    },
+    {
+      "code": "bew",
+      "distinctLanguage": "bew",
+      "isVariant": false,
+      "nativeName": "Basa Betawi",
+      "englishName": "Betawi",
+      "vietnameseName": "Tiếng Betawi",
+      "region": "SE Asia",
+      "script": "Latn",
+      "rtl": false,
+      "aliases": [
+        "bew-ID"
+      ],
+      "countries": [
+        "Indonesia"
+      ]
+    },
+    {
+      "code": "bho",
+      "distinctLanguage": "bho",
+      "isVariant": false,
+      "nativeName": "भोजपुरी",
+      "englishName": "Bhojpuri",
+      "vietnameseName": "Tiếng Bhojpuri",
+      "region": "South Asia",
+      "script": "Deva",
+      "rtl": false,
+      "aliases": [
+        "bho-IN",
+        "bho-NP"
+      ],
+      "countries": [
+        "India",
+        "Nepal"
+      ]
+    },
+    {
+      "code": "bik",
+      "distinctLanguage": "bik",
+      "isVariant": false,
+      "nativeName": "Bikol",
+      "englishName": "Bikol",
+      "vietnameseName": "Tiếng Bikol",
+      "region": "SE Asia",
+      "script": "Latn",
+      "rtl": false,
+      "aliases": [
+        "bik-PH"
+      ],
+      "countries": [
+        "Philippines"
+      ]
+    },
+    {
+      "code": "bo",
+      "distinctLanguage": "bo",
+      "isVariant": false,
+      "nativeName": "བོད་སྐད",
+      "englishName": "Tibetan",
+      "vietnameseName": "Tiếng Tây Tạng",
+      "region": "East Asia",
+      "script": "Tibt",
+      "rtl": false,
+      "aliases": [
+        "bod",
+        "tib",
+        "bo-CN"
+      ],
+      "countries": [
+        "Tibet",
+        "China",
+        "Bhutan"
+      ]
+    },
+    {
+      "code": "bts",
+      "distinctLanguage": "bts",
+      "isVariant": false,
+      "nativeName": "Sahap Simalungun",
+      "englishName": "Batak Simalungun",
+      "vietnameseName": "Batak Simalungun",
+      "region": "SE Asia",
+      "script": "Latn",
+      "rtl": false,
+      "aliases": [
+        "bts-ID"
+      ],
+      "countries": [
+        "Indonesia"
+      ]
+    },
+    {
+      "code": "btx",
+      "distinctLanguage": "btx",
+      "isVariant": false,
+      "nativeName": "Cakap Karo",
+      "englishName": "Batak Karo",
+      "vietnameseName": "Batak Karo",
+      "region": "SE Asia",
+      "script": "Latn",
+      "rtl": false,
+      "aliases": [
+        "btx-ID"
+      ],
+      "countries": [
+        "Indonesia"
+      ]
+    },
+    {
+      "code": "bxr",
+      "distinctLanguage": "bxr",
+      "isVariant": false,
+      "nativeName": "Буряад хэлэн",
+      "englishName": "Buriat",
+      "vietnameseName": "Buriat",
+      "region": "East Asia",
+      "script": "Cyrl",
+      "rtl": false,
+      "aliases": [
+        "bxr-RU",
+        "buryat"
+      ],
+      "countries": [
+        "Russia",
+        "Mongolia"
+      ]
+    },
+    {
+      "code": "ce",
+      "distinctLanguage": "ce",
+      "isVariant": false,
+      "nativeName": "Нохчийн мотт",
+      "englishName": "Chechen",
+      "vietnameseName": "Tiếng Chechen",
+      "region": "Caucasus",
+      "script": "Cyrl",
+      "rtl": false,
+      "aliases": [
+        "che",
+        "ce-RU"
+      ],
+      "countries": [
+        "Russia",
+        "Chechnya"
+      ]
+    },
+    {
+      "code": "chm",
+      "distinctLanguage": "chm",
+      "isVariant": false,
+      "nativeName": "Марий йылме",
+      "englishName": "Mari",
+      "vietnameseName": "Tiếng Mari",
+      "region": "E Europe",
+      "script": "Cyrl",
+      "rtl": false,
+      "aliases": [
+        "mhr",
+        "chm-RU"
+      ],
+      "countries": [
+        "Russia"
+      ]
+    },
+    {
+      "code": "cnh",
+      "distinctLanguage": "cnh",
+      "isVariant": false,
+      "nativeName": "Laiholh",
+      "englishName": "Hakha Chin",
+      "vietnameseName": "Hakha Chin",
+      "region": "SE Asia",
+      "script": "Latn",
+      "rtl": false,
+      "aliases": [
+        "cnh-MM"
+      ],
+      "countries": [
+        "Myanmar"
+      ]
+    },
+    {
+      "code": "crh",
+      "distinctLanguage": "crh",
+      "isVariant": false,
+      "nativeName": "Qırımtatarca",
+      "englishName": "Crimean Tatar",
+      "vietnameseName": "Tiếng Thổ Nhĩ Kỳ Crimean",
+      "region": "E Europe",
+      "script": "Latn",
+      "rtl": false,
+      "aliases": [
+        "crh-UA"
+      ],
+      "countries": [
+        "Ukraine",
+        "Crimea"
+      ]
+    },
+    {
+      "code": "cv",
+      "distinctLanguage": "cv",
+      "isVariant": false,
+      "nativeName": "Чӑвашла",
+      "englishName": "Chuvash",
+      "vietnameseName": "Tiếng Chuvash",
+      "region": "E Europe",
+      "script": "Cyrl",
+      "rtl": false,
+      "aliases": [
+        "chv",
+        "cv-RU"
+      ],
+      "countries": [
+        "Russia"
+      ]
+    },
+    {
+      "code": "doi",
+      "distinctLanguage": "doi",
+      "isVariant": false,
+      "nativeName": "डोगरी",
+      "englishName": "Dogri",
+      "vietnameseName": "Tiếng Dogri",
+      "region": "South Asia",
+      "script": "Deva",
+      "rtl": false,
+      "aliases": [
+        "doi-IN"
+      ],
+      "countries": [
+        "India"
+      ]
+    },
+    {
+      "code": "dv",
+      "distinctLanguage": "dv",
+      "isVariant": false,
+      "nativeName": "ދިވެހި",
+      "englishName": "Divehi",
+      "vietnameseName": "Tiếng Divehi",
+      "region": "South Asia",
+      "script": "Thaa",
+      "rtl": true,
+      "aliases": [
+        "div",
+        "dv-MV",
+        "maldivian"
+      ],
+      "countries": [
+        "Maldives"
+      ]
+    },
+    {
+      "code": "dz",
+      "distinctLanguage": "dz",
+      "isVariant": false,
+      "nativeName": "རྫོང་ཁ",
+      "englishName": "Dzongkha",
+      "vietnameseName": "Tiếng Dzongkha",
+      "region": "South Asia",
+      "script": "Tibt",
+      "rtl": false,
+      "aliases": [
+        "dzo",
+        "dz-BT"
+      ],
+      "countries": [
+        "Bhutan"
+      ]
+    },
+    {
+      "code": "iba",
+      "distinctLanguage": "iba",
+      "isVariant": false,
+      "nativeName": "Jaku Iban",
+      "englishName": "Iban",
+      "vietnameseName": "Tiếng Iban",
+      "region": "SE Asia",
+      "script": "Latn",
+      "rtl": false,
+      "aliases": [
+        "iba-MY"
+      ],
+      "countries": [
+        "Malaysia",
+        "Brunei"
+      ]
+    },
+    {
+      "code": "ilo",
+      "distinctLanguage": "ilo",
+      "isVariant": false,
+      "nativeName": "Ilokano",
+      "englishName": "Iloko",
+      "vietnameseName": "Tiếng Iloko",
+      "region": "SE Asia",
+      "script": "Latn",
+      "rtl": false,
+      "aliases": [
+        "ilo-PH",
+        "ilocano"
+      ],
+      "countries": [
+        "Philippines"
+      ]
+    },
+    {
+      "code": "kac",
+      "distinctLanguage": "kac",
+      "isVariant": false,
+      "nativeName": "Jinghpaw",
+      "englishName": "Kachin",
+      "vietnameseName": "Tiếng Kachin",
+      "region": "SE Asia",
+      "script": "Latn",
+      "rtl": false,
+      "aliases": [
+        "kac-MM",
+        "jingpho"
+      ],
+      "countries": [
+        "Myanmar",
+        "China"
+      ]
+    },
+    {
+      "code": "kok",
+      "distinctLanguage": "kok",
+      "isVariant": false,
+      "nativeName": "कोंकणी",
+      "englishName": "Konkani",
+      "vietnameseName": "Tiếng Konkani",
+      "region": "South Asia",
+      "script": "Deva",
+      "rtl": false,
+      "aliases": [
+        "gom",
+        "kok-IN"
+      ],
+      "countries": [
+        "India"
+      ]
+    },
+    {
+      "code": "kv",
+      "distinctLanguage": "kv",
+      "isVariant": false,
+      "nativeName": "Коми кыв",
+      "englishName": "Komi",
+      "vietnameseName": "Tiếng Komi",
+      "region": "E Europe",
+      "script": "Cyrl",
+      "rtl": false,
+      "aliases": [
+        "kom",
+        "kv-RU"
+      ],
+      "countries": [
+        "Russia"
+      ]
+    },
+    {
+      "code": "lus",
+      "distinctLanguage": "lus",
+      "isVariant": false,
+      "nativeName": "Mizo ṭawng",
+      "englishName": "Mizo",
+      "vietnameseName": "Tiếng Lushai",
+      "region": "South Asia",
+      "script": "Latn",
+      "rtl": false,
+      "aliases": [
+        "lus-IN"
+      ],
+      "countries": [
+        "India"
+      ]
+    },
+    {
+      "code": "mad",
+      "distinctLanguage": "mad",
+      "isVariant": false,
+      "nativeName": "Bhâsa Madhurâ",
+      "englishName": "Madurese",
+      "vietnameseName": "Tiếng Madura",
+      "region": "SE Asia",
+      "script": "Latn",
+      "rtl": false,
+      "aliases": [
+        "mad-ID"
+      ],
+      "countries": [
+        "Indonesia"
+      ]
+    },
+    {
+      "code": "mai",
+      "distinctLanguage": "mai",
+      "isVariant": false,
+      "nativeName": "मैथिली",
+      "englishName": "Maithili",
+      "vietnameseName": "Tiếng Maithili",
+      "region": "South Asia",
+      "script": "Deva",
+      "rtl": false,
+      "aliases": [
+        "mai-IN",
+        "mai-NP"
+      ],
+      "countries": [
+        "India",
+        "Nepal"
+      ]
+    },
+    {
+      "code": "mak",
+      "distinctLanguage": "mak",
+      "isVariant": false,
+      "nativeName": "Basa Mangkasara'",
+      "englishName": "Makasar",
+      "vietnameseName": "Tiếng Makasar",
+      "region": "SE Asia",
+      "script": "Latn",
+      "rtl": false,
+      "aliases": [
+        "mak-ID"
+      ],
+      "countries": [
+        "Indonesia"
+      ]
+    },
+    {
+      "code": "min",
+      "distinctLanguage": "min",
+      "isVariant": false,
+      "nativeName": "Baso Minangkabau",
+      "englishName": "Minangkabau",
+      "vietnameseName": "Tiếng Minangkabau",
+      "region": "SE Asia",
+      "script": "Latn",
+      "rtl": false,
+      "aliases": [
+        "min-ID"
+      ],
+      "countries": [
+        "Indonesia"
+      ]
+    },
+    {
+      "code": "mwr",
+      "distinctLanguage": "mwr",
+      "isVariant": false,
+      "nativeName": "मारवाड़ी",
+      "englishName": "Marwari",
+      "vietnameseName": "Tiếng Marwari",
+      "region": "South Asia",
+      "script": "Deva",
+      "rtl": false,
+      "aliases": [
+        "mwr-IN"
+      ],
+      "countries": [
+        "India",
+        "Pakistan"
+      ]
+    },
+    {
+      "code": "new",
+      "distinctLanguage": "new",
+      "isVariant": false,
+      "nativeName": "नेपाल भाषा",
+      "englishName": "Newari",
+      "vietnameseName": "Tiếng Newari",
+      "region": "South Asia",
+      "script": "Deva",
+      "rtl": false,
+      "aliases": [
+        "new-NP",
+        "nepalbhasa"
+      ],
+      "countries": [
+        "Nepal"
+      ]
+    },
+    {
+      "code": "os",
+      "distinctLanguage": "os",
+      "isVariant": false,
+      "nativeName": "Ирон æвзаг",
+      "englishName": "Ossetic",
+      "vietnameseName": "Tiếng Ossetic",
+      "region": "Caucasus",
+      "script": "Cyrl",
+      "rtl": false,
+      "aliases": [
+        "oss",
+        "os-GE",
+        "os-RU"
+      ],
+      "countries": [
+        "Georgia",
+        "Russia"
+      ]
+    },
+    {
+      "code": "sah",
+      "distinctLanguage": "sah",
+      "isVariant": false,
+      "nativeName": "Саха тыла",
+      "englishName": "Yakut",
+      "vietnameseName": "Tiếng Sakha",
+      "region": "East Asia",
+      "script": "Cyrl",
+      "rtl": false,
+      "aliases": [
+        "sah-RU",
+        "sakha"
+      ],
+      "countries": [
+        "Russia"
+      ]
+    },
+    {
+      "code": "sat",
+      "distinctLanguage": "sat",
+      "isVariant": false,
+      "nativeName": "ᱥᱟᱱᱛᱟᱲᱤ",
+      "englishName": "Santali",
+      "vietnameseName": "Tiếng Santali",
+      "region": "South Asia",
+      "script": "Olck",
+      "rtl": false,
+      "aliases": [
+        "sat-IN",
+        "sat-Olck"
+      ],
+      "countries": [
+        "India",
+        "Bangladesh"
+      ]
+    },
+    {
+      "code": "shn",
+      "distinctLanguage": "shn",
+      "isVariant": false,
+      "nativeName": "လိၵ်ႈတႆး",
+      "englishName": "Shan",
+      "vietnameseName": "Tiếng Shan",
+      "region": "SE Asia",
+      "script": "Mymr",
+      "rtl": false,
+      "aliases": [
+        "shn-MM"
+      ],
+      "countries": [
+        "Myanmar",
+        "Thailand"
+      ]
+    },
+    {
+      "code": "tet",
+      "distinctLanguage": "tet",
+      "isVariant": false,
+      "nativeName": "Tetun",
+      "englishName": "Tetum",
+      "vietnameseName": "Tiếng Tetum",
+      "region": "SE Asia",
+      "script": "Latn",
+      "rtl": false,
+      "aliases": [
+        "tet-TL"
+      ],
+      "countries": [
+        "Timor-Leste"
+      ]
+    },
+    {
+      "code": "tk",
+      "distinctLanguage": "tk",
+      "isVariant": false,
+      "nativeName": "Türkmen dili",
+      "englishName": "Turkmen",
+      "vietnameseName": "Tiếng Turkmen",
+      "region": "Central Asia",
+      "script": "Latn",
+      "rtl": false,
+      "aliases": [
+        "tuk",
+        "tk-TM"
+      ],
+      "countries": [
+        "Turkmenistan"
+      ]
+    },
+    {
+      "code": "tt",
+      "distinctLanguage": "tt",
+      "isVariant": false,
+      "nativeName": "Татар теле",
+      "englishName": "Tatar",
+      "vietnameseName": "Tiếng Tatar",
+      "region": "E Europe",
+      "script": "Cyrl",
+      "rtl": false,
+      "aliases": [
+        "tat",
+        "tt-RU"
+      ],
+      "countries": [
+        "Russia"
+      ]
+    },
+    {
+      "code": "tyv",
+      "distinctLanguage": "tyv",
+      "isVariant": false,
+      "nativeName": "Тыва дыл",
+      "englishName": "Tuvinian",
+      "vietnameseName": "Tiếng Tuvinian",
+      "region": "East Asia",
+      "script": "Cyrl",
+      "rtl": false,
+      "aliases": [
+        "tyv-RU",
+        "tuvan"
+      ],
+      "countries": [
+        "Russia"
+      ]
+    },
+    {
+      "code": "udm",
+      "distinctLanguage": "udm",
+      "isVariant": false,
+      "nativeName": "Удмурт кыл",
+      "englishName": "Udmurt",
+      "vietnameseName": "Tiếng Udmurt",
+      "region": "E Europe",
+      "script": "Cyrl",
+      "rtl": false,
+      "aliases": [
+        "udm-RU"
+      ],
+      "countries": [
+        "Russia"
+      ]
+    },
+    {
+      "code": "war",
+      "distinctLanguage": "war",
+      "isVariant": false,
+      "nativeName": "Winaray",
+      "englishName": "Waray",
+      "vietnameseName": "Tiếng Waray",
+      "region": "SE Asia",
+      "script": "Latn",
+      "rtl": false,
+      "aliases": [
+        "war-PH"
+      ],
+      "countries": [
+        "Philippines"
+      ]
+    },
+    {
+      "code": "yue",
+      "distinctLanguage": "yue",
+      "isVariant": false,
+      "nativeName": "粵語",
+      "englishName": "Cantonese",
+      "vietnameseName": "Tiếng Quảng Đông",
+      "region": "East Asia",
+      "script": "Hant",
+      "rtl": false,
+      "aliases": [
+        "yue-HK",
+        "cantonese"
+      ],
+      "countries": [
+        "Hong Kong",
+        "Macao",
+        "China"
+      ]
+    },
+    {
+      "code": "ay",
+      "distinctLanguage": "ay",
+      "isVariant": false,
+      "nativeName": "Aymar aru",
+      "englishName": "Aymara",
+      "vietnameseName": "Tiếng Aymara",
+      "region": "Americas",
+      "script": "Latn",
+      "rtl": false,
+      "aliases": [
+        "aym",
+        "ay-BO",
+        "ay-PE"
+      ],
+      "countries": [
+        "Bolivia",
+        "Peru"
+      ]
+    },
+    {
+      "code": "br",
+      "distinctLanguage": "br",
+      "isVariant": false,
+      "nativeName": "Brezhoneg",
+      "englishName": "Breton",
+      "vietnameseName": "Tiếng Breton",
+      "region": "Europe",
+      "script": "Latn",
+      "rtl": false,
+      "aliases": [
+        "bre",
+        "br-FR"
+      ],
+      "countries": [
+        "France"
+      ]
+    },
+    {
+      "code": "ch",
+      "distinctLanguage": "ch",
+      "isVariant": false,
+      "nativeName": "Finu' Chamoru",
+      "englishName": "Chamorro",
+      "vietnameseName": "Tiếng Chamorro",
+      "region": "Oceania",
+      "script": "Latn",
+      "rtl": false,
+      "aliases": [
+        "cha",
+        "ch-GU"
+      ],
+      "countries": [
+        "Guam",
+        "Northern Mariana Islands"
+      ]
+    },
+    {
+      "code": "co",
+      "distinctLanguage": "co",
+      "isVariant": false,
+      "nativeName": "Corsu",
+      "englishName": "Corsican",
+      "vietnameseName": "Tiếng Corsica",
+      "region": "Europe",
+      "script": "Latn",
+      "rtl": false,
+      "aliases": [
+        "cos",
+        "co-FR"
+      ],
+      "countries": [
+        "France",
+        "Corsica"
+      ]
+    },
+    {
+      "code": "fj",
+      "distinctLanguage": "fj",
+      "isVariant": false,
+      "nativeName": "Na Vosa Vakaviti",
+      "englishName": "Fijian",
+      "vietnameseName": "Tiếng Fiji",
+      "region": "Oceania",
+      "script": "Latn",
+      "rtl": false,
+      "aliases": [
+        "fij",
+        "fj-FJ"
+      ],
+      "countries": [
+        "Fiji"
+      ]
+    },
+    {
+      "code": "fo",
+      "distinctLanguage": "fo",
+      "isVariant": false,
+      "nativeName": "Føroyskt",
+      "englishName": "Faroese",
+      "vietnameseName": "Tiếng Faroe",
+      "region": "Nordics",
+      "script": "Latn",
+      "rtl": false,
+      "aliases": [
+        "fao",
+        "fo-FO"
+      ],
+      "countries": [
+        "Faroe Islands"
+      ]
+    },
+    {
+      "code": "fur",
+      "distinctLanguage": "fur",
+      "isVariant": false,
+      "nativeName": "Furlan",
+      "englishName": "Friulian",
+      "vietnameseName": "Tiếng Friulian",
+      "region": "Europe",
+      "script": "Latn",
+      "rtl": false,
+      "aliases": [
+        "fur-IT"
+      ],
+      "countries": [
+        "Italy"
+      ]
+    },
+    {
+      "code": "fy",
+      "distinctLanguage": "fy",
+      "isVariant": false,
+      "nativeName": "Frysk",
+      "englishName": "Western Frisian",
+      "vietnameseName": "Tiếng Frisia",
+      "region": "Europe",
+      "script": "Latn",
+      "rtl": false,
+      "aliases": [
+        "fry",
+        "fy-NL"
+      ],
+      "countries": [
+        "Netherlands"
+      ]
+    },
+    {
+      "code": "gd",
+      "distinctLanguage": "gd",
+      "isVariant": false,
+      "nativeName": "Gàidhlig",
+      "englishName": "Scottish Gaelic",
+      "vietnameseName": "Tiếng Gael Scotland",
+      "region": "Europe",
+      "script": "Latn",
+      "rtl": false,
+      "aliases": [
+        "gla",
+        "gd-GB"
+      ],
+      "countries": [
+        "Scotland",
+        "United Kingdom"
+      ]
+    },
+    {
+      "code": "gn",
+      "distinctLanguage": "gn",
+      "isVariant": false,
+      "nativeName": "Avañe'ẽ",
+      "englishName": "Guarani",
+      "vietnameseName": "Tiếng Guarani",
+      "region": "Americas",
+      "script": "Latn",
+      "rtl": false,
+      "aliases": [
+        "grn",
+        "gn-PY"
+      ],
+      "countries": [
+        "Paraguay"
+      ]
+    },
+    {
+      "code": "gv",
+      "distinctLanguage": "gv",
+      "isVariant": false,
+      "nativeName": "Gaelg",
+      "englishName": "Manx",
+      "vietnameseName": "Tiếng Manx",
+      "region": "Europe",
+      "script": "Latn",
+      "rtl": false,
+      "aliases": [
+        "glv",
+        "gv-IM"
+      ],
+      "countries": [
+        "Isle of Man"
+      ]
+    },
+    {
+      "code": "haw",
+      "distinctLanguage": "haw",
+      "isVariant": false,
+      "nativeName": "ʻŌlelo Hawaiʻi",
+      "englishName": "Hawaiian",
+      "vietnameseName": "Tiếng Hawaii",
+      "region": "Oceania",
+      "script": "Latn",
+      "rtl": false,
+      "aliases": [
+        "haw-US"
+      ],
+      "countries": [
+        "Hawaii",
+        "United States"
+      ]
+    },
+    {
+      "code": "hrx",
+      "distinctLanguage": "hrx",
+      "isVariant": false,
+      "nativeName": "Hunsrik",
+      "englishName": "Hunsrik",
+      "vietnameseName": "Hunsrik",
+      "region": "Americas",
+      "script": "Latn",
+      "rtl": false,
+      "aliases": [
+        "hrx-BR"
+      ],
+      "countries": [
+        "Brazil"
+      ]
+    },
+    {
+      "code": "iu",
+      "distinctLanguage": "iu",
+      "isVariant": false,
+      "nativeName": "ᐃᓄᒃᑎᑐᑦ",
+      "englishName": "Inuktitut",
+      "vietnameseName": "Tiếng Inuktitut",
+      "region": "Americas",
+      "script": "Cans",
+      "rtl": false,
+      "aliases": [
+        "iku",
+        "iu-CA"
+      ],
+      "countries": [
+        "Canada"
+      ]
+    },
+    {
+      "code": "kl",
+      "distinctLanguage": "kl",
+      "isVariant": false,
+      "nativeName": "Kalaallisut",
+      "englishName": "Kalaallisut",
+      "vietnameseName": "Tiếng Kalaallisut",
+      "region": "Nordics",
+      "script": "Latn",
+      "rtl": false,
+      "aliases": [
+        "kal",
+        "kl-GL",
+        "greenlandic"
+      ],
+      "countries": [
+        "Greenland"
+      ]
+    },
+    {
+      "code": "li",
+      "distinctLanguage": "li",
+      "isVariant": false,
+      "nativeName": "Lèmbörgs",
+      "englishName": "Limburgish",
+      "vietnameseName": "Tiếng Limburg",
+      "region": "Europe",
+      "script": "Latn",
+      "rtl": false,
+      "aliases": [
+        "lim",
+        "li-NL",
+        "li-BE"
+      ],
+      "countries": [
+        "Netherlands",
+        "Belgium"
+      ]
+    },
+    {
+      "code": "lij",
+      "distinctLanguage": "lij",
+      "isVariant": false,
+      "nativeName": "Lìgure",
+      "englishName": "Ligurian",
+      "vietnameseName": "Tiếng Liguria",
+      "region": "Europe",
+      "script": "Latn",
+      "rtl": false,
+      "aliases": [
+        "lij-IT"
+      ],
+      "countries": [
+        "Italy"
+      ]
+    },
+    {
+      "code": "lmo",
+      "distinctLanguage": "lmo",
+      "isVariant": false,
+      "nativeName": "Lombard",
+      "englishName": "Lombard",
+      "vietnameseName": "Tiếng Lombard",
+      "region": "Europe",
+      "script": "Latn",
+      "rtl": false,
+      "aliases": [
+        "lmo-IT"
+      ],
+      "countries": [
+        "Italy",
+        "Switzerland"
+      ]
+    },
+    {
+      "code": "oc",
+      "distinctLanguage": "oc",
+      "isVariant": false,
+      "nativeName": "Occitan",
+      "englishName": "Occitan",
+      "vietnameseName": "Tiếng Occitan",
+      "region": "Europe",
+      "script": "Latn",
+      "rtl": false,
+      "aliases": [
+        "oci",
+        "oc-FR"
+      ],
+      "countries": [
+        "France",
+        "Spain"
+      ]
+    },
+    {
+      "code": "pap",
+      "distinctLanguage": "pap",
+      "isVariant": false,
+      "nativeName": "Papiamentu",
+      "englishName": "Papiamento",
+      "vietnameseName": "Tiếng Papiamento",
+      "region": "Americas",
+      "script": "Latn",
+      "rtl": false,
+      "aliases": [
+        "pap-CW",
+        "pap-AW"
+      ],
+      "countries": [
+        "Curaçao",
+        "Aruba",
+        "Bonaire"
+      ]
+    },
+    {
+      "code": "qu",
+      "distinctLanguage": "qu",
+      "isVariant": false,
+      "nativeName": "Runa Simi",
+      "englishName": "Quechua",
+      "vietnameseName": "Tiếng Quechua",
+      "region": "Americas",
+      "script": "Latn",
+      "rtl": false,
+      "aliases": [
+        "que",
+        "qu-PE",
+        "qu-BO"
+      ],
+      "countries": [
+        "Peru",
+        "Bolivia",
+        "Ecuador"
+      ]
+    },
+    {
+      "code": "rom",
+      "distinctLanguage": "rom",
+      "isVariant": false,
+      "nativeName": "Romani čhib",
+      "englishName": "Romany",
+      "vietnameseName": "Tiếng Romany",
+      "region": "Europe",
+      "script": "Latn",
+      "rtl": false,
+      "aliases": [
+        "rom-001",
+        "romani"
+      ],
+      "countries": [
+        "Europe"
+      ]
+    },
+    {
+      "code": "scn",
+      "distinctLanguage": "scn",
+      "isVariant": false,
+      "nativeName": "Sicilianu",
+      "englishName": "Sicilian",
+      "vietnameseName": "Tiếng Sicilia",
+      "region": "Europe",
+      "script": "Latn",
+      "rtl": false,
+      "aliases": [
+        "scn-IT"
+      ],
+      "countries": [
+        "Italy",
+        "Sicily"
+      ]
+    },
+    {
+      "code": "se",
+      "distinctLanguage": "se",
+      "isVariant": false,
+      "nativeName": "Davvisámegiella",
+      "englishName": "Northern Sami",
+      "vietnameseName": "Tiếng Sami Miền Bắc",
+      "region": "Nordics",
+      "script": "Latn",
+      "rtl": false,
+      "aliases": [
+        "sme",
+        "se-NO",
+        "se-SE",
+        "se-FI"
+      ],
+      "countries": [
+        "Norway",
+        "Sweden",
+        "Finland"
+      ]
+    },
+    {
+      "code": "sm",
+      "distinctLanguage": "sm",
+      "isVariant": false,
+      "nativeName": "Gagana Sāmoa",
+      "englishName": "Samoan",
+      "vietnameseName": "Tiếng Samoa",
+      "region": "Oceania",
+      "script": "Latn",
+      "rtl": false,
+      "aliases": [
+        "smo",
+        "sm-WS"
+      ],
+      "countries": [
+        "Samoa"
+      ]
+    },
+    {
+      "code": "szl",
+      "distinctLanguage": "szl",
+      "isVariant": false,
+      "nativeName": "Ślōnskŏ gŏdka",
+      "englishName": "Silesian",
+      "vietnameseName": "Tiếng Silesia",
+      "region": "Europe",
+      "script": "Latn",
+      "rtl": false,
+      "aliases": [
+        "szl-PL"
+      ],
+      "countries": [
+        "Poland"
+      ]
+    },
+    {
+      "code": "to",
+      "distinctLanguage": "to",
+      "isVariant": false,
+      "nativeName": "Lea faka-Tonga",
+      "englishName": "Tongan",
+      "vietnameseName": "Tiếng Tonga",
+      "region": "Oceania",
+      "script": "Latn",
+      "rtl": false,
+      "aliases": [
+        "ton",
+        "to-TO"
+      ],
+      "countries": [
+        "Tonga"
+      ]
+    },
+    {
+      "code": "tpi",
+      "distinctLanguage": "tpi",
+      "isVariant": false,
+      "nativeName": "Tok Pisin",
+      "englishName": "Tok Pisin",
+      "vietnameseName": "Tiếng Tok Pisin",
+      "region": "Oceania",
+      "script": "Latn",
+      "rtl": false,
+      "aliases": [
+        "tpi-PG"
+      ],
+      "countries": [
+        "Papua New Guinea"
+      ]
+    },
+    {
+      "code": "ty",
+      "distinctLanguage": "ty",
+      "isVariant": false,
+      "nativeName": "Reo Tahiti",
+      "englishName": "Tahitian",
+      "vietnameseName": "Tiếng Tahiti",
+      "region": "Oceania",
+      "script": "Latn",
+      "rtl": false,
+      "aliases": [
+        "tah",
+        "ty-PF"
+      ],
+      "countries": [
+        "French Polynesia"
+      ]
+    },
+    {
+      "code": "vec",
+      "distinctLanguage": "vec",
+      "isVariant": false,
+      "nativeName": "Vèneto",
+      "englishName": "Venetian",
+      "vietnameseName": "Tiếng Veneto",
+      "region": "Europe",
+      "script": "Latn",
+      "rtl": false,
+      "aliases": [
+        "vec-IT"
+      ],
+      "countries": [
+        "Italy"
+      ]
+    },
+    {
+      "code": "yua",
+      "distinctLanguage": "yua",
+      "isVariant": false,
+      "nativeName": "Maaya t'aan",
+      "englishName": "Yucatec Maya",
+      "vietnameseName": "Yucatec Maya",
+      "region": "Americas",
+      "script": "Latn",
+      "rtl": false,
+      "aliases": [
+        "yua-MX"
+      ],
+      "countries": [
+        "Mexico"
+      ]
+    },
+    {
+      "code": "zap",
+      "distinctLanguage": "zap",
+      "isVariant": false,
+      "nativeName": "Diidxazá",
+      "englishName": "Zapotec",
+      "vietnameseName": "Tiếng Zapotec",
+      "region": "Americas",
+      "script": "Latn",
+      "rtl": false,
+      "aliases": [
+        "zap-MX"
+      ],
+      "countries": [
+        "Mexico"
+      ]
+    }
   ]
 }

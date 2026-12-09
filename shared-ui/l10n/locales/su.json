@@ -190,5 +190,9 @@
   "support_safe_recovery": "Modeu Pamulihan Aman",
   "support_safe_recovery_desc": "Eureunkeun heula patch opsional tuluy balikkeun setélan aman dina muka salajengna",
   "support_troubleshooting": "Pituduh Ngungkulan Masalah",
-  "support_troubleshooting_desc": "Daptar pariksa pikeun ngamimitian, masang klon, téma, jeung pamariksaan tanpa root"
+  "support_troubleshooting_desc": "Daptar pariksa pikeun ngamimitian, masang klon, téma, jeung pamariksaan tanpa root",
+  "lang_quick_switch": "Pindah Gancang",
+  "lang_browse_all": "Kotektak Sadaya Basa (basa %1$d • varian %2$d)",
+  "lang_collapse_all": "Sumputkeun Sadaya Basa",
+  "lang_recommended": "Dianjurkeun"
 }

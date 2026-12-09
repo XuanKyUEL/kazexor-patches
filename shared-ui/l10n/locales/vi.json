@@ -190,5 +190,9 @@
   "support_safe_recovery": "Chế độ khôi phục an toàn",
   "support_safe_recovery_desc": "Tạm dừng bản vá tùy chọn và khôi phục mặc định an toàn",
   "support_troubleshooting": "Hướng dẫn khắc phục sự cố",
-  "support_troubleshooting_desc": "Danh sách kiểm tra khởi động, bản sao, giao diện và không root"
+  "support_troubleshooting_desc": "Danh sách kiểm tra khởi động, bản sao, giao diện và không root",
+  "lang_quick_switch": "Chuyển nhanh",
+  "lang_browse_all": "Xem tất cả ngôn ngữ (%1$d ngôn ngữ • %2$d biến thể)",
+  "lang_collapse_all": "Thu gọn danh sách ngôn ngữ",
+  "lang_recommended": "Đề xuất"
 }

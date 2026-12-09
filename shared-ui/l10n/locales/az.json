@@ -190,5 +190,9 @@
   "support_safe_recovery": "Təhlükəsiz bərpa rejimi",
   "support_safe_recovery_desc": "İstəyə bağlı yamaqları dayandır və növbəti açılışda təhlükəsiz standartları bərpa et",
   "support_troubleshooting": "Problemlərin həlli bələdçisi",
-  "support_troubleshooting_desc": "Başlatma, klon quraşdırma, mövzular və rootsuz yoxlamalar siyahısı"
+  "support_troubleshooting_desc": "Başlatma, klon quraşdırma, mövzular və rootsuz yoxlamalar siyahısı",
+  "lang_quick_switch": "Sürətli keçid",
+  "lang_browse_all": "Bütün Dillərə Baxın (%1$d dilləri • %2$d variantları)",
+  "lang_collapse_all": "Bütün Dilləri Gizlət",
+  "lang_recommended": "Tövsiyə olunur"
 }

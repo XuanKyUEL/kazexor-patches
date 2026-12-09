@@ -190,5 +190,9 @@
   "support_safe_recovery": "حالت بازیابی امن",
   "support_safe_recovery_desc": "توقف پچ‌های اختیاری و بازگردانی تنظیمات امن",
   "support_troubleshooting": "راهنمای رفع مشکل",
-  "support_troubleshooting_desc": "بررسی اجرا، کلون، پوسته و سازگاری بدون روت"
+  "support_troubleshooting_desc": "بررسی اجرا، کلون، پوسته و سازگاری بدون روت",
+  "lang_quick_switch": "سوئیچ سریع",
+  "lang_browse_all": "مرور همه زبان‌ها (زبان‌های %1$d • انواع %2$d)",
+  "lang_collapse_all": "پنهان کردن همه زبان ها",
+  "lang_recommended": "توصیه می شود"
 }

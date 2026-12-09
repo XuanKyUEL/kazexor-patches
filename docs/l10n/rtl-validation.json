@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-08T16:54:49Z",
+  "generatedAt": "2026-12-09T10:20:50Z",
   "rtlScripts": [
     "Adlm",
     "Arab",
@@ -14,10 +14,13 @@
     "Thaa",
     "Yezi"
   ],
-  "totalRtlLocalesDiscovered": 64,
+  "totalRtlLocalesDiscovered": 66,
   "verifiedRtlLocalesInXor": [
     "ar",
+    "ar-EG",
+    "bal",
     "ckb",
+    "dv",
     "fa",
     "he",
     "ps",
@@ -65,8 +68,8 @@
     {
       "bcp47": "ar-EG",
       "script": "Arab",
-      "status": "PARTIALLY_SUPPORTED",
-      "rtlDeclaredInXor": false,
+      "status": "VERIFIED",
+      "rtlDeclaredInXor": true,
       "bidiIsolationRequired": true
     },
     {
@@ -224,6 +227,13 @@
       "bidiIsolationRequired": true
     },
     {
+      "bcp47": "bal",
+      "script": "Arab",
+      "status": "VERIFIED",
+      "rtlDeclaredInXor": true,
+      "bidiIsolationRequired": true
+    },
+    {
       "bcp47": "ckb",
       "script": "Arab",
       "status": "VERIFIED",
@@ -235,6 +245,13 @@
       "script": "Arab",
       "status": "PARTIALLY_SUPPORTED",
       "rtlDeclaredInXor": false,
+      "bidiIsolationRequired": true
+    },
+    {
+      "bcp47": "dv",
+      "script": "Thaa",
+      "status": "VERIFIED",
+      "rtlDeclaredInXor": true,
       "bidiIsolationRequired": true
     },
     {

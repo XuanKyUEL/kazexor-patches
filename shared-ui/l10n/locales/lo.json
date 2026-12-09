@@ -190,5 +190,9 @@
   "support_safe_recovery": "ໂໝດກູ້ຄືນທີ່ປອດໄພ",
   "support_safe_recovery_desc": "ຢຸດແພັດເສີມຊົ່ວຄາວ ແລະ ກູ້ຄືນຄ່າເລີ່ມຕົ້ນທີ່ປອດໄພໃນການເປີດຄັ້ງຕໍ່ໄປ",
   "support_troubleshooting": "ຄູ່ມືແກ້ໄຂບັນຫາ",
-  "support_troubleshooting_desc": "ລາຍການກວດສອບການເປີດແອັບ, ການຕິດຕັ້ງໂຄລນ, ທີມ ແລະ ການກວດສອບບໍ່ໃຊ້ root"
+  "support_troubleshooting_desc": "ລາຍການກວດສອບການເປີດແອັບ, ການຕິດຕັ້ງໂຄລນ, ທີມ ແລະ ການກວດສອບບໍ່ໃຊ້ root",
+  "lang_quick_switch": "ສະຫຼັບດ່ວນ",
+  "lang_browse_all": "ຊອກຫາທຸກພາສາ (ພາສາ %1$d • %2$d variants)",
+  "lang_collapse_all": "ເຊື່ອງທຸກພາສາ",
+  "lang_recommended": "ແນະນຳ"
 }

@@ -190,5 +190,9 @@
   "support_safe_recovery": "सुरक्षित रिकवरी मोड",
   "support_safe_recovery_desc": "वैकल्पिक पैच रोकें और सुरक्षित डिफ़ॉल्ट बहाल करें",
   "support_troubleshooting": "समस्या निवारण मार्गदर्शिका",
-  "support_troubleshooting_desc": "स्टार्टअप, क्लोन, थीम और नॉन-रूट जाँच सूची"
+  "support_troubleshooting_desc": "स्टार्टअप, क्लोन, थीम और नॉन-रूट जाँच सूची",
+  "lang_quick_switch": "त्वरित स्विच",
+  "lang_browse_all": "सभी भाषाएँ ब्राउज़ करें (%1$d भाषाएँ • %2$d वेरिएंट)",
+  "lang_collapse_all": "सभी भाषाएँ छिपाएँ",
+  "lang_recommended": "अनुशंसित"
 }

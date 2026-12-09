@@ -190,5 +190,9 @@
   "support_safe_recovery": "Saugus atkūrimo režimas",
   "support_safe_recovery_desc": "Pristabdyti papildomas pataisas ir kitą kartą atidarius atkurti saugius nustatymus",
   "support_troubleshooting": "Trikčių šalinimo vadovas",
-  "support_troubleshooting_desc": "Kontrolinis sąrašas paleidimui, klono diegimui, temoms ir patikroms be root"
+  "support_troubleshooting_desc": "Kontrolinis sąrašas paleidimui, klono diegimui, temoms ir patikroms be root",
+  "lang_quick_switch": "Greitas perjungimas",
+  "lang_browse_all": "Naršyti visomis kalbomis (%1$d kalbos • %2$d variantai)",
+  "lang_collapse_all": "Slėpti visas kalbas",
+  "lang_recommended": "Rekomenduojama"
 }

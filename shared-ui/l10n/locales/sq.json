@@ -190,5 +190,9 @@
   "support_safe_recovery": "Modaliteti i rikuperimit të sigurt",
   "support_safe_recovery_desc": "Pauzo arnat opsionale dhe rikthe parazgjedhjet e sigurta në hapjen tjetër",
   "support_troubleshooting": "Udhëzuesi i zgjidhjes së problemeve",
-  "support_troubleshooting_desc": "Listë kontrolli për nisjen, instalimin e klonit, temat dhe kontrollet pa root"
+  "support_troubleshooting_desc": "Listë kontrolli për nisjen, instalimin e klonit, temat dhe kontrollet pa root",
+  "lang_quick_switch": "Ndërrimi i shpejtë",
+  "lang_browse_all": "Shfleto të gjitha gjuhët (gjuhët %1$d • Variantet %2$d)",
+  "lang_collapse_all": "Fshih të gjitha gjuhët",
+  "lang_recommended": "Rekomanduar"
 }

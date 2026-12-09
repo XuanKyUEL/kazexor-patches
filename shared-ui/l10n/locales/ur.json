@@ -190,5 +190,9 @@
   "support_safe_recovery": "محفوظ بحالی موڈ",
   "support_safe_recovery_desc": "اختیاری پیچز روکیں اور محفوظ ڈیفالٹس بحال کریں",
   "support_troubleshooting": "مسائل حل کرنے کا رہنما",
-  "support_troubleshooting_desc": "آغاز، کلون، تھیمز اور بغیر روٹ جانچ کی فہرست"
+  "support_troubleshooting_desc": "آغاز، کلون، تھیمز اور بغیر روٹ جانچ کی فہرست",
+  "lang_quick_switch": "فوری سوئچ",
+  "lang_browse_all": "تمام زبانیں براؤز کریں (%1$d زبانیں • %2$d مختلف حالتیں)",
+  "lang_collapse_all": "تمام زبانیں چھپائیں۔",
+  "lang_recommended": "تجویز کردہ"
 }

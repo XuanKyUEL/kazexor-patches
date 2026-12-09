@@ -190,5 +190,9 @@
   "support_safe_recovery": "Modo de recuperación segura",
   "support_safe_recovery_desc": "Pausar parches opcionais e restaurar valores seguros na próxima apertura",
   "support_troubleshooting": "Guía de resolución de problemas",
-  "support_troubleshooting_desc": "Lista de verificación para inicio, clonación, temas e comprobacións sen root"
+  "support_troubleshooting_desc": "Lista de verificación para inicio, clonación, temas e comprobacións sen root",
+  "lang_quick_switch": "Cambio rápido",
+  "lang_browse_all": "Explorar todos os idiomas (idiomas %1$d • variantes %2$d)",
+  "lang_collapse_all": "Ocultar todos os idiomas",
+  "lang_recommended": "Recomendado"
 }

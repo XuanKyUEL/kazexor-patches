@@ -190,5 +190,9 @@
   "support_safe_recovery": "Sikker gjenopprettingsmodus",
   "support_safe_recovery_desc": "Sett valgfrie patcher på pause og gjenopprett trygge standarder",
   "support_troubleshooting": "Feilsøkingsveiledning",
-  "support_troubleshooting_desc": "Sjekkliste for oppstart, kloning, temaer og uten root"
+  "support_troubleshooting_desc": "Sjekkliste for oppstart, kloning, temaer og uten root",
+  "lang_quick_switch": "Rask bytte",
+  "lang_browse_all": "Bla gjennom alle språk (%1$d-språk • %2$d-varianter)",
+  "lang_collapse_all": "Skjul alle språk",
+  "lang_recommended": "Anbefalt"
 }

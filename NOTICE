@@ -482,10 +482,24 @@ projects under GPL-3.0:
     KineMaster dual-device verified, Lightroom MuMuPlayer verified, Remini MuMuPlayer verified;
     PairIP and StubApp integrity boundaries transparently documented without bypass).
   - Aurora X0R v4.0 Performance Governor (`AuroraPerformanceGovernor.java`) + CRC32 `X0R1`
-    compact cross-app theme share codes (preserving all 96 global locales & 9 RTL layouts),
+    compact cross-app theme share codes (expanded to 214 genuinely distinct verified languages
+    + 10 regional/script variants = 224 offline locales & 12 RTL layouts, with pinned 1-tap
+    Tiếng Việt/English quick switch, collapsed expandable selector & ranked offline search),
     shared `ReturnHookSafety.isParamIntact()` D8 register-clobber guard, and Google Maps
     26.49 Issue #28 fix (dynamic `HIDDEN` enum resolution in `HideExploreFeedPatch` +
     Placemark `hasAd()Z` reflection in `SearchAds` / `HideAdsPatch`).
+
+  - Gmail X0R (com.google.android.gm 2026.11.09.1019722178.Release & 2026.11.02.1012472355.Release,
+    20 policy-clean non-root patches; strictly excluding Play Protect certification bypasses):
+    bearinmindcat/morphe-patches (GPL-3.0: Hide ads, Hide AI, Hide upsells, Block remote images,
+    Strip link trackers preserving phishing warnings, Remove telemetry, Turn off Smart Compose,
+    Pure Black AMOLED theme, Extra compact list & live-toggleable square avatars, Mark as read
+    notification action for Exchange/IMAP/POP3, Change app name, and side-by-side MicroG-RE
+    support with push routing & background sync), Mlkem/Morphe (GPL-3.0: Account switcher
+    visibility, rebuilt cleanly with 100% structural OneGoogle discovery and zero hardcoded R8
+    class names), plus original KazeXor Aurora Control Hub, Biometric & PIN App Lock, External
+    Link Safety Guard, Confirm before Send & Delete, Hide bottom Meet & Chat tabs, Recents
+    FLAG_SECURE shield, and OLED Display Comfort / Floating X0R Pill.
 
 Portions of the Zalo Liquid glass navigation bar extension
 (extensions/zalo/src/main/java/app/zaxor/extension/zalo/navigation/liquidglass/)

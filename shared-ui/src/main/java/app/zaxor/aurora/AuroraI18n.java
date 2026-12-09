@@ -9,7 +9,11 @@ import java.text.Collator;
 import java.text.DateFormat;
 import java.text.Normalizer;
 import java.text.NumberFormat;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.Comparator;
 import java.util.Date;
+import java.util.List;
 import java.util.Locale;
 
 /**
@@ -97,17 +101,22 @@ public final class AuroraI18n {
         String country = loc.getCountry() != null ? loc.getCountry().toLowerCase(Locale.ROOT) : "";
         String script = loc.getScript() != null ? loc.getScript().toLowerCase(Locale.ROOT) : "";
 
-        // 1. Check script-qualified tag first (e.g. zh-Hant -> zh-TW, zh-Hans -> zh-CN).
+        // 1. Check exact language-script-region tag first (e.g. zh-Hant-HK -> zh-HK, sr-Latn-RS -> sr-Latn).
+        if (!script.isEmpty() && !country.isEmpty()) {
+            String byAll = AuroraGlobalStrings.canonicalize(lowerLang + "-" + script + "-" + country);
+            if (byAll != null) return byAll;
+        }
+        // 2. Check script-qualified tag next (e.g. zh-Hant -> zh-TW, zh-Hans -> zh-CN, sr-Latn -> sr-Latn).
         if (!script.isEmpty()) {
             String byScript = AuroraGlobalStrings.canonicalize(lowerLang + "-" + script);
             if (byScript != null) return byScript;
         }
-        // 2. Check region-qualified tag next (e.g. pt-PT, pt-BR, zh-TW, zh-HK, zh-CN).
+        // 3. Check region-qualified tag next (e.g. en-GB, en-AU, pt-PT, pt-BR, es-MX, fr-CA, zh-HK, zh-TW, ar-EG, de-CH).
         if (!country.isEmpty()) {
             String byRegion = AuroraGlobalStrings.canonicalize(lowerLang + "-" + country);
             if (byRegion != null) return byRegion;
         }
-        // 3. Check parent-locale chain from universal registry (e.g. es-419 -> es).
+        // 4. Check parent-locale chain from universal registry (e.g. es-419 -> es-MX/es).
         if (!country.isEmpty()) {
             AuroraLocaleRegistry.GlobalLocaleEntry entry = AuroraLocaleRegistry.find(lowerLang + "-" + country);
             if (entry != null && entry.parentLocale != null) {
@@ -115,7 +124,7 @@ public final class AuroraI18n {
                 if (parentCanon != null) return parentCanon;
             }
         }
-        // 4. Fall back to base language (handles legacy ISO aliases in->id, iw->he, tl->fil, no->nb).
+        // 5. Fall back to base language (handles legacy ISO aliases in->id, iw->he, tl->fil, no->nb).
         return AuroraGlobalStrings.canonicalize(lowerLang);
     }
 
@@ -415,6 +424,169 @@ public final class AuroraI18n {
             }
         }
         return out.toString().trim();
+    }
+
+    /**
+     * Ranks a supported locale against a user search query offline.
+     * Returns -1 for no match, or a non-negative relevance tier (lower = stronger match):
+     *   0 = Exact match on code, distinct language, native name, English name, Vietnamese name, or alias
+     *   1 = Prefix match on code, native/English/Vietnamese name, country, or alias
+     *   2 = Country, territory, region, or alias token match
+     *   3 = Substring match on native/English/Vietnamese name or code
+     *   4 = Conservative bounded fuzzy match (edit distance <= 1 for len 4..6, <= 2 for len >= 7)
+     */
+    public static int rankLocaleSearch(String rawQuery, AuroraGlobalStrings.LocaleInfo info) {
+        if (info == null) return -1;
+        String q = foldForSearch(rawQuery);
+        if (q.isEmpty()) return 0;
+
+        String code = foldForSearch(info.code);
+        String dist = foldForSearch(info.distinctLanguage);
+        String nat = foldForSearch(info.nativeName);
+        String eng = foldForSearch(info.englishName);
+        String vi = foldForSearch(info.vietnameseName);
+        String reg = foldForSearch(info.region);
+        String countries = foldForSearch(info.countries);
+        String aliases = foldForSearch(info.searchAliases);
+
+        // Tier 0: exact match
+        if (q.equals(code) || q.equals(dist) || q.equals(nat) || q.equals(eng) || q.equals(vi)) {
+            return 0;
+        }
+        if (tokenExactMatch(aliases, q) || tokenExactMatch(countries, q)) {
+            return 0;
+        }
+
+        // Tier 1: prefix match
+        if (code.startsWith(q) || nat.startsWith(q) || eng.startsWith(q) || vi.startsWith(q)
+                || tokenPrefixMatch(aliases, q) || tokenPrefixMatch(countries, q) || wordPrefixMatch(eng, q)
+                || wordPrefixMatch(vi, q) || wordPrefixMatch(nat, q)) {
+            return 1;
+        }
+
+        // Tier 2: country / region / alias substring match
+        if (countries.contains(q) || reg.contains(q) || aliases.contains(q)) {
+            return 2;
+        }
+
+        // Tier 3: general substring match
+        if (nat.contains(q) || eng.contains(q) || vi.contains(q) || code.contains(q)) {
+            return 3;
+        }
+
+        // Tier 4: conservative typo tolerance (only for queries >= 4 chars to never merge short codes)
+        int qLen = q.length();
+        if (qLen >= 4) {
+            int maxDist = qLen >= 7 ? 2 : 1;
+            if (fuzzyMatchAnyWord(eng, q, maxDist)
+                    || fuzzyMatchAnyWord(nat, q, maxDist)
+                    || fuzzyMatchAnyWord(vi, q, maxDist)
+                    || fuzzyMatchAnyWord(countries, q, maxDist)
+                    || fuzzyMatchAnyWord(aliases, q, maxDist)) {
+                return 4;
+            }
+        }
+        return -1;
+    }
+
+    /** Offline ranked search across all verified bundled locales (100% pure-JVM testable). */
+    public static List<AuroraGlobalStrings.LocaleInfo> searchSupportedLocales(String rawQuery) {
+        AuroraGlobalStrings.LocaleInfo[] all = supportedLocales();
+        String q = foldForSearch(rawQuery);
+        if (q.isEmpty()) {
+            ArrayList<AuroraGlobalStrings.LocaleInfo> copy = new ArrayList<>(all.length);
+            Collections.addAll(copy, all);
+            return copy;
+        }
+        ArrayList<Object[]> scored = new ArrayList<>();
+        for (int i = 0; i < all.length; i++) {
+            int rank = rankLocaleSearch(q, all[i]);
+            if (rank >= 0) {
+                scored.add(new Object[] { rank, i, all[i] });
+            }
+        }
+        Collections.sort(scored, new Comparator<Object[]>() {
+            @Override
+            public int compare(Object[] a, Object[] b) {
+                int r = Integer.compare((Integer) a[0], (Integer) b[0]);
+                if (r != 0) return r;
+                // Prefer distinct languages over regional variants at equal rank unless code matched
+                AuroraGlobalStrings.LocaleInfo la = (AuroraGlobalStrings.LocaleInfo) a[2];
+                AuroraGlobalStrings.LocaleInfo lb = (AuroraGlobalStrings.LocaleInfo) b[2];
+                if (la.isVariant != lb.isVariant && (Integer) a[0] > 0) {
+                    return la.isVariant ? 1 : -1;
+                }
+                return Integer.compare((Integer) a[1], (Integer) b[1]);
+            }
+        });
+        ArrayList<AuroraGlobalStrings.LocaleInfo> out = new ArrayList<>(scored.size());
+        for (Object[] row : scored) {
+            out.add((AuroraGlobalStrings.LocaleInfo) row[2]);
+        }
+        return out;
+    }
+
+    private static boolean tokenExactMatch(String csv, String q) {
+        if (csv == null || csv.isEmpty()) return false;
+        String[] parts = csv.split(",");
+        for (String p : parts) {
+            if (q.equals(p.trim())) return true;
+        }
+        return false;
+    }
+
+    private static boolean tokenPrefixMatch(String csv, String q) {
+        if (csv == null || csv.isEmpty()) return false;
+        String[] parts = csv.split(",");
+        for (String p : parts) {
+            if (p.trim().startsWith(q)) return true;
+        }
+        return false;
+    }
+
+    private static boolean wordPrefixMatch(String text, String q) {
+        if (text == null || text.isEmpty()) return false;
+        String[] words = text.split("[\\s(),/\\-]+");
+        for (String w : words) {
+            if (w.startsWith(q)) return true;
+        }
+        return false;
+    }
+
+    private static boolean fuzzyMatchAnyWord(String text, String q, int maxDist) {
+        if (text == null || text.isEmpty()) return false;
+        String[] words = text.split("[\\s(),/\\-]+");
+        for (String w : words) {
+            if (w.length() < 4) continue;
+            if (Math.abs(w.length() - q.length()) > maxDist) continue;
+            if (boundedLevenshtein(w, q, maxDist) <= maxDist) return true;
+        }
+        return false;
+    }
+
+    private static int boundedLevenshtein(String a, String b, int maxDist) {
+        int n = a.length();
+        int m = b.length();
+        if (Math.abs(n - m) > maxDist) return maxDist + 1;
+        int[] prev = new int[m + 1];
+        int[] cur = new int[m + 1];
+        for (int j = 0; j <= m; j++) prev[j] = j;
+        for (int i = 1; i <= n; i++) {
+            cur[0] = i;
+            int rowMin = cur[0];
+            char ca = a.charAt(i - 1);
+            for (int j = 1; j <= m; j++) {
+                int cost = (ca == b.charAt(j - 1)) ? 0 : 1;
+                int v = Math.min(Math.min(prev[j] + 1, cur[j - 1] + 1), prev[j - 1] + cost);
+                cur[j] = v;
+                if (v < rowMin) rowMin = v;
+            }
+            if (rowMin > maxDist) return maxDist + 1;
+            int[] tmp = prev;
+            prev = cur;
+            cur = tmp;
+        }
+        return prev[m];
     }
 
     /** Resets volatile active language state for pure-JVM unit tests. */

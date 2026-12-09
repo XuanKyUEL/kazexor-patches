@@ -190,5 +190,9 @@
   "support_safe_recovery": "सुरक्षित रिकभरी मोड",
   "support_safe_recovery_desc": "ऐच्छिक प्याचहरू रोक्नुहोस् र अर्को पटक खोल्दा सुरक्षित पूर्वनिर्धारित पुनर्स्थापित गर्नुहोस्",
   "support_troubleshooting": "समस्या समाधान निर्देशिका",
-  "support_troubleshooting_desc": "सुरुआत, क्लोन स्थापना, थिम र रुट-रहित जाँचसूची"
+  "support_troubleshooting_desc": "सुरुआत, क्लोन स्थापना, थिम र रुट-रहित जाँचसूची",
+  "lang_quick_switch": "द्रुत स्विच",
+  "lang_browse_all": "सबै भाषाहरू ब्राउज गर्नुहोस् (%1$d भाषाहरू • %2$d संस्करणहरू)",
+  "lang_collapse_all": "सबै भाषाहरू लुकाउनुहोस्",
+  "lang_recommended": "सिफारिस गर्नुभयो"
 }

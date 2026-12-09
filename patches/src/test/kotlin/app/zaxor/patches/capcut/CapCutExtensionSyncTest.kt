@@ -136,6 +136,25 @@ class CapCutExtensionSyncTest {
         assertTrue(coexistKt.contains("\"android:process\""), "CapCut clone must rename package-qualified android:process")
         assertTrue(coexistKt.contains("android:scheme"), "CapCut clone must rename package-owned URI schemes")
         assertTrue(coexistKt.contains("cct.\$oldPkg"), "CapCut clone must rename cct.<oldPkg> hosts")
+
+        // Regression guard: clean-room non-reward ad blocker covers splash, native, interstitial, feed, draw, album, and non-reward export surfaces
+        val privacyKt = File(root, "patches/src/main/kotlin/app/zaxor/patches/capcut/privacy/CapCutPrivacyAndNetworkPatches.kt").readText()
+        for (marker in listOf(
+            "HotStartSplashAdActivity",
+            "FullScreenNativeAdActivity",
+            "AdInterceptActivity",
+            "CapCutAdManager",
+            "CCSplashAdManagerWrapper",
+            "SplashAdConfigData",
+            "T4InterstitialAdConfig",
+            "ExportAdConfigData",
+            "FeedAdHelper",
+            "DrawAdHelper",
+            "AlbumAdHelper",
+            "TemplateInterstitialADService",
+        )) {
+            assertTrue(privacyKt.contains(marker), "CapCut clean-room ad blocker must cover $marker")
+        }
     }
 
     @Test

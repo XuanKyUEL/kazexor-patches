@@ -190,5 +190,9 @@
   "support_safe_recovery": "Безопасен режим за възстановяване",
   "support_safe_recovery_desc": "Постави на пауза доп. пачове и върни безопасни настройки",
   "support_troubleshooting": "Ръководство за отстраняване",
-  "support_troubleshooting_desc": "Проверка за стартиране, клон, теми и без root"
+  "support_troubleshooting_desc": "Проверка за стартиране, клон, теми и без root",
+  "lang_quick_switch": "Бързо превключване",
+  "lang_browse_all": "Browse All Languages (%1$d languages • %2$d variants)",
+  "lang_collapse_all": "Скриване на всички езици",
+  "lang_recommended": "Препоръчва се"
 }

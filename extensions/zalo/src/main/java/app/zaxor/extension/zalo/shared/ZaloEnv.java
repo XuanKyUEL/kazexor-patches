@@ -16,6 +16,12 @@ public final class ZaloEnv {
 
     private static volatile WeakReference<Activity> topActivityRef = new WeakReference<>(null);
     private static volatile boolean lifecycleTrackerRegistered;
+    private static volatile long lastActivityPausedAtMs;
+
+    /** Timestamp (epoch ms) of the most recent {@code onActivityPaused} observed by the tracker. */
+    public static long lastActivityPausedAtMs() {
+        return lastActivityPausedAtMs;
+    }
 
     /** Ensures a lightweight Application.ActivityLifecycleCallbacks tracks the top resumed Activity. */
     public static void ensureActivityTracking(Context context) {
@@ -33,7 +39,7 @@ public final class ZaloEnv {
                 @Override public void onActivityCreated(Activity a, Bundle b) { topActivityRef = new WeakReference<>(a); }
                 @Override public void onActivityStarted(Activity a) { topActivityRef = new WeakReference<>(a); }
                 @Override public void onActivityResumed(Activity a) { topActivityRef = new WeakReference<>(a); }
-                @Override public void onActivityPaused(Activity a) { }
+                @Override public void onActivityPaused(Activity a) { lastActivityPausedAtMs = System.currentTimeMillis(); }
                 @Override public void onActivityStopped(Activity a) { }
                 @Override public void onActivitySaveInstanceState(Activity a, Bundle b) { }
                 @Override public void onActivityDestroyed(Activity a) {

@@ -190,5 +190,9 @@
   "support_safe_recovery": "Safe Recovery Mode",
   "support_safe_recovery_desc": "Pause optional patches and restore safe defaults on next open",
   "support_troubleshooting": "Troubleshooting Guide",
-  "support_troubleshooting_desc": "Checklist for startup, clone install, themes, and non-root checks"
+  "support_troubleshooting_desc": "Checklist for startup, clone install, themes, and non-root checks",
+  "lang_quick_switch": "Quick Switch",
+  "lang_browse_all": "Browse All Languages (%1$d languages • %2$d variants)",
+  "lang_collapse_all": "Hide All Languages",
+  "lang_recommended": "Recommended"
 }

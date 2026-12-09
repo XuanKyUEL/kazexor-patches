@@ -190,5 +190,9 @@
   "support_safe_recovery": "ආරක්ෂිත ප්‍රතිසාධන ප්‍රකාරය",
   "support_safe_recovery_desc": "විකල්ප පැච් තාවකාලිකව නවතා ඊළඟ විවෘත කිරීමේදී ආරක්ෂිත පෙරනිමි ප්‍රතිසාධනය කරන්න",
   "support_troubleshooting": "දෝෂ නිරාකරණ මාර්ගෝපදේශය",
-  "support_troubleshooting_desc": "ආරම්භය, ක්ලෝන ස්ථාපනය, තේමා සහ රූට්-රහිත පරීක්ෂණ ලැයිස්තුව"
+  "support_troubleshooting_desc": "ආරම්භය, ක්ලෝන ස්ථාපනය, තේමා සහ රූට්-රහිත පරීක්ෂණ ලැයිස්තුව",
+  "lang_quick_switch": "ඉක්මන් ස්විචය",
+  "lang_browse_all": "සියලුම භාෂා බ්‍රවුස් කරන්න (%1$d භාෂා • %2$d ප්‍රභේද)",
+  "lang_collapse_all": "සියලුම භාෂා සඟවන්න",
+  "lang_recommended": "නිර්දේශ කර ඇත"
 }

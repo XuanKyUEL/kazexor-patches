@@ -190,5 +190,9 @@
   "support_safe_recovery": "安全復原模式",
   "support_safe_recovery_desc": "暫停選用修補程式並於下次開啟時恢復安全預設值",
   "support_troubleshooting": "疑難排解指南",
-  "support_troubleshooting_desc": "啟動、分身安裝、主題與免 Root 檢查清單"
+  "support_troubleshooting_desc": "啟動、分身安裝、主題與免 Root 檢查清單",
+  "lang_quick_switch": "快速切換",
+  "lang_browse_all": "瀏覽所有語言（%1$d 語言 • %2$d 變體）",
+  "lang_collapse_all": "隱藏所有語言",
+  "lang_recommended": "推薦"
 }

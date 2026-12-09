@@ -190,5 +190,9 @@
   "support_safe_recovery": "Mode Pemulihan Aman",
   "support_safe_recovery_desc": "Jeda patch opsional dan pulihkan pengaturan aman",
   "support_troubleshooting": "Panduan Pemecahan Masalah",
-  "support_troubleshooting_desc": "Daftar periksa startup, klon, tema, dan non-root"
+  "support_troubleshooting_desc": "Daftar periksa startup, klon, tema, dan non-root",
+  "lang_quick_switch": "Beralih Cepat",
+  "lang_browse_all": "Telusuri Semua Bahasa (bahasa %1$d • varian %2$d)",
+  "lang_collapse_all": "Sembunyikan Semua Bahasa",
+  "lang_recommended": "Direkomendasikan"
 }

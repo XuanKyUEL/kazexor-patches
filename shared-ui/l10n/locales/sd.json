@@ -190,5 +190,9 @@
   "support_safe_recovery": "محفوظ بحالي موڊ",
   "support_safe_recovery_desc": "اختياري پيچ روڪيو ۽ ايندڙ ڀيري محفوظ اصل سيٽنگون بحال ڪريو",
   "support_troubleshooting": "مسئلن جي حل جو رهنما",
-  "support_troubleshooting_desc": "شروعات، ڪلون انسٽال، ٿيمز ۽ بغير روٽ چيڪ لاءِ فهرست"
+  "support_troubleshooting_desc": "شروعات، ڪلون انسٽال، ٿيمز ۽ بغير روٽ چيڪ لاءِ فهرست",
+  "lang_quick_switch": "تڪڙو سوئچ",
+  "lang_browse_all": "سڀ ٻوليون براؤز ڪريو (%1$d ٻوليون • %2$d variants)",
+  "lang_collapse_all": "سڀ ٻوليون لڪايو",
+  "lang_recommended": "تجويز ڪيل"
 }

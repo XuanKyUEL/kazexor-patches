@@ -190,5 +190,9 @@
   "support_safe_recovery": "Ipò Ìmúpadàbọ̀sípò Aláàbò",
   "support_safe_recovery_desc": "Dá àwọn àtúnṣe àṣàyàn dúró kí o sì dá ètò aláàbò padà nígbà ṣíṣí tó kàn",
   "support_troubleshooting": "Ìtọ́nisọ́nà Ìyanjú Ìṣòro",
-  "support_troubleshooting_desc": "Àkójọ àyẹ̀wò fún ìbẹ̀rẹ̀, ìfisínú ẹ̀dà, àkòrí àti àyẹ̀wò láìsí root"
+  "support_troubleshooting_desc": "Àkójọ àyẹ̀wò fún ìbẹ̀rẹ̀, ìfisínú ẹ̀dà, àkòrí àti àyẹ̀wò láìsí root",
+  "lang_quick_switch": "Yipada kiakia",
+  "lang_browse_all": "Ṣawakiri Gbogbo Awọn ede (awọn ede %1$d • awọn iyatọ %2$d)",
+  "lang_collapse_all": "Tọju Gbogbo Awọn ede",
+  "lang_recommended": "Ti ṣe iṣeduro"
 }

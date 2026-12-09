@@ -190,5 +190,9 @@
   "support_safe_recovery": "Безпечний режим відновлення",
   "support_safe_recovery_desc": "Призупинити додаткові патчі та скинути до безпечних налаштувань",
   "support_troubleshooting": "Вирішення проблем",
-  "support_troubleshooting_desc": "Перевірка запуску, клону, тем і роботи без root"
+  "support_troubleshooting_desc": "Перевірка запуску, клону, тем і роботи без root",
+  "lang_quick_switch": "Швидке перемикання",
+  "lang_browse_all": "Переглянути всі мови (мови %1$d • варіанти %2$d)",
+  "lang_collapse_all": "Приховати всі мови",
+  "lang_recommended": "Рекомендовано"
 }

@@ -190,5 +190,9 @@
   "support_safe_recovery": "Sekura Reakira Reĝimo",
   "support_safe_recovery_desc": "Paŭzigi nedevigajn flikaĵojn kaj restaŭri sekurajn defaŭltojn ĉe sekva malfermo",
   "support_troubleshooting": "Gvidilo pri Problemsolvado",
-  "support_troubleshooting_desc": "Kontrollisto por startigo, klona instalo, etosoj kaj sen-radikaj kontroloj"
+  "support_troubleshooting_desc": "Kontrollisto por startigo, klona instalo, etosoj kaj sen-radikaj kontroloj",
+  "lang_quick_switch": "Rapida Ŝaltilo",
+  "lang_browse_all": "Foliumi ĉiujn lingvojn (%1$d-lingvoj • %2$d-variaĵoj)",
+  "lang_collapse_all": "Kaŝi ĉiujn lingvojn",
+  "lang_recommended": "Rekomendita"
 }

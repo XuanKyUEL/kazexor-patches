@@ -190,5 +190,9 @@
   "support_safe_recovery": "Modalità ripristino sicuro",
   "support_safe_recovery_desc": "Sospendi patch opzionali e ripristina valori sicuri",
   "support_troubleshooting": "Guida alla risoluzione problemi",
-  "support_troubleshooting_desc": "Controlli per avvio, clone, temi e compatibilità senza root"
+  "support_troubleshooting_desc": "Controlli per avvio, clone, temi e compatibilità senza root",
+  "lang_quick_switch": "Cambio rapido",
+  "lang_browse_all": "Sfoglia tutte le lingue (lingue %1$d • varianti %2$d)",
+  "lang_collapse_all": "Nascondi tutte le lingue",
+  "lang_recommended": "Consigliato"
 }

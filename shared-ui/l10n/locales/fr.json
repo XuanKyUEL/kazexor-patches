@@ -190,5 +190,9 @@
   "support_safe_recovery": "Mode de récupération sécurisée",
   "support_safe_recovery_desc": "Mettre en pause les patchs optionnels et restaurer les valeurs sûres",
   "support_troubleshooting": "Guide de dépannage",
-  "support_troubleshooting_desc": "Liste de contrôle démarrage, clone, thèmes et sans root"
+  "support_troubleshooting_desc": "Liste de contrôle démarrage, clone, thèmes et sans root",
+  "lang_quick_switch": "Changement rapide",
+  "lang_browse_all": "Parcourir toutes les langues (langues %1$d • variantes %2$d)",
+  "lang_collapse_all": "Masquer toutes les langues",
+  "lang_recommended": "Recommandé"
 }

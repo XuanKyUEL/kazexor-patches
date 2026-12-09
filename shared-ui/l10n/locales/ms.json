@@ -190,5 +190,9 @@
   "support_safe_recovery": "Mod Pemulihan Selamat",
   "support_safe_recovery_desc": "Jeda tampalan pilihan dan pulihkan tetapan selamat",
   "support_troubleshooting": "Panduan Penyelesaian Masalah",
-  "support_troubleshooting_desc": "Senarai semak permulaan, klon, tema dan tanpa root"
+  "support_troubleshooting_desc": "Senarai semak permulaan, klon, tema dan tanpa root",
+  "lang_quick_switch": "Tukar Pantas",
+  "lang_browse_all": "Semak imbas Semua Bahasa (bahasa %1$d • varian %2$d)",
+  "lang_collapse_all": "Sembunyikan Semua Bahasa",
+  "lang_recommended": "Disyorkan"
 }

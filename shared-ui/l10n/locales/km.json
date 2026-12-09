@@ -190,5 +190,9 @@
   "support_safe_recovery": "របៀបសង្គ្រោះសុវត្ថិភាព",
   "support_safe_recovery_desc": "ផ្អាកបំណះជម្រើស និងស្ដារលំនាំដើមសុវត្ថិភាពនៅពេលបើកបន្ទាប់",
   "support_troubleshooting": "មគ្គុទ្ទេសក៍ដោះស្រាយបញ្ហា",
-  "support_troubleshooting_desc": "បញ្ជីត្រួតពិនិត្យសម្រាប់ការចាប់ផ្តើម ការដំឡើងក្លូន ស្បែក និងការត្រួតពិនិត្យមិនប្រើ root"
+  "support_troubleshooting_desc": "បញ្ជីត្រួតពិនិត្យសម្រាប់ការចាប់ផ្តើម ការដំឡើងក្លូន ស្បែក និងការត្រួតពិនិត្យមិនប្រើ root",
+  "lang_quick_switch": "ប្តូររហ័ស",
+  "lang_browse_all": "រកមើលភាសាទាំងអស់ (ភាសា %1$d • វ៉ារ្យ៉ង់ %2$d)",
+  "lang_collapse_all": "លាក់ភាសាទាំងអស់។",
+  "lang_recommended": "បានណែនាំ"
 }

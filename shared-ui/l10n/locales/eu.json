@@ -190,5 +190,9 @@
   "support_safe_recovery": "Berreskuratze modu segurua",
   "support_safe_recovery_desc": "Pausatu aukerako adabakiak eta leheneratu balio seguruak hurrengo irekieran",
   "support_troubleshooting": "Arazoak konpontzeko gida",
-  "support_troubleshooting_desc": "Abiarazte, klon instalazio, gai eta root gabeko egiaztapenen zerrenda"
+  "support_troubleshooting_desc": "Abiarazte, klon instalazio, gai eta root gabeko egiaztapenen zerrenda",
+  "lang_quick_switch": "Aldaketa azkarra",
+  "lang_browse_all": "Arakatu hizkuntza guztiak (%1$d hizkuntzak • %2$d aldaerak)",
+  "lang_collapse_all": "Ezkutatu hizkuntza guztiak",
+  "lang_recommended": "Gomendagarria"
 }

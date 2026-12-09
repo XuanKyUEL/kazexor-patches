@@ -190,5 +190,9 @@
   "support_safe_recovery": "Varni obnovitveni način",
   "support_safe_recovery_desc": "Začasno ustavi izbirne popravke in ob naslednjem odprtju obnovi varne privzete nastavitve",
   "support_troubleshooting": "Vodnik za odpravljanje težav",
-  "support_troubleshooting_desc": "Kontrolni seznam za zagon, namestitev klona, teme in preverjanja brez roota"
+  "support_troubleshooting_desc": "Kontrolni seznam za zagon, namestitev klona, teme in preverjanja brez roota",
+  "lang_quick_switch": "Hitri preklop",
+  "lang_browse_all": "Prebrskaj po vseh jezikih (jeziki %1$d • različice %2$d)",
+  "lang_collapse_all": "Skrij vse jezike",
+  "lang_recommended": "Priporočeno"
 }

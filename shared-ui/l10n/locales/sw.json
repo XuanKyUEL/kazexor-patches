@@ -190,5 +190,9 @@
   "support_safe_recovery": "Hali Salama ya Urejeshaji",
   "support_safe_recovery_desc": "Sitisha viraka vya hiari na urejeshe mipangilio salama",
   "support_troubleshooting": "Mwongozo wa Utatuzi",
-  "support_troubleshooting_desc": "Orodha ya ukaguzi wa kuanza, nakala, mandhari na bila root"
+  "support_troubleshooting_desc": "Orodha ya ukaguzi wa kuanza, nakala, mandhari na bila root",
+  "lang_quick_switch": "Kubadili Haraka",
+  "lang_browse_all": "Vinjari Lugha Zote (Lugha %1$d • Vibadala vya %2$d)",
+  "lang_collapse_all": "Ficha Lugha Zote",
+  "lang_recommended": "Imependekezwa"
 }

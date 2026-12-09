@@ -190,5 +190,9 @@
   "support_safe_recovery": "Mod recuperare sigură",
   "support_safe_recovery_desc": "Oprește patch-urile opționale și revine la valori sigure",
   "support_troubleshooting": "Ghid de depanare",
-  "support_troubleshooting_desc": "Verificări pentru pornire, clonă, teme și fără root"
+  "support_troubleshooting_desc": "Verificări pentru pornire, clonă, teme și fără root",
+  "lang_quick_switch": "Comutare rapidă",
+  "lang_browse_all": "Răsfoiți toate limbile (limbi %1$d • variante %2$d)",
+  "lang_collapse_all": "Ascunde toate limbile",
+  "lang_recommended": "Recomandat"
 }

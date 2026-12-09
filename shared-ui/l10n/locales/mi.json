@@ -190,5 +190,9 @@
   "support_safe_recovery": "Aratau Whakaora Haumaru",
   "support_safe_recovery_desc": "Tatari i ngā papaki kōwhiri ka whakahoki i ngā taunoa haumaru ā te huakitanga e whai ake",
   "support_troubleshooting": "Aratohu Whakatau Raruraru",
-  "support_troubleshooting_desc": "Rārangi arowhai mō te tīmata, tāuta tārua, kaupapa, me ngā arowhai kore root"
+  "support_troubleshooting_desc": "Rārangi arowhai mō te tīmata, tāuta tārua, kaupapa, me ngā arowhai kore root",
+  "lang_quick_switch": "Whakawhiti Tere",
+  "lang_browse_all": "Tirotiro Reo Katoa (%1$d reo • %2$d rerekē)",
+  "lang_collapse_all": "Huna Nga Reo Katoa",
+  "lang_recommended": "E taunaki ana"
 }

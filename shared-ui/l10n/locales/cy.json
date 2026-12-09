@@ -190,5 +190,9 @@
   "support_safe_recovery": "Modd adfer diogel",
   "support_safe_recovery_desc": "Oedi clytiau dewisol ac adfer rhagosodiadau diogel y tro nesaf y bydd yn agor",
   "support_troubleshooting": "Canllaw datrys problemau",
-  "support_troubleshooting_desc": "Rhestr wirio ar gyfer cychwyn, gosod clôn, themâu a gwiriadau heb root"
+  "support_troubleshooting_desc": "Rhestr wirio ar gyfer cychwyn, gosod clôn, themâu a gwiriadau heb root",
+  "lang_quick_switch": "Switsh Cyflym",
+  "lang_browse_all": "Pori Pob Iaith (ieithoedd %1$d • Amrywiadau %2$d)",
+  "lang_collapse_all": "Cuddio Pob Iaith",
+  "lang_recommended": "Argymhellir"
 }

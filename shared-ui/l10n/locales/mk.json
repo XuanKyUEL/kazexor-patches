@@ -190,5 +190,9 @@
   "support_safe_recovery": "Безбеден режим на опоравување",
   "support_safe_recovery_desc": "Паузирај опционални закрпи и врати безбедни поставки при следното отворање",
   "support_troubleshooting": "Водич за решавање проблеми",
-  "support_troubleshooting_desc": "Листа за проверка за стартување, инсталација на клон, теми и проверки без root"
+  "support_troubleshooting_desc": "Листа за проверка за стартување, инсталација на клон, теми и проверки без root",
+  "lang_quick_switch": "Брз прекинувач",
+  "lang_browse_all": "Прелистајте ги сите јазици (јазици %1$d • варијанти на %2$d)",
+  "lang_collapse_all": "Сокриј ги сите јазици",
+  "lang_recommended": "Препорачано"
 }

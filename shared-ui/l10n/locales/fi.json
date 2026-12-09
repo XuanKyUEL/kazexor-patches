@@ -190,5 +190,9 @@
   "support_safe_recovery": "Turvallinen palautustila",
   "support_safe_recovery_desc": "Keskeytä valinnaiset paikat ja palauta turvalliset oletukset",
   "support_troubleshooting": "Vianmääritysopas",
-  "support_troubleshooting_desc": "Tarkistuslista käynnistykselle, kloonille, teemoille ja ilman roottia"
+  "support_troubleshooting_desc": "Tarkistuslista käynnistykselle, kloonille, teemoille ja ilman roottia",
+  "lang_quick_switch": "Pikakytkin",
+  "lang_browse_all": "Selaa kaikkia kieliä (%1$d-kielet • %2$d-versiot)",
+  "lang_collapse_all": "Piilota kaikki kielet",
+  "lang_recommended": "Suositeltava"
 }

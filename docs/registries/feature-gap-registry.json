@@ -1,21 +1,20 @@
 {
-  "generated_at": "2026-12-09T03:46:59Z",
-  "source_file": "docs/FEATURE_GAP_MATRIX.json",
   "schema_version": "1.0.0",
-  "wave": "Wave V Ultimate Portfolio Integration",
+  "wave": "Wave W — Gmail X0R, Issue #32/#27/#20/#33 Resolution & 200+ Distinct Languages",
+  "generated_at": "2026-12-09T10:19:08Z",
   "repositories_probed": 332,
   "active_external_providers": 263,
-  "portfolio_apps_count": 48,
+  "portfolio_apps_count": 49,
   "total_live_kazexor_patches": 2306,
-  "total_unique_external_candidates": 2869,
+  "total_unique_external_candidates": 2883,
   "global_status_counts": {
-    "ALREADY_IMPLEMENTED": 948,
-    "EXCLUDED": 171,
+    "ALREADY_IMPLEMENTED": 958,
+    "EXCLUDED": 172,
     "DUPLICATE": 121,
-    "INCOMPATIBLE": 561,
-    "VERIFIED": 557,
+    "INCOMPATIBLE": 449,
+    "VERIFIED": 659,
     "LICENSE_RESTRICTED": 248,
-    "INTEGRATED": 263
+    "INTEGRATED": 276
   },
   "owner_removed_apps": [
     {
@@ -30562,7 +30561,7 @@
     "com.lemon.lvoverseas": {
       "app_name": "CapCut",
       "package_name": "com.lemon.lvoverseas",
-      "our_patch_count": 79,
+      "our_patch_count": 90,
       "external_providers_count": 2,
       "external_providers": [
         {
@@ -56544,19 +56543,323 @@
         "EXCLUDED": 1,
         "VERIFIED": 1
       }
+    },
+    "com.google.android.gm": {
+      "app_name": "Gmail",
+      "package_name": "com.google.android.gm",
+      "our_patch_count": 20,
+      "live_patch_count": 20,
+      "external_providers_count": 2,
+      "external_providers": [
+        {
+          "repo": "bearinmindcat/morphe-patches",
+          "url": "https://github.com/bearinmindcat/morphe-patches",
+          "head_sha": "304897985853",
+          "head_date": "2026-11-30T00:00:00Z",
+          "license": "GPL-3.0",
+          "stars": 439,
+          "patch_count": 13,
+          "source_files_count": 27
+        },
+        {
+          "repo": "Mlkem/Morphe",
+          "url": "https://github.com/Mlkem/Morphe",
+          "head_sha": "dev-2026-10-26",
+          "head_date": "2026-11-16T00:00:00Z",
+          "license": "GPL-3.0",
+          "stars": 4,
+          "patch_count": 1,
+          "source_files_count": 4
+        }
+      ],
+      "unique_external_candidates": 14,
+      "status_counts": {
+        "INTEGRATED": 13,
+        "EXCLUDED": 1
+      },
+      "status_breakdown": {
+        "INTEGRATED": 13,
+        "EXCLUDED": 1
+      },
+      "candidates": [
+        {
+          "external_patch_name": "Hide ads",
+          "status": "INTEGRATED",
+          "primary_provider": "bearinmindcat/morphe-patches",
+          "primary_provider_url": "https://github.com/bearinmindcat/morphe-patches",
+          "primary_commit_sha": "304897985853",
+          "license": "GPL-3.0",
+          "all_providers": [
+            "bearinmindcat/morphe-patches"
+          ],
+          "target_versions": [
+            "2026.11.09.1019722178.Release",
+            "2026.11.02.1012472355.Release"
+          ],
+          "kazexor_patch_names": [
+            "Hide ads"
+          ],
+          "rationale": "Integrated with live-toggleable Aurora Hub switch (AdItemsCoordinatorImpl -> GmailDone.noAds)."
+        },
+        {
+          "external_patch_name": "Hide AI",
+          "status": "INTEGRATED",
+          "primary_provider": "bearinmindcat/morphe-patches",
+          "primary_provider_url": "https://github.com/bearinmindcat/morphe-patches",
+          "primary_commit_sha": "304897985853",
+          "license": "GPL-3.0",
+          "all_providers": [
+            "bearinmindcat/morphe-patches"
+          ],
+          "target_versions": [
+            "2026.11.09.1019722178.Release",
+            "2026.11.02.1012472355.Release"
+          ],
+          "kazexor_patch_names": [
+            "Hide AI"
+          ],
+          "rationale": "Integrated across all 5 Gemini/Sidekick/Help-me-write/Search/Toolbar/Meet sites with live toggle."
+        },
+        {
+          "external_patch_name": "Hide upsells",
+          "status": "INTEGRATED",
+          "primary_provider": "bearinmindcat/morphe-patches",
+          "primary_provider_url": "https://github.com/bearinmindcat/morphe-patches",
+          "primary_commit_sha": "304897985853",
+          "license": "GPL-3.0",
+          "all_providers": [
+            "bearinmindcat/morphe-patches"
+          ],
+          "target_versions": [
+            "2026.11.09.1019722178.Release",
+            "2026.11.02.1012472355.Release"
+          ],
+          "kazexor_patch_names": [
+            "Hide upsells"
+          ],
+          "rationale": "Integrated across dismissible storage banners, Google One card, Gemini AI Pro & Workspace offers."
+        },
+        {
+          "external_patch_name": "Block remote images",
+          "status": "INTEGRATED",
+          "primary_provider": "bearinmindcat/morphe-patches",
+          "primary_provider_url": "https://github.com/bearinmindcat/morphe-patches",
+          "primary_commit_sha": "304897985853",
+          "license": "GPL-3.0",
+          "all_providers": [
+            "bearinmindcat/morphe-patches"
+          ],
+          "target_versions": [
+            "2026.11.09.1019722178.Release",
+            "2026.11.02.1012472355.Release"
+          ],
+          "kazexor_patch_names": [
+            "Block remote images"
+          ],
+          "rationale": "Integrated with live-toggleable straight-line Settings constructor hook + D8 p0 clobber guard."
+        },
+        {
+          "external_patch_name": "Strip link trackers",
+          "status": "INTEGRATED",
+          "primary_provider": "bearinmindcat/morphe-patches",
+          "primary_provider_url": "https://github.com/bearinmindcat/morphe-patches",
+          "primary_commit_sha": "304897985853",
+          "license": "GPL-3.0",
+          "all_providers": [
+            "bearinmindcat/morphe-patches"
+          ],
+          "target_versions": [
+            "2026.11.09.1019722178.Release",
+            "2026.11.02.1012472355.Release"
+          ],
+          "kazexor_patch_names": [
+            "Strip link trackers"
+          ],
+          "rationale": "Integrated with expanded tracker parameter list while preserving Google phishing warnings."
+        },
+        {
+          "external_patch_name": "Remove telemetry",
+          "status": "INTEGRATED",
+          "primary_provider": "bearinmindcat/morphe-patches",
+          "primary_provider_url": "https://github.com/bearinmindcat/morphe-patches",
+          "primary_commit_sha": "304897985853",
+          "license": "GPL-3.0",
+          "all_providers": [
+            "bearinmindcat/morphe-patches"
+          ],
+          "target_versions": [
+            "2026.11.09.1019722178.Release",
+            "2026.11.02.1012472355.Release"
+          ],
+          "kazexor_patch_names": [
+            "Remove telemetry"
+          ],
+          "rationale": "Integrated Clearcut/Primes/Cronet/AD_ID removal + RFC 2606 .invalid hosts + live link-click/GrowthKit toggles."
+        },
+        {
+          "external_patch_name": "Turn off Smart Compose",
+          "status": "INTEGRATED",
+          "primary_provider": "bearinmindcat/morphe-patches",
+          "primary_provider_url": "https://github.com/bearinmindcat/morphe-patches",
+          "primary_commit_sha": "304897985853",
+          "license": "GPL-3.0",
+          "all_providers": [
+            "bearinmindcat/morphe-patches"
+          ],
+          "target_versions": [
+            "2026.11.09.1019722178.Release",
+            "2026.11.02.1012472355.Release"
+          ],
+          "kazexor_patch_names": [
+            "Turn off Smart Compose"
+          ],
+          "rationale": "Integrated with live-toggleable sc_enabled & sr-enabled SharedPreferences getter hooks."
+        },
+        {
+          "external_patch_name": "Black theme",
+          "status": "INTEGRATED",
+          "primary_provider": "bearinmindcat/morphe-patches",
+          "primary_provider_url": "https://github.com/bearinmindcat/morphe-patches",
+          "primary_commit_sha": "304897985853",
+          "license": "GPL-3.0",
+          "all_providers": [
+            "bearinmindcat/morphe-patches"
+          ],
+          "target_versions": [
+            "2026.11.09.1019722178.Release",
+            "2026.11.02.1012472355.Release"
+          ],
+          "kazexor_patch_names": [
+            "Black theme"
+          ],
+          "rationale": "Integrated pure #000000 Material 3 colors.xml + conv.css/compose.css AMOLED dark mode."
+        },
+        {
+          "external_patch_name": "Extra compact list",
+          "status": "INTEGRATED",
+          "primary_provider": "bearinmindcat/morphe-patches",
+          "primary_provider_url": "https://github.com/bearinmindcat/morphe-patches",
+          "primary_commit_sha": "304897985853",
+          "license": "GPL-3.0",
+          "all_providers": [
+            "bearinmindcat/morphe-patches"
+          ],
+          "target_versions": [
+            "2026.11.09.1019722178.Release",
+            "2026.11.02.1012472355.Release"
+          ],
+          "kazexor_patch_names": [
+            "Extra compact list"
+          ],
+          "rationale": "Integrated compact conversation density layouts + optional live-toggleable rounded-square sender avatars."
+        },
+        {
+          "external_patch_name": "Mark as read in notifications",
+          "status": "INTEGRATED",
+          "primary_provider": "bearinmindcat/morphe-patches",
+          "primary_provider_url": "https://github.com/bearinmindcat/morphe-patches",
+          "primary_commit_sha": "304897985853",
+          "license": "GPL-3.0",
+          "all_providers": [
+            "bearinmindcat/morphe-patches"
+          ],
+          "target_versions": [
+            "2026.11.09.1019722178.Release",
+            "2026.11.02.1012472355.Release"
+          ],
+          "kazexor_patch_names": [
+            "Mark as read in notifications"
+          ],
+          "rationale": "Integrated native Exchange/IMAP/POP3 Mark-as-Read notification action with D8 register clobber guard."
+        },
+        {
+          "external_patch_name": "Change app name",
+          "status": "INTEGRATED",
+          "primary_provider": "bearinmindcat/morphe-patches",
+          "primary_provider_url": "https://github.com/bearinmindcat/morphe-patches",
+          "primary_commit_sha": "304897985853",
+          "license": "GPL-3.0",
+          "all_providers": [
+            "bearinmindcat/morphe-patches"
+          ],
+          "target_versions": [
+            "2026.11.09.1019722178.Release",
+            "2026.11.02.1012472355.Release"
+          ],
+          "kazexor_patch_names": [
+            "Change app name"
+          ],
+          "rationale": "Integrated custom launcher & app-switcher name patch."
+        },
+        {
+          "external_patch_name": "Add microG-RE support",
+          "status": "INTEGRATED",
+          "primary_provider": "bearinmindcat/morphe-patches",
+          "primary_provider_url": "https://github.com/bearinmindcat/morphe-patches",
+          "primary_commit_sha": "304897985853",
+          "license": "GPL-3.0",
+          "all_providers": [
+            "bearinmindcat/morphe-patches"
+          ],
+          "target_versions": [
+            "2026.11.09.1019722178.Release",
+            "2026.11.02.1012472355.Release"
+          ],
+          "kazexor_patch_names": [
+            "Add microG-RE support"
+          ],
+          "rationale": "Integrated side-by-side MicroG-RE routing, dynamic authority/permission support, FCM/GNP push & background sync."
+        },
+        {
+          "external_patch_name": "Skip Play Protect screen",
+          "status": "EXCLUDED",
+          "primary_provider": "bearinmindcat/morphe-patches",
+          "primary_provider_url": "https://github.com/bearinmindcat/morphe-patches",
+          "primary_commit_sha": "304897985853",
+          "license": "GPL-3.0",
+          "all_providers": [
+            "bearinmindcat/morphe-patches"
+          ],
+          "target_versions": [
+            "2026.11.09.1019722178.Release",
+            "2026.11.02.1012472355.Release"
+          ],
+          "kazexor_patch_names": [],
+          "rationale": "Excluded by security policy: Play Protect / device certification checks are strictly preserved."
+        },
+        {
+          "external_patch_name": "Account switcher visibility",
+          "status": "INTEGRATED",
+          "primary_provider": "Mlkem/Morphe",
+          "primary_provider_url": "https://github.com/Mlkem/Morphe",
+          "primary_commit_sha": "dev-2026-10-26",
+          "license": "GPL-3.0",
+          "all_providers": [
+            "Mlkem/Morphe"
+          ],
+          "target_versions": [
+            "2026.11.09.1019722178.Release",
+            "2026.11.02.1012472355.Release"
+          ],
+          "kazexor_patch_names": [
+            "Account switcher visibility"
+          ],
+          "rationale": "Rebuilt cleanly with 100% structural OneGoogle AccountMenuManager discovery (zero hardcoded R8 names)."
+        }
+      ]
     }
   },
   "total_live_patches": 1832,
-  "portfolio_packages_count": 50,
+  "portfolio_packages_count": 51,
   "source_commit": "8bfb3e7d",
   "status_breakdown": {
     "ALREADY_IMPLEMENTED": 958,
+    "EXCLUDED": 172,
     "DUPLICATE": 121,
-    "EXCLUDED": 171,
     "INCOMPATIBLE": 449,
-    "INTEGRATED": 263,
+    "VERIFIED": 659,
     "LICENSE_RESTRICTED": 248,
-    "VERIFIED": 659
+    "INTEGRATED": 276
   },
   "wave_v_reclaimed_from_incompatible": 132
 }

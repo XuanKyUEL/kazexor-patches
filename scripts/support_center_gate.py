@@ -37,6 +37,7 @@ REQUIRED_APPS: Dict[str, Tuple[str, ...]] = {
     "facebook": ("extensions/facebook/src/main/java/app/zaxor/extension/facebook/FacebookSettingsDialog.java",),
     "facebooklite": ("extensions/facebooklite/src/main/java/app/zaxor/extension/facebooklite/FacebookLiteSettingsActivity.java",),
     "gboard": ("extensions/gboard/src/main/java/app/zaxor/extension/gboard/GboardSettingsDialog.java",),
+    "gmail": ("extensions/gmail/src/main/java/app/zaxor/extension/gmail/GmailSettingsDialog.java",),
     "inshot": ("extensions/inshot/src/main/java/app/zaxor/extension/inshot/InShotSettingsDialog.java",),
     "instagram": ("extensions/instagram/src/main/java/app/zaxor/extension/instagram/InstagramSettingsDialog.java",),
     "kinemaster": ("extensions/kinemaster/src/main/java/app/zaxor/extension/kinemaster/KineMasterSettingsDialog.java",),
@@ -211,7 +212,7 @@ def main() -> int:
         if not has_support:
             errors.append(f"[{app}] Missing Global In-App Support Center wiring")
         if not has_picker:
-            errors.append(f"[{app}] Missing Global 96-Language Picker wiring")
+            errors.append(f"[{app}] Missing Global 200+-Language Picker wiring")
         if not has_rtl:
             errors.append(f"[{app}] Missing AuroraI18n.applyLayoutDirection RTL wiring")
 
@@ -231,7 +232,7 @@ def main() -> int:
     else:
         print(
             f"[support_center_gate] {status} — {len(app_coverage)}/{len(REQUIRED_APPS)} apps verified "
-            f"(Support Center + 96-Language Picker + RTL + Redaction + Truthful Telegram); "
+            f"(Support Center + 200+-Language Picker + RTL + Redaction + Truthful Telegram); "
             f"errors={len(errors)}, warnings={len(warnings)}"
         )
         for w in warnings:

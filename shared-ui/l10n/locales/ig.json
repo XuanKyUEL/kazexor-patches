@@ -190,5 +190,9 @@
   "support_safe_recovery": "Ọnọdụ Mweghachi Nchekwa",
   "support_safe_recovery_desc": "Kwụsịtụ ndozi nhọrọ ma weghachi ntọala nchekwa na mmeghe ọzọ",
   "support_troubleshooting": "Ntuziaka Ndozi Nsogbu",
-  "support_troubleshooting_desc": "Ndekọ nlele maka mmalite, ntinye oyiri, isiokwu na nlele na-enweghị root"
+  "support_troubleshooting_desc": "Ndekọ nlele maka mmalite, ntinye oyiri, isiokwu na nlele na-enweghị root",
+  "lang_quick_switch": "Gbanwee ngwa ngwa",
+  "lang_browse_all": "Chọgharịa asụsụ niile (asụsụ %1$d • ụdị %2$d)",
+  "lang_collapse_all": "Zoo Asụsụ niile",
+  "lang_recommended": "Akwadoro"
 }
