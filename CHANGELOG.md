@@ -1,3 +1,9 @@
+## [1.99.0-dev.1](https://github.com/k4z3x0r/kazexor-patches/compare/v1.98.0...v1.99.0-dev.1) (2026-12-10)
+
+### ✨ New Features
+
+* **portfolio,zalo:** fix ChatAvatarCometPatch register crash, unify LocketPolicyKernel/AuroraReflectCache, and eliminate all 121 patch-name collisions ([24ebad4](https://github.com/k4z3x0r/kazexor-patches/commit/24ebad41cdbe6e484310b71b06a233eddc440bbe))
+
 ## [1.98.0](https://github.com/k4z3x0r/kazexor-patches/compare/v1.97.0...v1.98.0) (2026-12-10)
 
 ### ✨ New Features
