@@ -119,10 +119,12 @@ public final class LiquidGlassNav {
         view.setBackdropBaseColor(dark ? 0xFF202124 : Color.WHITE);
         if (TAG_SEARCH_GLASS.equals(view.getTag())) {
             view.setBackdropBaseColor(Color.TRANSPARENT);
-            GradientDrawable rim = new GradientDrawable();
+            GradientDrawable rim = new GradientDrawable(
+                GradientDrawable.Orientation.TOP_BOTTOM,
+                dark ? new int[] { 0x1EFFFFFF, 0x06FFFFFF, 0x0EFFFFFF }
+                     : new int[] { 0x38FFFFFF, 0x08FFFFFF, 0x16FFFFFF });
             rim.setCornerRadius((dp(view, 36) + 4) / 2f);
-            rim.setColor(Color.TRANSPARENT);
-            rim.setStroke(Math.max(1, dp(view, 1)), dark ? 0x55FFFFFF : 0x4D25374D);
+            rim.setStroke(Math.max(1, dp(view, 1)), dark ? 0x62FFFFFF : 0x5225374D);
             view.setForeground(rim);
         }
     }
@@ -231,14 +233,16 @@ public final class LiquidGlassNav {
         /** Shader dispersion at 100%. */
         public static final float FULL_DISPERSION = 0.5f;
 
-        /** Look presets: Clear, Balanced, Frosted; {blur, refract, tintLight, tintDark, dispersion}. */
+        /** Look presets: Clear, Balanced, Frosted, iOS 27.3 RC; {blur, refract, tintLight, tintDark, dispersion}. */
         public static final int PRESET_CLEAR = 0;
         public static final int PRESET_BALANCED = 1;
         public static final int PRESET_FROSTED = 2;
+        public static final int PRESET_IOS27_RC = 3;
         private static final int[][] PRESETS = {
             { 0, 18, 24, 18, 60 },
             { 2, 14, 38, 28, 44 },
             { 6, 6, 65, 55, 15 },
+            { DEFAULT_BLUR_DP, DEFAULT_REFRACT_DP, DEFAULT_TINT_LIGHT, DEFAULT_TINT_DARK, DEFAULT_DISPERSION },
         };
 
         public int blurDp = DEFAULT_BLUR_DP;
@@ -303,7 +307,7 @@ public final class LiquidGlassNav {
             dispersion = values[4];
         }
 
-        /** The preset whose look values all match, or -1 (custom / default iOS 26 glass). */
+        /** The preset whose look values all match, or -1 (custom). */
         public int preset() {
             for (int index = 0; index < PRESETS.length; index++) {
                 int[] values = PRESETS[index];
@@ -657,10 +661,12 @@ public final class LiquidGlassNav {
                 originalForeground = button != null ? button.getForeground() : null;
                 if (button != null) {
                     boolean dark = ZaloUi.isDarkMode(button.getContext(), button);
-                    GradientDrawable ring = new GradientDrawable();
+                    GradientDrawable ring = new GradientDrawable(
+                        GradientDrawable.Orientation.TOP_BOTTOM,
+                        dark ? new int[] { 0x22FFFFFF, 0x04FFFFFF, 0x10FFFFFF }
+                             : new int[] { 0x3CFFFFFF, 0x06FFFFFF, 0x18FFFFFF });
                     ring.setShape(GradientDrawable.OVAL);
-                    ring.setColor(Color.TRANSPARENT);
-                    ring.setStroke(Math.max(1, dp(button, 1)), dark ? 0x88FFFFFF : 0x66354C66);
+                    ring.setStroke(Math.max(1, dp(button, 1)), dark ? 0x94FFFFFF : 0x70354C66);
                     LayerDrawable layer = new LayerDrawable(new Drawable[] { ring });
                     layer.setLayerSize(0, diameter, diameter);
                     layer.setLayerGravity(0, Gravity.CENTER);

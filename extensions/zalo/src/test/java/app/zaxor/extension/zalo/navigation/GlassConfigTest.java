@@ -10,7 +10,7 @@ import app.zaxor.extension.zalo.navigation.liquidglass.LiquidGlassView;
 
 public class GlassConfigTest {
     @Test
-    public void defaultsReproduceTheTunedIos26Look() {
+    public void defaultsReproduceTheTunedIos27RcLook() {
         GlassConfig config = GlassConfig.defaults();
         assertEquals(8, config.blurDp);
         assertEquals(24, config.refractDp);
@@ -21,7 +21,9 @@ public class GlassConfigTest {
         assertEquals(0x60, config.tintAlpha(false));
         assertEquals(0.5f, config.dispersionValue(), 1e-6f);
         assertTrue(config.drop && config.drag && config.press);
-        assertEquals(-1, config.preset());
+        assertEquals(GlassConfig.PRESET_IOS27_RC, config.preset());
+        assertEquals("iOS 27.3 RC", LiquidGlassDialog.styleName(config, true));
+        assertEquals("iOS 27.3 RC", LiquidGlassDialog.styleName(config, false));
     }
 
     @Test

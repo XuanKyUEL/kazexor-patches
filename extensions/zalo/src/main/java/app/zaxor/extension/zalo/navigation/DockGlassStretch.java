@@ -11,11 +11,11 @@ import android.view.MotionEvent;
 import android.view.View;
 import android.view.ViewGroup;
 import android.view.animation.DecelerateInterpolator;
-import android.view.animation.OvershootInterpolator;
 import android.widget.FrameLayout;
 
 import java.util.WeakHashMap;
 
+import app.zaxor.aurora.AuroraMotion;
 import app.zaxor.extension.zalo.navigation.liquidglass.LiquidGlassView;
 import app.zaxor.extension.zalo.settings.ZaxorPrefs;
 import app.zaxor.extension.zalo.ui.ZaloUi;
@@ -98,11 +98,13 @@ final class DockGlassStretch {
 
     private static void applySheetDrawable(View view, Context context) {
         boolean dark = ZaloUi.isDarkMode(context, view);
-        GradientDrawable capsule = new GradientDrawable();
+        GradientDrawable capsule = new GradientDrawable(
+            GradientDrawable.Orientation.TOP_BOTTOM,
+            dark ? new int[] { 0x6E2C3E58, 0x521E2A3C }
+                 : new int[] { 0x8CFFFFFF, 0x66EEF4FF });
         capsule.setShape(GradientDrawable.RECTANGLE);
         capsule.setCornerRadius(ZaloUi.px(context, 999));
-        capsule.setColor(dark ? 0x62243146 : 0x7AFFFFFF);
-        capsule.setStroke(Math.max(1, ZaloUi.px(context, 1)), dark ? 0x52FFFFFF : 0x2E000000);
+        capsule.setStroke(Math.max(1, ZaloUi.px(context, 1)), dark ? 0x66FFFFFF : 0x36000000);
         view.setBackground(capsule);
     }
 
@@ -141,7 +143,7 @@ final class DockGlassStretch {
             .scaleY(1f)
             .alpha(0f)
             .setDuration(BOUNCE_MS)
-            .setInterpolator(new OvershootInterpolator(2.4f))
+            .setInterpolator(AuroraMotion.SPRING_EXPRESSIVE)
             .setListener(new AnimatorListenerAdapter() {
                 @Override
                 public void onAnimationEnd(Animator animation) {

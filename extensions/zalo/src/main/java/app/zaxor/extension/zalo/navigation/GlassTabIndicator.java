@@ -14,6 +14,7 @@ import android.os.SystemClock;
 import android.text.TextUtils;
 import android.util.TypedValue;
 import android.view.Gravity;
+import android.view.HapticFeedbackConstants;
 import android.view.MotionEvent;
 import android.view.View;
 import android.view.ViewConfiguration;
@@ -87,6 +88,7 @@ final class GlassTabIndicator implements ViewTreeObserver.OnPreDrawListener, Vie
     private float downX;
     private float fingerX;
     private int downTab = -1;
+    private int lastDragTab = -1;
     private int releaseTab = -1;
     private long releaseStarted;
 
@@ -359,9 +361,14 @@ final class GlassTabIndicator implements ViewTreeObserver.OnPreDrawListener, Vie
         if (activeId == 0) return;
         for (int i = 0; i < row.getChildCount(); i++) {
             View icon = row.getChildAt(i).findViewById(activeId);
-            if (icon != null && icon.getScaleX() != 1.25f) {
-                icon.setScaleX(1.25f);
-                icon.setScaleY(1.25f);
+            if (icon == null) continue;
+            float cur = icon.getScaleX();
+            if (Math.abs(cur - 1.25f) > 0.005f) {
+                float next = cur < 1.01f ? 1.12f : (cur + (1.25f - cur) * 0.36f);
+                if (Math.abs(next - 1.25f) < 0.008f) next = 1.25f;
+                icon.setScaleX(next);
+                icon.setScaleY(next);
+                if (next < 1.25f) pill.postInvalidateOnAnimation();
             }
         }
     }
@@ -440,6 +447,7 @@ final class GlassTabIndicator implements ViewTreeObserver.OnPreDrawListener, Vie
             unreadBadgeFill = new GradientDrawable();
             unreadBadgeFill.setColor(UNREAD_COLOR);
             unreadBadgeFill.setShape(GradientDrawable.OVAL);
+            unreadBadgeFill.setStroke(Math.max(1, Math.round(LiquidGlassNav.dpf(pill, 0.75f))), 0x66FFFFFF);
             badge.setBackground(unreadBadgeFill);
             badge.setPadding(pl, pt, pr, pb);
         }
@@ -574,6 +582,7 @@ final class GlassTabIndicator implements ViewTreeObserver.OnPreDrawListener, Vie
                 downX = event.getX();
                 fingerX = downX;
                 downTab = tabAt(row, downX);
+                lastDragTab = downTab;
                 liftTarget = pressLift ? 0.45f : 0f;
                 break;
             case MotionEvent.ACTION_MOVE:
@@ -581,6 +590,13 @@ final class GlassTabIndicator implements ViewTreeObserver.OnPreDrawListener, Vie
                 fingerX = event.getX();
                 if (!dragging && dragEnabled && Math.abs(fingerX - downX) > touchSlop) dragging = true;
                 if (dragging) {
+                    int hovered = tabAt(row, fingerX);
+                    if (hovered != lastDragTab && hovered >= 0) {
+                        lastDragTab = hovered;
+                        if (pressLift) {
+                            try { pill.performHapticFeedback(HapticFeedbackConstants.CLOCK_TICK); } catch (Throwable ignored) { }
+                        }
+                    }
                     liftTarget = 1f;
                     captured = true;
                 }
@@ -591,6 +607,9 @@ final class GlassTabIndicator implements ViewTreeObserver.OnPreDrawListener, Vie
                     if (target >= 0 && row.getChildAt(target).performClick()) {
                         releaseTab = target;
                         releaseStarted = SystemClock.uptimeMillis();
+                        if (pressLift) {
+                            try { pill.performHapticFeedback(HapticFeedbackConstants.CLOCK_TICK); } catch (Throwable ignored) { }
+                        }
                     }
                 } else if (touching) {
                     int target = tabAt(row, event.getX());
@@ -598,6 +617,9 @@ final class GlassTabIndicator implements ViewTreeObserver.OnPreDrawListener, Vie
                         if (row.getChildAt(downTab).performClick()) {
                             releaseTab = downTab;
                             releaseStarted = SystemClock.uptimeMillis();
+                            if (pressLift) {
+                                try { pill.performHapticFeedback(HapticFeedbackConstants.CLOCK_TICK); } catch (Throwable ignored) { }
+                            }
                         }
                         captured = true;
                     }
@@ -643,6 +665,7 @@ final class GlassTabIndicator implements ViewTreeObserver.OnPreDrawListener, Vie
         touching = false;
         dragging = false;
         downTab = -1;
+        lastDragTab = -1;
         liftTarget = 0f;
     }
 

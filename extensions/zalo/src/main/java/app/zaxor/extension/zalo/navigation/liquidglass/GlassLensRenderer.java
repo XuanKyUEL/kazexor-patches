@@ -355,7 +355,7 @@ final class GlassLensRenderer {
         sh.setFloatUniform("touchAmp", p.touchAmp);
 
         RenderEffect lens = RenderEffect.createRuntimeShaderEffect(sh, "content");
-        if (p.blurRadius > 0.01f) {
+        if (p.blurRadius > 0.01f && app.zaxor.aurora.AuroraGraphics.isGpuBlurOperational()) {
             return RenderEffect.createChainEffect(lens,
                 RenderEffect.createBlurEffect(p.blurRadius, p.blurRadius, Shader.TileMode.CLAMP));
         }

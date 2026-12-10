@@ -27,6 +27,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 
+import app.zaxor.aurora.AuroraMotion;
 import app.zaxor.extension.zalo.buglog.Patch;
 import app.zaxor.extension.zalo.buglog.ZaxorLog;
 import app.zaxor.extension.zalo.settings.ZaxorPrefs;
@@ -138,11 +139,13 @@ public final class ChatBubbleGlass {
             row.invalidate();
             if (firstApply && (Build.VERSION.SDK_INT < 26 || ValueAnimator.areAnimatorsEnabled())) {
                 row.animate().cancel();
-                row.setAlpha(0.76f);
+                row.setAlpha(0.80f);
+                row.setScaleY(0.96f);
                 row.animate()
                     .alpha(1f)
-                    .setDuration(150L)
-                    .setInterpolator(new DecelerateInterpolator(1.8f))
+                    .scaleY(1f)
+                    .setDuration(170L)
+                    .setInterpolator(AuroraMotion.SPRING_GENTLE)
                     .start();
             }
         }
@@ -290,8 +293,10 @@ public final class ChatBubbleGlass {
         private final float strokePx;
         private final Paint fillPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
         private final Paint sheenPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
+        private final Paint topCausticPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
         private final Paint rimPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
         private final RectF rect = new RectF();
+        private final RectF innerRect = new RectF();
         private int lastW = -1;
         private int lastH = -1;
 
@@ -299,10 +304,12 @@ public final class ChatBubbleGlass {
             this.original = original;
             this.outgoing = outgoing;
             this.darkMode = darkMode;
-            this.radiusPx = 18f * density;
+            this.radiusPx = 20f * density;
             this.strokePx = Math.max(1f, 1.1f * density);
             rimPaint.setStyle(Paint.Style.STROKE);
             rimPaint.setStrokeWidth(strokePx);
+            topCausticPaint.setStyle(Paint.Style.STROKE);
+            topCausticPaint.setStrokeWidth(Math.max(1f, 0.9f * density));
             applyPalette();
         }
 
@@ -331,15 +338,28 @@ public final class ChatBubbleGlass {
             if (b.width() != lastW || b.height() != lastH) {
                 lastW = b.width();
                 lastH = b.height();
+                int baseFill = resolveBubbleFillColor(outgoing, darkMode);
+                int topAlpha = Math.min(0xFF, Color.alpha(baseFill) + (darkMode ? 18 : 22));
+                int topFill = (topAlpha << 24) | (baseFill & 0x00FFFFFF);
+                fillPaint.setShader(new LinearGradient(
+                    rect.left, rect.top, rect.left, rect.bottom,
+                    topFill, baseFill, Shader.TileMode.CLAMP));
                 int[] sheen = darkMode
-                    ? new int[] { 0x28FFFFFF, 0x05FFFFFF, 0x14FFFFFF }
-                    : new int[] { 0x4EFFFFFF, 0x08FFFFFF, 0x24FFFFFF };
+                    ? new int[] { 0x34FFFFFF, 0x06FFFFFF, 0x18FFFFFF }
+                    : new int[] { 0x5CFFFFFF, 0x0AFFFFFF, 0x2AFFFFFF };
                 sheenPaint.setShader(new LinearGradient(
                     rect.left, rect.top, rect.right, rect.bottom,
-                    sheen, new float[] { 0f, 0.52f, 1f }, Shader.TileMode.CLAMP));
+                    sheen, new float[] { 0f, 0.48f, 1f }, Shader.TileMode.CLAMP));
+                topCausticPaint.setShader(new LinearGradient(
+                    rect.left, rect.top, rect.left, rect.top + Math.max(12f, rect.height() * 0.45f),
+                    darkMode ? 0x50FFFFFF : 0x98FFFFFF, 0x00FFFFFF, Shader.TileMode.CLAMP));
             }
             canvas.drawRoundRect(rect, r, r, fillPaint);
             canvas.drawRoundRect(rect, r, r, sheenPaint);
+            innerRect.set(rect.left + strokePx, rect.top + strokePx, rect.right - strokePx, rect.bottom - strokePx);
+            if (innerRect.width() > 2f && innerRect.height() > 2f) {
+                canvas.drawRoundRect(innerRect, Math.max(0f, r - strokePx), Math.max(0f, r - strokePx), topCausticPaint);
+            }
             canvas.drawRoundRect(rect, r, r, rimPaint);
         }
 

@@ -9,6 +9,7 @@ import android.os.Handler;
 import android.os.Looper;
 import android.util.TypedValue;
 import android.view.Gravity;
+import android.view.HapticFeedbackConstants;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.FrameLayout;
@@ -29,6 +30,7 @@ import java.util.Locale;
 import java.util.Map;
 import java.util.WeakHashMap;
 
+import app.zaxor.aurora.AuroraMotion;
 import app.zaxor.extension.zalo.buglog.Patch;
 import app.zaxor.extension.zalo.buglog.ZaxorLog;
 import app.zaxor.extension.zalo.navigation.ChatScreenGlass;
@@ -525,6 +527,7 @@ public final class InboxFilter {
             glassBackdrop.setClickable(false);
             glassBackdrop.setFocusable(false);
             glassBackdrop.setPressEffect(false);
+            glassBackdrop.setSampleNearestSourceEdge(true);
             glassBackdrop.setBackdropSource(listView);
             glassBackdrop.setBackdropBaseColor(LiquidGlassNav.resolveBackdropBaseColor(listView, context));
             glassBackdrop.setDynamicBackground(true);
@@ -657,8 +660,11 @@ public final class InboxFilter {
                 String label = formatChipLabel(mode.label(vietnamese), counts.unreadFor(mode), showCounts);
                 boolean active = selectedTag == null && mode == selectedMode;
                 TextView chip = createChipView(context, label, active, accent, onAccent,
-                    inactiveBg, inactiveBorder, inactiveText, radius, stroke, dark);
-                chip.setOnClickListener(v -> setActiveMode(mode));
+                    inactiveBg, inactiveBorder, inactiveText, radius, stroke, dark, glassOn);
+                chip.setOnClickListener(v -> {
+                    try { v.performHapticFeedback(HapticFeedbackConstants.CLOCK_TICK); } catch (Throwable ignored) { }
+                    setActiveMode(mode);
+                });
                 LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(
                     ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
                 if (i > 0) lp.setMarginStart(gap);
@@ -687,8 +693,11 @@ public final class InboxFilter {
                         ? ((tag.color & 0x00FFFFFF) | (dark ? 0x26000000 : 0x1A000000))
                         : ((tag.color & 0x00FFFFFF) | (dark ? 0x22000000 : 0x16000000));
                     TextView chip = createChipView(context, label, active, tag.color, tagTextOnActive,
-                        tagInactiveBg, tagBorder, active ? tagTextOnActive : inactiveText, radius, stroke, dark);
-                    chip.setOnClickListener(v -> setActiveTagId(tag.id));
+                        tagInactiveBg, tagBorder, active ? tagTextOnActive : inactiveText, radius, stroke, dark, glassOn);
+                    chip.setOnClickListener(v -> {
+                        try { v.performHapticFeedback(HapticFeedbackConstants.CLOCK_TICK); } catch (Throwable ignored) { }
+                        setActiveTagId(tag.id);
+                    });
                     chip.setOnLongClickListener(v -> {
                         ChatTags.showManagerDialog(context, dark, vietnamese, () -> refreshAllBars(false));
                         return true;
@@ -702,7 +711,7 @@ public final class InboxFilter {
                 // Compact "+ Tem" / "+ Tag" quick manager chip
                 String addLabel = vietnamese ? "+ Tem" : "+ Tag";
                 TextView manageChip = createChipView(context, addLabel, false, accent, onAccent,
-                    inactiveBg, inactiveBorder, accent, radius, stroke, dark);
+                    inactiveBg, inactiveBorder, accent, radius, stroke, dark, glassOn);
                 manageChip.setTypeface(Typeface.DEFAULT_BOLD);
                 manageChip.setOnClickListener(v ->
                     ChatTags.showManagerDialog(context, dark, vietnamese, () -> refreshAllBars(false)));
@@ -718,7 +727,7 @@ public final class InboxFilter {
 
     private static TextView createChipView(Context context, String label, boolean active,
             int activeBg, int activeText, int inactiveBg, int inactiveBorder, int inactiveText,
-            int radius, int stroke, boolean dark) {
+            int radius, int stroke, boolean dark, boolean glassOn) {
         TextView chip = ZaloUi.text(context, label, dark);
         chip.setTextSize(TypedValue.COMPLEX_UNIT_SP, 12.5f);
         chip.setGravity(Gravity.CENTER);
@@ -727,19 +736,40 @@ public final class InboxFilter {
             ZaloUi.px(context, 12), ZaloUi.px(context, 5));
         chip.setClickable(true);
         chip.setFocusable(true);
-        GradientDrawable bg = new GradientDrawable();
-        bg.setCornerRadius(radius);
+        GradientDrawable bg;
         if (active) {
-            bg.setColor(activeBg);
+            if (glassOn) {
+                int topHighlight = Color.argb(
+                    Math.min(255, Color.alpha(activeBg)),
+                    Math.min(255, Color.red(activeBg) + 22),
+                    Math.min(255, Color.green(activeBg) + 22),
+                    Math.min(255, Color.blue(activeBg) + 22));
+                bg = new GradientDrawable(GradientDrawable.Orientation.TOP_BOTTOM, new int[] { topHighlight, activeBg });
+                bg.setStroke(stroke, dark ? 0x66FFFFFF : 0x7AFFFFFF);
+            } else {
+                bg = new GradientDrawable();
+                bg.setColor(activeBg);
+            }
             chip.setTextColor(activeText);
             chip.setTypeface(Typeface.DEFAULT_BOLD);
         } else {
-            bg.setColor(inactiveBg);
+            if (glassOn) {
+                int topAlpha = Math.min(255, Color.alpha(inactiveBg) + (dark ? 16 : 22));
+                int topTint = (topAlpha << 24) | (inactiveBg & 0x00FFFFFF);
+                bg = new GradientDrawable(GradientDrawable.Orientation.TOP_BOTTOM, new int[] { topTint, inactiveBg });
+            } else {
+                bg = new GradientDrawable();
+                bg.setColor(inactiveBg);
+            }
             bg.setStroke(stroke, inactiveBorder);
             chip.setTextColor(inactiveText);
             chip.setTypeface(Typeface.DEFAULT);
         }
+        bg.setCornerRadius(radius);
         chip.setBackground(bg);
+        if (glassOn) {
+            AuroraMotion.attachSpringPress(chip, null);
+        }
         return chip;
     }
 
