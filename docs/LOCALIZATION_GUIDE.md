@@ -1,5 +1,28 @@
 # Aurora X0R Universal Global Localization & RTL Engineering Guide
 
+## Native Translation Review Rollout
+
+`docs/l10n/translation-review-plan.json` provides the first review queue across writing systems and regions. It is a rollout starting point, not a demand ranking. A locale counts as human-reviewed only after a native reviewer records their identity, review date, and SHA-256 of the exact locale file in `docs/l10n/translation-review-status.json`.
+
+Validate review records with:
+
+```bash
+python scripts/translation_review_gate.py --root .
+```
+
+The regular CI check validates records without blocking development on pending reviews. Use `--require-reviewed` for a release that requires every supported locale to have human approval.
+
+## Localization Performance Budgets
+
+CI enforces these limits:
+
+- Generated `AuroraGlobalStrings.java`: at most **1.5 MiB**.
+- Each compressed language pack: at most **64 KiB**; all packs together: at most **8 MiB**.
+- Release `.mpp` bundle: at most **80 MiB**.
+- Locale search p95 below **200 ms** and language picker create/show/main-loop p95 below **1 s** in Robolectric.
+
+These JVM timing checks are regression guards, not physical-device first-frame measurements. The `.mpp` check measures the exact artifact named by the generated patch catalog.
+
 ## Architecture Overview
 Aurora X0R provides a unified, zero-dependency, Android 7–18 (API 24–38) universal localization and Right-to-Left (RTL) layout engine shared across **all 15 patched Android applications** via `shared-ui/`:
 
