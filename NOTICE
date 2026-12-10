@@ -21,6 +21,52 @@ provided that such references:
 - Appear only in a secondary or descriptive context, not as part of the product or project name.
 
 ========================================================================
+KazeXor NOTICE (GNU GPL-3.0 Section 7 Additional Terms)
+========================================================================
+
+Copyright (C) 2026 k4z3x0r (https://github.com/k4z3x0r/kazexor-patches)
+
+Pursuant to Section 7(b) and Section 7(c) of the GNU General Public License
+version 3 (GPL-3.0), the following additional terms apply to all original
+code, extensions, Aurora X0R shared-ui modules, localization assets, build
+tooling, and modifications authored by the KazeXor Patches project:
+
+7b. Mandatory Attribution & Legal Notice Preservation
+-----------------------------------------------------
+
+Any redistribution, fork, port, patch extraction, compiled bundle (.mpp /
+.mpe / patched APK), or derivative work that uses or incorporates any part
+of KazeXor Patches MUST:
+
+1. Preserve verbatim copies of the LICENSE (GNU GPL-3.0) and this NOTICE file;
+2. Preserve all existing file-level Copyright, SPDX-License-Identifier, and
+   https://github.com/k4z3x0r/kazexor-patches attribution headers intact;
+3. Prominently credit the upstream source as:
+     "KazeXor Patches (https://github.com/k4z3x0r/kazexor-patches)"
+   in the derivative project's README, NOTICE, distribution/release page,
+   and interactive About / Legal notices (Appropriate Legal Notices per
+   GPL-3.0 Section 5(d));
+4. Clearly mark modified files with prominent modification notices and dates
+   (GPL-3.0 Section 5(a)), and publish the complete corresponding source code
+   under GNU GPL-3.0 (GPL-3.0 Sections 5(c) and 6).
+
+Non-compliance automatically terminates license rights under GPL-3.0 Section 8.
+
+7c. KazeXor Name & Branding Restriction
+---------------------------------------
+
+This license does not grant permission to use the names "KazeXor",
+"KazeXor Patches", "Aurora X0R", or any confusingly similar name, logo, or
+mark as the primary name or branding of any modified version, fork, or
+derivative work, nor to misrepresent the origin of modified material.
+
+Any redistribution or derivative work must adopt a distinct name and
+branding that clearly differentiates it from KazeXor Patches. Factual
+source-credit references (e.g., "Based on KazeXor Patches —
+https://github.com/k4z3x0r/kazexor-patches") are required under Section 7(b)
+and permitted solely to attribute origin accurately.
+
+========================================================================
 Active 4-Application Bundle — Third-Party Code & Attributions
 ========================================================================
 

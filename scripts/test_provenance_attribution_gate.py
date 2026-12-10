@@ -16,7 +16,10 @@ class ProvenanceAttributionGateTest(unittest.TestCase):
         for doc in gate.REQUIRED_DOCS:
             p = root / doc
             p.parent.mkdir(parents=True, exist_ok=True)
-            p.write_text("# Valid doc\n", encoding="utf-8")
+            if doc == "NOTICE":
+                p.write_text("\n".join(gate.REQUIRED_NOTICE_CLAUSES) + "\n", encoding="utf-8")
+            else:
+                p.write_text("# Valid doc\n", encoding="utf-8")
         (root / "patches-list.json").write_text(
             json.dumps({"version": "1.95.0", "patches": [{"name": "Safe patch", "compatiblePackages": [{"packageName": "com.zing.zalo"}]}]}),
             encoding="utf-8",
@@ -24,6 +27,7 @@ class ProvenanceAttributionGateTest(unittest.TestCase):
         src = root / "patches/src/main/kotlin/app/zaxor/patches/demo/DemoPatch.kt"
         src.parent.mkdir(parents=True, exist_ok=True)
         src.write_text(
+            f"// Copyright (C) 2026 k4z3x0r ({gate.KAZEXOR_REPO_URL})\n"
             "// Derived from https://github.com/example/upstream (GPL-3.0)\n"
             f"// {gate.MORPHE_MODIFIED_BY}\n"
             "package app.zaxor.patches.demo\n",
@@ -99,6 +103,26 @@ class ProvenanceAttributionGateTest(unittest.TestCase):
             res = gate.audit_repository(root)
             self.assertEqual(res["status"], "FAIL")
             self.assertTrue(any("Forbidden Section 19 policy patch" in e for e in res["errors"]))
+
+    def test_missing_copyright_header_fails(self) -> None:
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            self._seed_valid_repo(root)
+            bare = root / "shared-ui/src/main/java/app/zaxor/aurora/Bare.java"
+            bare.parent.mkdir(parents=True, exist_ok=True)
+            bare.write_text("package app.zaxor.aurora;\npublic final class Bare {}\n", encoding="utf-8")
+            res = gate.audit_repository(root)
+            self.assertEqual(res["status"], "FAIL")
+            self.assertTrue(any("Missing Copyright &" in e for e in res["errors"]))
+
+    def test_missing_notice_7b_clause_fails(self) -> None:
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            self._seed_valid_repo(root)
+            (root / "NOTICE").write_text("Morphe NOTICE only\n", encoding="utf-8")
+            res = gate.audit_repository(root)
+            self.assertEqual(res["status"], "FAIL")
+            self.assertTrue(any("NOTICE missing required GPL-3.0" in e for e in res["errors"]))
 
 
 if __name__ == "__main__":

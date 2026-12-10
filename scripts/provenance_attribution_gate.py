@@ -24,6 +24,15 @@ from pathlib import Path
 from typing import Any
 
 MORPHE_MODIFIED_BY = "Modified by https://github.com/k4z3x0r/kazexor-patches"
+KAZEXOR_REPO_URL = "https://github.com/k4z3x0r/kazexor-patches"
+COPYRIGHT_RE = re.compile(r"Copyright\s*(?:\(c\)|©)", re.IGNORECASE)
+
+REQUIRED_NOTICE_CLAUSES = (
+    "KazeXor NOTICE",
+    "7b. Mandatory Attribution & Legal Notice Preservation",
+    "7c. KazeXor Name & Branding Restriction",
+    KAZEXOR_REPO_URL,
+)
 
 # Upstream derivation markers in file-level headers (before `package `).
 DERIVATION_RE = re.compile(
@@ -120,6 +129,7 @@ def audit_repository(root: Path) -> dict[str, Any]:
     missing_modified_by: list[str] = []
     duplicate_modified_by: list[str] = []
     false_verbatim_modified_by: list[str] = []
+    missing_copyright_header: list[str] = []
     placeholder_hits: list[str] = []
 
     source_roots = [
@@ -152,6 +162,10 @@ def audit_repository(root: Path) -> dict[str, Any]:
                     false_verbatim_modified_by.append(rel)
                 continue
 
+            header_block = "\n".join(text.splitlines()[:40])
+            if not COPYRIGHT_RE.search(header_block) or KAZEXOR_REPO_URL not in header_block:
+                missing_copyright_header.append(rel)
+
             if mod_count == 1:
                 derived_with_modified_by += 1
                 continue
@@ -167,6 +181,10 @@ def audit_repository(root: Path) -> dict[str, Any]:
         errors.append(f"Duplicate Morphe attribution line: {hit}")
     for rel in false_verbatim_modified_by:
         errors.append(f"Verbatim unmodified upstream template must not carry Modified by: {rel}")
+    for rel in missing_copyright_header:
+        errors.append(
+            f"Missing Copyright & {KAZEXOR_REPO_URL} attribution header in source file: {rel}"
+        )
     for rel in placeholder_hits:
         errors.append(f"Unresolved attribution placeholder token in source: {rel}")
 
@@ -179,6 +197,10 @@ def audit_repository(root: Path) -> dict[str, Any]:
         doc_text = doc_path.read_text(encoding="utf-8", errors="replace")
         if PLACEHOLDER_RE.search(doc_text):
             errors.append(f"Unresolved placeholder token in {doc_rel}")
+        if doc_rel == "NOTICE":
+            for clause in REQUIRED_NOTICE_CLAUSES:
+                if clause not in doc_text:
+                    errors.append(f"NOTICE missing required GPL-3.0 §7(b)/(c) clause: {clause}")
 
     # Check patches-list.json for forbidden Section 19 policy patches
     plist_path = root / "patches-list.json"
