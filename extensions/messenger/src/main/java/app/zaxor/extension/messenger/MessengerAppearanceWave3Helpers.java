@@ -359,34 +359,10 @@ public final class MessengerAppearanceWave3Helpers {
         }
     }
 
-    // ── Translucent Chat Bars (iOS Frosted Top/Bottom Bars) ─────────────────
+    // ── Translucent Chat Bars (iOS 27.3 RC Liquid Glass Top/Bottom Bars) ────
 
     public static void onChatViewCreatedForTranslucentBars(Object fragment, View root) {
-        if (!(root instanceof ViewGroup)) return;
-        boolean enabled = MessengerSettings.isActive(MessengerPatchFeature.TRANSLUCENT_CHAT_BARS);
-        if (!enabled && SAVED_BAR_BGS.isEmpty()) return;
-        try {
-            boolean night = (root.getResources().getConfiguration().uiMode
-                    & android.content.res.Configuration.UI_MODE_NIGHT_MASK)
-                    == android.content.res.Configuration.UI_MODE_NIGHT_YES;
-            int barColor = night ? 0xB80B1120 : 0xDCF8FAFC;
-            ViewGroup vg = (ViewGroup) root;
-            for (int i = 0; i < vg.getChildCount(); i++) {
-                View child = vg.getChildAt(i);
-                if (child == null) continue;
-                String cn = child.getClass().getName();
-                if (cn.contains("TitleBar") || cn.contains("Composer")) {
-                    if (enabled) {
-                        if (!SAVED_BAR_BGS.containsKey(child)) {
-                            SAVED_BAR_BGS.put(child, child.getBackground());
-                        }
-                        child.setBackground(new ColorDrawable(barColor));
-                    } else if (SAVED_BAR_BGS.containsKey(child)) {
-                        child.setBackground(SAVED_BAR_BGS.remove(child));
-                    }
-                }
-            }
-        } catch (Throwable ignored) {}
+        MessengerChatGlass.applyOrRestore(root);
     }
 
     @TargetApi(31)
@@ -627,5 +603,8 @@ public final class MessengerAppearanceWave3Helpers {
         cachedCustomFont = null;
         SAVED_BUTTON_ALPHAS.clear();
         SAVED_STORY_SCALES.clear();
+        SAVED_BAR_BGS.clear();
+        MessengerChatGlass.clearTestState();
+        MessengerGlassTabBar.clearTestState();
     }
 }

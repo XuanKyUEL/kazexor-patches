@@ -14,8 +14,8 @@ import app.zaxor.patches.messenger.shared.markMessengerFeatureApplied
 @Suppress("unused")
 val translucentChatBarsPatch = bytecodePatch(
     name = "Translucent blurred chat bars",
-    description = "Applies frosted translucent top header and bottom composer backdrops inside conversations with GPU RenderEffect blur on Android 12+ (clean translucent tint on API 26-30). [Toggle in Settings: Live]",
-    default = false,
+    description = "Upgrades the in-chat header and floating composer into live GPU-refractive iOS 27.3 RC Liquid Glass on Android 12+ with multi-layer specular frosted glass fallback on Android 8-11. [Toggle in Settings: Live]",
+    default = true,
 ) {
     compatibleWith(COMPATIBILITY_MESSENGER)
     category(CATEGORY_APPEARANCE)

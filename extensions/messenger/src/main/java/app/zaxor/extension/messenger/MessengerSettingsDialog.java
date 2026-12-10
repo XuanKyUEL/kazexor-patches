@@ -1931,6 +1931,40 @@ public final class MessengerSettingsDialog {
             return box;
         }
 
+        if (f == MessengerPatchFeature.LIQUID_GLASS_TAB_BAR || f == MessengerPatchFeature.TRANSLUCENT_CHAT_BARS) {
+            LinearLayout box = ui.column();
+            boolean vi = MessengerI18n.isVietnamese();
+            ui.add(box, ui.text(MessengerI18n.t("Phong cách kính lỏng", "Liquid glass preset"), 12f, ui.muted, true), 0);
+            MessengerSettingsUi.WrapFlowLayout flow = new MessengerSettingsUi.WrapFlowLayout(activity, ui.dp(6), ui.dp(6));
+            String curStyle = MessengerSettings.getLiquidGlassStyle();
+            for (final String styleId : app.zaxor.extension.messenger.liquidglass.MessengerGlassStyle.ALL_STYLES) {
+                String label = app.zaxor.extension.messenger.liquidglass.MessengerGlassStyle.displayName(styleId, vi);
+                Button chip = ui.pillChip(label, styleId.equals(curStyle));
+                chip.setOnClickListener(v -> {
+                    hapticTick(v);
+                    MessengerSettings.setLiquidGlassStyle(styleId);
+                    onFullRebuild.run();
+                });
+                flow.addView(chip);
+            }
+            ui.add(box, flow, 6);
+            if (f == MessengerPatchFeature.LIQUID_GLASS_TAB_BAR) {
+                ui.add(box, buildNestedSubSwitch(ui,
+                        MessengerI18n.t("Kính lỏng thanh tìm kiếm đầu hộp thư", "Floating inbox search glass pill"),
+                        MessengerI18n.t("Phủ kính nổi bo tròn cho ô Tìm kiếm đầu danh sách chat.",
+                                "Styles the top inbox search bar as a translucent specular glass capsule."),
+                        MessengerSettings.isGlassSearchBarEnabled(),
+                        MessengerSettings::setGlassSearchBarEnabled), 8);
+                ui.add(box, buildNestedSubSwitch(ui,
+                        MessengerI18n.t("Đàn hồi co giãn & rung khi chuyển mục", "Elastic dock bounce & haptic tick"),
+                        MessengerI18n.t("Giọt kính trượt mượt theo tab đang chọn kèm rung nhẹ 120Hz.",
+                                "Glides the active glass drop with spring bounce and subtle haptic ticks."),
+                        MessengerSettings.isGlassDockStretchEnabled(),
+                        MessengerSettings::setGlassDockStretchEnabled), 4);
+            }
+            return box;
+        }
+
         if (f == MessengerPatchFeature.SEE_THROUGH_TAB_BAR) {
             LinearLayout box = ui.column();
             ui.add(box, ui.text(MessengerI18n.t("Độ mờ thanh điều hướng", "Tab bar opacity"), 12f, ui.muted, true), 0);

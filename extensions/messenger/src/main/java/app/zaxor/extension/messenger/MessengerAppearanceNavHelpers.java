@@ -1,5 +1,6 @@
 package app.zaxor.extension.messenger;
 
+import android.animation.ValueAnimator;
 import android.app.Activity;
 import android.app.Dialog;
 import android.content.Context;
@@ -44,6 +45,8 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import java.util.WeakHashMap;
+
+import app.zaxor.aurora.AuroraMotion;
 
 /**
  * Runtime helpers for Appearance, Navigation, Emoji, Orientation, Refresh Rate,
@@ -391,12 +394,25 @@ public final class MessengerAppearanceNavHelpers {
     }
 
     public static void onReactionsBarCreated(final View menuView) {
-        if (menuView == null || Build.VERSION.SDK_INT < 31
-                || !MessengerSettings.isActive(MessengerPatchFeature.BLUR_BEHIND_MENUS)) {
+        if (menuView == null || !MessengerSettings.isActive(MessengerPatchFeature.BLUR_BEHIND_MENUS)) {
             return;
         }
         try {
-            final int radiusPx = Math.max(16, (int) (22f * menuView.getResources().getDisplayMetrics().density));
+            if (Build.VERSION.SDK_INT < 26 || ValueAnimator.areAnimatorsEnabled()) {
+                menuView.animate().cancel();
+                menuView.setAlpha(0f);
+                menuView.setScaleX(0.90f);
+                menuView.setScaleY(0.90f);
+                menuView.animate()
+                        .alpha(1f)
+                        .scaleX(1f)
+                        .scaleY(1f)
+                        .setDuration(200L)
+                        .setInterpolator(AuroraMotion.SPRING_EXPRESSIVE)
+                        .start();
+            }
+            if (Build.VERSION.SDK_INT < 31) return;
+            final int radiusPx = Math.max(16, (int) (24f * menuView.getResources().getDisplayMetrics().density));
             if (menuView.getParent() instanceof ViewGroup) {
                 applyBlurToSiblings(menuView, radiusPx);
             } else {
@@ -497,7 +513,8 @@ public final class MessengerAppearanceNavHelpers {
             return null;
         }
         try {
-            PathInterpolator interp = new PathInterpolator(0.2f, 0f, 0f, 1f);
+            // iOS 27.3 RC fluid deceleration spring curve tuned for 120Hz/144Hz displays
+            PathInterpolator interp = new PathInterpolator(0.28f, 0.11f, 0.22f, 1f);
             if (role == 1) {
                 TranslateAnimation anim = enter
                         ? new TranslateAnimation(
@@ -506,19 +523,19 @@ public final class MessengerAppearanceNavHelpers {
                         : new TranslateAnimation(
                                 Animation.RELATIVE_TO_SELF, 0.0f, Animation.RELATIVE_TO_SELF, 1.0f,
                                 Animation.RELATIVE_TO_SELF, 0.0f, Animation.RELATIVE_TO_SELF, 0.0f);
-                anim.setDuration(enter ? 280L : 230L);
+                anim.setDuration(enter ? 280L : 240L);
                 anim.setInterpolator(interp);
                 anim.setZAdjustment(Animation.ZORDER_TOP);
                 return anim;
             } else if (role == 2) {
                 TranslateAnimation anim = enter
                         ? new TranslateAnimation(
-                                Animation.RELATIVE_TO_SELF, -0.22f, Animation.RELATIVE_TO_SELF, 0.0f,
+                                Animation.RELATIVE_TO_SELF, -0.26f, Animation.RELATIVE_TO_SELF, 0.0f,
                                 Animation.RELATIVE_TO_SELF, 0.0f, Animation.RELATIVE_TO_SELF, 0.0f)
                         : new TranslateAnimation(
-                                Animation.RELATIVE_TO_SELF, 0.0f, Animation.RELATIVE_TO_SELF, -0.22f,
+                                Animation.RELATIVE_TO_SELF, 0.0f, Animation.RELATIVE_TO_SELF, -0.26f,
                                 Animation.RELATIVE_TO_SELF, 0.0f, Animation.RELATIVE_TO_SELF, 0.0f);
-                anim.setDuration(enter ? 230L : 280L);
+                anim.setDuration(enter ? 240L : 280L);
                 anim.setInterpolator(interp);
                 return anim;
             }

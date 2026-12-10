@@ -790,10 +790,10 @@ public enum MessengerPatchFeature {
             "Colors Messenger Dark Mode dynamically using Android 12+ wallpaper Material You palettes."
     ),
     LIQUID_GLASS_TAB_BAR(
-            "liquid_glass_tab_bar", "msg_liquid_glass_bar", false, Section.APPEARANCE, false,
-            "Thanh điều hướng kính mờ nổi (X0R)", "Liquid glass floating tab bar",
-            "Biến thanh điều hướng đáy thành thanh nổi bo tròn hiệu ứng kính mờ bán trong suốt và tự khôi phục khi tắt.",
-            "Styles the bottom navigation bar as a floating translucent rounded glass capsule with automatic stock restore."
+            "liquid_glass_tab_bar", "msg_liquid_glass_bar", true, Section.APPEARANCE, false,
+            "Thanh điều hướng kính lỏng iOS 27.3 RC (X0R)", "iOS 27.3 RC Liquid Glass floating tab bar",
+            "Biến thanh điều hướng đáy và ô tìm kiếm đầu hộp thư thành kính lỏng nổi khúc xạ GPU thời gian thực trên Android 12+ với giọt kính trượt, độ nảy lò xo và tự khôi phục khi tắt.",
+            "Transforms the bottom navigation dock and top inbox search bar into live GPU-refractive iOS 27.3 RC Liquid Glass with a gliding active drop, spring bounce, and clean stock restore."
     ),
     FLOATING_TAB_BAR(
             "floating_tab_bar", "msg_floating_tab_bar", false, Section.APPEARANCE, true,
@@ -826,10 +826,10 @@ public enum MessengerPatchFeature {
             "Swaps bottom bar icons to clean minimal outlined glyphs or custom user-picked PNG icons."
     ),
     TRANSLUCENT_CHAT_BARS(
-            "translucent_chat_bars", "msg_translucent_chat_bars", false, Section.APPEARANCE, false,
-            "Thanh trên & ô soạn tin kính mờ trong suốt", "Translucent chat bars",
-            "Làm thanh tiêu đề và ô soạn tin trong khung chat trở nên trong suốt làm mờ như iOS với tin nhắn cuộn phía sau.",
-            "Makes the chat top bar and composer frosted translucent so messages scroll underneath."
+            "translucent_chat_bars", "msg_translucent_chat_bars", true, Section.APPEARANCE, false,
+            "Thanh tiêu đề & ô soạn tin kính lỏng iOS 27.3 RC", "iOS 27.3 RC Liquid Glass chat bars",
+            "Nâng cấp thanh tiêu đề và ô soạn tin trong khung chat thành lớp kính lỏng khúc xạ GPU thời gian thực trên Android 12+, để tin nhắn cuộn mượt xuyên qua phía sau.",
+            "Upgrades the chat header and floating composer into live GPU-refractive iOS 27.3 RC Liquid Glass on Android 12+ with specular frosted fallback on Android 8-11."
     ),
     ENABLE_CHAT_HEADS_SPLIT(
             "enable_chat_heads_split", "msg_enable_chat_heads", true, Section.APPEARANCE, true,

@@ -13,8 +13,10 @@ import app.zaxor.patches.messenger.shared.MessengerConstants.CATEGORY_SETTINGS
 import app.zaxor.patches.messenger.shared.MessengerConstants.COMPATIBILITY_MESSENGER
 import app.zaxor.patches.messenger.shared.MessengerConstants.EXTENSION_FILE
 import app.zaxor.patches.messenger.shared.MessengerConstants.SETTINGS_ACTIVITY_NAME
+import app.zaxor.patches.messenger.shared.MessengerFeatureId
 import app.zaxor.patches.messenger.shared.applyMessengerDefault
 import app.zaxor.patches.messenger.shared.ensureMessengerLifecycleHooked
+import app.zaxor.patches.messenger.shared.markMessengerFeatureApplied
 import org.w3c.dom.Document
 import org.w3c.dom.Element
 
@@ -82,6 +84,7 @@ val messengerSettingsMenuPatch = bytecodePatch(
 
     execute {
         ensureMessengerLifecycleHooked()
+        markMessengerFeatureApplied(MessengerFeatureId.LIQUID_GLASS_TAB_BAR)
         applyMessengerDefault("msg_language", defaultLanguageOption.value ?: "auto")
         // Note: MessengerMePreferenceActivity banner, MainActivity quick pill, and Liquid Glass
         // lifecycle are wired strictly by exact class name inside MessengerRuntime.registerLifecycleCallbacks

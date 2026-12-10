@@ -64,6 +64,9 @@ public final class MessengerSettings {
     public static final String KEY_UI_FOLLOW_PHONE_THEME = "msg_ui_follow_phone_theme";
     public static final String KEY_FOCUS_LIMIT_MIN = "msg_focus_limit_min";
     public static final String KEY_VOICE_SPEED_X100 = "msg_voice_speed_x100";
+    public static final String KEY_LIQUID_GLASS_STYLE = "msg_liquid_glass_style";
+    public static final String KEY_LIQUID_GLASS_SEARCH_BAR = "msg_liquid_glass_search_bar";
+    public static final String KEY_LIQUID_GLASS_DOCK_STRETCH = "msg_liquid_glass_dock_stretch";
     private static final String KEY_PROFILE_PRE_SNAPSHOT = "msg_profile_pre_snapshot";
 
     private static final Set<String> APPLIED_FEATURES = ConcurrentHashMap.newKeySet();
@@ -375,6 +378,37 @@ public final class MessengerSettings {
         putInt(KEY_TAB_BAR_OPACITY_PCT, Math.max(20, Math.min(100, pct)));
     }
 
+    /** iOS 27.3 RC Liquid Glass preset ID: ios27_rc (default), clear, balanced, frosted, or soft_blur. */
+    public static String getLiquidGlassStyle() {
+        return app.zaxor.extension.messenger.liquidglass.MessengerGlassStyle.normalizeStyle(
+                getString(KEY_LIQUID_GLASS_STYLE,
+                        patchDefaultString(KEY_LIQUID_GLASS_STYLE,
+                                app.zaxor.extension.messenger.liquidglass.MessengerGlassStyle.STYLE_IOS27_RC)));
+    }
+
+    public static void setLiquidGlassStyle(String styleId) {
+        String clean = app.zaxor.extension.messenger.liquidglass.MessengerGlassStyle.normalizeStyle(styleId);
+        putString(KEY_LIQUID_GLASS_STYLE, clean);
+        try { MessengerGlassTabBar.refreshAll(); } catch (Throwable ignored) { }
+    }
+
+    public static boolean isGlassSearchBarEnabled() {
+        return getBooleanRaw(KEY_LIQUID_GLASS_SEARCH_BAR, patchDefaultBoolean(KEY_LIQUID_GLASS_SEARCH_BAR, true));
+    }
+
+    public static void setGlassSearchBarEnabled(boolean enabled) {
+        putBoolean(KEY_LIQUID_GLASS_SEARCH_BAR, enabled);
+        try { MessengerGlassTabBar.refreshAll(); } catch (Throwable ignored) { }
+    }
+
+    public static boolean isGlassDockStretchEnabled() {
+        return getBooleanRaw(KEY_LIQUID_GLASS_DOCK_STRETCH, patchDefaultBoolean(KEY_LIQUID_GLASS_DOCK_STRETCH, true));
+    }
+
+    public static void setGlassDockStretchEnabled(boolean enabled) {
+        putBoolean(KEY_LIQUID_GLASS_DOCK_STRETCH, enabled);
+    }
+
     /** Stories row scale percentage: 75..100, default 85. */
     public static int getStoryRowScalePct() {
         return Math.max(70, Math.min(100, getInt(KEY_STORY_ROW_SCALE_PCT, 85)));
@@ -449,6 +483,8 @@ public final class MessengerSettings {
                     MessengerPatchFeature.SCREEN_REFRESH_RATE,
                     MessengerPatchFeature.SLIDE_CHAT_TRANSITIONS,
                     MessengerPatchFeature.BLUR_BEHIND_MENUS,
+                    MessengerPatchFeature.LIQUID_GLASS_TAB_BAR,
+                    MessengerPatchFeature.TRANSLUCENT_CHAT_BARS,
                     MessengerPatchFeature.AMOLED_DARK_THEME,
                     MessengerPatchFeature.THIN_STORY_RINGS,
                     MessengerPatchFeature.FLOATING_TAB_BAR,
@@ -535,6 +571,10 @@ public final class MessengerSettings {
                 || feature == MessengerPatchFeature.MARK_READ_BUTTON
                 || feature == MessengerPatchFeature.HIDE_READ_RECEIPTS) {
             notifyLocalReadSettingsChanged();
+        }
+        if (feature == MessengerPatchFeature.LIQUID_GLASS_TAB_BAR
+                || feature == MessengerPatchFeature.TRANSLUCENT_CHAT_BARS) {
+            try { MessengerGlassTabBar.refreshAll(); } catch (Throwable ignored) { }
         }
     }
 
@@ -760,7 +800,9 @@ public final class MessengerSettings {
                 || KEY_CHAT_MENU_HIDDEN.equals(key) || KEY_PROFILE_MENU_HIDDEN.equals(key)
                 || KEY_MSG_ACTIONS_HIDDEN.equals(key)
                 || KEY_UI_LIGHT_THEME.equals(key) || KEY_UI_FOLLOW_PHONE_THEME.equals(key)
-                || KEY_FOCUS_LIMIT_MIN.equals(key) || KEY_VOICE_SPEED_X100.equals(key)) {
+                || KEY_FOCUS_LIMIT_MIN.equals(key) || KEY_VOICE_SPEED_X100.equals(key)
+                || KEY_LIQUID_GLASS_STYLE.equals(key) || KEY_LIQUID_GLASS_SEARCH_BAR.equals(key)
+                || KEY_LIQUID_GLASS_DOCK_STRETCH.equals(key)) {
             return true;
         }
         for (MessengerPatchFeature f : MessengerPatchFeature.values()) {
@@ -808,6 +850,9 @@ public final class MessengerSettings {
             settings.put(KEY_UI_FOLLOW_PHONE_THEME, isUiFollowPhoneTheme());
             settings.put(KEY_FOCUS_LIMIT_MIN, getFocusLimitMin());
             settings.put(KEY_VOICE_SPEED_X100, getVoiceSpeedX100());
+            settings.put(KEY_LIQUID_GLASS_STYLE, getLiquidGlassStyle());
+            settings.put(KEY_LIQUID_GLASS_SEARCH_BAR, isGlassSearchBarEnabled());
+            settings.put(KEY_LIQUID_GLASS_DOCK_STRETCH, isGlassDockStretchEnabled());
             for (MessengerPatchFeature f : MessengerPatchFeature.values()) {
                 if (f.isToggleable() && f != MessengerPatchFeature.MESSENGER_APP_LOCK) {
                     settings.put(f.prefKey, getFeatureEnabled(f));
@@ -851,6 +896,7 @@ public final class MessengerSettings {
                         || KEY_HOME_HEADER_TEXT.equals(k) || KEY_HIDDEN_WORDS.equals(k)
                         || KEY_AUTO_REPLY_KEYWORDS.equals(k) || KEY_AUTO_REPLY_TEXT.equals(k)
                         || KEY_MATERIAL_YOU_STYLE.equals(k)
+                        || KEY_LIQUID_GLASS_STYLE.equals(k)
                         || KEY_CHAT_MENU_HIDDEN.equals(k) || KEY_PROFILE_MENU_HIDDEN.equals(k)
                         || KEY_MSG_ACTIONS_HIDDEN.equals(k)) {
                     if (v instanceof String && ((String) v).length() <= 16_384) {
@@ -890,6 +936,8 @@ public final class MessengerSettings {
                     setAutoReplyText((String) v);
                 } else if (KEY_MATERIAL_YOU_STYLE.equals(k)) {
                     setMaterialYouStyle((String) v);
+                } else if (KEY_LIQUID_GLASS_STYLE.equals(k)) {
+                    setLiquidGlassStyle((String) v);
                 } else if (KEY_NOTE_LIMIT.equals(k)) {
                     setNoteCharLimit((Integer) v);
                 } else if (KEY_REFRESH_RATE_HZ.equals(k)) {
