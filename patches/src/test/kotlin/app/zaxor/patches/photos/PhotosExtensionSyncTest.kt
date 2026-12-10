@@ -140,7 +140,6 @@ class PhotosExtensionSyncTest {
         photosRestoreMadeForYouPatch,
         photosEnableDcimBackupControlPatch,
         photosFixDcimClassificationPatch,
-        photosLift200MbMediaCapPatch,
         photosUploadPhotosOnlyPatch,
         photosTimelineFolderFilterPatch,
         photosDisableHapticsPatch,
@@ -312,10 +311,11 @@ class PhotosExtensionSyncTest {
         assertTrue(PhotosPatchKernel.isInternalKazeXorClass("Lapp/zaxor/aurora/AuroraDiagnosticReport;"))
         assertFalse(PhotosPatchKernel.isInternalKazeXorClass("Lcom/google/android/apps/photos/home/HomeActivity;"))
 
-        // Clean-room Pixel device profile patch metadata contract
+        // Clean-room Pixel device profile & 4K large-video cap contract
         assertEquals("Spoof Pixel device profile", photosDeviceProfileSpoofPatch.name)
         assertTrue(photosDeviceProfileSpoofPatch.default)
-        assertEquals("pixel_xl", photosDeviceProfileSpoofPatch.options["deviceProfile"].default)
+        assertEquals("auto", photosDeviceProfileSpoofPatch.options["deviceProfile"].default)
+        assertTrue(photosLift200MbMediaCapPatch.default)
     }
 
     @Test

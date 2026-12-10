@@ -209,8 +209,8 @@ val photosIndependentMediaScannerPatch = patch(
 @Suppress("unused")
 val photosLift200MbMediaCapPatch = patch(
     name = "Lift 200 MiB local file cap",
-    description = "Raises legacy 200 MiB (209,715,200 B) client-side file size limits to 10 GiB for large high-bitrate local videos.",
-    default = false,
+    description = "Raises legacy 200 MiB (209,715,200 B) client-side file size limits to 10 GiB so large 4K/60fps local videos back up smoothly without hitting legacy size caps.",
+    default = true,
 ) {
     compatibleWith(COMPATIBILITY_PHOTOS)
     category(CATEGORY_MEDIA_DCIM)

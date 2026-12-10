@@ -9,7 +9,10 @@
 - Per owner directive, instead of restoring the deleted legacy code from `edb3b886`, we designed and implemented a 100% clean-room KazeXor replacement (`Spoof Pixel device profile`) with superior architecture and generation isolation.
 
 ## 2. Clean-Room Technical Improvements Over Legacy & Upstream Implementations
-1. **Strict Generation-Year Capability Matrix (`PhotosDeviceProfileEngine.java`):**
+1. **Auto Pixel XL 4K Unlimited Original Default + 10 GiB 4K Video Synergy (`PhotosDeviceProfileEngine.java` & `PhotosMediaAndDcimPatches.kt`):**
+   - Promotes `PROFILE_AUTO` (`"auto"`, `SPEC_AUTO_PIXEL_XL_4K`) as the canonical default in Morphe Manager (`deviceProfile = "auto"`), `PhotosSettings`, and Aurora X0R UI (`Auto · Pixel XL 4K`), automatically locking Google Photos straight into `Pixel XL (marlin)` 4K Unlimited Original Quality with zero manual setup.
+   - Enables `photosLift200MbMediaCapPatch` (`default = true`, 200 MiB -> 10 GiB) by default so high-bitrate 4K/60fps local videos back up smoothly alongside Pixel XL Original Quality.
+2. **Strict Generation-Year Capability Matrix (`PhotosDeviceProfileEngine.java`):**
    - Replaces brittle string-list switching with a zero-allocation `O(1)` generation-year parser (`parsePixelGenerationYear`) enforcing `minPixelYear..maxPixelYear` bounds (`2016..2099`).
    - Fixes the real-Pixel / custom-ROM downgrade bug: under `pixel_xl`, explicitly returns `SUPPRESS` (`false`) for all `PIXEL_2017_*` through `PIXEL_2099_*`, `PIXEL_TABLET_*`, and `PIXEL_FOLD_*` flags while granting `NEXUS_PRELOAD`, `nexus_preload`, `PIXEL_2016_PRELOAD`, and `PIXEL_EXPERIENCE`.
    - Under `pixel_5`, grants `2017..2020` Storage Saver flags while suppressing `2016/NEXUS_PRELOAD` and `2021..2099`.

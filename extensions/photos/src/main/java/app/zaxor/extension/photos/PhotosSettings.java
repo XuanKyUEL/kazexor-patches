@@ -450,7 +450,7 @@ public final class PhotosSettings {
 
     public static String getDeviceProfile() {
         SharedPreferences sp = prefs;
-        String def = BUILD_DEFAULTS.getOrDefault(KEY_DEVICE_PROFILE, PhotosDeviceProfileEngine.PROFILE_PIXEL_XL);
+        String def = BUILD_DEFAULTS.getOrDefault(KEY_DEVICE_PROFILE, PhotosDeviceProfileEngine.PROFILE_AUTO);
         String val = sp != null ? sp.getString(KEY_DEVICE_PROFILE, def) : def;
         return PhotosDeviceProfileEngine.normalizeProfileId(val);
     }

@@ -134,10 +134,10 @@ public enum PhotosPatchFeature {
     LIFT_200MB_MEDIA_CAP(
             "lift_200mb_media_cap",
             "Lift 200 MiB local file cap",
-            "Gỡ giới hạn tệp cục bộ 200 MiB",
-            "Raises legacy 200 MiB client-side media size thresholds for large high-bitrate local videos.",
-            "Nâng ngưỡng kiểm tra kích thước 200 MiB cũ trên máy cho các video cục bộ dung lượng lớn.",
-            false,
+            "Gỡ giới hạn tệp cục bộ 200 MiB (Video 4K)",
+            "Raises legacy 200 MiB client-side media size thresholds to 10 GiB for large 4K high-bitrate local videos.",
+            "Nâng ngưỡng kiểm tra kích thước 200 MiB cũ lên 10 GiB để sao lưu mượt video 4K dung lượng lớn.",
+            true,
             Section.MEDIA_DCIM,
             false
     ),
@@ -490,9 +490,9 @@ public enum PhotosPatchFeature {
     DEVICE_PROFILE_SPOOF(
             "device_profile_spoof",
             "Spoof Pixel device profile",
-            "Giả lập hồ sơ thiết bị Pixel",
-            "Emulates a generation-isolated Pixel XL (unlimited Original Quality), Pixel 5 (unlimited Storage Saver), or Pixel 9 Pro XL profile across Build and PackageManager APIs.",
-            "Giả lập hồ sơ Pixel XL (ảnh gốc không giới hạn), Pixel 5 (tiết kiệm dung lượng không giới hạn) hoặc Pixel 9 Pro XL có cô lập thế hệ trên Build & PackageManager.",
+            "Giả lập hồ sơ thiết bị Pixel (Auto 4K XL)",
+            "Auto-locks to generation-isolated Pixel XL (4K Unlimited Original Quality) by default, with optional Pixel 5 (Unlimited Storage Saver), Pixel 9 Pro XL, or Stock passthrough across Build and PackageManager APIs.",
+            "Tự động khóa cứng hồ sơ Pixel XL 4K (ảnh & video gốc không giới hạn) mặc định, có thể chuyển sang Pixel 5, Pixel 9 Pro XL hoặc Gốc trên toàn bộ Build & PackageManager.",
             true,
             Section.SYSTEM_COEXIST,
             false

@@ -44,6 +44,7 @@ import java.util.concurrent.atomic.AtomicLong;
 @SuppressWarnings("unused")
 public final class PhotosDeviceProfileEngine {
 
+    public static final String PROFILE_AUTO = "auto";
     public static final String PROFILE_PIXEL_XL = "pixel_xl";
     public static final String PROFILE_PIXEL_5 = "pixel_5";
     public static final String PROFILE_PIXEL_9_PRO_XL = "pixel_9_pro_xl";
@@ -159,10 +160,19 @@ public final class PhotosDeviceProfileEngine {
         }
     }
 
-    public static final ProfileSpec SPEC_PIXEL_XL = new ProfileSpec(
-            PROFILE_PIXEL_XL,
-            "Pixel XL (Unlimited Original Quality)",
-            "Pixel XL (Chất lượng gốc không giới hạn)",
+    private static final List<String> PIXEL_XL_4K_ADVERTISED_FEATURES = Collections.unmodifiableList(Arrays.asList(
+            FEATURE_GOOGLE_BUILD,
+            FEATURE_GOOGLE_EXPERIENCE,
+            FEATURE_PIXEL_EXPERIENCE,
+            FEATURE_NEXUS_PRELOAD_UPPER,
+            FEATURE_NEXUS_PRELOAD_LOWER,
+            "com.google.android.apps.photos.PIXEL_2016_PRELOAD"
+    ));
+
+    public static final ProfileSpec SPEC_AUTO_PIXEL_XL_4K = new ProfileSpec(
+            PROFILE_AUTO,
+            "Auto — Pixel XL 4K Unlimited Original (Recommended)",
+            "Tự động — Pixel XL 4K gốc không giới hạn (Khuyên dùng)",
             false,
             "Google",
             "google",
@@ -176,14 +186,27 @@ public final class PhotosDeviceProfileEngine {
             2016,
             2016,
             true,
-            Arrays.asList(
-                    FEATURE_GOOGLE_BUILD,
-                    FEATURE_GOOGLE_EXPERIENCE,
-                    FEATURE_PIXEL_EXPERIENCE,
-                    FEATURE_NEXUS_PRELOAD_UPPER,
-                    FEATURE_NEXUS_PRELOAD_LOWER,
-                    "com.google.android.apps.photos.PIXEL_2016_PRELOAD"
-            )
+            PIXEL_XL_4K_ADVERTISED_FEATURES
+    );
+
+    public static final ProfileSpec SPEC_PIXEL_XL = new ProfileSpec(
+            PROFILE_PIXEL_XL,
+            "Pixel XL (4K Unlimited Original Quality)",
+            "Pixel XL (Chất lượng gốc 4K không giới hạn)",
+            false,
+            "Google",
+            "google",
+            "Pixel XL",
+            "marlin",
+            "marlin",
+            "google/marlin/marlin:10/QP1A.191005.007.A3/5972272:user/release-keys",
+            "QP1A.191005.007.A3",
+            "release-keys",
+            "user",
+            2016,
+            2016,
+            true,
+            PIXEL_XL_4K_ADVERTISED_FEATURES
     );
 
     public static final ProfileSpec SPEC_PIXEL_5 = new ProfileSpec(
@@ -291,9 +314,12 @@ public final class PhotosDeviceProfileEngine {
     }
 
     public static String normalizeProfileId(String raw) {
-        if (raw == null) return PROFILE_PIXEL_XL;
+        if (raw == null) return PROFILE_AUTO;
         String norm = raw.trim().toLowerCase(Locale.ROOT);
-        if (PROFILE_PIXEL_XL.equals(norm) || "auto".equals(norm) || "marlin".equals(norm)) {
+        if (PROFILE_AUTO.equals(norm) || "auto_4k".equals(norm) || "pixel_xl_4k".equals(norm)) {
+            return PROFILE_AUTO;
+        }
+        if (PROFILE_PIXEL_XL.equals(norm) || "marlin".equals(norm)) {
             return PROFILE_PIXEL_XL;
         }
         if (PROFILE_PIXEL_5.equals(norm) || "redfin".equals(norm)) {
@@ -305,15 +331,16 @@ public final class PhotosDeviceProfileEngine {
         if (PROFILE_STOCK.equals(norm) || "off".equals(norm) || "none".equals(norm) || "disabled".equals(norm)) {
             return PROFILE_STOCK;
         }
-        return PROFILE_PIXEL_XL;
+        return PROFILE_AUTO;
     }
 
     public static ProfileSpec specForId(String rawId) {
         String id = normalizeProfileId(rawId);
+        if (PROFILE_PIXEL_XL.equals(id)) return SPEC_PIXEL_XL;
         if (PROFILE_PIXEL_5.equals(id)) return SPEC_PIXEL_5;
         if (PROFILE_PIXEL_9_PRO_XL.equals(id)) return SPEC_PIXEL_9_PRO_XL;
         if (PROFILE_STOCK.equals(id)) return SPEC_STOCK;
-        return SPEC_PIXEL_XL;
+        return SPEC_AUTO_PIXEL_XL_4K;
     }
 
     public static ProfileSpec activeSpecOrNull() {
@@ -508,8 +535,11 @@ public final class PhotosDeviceProfileEngine {
         if (spec == null) {
             return vi ? "Gốc (Tắt)" : "Stock (Off)";
         }
+        if (PROFILE_AUTO.equals(spec.id)) {
+            return vi ? "Tự động · Pixel XL 4K" : "Auto · Pixel XL 4K";
+        }
         if (PROFILE_PIXEL_XL.equals(spec.id)) {
-            return vi ? "Pixel XL · Ảnh gốc" : "Pixel XL · Original";
+            return vi ? "Pixel XL · 4K gốc" : "Pixel XL · 4K Original";
         }
         if (PROFILE_PIXEL_5.equals(spec.id)) {
             return vi ? "Pixel 5 · Tiết kiệm" : "Pixel 5 · Saver";
@@ -522,7 +552,9 @@ public final class PhotosDeviceProfileEngine {
 
     public static String formatDiagnosticLine() {
         ProfileSpec active = activeSpecOrNull();
-        String activeId = active != null ? active.id + " (" + active.model + "/" + active.device + ")" : "stock/off";
+        String activeId = active != null
+                ? active.id + " (" + active.model + "/" + active.device + (active.legacyNexusPreload ? " · 4K Original" : "") + ")"
+                : "stock/off";
         return "DeviceProfile: " + activeId
                 + " | build=" + BUILD_REWRITE_COUNT.get()
                 + " | grant=" + FEATURE_GRANT_COUNT.get()

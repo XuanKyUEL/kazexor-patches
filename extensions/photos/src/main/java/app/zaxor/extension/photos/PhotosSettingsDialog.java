@@ -1246,6 +1246,7 @@ public final class PhotosSettingsDialog extends Dialog {
 
     private void showDeviceProfileStudioDialog() {
         String[] profileIds = {
+                PhotosDeviceProfileEngine.PROFILE_AUTO,
                 PhotosDeviceProfileEngine.PROFILE_PIXEL_XL,
                 PhotosDeviceProfileEngine.PROFILE_PIXEL_5,
                 PhotosDeviceProfileEngine.PROFILE_PIXEL_9_PRO_XL,
@@ -1255,6 +1256,8 @@ public final class PhotosSettingsDialog extends Dialog {
                 ? PhotosSettings.getDeviceProfile()
                 : PhotosDeviceProfileEngine.PROFILE_STOCK;
         String[] labels = {
+                (PhotosDeviceProfileEngine.PROFILE_AUTO.equals(current) ? "● " : "○ ")
+                        + PhotosI18n.t(PhotosDeviceProfileEngine.SPEC_AUTO_PIXEL_XL_4K.labelEn, PhotosDeviceProfileEngine.SPEC_AUTO_PIXEL_XL_4K.labelVi),
                 (PhotosDeviceProfileEngine.PROFILE_PIXEL_XL.equals(current) ? "● " : "○ ")
                         + PhotosI18n.t(PhotosDeviceProfileEngine.SPEC_PIXEL_XL.labelEn, PhotosDeviceProfileEngine.SPEC_PIXEL_XL.labelVi),
                 (PhotosDeviceProfileEngine.PROFILE_PIXEL_5.equals(current) ? "● " : "○ ")

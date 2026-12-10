@@ -37,9 +37,11 @@ public class PhotosDeviceProfileEngineTest {
 
     @Test
     public void testProfileNormalizationAndAliases() {
-        assertEquals(PhotosDeviceProfileEngine.PROFILE_PIXEL_XL, PhotosDeviceProfileEngine.normalizeProfileId(null));
-        assertEquals(PhotosDeviceProfileEngine.PROFILE_PIXEL_XL, PhotosDeviceProfileEngine.normalizeProfileId(""));
-        assertEquals(PhotosDeviceProfileEngine.PROFILE_PIXEL_XL, PhotosDeviceProfileEngine.normalizeProfileId("auto"));
+        assertEquals(PhotosDeviceProfileEngine.PROFILE_AUTO, PhotosDeviceProfileEngine.normalizeProfileId(null));
+        assertEquals(PhotosDeviceProfileEngine.PROFILE_AUTO, PhotosDeviceProfileEngine.normalizeProfileId(""));
+        assertEquals(PhotosDeviceProfileEngine.PROFILE_AUTO, PhotosDeviceProfileEngine.normalizeProfileId("auto"));
+        assertEquals(PhotosDeviceProfileEngine.PROFILE_AUTO, PhotosDeviceProfileEngine.normalizeProfileId("auto_4k"));
+        assertEquals(PhotosDeviceProfileEngine.PROFILE_AUTO, PhotosDeviceProfileEngine.normalizeProfileId("pixel_xl_4k"));
         assertEquals(PhotosDeviceProfileEngine.PROFILE_PIXEL_XL, PhotosDeviceProfileEngine.normalizeProfileId("MARLIN"));
         assertEquals(PhotosDeviceProfileEngine.PROFILE_PIXEL_XL, PhotosDeviceProfileEngine.normalizeProfileId("pixel_xl"));
         assertEquals(PhotosDeviceProfileEngine.PROFILE_PIXEL_5, PhotosDeviceProfileEngine.normalizeProfileId("pixel_5"));
@@ -49,7 +51,15 @@ public class PhotosDeviceProfileEngineTest {
         assertEquals(PhotosDeviceProfileEngine.PROFILE_STOCK, PhotosDeviceProfileEngine.normalizeProfileId("stock"));
         assertEquals(PhotosDeviceProfileEngine.PROFILE_STOCK, PhotosDeviceProfileEngine.normalizeProfileId("off"));
         assertEquals(PhotosDeviceProfileEngine.PROFILE_STOCK, PhotosDeviceProfileEngine.normalizeProfileId("disabled"));
-        assertEquals(PhotosDeviceProfileEngine.PROFILE_PIXEL_XL, PhotosDeviceProfileEngine.normalizeProfileId("unknown_device"));
+        assertEquals(PhotosDeviceProfileEngine.PROFILE_AUTO, PhotosDeviceProfileEngine.normalizeProfileId("unknown_device"));
+
+        // Default unconfigured profile must auto-lock directly to Pixel XL 4K Original
+        assertEquals(PhotosDeviceProfileEngine.PROFILE_AUTO, PhotosSettings.getDeviceProfile());
+        assertEquals("Pixel XL", PhotosHooks.resolveDeviceModel("SM-S928B"));
+        assertEquals("marlin", PhotosHooks.resolveDeviceCodename("e3q"));
+        assertEquals("Auto · Pixel XL 4K", PhotosDeviceProfileEngine.formatShortBadge(false));
+        assertEquals("Tự động · Pixel XL 4K", PhotosDeviceProfileEngine.formatShortBadge(true));
+        assertTrue(PhotosDeviceProfileEngine.formatDiagnosticLine().contains("4K Original"));
     }
 
     @Test
@@ -241,10 +251,10 @@ public class PhotosDeviceProfileEngineTest {
         assertTrue(PhotosSettings.importJson(importedJson));
         assertEquals(PhotosDeviceProfileEngine.PROFILE_PIXEL_9_PRO_XL, PhotosSettings.getDeviceProfile());
 
-        // Invalid imported value falls back cleanly to pixel_xl
+        // Invalid imported value falls back cleanly to auto (Auto Pixel XL 4K)
         String invalidJson = "{\"schema\":\"kazexor-photos-x0r-v1\",\"strings\":{\"photos_device_profile\":\"malicious_profile\"}}";
         assertTrue(PhotosSettings.importJson(invalidJson));
-        assertEquals(PhotosDeviceProfileEngine.PROFILE_PIXEL_XL, PhotosSettings.getDeviceProfile());
+        assertEquals(PhotosDeviceProfileEngine.PROFILE_AUTO, PhotosSettings.getDeviceProfile());
     }
 
     private static final class MapPrefs implements SharedPreferences {

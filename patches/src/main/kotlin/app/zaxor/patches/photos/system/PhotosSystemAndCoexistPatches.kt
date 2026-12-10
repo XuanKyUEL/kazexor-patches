@@ -563,17 +563,18 @@ val photosPhenotypeFlagManagerPatch = patch(
 // ---------------------------------------------------------------------------
 private val photosDeviceProfileOption = stringOption(
     key = "deviceProfile",
-    default = "pixel_xl",
+    default = "auto",
     values = mapOf(
-        "Pixel XL (Unlimited Original Quality)" to "pixel_xl",
+        "Auto — Pixel XL 4K Unlimited Original (Recommended)" to "auto",
+        "Pixel XL (4K Unlimited Original Quality)" to "pixel_xl",
         "Pixel 5 (Unlimited Storage Saver)" to "pixel_5",
         "Pixel 9 Pro XL (Modern Pixel Editor & AI)" to "pixel_9_pro_xl",
         "Stock (Real Device — Passthrough)" to "stock",
     ),
     title = "Initial Pixel device profile",
-    description = "Generation-isolated device identity & system-feature profile applied on startup (switchable in Photos X0R).",
+    description = "Auto-locks to generation-isolated Pixel XL 4K Unlimited Original Quality by default (switchable in Photos X0R).",
     required = true,
-) { it in setOf("pixel_xl", "pixel_5", "pixel_9_pro_xl", "stock") }
+) { it in setOf("auto", "pixel_xl", "pixel_5", "pixel_9_pro_xl", "stock") }
 
 private val PACKAGE_MANAGER_CAPABILITY_REDIRECTS = listOf(
     PhotosPatchKernel.VirtualCallRedirect(
@@ -614,7 +615,7 @@ private val BUILD_IDENTITY_BRIDGES = mapOf(
 @Suppress("unused")
 val photosDeviceProfileSpoofPatch = patch(
     name = "Spoof Pixel device profile",
-    description = "Emulates a generation-isolated Pixel XL (unlimited Original Quality), Pixel 5 (unlimited Storage Saver), or Pixel 9 Pro XL profile across android.os.Build and PackageManager APIs while suppressing conflicting newer Pixel flags.",
+    description = "Auto-locks to generation-isolated Pixel XL (4K Unlimited Original Quality) by default, with optional Pixel 5 (Unlimited Storage Saver) or Pixel 9 Pro XL emulation across android.os.Build and all 3 PackageManager APIs while suppressing conflicting newer Pixel flags.",
     default = true,
 ) {
     compatibleWith(COMPATIBILITY_PHOTOS)
@@ -625,7 +626,7 @@ val photosDeviceProfileSpoofPatch = patch(
 
     execute {
         markPhotosFeatureApplied(PhotosFeatureId.DEVICE_PROFILE_SPOOF)
-        applyPhotosDefault("photos_device_profile", photosDeviceProfileOption.value ?: "pixel_xl")
+        applyPhotosDefault("photos_device_profile", photosDeviceProfileOption.value ?: "auto")
 
         PhotosPatchKernel.redirectVirtualCallsToStatic(PACKAGE_MANAGER_CAPABILITY_REDIRECTS)
         PhotosPatchKernel.wrapStaticStringFieldReads("Landroid/os/Build;", BUILD_IDENTITY_BRIDGES)
