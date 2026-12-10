@@ -36,6 +36,7 @@ import android.widget.LinearLayout;
 import android.widget.OverScroller;
 
 import java.util.List;
+import java.util.Set;
 
 import app.zaxor.extension.zalo.navigation.ChatScreenGlass;
 import app.zaxor.extension.zalo.navigation.GlassTabIndicator;
@@ -308,6 +309,7 @@ public final class InboxTabDock extends LiquidGlassView {
             boolean showCounts,
             boolean tagsEnabled,
             List<ChatTags.Tag> customTags,
+            Set<InboxFilter.Mode> visibleModes,
             InboxFilter.Mode activeMode,
             String activeTagId,
             InboxFilter.CountSnapshot counts,
@@ -401,17 +403,9 @@ public final class InboxTabDock extends LiquidGlassView {
             }
         }
 
-        // Built-in tabs ordered cleanly: Ưu tiên, Khác, Chưa đọc, Cá nhân, Nhóm, Người lạ, OA
-        InboxFilter.Mode[] scrollableModes = {
-            InboxFilter.Mode.PRIORITY,
-            InboxFilter.Mode.OTHER,
-            InboxFilter.Mode.UNREAD,
-            InboxFilter.Mode.DIRECT,
-            InboxFilter.Mode.GROUPS,
-            InboxFilter.Mode.STRANGERS,
-            InboxFilter.Mode.OA,
-        };
-        for (InboxFilter.Mode mode : scrollableModes) {
+        // Built-in tabs filtered by user visibility toggles (default: Ưu tiên, Khác; extra tabs toggleable)
+        for (InboxFilter.Mode mode : InboxFilter.TOGGLEABLE_MODES) {
+            if (visibleModes != null && !visibleModes.contains(mode)) continue;
             boolean active = activeTagId == null && activeMode == mode;
             TabPillView pill = new TabPillView(ctx);
             pill.setAllCaps(false);

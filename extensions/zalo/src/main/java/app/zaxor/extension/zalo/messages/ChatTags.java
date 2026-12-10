@@ -1162,6 +1162,117 @@ public final class ChatTags {
         body.addView(rowsContainer, new LinearLayout.LayoutParams(
             ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
 
+        // Built-in tabs inline visibility toggles (1-tap show/hide Ưu tiên, Khác, Chưa đọc, Cá nhân, Nhóm, Người lạ, OA)
+        View builtInDivider = new View(activity);
+        builtInDivider.setBackgroundColor(dark ? 0x22FFFFFF : 0x18000000);
+        LinearLayout.LayoutParams divLp = new LinearLayout.LayoutParams(
+            ViewGroup.LayoutParams.MATCH_PARENT, Math.max(1, ZaloUi.px(activity, 0.75f)));
+        divLp.topMargin = ZaloUi.px(activity, 10);
+        divLp.bottomMargin = ZaloUi.px(activity, 8);
+        body.addView(builtInDivider, divLp);
+
+        LinearLayout builtInHeader = new LinearLayout(activity);
+        builtInHeader.setOrientation(LinearLayout.HORIZONTAL);
+        builtInHeader.setGravity(Gravity.CENTER_VERTICAL);
+        TextView builtInTitle = ZaloUi.text(activity,
+            vi ? "B\u1eadt / t\u1eaft tab m\u1eb7c \u0111\u1ecbnh" : "Built-in tabs on bar", dark);
+        builtInTitle.setTextSize(TypedValue.COMPLEX_UNIT_SP, 12.5f);
+        builtInTitle.setTypeface(Typeface.DEFAULT_BOLD);
+        builtInTitle.setTextColor(ZaloUi.secondaryText(dark));
+        builtInHeader.addView(builtInTitle, new LinearLayout.LayoutParams(
+            0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+
+        TextView presetMinimal = ZaloUi.text(activity, vi ? "T\u1ed1i gi\u1ea3n" : "Minimal", dark);
+        presetMinimal.setTextSize(TypedValue.COMPLEX_UNIT_SP, 12f);
+        presetMinimal.setTextColor(ZaloUi.accentColor(dark));
+        presetMinimal.setTypeface(Typeface.DEFAULT_BOLD);
+        presetMinimal.setPadding(ZaloUi.px(activity, 6), ZaloUi.px(activity, 2),
+            ZaloUi.px(activity, 6), ZaloUi.px(activity, 2));
+        builtInHeader.addView(presetMinimal);
+
+        TextView presetAll = ZaloUi.text(activity, vi ? "Hi\u1ec7n h\u1ebft" : "All", dark);
+        presetAll.setTextSize(TypedValue.COMPLEX_UNIT_SP, 12f);
+        presetAll.setTextColor(ZaloUi.secondaryText(dark));
+        presetAll.setPadding(ZaloUi.px(activity, 6), ZaloUi.px(activity, 2),
+            ZaloUi.px(activity, 2), ZaloUi.px(activity, 2));
+        builtInHeader.addView(presetAll);
+
+        LinearLayout.LayoutParams bhLp = new LinearLayout.LayoutParams(
+            ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        bhLp.bottomMargin = ZaloUi.px(activity, 6);
+        body.addView(builtInHeader, bhLp);
+
+        LinearLayout builtInGrid = new LinearLayout(activity);
+        builtInGrid.setOrientation(LinearLayout.VERTICAL);
+        body.addView(builtInGrid, new LinearLayout.LayoutParams(
+            ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+
+        final Runnable[] rebuildBuiltInRef = new Runnable[1];
+        rebuildBuiltInRef[0] = () -> {
+            builtInGrid.removeAllViews();
+            Set<InboxFilter.Mode> visible = InboxFilter.getVisibleModes(activity);
+            int accent = ZaloUi.accentColor(dark);
+            int perRow = 4;
+            int total = InboxFilter.TOGGLEABLE_MODES.length;
+            for (int start = 0; start < total; start += perRow) {
+                LinearLayout chipRow = new LinearLayout(activity);
+                chipRow.setOrientation(LinearLayout.HORIZONTAL);
+                chipRow.setGravity(Gravity.CENTER_VERTICAL);
+                int end = Math.min(total, start + perRow);
+                for (int idx = start; idx < end; idx++) {
+                    final InboxFilter.Mode mode = InboxFilter.TOGGLEABLE_MODES[idx];
+                    final boolean active = visible.contains(mode);
+                    TextView pill = new TextView(activity);
+                    pill.setText((active ? "\u2713 " : "") + mode.label(vi));
+                    pill.setTextSize(TypedValue.COMPLEX_UNIT_SP, 12f);
+                    pill.setSingleLine(true);
+                    pill.setEllipsize(TextUtils.TruncateAt.END);
+                    pill.setGravity(Gravity.CENTER);
+                    pill.setTypeface(active ? Typeface.DEFAULT_BOLD : Typeface.DEFAULT);
+                    pill.setTextColor(active
+                        ? (dark ? 0xFF8CCBFF : Color.WHITE)
+                        : (dark ? 0xFF9AA6B8 : 0xFF5A687A));
+                    pill.setPadding(ZaloUi.px(activity, 8), ZaloUi.px(activity, 6),
+                        ZaloUi.px(activity, 8), ZaloUi.px(activity, 6));
+                    GradientDrawable bg = new GradientDrawable();
+                    bg.setCornerRadius(ZaloUi.px(activity, 14));
+                    if (active) {
+                        bg.setColor(dark ? 0x550755BE : accent);
+                        bg.setStroke(Math.max(1, ZaloUi.px(activity, 1)), dark ? 0x998CCBFF : accent);
+                    } else {
+                        bg.setColor(dark ? 0x1EFFFFFF : 0x12000000);
+                        bg.setStroke(Math.max(1, ZaloUi.px(activity, 0.75f)), dark ? 0x26FFFFFF : 0x1C000000);
+                    }
+                    pill.setBackground(bg);
+                    pill.setOnClickListener(v -> {
+                        try { v.performHapticFeedback(HapticFeedbackConstants.CLOCK_TICK); } catch (Throwable ignored) { }
+                        InboxFilter.setModeVisible(activity, mode, !active);
+                        if (onChanged != null) onChanged.run();
+                        builtInGrid.post(rebuildBuiltInRef[0]);
+                    });
+                    LinearLayout.LayoutParams plp = new LinearLayout.LayoutParams(
+                        0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f);
+                    if (idx > start) plp.setMarginStart(ZaloUi.px(activity, 5));
+                    chipRow.addView(pill, plp);
+                }
+                LinearLayout.LayoutParams crLp = new LinearLayout.LayoutParams(
+                    ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+                if (start > 0) crLp.topMargin = ZaloUi.px(activity, 6);
+                builtInGrid.addView(chipRow, crLp);
+            }
+        };
+        presetMinimal.setOnClickListener(v -> {
+            InboxFilter.resetVisibleModes(activity);
+            if (onChanged != null) onChanged.run();
+            rebuildBuiltInRef[0].run();
+        });
+        presetAll.setOnClickListener(v -> {
+            InboxFilter.setVisibleModes(activity, InboxFilter.allToggleableModes());
+            if (onChanged != null) onChanged.run();
+            rebuildBuiltInRef[0].run();
+        });
+        rebuildBuiltInRef[0].run();
+
         ScrollView scroll = new ScrollView(activity);
         scroll.setVerticalScrollBarEnabled(false);
         scroll.addView(body, new FrameLayout.LayoutParams(

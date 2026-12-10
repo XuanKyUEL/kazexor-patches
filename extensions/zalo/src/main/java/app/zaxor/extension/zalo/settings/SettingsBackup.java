@@ -317,6 +317,7 @@ public final class SettingsBackup extends Fragment {
             ZaxorPrefs.CALL_RECORDING_AUDIO_CODEC,
             ZaxorPrefs.SETTINGS_LABEL,
             ZaxorPrefs.DEFAULT_INBOX_FILTER,
+            ZaxorPrefs.INBOX_FILTER_VISIBLE_MODES,
             ZaxorPrefs.CHAT_TAGS_DEFINITIONS_JSON,
             ZaxorPrefs.DEFAULT_PHOTO_QUALITY,
             ZaxorPrefs.INLINE_TRANSLATOR_LANG,
@@ -453,11 +454,15 @@ public final class SettingsBackup extends Fragment {
                 String s = (String) raw;
                 if (ZaxorPrefs.DEFAULT_INBOX_FILTER.equals(key)) {
                     String upper = s.trim().toUpperCase(Locale.ROOT);
-                    if ("UNREAD".equals(upper) || "DIRECT".equals(upper) || "GROUPS".equals(upper)
+                    if ("PRIORITY".equals(upper) || "OTHER".equals(upper)
+                            || "UNREAD".equals(upper) || "DIRECT".equals(upper) || "GROUPS".equals(upper)
                             || "STRANGERS".equals(upper) || "OA".equals(upper)) {
                         return upper;
                     }
                     return "ALL";
+                }
+                if (ZaxorPrefs.INBOX_FILTER_VISIBLE_MODES.equals(key)) {
+                    return app.zaxor.extension.zalo.messages.InboxFilter.sanitizeVisibleModes(s);
                 }
                 if (ZaxorPrefs.DEFAULT_PHOTO_QUALITY.equals(key)) {
                     String lower = s.trim().toLowerCase(Locale.ROOT);

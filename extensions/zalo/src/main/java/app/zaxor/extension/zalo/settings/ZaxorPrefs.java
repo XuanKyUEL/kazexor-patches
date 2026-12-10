@@ -165,6 +165,8 @@ public final class ZaxorPrefs {
     public static final String INBOX_FILTER_SHOW_COUNTS = "inbox_filter_show_counts";
     /** Apply Liquid Glass lens/blur styling to the Inbox filter bar when Liquid Glass is active; default on. */
     public static final String INBOX_FILTER_GLASS = "inbox_filter_glass";
+    /** Comma-separated visible built-in Inbox filter modes (or "NONE"); default "PRIORITY,OTHER". */
+    public static final String INBOX_FILTER_VISIBLE_MODES = "inbox_filter_visible_modes";
     /** Enable local custom Chat Tags ("Tem chat") in filter tabs, long-press menu, and chat list; default on. */
     public static final String CHAT_TAGS_ENABLED = "chat_tags_enabled";
     /** Show colored Tem chat pill badges directly on conversation rows in Messages list; default on. */

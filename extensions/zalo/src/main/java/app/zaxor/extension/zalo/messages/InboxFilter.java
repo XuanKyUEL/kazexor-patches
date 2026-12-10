@@ -1,18 +1,30 @@
 package app.zaxor.extension.zalo.messages;
 
+import android.app.Activity;
+import android.app.Dialog;
 import android.content.Context;
 import android.content.res.ColorStateList;
+import android.graphics.Color;
+import android.graphics.Typeface;
+import android.graphics.drawable.ColorDrawable;
 import android.graphics.drawable.Drawable;
+import android.graphics.drawable.GradientDrawable;
 import android.graphics.drawable.RippleDrawable;
 import android.os.Build;
 import android.os.Handler;
 import android.os.Looper;
+import android.util.TypedValue;
 import android.view.Gravity;
+import android.view.HapticFeedbackConstants;
 import android.view.View;
 import android.view.ViewGroup;
+import android.view.Window;
+import android.widget.CheckBox;
 import android.widget.FrameLayout;
 import android.widget.LinearLayout;
 import android.widget.RelativeLayout;
+import android.widget.ScrollView;
+import android.widget.TextView;
 import android.widget.Toast;
 
 import java.lang.ref.WeakReference;
@@ -21,10 +33,12 @@ import java.lang.reflect.Method;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
+import java.util.EnumSet;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
+import java.util.Set;
 import java.util.WeakHashMap;
 
 import app.zaxor.extension.zalo.buglog.Patch;
@@ -48,6 +62,19 @@ public final class InboxFilter {
     private static final String ZDS_TAB_BAR_CLASS = "com.zing.zalo.zdesign.component.tab.ZdsTabBar";
     private static final String MY_CLOUD_UID = "204278670";
     private static final String ZALO_SYSTEM_UID = "68386082";
+    public static final String DEFAULT_VISIBLE_MODES = "PRIORITY,OTHER";
+    public static final String NONE_VISIBLE_TOKEN = "NONE";
+
+    /** All built-in tabs that the user can individually show or hide on the floating dock (ALL stays pinned). */
+    public static final Mode[] TOGGLEABLE_MODES = {
+        Mode.PRIORITY,
+        Mode.OTHER,
+        Mode.UNREAD,
+        Mode.DIRECT,
+        Mode.GROUPS,
+        Mode.STRANGERS,
+        Mode.OA,
+    };
 
     public enum Mode {
         ALL,
@@ -157,6 +184,287 @@ public final class InboxFilter {
         refreshAllBars(false);
     }
 
+    /** Returns the clean default visible built-in modes ({@link Mode#PRIORITY}, {@link Mode#OTHER}). */
+    public static Set<Mode> defaultVisibleModes() {
+        return EnumSet.of(Mode.PRIORITY, Mode.OTHER);
+    }
+
+    /** Returns all 7 toggleable built-in modes. */
+    public static Set<Mode> allToggleableModes() {
+        return EnumSet.of(
+            Mode.PRIORITY, Mode.OTHER, Mode.UNREAD, Mode.DIRECT, Mode.GROUPS, Mode.STRANGERS, Mode.OA);
+    }
+
+    /**
+     * Parses a persisted comma-separated visible-modes preference string into a {@link Set}.
+     * Blank/unset falls back to {@link #defaultVisibleModes()} (Ưu tiên + Khác); {@code "NONE"}
+     * hides every optional built-in tab so only {@code Tất cả} and custom tabs remain.
+     */
+    public static Set<Mode> parseVisibleModes(String raw) {
+        if (raw == null || raw.trim().isEmpty()) {
+            return defaultVisibleModes();
+        }
+        String trimmed = raw.trim().toUpperCase(Locale.ROOT);
+        if (NONE_VISIBLE_TOKEN.equals(trimmed)) {
+            return EnumSet.noneOf(Mode.class);
+        }
+        EnumSet<Mode> out = EnumSet.noneOf(Mode.class);
+        String[] parts = trimmed.split(",");
+        for (String part : parts) {
+            String token = part.trim();
+            if (token.isEmpty()) continue;
+            for (Mode m : TOGGLEABLE_MODES) {
+                if (m.name().equals(token)) {
+                    out.add(m);
+                    break;
+                }
+            }
+        }
+        return out;
+    }
+
+    /** Serializes a set of visible built-in modes into canonical comma-separated order (or {@code "NONE"}). */
+    public static String serializeVisibleModes(Set<Mode> modes) {
+        if (modes == null || modes.isEmpty()) return NONE_VISIBLE_TOKEN;
+        StringBuilder sb = new StringBuilder();
+        for (Mode m : TOGGLEABLE_MODES) {
+            if (modes.contains(m)) {
+                if (sb.length() > 0) sb.append(',');
+                sb.append(m.name());
+            }
+        }
+        return sb.length() == 0 ? NONE_VISIBLE_TOKEN : sb.toString();
+    }
+
+    /** Strict sanitizer used by {@code SettingsBackup} when importing {@code INBOX_FILTER_VISIBLE_MODES}. */
+    public static String sanitizeVisibleModes(String raw) {
+        if (raw == null || raw.trim().isEmpty()) return "";
+        return serializeVisibleModes(parseVisibleModes(raw));
+    }
+
+    /** Formats a human-readable summary of currently visible built-in tabs for Settings subtitles. */
+    public static String formatVisibleModesSummary(Set<Mode> visible, boolean vietnamese) {
+        if (visible == null || visible.isEmpty()) {
+            return vietnamese
+                ? "Ch\u1ec9 hi\u1ec7n T\u1ea5t c\u1ea3 & tab t\u00f9y ch\u1ec9nh (0/" + TOGGLEABLE_MODES.length + ")"
+                : "Only All & custom tabs (0/" + TOGGLEABLE_MODES.length + ")";
+        }
+        StringBuilder sb = new StringBuilder();
+        int count = 0;
+        for (Mode m : TOGGLEABLE_MODES) {
+            if (visible.contains(m)) {
+                if (count > 0) sb.append(" \u00b7 ");
+                sb.append(m.label(vietnamese));
+                count++;
+            }
+        }
+        return sb.toString() + " (" + count + "/" + TOGGLEABLE_MODES.length + ")";
+    }
+
+    public static Set<Mode> getVisibleModes(Context context) {
+        if (context == null) return defaultVisibleModes();
+        String raw = ZaxorPrefs.of(context).getString(ZaxorPrefs.INBOX_FILTER_VISIBLE_MODES, "");
+        return parseVisibleModes(raw);
+    }
+
+    public static boolean isModeVisible(Context context, Mode mode) {
+        if (mode == null || mode == Mode.ALL) return true;
+        return getVisibleModes(context).contains(mode);
+    }
+
+    public static void setVisibleModes(Context context, Set<Mode> modes) {
+        if (context == null) return;
+        Set<Mode> clean = modes == null ? EnumSet.noneOf(Mode.class) : EnumSet.copyOf(
+            modes.isEmpty() ? EnumSet.noneOf(Mode.class) : modes);
+        clean.remove(Mode.ALL);
+        ZaxorPrefs.of(context).edit()
+            .putString(ZaxorPrefs.INBOX_FILTER_VISIBLE_MODES, serializeVisibleModes(clean))
+            .apply();
+        boolean switchedActive = activeTagId == null && activeMode != Mode.ALL && !clean.contains(activeMode);
+        if (switchedActive) {
+            activeMode = Mode.ALL;
+            MessagesTab.refreshList(Patch.INBOX_FILTER_CHIPS);
+        }
+        refreshAllBars(switchedActive);
+    }
+
+    public static void setModeVisible(Context context, Mode mode, boolean visible) {
+        if (context == null || mode == null || mode == Mode.ALL) return;
+        Set<Mode> next = getVisibleModes(context);
+        if (visible) {
+            next.add(mode);
+        } else {
+            next.remove(mode);
+        }
+        setVisibleModes(context, next);
+    }
+
+    public static void resetVisibleModes(Context context) {
+        setVisibleModes(context, defaultVisibleModes());
+    }
+
+    /**
+     * Opens a Liquid Glass dialog allowing the user to toggle each built-in filter tab
+     * (Ưu tiên, Khác, Chưa đọc, Cá nhân, Nhóm, Người lạ, OA) individually, with 1-tap presets.
+     */
+    public static void showVisibleTabsDialog(Context context, boolean dark, boolean vi, Runnable onChanged) {
+        Activity activity = ZaloEnv.activityOf(context);
+        if (activity == null || activity.isFinishing() || activity.isDestroyed()) return;
+
+        Dialog dialog = new Dialog(activity);
+        dialog.requestWindowFeature(Window.FEATURE_NO_TITLE);
+        dialog.setCanceledOnTouchOutside(true);
+
+        LinearLayout box = new LinearLayout(activity);
+        box.setOrientation(LinearLayout.VERTICAL);
+        box.setPadding(ZaloUi.px(activity, 18), ZaloUi.px(activity, 18),
+            ZaloUi.px(activity, 18), ZaloUi.px(activity, 14));
+        GradientDrawable fallback = new GradientDrawable();
+        fallback.setColor(ZaloUi.dialogColor(activity, dark));
+        fallback.setCornerRadius(ZaloUi.px(activity, 18));
+        box.setBackground(fallback);
+
+        TextView title = ZaloUi.text(activity,
+            vi ? "B\u1eadt / t\u1eaft tab m\u1eb7c \u0111\u1ecbnh" : "Show / hide built-in tabs", dark);
+        title.setTextSize(TypedValue.COMPLEX_UNIT_SP, 17);
+        title.setTypeface(Typeface.create(title.getTypeface(), Typeface.BOLD));
+        LinearLayout.LayoutParams tlp = new LinearLayout.LayoutParams(
+            ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        tlp.bottomMargin = ZaloUi.px(activity, 4);
+        box.addView(title, tlp);
+
+        TextView subtitle = ZaloUi.text(activity,
+            vi ? "Ch\u1ecdn c\u00e1c tab hi\u1ec7n tr\u00ean thanh k\u00ednh l\u1ecfng (T\u1ea5t c\u1ea3 lu\u00f4n ghim b\u00ean tr\u00e1i)."
+               : "Choose which built-in tabs appear on the glass dock (All stays pinned on the left).", dark);
+        subtitle.setTextSize(TypedValue.COMPLEX_UNIT_SP, 12);
+        subtitle.setTextColor(ZaloUi.secondaryText(dark));
+        LinearLayout.LayoutParams subLp = new LinearLayout.LayoutParams(
+            ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        subLp.bottomMargin = ZaloUi.px(activity, 10);
+        box.addView(subtitle, subLp);
+
+        ScrollView scroll = new ScrollView(activity);
+        scroll.setVerticalScrollBarEnabled(false);
+        LinearLayout list = new LinearLayout(activity);
+        list.setOrientation(LinearLayout.VERTICAL);
+        scroll.addView(list, new FrameLayout.LayoutParams(
+            ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+
+        final Set<Mode> current = getVisibleModes(activity);
+        final CheckBox[] boxes = new CheckBox[TOGGLEABLE_MODES.length];
+        final boolean[] syncing = { false };
+
+        for (int i = 0; i < TOGGLEABLE_MODES.length; i++) {
+            final Mode mode = TOGGLEABLE_MODES[i];
+            LinearLayout row = new LinearLayout(activity);
+            row.setOrientation(LinearLayout.HORIZONTAL);
+            row.setGravity(Gravity.CENTER_VERTICAL);
+            row.setPadding(ZaloUi.px(activity, 4), ZaloUi.px(activity, 6),
+                ZaloUi.px(activity, 4), ZaloUi.px(activity, 6));
+
+            CheckBox cb = new CheckBox(activity);
+            cb.setChecked(current.contains(mode));
+            cb.setOnCheckedChangeListener((btn, checked) -> {
+                if (syncing[0]) return;
+                try { btn.performHapticFeedback(HapticFeedbackConstants.CLOCK_TICK); } catch (Throwable ignored) { }
+                if (checked) current.add(mode);
+                else current.remove(mode);
+                setVisibleModes(activity, current);
+                if (onChanged != null) onChanged.run();
+            });
+            boxes[i] = cb;
+            row.addView(cb);
+
+            TextView label = ZaloUi.text(activity, mode.label(vi), dark);
+            label.setTextSize(TypedValue.COMPLEX_UNIT_SP, 15);
+            LinearLayout.LayoutParams llp = new LinearLayout.LayoutParams(
+                0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f);
+            llp.setMarginStart(ZaloUi.px(activity, 8));
+            row.addView(label, llp);
+
+            row.setOnClickListener(v -> cb.setChecked(!cb.isChecked()));
+            list.addView(row);
+        }
+
+        LinearLayout.LayoutParams scrollLp = new LinearLayout.LayoutParams(
+            ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        scrollLp.bottomMargin = ZaloUi.px(activity, 12);
+        box.addView(scroll, scrollLp);
+
+        Runnable applyPreset = () -> {
+            syncing[0] = true;
+            for (int i = 0; i < TOGGLEABLE_MODES.length; i++) {
+                boxes[i].setChecked(current.contains(TOGGLEABLE_MODES[i]));
+            }
+            syncing[0] = false;
+            setVisibleModes(activity, current);
+            if (onChanged != null) onChanged.run();
+        };
+
+        LinearLayout actions = new LinearLayout(activity);
+        actions.setOrientation(LinearLayout.HORIZONTAL);
+        actions.setGravity(Gravity.CENTER_VERTICAL);
+
+        TextView minimalBtn = ZaloUi.text(activity, vi ? "T\u1ed1i gi\u1ea3n" : "Minimal", dark);
+        minimalBtn.setTextSize(TypedValue.COMPLEX_UNIT_SP, 13);
+        minimalBtn.setTextColor(ZaloUi.accentColor(dark));
+        minimalBtn.setTypeface(Typeface.DEFAULT_BOLD);
+        minimalBtn.setPadding(ZaloUi.px(activity, 4), ZaloUi.px(activity, 8),
+            ZaloUi.px(activity, 8), ZaloUi.px(activity, 8));
+        minimalBtn.setOnClickListener(v -> {
+            current.clear();
+            current.addAll(defaultVisibleModes());
+            applyPreset.run();
+        });
+        actions.addView(minimalBtn);
+
+        TextView allBtn = ZaloUi.text(activity, vi ? "Hi\u1ec7n h\u1ebft" : "Show all", dark);
+        allBtn.setTextSize(TypedValue.COMPLEX_UNIT_SP, 13);
+        allBtn.setTextColor(ZaloUi.secondaryText(dark));
+        allBtn.setPadding(ZaloUi.px(activity, 6), ZaloUi.px(activity, 8),
+            ZaloUi.px(activity, 6), ZaloUi.px(activity, 8));
+        allBtn.setOnClickListener(v -> {
+            current.clear();
+            current.addAll(allToggleableModes());
+            applyPreset.run();
+        });
+        actions.addView(allBtn);
+
+        TextView noneBtn = ZaloUi.text(activity, vi ? "\u1ea8n h\u1ebft" : "Hide all", dark);
+        noneBtn.setTextSize(TypedValue.COMPLEX_UNIT_SP, 13);
+        noneBtn.setTextColor(ZaloUi.secondaryText(dark));
+        noneBtn.setPadding(ZaloUi.px(activity, 6), ZaloUi.px(activity, 8),
+            ZaloUi.px(activity, 6), ZaloUi.px(activity, 8));
+        noneBtn.setOnClickListener(v -> {
+            current.clear();
+            applyPreset.run();
+        });
+        actions.addView(noneBtn);
+
+        actions.addView(new View(activity), new LinearLayout.LayoutParams(0, 1, 1f));
+
+        TextView doneBtn = ZaloUi.button(activity, vi ? "Xong" : "Done", true, dark);
+        doneBtn.setOnClickListener(v -> dialog.dismiss());
+        actions.addView(doneBtn);
+
+        box.addView(actions, new LinearLayout.LayoutParams(
+            ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+
+        dialog.setContentView(box);
+        Window window = dialog.getWindow();
+        if (window != null) {
+            window.setBackgroundDrawable(new ColorDrawable(Color.TRANSPARENT));
+        }
+        ChatScreenGlass.applyDialogGlass(dialog, box, activity, dark);
+        dialog.show();
+        if (window != null) {
+            int width = Math.min(
+                activity.getResources().getDisplayMetrics().widthPixels - ZaloUi.px(activity, 32),
+                ZaloUi.px(activity, 360));
+            window.setLayout(width, ViewGroup.LayoutParams.WRAP_CONTENT);
+        }
+    }
+
     public static Mode activeMode() {
         return activeMode;
     }
@@ -192,6 +500,9 @@ public final class InboxFilter {
         if (context == null) return;
         Mode next = mode == null ? Mode.ALL : mode;
         ZaxorPrefs.of(context).edit().putString(ZaxorPrefs.DEFAULT_INBOX_FILTER, next.name()).apply();
+        if (next != Mode.ALL && !isModeVisible(context, next)) {
+            setModeVisible(context, next, true);
+        }
         defaultApplied = true;
         setActiveMode(next);
     }
@@ -704,12 +1015,13 @@ public final class InboxFilter {
             boolean showCounts = isShowCountsEnabled(context);
             boolean tagsEnabled = ChatTags.isEnabled(context);
             List<ChatTags.Tag> tags = tagsEnabled ? ChatTags.getTags(context) : Collections.emptyList();
+            Set<Mode> visibleModes = getVisibleModes(context);
             String scrollTarget = pendingScrollTagId;
             pendingScrollTagId = null;
 
             handle.dock.renderState(
                 dark, vietnamese, glassOn, softBlur, showCounts, tagsEnabled,
-                tags, activeMode, tagsEnabled ? activeTagId : null, lastCounts, scrollTarget);
+                tags, visibleModes, activeMode, tagsEnabled ? activeTagId : null, lastCounts, scrollTarget);
         } catch (Throwable failure) {
             ZaxorLog.swallowedOnce(Patch.INBOX_FILTER_CHIPS, TAG, "applyBarState failed", failure);
         }

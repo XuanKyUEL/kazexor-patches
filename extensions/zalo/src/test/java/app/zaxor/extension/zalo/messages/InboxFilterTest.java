@@ -155,4 +155,31 @@ public class InboxFilterTest {
         assertTrue(((darkFrost[1] >>> 24) & 0xFF) > ((darkFrost[0] >>> 24) & 0xFF));
         assertEquals(0x0010B981, lightFrost[2] & 0x00FFFFFF);
     }
+
+    @Test
+    public void parsesSerializesSanitizesAndSummarizesVisibleBuiltInModes() {
+        // Unset/blank defaults to minimal Priority + Other (hiding Groups/Strangers/OA unless enabled)
+        java.util.Set<InboxFilter.Mode> def = InboxFilter.parseVisibleModes("");
+        assertEquals(2, def.size());
+        assertTrue(def.contains(InboxFilter.Mode.PRIORITY));
+        assertTrue(def.contains(InboxFilter.Mode.OTHER));
+        assertFalse(def.contains(InboxFilter.Mode.GROUPS));
+        assertFalse(def.contains(InboxFilter.Mode.STRANGERS));
+        assertFalse(def.contains(InboxFilter.Mode.OA));
+        assertEquals("PRIORITY,OTHER", InboxFilter.serializeVisibleModes(def));
+
+        // Explicit NONE hides all optional built-in tabs
+        java.util.Set<InboxFilter.Mode> none = InboxFilter.parseVisibleModes("NONE");
+        assertTrue(none.isEmpty());
+        assertEquals("NONE", InboxFilter.serializeVisibleModes(none));
+        assertTrue(InboxFilter.formatVisibleModesSummary(none, true).contains("0/7"));
+
+        // Sanitizer strips invalid/ALL tokens and canonicalizes order
+        assertEquals("PRIORITY,GROUPS,OA", InboxFilter.sanitizeVisibleModes("oa, all, INVALID, groups, priority"));
+        assertEquals("", InboxFilter.sanitizeVisibleModes("   "));
+        assertTrue(InboxFilter.formatVisibleModesSummary(def, true).contains("\u01afu ti\u00ean"));
+        assertTrue(InboxFilter.formatVisibleModesSummary(def, false).contains("Priority"));
+        assertTrue(app.zaxor.extension.zalo.settings.SettingsBackup.isBackupableKey(
+            app.zaxor.extension.zalo.settings.ZaxorPrefs.INBOX_FILTER_VISIBLE_MODES));
+    }
 }
