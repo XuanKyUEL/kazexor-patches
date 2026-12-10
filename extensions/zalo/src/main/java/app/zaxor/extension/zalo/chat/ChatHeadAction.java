@@ -415,7 +415,7 @@ public final class ChatHeadAction {
     }
 
     /** Overlay windows Zalo has added in this process, with the alpha Zalo asked for. */
-    private static final class OverlayWindow {
+    static final class OverlayWindow {
         final WeakReference<View> view;
         WeakReference<ViewManager> manager = new WeakReference<>(null);
         float requestedAlpha;
@@ -423,6 +423,10 @@ public final class ChatHeadAction {
         /** View visibility the WindowManager last got this window's params for; -1 before the first. */
         int sentVisibility = -1;
         ViewTreeObserver.OnPreDrawListener guard;
+        /** Keyboard inset and top of the visible frame the chat was last laid out for; -1 before the first frame. */
+        int keyboardInset = -1;
+        int keyboardTop = -1;
+        final Rect visibleFrame = new Rect();
 
         OverlayWindow(View view, float requestedAlpha, float appliedAlpha) {
             this.view = new WeakReference<>(view);
@@ -718,6 +722,63 @@ public final class ChatHeadAction {
                 + ", window " + root.getHeight() + ")");
     }
 
+    /** Class of the layout that places Zalo's chat header, message list and composer. */
+    static final String CHAT_FRAME_LAYOUT_CLASS = "com.zing.zalo.ui.chat.ChatFrameLayout";
+    /** Keyboard state {@link #relayoutChatOnKeyboardChange} last logged: "open"/"closed" and the layout count. */
+    private static String sLoggedChatRelayout;
+
+    /**
+     * Mini Chat windows are not resized for the keyboard, so nothing makes Zalo measure the chat
+     * again when the keyboard opens or closes: {@code ChatFrameLayout} reads the keyboard height only
+     * in its own measure and layout passes, and moves the composer only when something else in the
+     * chat happens to ask for a layout. In an Activity the resized window does that at once.
+     * When the keyboard inset or the visible frame of a Mini Chat window changes, ask every
+     * {@code ChatFrameLayout} in it for a new layout, so the composer follows the keyboard in the
+     * next frame.
+     */
+    static void relayoutChatOnKeyboardChange(OverlayWindow window, View view) {
+        if (Build.VERSION.SDK_INT < 30 || !view.isAttachedToWindow() || !MiniChatRestMode.isHost(view)) return;
+        view.getWindowVisibleDisplayFrame(window.visibleFrame);
+        int inset = Api30Insets.imeBottom(view);
+        int top = window.visibleFrame.bottom;
+        if (!keyboardChanged(window, inset, top)) return;
+        int layouts = requestChatLayouts(view);
+        String state = (inset > 0 ? "open" : "closed") + " " + layouts;
+        if (state.equals(sLoggedChatRelayout)) return;
+        sLoggedChatRelayout = state;
+        ZaxorLog.d(Patch.CHAT_HEADS_INSTEAD_OF_ANDROID_BUBBLES, TAG,
+            "Mini Chat keyboard " + (inset > 0 ? "opened" : "closed") + " (IME inset " + inset
+                + ", keyboard top " + top + ", window " + view.getHeight() + "): asked "
+                + layouts + " chat layout" + (layouts == 1 ? "" : "s") + " to measure again");
+    }
+
+    /**
+     * Records the keyboard inset and visible frame bottom {@code window} is laid out for. True when
+     * either changed since the last frame; false on the first frame, which Zalo lays out itself.
+     */
+    static boolean keyboardChanged(OverlayWindow window, int inset, int top) {
+        boolean first = window.keyboardInset < 0;
+        boolean changed = inset != window.keyboardInset || top != window.keyboardTop;
+        window.keyboardInset = inset;
+        window.keyboardTop = top;
+        return changed && !first;
+    }
+
+    /** Requests a layout of every {@code ChatFrameLayout} in {@code view}'s tree; returns how many. */
+    static int requestChatLayouts(View view) {
+        if (CHAT_FRAME_LAYOUT_CLASS.equals(view.getClass().getName())) {
+            view.requestLayout();
+            return 1;
+        }
+        if (!(view instanceof ViewGroup)) return 0;
+        ViewGroup group = (ViewGroup) view;
+        int count = 0;
+        for (int i = 0, children = group.getChildCount(); i < children; i++) {
+            count += requestChatLayouts(group.getChildAt(i));
+        }
+        return count;
+    }
+
     /** {@link MiniChatRestMode} started or stopped holding {@code view}'s window at alpha 0. */
     static void onRestModeChanged(View view) {
         reconcileOverlayWindows(view.getContext(), null, null);
@@ -741,6 +802,12 @@ public final class ChatHeadAction {
                     } catch (Throwable error) {
                         ZaxorLog.swallowedOnce(Patch.CHAT_HEADS_INSTEAD_OF_ANDROID_BUBBLES, TAG,
                             "Mini Chat overlay guard failed", error);
+                    }
+                    try {
+                        relayoutChatOnKeyboardChange(window, current);
+                    } catch (Throwable error) {
+                        ZaxorLog.swallowedOnce(Patch.CHAT_HEADS_INSTEAD_OF_ANDROID_BUBBLES, TAG,
+                            "Mini Chat keyboard relayout failed", error);
                     }
                 }
                 return true;

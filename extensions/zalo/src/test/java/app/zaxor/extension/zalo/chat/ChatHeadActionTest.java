@@ -486,6 +486,21 @@ public class ChatHeadActionTest {
     }
 
     @Test
+    public void miniChatRelaysOutOnlyWhenTheKeyboardChanges() {
+        ChatHeadAction.OverlayWindow window = new ChatHeadAction.OverlayWindow(null, 1.0f, 1.0f);
+        // The first frame is laid out by Zalo itself.
+        assertFalse(ChatHeadAction.keyboardChanged(window, 0, 3200));
+        assertFalse(ChatHeadAction.keyboardChanged(window, 0, 3200));
+        // The keyboard opens: the inset and the visible frame change, together or one frame apart.
+        assertTrue(ChatHeadAction.keyboardChanged(window, 1283, 3200));
+        assertTrue(ChatHeadAction.keyboardChanged(window, 1283, 1917));
+        assertFalse(ChatHeadAction.keyboardChanged(window, 1283, 1917));
+        // It closes.
+        assertTrue(ChatHeadAction.keyboardChanged(window, 0, 3200));
+        assertFalse(ChatHeadAction.keyboardChanged(window, 0, 3200));
+    }
+
+    @Test
     public void requestedAlphaIsClampedToValidRange() {
         assertEquals(1.0f, ChatHeadAction.sanitizeRequestedAlpha(Float.NaN), 0.0f);
         assertEquals(1.0f, ChatHeadAction.sanitizeRequestedAlpha(3.0f), 0.0f);
