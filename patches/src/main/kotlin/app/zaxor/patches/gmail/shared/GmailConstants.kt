@@ -42,8 +42,7 @@ internal object GmailConstants {
         appIconColor = 0xFFFFFF,
         targets = listOf(
             AppTarget(version = "2026.11.09.1019722178.Release", minSdk = 32),
-            AppTarget(version = "2026.11.02.1012472355.Release", minSdk = 32),
-            AppTarget(version = null, minSdk = 26),
+            AppTarget(version = null, isExperimental = true, minSdk = 26),
         ),
     )
 }

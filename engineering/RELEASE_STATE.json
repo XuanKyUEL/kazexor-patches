@@ -1,9 +1,9 @@
 {
-  "generated_at_utc": "2026-12-10T12:42:54Z",
-  "cycle_state": "IN_PROGRESS",
+  "generated_at_utc": "2026-12-10T12:52:54Z",
+  "cycle_state": "READY_FOR_DEV_RELEASE",
   "baseline_origin_main_sha": "5e8b38763e904f3a9002023405cc611834ade4a1",
-  "baseline_origin_dev_sha": "612276d708c2612574766765efbec73c305a13ad",
-  "current_dev_head_sha": "ef7fd3465269255ef414bc0695aee96d03c9a223",
+  "baseline_origin_dev_sha": "e254dc633a607b3976ddc81228b3f718ce6c983c",
+  "current_dev_head_sha": "d3637edd529016a9485c835cc02af3d5c90219ab",
   "latest_stable_tag": "v1.95.0",
   "dev_release_tag": null,
   "dev_release_url": null,

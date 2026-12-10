@@ -51,17 +51,8 @@ object SpotifyConstants {
         signatures = setOf(SPOTIFY_SIGNATURE_SHA256),
         targets = listOf(
             AppTarget(
-                version = "9.2.6.2785",
-                versionCodes = mapOf(SupportedAbi.ARM64_V8A to 149179431),
-                minSdk = 26,
-            ),
-            AppTarget(
-                version = "9.2.4.2659",
-                minSdk = 26,
-            ),
-            AppTarget(
-                version = "9.2.4.2644",
-                versionCodes = mapOf(SupportedAbi.ARM64_V8A to 148916300),
+                version = "9.2.8.2987",
+                versionCodes = mapOf(SupportedAbi.ARM64_V8A to 149442989),
                 minSdk = 26,
             ),
             AppTarget(

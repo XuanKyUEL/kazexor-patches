@@ -52,16 +52,6 @@ internal object CapCutConstants {
                 minSdk = 26,
             ),
             AppTarget(
-                version = "20.3.0",
-                versionCodes = mapOf(SupportedAbi.ARM64_V8A to 20300002),
-                minSdk = 26,
-            ),
-            AppTarget(
-                version = "20.0.0",
-                versionCodes = mapOf(SupportedAbi.ARM64_V8A to 20001600),
-                minSdk = 26,
-            ),
-            AppTarget(
                 version = null,
                 isExperimental = true,
                 minSdk = 26,

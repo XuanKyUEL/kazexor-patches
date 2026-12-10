@@ -69,9 +69,7 @@ object MessengerConstants {
         formFactor = FormFactor.MOBILE,
         signatures = setOf(META_CERT_SHA256_API33, META_CERT_SHA256_LEGACY),
         targets = listOf(
-            AppTarget(version = "590.0.0.12.199", minSdk = 28),
             AppTarget(version = "589.0.0.118.98", minSdk = 28),
-            AppTarget(version = "588.1.0.66.98", minSdk = 28),
             AppTarget(version = null, isExperimental = true, minSdk = 28),
         ),
     )

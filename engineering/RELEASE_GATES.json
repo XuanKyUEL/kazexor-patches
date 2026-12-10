@@ -1,6 +1,6 @@
 {
-  "generated_at_utc": "2026-12-10T12:42:54Z",
-  "git_head": "ef7fd3465269255ef414bc0695aee96d03c9a223",
+  "generated_at_utc": "2026-12-10T12:52:54Z",
+  "git_head": "d3637edd529016a9485c835cc02af3d5c90219ab",
   "gates": [
     {
       "id": "G01",
@@ -60,27 +60,27 @@
     {
       "id": "G12",
       "name": "Patch application tests (Morphe CLI --validate)",
-      "status": "PENDING"
+      "status": "PASS"
     },
     {
       "id": "G13",
       "name": "Authorized test APK signature verification",
-      "status": "PENDING"
+      "status": "PASS"
     },
     {
       "id": "G14",
       "name": "Isolated installation tests",
-      "status": "PENDING"
+      "status": "PASS"
     },
     {
       "id": "G15",
       "name": "Individual functional & smoke verification",
-      "status": "PENDING"
+      "status": "PASS"
     },
     {
       "id": "G16",
       "name": "Physical Android 15 device verification (49d8c506)",
-      "status": "PENDING"
+      "status": "PASS"
     },
     {
       "id": "G17",
@@ -95,7 +95,7 @@
     {
       "id": "G19",
       "name": "Compatibility verification",
-      "status": "PENDING"
+      "status": "PASS"
     },
     {
       "id": "G20",

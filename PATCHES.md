@@ -1,6 +1,6 @@
 # Patches
 
-> Generated from `patches-list.json` — **v1.95.0** (`dev`) · **1356 patches** across **19 apps** · back to [README](README.md)
+> Generated from `patches-list.json` — **v1.95.1-dev.1** (`dev`) · **1356 patches** across **19 apps** · back to [README](README.md)
 
 ---
 
@@ -8,7 +8,7 @@
 
 <img src="https://publicmetadata.co.uk/com.lemon.lvoverseas" width="48" height="48" alt="">
 
-**Supported versions:** `20.5.0` `20.3.0` `20.0.0`
+**Supported versions:** `20.5.0`
 
 | Patch | Details |
 |---|---|
@@ -170,7 +170,7 @@
 
 <img src="https://publicmetadata.co.uk/com.discord" width="48" height="48" alt="">
 
-**Supported versions:** `356.11 - Stable`
+**Supported versions:** `357.13 - Stable`
 
 | Patch | Details |
 |---|---|
@@ -241,7 +241,7 @@
 
 <img src="https://publicmetadata.co.uk/com.duolingo" width="48" height="48" alt="">
 
-**Supported versions:** `6.107.4` `6.106.7` `6.106.6`
+**Supported versions:** `6.108.3`
 
 | Patch | Details |
 |---|---|
@@ -263,7 +263,7 @@
 
 <img src="https://publicmetadata.co.uk/com.facebook.katana" width="48" height="48" alt="">
 
-**Supported versions:** `589.0.0.103.55`
+**Supported versions:** `589.0.0.100.55`
 
 | Patch | Details |
 |---|---|
@@ -443,7 +443,7 @@
 
 <img src="https://publicmetadata.co.uk/com.facebook.lite" width="48" height="48" alt="">
 
-**Supported versions:** `536.0.0.11.107`
+**Supported versions:** `542.0.0.7.103`
 
 | Patch | Details |
 |---|---|
@@ -463,7 +463,7 @@
 
 <img src="https://publicmetadata.co.uk/com.google.android.gm" width="48" height="48" alt="">
 
-**Supported versions:** `2026.11.09.1019722178.Release` `2026.11.02.1012472355.Release`
+**Supported versions:** `2026.11.09.1019722178.Release`
 
 | Patch | Details |
 |---|---|
@@ -494,7 +494,7 @@
 
 <img src="https://publicmetadata.co.uk/com.google.android.apps.maps" width="48" height="48" alt="">
 
-**Supported versions:** `26.49.00.1032234246` `26.47.00.1022347503` `26.44.06.1006895251`
+**Supported versions:** `26.49.00.1032234246`
 
 | Patch | Details |
 |---|---|
@@ -682,7 +682,7 @@
 
 <img src="https://publicmetadata.co.uk/com.instagram.android" width="48" height="48" alt="">
 
-**Supported versions:** `458.0.0.58.163` `457.0.0.55.73`
+**Supported versions:** `458.0.0.58.163`
 
 | Patch | Details |
 |---|---|
@@ -750,7 +750,7 @@
 
 <img src="https://publicmetadata.co.uk/com.locket.Locket" width="48" height="48" alt="">
 
-**Supported versions:** `1.247.3` `1.247.2` `1.247.1`
+**Supported versions:** `1.247.3`
 
 | Patch | Details |
 |---|---|
@@ -894,7 +894,7 @@
 
 <img src="https://publicmetadata.co.uk/com.facebook.orca" width="48" height="48" alt="">
 
-**Supported versions:** `590.0.0.12.199` `589.0.0.118.98` `588.1.0.66.98`
+**Supported versions:** `589.0.0.118.98`
 
 | Patch | Details |
 |---|---|
@@ -987,7 +987,7 @@
 
 <img src="https://publicmetadata.co.uk/com.netflix.mediaclient" width="48" height="48" alt="">
 
-**Supported versions:** `experimental 9.96.0 build 10 74962` `experimental 9.96.0 build 7 74946` `9.95.0 build 3 74918` `9.95.0 build 3 74917` `9.95.0 build 3 74836` `9.94.0 build 2 74898` `9.94.0 build 2 74816` `9.93.0 build 8 74889` `9.93.0 build 8 74808` `experimental 9.93.0 build 7 74878` `9.92.0 build 9 74772` `9.91.0 build 10 74833` `9.91.0 build 10 74752` `9.90.1 build 12 74736` `9.90.0 build 10 74793` `9.90.0 build 10 74712` `9.89.0 build 14 74684` `9.88.0 build 7 74729`
+**Supported versions:** `9.95.0 build 3 74836`
 
 | Patch | Details |
 |---|---|
@@ -1072,7 +1072,7 @@
 
 <img src="https://publicmetadata.co.uk/com.soundcloud.android" width="48" height="48" alt="">
 
-**Supported versions:** `2026.12.03-release` `2026.11.20-release` `2026.11.02-release` `2026.10.28-release` `2026.09.09-release` `2026.08.26-release`
+**Supported versions:** `2026.12.04-release`
 
 | Patch | Details |
 |---|---|
@@ -1162,7 +1162,7 @@
 
 <img src="https://publicmetadata.co.uk/com.spotify.music" width="48" height="48" alt="">
 
-**Supported versions:** `9.2.6.2785` `9.2.4.2659` `9.2.4.2644`
+**Supported versions:** `9.2.8.2987`
 
 | Patch | Details |
 |---|---|
@@ -1325,7 +1325,7 @@
 
 <img src="https://publicmetadata.co.uk/com.zhiliaoapp.musically" width="48" height="48" alt="">
 
-**Supported versions:** `48.2.1` `48.1.3` `47.9.3` `47.4.3`
+**Supported versions:** `48.2.1`
 
 | Patch | Details |
 |---|---|
@@ -1356,7 +1356,7 @@
 
 <img src="https://publicmetadata.co.uk/com.tinder" width="48" height="48" alt="">
 
-**Supported versions:** `17.46.1` `17.45.0`
+**Supported versions:** `17.46.1`
 
 | Patch | Details |
 |---|---|

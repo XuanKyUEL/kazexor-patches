@@ -1,3 +1,9 @@
+## [1.95.1-dev.1](https://github.com/k4z3x0r/kazexor-patches/compare/v1.95.0...v1.95.1-dev.1) (2026-12-10)
+
+### 🚀 Updated App Support
+
+* **portfolio:** pin all 19 apps to single latest official Google Play stable versions ([612276d](https://github.com/k4z3x0r/kazexor-patches/commit/612276d708c2612574766765efbec73c305a13ad))
+
 ## [1.95.0](https://github.com/k4z3x0r/kazexor-patches/compare/v1.94.0...v1.95.0) (2026-12-10)
 
 ### ✨ New Features

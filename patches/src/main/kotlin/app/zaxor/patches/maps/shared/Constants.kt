@@ -45,13 +45,8 @@ object Constants {
                 minSdk = 29,
             ),
             AppTarget(
-                version = MAPS_STABLE_VERSION,
-                versionCodes = SupportedAbi.entries.associateWith { MAPS_STABLE_VERSION_CODE },
-                minSdk = 29,
-            ),
-            AppTarget(
-                version = MAPS_COMPAT_2644_VERSION,
-                versionCodes = SupportedAbi.entries.associateWith { MAPS_COMPAT_2644_VERSION_CODE },
+                version = null,
+                isExperimental = true,
                 minSdk = 29,
             ),
         ),

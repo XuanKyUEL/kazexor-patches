@@ -72,12 +72,7 @@ object SoundCloudConstants {
         formFactor = FormFactor.MOBILE,
         signatures = setOf(SOUNDCLOUD_SIGNATURE_SHA256),
         targets = listOf(
-            AppTarget(version = "2026.12.03-release", minSdk = 29),
-            AppTarget(version = "2026.11.20-release", minSdk = 29),
-            AppTarget(version = "2026.11.02-release", minSdk = 29),
-            AppTarget(version = "2026.10.28-release", minSdk = 29),
-            AppTarget(version = "2026.09.09-release", minSdk = 29),
-            AppTarget(version = "2026.08.26-release", minSdk = 29),
+            AppTarget(version = "2026.12.04-release", minSdk = 29),
             AppTarget(version = null, isExperimental = true, minSdk = 29),
         ),
     )

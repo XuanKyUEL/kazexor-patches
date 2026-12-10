@@ -25,7 +25,7 @@ object FacebookLiteConstants {
         apkFileType = ApkFileType.APK,
         appIconColor = 0x1877F2,
         targets = listOf(
-            AppTarget(version = "536.0.0.11.107", minSdk = 24),
+            AppTarget(version = "542.0.0.7.103", minSdk = 24),
             AppTarget(version = null, isExperimental = true),
         ),
     )

@@ -73,7 +73,6 @@ object InstagramConstants {
         signatures = setOf(IG_CERT_SHA256_ROTATED, IG_CERT_SHA256_LEGACY),
         targets = listOf(
             AppTarget(version = "458.0.0.58.163", minSdk = 28),
-            AppTarget(version = "457.0.0.55.73", minSdk = 28),
             AppTarget(version = null, isExperimental = true, minSdk = 28),
         ),
     )
