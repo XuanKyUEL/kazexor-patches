@@ -1,0 +1,17 @@
+{
+  "generated_at_utc": "2026-12-10T12:42:54Z",
+  "cycle_state": "IN_PROGRESS",
+  "baseline_origin_main_sha": "5e8b38763e904f3a9002023405cc611834ade4a1",
+  "baseline_origin_dev_sha": "612276d708c2612574766765efbec73c305a13ad",
+  "current_dev_head_sha": "ef7fd3465269255ef414bc0695aee96d03c9a223",
+  "latest_stable_tag": "v1.95.0",
+  "dev_release_tag": null,
+  "dev_release_url": null,
+  "dev_release_published_at_utc": null,
+  "earliest_eligible_stable_promotion_utc": null,
+  "auto_pr_number": null,
+  "auto_pr_url": null,
+  "auto_pr_head_sha": null,
+  "observation_window_hours": 24,
+  "recommended_observation_window_hours": "24-48"
+}

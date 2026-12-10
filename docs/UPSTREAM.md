@@ -1,6 +1,6 @@
 # Upstream Projects & Community Patch Bundles
 
-> **Scope:** Complete, URL-verified upstream attribution directory for the **19 applications** currently distributed in KazeXor Patches (`v1.95.0` baseline), separated cleanly from third-party libraries and historical removed-app attributions.  
+> **Scope:** Complete, URL-verified upstream attribution directory for the **19 applications** (`1,356` live patches on `dev`) currently distributed in KazeXor Patches, separated cleanly from third-party libraries and historical removed-app attributions.  
 > **Companion Documents:** [`README.md`](../README.md#upstream-projects-and-attribution) · [`docs/PROVENANCE.md`](PROVENANCE.md) · [`THIRD_PARTY_NOTICES.md`](../THIRD_PARTY_NOTICES.md) · [`NOTICE`](../NOTICE)
 
 All active upstream links below were verified live against GitHub, GitLab, and Codeberg on `2026-12-10`. Repositories that have since been removed, renamed, or subjected to takedown are explicitly labeled rather than linked as dead URLs.
@@ -36,8 +36,8 @@ All active upstream links below were verified live against GitHub, GitLab, and C
 
 | Upstream Project | Repository | License | Related Patches / Reuse | KazeXor Improvements |
 | :--- | :--- | :--- | :--- | :--- |
-| **RyuuseiAkira locket-patches** | https://github.com/RyuuseiAkira/locket-patches | `GPL-3.0` | HBC v96 patch engine foundation, Gold/camera/privacy/history/widget suite, biometric lock, bulk save, chat export | Consolidated into single-pass offset-free HBC v96 session; added 22 interactive Camera/Color/LUT/Photobooth/Wrapped/Story Card studios and empirical HEVC-to-AVC upload transcoding. |
-| **toidicakhia morphe-app-patches** | https://github.com/toidicakhia/morphe-app-patches | `GPL-3.0` | Firebase cert spoofing, mic toggle, username display, caption presets, FHD_4_3 cap, Play Integrity `@username` fallback, Keep deleted Lockets, zoom picker, seasonal captions | Removed version-pinned HBC offsets; fixed `#32` Photo-Mode zoom freeze & zoom clamp; integrated into Aurora X0R v4.0 live toggles. |
+| **RyuuseiAkira locket-patches** | https://github.com/RyuuseiAkira/locket-patches | `GPL-3.0` | HBC v96 patch engine foundation, camera/history/widget suite, biometric lock, bulk save, chat export | Consolidated into single-pass offset-free HBC v96 session; added 22 interactive Camera/Color/LUT/Photobooth/Wrapped/Story Card studios and empirical HEVC-to-AVC upload transcoding; removed paid Gold and anti-unsend features (`f6c50063`). |
+| **toidicakhia morphe-app-patches** | https://github.com/toidicakhia/morphe-app-patches | `GPL-3.0` | Firebase cert spoofing, mic toggle, username display, caption presets, FHD_4_3 cap, Play Integrity `@username` fallback, zoom picker, seasonal captions | Removed version-pinned HBC offsets; fixed `#32` Photo-Mode zoom freeze & zoom clamp; integrated into Aurora X0R v4.0 live toggles; excluded SSL-pinning, reCAPTCHA, keep-deleted, and screenshot-privacy bypasses (`f6c50063`). |
 
 ### Facebook (`com.facebook.katana`) & Facebook Lite (`com.facebook.lite`)
 
@@ -56,7 +56,7 @@ All active upstream links below were verified live against GitHub, GitLab, and C
 
 | Upstream Project | Repository | License | Related Patches / Reuse | KazeXor Improvements |
 | :--- | :--- | :--- | :--- | :--- |
-| **SysAdminDoc HushMessenger** | https://github.com/SysAdminDoc/HushMessenger | `GPL-3.0` | Signature trust recovery, coexistence, Redex kill-switch research, read/delivery seams, `xHE-AAC`, chat-head TextureView, telemetry hardening | Curated to 85 verified flagship patches (`7fc7121b`); fixed `590` Redex `MarkReadProcessor` ModularSync read receipts & Note filter (`#59`); enabled GPU AGSL iOS 27.3 RC Liquid Glass by default; purged View-Once & screenshot bypasses. |
+| **SysAdminDoc HushMessenger** | https://github.com/SysAdminDoc/HushMessenger | `GPL-3.0` | Signature trust recovery, coexistence, Redex kill-switch research, read/delivery seams, `xHE-AAC`, chat-head TextureView, telemetry hardening | Curated to 82 verified flagship patches (`7fc7121b`, `f6c50063`); fixed `590` Redex `MarkReadProcessor` ModularSync read receipts & public-API Note filter (`#59`); enabled GPU AGSL iOS 27.3 RC Liquid Glass by default; purged View-Once, screenshot, and covert unsent-message retention hooks. |
 | **Just-a-lurker messenger-morphe-patches** | https://github.com/Just-a-lurker/messenger-morphe-patches | `GPL-3.0` | Disable Audience Network manifest guard & structural QuickSnap removal | Zero hardcoded Redex names; verified on `590` & `589`. |
 | **RookieEnough De-Vanced** | https://github.com/RookieEnough/De-Vanced | `GPL-3.0` | Messenger ad/declutter and typing/story privacy concepts | Live-toggleable Aurora X0R v4.0 integration. |
 | **rushiforai morphe-patches** | https://github.com/rushiforai/morphe-patches | `GPL-3.0` | Messenger declutter references | Structural integration. |
@@ -67,7 +67,7 @@ All active upstream links below were verified live against GitHub, GitLab, and C
 
 | Upstream Project | Repository | License | Related Patches / Reuse | KazeXor Improvements |
 | :--- | :--- | :--- | :--- | :--- |
-| **SysAdminDoc HushGram** | https://github.com/SysAdminDoc/HushGram | `GPL-3.0` | Core Instagram DM/Feed/Reels/Stories privacy & declutter, Android 17 GPU blur probe concept (`@f222a8e0`) | Curated from 302 to 58 verified zero-Redex patches (`48d21479`, `edb3b886`); purged all 6 View-Once/screenshot bypasses; promoted GPU blur probe into `shared-ui` `AuroraGraphics.isGpuBlurOperational()`. |
+| **SysAdminDoc HushGram** | https://github.com/SysAdminDoc/HushGram | `GPL-3.0` | Core Instagram DM/Feed/Reels/Stories privacy & declutter, Android 17 GPU blur probe concept (`@f222a8e0`) | Curated from 302 to 57 verified zero-Redex patches (`48d21479`, `edb3b886`, `f6c50063`); purged View-Once, screenshot, and deleted-DM retention hooks; promoted GPU blur probe into `shared-ui` `AuroraGraphics.isGpuBlurOperational()`. |
 | **crimera piko** | https://github.com/crimera/piko | `GPL-3.0` | Instagram Reels/Stories/feed/ad & link tracking patterns | Zero-`LX/*` structural reimplementation + Aurora X0R v4.0. |
 | **Sayan201 jellyfinsta-morphe** | https://github.com/Sayan201/jellyfinsta-morphe | `GPL-3.0` | Android 12+ `PendingIntent.FLAG_IMMUTABLE` notification fix (`@c99c8b7`), dock hide parity | Integrated into verified `458`/`457` suite. |
 | **SatanMerde D-moniakPatches** | https://github.com/SatanMerde/D-moniakPatches | `GPL-3.0` | Instagram inbox/stories/reels UI customization parity | Curated into live-toggleable Aurora X0R v4.0 switches. |

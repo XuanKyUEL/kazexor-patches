@@ -1,0 +1,156 @@
+{
+  "generated_at_utc": "2026-12-10T12:42:54Z",
+  "git_head": "ef7fd3465269255ef414bc0695aee96d03c9a223",
+  "gates": [
+    {
+      "id": "G01",
+      "name": "Repository integrity",
+      "status": "PASS"
+    },
+    {
+      "id": "G02",
+      "name": "Correct branch workflow (dev -> PR -> main)",
+      "status": "PASS"
+    },
+    {
+      "id": "G03",
+      "name": "Source provenance verified",
+      "status": "PASS"
+    },
+    {
+      "id": "G04",
+      "name": "Originality & independent value documented",
+      "status": "PASS"
+    },
+    {
+      "id": "G05",
+      "name": "Upstream attribution verified",
+      "status": "PASS"
+    },
+    {
+      "id": "G06",
+      "name": "License compliance (GPL-3.0 / MIT / Apache-2.0 / CC0)",
+      "status": "PASS"
+    },
+    {
+      "id": "G07",
+      "name": "Security & privacy (Section 19 purge complete)",
+      "status": "PASS"
+    },
+    {
+      "id": "G08",
+      "name": "Build verification (:patches:buildAndroid)",
+      "status": "PASS"
+    },
+    {
+      "id": "G09",
+      "name": "Dependency & resource integrity",
+      "status": "PASS"
+    },
+    {
+      "id": "G10",
+      "name": "Static analysis (AnimalSniffer API 26 + 20 CI gates)",
+      "status": "PASS"
+    },
+    {
+      "id": "G11",
+      "name": "Automated unit & sync tests",
+      "status": "PASS"
+    },
+    {
+      "id": "G12",
+      "name": "Patch application tests (Morphe CLI --validate)",
+      "status": "PENDING"
+    },
+    {
+      "id": "G13",
+      "name": "Authorized test APK signature verification",
+      "status": "PENDING"
+    },
+    {
+      "id": "G14",
+      "name": "Isolated installation tests",
+      "status": "PENDING"
+    },
+    {
+      "id": "G15",
+      "name": "Individual functional & smoke verification",
+      "status": "PENDING"
+    },
+    {
+      "id": "G16",
+      "name": "Physical Android 15 device verification (49d8c506)",
+      "status": "PENDING"
+    },
+    {
+      "id": "G17",
+      "name": "Integration & overlay interaction tests",
+      "status": "PASS"
+    },
+    {
+      "id": "G18",
+      "name": "Regression tests (PR #58, #30, #39, #45, #59, Section 19)",
+      "status": "PASS"
+    },
+    {
+      "id": "G19",
+      "name": "Compatibility verification",
+      "status": "PENDING"
+    },
+    {
+      "id": "G20",
+      "name": "Artifact inspection (.mpp contents & SHA-256)",
+      "status": "PASS"
+    },
+    {
+      "id": "G21",
+      "name": "Release signing & GitHub build provenance attestation",
+      "status": "PENDING"
+    },
+    {
+      "id": "G22",
+      "name": "Metadata & documentation sync",
+      "status": "PASS"
+    },
+    {
+      "id": "G23",
+      "name": "GitHub issue traceability",
+      "status": "PASS"
+    },
+    {
+      "id": "G24",
+      "name": "Development release verification",
+      "status": "PENDING"
+    },
+    {
+      "id": "G25",
+      "name": "Recommended 24-48h dev observation period",
+      "status": "PENDING"
+    },
+    {
+      "id": "G26",
+      "name": "Reviewed dev-to-main pull request",
+      "status": "PENDING"
+    },
+    {
+      "id": "G27",
+      "name": "Owner release authorization",
+      "status": "AUTHORIZED_SUBJECT_TO_GATES"
+    },
+    {
+      "id": "G28",
+      "name": "Stable publication verification",
+      "status": "AWAITING_STABLE_VALIDATION"
+    },
+    {
+      "id": "G29",
+      "name": "Post-release verification",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "G30",
+      "name": "Accurate issue resolution",
+      "status": "PENDING"
+    }
+  ]
+}

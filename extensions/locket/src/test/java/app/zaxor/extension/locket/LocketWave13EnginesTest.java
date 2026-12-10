@@ -324,8 +324,8 @@ public class LocketWave13EnginesTest {
                 LocketPatchFeature.OFFLINE_CAPTION_MUSIC_HISTORY,
                 LocketPatchFeature.HIGH_CONTRAST_CAMERA_HUD,
         };
-        assertEquals(140, LocketPatchFeature.values().length);
-        assertEquals(165, LocketPatchOption.values().length);
+        assertEquals(131, LocketPatchFeature.values().length);
+        assertEquals(161, LocketPatchOption.values().length);
         java.util.Locale prevLocale = java.util.Locale.getDefault();
         java.util.Locale.setDefault(new java.util.Locale("vi", "VN"));
         try {

@@ -1,6 +1,6 @@
 # KazeXor Patches — Supported Application Guide
 
-> **Catalog Source:** [`patches-list.json`](../patches-list.json) (`v1.95.0` baseline) · **19 Applications / 19 Package Channels · 1,375 Unique Patches**  
+> **Catalog Source:** [`patches-list.json`](../patches-list.json) (`dev` · `1,356` live patches) · **19 Applications / 19 Package Channels · 1,356 Unique Patches**  
 > **Complete Per-Patch Reference:** [`PATCHES.md`](../PATCHES.md) (auto-generated on every release from `patches-list.json`)  
 > **Provenance & Originality Breakdown:** [`docs/PROVENANCE.md`](PROVENANCE.md) · [`docs/UPSTREAM.md`](UPSTREAM.md)
 
@@ -21,19 +21,19 @@ This guide summarizes the **19 applications** currently included in the KazeXor 
 | **Smart Support & Diagnostics Center** | `shared-ui/` (`AuroraSupportCenterDialog.java`, `AuroraDiagnosticReport.java`, `AuroraRedactor.java`) | **A** | API 30+ `ApplicationExitInfo` crash log, Safe Recovery Mode, linear `O(N)` PII/token redaction, TXT/JSON/ZIP diagnostic exports, zero background telemetry. |
 | **D8 Return-Hook Safety Guards** | `patches/src/main/kotlin/app/zaxor/patches/shared/` | **A** | `ReturnVoidSafety.kt` and `ReturnHookSafety.kt` register-clobber guards preventing ART `VerifyError`s before `RETURN_VOID` hooks. |
 
-## Currently Distributed Applications (19 Apps · 1,375 Patches)
+## Currently Distributed Applications (19 Apps · 1,356 Patches)
 
 ### Social & Messaging
 
 | Application | Package | Patches | Declared Target Versions | Classification | Detailed Docs |
 | :--- | :--- | ---: | :--- | :---: | :--- |
 | **Facebook** | `com.facebook.katana` | 169 | `589.0.0.103.55` | **B** | [Catalog](facebook/PATCH_CATALOG.md) · [Tests](facebook/TEST_RESULTS.md) · [All Patches](../PATCHES.md#facebook-comfacebookkatana) |
-| **Zalo** | `com.zing.zalo` | 146 | `26.12.01` | **A + B** | [Catalog](zalo/RESEARCH_AND_CATALOG.md) · [All Patches](../PATCHES.md#zalo-comzingzalo) |
-| **Locket Widget** | `com.locket.Locket` | 141 | `1.247.3`, `1.247.2`, `1.247.1` | **A + B** | [Engineering Report](LOCKET_ENGINEERING_REPORT.md) · [All Patches](../PATCHES.md#locket-widget-comlocketlocket) |
-| **Messenger** | `com.facebook.orca` | 85 | `590.0.0.12.199`, `589.0.0.118.98`, `588.1.0.66.98` | **A + B** | [Catalog](messenger/PATCH_CATALOG.md) · [Tests](messenger/TEST_RESULTS.md) · [All Patches](../PATCHES.md#messenger-comfacebookorca) |
-| **Threads** | `com.instagram.barcelona` | 73 | `457.0.0.57.74` | **B** | [Catalog](threads/PATCH_CATALOG.md) · [All Patches](../PATCHES.md#threads-cominstagrambarcelona) |
+| **Zalo** | `com.zing.zalo` | 142 | `26.12.01` | **A + B** | [Catalog](zalo/RESEARCH_AND_CATALOG.md) · [All Patches](../PATCHES.md#zalo-comzingzalo) |
+| **Locket Widget** | `com.locket.Locket` | 133 | `1.247.3`, `1.247.2`, `1.247.1` | **A + B** | [Engineering Report](LOCKET_ENGINEERING_REPORT.md) · [All Patches](../PATCHES.md#locket-widget-comlocketlocket) |
+| **Messenger** | `com.facebook.orca` | 82 | `590.0.0.12.199`, `589.0.0.118.98`, `588.1.0.66.98` | **A + B** | [Catalog](messenger/PATCH_CATALOG.md) · [Tests](messenger/TEST_RESULTS.md) · [All Patches](../PATCHES.md#messenger-comfacebookorca) |
+| **Threads** | `com.instagram.barcelona` | 72 | `457.0.0.57.74` | **B** | [Catalog](threads/PATCH_CATALOG.md) · [All Patches](../PATCHES.md#threads-cominstagrambarcelona) |
 | **Discord** | `com.discord` | 60 | `356.11 - Stable` | **A + B** | [Catalog](discord/PATCH_CATALOG.md) · [Tests](discord/TEST_RESULTS.md) · [All Patches](../PATCHES.md#discord-comdiscord) |
-| **Instagram** | `com.instagram.android` | 58 | `458.0.0.58.163`, `457.0.0.55.73` | **B** | [Catalog](instagram/PATCH_CATALOG.md) · [Tests](instagram/TEST_RESULTS.md) · [All Patches](../PATCHES.md#instagram-cominstagramandroid) |
+| **Instagram** | `com.instagram.android` | 57 | `458.0.0.58.163`, `457.0.0.55.73` | **B** | [Catalog](instagram/PATCH_CATALOG.md) · [Tests](instagram/TEST_RESULTS.md) · [All Patches](../PATCHES.md#instagram-cominstagramandroid) |
 | **Tinder** | `com.tinder` | 53 | `17.46.1`, `17.45.0` | **B** | [Catalog](tinder/PATCH_CATALOG.md) · [Tests](tinder/TEST_RESULTS.md) · [All Patches](../PATCHES.md#tinder-comtinder) |
 | **Facebook Lite** | `com.facebook.lite` | 9 | `536.0.0.11.107` | **B** | [Overview](facebooklite/README.md) · [All Patches](../PATCHES.md#facebook-lite-comfacebooklite) |
 
@@ -42,7 +42,7 @@ This guide summarizes the **19 applications** currently included in the KazeXor 
 | Application | Package | Patches | Declared Target Versions | Classification | Detailed Docs |
 | :--- | :--- | ---: | :--- | :---: | :--- |
 | **SoundCloud** | `com.soundcloud.android` | 79 | `2026.12.03-release` through `2026.08.26-release` | **B** | [Tests](soundcloud/TEST_RESULTS.md) · [All Patches](../PATCHES.md#soundcloud-comsoundcloudandroid) |
-| **Netflix** | `com.netflix.mediaclient` | 76 | `9.88.0` – `9.95.0` *(+ experimental `9.96.0`)* | **B** | [Tests](netflix/TEST_RESULTS.md) · [All Patches](../PATCHES.md#netflix-comnetflixmediaclient) |
+| **Netflix** | `com.netflix.mediaclient` | 74 | `9.88.0` – `9.95.0` *(+ experimental `9.96.0`)* | **B** | [Tests](netflix/TEST_RESULTS.md) · [All Patches](../PATCHES.md#netflix-comnetflixmediaclient) |
 | **Spotify** | `com.spotify.music` | 69 | `9.2.6.2785`, `9.2.4.2659`, `9.2.4.2644` | **B** | [Catalog](spotify/PATCH_CATALOG.md) · [Tests](spotify/TEST_RESULTS.md) · [All Patches](../PATCHES.md#spotify-comspotifymusic) |
 | **Chess.com** | `com.chess` | 61 | `4.10.33-googleplay` | **B** | [Catalog](chess/PATCH_CATALOG.md) · [Tests](chess/TEST_RESULTS.md) · [All Patches](../PATCHES.md#chesscom-comchess) |
 | **TikTok** | `com.zhiliaoapp.musically` | 20 | `48.2.1`, `48.1.3`, `47.9.3`, `47.4.3` | **B** | [Overview](tiktok/README.md) · [All Patches](../PATCHES.md#tiktok-comzhiliaoappmusically) |

@@ -1,0 +1,289 @@
+{
+  "generated_at_utc": "2026-12-10T12:42:54Z",
+  "git_head": "ef7fd3465269255ef414bc0695aee96d03c9a223",
+  "active_app_count": 19,
+  "total_live_patches": 1356,
+  "applications": [
+    {
+      "package_name": "com.lemon.lvoverseas",
+      "app_name": "CapCut",
+      "apk_file_type": "APK",
+      "classification": "A",
+      "declared_targets": [
+        "20.5.0",
+        "20.3.0",
+        "20.0.0"
+      ],
+      "patch_count": 79,
+      "status": "ACTIVE_SUPPORTED"
+    },
+    {
+      "package_name": "com.chess",
+      "app_name": "Chess.com",
+      "apk_file_type": "XAPK",
+      "classification": "B",
+      "declared_targets": [
+        "4.10.33-googleplay"
+      ],
+      "patch_count": 61,
+      "status": "ACTIVE_SUPPORTED"
+    },
+    {
+      "package_name": "com.discord",
+      "app_name": "Discord",
+      "apk_file_type": "XAPK",
+      "classification": "A+B",
+      "declared_targets": [
+        "356.11 - Stable"
+      ],
+      "patch_count": 60,
+      "status": "ACTIVE_SUPPORTED"
+    },
+    {
+      "package_name": "com.duolingo",
+      "app_name": "Duolingo",
+      "apk_file_type": "APK",
+      "classification": "B",
+      "declared_targets": [
+        "6.107.4",
+        "6.106.7",
+        "6.106.6"
+      ],
+      "patch_count": 11,
+      "status": "ACTIVE_SUPPORTED"
+    },
+    {
+      "package_name": "com.facebook.katana",
+      "app_name": "Facebook",
+      "apk_file_type": "XAPK",
+      "classification": "B",
+      "declared_targets": [
+        "589.0.0.103.55"
+      ],
+      "patch_count": 169,
+      "status": "ACTIVE_SUPPORTED"
+    },
+    {
+      "package_name": "com.facebook.lite",
+      "app_name": "Facebook Lite",
+      "apk_file_type": "APK",
+      "classification": "B",
+      "declared_targets": [
+        "536.0.0.11.107"
+      ],
+      "patch_count": 9,
+      "status": "ACTIVE_SUPPORTED"
+    },
+    {
+      "package_name": "com.google.android.gm",
+      "app_name": "Gmail",
+      "apk_file_type": "APKM",
+      "classification": "B",
+      "declared_targets": [
+        "2026.11.09.1019722178.Release",
+        "2026.11.02.1012472355.Release"
+      ],
+      "patch_count": 20,
+      "status": "ACTIVE_SUPPORTED"
+    },
+    {
+      "package_name": "com.google.android.apps.maps",
+      "app_name": "Google Maps",
+      "apk_file_type": "APK",
+      "classification": "A+B",
+      "declared_targets": [
+        "26.49.00.1032234246",
+        "26.47.00.1022347503",
+        "26.44.06.1006895251"
+      ],
+      "patch_count": 107,
+      "status": "ACTIVE_SUPPORTED"
+    },
+    {
+      "package_name": "com.google.android.apps.photos",
+      "app_name": "Google Photos",
+      "apk_file_type": "APK",
+      "classification": "B",
+      "declared_targets": [
+        "8.3.0.1035852144"
+      ],
+      "patch_count": 59,
+      "status": "ACTIVE_SUPPORTED"
+    },
+    {
+      "package_name": "com.instagram.android",
+      "app_name": "Instagram",
+      "apk_file_type": "APKM",
+      "classification": "B",
+      "declared_targets": [
+        "458.0.0.58.163",
+        "457.0.0.55.73"
+      ],
+      "patch_count": 57,
+      "status": "ACTIVE_SUPPORTED"
+    },
+    {
+      "package_name": "com.locket.Locket",
+      "app_name": "Locket Widget",
+      "apk_file_type": "APKM",
+      "classification": "A+B",
+      "declared_targets": [
+        "1.247.3",
+        "1.247.2",
+        "1.247.1"
+      ],
+      "patch_count": 133,
+      "status": "ACTIVE_SUPPORTED"
+    },
+    {
+      "package_name": "com.facebook.orca",
+      "app_name": "Messenger",
+      "apk_file_type": "APK",
+      "classification": "A+B",
+      "declared_targets": [
+        "590.0.0.12.199",
+        "589.0.0.118.98",
+        "588.1.0.66.98"
+      ],
+      "patch_count": 82,
+      "status": "ACTIVE_SUPPORTED"
+    },
+    {
+      "package_name": "com.netflix.mediaclient",
+      "app_name": "Netflix",
+      "apk_file_type": "APKM",
+      "classification": "B",
+      "declared_targets": [
+        "9.96.0 build 10 74962",
+        "9.96.0 build 7 74946",
+        "9.95.0 build 3 74918",
+        "9.95.0 build 3 74917",
+        "9.95.0 build 3 74836",
+        "9.94.0 build 2 74898",
+        "9.94.0 build 2 74816",
+        "9.93.0 build 8 74889",
+        "9.93.0 build 8 74808",
+        "9.93.0 build 7 74878",
+        "9.92.0 build 9 74772",
+        "9.91.0 build 10 74833",
+        "9.91.0 build 10 74752",
+        "9.90.1 build 12 74736",
+        "9.90.0 build 10 74793",
+        "9.90.0 build 10 74712",
+        "9.89.0 build 14 74684",
+        "9.88.0 build 7 74729"
+      ],
+      "patch_count": 74,
+      "status": "ACTIVE_SUPPORTED"
+    },
+    {
+      "package_name": "com.soundcloud.android",
+      "app_name": "SoundCloud",
+      "apk_file_type": "APKM",
+      "classification": "B",
+      "declared_targets": [
+        "2026.12.03-release",
+        "2026.11.20-release",
+        "2026.11.02-release",
+        "2026.10.28-release",
+        "2026.09.09-release",
+        "2026.08.26-release"
+      ],
+      "patch_count": 79,
+      "status": "ACTIVE_SUPPORTED"
+    },
+    {
+      "package_name": "com.spotify.music",
+      "app_name": "Spotify",
+      "apk_file_type": "APK",
+      "classification": "B",
+      "declared_targets": [
+        "9.2.6.2785",
+        "9.2.4.2659",
+        "9.2.4.2644"
+      ],
+      "patch_count": 69,
+      "status": "ACTIVE_SUPPORTED"
+    },
+    {
+      "package_name": "com.instagram.barcelona",
+      "app_name": "Threads",
+      "apk_file_type": "APKM",
+      "classification": "B",
+      "declared_targets": [
+        "457.0.0.57.74"
+      ],
+      "patch_count": 72,
+      "status": "ACTIVE_SUPPORTED"
+    },
+    {
+      "package_name": "com.zhiliaoapp.musically",
+      "app_name": "TikTok",
+      "apk_file_type": "APK",
+      "classification": "B",
+      "declared_targets": [
+        "48.2.1",
+        "48.1.3",
+        "47.9.3",
+        "47.4.3"
+      ],
+      "patch_count": 20,
+      "status": "ACTIVE_SUPPORTED"
+    },
+    {
+      "package_name": "com.tinder",
+      "app_name": "Tinder",
+      "apk_file_type": "APK",
+      "classification": "B",
+      "declared_targets": [
+        "17.46.1",
+        "17.45.0"
+      ],
+      "patch_count": 53,
+      "status": "ACTIVE_SUPPORTED"
+    },
+    {
+      "package_name": "com.zing.zalo",
+      "app_name": "Zalo",
+      "apk_file_type": "APKM",
+      "classification": "A+B",
+      "declared_targets": [
+        "26.12.01"
+      ],
+      "patch_count": 142,
+      "status": "ACTIVE_SUPPORTED"
+    }
+  ],
+  "historically_removed_applications": [
+    "Gboard",
+    "WhatsApp",
+    "YouTube Kids",
+    "YouTube TV",
+    "YouTube Unplugged",
+    "YouTube VR",
+    "Telegram",
+    "Candy Crush Saga",
+    "X / Twitter",
+    "Twitch",
+    "LINE",
+    "Truecaller",
+    "CamScanner",
+    "Brave Browser",
+    "Reddit",
+    "TikTok Lite",
+    "Pinterest",
+    "Snapchat",
+    "VSCO",
+    "Deezer",
+    "PicsArt",
+    "1.1.1.1",
+    "Alight Motion",
+    "InShot",
+    "Adobe Lightroom",
+    "Remini",
+    "KineMaster",
+    "Subway Surfers",
+    "Netflix TV",
+    "Waze"
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "generated_at_utc": "2026-12-10T12:42:54Z",
+  "git_head": "ef7fd3465269255ef414bc0695aee96d03c9a223",
+  "morphe_modified_by_line": "Modified by https://github.com/k4z3x0r/kazexor-patches",
+  "total_main_source_files": 2099,
+  "upstream_derived_modified_files_with_exact_header": 547,
+  "verbatim_unmodified_templates_preserved_without_modified_by": [
+    "patches/src/main/kotlin/util/PatchListGenerator.kt",
+    "extensions/maps/src/main/java/app/danielthemaniel/** (10 unchanged upstream files)",
+    "extensions/maps/src/main/java/nl/johninnl/** (40 unchanged upstream files)",
+    "extensions/maps/src/main/java/app/waze/elevenlabs/** (6 unchanged upstream files)",
+    "extensions/maps/src/main/java/org/ungoogled/ui/** (37 unchanged upstream files)",
+    "extensions/maps-car/src/main/java/patches/maps/gearslip/** (13 unchanged upstream files)"
+  ],
+  "placeholders_remaining": 0,
+  "duplicate_modified_by_headers": 0,
+  "policy_excluded_patches_removed_this_cycle": 19,
+  "gate_status": "PASS",
+  "upstream_directory_doc": "docs/UPSTREAM.md",
+  "provenance_narrative_doc": "docs/PROVENANCE.md"
+}
