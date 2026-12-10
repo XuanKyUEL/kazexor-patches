@@ -1,3 +1,10 @@
+## [1.97.0-dev.1](https://github.com/k4z3x0r/kazexor-patches/compare/v1.96.0...v1.97.0-dev.1) (2026-12-10)
+
+### ✨ New Features
+
+* **photos:** add clean-room generation-isolated Pixel device profile engine ([#66](https://github.com/k4z3x0r/kazexor-patches/issues/66)) ([63adc21](https://github.com/k4z3x0r/kazexor-patches/commit/63adc21c4e8f3e7c4bb2a5273150a1f1eb45a12c))
+* **photos:** default Pixel device profile to Auto 4K XL & enable 10 GiB 4K cap ([2ea56e8](https://github.com/k4z3x0r/kazexor-patches/commit/2ea56e89d17933cc80ebb61dbe8483a8733ce6c7))
+
 ## [1.96.0](https://github.com/k4z3x0r/kazexor-patches/compare/v1.95.0...v1.96.0) (2026-12-10)
 
 ### ✨ New Features
