@@ -140,7 +140,8 @@ Google Photos (com.google.android.apps.photos):
 - bearinmindcat/morphe-patches (https://github.com/bearinmindcat/morphe-patches, GPL-3.0)
 - lokesh-sparrow/loki-patches (https://github.com/lokesh-sparrow/loki-patches, GPL-3.0)
 - RookieEnough/De-Vanced, rushiforai/morphe-patches, hmy0901/GPhotos-MediaScanner (GPL-3.0)
-  (Pixel hardware/storage entitlement spoofing permanently removed.)
+  (Legacy copied Pixel spoofing code permanently removed; optional clean-room
+  PhotosDeviceProfileEngine implemented independently by KazeXor Patches.)
 
 ========================================================================
 Historical Attributions — Removed Applications (v1.93.0, v1.95.0, v1.96.0)

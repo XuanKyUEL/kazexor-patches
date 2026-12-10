@@ -65,11 +65,38 @@ public final class PhotosRuntime {
         PhotosWaveVController.registerMemoryCallbacks(app);
         PhotosWindowController.ensureNoMediaCacheShield(app);
         registerDynamicShortcut(app);
+        scheduleMicroGPhenotypeBootstrap(app);
 
         PhotosLogger.info("Photos X0R initialized (version=" + BuildConfig.BUNDLE_VERSION
                 + ", applied=" + PhotosSettings.getAppliedCount()
                 + ", safeMode=" + PhotosLogger.isSafeModeActive()
                 + ", pkg=" + app.getPackageName() + ")");
+    }
+
+    /**
+     * When running under MicroG-RE (especially side-by-side Clone installs where MicroG-RE targets
+     * broadcasts at the spoofed package name), nudge Photos' own PhenotypeUpdateBroadcastReceiver
+     * once shortly after cold start if the Phenotype preferences store is still empty so Heterodyne
+     * flags and MDD configs populate automatically.
+     */
+    private static void scheduleMicroGPhenotypeBootstrap(Application app) {
+        if (!PhotosSettings.isApplied(PhotosPatchFeature.GMSCORE_SUPPORT)) {
+            return;
+        }
+        new Handler(Looper.getMainLooper()).postDelayed(() -> {
+            try {
+                if (app.getSharedPreferences("com.google.android.apps.photos.phenotype", Context.MODE_PRIVATE)
+                        .getAll().isEmpty()) {
+                    Intent update = new Intent("com.google.android.gms.phenotype.UPDATE");
+                    update.setPackage(app.getPackageName());
+                    update.putExtra("com.google.android.gms.phenotype.PACKAGE_NAME", "com.google.android.apps.photos");
+                    app.sendBroadcast(update);
+                    PhotosLogger.info("Triggered initial MicroG-RE Phenotype flag sync bootstrap");
+                }
+            } catch (Throwable e) {
+                PhotosLogger.warn("MicroG-RE Phenotype bootstrap broadcast failed", e);
+            }
+        }, 2500L);
     }
 
     public static void onActivityNewIntent(Activity activity, Intent intent) {
