@@ -59,7 +59,7 @@ tasks {
         dependsOn(build)
 
         classpath = sourceSets["main"].runtimeClasspath + patchListGeneratorClasspath
-        mainClass.set("util.PatchListGeneratorKt")
+        mainClass.set("app.zaxor.patches.shared.PatchCatalogExporterKt")
         argumentProviders.add(CommandLineArgumentProvider {
             listOf(patchesFile.get().asFile.absolutePath)
         })

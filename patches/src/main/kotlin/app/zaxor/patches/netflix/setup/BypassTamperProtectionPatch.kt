@@ -32,13 +32,13 @@ import org.w3c.dom.Element
 private object NativePayloadAnchor
 
 private const val TARGET_ABI = "arm64-v8a"
-private const val NATIVE_SHIM_NAME = "libnfkill.so"
+private const val NATIVE_SHIM_NAME = "libkxguard.so"
 private const val BUNDLE_PROBE_LIB = "libsqlcipher.so"
 
 @Suppress("unused")
 val bypassTamperProtectionPatch = patch(
     name = "Bypass tamper protection",
-    description = "Keeps a patched (re-signed) Netflix build from killing its own process after launch using bundled libnfkill.so. Non-root compatible and preserves Widevine L1. Required for all other Netflix patches.",
+    description = "Keeps a patched (re-signed) Netflix build from killing its own process after launch using KazeXor's clean-room W^X AArch64 native guard (libkxguard.so). Non-root compatible and preserves Widevine L1. Required for all other Netflix patches.",
     default = true,
 ) {
     category(CATEGORY_SETUP)

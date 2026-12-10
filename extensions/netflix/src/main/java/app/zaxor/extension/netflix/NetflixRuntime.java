@@ -145,10 +145,10 @@ public final class NetflixRuntime {
         if (!nativeLoaded) {
             nativeLoaded = true;
             try {
-                System.loadLibrary("nfkill");
-                NetflixLogger.info("Loaded libnfkill.so (non-root tamper bypass)");
+                System.loadLibrary("kxguard");
+                NetflixLogger.info("Loaded libkxguard.so (KazeXor clean-room W^X guard)");
             } catch (Throwable t) {
-                NetflixLogger.error("Failed to load libnfkill.so", t);
+                NetflixLogger.error("Failed to load libkxguard.so", t);
             }
         }
     }

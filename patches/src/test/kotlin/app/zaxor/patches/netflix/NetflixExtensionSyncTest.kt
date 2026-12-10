@@ -417,7 +417,26 @@ class NetflixExtensionSyncTest {
         }
 
         assertNotNullResource("/netflix/kazexor_genre_catalog.json")
-        assertNotNullResource("/netflix/native/arm64-v8a/libnfkill.so")
+        assertNotNullResource("/netflix/native/arm64-v8a/libkxguard.so")
+        assertTrue(
+            NetflixExtensionSyncTest::class.java.getResourceAsStream("/netflix/native/arm64-v8a/libnfkill.so") == null,
+            "Legacy third-party libnfkill.so must not remain bundled",
+        )
+
+        val soBytes = NetflixExtensionSyncTest::class.java
+            .getResourceAsStream("/netflix/native/arm64-v8a/libkxguard.so")!!
+            .use { it.readBytes() }
+        assertTrue(soBytes.size > 4096, "libkxguard.so unexpectedly small")
+        assertEquals(0x7f.toByte(), soBytes[0], "ELF magic[0]")
+        assertEquals('E'.code.toByte(), soBytes[1], "ELF magic[1]")
+        assertEquals('L'.code.toByte(), soBytes[2], "ELF magic[2]")
+        assertEquals('F'.code.toByte(), soBytes[3], "ELF magic[3]")
+        assertEquals(2.toByte(), soBytes[4], "ELF64 class")
+        val eMachine = (soBytes[18].toInt() and 0xff) or ((soBytes[19].toInt() and 0xff) shl 8)
+        assertEquals(183, eMachine, "EM_AARCH64 required")
+        val soAscii = String(soBytes, Charsets.ISO_8859_1)
+        assertTrue("JNI_OnLoad" in soAscii && "kxguard_get_stats" in soAscii, "Missing KazeXorGuard exports")
+        assertTrue("And64InlineHook" !in soAscii && "A64HookFunction" !in soAscii && "NFKill" !in soAscii, "Legacy hook strings must not appear in libkxguard.so")
 
         val catalogJson = NetflixExtensionSyncTest::class.java
             .getResourceAsStream("/netflix/kazexor_genre_catalog.json")!!

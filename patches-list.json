@@ -1799,7 +1799,7 @@
     },
     {
       "name": "Bypass tamper protection",
-      "description": "Keeps a patched (re-signed) Netflix build from killing its own process after launch using bundled libnfkill.so. Non-root compatible and preserves Widevine L1. Required for all other Netflix patches.",
+      "description": "Keeps a patched (re-signed) Netflix build from killing its own process after launch using KazeXor's clean-room W^X AArch64 native guard (libkxguard.so). Non-root compatible and preserves Widevine L1. Required for all other Netflix patches.",
       "default": true,
       "category": "Setup",
       "compatiblePackages": [
