@@ -29,7 +29,7 @@ import com.android.tools.smali.dexlib2.iface.reference.TypeReference
 val floatingTabBarPatch = bytecodePatch(
     name = "Native floating tab bar",
     description = "Enables Messenger's built-in floating pill navigation bar and overlay container using structural M4TabNavigationFragment discovery (0 hardcoded MobileConfig IDs). [Toggle in Settings: Restart]",
-    default = false,
+    default = true,
 ) {
     compatibleWith(COMPATIBILITY_MESSENGER)
     category(CATEGORY_APPEARANCE)

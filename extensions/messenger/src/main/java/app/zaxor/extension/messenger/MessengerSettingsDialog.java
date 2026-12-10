@@ -327,8 +327,6 @@ public final class MessengerSettingsDialog {
         if (cur != null && !(cur instanceof MessengerSettingsActivity)) {
             MessengerRuntime.applyActivityPolicies(cur);
             MessengerAppearanceWave3Helpers.refreshMonetPalette(cur);
-            MessengerAppearanceWave3Helpers.applySmallerStoriesRowOnActivity(cur);
-            MessengerAppearanceWave3Helpers.applyInvisibleButtonsOnActivity(cur);
             if (cur.getClass().getName().endsWith(".MainActivity")) {
                 MessengerRuntime.attachQuickPill(cur);
                 MessengerGlassTabBar.applyOrRestore(cur);
@@ -1351,7 +1349,7 @@ public final class MessengerSettingsDialog {
                     {MessengerPatchFeature.Section.PRIVACY.name(), MessengerI18n.t("Riêng tư", "Privacy")},
                     {MessengerPatchFeature.Section.ADS_AI.name(), MessengerI18n.t("Quảng cáo & AI", "Ads & AI")},
                     {MessengerPatchFeature.Section.DECLUTTER.name(), MessengerI18n.t("Dọn dẹp", "Inbox")},
-                    {MessengerPatchFeature.Section.MEDIA.name(), MessengerI18n.t("Quicksnap & Ảnh", "Media")},
+                    {MessengerPatchFeature.Section.MEDIA.name(), MessengerI18n.t("Ảnh & Thoại", "Media")},
                     {MessengerPatchFeature.Section.CONVERSATIONS.name(), MessengerI18n.t("Trò chuyện", "Chats")},
                     {MessengerPatchFeature.Section.APPEARANCE.name(), MessengerI18n.t("Giao diện", "Look")},
                     {MessengerPatchFeature.Section.TRACKING.name(), MessengerI18n.t("Theo dõi", "Telemetry")},
@@ -1659,85 +1657,6 @@ public final class MessengerSettingsDialog {
             return box;
         }
 
-        if (f == MessengerPatchFeature.THIN_STORY_RINGS) {
-            LinearLayout box = ui.column();
-            ui.add(box, ui.text(MessengerI18n.t("Độ mảnh vòng viền Tin", "Story ring thickness"), 12f, ui.muted, true), 0);
-            MessengerSettingsUi.WrapFlowLayout flow = new MessengerSettingsUi.WrapFlowLayout(activity, ui.dp(6), ui.dp(6));
-            int curPct = MessengerSettings.getStoryRingPct();
-            for (final int pct : new int[]{40, 55, 75}) {
-                Button chip = ui.pillChip(pct + "%", pct == curPct);
-                chip.setOnClickListener(v -> { hapticTick(v); MessengerSettings.setStoryRingPct(pct); onFullRebuild.run(); });
-                flow.addView(chip);
-            }
-            ui.add(box, flow, 6);
-            return box;
-        }
-
-        if (f == MessengerPatchFeature.QUIET_MODE) {
-            LinearLayout box = ui.column();
-            ui.add(box, ui.text(MessengerI18n.t("Hẹn giờ Chế độ Yên lặng", "Quiet Mode timer"), 12f, ui.muted, true), 0);
-            MessengerSettingsUi.WrapFlowLayout flow = new MessengerSettingsUi.WrapFlowLayout(activity, ui.dp(6), ui.dp(6));
-            boolean quietNow = MessengerSystemAndCallsHelpers.isQuietModeSilencingNow();
-            Button offChip = ui.pillChip(MessengerI18n.t("Tắt", "Off"), !quietNow && !MessengerSettings.isQuietModeDaily());
-            offChip.setOnClickListener(v -> {
-                hapticTick(v);
-                MessengerSettings.setQuietModeUntilMs(0L);
-                MessengerSettings.setQuietModeDaily(false);
-                onFullRebuild.run();
-            });
-            flow.addView(offChip);
-
-            for (final int mins : new int[]{15, 60, 120, 480}) {
-                final String lbl = mins < 60
-                        ? mins + MessengerI18n.t(" phút", "m")
-                        : (mins / 60) + MessengerI18n.t(" giờ", "h");
-                Button chip = ui.pillChip(lbl, false);
-                chip.setOnClickListener(v -> {
-                    hapticTick(v);
-                    MessengerSettings.setFeatureEnabled(MessengerPatchFeature.QUIET_MODE, true);
-                    MessengerSettings.setQuietModeUntilMs(System.currentTimeMillis() + mins * 60_000L);
-                    Toast.makeText(activity, MessengerI18n.t("Đã bật Yên lặng " + lbl + "!", "Quiet Mode on for " + lbl + "!"),
-                            Toast.LENGTH_SHORT).show();
-                    onFullRebuild.run();
-                });
-                flow.addView(chip);
-            }
-            Button nightChip = ui.pillChip(MessengerI18n.t("Đêm ", "Night ") + formatMinutesOfDay(MessengerSettings.getQuietModeFromMin())
-                    + "-" + formatMinutesOfDay(MessengerSettings.getQuietModeToMin()), MessengerSettings.isQuietModeDaily());
-            nightChip.setOnClickListener(v -> {
-                hapticTick(v);
-                MessengerSettings.setFeatureEnabled(MessengerPatchFeature.QUIET_MODE, true);
-                MessengerSettings.setQuietModeDaily(!MessengerSettings.isQuietModeDaily());
-                onFullRebuild.run();
-            });
-            flow.addView(nightChip);
-            ui.add(box, flow, 6);
-
-            MessengerSettingsUi.WrapFlowLayout schedRow = new MessengerSettingsUi.WrapFlowLayout(activity, ui.dp(6), ui.dp(6));
-            Button fromBtn = ui.pillChip(MessengerI18n.t("Từ: ", "From: ") + formatMinutesOfDay(MessengerSettings.getQuietModeFromMin()), false);
-            fromBtn.setOnClickListener(v -> {
-                hapticTick(v);
-                int cur = MessengerSettings.getQuietModeFromMin();
-                new TimePickerDialog(activity, (p, h, m) -> {
-                    MessengerSettings.setQuietModeFromMin(h * 60 + m);
-                    onFullRebuild.run();
-                }, cur / 60, cur % 60, true).show();
-            });
-            Button toBtn = ui.pillChip(MessengerI18n.t("Đến: ", "To: ") + formatMinutesOfDay(MessengerSettings.getQuietModeToMin()), false);
-            toBtn.setOnClickListener(v -> {
-                hapticTick(v);
-                int cur = MessengerSettings.getQuietModeToMin();
-                new TimePickerDialog(activity, (p, h, m) -> {
-                    MessengerSettings.setQuietModeToMin(h * 60 + m);
-                    onFullRebuild.run();
-                }, cur / 60, cur % 60, true).show();
-            });
-            schedRow.addView(fromBtn);
-            schedRow.addView(toBtn);
-            ui.add(box, schedRow, 6);
-            return box;
-        }
-
         if (f == MessengerPatchFeature.MATERIAL_YOU_THEME) {
             LinearLayout box = ui.column();
             ui.add(box, ui.text(MessengerI18n.t("Phong cách bảng màu Material You", "Material You palette style"), 12f, ui.muted, true), 0);
@@ -1771,26 +1690,6 @@ public final class MessengerSettingsDialog {
             return box;
         }
 
-        if (f == MessengerPatchFeature.INVISIBLE_BUTTONS) {
-            LinearLayout box = ui.column();
-            ui.add(box, ui.text(MessengerI18n.t("Độ mờ nút thanh soạn tin", "Composer buttons opacity"), 12f, ui.muted, true), 0);
-            MessengerSettingsUi.WrapFlowLayout flow = new MessengerSettingsUi.WrapFlowLayout(activity, ui.dp(6), ui.dp(6));
-            int curAlpha = MessengerSettings.getInvisibleButtonsAlphaPct();
-            for (final int pct : new int[]{0, 15, 30, 50}) {
-                String lbl = pct == 0 ? MessengerI18n.t("Ẩn hẳn (0%)", "Hidden (0%)") : pct + "%";
-                Button chip = ui.pillChip(lbl, pct == curAlpha);
-                chip.setOnClickListener(v -> {
-                    hapticTick(v);
-                    MessengerSettings.setInvisibleButtonsAlphaPct(pct);
-                    refreshHostPolicies();
-                    onFullRebuild.run();
-                });
-                flow.addView(chip);
-            }
-            ui.add(box, flow, 6);
-            return box;
-        }
-
         if (f == MessengerPatchFeature.RECORD_CALLS) {
             LinearLayout box = ui.column();
             ui.add(box, buildNestedSubSwitch(ui,
@@ -1799,57 +1698,6 @@ public final class MessengerSettingsDialog {
                             "Separates local (L) and remote (R) voices; turn off for mixed Mono."),
                     MessengerSettings.isCallRecordingStereo(),
                     MessengerSettings::setCallRecordingStereo), 0);
-            return box;
-        }
-
-        if (f == MessengerPatchFeature.HIDE_CHAT_MENU_ITEMS) {
-            LinearLayout box = ui.column();
-            Button btn = ui.tonalButton(MessengerI18n.t("Chọn mục ẩn khi nhấn giữ đoạn chat", "Configure hidden chat menu items"));
-            btn.setOnClickListener(v -> {
-                hapticTick(v);
-                showMenuCsvEditorDialog(activity, ui,
-                        MessengerI18n.t("Ẩn mục menu nhấn giữ đoạn chat", "Hide Chat Long-Press Items"),
-                        MessengerI18n.t("Chọn nhanh hoặc nhập từ khóa tên mục cần ẩn (cách nhau bằng dấu phẩy):",
-                                "Tap presets or enter comma-separated menu item labels/keys to hide:"),
-                        new String[]{"mute", "archive", "delete", "block", "mark_read", "restrict"},
-                        MessengerMediaAndMenusHelpers.getHiddenChatMenuCsv(),
-                        MessengerMediaAndMenusHelpers::setHiddenChatMenuCsv);
-            });
-            ui.add(box, btn, 2);
-            return box;
-        }
-
-        if (f == MessengerPatchFeature.HIDE_PROFILE_MENU_ITEMS) {
-            LinearLayout box = ui.column();
-            Button btn = ui.tonalButton(MessengerI18n.t("Chọn mục ẩn trong menu Trang cá nhân", "Configure hidden profile menu items"));
-            btn.setOnClickListener(v -> {
-                hapticTick(v);
-                showMenuCsvEditorDialog(activity, ui,
-                        MessengerI18n.t("Ẩn mục menu Trang cá nhân", "Hide Profile Menu Items"),
-                        MessengerI18n.t("Chọn nhanh hoặc nhập từ khóa tiêu đề mục cần ẩn (cách nhau bằng dấu phẩy):",
-                                "Tap presets or enter comma-separated profile popup item titles to hide:"),
-                        new String[]{"block", "restrict", "report", "ignore", "mute"},
-                        MessengerMediaAndMenusHelpers.getHiddenProfileMenuCsv(),
-                        MessengerMediaAndMenusHelpers::setHiddenProfileMenuCsv);
-            });
-            ui.add(box, btn, 2);
-            return box;
-        }
-
-        if (f == MessengerPatchFeature.CUSTOMIZE_MESSAGE_ACTIONS) {
-            LinearLayout box = ui.column();
-            Button btn = ui.tonalButton(MessengerI18n.t("Tùy chỉnh nút tác vụ tin nhắn", "Configure hidden message actions"));
-            btn.setOnClickListener(v -> {
-                hapticTick(v);
-                showMenuCsvEditorDialog(activity, ui,
-                        MessengerI18n.t("Ẩn nút tác vụ khi nhấn giữ tin nhắn", "Hide Message Context Actions"),
-                        MessengerI18n.t("Chọn nhanh hoặc nhập tên tác vụ muốn ẩn (ví dụ: FORWARD, PIN, BUMP):",
-                                "Tap presets or enter comma-separated action names to hide (e.g., FORWARD, PIN, BUMP):"),
-                        new String[]{"FORWARD", "COPY", "REPLY", "REACT", "PIN", "BUMP", "SAVE"},
-                        MessengerMediaAndMenusHelpers.getHiddenMessageActionsCsv(),
-                        MessengerMediaAndMenusHelpers::setHiddenMessageActionsCsv);
-            });
-            ui.add(box, btn, 2);
             return box;
         }
 
@@ -1883,22 +1731,6 @@ public final class MessengerSettingsDialog {
                 flow.addView(clearBtn);
             }
             ui.add(box, flow, 6);
-            return box;
-        }
-
-        if (f == MessengerPatchFeature.CUSTOM_TAB_ICONS) {
-            LinearLayout box = ui.column();
-            Button btn = ui.tonalButton(MessengerI18n.t("Chọn ảnh biểu tượng PNG cho các Tab", "Pick custom PNG icons for tabs"));
-            btn.setOnClickListener(v -> { hapticTick(v); showCustomTabIconsDialog(activity, ui); });
-            ui.add(box, btn, 2);
-            return box;
-        }
-
-        if (f == MessengerPatchFeature.CUSTOM_CHAT_SOUNDS) {
-            LinearLayout box = ui.column();
-            Button btn = ui.tonalButton(MessengerI18n.t("Chọn tệp âm thanh chat tùy chỉnh", "Pick custom chat sound files"));
-            btn.setOnClickListener(v -> { hapticTick(v); showCustomChatSoundsDialog(activity, ui); });
-            ui.add(box, btn, 2);
             return box;
         }
 
@@ -1950,32 +1782,6 @@ public final class MessengerSettingsDialog {
             return box;
         }
 
-        if (f == MessengerPatchFeature.SQUARE_PROFILE_PICTURES) {
-            LinearLayout box = ui.column();
-            ui.add(box, buildNestedSubSwitch(ui,
-                    MessengerI18n.t("Bo góc ảnh đại diện", "Rounded square corners"),
-                    MessengerI18n.t("Bo tròn nhẹ 4 góc thay vì vuông sắc cạnh.", "Uses soft rounded corners."),
-                    MessengerSettings.isAvatarRoundedSquare(),
-                    MessengerSettings::setAvatarRoundedSquare), 0);
-            return box;
-        }
-
-        if (f == MessengerPatchFeature.HIDE_KEYWORD_MESSAGES) {
-            LinearLayout box = ui.column();
-            Button btn = ui.tonalButton(MessengerI18n.t("Cài đặt từ khóa ẩn tin nhắn", "Configure Hidden Words"));
-            btn.setOnClickListener(v -> { hapticTick(v); showHiddenWordsDialog(activity, ui); });
-            ui.add(box, btn, 2);
-            return box;
-        }
-
-        if (f == MessengerPatchFeature.AUTO_REPLY) {
-            LinearLayout box = ui.column();
-            Button btn = ui.tonalButton(MessengerI18n.t("Cài đặt Tự động trả lời", "Configure Auto Reply"));
-            btn.setOnClickListener(v -> { hapticTick(v); showAutoReplyDialog(activity, ui); });
-            ui.add(box, btn, 2);
-            return box;
-        }
-
         if (f == MessengerPatchFeature.CUSTOM_HOME_HEADER) {
             LinearLayout box = ui.column();
             Button btn = ui.tonalButton(MessengerI18n.t("Tùy chỉnh chữ Tiêu đề Trang chủ", "Configure Custom Home Header"));
@@ -1985,63 +1791,11 @@ public final class MessengerSettingsDialog {
         }
 
         if (f == MessengerPatchFeature.HIDE_CHOSEN_CHATS
-                || f == MessengerPatchFeature.PIN_MORE_CHATS
-                || f == MessengerPatchFeature.SPECIAL_CONTACTS
-                || f == MessengerPatchFeature.SCHEDULED_MESSAGES) {
+                || f == MessengerPatchFeature.PIN_MORE_CHATS) {
             LinearLayout box = ui.column();
-            Button btn = ui.tonalButton(MessengerI18n.t("Quản lý Đoạn chat ẩn, Ghim, Liên hệ & Hẹn giờ", "Manage Hidden Chats, Pins, Contacts & Schedule"));
+            Button btn = ui.tonalButton(MessengerI18n.t("Quản lý Đoạn chat ẩn & Ghim cục bộ", "Manage Hidden Chats & Local Pins"));
             btn.setOnClickListener(v -> { hapticTick(v); showWave3VaultDialog(activity, ui); });
             ui.add(box, btn, 2);
-            return box;
-        }
-
-        if (f == MessengerPatchFeature.SEARCH_SAVED_MESSAGES) {
-            LinearLayout box = ui.column();
-            Button btn = ui.tonalButton(MessengerI18n.t("Mở tìm kiếm tin nhắn đã lưu cục bộ", "Open Offline Saved Message Search"));
-            btn.setOnClickListener(v -> {
-                hapticTick(v);
-                try { activity.startActivity(new Intent(activity, MessengerLocalSearchActivity.class)); } catch (Throwable ignored) {}
-            });
-            ui.add(box, btn, 2);
-            return box;
-        }
-
-        if (f == MessengerPatchFeature.QUICK_REPLY_TEMPLATES) {
-            LinearLayout box = ui.column();
-            int count = MessengerQuickTemplates.list().size();
-            Button btn = ui.tonalButton(MessengerI18n.t("Mở kho mẫu câu nhanh", "Open Quick Reply Templates") + " (" + count + ")");
-            btn.setOnClickListener(v -> { hapticTick(v); showQuickTemplatesDialog(activity, ui, onFullRebuild); });
-            ui.add(box, btn, 2);
-            return box;
-        }
-
-        if (f == MessengerPatchFeature.CHAT_FOCUS_TIMER) {
-            LinearLayout box = ui.column();
-            int cur = MessengerSettings.getFocusLimitMin();
-            int used = MessengerFocusTimer.getTodayMinutes();
-            ui.add(box, ui.text(MessengerI18n.t(
-                    "Hôm nay: " + used + " phút • Mốc nhắc: " + cur + " phút",
-                    "Today: " + used + " min • Limit: " + cur + " min"), 12.5f, ui.muted, false), 4);
-            MessengerSettingsUi.WrapFlowLayout chips = new MessengerSettingsUi.WrapFlowLayout(activity, ui.dp(6), ui.dp(6), false);
-            int[] limits = new int[]{15, 25, 45, 60};
-            for (final int m : limits) {
-                Button chip = ui.tonalButton((cur == m ? "● " : "") + m + "m");
-                chip.setOnClickListener(v -> {
-                    hapticTick(v);
-                    MessengerSettings.setFocusLimitMin(m);
-                    if (onFullRebuild != null) onFullRebuild.run();
-                });
-                chips.addView(chip);
-            }
-            Button resetBtn = ui.tonalButton(MessengerI18n.t("Đặt lại bộ đếm", "Reset today"));
-            resetBtn.setOnClickListener(v -> {
-                hapticTick(v);
-                MessengerFocusTimer.resetToday();
-                Toast.makeText(activity, MessengerI18n.t("Đã đặt lại bộ đếm hôm nay!", "Today's timer reset!"), Toast.LENGTH_SHORT).show();
-                if (onFullRebuild != null) onFullRebuild.run();
-            });
-            chips.addView(resetBtn);
-            ui.add(box, chips, 2);
             return box;
         }
 
@@ -2187,26 +1941,14 @@ public final class MessengerSettingsDialog {
                     false, () -> showMessageLogDialog(activity, ui, onFullRebuild)), 0);
         }
         if (MessengerSettings.isApplied(MessengerPatchFeature.HIDE_CHOSEN_CHATS)
-                || MessengerSettings.isApplied(MessengerPatchFeature.SPECIAL_CONTACTS)
-                || MessengerSettings.isApplied(MessengerPatchFeature.SCHEDULED_MESSAGES)) {
+                || MessengerSettings.isApplied(MessengerPatchFeature.PIN_MORE_CHATS)) {
             if (!firstV) ui.insetRule(vaultCard, 66);
             firstV = false;
             ui.add(vaultCard, buildSystemActionRow(
                     activity, ui, MessengerVectorIcons.VAULT, ui.light ? 0xFF7C3AED : 0xFFA78BFA,
-                    MessengerI18n.t("Đoạn chat ẩn, Liên hệ & Hẹn giờ", "Hidden Chats, Contacts & Schedule"),
-                    MessengerI18n.t("Quản lý danh sách ẩn, liên hệ đặc biệt và lịch gửi tin.", "Manage hidden chats, special contacts and queue."),
+                    MessengerI18n.t("Đoạn chat ẩn & Ghim cục bộ", "Hidden Chats & Local Pins"),
+                    MessengerI18n.t("Quản lý danh sách ẩn và tối đa 20 đoạn chat ghim cục bộ.", "Manage hidden chats and up to 20 local pins."),
                     false, () -> showWave3VaultDialog(activity, ui)), 0);
-        }
-        if (MessengerSettings.isApplied(MessengerPatchFeature.SEARCH_SAVED_MESSAGES)) {
-            if (!firstV) ui.insetRule(vaultCard, 66);
-            firstV = false;
-            ui.add(vaultCard, buildSystemActionRow(
-                    activity, ui, MessengerVectorIcons.SEARCH, ui.accent,
-                    MessengerI18n.t("Tìm kiếm tin nhắn đã lưu cục bộ", "Offline Saved Message Search"),
-                    MessengerI18n.t("Tra cứu nhanh kho tin nhắn ngay khi không có mạng.", "Instant full-text search across saved messages."),
-                    false, () -> {
-                        try { activity.startActivity(new Intent(activity, MessengerLocalSearchActivity.class)); } catch (Throwable ignored) {}
-                    }), 0);
         }
         if (!firstV) {
             ui.add(parent, ui.sectionLabel(MessengerI18n.t("Kho quản lý & Tìm kiếm", "Vault & Local Tools")), 0);
@@ -2611,109 +2353,6 @@ public final class MessengerSettingsDialog {
         showTrackedChildDialog(dlgRef[0]);
     }
 
-    private static void showQuickTemplatesDialog(final Activity activity, final MessengerSettingsUi ui, final Runnable onReload) {
-        if (activity == null || activity.isFinishing() || activity.isDestroyed()) return;
-        LinearLayout body = ui.column();
-        final EditText searchEt = ui.pillField(
-                MessengerI18n.t("Tìm mẫu câu hoặc thẻ...", "Search templates or tags..."), 64, true);
-        ui.add(body, searchEt, 6);
-
-        final EditText tagEt = ui.pillField(
-                MessengerI18n.t("Thẻ (VD: công việc, chào hỏi)", "Tag (e.g. work, greeting)"), 24, true);
-        ui.add(body, tagEt, 6);
-
-        final EditText textEt = ui.pillField(
-                MessengerI18n.t("Nhập nội dung mẫu trả lời nhanh...", "Enter quick reply phrase..."), 400, false);
-        textEt.setMinLines(2);
-        textEt.setMaxLines(4);
-        ui.add(body, textEt, 6);
-
-        Button addBtn = ui.primaryButton(MessengerI18n.t("+ Lưu mẫu câu", "+ Save template"));
-        ui.add(body, addBtn, 8);
-
-        ScrollView sv = new ScrollView(activity);
-        sv.setLayoutParams(new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ui.dp(240)));
-        final LinearLayout listCol = ui.column();
-        sv.addView(listCol);
-        ui.add(body, sv, 6);
-
-        final Runnable[] renderRef = new Runnable[1];
-        renderRef[0] = () -> {
-            listCol.removeAllViews();
-            List<MessengerQuickTemplates.Template> items = MessengerQuickTemplates.search(searchEt.getText().toString());
-            if (items.isEmpty()) {
-                ui.add(listCol, ui.text(MessengerI18n.t("Chưa có mẫu câu nào.", "No quick reply templates saved yet."),
-                        13f, ui.muted, false), 6);
-                return;
-            }
-            for (final MessengerQuickTemplates.Template tpl : items) {
-                LinearLayout itemCard = ui.card();
-                if (!tpl.tag.isEmpty()) {
-                    ui.add(itemCard, ui.text("#" + tpl.tag, 12f, ui.accent, true), 2);
-                }
-                ui.add(itemCard, ui.text(tpl.text, 13.5f, ui.text, false), 6);
-                MessengerSettingsUi.WrapFlowLayout rowBtns = new MessengerSettingsUi.WrapFlowLayout(activity, ui.dp(6), ui.dp(4), false);
-                Button cp = ui.tonalButton(MessengerI18n.t("Sao chép", "Copy"));
-                cp.setOnClickListener(v -> {
-                    hapticTick(v);
-                    if (copyText(activity, "Messenger X0R Template", tpl.text, true)) {
-                        Toast.makeText(activity, MessengerI18n.t("Đã sao chép mẫu câu!", "Template copied!"), Toast.LENGTH_SHORT).show();
-                    }
-                });
-                Button del = ui.destructiveButton(MessengerI18n.t("Xóa", "Delete"));
-                del.setOnClickListener(v -> {
-                    hapticTick(v);
-                    MessengerQuickTemplates.remove(tpl.id);
-                    renderRef[0].run();
-                    if (onReload != null) onReload.run();
-                });
-                rowBtns.addView(cp);
-                rowBtns.addView(del);
-                ui.add(itemCard, rowBtns, 0);
-                ui.add(listCol, itemCard, 6);
-            }
-        };
-
-        addBtn.setOnClickListener(v -> {
-            hapticTick(v);
-            MessengerQuickTemplates.Template created = MessengerQuickTemplates.add(
-                    tagEt.getText().toString(), textEt.getText().toString());
-            if (created == null) {
-                Toast.makeText(activity, MessengerI18n.t("Vui lòng nhập nội dung mẫu câu!", "Please enter template text!"), Toast.LENGTH_SHORT).show();
-                return;
-            }
-            tagEt.setText("");
-            textEt.setText("");
-            renderRef[0].run();
-            if (onReload != null) onReload.run();
-        });
-        searchEt.addTextChangedListener(new TextWatcher() {
-            @Override public void beforeTextChanged(CharSequence s, int start, int count, int after) {}
-            @Override public void onTextChanged(CharSequence s, int start, int before, int count) {}
-            @Override public void afterTextChanged(Editable s) { renderRef[0].run(); }
-        });
-        renderRef[0].run();
-
-        final Dialog[] dlgRef = new Dialog[1];
-        MessengerSettingsUi.WrapFlowLayout actions = new MessengerSettingsUi.WrapFlowLayout(activity, ui.dp(6), ui.dp(6), true);
-        Button exportBtn = ui.tonalButton("TXT");
-        exportBtn.setOnClickListener(v -> {
-            hapticTick(v);
-            String txt = MessengerQuickTemplates.exportPlainText();
-            if (!txt.isEmpty() && copyText(activity, "Messenger X0R Templates", txt, true)) {
-                Toast.makeText(activity, MessengerI18n.t("Đã xuất toàn bộ mẫu câu!", "Exported all templates!"), Toast.LENGTH_SHORT).show();
-            }
-        });
-        Button closeBtn = ui.primaryButton(MessengerI18n.t("Đóng", "Close"));
-        closeBtn.setOnClickListener(v -> { hapticTick(v); if (dlgRef[0] != null) dlgRef[0].dismiss(); });
-        actions.addView(exportBtn);
-        actions.addView(closeBtn);
-
-        dlgRef[0] = ui.createStyledDialog(activity,
-                MessengerI18n.t("Kho mẫu câu trả lời nhanh", "Quick Reply Templates"), body, actions);
-        showTrackedChildDialog(dlgRef[0]);
-    }
-
     private static void showImportDialog(final Activity activity, final MessengerSettingsUi ui, final Runnable onReload) {
         if (activity == null || activity.isFinishing() || activity.isDestroyed()) return;
         LinearLayout body = ui.column();
@@ -2808,86 +2447,6 @@ public final class MessengerSettingsDialog {
         showTrackedChildDialog(dlgRef[0]);
     }
 
-    private static void showHiddenWordsDialog(final Activity activity, final MessengerSettingsUi ui) {
-        if (activity == null || activity.isFinishing() || activity.isDestroyed()) return;
-        LinearLayout body = ui.column();
-        ui.add(body, ui.text(MessengerI18n.t(
-                "Nhập các từ khóa cách nhau bằng dấu phẩy (ví dụ: quảng cáo, vay vốn). Tin nhắn chứa từ khóa này sẽ bị che thành [đã ẩn] và tắt thông báo.",
-                "Enter comma-separated keywords. Matching messages are masked as [hidden] locally and their notifications are muted."),
-                13f, ui.muted, false), 0);
-
-        final EditText input = ui.pillField(MessengerI18n.t("từ khóa 1, từ khóa 2...", "word1, word2..."), 4096, false);
-        input.setText(MessengerSettings.getHiddenWordsCsv());
-        input.setMinLines(2);
-        ui.add(body, input, 10);
-
-        final Dialog[] dlgRef = new Dialog[1];
-        MessengerSettingsUi.WrapFlowLayout actions = new MessengerSettingsUi.WrapFlowLayout(activity, ui.dp(8), ui.dp(8), true);
-        Button cancel = ui.tonalButton(MessengerI18n.t("Hủy", "Cancel"));
-        cancel.setOnClickListener(v -> { hapticTick(v); if (dlgRef[0] != null) dlgRef[0].dismiss(); });
-        Button save = ui.primaryButton(MessengerI18n.t("Lưu lại", "Save"));
-        save.setOnClickListener(v -> {
-            hapticTick(v);
-            MessengerSettings.setHiddenWordsCsv(input.getText().toString());
-            Toast.makeText(activity, MessengerI18n.t("Đã lưu danh sách từ khóa ẩn!", "Saved hidden keywords!"), Toast.LENGTH_SHORT).show();
-            if (dlgRef[0] != null) dlgRef[0].dismiss();
-        });
-        actions.addView(cancel);
-        actions.addView(save);
-
-        dlgRef[0] = ui.createStyledDialog(activity,
-                MessengerI18n.t("Từ khóa ẩn tin nhắn", "Hidden Message Keywords"), body, actions);
-        showTrackedChildDialog(dlgRef[0]);
-    }
-
-    private static void showAutoReplyDialog(final Activity activity, final MessengerSettingsUi ui) {
-        if (activity == null || activity.isFinishing() || activity.isDestroyed()) return;
-        ScrollView sv = new ScrollView(activity);
-        LinearLayout body = ui.column();
-        sv.addView(body);
-
-        ui.add(body, ui.text(MessengerI18n.t(
-                "Từ khóa kích hoạt (để trống = trả lời mọi tin nhắn):",
-                "Trigger keywords (leave blank to match all messages):"), 13f, ui.muted, false), 0);
-        final EditText kwInput = ui.pillField(MessengerI18n.t("đang đâu, ngủ chưa, alo...", "busy, hello, urgent..."), 1024, true);
-        kwInput.setText(MessengerSettings.getAutoReplyKeywordsCsv());
-        ui.add(body, kwInput, 6);
-
-        ui.add(body, ui.text(MessengerI18n.t("Nội dung tự động trả lời:", "Auto-reply message text:"), 13f, ui.muted, false), 12);
-        final EditText msgInput = ui.pillField(MessengerI18n.t("Mình đang bận chút, lát nhắn lại nhé!", "Busy right now, will reply soon!"), 1024, false);
-        msgInput.setText(MessengerSettings.getAutoReplyText());
-        msgInput.setMinLines(2);
-        ui.add(body, msgInput, 6);
-
-        ui.add(body, ui.text(MessengerI18n.t(
-                "Thời gian giãn cách mỗi đoạn chat (giây, mặc định 300):",
-                "Per-chat cooldown (seconds, default 300):"), 13f, ui.muted, false), 12);
-        final EditText cdInput = ui.pillField("300", 8, true);
-        cdInput.setInputType(InputType.TYPE_CLASS_NUMBER);
-        cdInput.setText(String.valueOf(MessengerSettings.getAutoReplyCooldownSec()));
-        ui.add(body, cdInput, 6);
-
-        final Dialog[] dlgRef = new Dialog[1];
-        MessengerSettingsUi.WrapFlowLayout actions = new MessengerSettingsUi.WrapFlowLayout(activity, ui.dp(8), ui.dp(8), true);
-        Button cancel = ui.tonalButton(MessengerI18n.t("Hủy", "Cancel"));
-        cancel.setOnClickListener(v -> { hapticTick(v); if (dlgRef[0] != null) dlgRef[0].dismiss(); });
-        Button save = ui.primaryButton(MessengerI18n.t("Lưu lại", "Save"));
-        save.setOnClickListener(v -> {
-            hapticTick(v);
-            MessengerSettings.setAutoReplyKeywordsCsv(kwInput.getText().toString());
-            MessengerSettings.setAutoReplyText(msgInput.getText().toString());
-            try { MessengerSettings.setAutoReplyCooldownSec(Integer.parseInt(cdInput.getText().toString().trim())); } catch (Throwable ignored) {}
-            Toast.makeText(activity, MessengerI18n.t("Đã lưu quy tắc Tự động trả lời!", "Saved Auto Reply rules!"), Toast.LENGTH_SHORT).show();
-            if (dlgRef[0] != null) dlgRef[0].dismiss();
-        });
-        actions.addView(cancel);
-        actions.addView(save);
-
-        dlgRef[0] = ui.createStyledDialog(activity,
-                MessengerI18n.t("Cài đặt Tự động trả lời", "Auto Reply Rules"), sv, actions);
-        showTrackedChildDialog(dlgRef[0]);
-    }
-
     private static void showHomeHeaderDialog(final Activity activity, final MessengerSettingsUi ui) {
         if (activity == null || activity.isFinishing() || activity.isDestroyed()) return;
         LinearLayout body = ui.column();
@@ -2923,161 +2482,6 @@ public final class MessengerSettingsDialog {
 
         dlgRef[0] = ui.createStyledDialog(activity,
                 MessengerI18n.t("Tiêu đề Trang chủ tùy chỉnh", "Custom Home Header"), body, actions);
-        showTrackedChildDialog(dlgRef[0]);
-    }
-
-    private static String formatMinutesOfDay(int mins) {
-        int clamped = Math.max(0, Math.min(1439, mins));
-        return String.format(Locale.US, "%02d:%02d", clamped / 60, clamped % 60);
-    }
-
-    private static void showMenuCsvEditorDialog(
-            final Activity activity,
-            final MessengerSettingsUi ui,
-            final String title,
-            final String subtitle,
-            final String[] presets,
-            final String currentCsv,
-            final java.util.function.Consumer<String> onSave
-    ) {
-        if (activity == null || activity.isFinishing() || activity.isDestroyed()) return;
-        LinearLayout body = ui.column();
-        ui.add(body, ui.text(subtitle, 13f, ui.muted, false), 0);
-
-        final EditText input = ui.pillField("item1, item2...", 2048, false);
-        input.setText(currentCsv != null ? currentCsv : "");
-        input.setMinLines(2);
-        ui.add(body, input, 8);
-
-        if (presets != null && presets.length > 0) {
-            MessengerSettingsUi.WrapFlowLayout flow = new MessengerSettingsUi.WrapFlowLayout(activity, ui.dp(6), ui.dp(6));
-            for (final String p : presets) {
-                Button chip = ui.pillChip("+ " + p, false);
-                chip.setOnClickListener(v -> {
-                    hapticTick(v);
-                    String cur = input.getText().toString().trim();
-                    if (cur.isEmpty()) {
-                        input.setText(p);
-                    } else if (!cur.toLowerCase(Locale.ROOT).contains(p.toLowerCase(Locale.ROOT))) {
-                        input.setText(cur + ", " + p);
-                    }
-                });
-                flow.addView(chip);
-            }
-            ui.add(body, flow, 8);
-        }
-
-        final Dialog[] dlgRef = new Dialog[1];
-        MessengerSettingsUi.WrapFlowLayout actions = new MessengerSettingsUi.WrapFlowLayout(activity, ui.dp(8), ui.dp(8), true);
-        Button clearBtn = ui.tonalButton(MessengerI18n.t("Xóa hết", "Clear"));
-        clearBtn.setOnClickListener(v -> { hapticTick(v); input.setText(""); });
-        Button cancel = ui.tonalButton(MessengerI18n.t("Hủy", "Cancel"));
-        cancel.setOnClickListener(v -> { hapticTick(v); if (dlgRef[0] != null) dlgRef[0].dismiss(); });
-        Button save = ui.primaryButton(MessengerI18n.t("Lưu lại", "Save"));
-        save.setOnClickListener(v -> {
-            hapticTick(v);
-            onSave.accept(input.getText().toString());
-            Toast.makeText(activity, MessengerI18n.t("Đã lưu danh sách mục ẩn!", "Saved hidden menu items!"), Toast.LENGTH_SHORT).show();
-            if (dlgRef[0] != null) dlgRef[0].dismiss();
-        });
-        actions.addView(clearBtn);
-        actions.addView(cancel);
-        actions.addView(save);
-
-        dlgRef[0] = ui.createStyledDialog(activity, title, body, actions);
-        showTrackedChildDialog(dlgRef[0]);
-    }
-
-    private static void showCustomTabIconsDialog(final Activity activity, final MessengerSettingsUi ui) {
-        if (activity == null || activity.isFinishing() || activity.isDestroyed()) return;
-        ScrollView sv = new ScrollView(activity);
-        sv.setLayoutParams(new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ui.modalScrollMaxHeight(activity)));
-        final LinearLayout content = ui.column();
-        sv.addView(content);
-
-        final String[][] tabs = {
-                {"chats", MessengerI18n.t("Tab Đoạn chat (chats)", "Chats tab")},
-                {"stories", MessengerI18n.t("Tab Tin (stories)", "Stories tab")},
-                {"people", MessengerI18n.t("Tab Danh bạ (people)", "People tab")},
-                {"menu", MessengerI18n.t("Tab Menu (menu)", "Menu tab")},
-                {"settings", MessengerI18n.t("Tab Cài đặt (settings)", "Settings tab")}
-        };
-        final Runnable[] refresh = new Runnable[1];
-        refresh[0] = () -> {
-            content.removeAllViews();
-            ui.add(content, ui.text(MessengerI18n.t(
-                    "Chọn tệp PNG (<= 512 KB) cho từng tab bằng trình chọn tệp Android (không cần root). Khởi động lại Messenger sau khi đổi.",
-                    "Pick a PNG icon (<= 512 KB) per tab via Android SAF (100% non-root). Restart Messenger to apply."), 12.5f, ui.muted, false), 0);
-            for (final String[] tab : tabs) {
-                final String fileName = "zaxor-tab-" + tab[0] + ".png";
-                boolean exists = MessengerSettingsActivity.hasCustomFile(activity, fileName);
-                String label = tab[1] + (exists ? MessengerI18n.t(" [Đã cài]", " [Custom]") : "");
-                ui.add(content, makeVaultItemRow(ui, label,
-                        exists ? MessengerI18n.t("Xóa", "Reset") : MessengerI18n.t("Chọn PNG", "Pick PNG"),
-                        () -> {
-                            if (exists) {
-                                MessengerSettingsActivity.deleteCustomFile(activity, fileName);
-                                refresh[0].run();
-                            } else {
-                                MessengerSettingsActivity.requestSafImport(activity, "image/png", fileName, 512L * 1024, refresh[0]);
-                            }
-                        }), 6);
-            }
-        };
-        refresh[0].run();
-
-        final Dialog[] dlgRef = new Dialog[1];
-        MessengerSettingsUi.WrapFlowLayout actions = new MessengerSettingsUi.WrapFlowLayout(activity, ui.dp(8), ui.dp(8), true);
-        Button closeBtn = ui.primaryButton(MessengerI18n.t("Đóng", "Close"));
-        closeBtn.setOnClickListener(v -> { hapticTick(v); if (dlgRef[0] != null) dlgRef[0].dismiss(); });
-        actions.addView(closeBtn);
-        dlgRef[0] = ui.createStyledDialog(activity, MessengerI18n.t("Biểu tượng Tab tùy chỉnh", "Custom Tab PNG Icons"), sv, actions);
-        showTrackedChildDialog(dlgRef[0]);
-    }
-
-    private static void showCustomChatSoundsDialog(final Activity activity, final MessengerSettingsUi ui) {
-        if (activity == null || activity.isFinishing() || activity.isDestroyed()) return;
-        ScrollView sv = new ScrollView(activity);
-        sv.setLayoutParams(new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ui.modalScrollMaxHeight(activity)));
-        final LinearLayout content = ui.column();
-        sv.addView(content);
-
-        final String[][] slots = {
-                {"send", MessengerI18n.t("Âm thanh gửi tin (send)", "Send sound (send)")},
-                {"sent", MessengerI18n.t("Âm thanh đã gửi (sent)", "Sent sound (sent)")},
-                {"in_app_message", MessengerI18n.t("Tin đến trong app (in_app_message)", "In-app message sound")},
-                {"new_message", MessengerI18n.t("Thông báo tin mới (new_message)", "New message sound")}
-        };
-        final Runnable[] refresh = new Runnable[1];
-        refresh[0] = () -> {
-            content.removeAllViews();
-            ui.add(content, ui.text(MessengerI18n.t(
-                    "Nhập tệp âm thanh (.ogg/.mp3/.m4a/.wav <= 2 MB) không cần root để thay âm thanh trong chat ngay lập tức.",
-                    "Import an audio file (.ogg/.mp3/.m4a/.wav <= 2 MB) via non-root SAF to override chat sounds live."), 12.5f, ui.muted, false), 0);
-            for (final String[] s : slots) {
-                final String fileName = "zaxor-sound-" + s[0];
-                boolean exists = MessengerSettingsActivity.hasCustomFile(activity, fileName);
-                String label = s[1] + (exists ? MessengerI18n.t(" [Đã cài]", " [Custom]") : "");
-                ui.add(content, makeVaultItemRow(ui, label,
-                        exists ? MessengerI18n.t("Xóa", "Reset") : MessengerI18n.t("Chọn âm", "Pick Audio"),
-                        () -> {
-                            if (exists) {
-                                MessengerSettingsActivity.deleteCustomFile(activity, fileName);
-                                refresh[0].run();
-                            } else {
-                                MessengerSettingsActivity.requestSafImport(activity, "audio/*", fileName, 2L * 1024 * 1024, refresh[0]);
-                            }
-                        }), 6);
-            }
-        };
-        refresh[0].run();
-
-        final Dialog[] dlgRef = new Dialog[1];
-        MessengerSettingsUi.WrapFlowLayout actions = new MessengerSettingsUi.WrapFlowLayout(activity, ui.dp(8), ui.dp(8), true);
-        Button closeBtn = ui.primaryButton(MessengerI18n.t("Đóng", "Close"));
-        closeBtn.setOnClickListener(v -> { hapticTick(v); if (dlgRef[0] != null) dlgRef[0].dismiss(); });
-        actions.addView(closeBtn);
-        dlgRef[0] = ui.createStyledDialog(activity, MessengerI18n.t("Âm thanh đoạn chat tùy chỉnh", "Custom Chat Sounds"), sv, actions);
         showTrackedChildDialog(dlgRef[0]);
     }
 
@@ -3156,109 +2560,6 @@ public final class MessengerSettingsDialog {
         showTrackedChildDialog(dlgRef[0]);
     }
 
-    private static void showAddSpecialContactDialog(final Activity activity, final MessengerSettingsUi ui, final Runnable onAdded) {
-        LinearLayout body = ui.column();
-        ui.add(body, ui.text(MessengerI18n.t(
-                "Nhập Facebook User ID và tên người muốn theo dõi trực tuyến / đang gõ (và xuyên Chế độ Yên lặng):",
-                "Enter Facebook User ID and display name to track online/typing activity (and bypass Quiet Mode):"), 12.5f, ui.muted, false), 0);
-        final EditText idInput = ui.pillField("100001234567890", 64, true);
-        final EditText nameInput = ui.pillField(MessengerI18n.t("Tên liên hệ", "Contact name"), 64, true);
-        ui.add(body, idInput, 8);
-        ui.add(body, nameInput, 6);
-
-        final Dialog[] dlgRef = new Dialog[1];
-        MessengerSettingsUi.WrapFlowLayout actions = new MessengerSettingsUi.WrapFlowLayout(activity, ui.dp(8), ui.dp(8), true);
-        Button cancel = ui.tonalButton(MessengerI18n.t("Hủy", "Cancel"));
-        cancel.setOnClickListener(v -> { hapticTick(v); if (dlgRef[0] != null) dlgRef[0].dismiss(); });
-        Button save = ui.primaryButton(MessengerI18n.t("Theo dõi", "Track"));
-        save.setOnClickListener(v -> {
-            hapticTick(v);
-            String id = idInput.getText().toString().trim();
-            String nm = nameInput.getText().toString().trim();
-            if (id.isEmpty()) return;
-            MessengerSettings.setFeatureEnabled(MessengerPatchFeature.SPECIAL_CONTACTS, true);
-            if (!MessengerPrivacyAndContactsHelpers.isSpecialContactId(id)) {
-                MessengerPrivacyAndContactsHelpers.toggleSpecialContact(id, nm.isEmpty() ? id : nm);
-            }
-            if (dlgRef[0] != null) dlgRef[0].dismiss();
-            if (onAdded != null) onAdded.run();
-        });
-        actions.addView(cancel);
-        actions.addView(save);
-        dlgRef[0] = ui.createStyledDialog(activity, MessengerI18n.t("Thêm Liên hệ đặc biệt", "Add Special Contact"), body, actions);
-        showTrackedChildDialog(dlgRef[0]);
-    }
-
-    private static void showAddScheduledMessageDialog(final Activity activity, final MessengerSettingsUi ui, final Runnable onAdded) {
-        ScrollView sv = new ScrollView(activity);
-        LinearLayout body = ui.column();
-        sv.addView(body);
-        ui.add(body, ui.text(MessengerI18n.t(
-                "Hẹn giờ tự gửi (qua RemoteInput nếu còn thông báo, hoặc tự sao chép + nhắc khi tới giờ):",
-                "Schedule a message (dispatches via active RemoteInput notification, or copies & alerts at due time):"), 12.5f, ui.muted, false), 0);
-        final EditText tkInput = ui.pillField(MessengerI18n.t("ThreadKey hoặc tên đoạn chat", "ThreadKey or chat label"), 128, true);
-        final EditText textInput = ui.pillField(MessengerI18n.t("Nội dung tin nhắn...", "Message text..."), 1024, false);
-        textInput.setMinLines(2);
-        ui.add(body, tkInput, 8);
-        ui.add(body, textInput, 6);
-
-        final long[] targetMs = new long[]{System.currentTimeMillis() + 15L * 60_000L};
-        final SimpleDateFormat fmt = new SimpleDateFormat("HH:mm dd/MM/yyyy", Locale.US);
-        final TextView timeLabel = ui.text(MessengerI18n.t("Giờ gửi: ", "Send at: ") + fmt.format(new Date(targetMs[0])), 12.5f, ui.accent, true);
-        ui.add(body, timeLabel, 8);
-
-        MessengerSettingsUi.WrapFlowLayout quick = new MessengerSettingsUi.WrapFlowLayout(activity, ui.dp(6), ui.dp(6));
-        for (final int mins : new int[]{5, 15, 60}) {
-            Button chip = ui.pillChip("+" + (mins < 60 ? mins + "m" : "1h"), false);
-            chip.setOnClickListener(v -> {
-                hapticTick(v);
-                targetMs[0] = System.currentTimeMillis() + mins * 60_000L;
-                timeLabel.setText(MessengerI18n.t("Giờ gửi: ", "Send at: ") + fmt.format(new Date(targetMs[0])));
-            });
-            quick.addView(chip);
-        }
-        Button pickTime = ui.pillChip(MessengerI18n.t("Chọn ngày/giờ", "Pick date/time"), false);
-        pickTime.setOnClickListener(v -> {
-            hapticTick(v);
-            final Calendar cal = Calendar.getInstance();
-            cal.setTimeInMillis(targetMs[0]);
-            new DatePickerDialog(activity, (dp, y, m, d) -> {
-                cal.set(Calendar.YEAR, y);
-                cal.set(Calendar.MONTH, m);
-                cal.set(Calendar.DAY_OF_MONTH, d);
-                new TimePickerDialog(activity, (tp, h, min) -> {
-                    cal.set(Calendar.HOUR_OF_DAY, h);
-                    cal.set(Calendar.MINUTE, min);
-                    cal.set(Calendar.SECOND, 0);
-                    targetMs[0] = Math.max(System.currentTimeMillis() + 5000L, cal.getTimeInMillis());
-                    timeLabel.setText(MessengerI18n.t("Giờ gửi: ", "Send at: ") + fmt.format(new Date(targetMs[0])));
-                }, cal.get(Calendar.HOUR_OF_DAY), cal.get(Calendar.MINUTE), true).show();
-            }, cal.get(Calendar.YEAR), cal.get(Calendar.MONTH), cal.get(Calendar.DAY_OF_MONTH)).show();
-        });
-        quick.addView(pickTime);
-        ui.add(body, quick, 6);
-
-        final Dialog[] dlgRef = new Dialog[1];
-        MessengerSettingsUi.WrapFlowLayout actions = new MessengerSettingsUi.WrapFlowLayout(activity, ui.dp(8), ui.dp(8), true);
-        Button cancel = ui.tonalButton(MessengerI18n.t("Hủy", "Cancel"));
-        cancel.setOnClickListener(v -> { hapticTick(v); if (dlgRef[0] != null) dlgRef[0].dismiss(); });
-        Button save = ui.primaryButton(MessengerI18n.t("Hẹn giờ", "Schedule"));
-        save.setOnClickListener(v -> {
-            hapticTick(v);
-            String tk = tkInput.getText().toString().trim();
-            String txt = textInput.getText().toString().trim();
-            if (tk.isEmpty() || txt.isEmpty()) return;
-            MessengerSettings.setFeatureEnabled(MessengerPatchFeature.SCHEDULED_MESSAGES, true);
-            MessengerInboxAndChatHelpers.enqueueScheduledMessage(activity, tk, tk, txt, targetMs[0]);
-            if (dlgRef[0] != null) dlgRef[0].dismiss();
-            if (onAdded != null) onAdded.run();
-        });
-        actions.addView(cancel);
-        actions.addView(save);
-        dlgRef[0] = ui.createStyledDialog(activity, MessengerI18n.t("Tạo tin nhắn hẹn giờ mới", "New Scheduled Message"), sv, actions);
-        showTrackedChildDialog(dlgRef[0]);
-    }
-
     private static void showWave3VaultDialog(final Activity activity, final MessengerSettingsUi ui) {
         if (activity == null || activity.isFinishing() || activity.isDestroyed()) return;
         ScrollView sv = new ScrollView(activity);
@@ -3269,7 +2570,6 @@ public final class MessengerSettingsDialog {
         final Runnable[] refreshVault = new Runnable[1];
         refreshVault[0] = () -> {
             content.removeAllViews();
-            SimpleDateFormat fmt = new SimpleDateFormat("HH:mm dd/MM", Locale.US);
 
             Map<String, String> hidden = MessengerInboxAndChatHelpers.snapshotHiddenChats();
             ui.add(content, ui.text(MessengerI18n.t("Đoạn chat đang ẩn (", "Hidden chats (") + hidden.size() + ")", 13.5f, ui.accent, true), 2);
@@ -3306,78 +2606,6 @@ public final class MessengerSettingsDialog {
             Button addPinBtn = ui.tonalButton(MessengerI18n.t("+ Ghim thêm đoạn chat", "+ Pin a Chat"));
             addPinBtn.setOnClickListener(v -> { hapticTick(v); showAddLocalPinDialog(activity, ui, refreshVault[0]); });
             ui.add(content, addPinBtn, 6);
-
-            ui.fullRule(content, 12);
-
-            Map<String, String> special = MessengerPrivacyAndContactsHelpers.snapshotSpecialContacts();
-            ui.add(content, ui.text(MessengerI18n.t("Liên hệ đặc biệt (", "Special Contacts (") + special.size() + ")", 13.5f, ui.accent, true), 10);
-            if (special.isEmpty()) {
-                ui.add(content, ui.text(MessengerI18n.t("Chưa theo dõi liên hệ đặc biệt nào.", "No tracked contacts."), 13f, ui.muted, false), 6);
-            } else {
-                for (final Map.Entry<String, String> e : special.entrySet()) {
-                    ui.add(content, makeVaultItemRow(ui, e.getValue(),
-                            MessengerI18n.t("Bỏ theo dõi", "Untrack"), () -> {
-                                MessengerPrivacyAndContactsHelpers.toggleSpecialContact(e.getKey(), e.getValue());
-                                refreshVault[0].run();
-                            }), 6);
-                }
-            }
-            Button addVipBtn = ui.tonalButton(MessengerI18n.t("+ Thêm Liên hệ đặc biệt", "+ Track Special Contact"));
-            addVipBtn.setOnClickListener(v -> { hapticTick(v); showAddSpecialContactDialog(activity, ui, refreshVault[0]); });
-            ui.add(content, addVipBtn, 6);
-
-            List<String> events = MessengerPrivacyAndContactsHelpers.snapshotSpecialEvents();
-            if (!events.isEmpty()) {
-                StringBuilder sb = new StringBuilder();
-                int cap = Math.min(events.size(), 25);
-                for (int i = 0; i < cap; i++) {
-                    if (i > 0) sb.append('\n');
-                    sb.append(events.get(i));
-                }
-                TextView evTv = ui.text(sb.toString(), 12.5f, ui.muted, false);
-                evTv.setTextIsSelectable(true);
-                ui.add(content, evTv, 6);
-                Button clrEv = ui.tonalButton(MessengerI18n.t("Xóa nhật ký hoạt động liên hệ", "Clear Contact Activity Log"));
-                clrEv.setOnClickListener(v -> {
-                    hapticTick(v);
-                    MessengerPrivacyAndContactsHelpers.clearSpecialEvents();
-                    refreshVault[0].run();
-                });
-                ui.add(content, clrEv, 8);
-            }
-
-            ui.fullRule(content, 12);
-
-            List<JSONObject> sched = MessengerInboxAndChatHelpers.listScheduledMessages();
-            ui.add(content, ui.text(MessengerI18n.t("Tin nhắn hẹn giờ (", "Scheduled Messages (") + sched.size() + ")", 13.5f, ui.accent, true), 10);
-            if (sched.isEmpty()) {
-                ui.add(content, ui.text(MessengerI18n.t("Không có tin nhắn hẹn giờ nào đang chờ.", "No pending scheduled messages."), 13f, ui.muted, false), 6);
-            } else {
-                for (final JSONObject o : sched) {
-                    final String sid = o.optString("id", "");
-                    String line = "[" + fmt.format(new Date(o.optLong("sendAt"))) + "] "
-                            + o.optString("chatName") + ": " + o.optString("text");
-                    ui.add(content, makeVaultItemRow(ui, line,
-                            MessengerI18n.t("Hủy", "Cancel"), () -> {
-                                MessengerInboxAndChatHelpers.cancelScheduledMessage(activity, sid);
-                                refreshVault[0].run();
-                            }), 6);
-                }
-            }
-            Button addSchedBtn = ui.tonalButton(MessengerI18n.t("+ Hẹn giờ gửi tin nhắn mới", "+ New Scheduled Message"));
-            addSchedBtn.setOnClickListener(v -> { hapticTick(v); showAddScheduledMessageDialog(activity, ui, refreshVault[0]); });
-            ui.add(content, addSchedBtn, 6);
-
-            if (MessengerSettings.isApplied(MessengerPatchFeature.SEARCH_SAVED_MESSAGES)) {
-                ui.fullRule(content, 12);
-                Button localSearchBtn = ui.tonalButton(MessengerI18n.t(
-                        "Mở tìm kiếm tin nhắn đã lưu cục bộ", "Open Offline Saved Message Search"));
-                localSearchBtn.setOnClickListener(v -> {
-                    hapticTick(v);
-                    try { activity.startActivity(new Intent(activity, MessengerLocalSearchActivity.class)); } catch (Throwable ignored) {}
-                });
-                ui.add(content, localSearchBtn, 10);
-            }
         };
         refreshVault[0].run();
 
@@ -3388,7 +2616,7 @@ public final class MessengerSettingsDialog {
         actions.addView(closeBtn);
 
         dlgRef[0] = ui.createStyledDialog(activity,
-                MessengerI18n.t("Kho quản lý Đoạn chat & Liên hệ", "Chats, Contacts & Schedule Vault"), sv, actions);
+                MessengerI18n.t("Kho quản lý Đoạn chat ẩn & Ghim", "Hidden Chats & Local Pins"), sv, actions);
         showTrackedChildDialog(dlgRef[0]);
     }
 

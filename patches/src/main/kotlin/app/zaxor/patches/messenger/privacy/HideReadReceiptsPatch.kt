@@ -104,7 +104,6 @@ val hideReadReceiptsPatch = bytecodePatch(
 
                 if (!AccessFlags.STATIC.isSet(method.accessFlags) &&
                     method.returnType == "V" &&
-                    MODULAR_MARK_READ_PROCESSOR in strings &&
                     MODULAR_MISSING_EXTRAS in strings
                 ) {
                     modularMarkReadTargets.add(cls.type to method.hookId())

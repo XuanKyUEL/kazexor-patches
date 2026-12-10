@@ -2,7 +2,7 @@
 
 > **Repository:** https://github.com/k4z3x0r/kazexor-patches  
 > **Last Updated:** `2026-12-10 (UTC+7 — Focused 20-App Portfolio Consolidation)`  
-> **Total Live Verified Scale:** **`1,466` Unique Non-Root Morphe Patches** across **20 Android Applications** (`20` package channels & **21** extension modules + `shared-ui`).  
+> **Total Live Verified Scale:** **`1,384` Unique Non-Root Morphe Patches** across **20 Android Applications** (`20` package channels & **21** extension modules + `shared-ui`).  
 > **Machine-Readable Ledgers:** [`patches-list.json`](../patches-list.json), [`docs/FEATURE_GAP_MATRIX.json`](FEATURE_GAP_MATRIX.json), and [`docs/compatibility/version-sources.json`](compatibility/version-sources.json).
 
 ## 1. Live Package Inventory (20 Apps / 20 Channels)
@@ -21,7 +21,7 @@
 | 10 | **InShot** | `com.camerasideas.instashot` | **9** | `BUILD_UNIT_BRIDGE_API26_CI_PASS` |
 | 11 | **Instagram** | `com.instagram.android` | **58** | `BUILD_UNIT_BRIDGE_API26_CI_PASS` · Android 15 ART Verified |
 | 12 | **Locket Widget** | `com.locket.Locket` | **141** | `BUILD_UNIT_BRIDGE_API26_CI_PASS` |
-| 13 | **Messenger** | `com.facebook.orca` | **167** | `BUILD_UNIT_BRIDGE_API26_CI_PASS` · Android 15 ART Verified |
+| 13 | **Messenger** | `com.facebook.orca` | **85** | `BUILD_UNIT_CLI_DEX_ANDROID15_ART_LAUNCH_PASS` · Curated Flagship 590/589 + Default iOS 27.3 Liquid Glass |
 | 14 | **Netflix** | `com.netflix.mediaclient` | **76** | `BUILD_UNIT_BRIDGE_API26_CI_PASS` |
 | 15 | **SoundCloud** | `com.soundcloud.android` | **79** | `BUILD_UNIT_BRIDGE_API26_CI_PASS` · Android 15 ART Verified |
 | 16 | **Spotify** | `com.spotify.music` | **69** | `BUILD_UNIT_BRIDGE_API26_CI_PASS` |

@@ -57,10 +57,6 @@ public final class MessengerAppearanceWave3Helpers {
     private static volatile Typeface cachedCustomFont;
     private static volatile boolean customFontLoaded;
 
-    private static final Map<View, Float> SAVED_BUTTON_ALPHAS = Collections.synchronizedMap(new WeakHashMap<>());
-    private static final Map<View, Float> SAVED_STORY_SCALES = Collections.synchronizedMap(new WeakHashMap<>());
-    private static final Map<View, Drawable> SAVED_BAR_BGS = Collections.synchronizedMap(new WeakHashMap<>());
-
     // Volatile dark surface constants remapped dynamically by MaterialYouThemePatch
     public static volatile int DARK_080809 = 0xFF080809;
     public static volatile int DARK_1C1C1D = 0xFF1C1C1D;
@@ -332,164 +328,14 @@ public final class MessengerAppearanceWave3Helpers {
         } catch (Throwable ignored) {}
     }
 
-    // ── Custom Tab Icons ────────────────────────────────────────────────────
-
-    public static Drawable customizeTabIcon(Drawable stock, String tabKey) {
-        if (stock == null || tabKey == null || !MessengerSettings.isActive(MessengerPatchFeature.CUSTOM_TAB_ICONS)) {
-            return stock;
-        }
-        try {
-            Context ctx = MessengerSettings.getAppContext();
-            if (ctx != null) {
-                File custom = new File(ctx.getFilesDir(), "zaxor-tab-" + tabKey.toLowerCase(Locale.ROOT) + ".png");
-                if (custom.isFile() && custom.length() > 0 && custom.length() <= 512 * 1024) {
-                    Bitmap bmp = BitmapFactory.decodeFile(custom.getAbsolutePath());
-                    if (bmp != null) {
-                        BitmapDrawable bd = new BitmapDrawable(ctx.getResources(), bmp);
-                        bd.setBounds(stock.getBounds());
-                        return bd;
-                    }
-                }
-            }
-            // Subtle crisp translucent style adjustment when enabled without custom PNG
-            stock.mutate().setAlpha(235);
-            return stock;
-        } catch (Throwable ignored) {
-            return stock;
-        }
-    }
-
     // ── Translucent Chat Bars (iOS 27.3 RC Liquid Glass Top/Bottom Bars) ────
 
     public static void onChatViewCreatedForTranslucentBars(Object fragment, View root) {
         MessengerChatGlass.applyOrRestore(root);
     }
 
-    @TargetApi(31)
-    private static final class Api31BlurHelper {
-        static void applySubtleBlur(View v) {
-            try {
-                // Keep bar text crisp; only blur background-only containers without child text
-                if (!(v instanceof ViewGroup) || ((ViewGroup) v).getChildCount() == 0) {
-                    v.setRenderEffect(RenderEffect.createBlurEffect(18f, 18f, Shader.TileMode.CLAMP));
-                }
-            } catch (Throwable ignored) {}
-        }
-    }
-
-    // ── Square / Rounded-Square Profile Pictures ────────────────────────────
-
-    public static boolean avatarIsCircular(boolean stockCircular) {
-        if (!stockCircular) return false;
-        return !MessengerSettings.isActive(MessengerPatchFeature.SQUARE_PROFILE_PICTURES);
-    }
-
-    public static float avatarCornerRadius(boolean wasCircular, float stockRadius) {
-        if (!wasCircular || !MessengerSettings.isActive(MessengerPatchFeature.SQUARE_PROFILE_PICTURES)) {
-            return stockRadius;
-        }
-        if (!MessengerSettings.isAvatarRoundedSquare()) return 0f;
-        Context ctx = MessengerSettings.getAppContext();
-        float d = ctx != null ? ctx.getResources().getDisplayMetrics().density : 2.5f;
-        return 8f * d;
-    }
-
-    public static float[] avatarCornerRadii(boolean wasCircular, float[] stockRadii) {
-        if (!wasCircular || !MessengerSettings.isActive(MessengerPatchFeature.SQUARE_PROFILE_PICTURES)) {
-            return stockRadii;
-        }
-        float r = avatarCornerRadius(true, 0f);
-        float[] out = new float[8];
-        Arrays.fill(out, r);
-        return out;
-    }
-
-    public static void setAvatarTileShape(ShapeDrawable drawable, Shape shape) {
-        if (drawable == null) return;
-        if (shape instanceof OvalShape && MessengerSettings.isActive(MessengerPatchFeature.SQUARE_PROFILE_PICTURES)) {
-            if (MessengerSettings.isAvatarRoundedSquare()) {
-                float[] radii = avatarCornerRadii(true, null);
-                drawable.setShape(new RoundRectShape(radii, null, null));
-            } else {
-                drawable.setShape(new RectShape());
-            }
-            return;
-        }
-        drawable.setShape(shape);
-    }
-
-    public static void drawAvatarOval(Canvas canvas, RectF bounds, Paint paint) {
-        if (canvas == null || bounds == null || paint == null) return;
-        if (MessengerSettings.isActive(MessengerPatchFeature.SQUARE_PROFILE_PICTURES)) {
-            float r = MessengerSettings.isAvatarRoundedSquare()
-                    ? Math.min(bounds.width(), bounds.height()) * 0.22f
-                    : 0f;
-            canvas.drawRoundRect(bounds, r, r, paint);
-            return;
-        }
-        canvas.drawOval(bounds, paint);
-    }
-
-    // ── Smaller Stories & Notes Row (API 26 clean with API 28 resetPivot guard) ─
-
-    public static void applySmallerStoriesRowOnActivity(Activity activity) {
-        if (activity == null || activity.isFinishing() || activity.isDestroyed()) return;
-        if (!"com.facebook.messenger.neue.MainActivity".equals(activity.getClass().getName())) return;
-        boolean enabled = false;
-        if (!enabled && SAVED_STORY_SCALES.isEmpty()) return;
-        try {
-            View decor = activity.getWindow() != null ? activity.getWindow().getDecorView() : null;
-            if (!(decor instanceof ViewGroup)) return;
-            float density = activity.getResources().getDisplayMetrics().density;
-            int minH = Math.round(64f * density);
-            int maxH = Math.round(190f * density);
-            View horizontal = findFirstHorizontalList((ViewGroup) decor, 0, minH, maxH);
-            if (horizontal == null) return;
-            if (!enabled) {
-                if (SAVED_STORY_SCALES.remove(horizontal) != null) {
-                    horizontal.setScaleX(1f);
-                    horizontal.setScaleY(1f);
-                    if (Build.VERSION.SDK_INT >= 28) {
-                        Api28ViewHelper.resetPivot(horizontal);
-                    } else {
-                        horizontal.setPivotX(horizontal.getWidth() * 0.5f);
-                        horizontal.setPivotY(horizontal.getHeight() * 0.5f);
-                    }
-                }
-                return;
-            }
-            float scale = MessengerSettings.getStoryRowScalePct() / 100f;
-            SAVED_STORY_SCALES.put(horizontal, scale);
-            horizontal.setPivotX(horizontal.getWidth() * 0.5f);
-            horizontal.setPivotY(horizontal.getHeight() * 0.5f);
-            horizontal.setScaleY(scale);
-            horizontal.setScaleX(1f);
-        } catch (Throwable ignored) {}
-    }
-
-    private static View findFirstHorizontalList(ViewGroup vg, int depth, int minH, int maxH) {
-        if (depth > 8) return null;
-        for (int i = 0; i < vg.getChildCount(); i++) {
-            View child = vg.getChildAt(i);
-            if (child == null) continue;
-            if (child.getClass().getName().contains("RecyclerView")
-                    && (child.canScrollHorizontally(1) || child.canScrollHorizontally(-1))
-                    && child.getHeight() >= minH && child.getHeight() <= maxH) {
-                return child;
-            }
-            if (child instanceof ViewGroup) {
-                View nested = findFirstHorizontalList((ViewGroup) child, depth + 1, minH, maxH);
-                if (nested != null) return nested;
-            }
-        }
-        return null;
-    }
-
     @TargetApi(28)
     private static final class Api28ViewHelper {
-        static void resetPivot(View v) {
-            v.resetPivot();
-        }
         static Typeface createWeighted(Typeface base, Typeface stock) {
             int weight = stock != null ? stock.getWeight() : 400;
             boolean italic = stock != null && stock.isItalic();
@@ -549,61 +395,11 @@ public final class MessengerAppearanceWave3Helpers {
         cachedCustomFont = null;
     }
 
-    // ── Invisible / Translucent Buttons ─────────────────────────────────────
-
-    public static void onChatViewCreatedForInvisibleButtons(Object fragment, View root) {
-        applyInvisibleButtonsToViewTree(root);
-    }
-
-    public static void applyInvisibleButtonsOnActivity(Activity activity) {
-        if (activity == null || activity.isFinishing() || activity.isDestroyed()) return;
-        if (activity instanceof MessengerSettingsActivity) return;
-        boolean enabled = MessengerSettings.isActive(MessengerPatchFeature.INVISIBLE_BUTTONS);
-        if (!enabled && SAVED_BUTTON_ALPHAS.isEmpty()) return;
-        View decor = activity.getWindow() != null ? activity.getWindow().getDecorView() : null;
-        applyInvisibleButtonsToViewTree(decor);
-    }
-
-    private static void applyInvisibleButtonsToViewTree(View root) {
-        if (!(root instanceof ViewGroup)) return;
-        boolean enabled = MessengerSettings.isActive(MessengerPatchFeature.INVISIBLE_BUTTONS);
-        float alpha = MessengerSettings.getInvisibleButtonsAlphaPct() / 100f;
-        try {
-            walkButtons((ViewGroup) root, enabled, alpha, 0);
-        } catch (Throwable ignored) {}
-    }
-
-    private static void walkButtons(ViewGroup vg, boolean enabled, float alpha, int depth) {
-        if (depth > 8) return;
-        for (int i = 0; i < vg.getChildCount(); i++) {
-            View child = vg.getChildAt(i);
-            if (child == null) continue;
-            String cn = child.getClass().getName();
-            if (cn.contains("ComposerActionButton")) {
-                if (enabled) {
-                    if (!SAVED_BUTTON_ALPHAS.containsKey(child)) {
-                        SAVED_BUTTON_ALPHAS.put(child, child.getAlpha());
-                    }
-                    child.setAlpha(alpha);
-                } else {
-                    Float orig = SAVED_BUTTON_ALPHAS.remove(child);
-                    if (orig != null) child.setAlpha(orig);
-                }
-            }
-            if (child instanceof ViewGroup && !cn.contains("RecyclerView")) {
-                walkButtons((ViewGroup) child, enabled, alpha, depth + 1);
-            }
-        }
-    }
-
     static void clearTestState() {
         tabSwipeRouteStr = "";
         monetLoaded = false;
         customFontLoaded = false;
         cachedCustomFont = null;
-        SAVED_BUTTON_ALPHAS.clear();
-        SAVED_STORY_SCALES.clear();
-        SAVED_BAR_BGS.clear();
         MessengerChatGlass.clearTestState();
         MessengerGlassTabBar.clearTestState();
     }

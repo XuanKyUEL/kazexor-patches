@@ -80,15 +80,8 @@ public final class MessengerAppearanceNavHelpers {
             Object[] constants = enumCls.getEnumConstants();
 
             boolean hideStories = MessengerSettings.isActive(MessengerPatchFeature.HIDE_STORIES_TAB);
-            boolean hidePeople = MessengerSettings.isActive(MessengerPatchFeature.HIDE_PEOPLE_TAB);
-            boolean hideNotif = MessengerSettings.isActive(MessengerPatchFeature.HIDE_NOTIFICATIONS_TAB);
             boolean hideAi = MessengerSettings.isActive(MessengerPatchFeature.REMOVE_META_AI);
-            boolean showMenu = MessengerSettings.isActive(MessengerPatchFeature.SHOW_MENU_TAB);
-            boolean showPeople = MessengerSettings.isActive(MessengerPatchFeature.SHOW_PEOPLE_TAB);
-            boolean showSettings = MessengerSettings.isActive(MessengerPatchFeature.SHOW_SETTINGS_TAB);
-            boolean showInstants = MessengerSettings.isActive(MessengerPatchFeature.SHOW_INSTANTS_TAB);
-            if (!hideStories && !hidePeople && !hideNotif && !hideAi
-                    && !showMenu && !showPeople && !showSettings && !showInstants) {
+            if (!hideStories && !hideAi) {
                 return list;
             }
 
@@ -99,37 +92,8 @@ public final class MessengerAppearanceNavHelpers {
                 if (!(item instanceof Enum<?>)) continue;
                 String name = ((Enum<?>) item).name();
                 if ((hideStories && "MONTAGE".equals(name))
-                        || (hidePeople && "PEOPLE".equals(name))
-                        || (hideNotif && "JEWEL".equals(name))
                         || (hideAi && ("AI".equals(name) || "MUSE".equals(name)))) {
                     it.remove();
-                }
-            }
-
-            if (constants != null) {
-                if (showPeople && !hidePeople) {
-                    Object people = findEnumByName(constants, "PEOPLE");
-                    if (people != null && !out.contains(people)) {
-                        out.add(Math.min(1, out.size()), people);
-                    }
-                }
-                if (showInstants) {
-                    Object creation = findEnumByName(constants, "CREATION");
-                    if (creation != null && !out.contains(creation)) {
-                        out.add((out.size() + 1) / 2, creation);
-                    }
-                }
-                if (showMenu) {
-                    Object more = findEnumByName(constants, "MORE");
-                    if (more != null && !out.contains(more)) {
-                        out.add(more);
-                    }
-                }
-                if (showSettings) {
-                    Object meSetting = findEnumByName(constants, "ME_SETTING");
-                    if (meSetting != null && !out.contains(meSetting)) {
-                        out.add(meSetting);
-                    }
                 }
             }
             return out;
@@ -137,20 +101,6 @@ public final class MessengerAppearanceNavHelpers {
             MessengerLogger.w("filterAndInjectTabs skipped: " + t.getMessage());
             return list;
         }
-    }
-
-    private static Object findEnumByName(Object[] constants, String name) {
-        for (Object c : constants) {
-            if (c instanceof Enum<?> && name.equals(((Enum<?>) c).name())) return c;
-        }
-        return null;
-    }
-
-    public static boolean shouldShowMenuTab(boolean stockValue) {
-        if (MessengerSettings.isActive(MessengerPatchFeature.SHOW_MENU_TAB)) {
-            return true;
-        }
-        return stockValue;
     }
 
     public static String filterTabLabel(String stockTitle) {
@@ -274,31 +224,6 @@ public final class MessengerAppearanceNavHelpers {
             return s.replace("\uDB80\uDC00", "\uD83D\uDC4D");
         }
         return stock;
-    }
-
-    // ── Allow Landscape ─────────────────────────────────────────────────────
-
-    public static boolean filterPortraitLock(boolean stockLocked, Activity activity) {
-        if (!stockLocked || !MessengerSettings.isActive(MessengerPatchFeature.ALLOW_LANDSCAPE)) {
-            return stockLocked;
-        }
-        if (activity != null) {
-            String n = activity.getClass().getName();
-            if (n.contains("Rtc") || n.contains("Camera") || n.contains("Montage") || n.contains("Payment")) {
-                return stockLocked;
-            }
-        }
-        return false;
-    }
-
-    public static int filterMediaOrientation(int stockOrientation) {
-        if (MessengerSettings.isActive(MessengerPatchFeature.ALLOW_LANDSCAPE)) {
-            // SCREEN_ORIENTATION_PORTRAIT (1) or SENSOR_PORTRAIT (7) -> UNSPECIFIED (-1)
-            if (stockOrientation == 1 || stockOrientation == 7 || stockOrientation == 12) {
-                return -1;
-            }
-        }
-        return stockOrientation;
     }
 
     // ── Screen Refresh Rate (0 DEX Hooks — Called From ActivityLifecycleCallbacks) ──
@@ -563,28 +488,6 @@ public final class MessengerAppearanceNavHelpers {
         if (canvas == null || oval == null || paint == null) return;
         if (drawable != null && STORY_RING_DRAWABLES.contains(drawable)) {
             if (MessengerSettings.isActive(MessengerPatchFeature.HIDE_STORIES_TRAY)) {
-                return;
-            }
-            boolean thin = MessengerSettings.isActive(MessengerPatchFeature.THIN_STORY_RINGS);
-            boolean square = MessengerSettings.isActive(MessengerPatchFeature.SQUARE_PROFILE_PICTURES);
-            if (thin || square) {
-                float origWidth = paint.getStrokeWidth();
-                if (thin) {
-                    float scale = MessengerSettings.getStoryRingPct() / 100f;
-                    paint.setStrokeWidth(Math.max(1f, origWidth * scale));
-                }
-                try {
-                    if (square) {
-                        float r = MessengerSettings.isAvatarRoundedSquare()
-                                ? Math.min(oval.width(), oval.height()) * 0.22f
-                                : 0f;
-                        canvas.drawRoundRect(oval, r, r, paint);
-                    } else {
-                        canvas.drawArc(oval, startAngle, sweepAngle, useCenter, paint);
-                    }
-                } finally {
-                    paint.setStrokeWidth(origWidth);
-                }
                 return;
             }
         }
@@ -874,64 +777,20 @@ public final class MessengerAppearanceNavHelpers {
         return ownTile;
     }
 
-    public static boolean shouldHideCallGames() {
-        return MessengerSettings.isActive(MessengerPatchFeature.HIDE_CALL_GAMES);
-    }
-
     public static boolean shouldKeepSearchBar() {
         return MessengerSettings.isActive(MessengerPatchFeature.KEEP_SEARCH_BAR);
-    }
-
-    public static boolean filterRedesignedEmojiDrawer(boolean stockEnabled) {
-        if (MessengerSettings.isActive(MessengerPatchFeature.RESTORE_OLD_EMOJI_DRAWER)) {
-            return false;
-        }
-        return stockEnabled;
-    }
-
-    public static String filterEmojiSearchMode(String mode) {
-        if ("expression_search".equals(mode)
-                && MessengerSettings.isActive(MessengerPatchFeature.KEEP_EMOJI_SEARCH)) {
-            return "expression";
-        }
-        return mode;
-    }
-
-    public static List<?> filterViewProfileAction(List<?> actions) {
-        if (actions == null || actions.isEmpty()
-                || !MessengerSettings.isActive(MessengerPatchFeature.HIDE_VIEW_PROFILE_BUTTON)) {
-            return actions;
-        }
-        List<Object> kept = new ArrayList<>(actions.size());
-        boolean removed = false;
-        for (Object item : actions) {
-            if (item instanceof Enum<?> && "VIEW_PROFILE".equals(((Enum<?>) item).name())) {
-                removed = true;
-                continue;
-            }
-            kept.add(item);
-        }
-        if (!removed) return actions;
-        try {
-            Object res = copyImmutable(actions, kept);
-            return res instanceof List<?> ? (List<?>) res : kept;
-        } catch (Throwable ignored) {
-            return kept;
-        }
     }
 
     public static Object filterSearchSectionItems(Object sectionEnum, Object listObj) {
         if (!(listObj instanceof List<?>)) return listObj;
         boolean hideSuggested = MessengerSettings.isActive(MessengerPatchFeature.HIDE_SEARCH_SUGGESTED);
-        boolean hideReels = MessengerSettings.isActive(MessengerPatchFeature.HIDE_SEARCH_REELS);
         boolean hideStrangers = MessengerSettings.isActive(MessengerPatchFeature.HIDE_SEARCH_STRANGERS);
         boolean hideAi = MessengerSettings.isActive(MessengerPatchFeature.REMOVE_META_AI);
-        if (!hideSuggested && !hideReels && !hideStrangers && !hideAi) return listObj;
+        if (!hideSuggested && !hideStrangers && !hideAi) return listObj;
         try {
             if (sectionEnum instanceof Enum<?>) {
                 String name = ((Enum<?>) sectionEnum).name();
                 boolean dropAll = (hideSuggested && "NULL_STATE_SUGGESTIONS".equals(name))
-                        || (hideReels && "NULL_STATE_RECENTLY_VIEWED_REELS".equals(name))
                         || (hideStrangers && ("SERVER_MORE_PEOPLE".equals(name)
                         || "LOCAL_NON_CONTACT_USERS".equals(name)
                         || "QUERY_MORE_PEOPLE".equals(name)

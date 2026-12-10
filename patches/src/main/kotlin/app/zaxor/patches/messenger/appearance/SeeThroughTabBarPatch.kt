@@ -29,7 +29,7 @@ private const val SELECTED_TAB_ERR = "Selected tab %d is outside the %d tabs"
 val seeThroughTabBarPatch = bytecodePatch(
     name = "See-through floating tab bar",
     description = "Applies configurable frosted translucency (30%-85%) to Messenger's floating tab bar fill, hairline border, and shadows while keeping active icons crisp. [Toggle in Settings: Live]",
-    default = false,
+    default = true,
 ) {
     compatibleWith(COMPATIBILITY_MESSENGER)
     category(CATEGORY_APPEARANCE)

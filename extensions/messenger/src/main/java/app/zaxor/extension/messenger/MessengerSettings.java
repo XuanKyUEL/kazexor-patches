@@ -464,11 +464,10 @@ public final class MessengerSettings {
                     MessengerPatchFeature.ANONYMOUS_STORIES,
                     MessengerPatchFeature.KEEP_UNSENT_MESSAGES,
                     MessengerPatchFeature.MESSAGE_LOG,
-                    MessengerPatchFeature.STOP_NEARBY_SCANS,
                     MessengerPatchFeature.LOCAL_READ_STATE,
                     MessengerPatchFeature.MARK_CHATS_READ_LOCALLY,
                     MessengerPatchFeature.MARK_READ_BUTTON,
-                    MessengerPatchFeature.SEEN_MESSAGE_BORDERS
+                    MessengerPatchFeature.PRE_SEND_EXIF_SCRUBBER
             };
             for (MessengerPatchFeature f : on) {
                 if (isApplied(f)) setFeatureEnabled(f, true);
@@ -483,7 +482,6 @@ public final class MessengerSettings {
                     MessengerPatchFeature.LIQUID_GLASS_TAB_BAR,
                     MessengerPatchFeature.TRANSLUCENT_CHAT_BARS,
                     MessengerPatchFeature.AMOLED_DARK_THEME,
-                    MessengerPatchFeature.THIN_STORY_RINGS,
                     MessengerPatchFeature.FLOATING_TAB_BAR,
                     MessengerPatchFeature.SEE_THROUGH_TAB_BAR,
                     MessengerPatchFeature.SWIPE_BETWEEN_TABS
@@ -500,23 +498,13 @@ public final class MessengerSettings {
                     MessengerPatchFeature.HIDE_AI_STICKERS,
                     MessengerPatchFeature.HIDE_INBOX_PROMOTIONS,
                     MessengerPatchFeature.HIDE_CHAT_PROMOTIONS,
-                    MessengerPatchFeature.HIDE_EVENT_PROMOTIONS,
-                    MessengerPatchFeature.HIDE_AD_CONTEXT_BANNER,
-                    MessengerPatchFeature.HIDE_SUGGESTED_REPLIES,
-                    MessengerPatchFeature.HIDE_BUSINESS_SUGGESTIONS,
                     MessengerPatchFeature.HIDE_GROWTH_PROMPTS,
                     MessengerPatchFeature.HIDE_PYMK,
                     MessengerPatchFeature.HIDE_FRIEND_REQUESTS,
                     MessengerPatchFeature.HIDE_FACEBOOK_BUTTONS,
-                    MessengerPatchFeature.HIDE_CHAT_MOMENTS,
-                    MessengerPatchFeature.HIDE_REELS_BADGE,
-                    MessengerPatchFeature.HIDE_CALL_GAMES,
                     MessengerPatchFeature.HIDE_SEARCH_SUGGESTED,
-                    MessengerPatchFeature.HIDE_SEARCH_REELS,
+                    MessengerPatchFeature.HIDE_SEARCH_STRANGERS,
                     MessengerPatchFeature.BLOCK_ANALYTICS,
-                    MessengerPatchFeature.STOP_ATTRIBUTION_UPLOADS,
-                    MessengerPatchFeature.STOP_AD_EVENTS,
-                    MessengerPatchFeature.STOP_DWELL_TRACKING,
                     MessengerPatchFeature.STOP_MQTT_TELEMETRY,
                     MessengerPatchFeature.STOP_PHONEID_SYNC
             };

@@ -1,4 +1,21 @@
-# Messenger X0R — Automated & Real-Device Verification Results (`163` Modular Patches • Wave E5.1 & Studio v5)
+# Messenger X0R — Automated & Real-Device Verification Results (`85` Curated Flagship Patches • `590.0.0.12.199` & `589.0.0.118.98`)
+
+All test results below are bound strictly to real builds, real bytecode audits, and real physical Android 15 (`49d8c506`) device runs.
+
+## 00. Curated 85-Patch Flagship Suite (`167 -> 85` • Default iOS 27.3 RC Liquid Glass & 590 ModularSync Fix)
+
+| Metric | Messenger `590.0.0.12.199` (`com.facebook.orca.xorqa`) | Messenger `589.0.0.118.98` (`com.facebook.orca.xorqa589`) |
+| :--- | :--- | :--- |
+| **Patched APK Size & SHA-256** | `123,263,853` B · `8fd2b8dc2712f0538de6edfa2d76b9753e4e00f62a505596a310c5baf29d8a57` | `120,637,982` B · `bc8b6af69301217b202e4b711bfedb25a0f4d2acd128e7bcea11960e75cd1b87` |
+| **Morphe CLI (`patches-1.92.0.mpp`)** | **`85 / 85` applied, `0` failed** (`40.1s`) | **`85 / 85` applied, `0` failed** (`97.3s`) |
+| **Bytecode & Signature Audit** | `apksigner --min-sdk-version 26` **PASS** · `dexdump -c` **`20 / 20` PASS** | `apksigner --min-sdk-version 26` **PASS** · `dexdump -c` **`21 / 21` PASS** |
+| **590 ModularSync & Liquid Glass Proof** | `shouldSuppressModularMarkRead` hooked = **`True`** · Liquid Glass hooked = **`True`** | `shouldSuppressModularMarkRead` hooked = **`True`** · Liquid Glass hooked = **`True`** |
+| **Physical Android 15 (`49d8c506`, API 35)** | `art_verify_gate=PASS` (`hard_errors=0`, `4737ms`) · Cold start alive (`PID 20179`, `0` fatals) · `zaxor-messenger://settings` (`MessengerSettingsActivity` visible, `0` fatals) · Clean uninstall | `art_verify_gate=PASS` (`hard_errors=0`, `3776ms`) · Cold start alive (`PID 21210`, `0` fatals) · `zaxor-messenger://settings` (`MessengerSettingsActivity` visible, `0` fatals) · Clean uninstall |
+| **Gradle & Contract Gates** | `:extensions:messenger:test` + `:patches:test` (`MessengerExtensionSyncTest` 85-patch 1:1 contract + Liquid Glass default-ON + forbidden broken-590 token lock) + `:patches:checkAndroidApi` (`0` API 26 violations) **PASS** | Same |
+
+---
+
+## Historical Verification Archive
 
 All test results below are bound strictly to the final verified **Messenger X0R** suite + **Studio v5 Bento & Liquid Glass Hub** (100% zero stubs).
 

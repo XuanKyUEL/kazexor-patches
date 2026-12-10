@@ -20,10 +20,6 @@ private val CHAT_PROMO_GATES = setOf(
     "com.facebook.messaging.quickpromotion.plugins.threadviewmsys.QuickpromotionThreadviewmsysKillSwitch",
 )
 
-private val EVENT_PROMO_GATES = setOf(
-    "com.facebook.messaging.events.plugins.qp.EventsQpKillSwitch",
-)
-
 @Suppress("unused")
 val hideInboxPromotionsPatch = bytecodePatch(
     name = "Hide inbox promotions",
@@ -55,22 +51,5 @@ val hideChatPromotionsPatch = bytecodePatch(
     execute {
         markMessengerFeatureApplied(MessengerFeatureId.HIDE_CHAT_PROMOTIONS)
         hookPluginGates(MessengerFeatureId.HIDE_CHAT_PROMOTIONS, CHAT_PROMO_GATES, required = true)
-    }
-}
-
-@Suppress("unused")
-val hideEventPromotionsPatch = bytecodePatch(
-    name = "Hide event promotions",
-    description = "Hides Meta event promotion cards and upsell prompts. [Toggle in Settings: Restart]",
-    default = true,
-) {
-    compatibleWith(COMPATIBILITY_MESSENGER)
-    category(CATEGORY_ADS_AI)
-    dependsOn(messengerSettingsMenuPatch)
-    extendWith(EXTENSION_FILE)
-
-    execute {
-        markMessengerFeatureApplied(MessengerFeatureId.HIDE_EVENT_PROMOTIONS)
-        hookPluginGates(MessengerFeatureId.HIDE_EVENT_PROMOTIONS, EVENT_PROMO_GATES, required = true)
     }
 }

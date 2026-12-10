@@ -16,7 +16,6 @@ import app.zaxor.patches.messenger.shared.MessengerConstants.CATEGORY_TRACKING
 import app.zaxor.patches.messenger.shared.MessengerConstants.COMPATIBILITY_MESSENGER
 import app.zaxor.patches.messenger.shared.MessengerConstants.EXTENSION_FILE
 import app.zaxor.patches.messenger.shared.MessengerConstants.EXTENSION_PREFIX
-import app.zaxor.patches.messenger.shared.MessengerConstants.FB_USER_SESSION
 import app.zaxor.patches.messenger.shared.MessengerConstants.RUNTIME_CLASS
 import app.zaxor.patches.messenger.shared.MessengerFeatureId
 import app.zaxor.patches.messenger.shared.allResolvedStrings
@@ -27,7 +26,6 @@ import app.zaxor.patches.messenger.shared.localRegisterCount
 import app.zaxor.patches.messenger.shared.markMessengerFeatureApplied
 import app.zaxor.patches.messenger.shared.parameterRegister
 import app.zaxor.patches.messenger.shared.redexStringTables
-import app.zaxor.patches.messenger.shared.stringConstants
 import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.iface.instruction.ReferenceInstruction
 import com.android.tools.smali.dexlib2.iface.reference.MethodReference
@@ -41,9 +39,6 @@ private const val START_JOB = "onStartJob(Landroid/app/job/JobParameters;)Z"
 private const val RECEIVE = "onReceive(Landroid/content/Context;Landroid/content/Intent;)V"
 private const val XANALYTICS_FLUSH = "Lcom/facebook/xanalytics/XAnalyticsHolder;->flush()V"
 private const val XANALYTICS_UPLOAD = "Lcom/facebook/xanalytics/XAnalyticsNative;->kickOffUpload()V"
-private const val ATTRIBUTION_SEND_MARK =
-    "Failure while creating and sending attribution state through AttributionIdUpdate."
-private const val AD_ID_SERVICE = "com.google.android.gms.ads.identifier.internal.IAdvertisingIdService"
 
 private val ANALYTICS_UPLOAD_ENTRIES = mapOf(
     "$UPLOADER_PKG/AlarmBasedUploadService;" to setOf(START_COMMAND),
@@ -178,41 +173,6 @@ val blockAnalyticsUploadsPatch = bytecodePatch(
             val (clsType, earlyRet) = pair
             val m = mutableClassDefBy(clsType).methods.first { it.hookId() == methodId }
             m.injectRuntimeGuard("shouldBlockAnalytics", earlyRet)
-        }
-    }
-}
-
-@Suppress("unused")
-val stopAttributionUploadsPatch = bytecodePatch(
-    name = "Stop ad attribution uploads",
-    description = "Stops LatStatusJob from reading Google Advertising ID and uploading attribution state to Meta. [Toggle in Settings: Live]",
-    default = true,
-) {
-    compatibleWith(COMPATIBILITY_MESSENGER)
-    category(CATEGORY_TRACKING)
-    dependsOn(messengerSettingsMenuPatch)
-    extendWith(EXTENSION_FILE)
-
-    execute {
-        markMessengerFeatureApplied(MessengerFeatureId.STOP_ATTRIBUTION_UPLOADS)
-        val targets = LinkedHashMap<String, String>()
-        classDefForEach { cls ->
-            if (cls.type.startsWith(EXTENSION_PREFIX)) return@classDefForEach
-            for (m in cls.methods) {
-                if (m.implementation == null || m.returnType != "V") continue
-                if (m.parameterTypes.none { it.toString() == FB_USER_SESSION }) continue
-                val strs = m.stringConstants()
-                if (ATTRIBUTION_SEND_MARK in strs && AD_ID_SERVICE in strs && m.localRegisterCount() >= 1) {
-                    targets[m.hookId()] = cls.type
-                }
-            }
-        }
-        if (targets.isEmpty()) {
-            throw PatchException("Messenger stopAttributionUploads: Could not locate LatStatusJob AttributionIdUpdate worker")
-        }
-        for ((methodId, clsType) in targets) {
-            val m = mutableClassDefBy(clsType).methods.first { it.hookId() == methodId }
-            m.injectRuntimeGuard("shouldBlockAttributionUploads", "return-void")
         }
     }
 }

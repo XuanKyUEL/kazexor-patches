@@ -17,7 +17,6 @@ public class MessengerExtensionTest {
     public void setUp() {
         MessengerSettings.clearTestState();
         MessengerMessageLog.clearTestState();
-        MessengerQuicksnapHelpers.clearTestState();
         MessengerPrivacySafetyHelpers.clearTestState();
         MessengerPrivacyAndContactsHelpers.clearTestState();
         MessengerInboxAndChatHelpers.clearTestState();
@@ -183,216 +182,15 @@ public class MessengerExtensionTest {
     }
 
     @Test
-    public void deliveryReceiptsAndOpenChatSoundHonorToggleAndMasterPause() {
+    public void deliveryReceiptsHonorToggleAndMasterPause() {
         MessengerSettings.markApplied(MessengerPatchFeature.HIDE_DELIVERY_RECEIPTS.id);
-        MessengerSettings.markApplied(MessengerPatchFeature.OPEN_CHAT_SOUND.id);
-
         assertFalse(MessengerRuntime.shouldHideDeliveryReceipts());
-        assertFalse(MessengerRuntime.shouldPlayOpenChatSound(true));
 
         MessengerSettings.setFeatureEnabled(MessengerPatchFeature.HIDE_DELIVERY_RECEIPTS, true);
-        MessengerSettings.setFeatureEnabled(MessengerPatchFeature.OPEN_CHAT_SOUND, true);
         assertTrue(MessengerRuntime.shouldHideDeliveryReceipts());
-        assertTrue(MessengerRuntime.shouldPlayOpenChatSound(true));
-        assertFalse(MessengerRuntime.shouldPlayOpenChatSound(false));
 
         MessengerSettings.setPaused(true);
         assertFalse(MessengerRuntime.shouldHideDeliveryReceipts());
-        assertFalse(MessengerRuntime.shouldPlayOpenChatSound(true));
-    }
-
-    // ── Synthetic test fixtures mirroring Meta Quicksnap models ─────────────
-
-    private enum FakeMediaType { IMAGE, VIDEO }
-
-    @SuppressWarnings("unused")
-    private static final class FakeMsgrQuicksnapMedia {
-        FakeMediaType A02;
-        String A06 = "1234567890"; // numeric media ID (must NOT be treated as URL)
-        String A08 = "https://scontent.xx.fbcdn.net/s240x240/preview_small.jpg"; // non-100x100 thumbnail
-        String A0A = "https://scontent.xx.fbcdn.net/full_photo.jpg";
-        String A0B;
-
-        FakeMsgrQuicksnapMedia(FakeMediaType type, String videoUrl) {
-            this.A02 = type;
-            this.A0B = videoUrl;
-        }
-    }
-
-    @SuppressWarnings("unused")
-    private static final class FakeStateFlow {
-        Object value;
-        FakeStateFlow(Object value) { this.value = value; }
-        public Object getValue() { return value; }
-    }
-
-    @SuppressWarnings("unused")
-    private static final class FakeUiState {
-        boolean A0C;
-        FakeUiState(boolean isSearchMode) { this.A0C = isSearchMode; }
-    }
-
-    @SuppressWarnings("unused")
-    private static final class FakeFriendRow {
-        final Integer A00 = 0;
-        final String A01;
-        final String A02;
-        final String A03 = null;
-        final boolean A04 = false;
-        final boolean A05 = false;
-        boolean A06;
-        final boolean A07 = false;
-
-        FakeFriendRow(String id, String name, boolean selected) {
-            this.A01 = id;
-            this.A02 = name;
-            this.A06 = selected;
-        }
-    }
-
-    @SuppressWarnings("unused")
-    private static final class FakeHeaderRow {
-        final String title = "Suggested";
-    }
-
-    @SuppressWarnings("unused")
-    private static final class FakeToggleFn3 {
-        final java.util.List<String> events = new java.util.ArrayList<>();
-
-        public Object invoke(Object row, Object selected, Object fromSearch) {
-            FakeFriendRow r = (FakeFriendRow) row;
-            r.A06 = Boolean.TRUE.equals(selected);
-            events.add(r.A01 + ":" + r.A06 + ":" + fromSearch);
-            return null;
-        }
-    }
-
-    @Test
-    public void quicksnapFeatureGatesAndAutoSaveSettingWorkAndRoundTrip() {
-        MessengerSettings.markApplied(MessengerPatchFeature.QUICKSNAP_SELECT_ALL.id);
-
-        assertTrue(MessengerQuicksnapHelpers.shouldShowQuicksnapSelectAll());
-        assertFalse(MessengerSettings.isQuicksnapAutoSaveEnabled());
-
-        MessengerSettings.setQuicksnapAutoSaveEnabled(true);
-        String json = MessengerSettings.exportJson();
-        assertTrue(json.contains("\"msg_quicksnap_autosave\": true"));
-
-        MessengerSettings.resetAllToDefaults();
-        assertFalse(MessengerSettings.isQuicksnapAutoSaveEnabled());
-        assertTrue(MessengerSettings.importJson(json) > 10);
-        assertTrue(MessengerSettings.isQuicksnapAutoSaveEnabled());
-
-        MessengerSettings.setPaused(true);
-        assertFalse(MessengerQuicksnapHelpers.shouldShowQuicksnapSelectAll());
-    }
-
-    @Test
-    public void quicksnapMediaResolverPrefersFullPhotoAndVideoStream() {
-        FakeMsgrQuicksnapMedia photo = new FakeMsgrQuicksnapMedia(FakeMediaType.IMAGE, null);
-        MessengerQuicksnapHelpers.ResolvedMedia resolvedPhoto =
-                MessengerQuicksnapHelpers.resolveFromQuicksnapMediaObject(photo);
-        assertTrue(resolvedPhoto != null);
-        assertFalse(resolvedPhoto.isVideo);
-        assertEquals("https://scontent.xx.fbcdn.net/full_photo.jpg", resolvedPhoto.uriOrUrl);
-        assertEquals("Quicksnap", resolvedPhoto.subfolder);
-
-        FakeMsgrQuicksnapMedia video = new FakeMsgrQuicksnapMedia(
-                FakeMediaType.VIDEO, "https://video.xx.fbcdn.net/clip.mp4");
-        MessengerQuicksnapHelpers.ResolvedMedia resolvedVideo =
-                MessengerQuicksnapHelpers.resolveFromQuicksnapMediaObject(video);
-        assertTrue(resolvedVideo != null);
-        assertTrue(resolvedVideo.isVideo);
-        assertEquals("https://video.xx.fbcdn.net/clip.mp4", resolvedVideo.uriOrUrl);
-    }
-
-    @Test
-    public void quicksnapSelectAllSkipsHeadersAndIsIdempotent() {
-        MessengerQuicksnapHelpers.registerAudienceRowMeta(FakeFriendRow.class.getName(), "A06");
-
-        FakeFriendRow f1 = new FakeFriendRow("1001", "Alice", true);
-        FakeFriendRow f2 = new FakeFriendRow("1002", "Bob", false);
-        FakeFriendRow f3 = new FakeFriendRow("1003", "Charlie", false);
-        FakeHeaderRow header = new FakeHeaderRow();
-
-        java.util.List<Object> mixed = java.util.Arrays.asList(header, f1, f2, f3);
-        FakeToggleFn3 fn3 = new FakeToggleFn3();
-
-        assertFalse(MessengerQuicksnapHelpers.isFriendRowObject(header));
-        assertTrue(MessengerQuicksnapHelpers.isFriendRowObject(f2));
-
-        // Select all -> only toggles f2 and f3, never touches header or already-selected f1
-        int changed = MessengerQuicksnapHelpers.applyBatchSelection(mixed, fn3, true, false);
-        assertEquals(2, changed);
-        assertTrue(f1.A06 && f2.A06 && f3.A06);
-        assertEquals(2, fn3.events.size());
-        assertEquals("1002:true:false", fn3.events.get(0));
-        assertEquals("1003:true:false", fn3.events.get(1));
-
-        // Clear all -> unselects all 3 friends cleanly
-        int cleared = MessengerQuicksnapHelpers.applyBatchSelection(mixed, fn3, false, false);
-        assertEquals(3, cleared);
-        assertFalse(f1.A06 || f2.A06 || f3.A06);
-
-        // Verify real isSearchMode from fl2 (empty search results must NOT fall back to mainRows!)
-        MessengerQuicksnapHelpers.registerAudienceRowMetaPacked(FakeFriendRow.class.getName() + "|A06|A0C");
-        FakeStateFlow mainFlow = new FakeStateFlow(mixed);
-        FakeStateFlow emptySearchFlow = new FakeStateFlow(java.util.Collections.emptyList());
-        FakeStateFlow uiSearchActive = new FakeStateFlow(new FakeUiState(true));
-        FakeStateFlow loadingFalse = new FakeStateFlow(Boolean.FALSE);
-        MessengerQuicksnapHelpers.PickerBinding binding = new MessengerQuicksnapHelpers.PickerBinding(
-                mainFlow, emptySearchFlow, uiSearchActive, loadingFalse, fn3);
-        assertTrue(MessengerQuicksnapHelpers.isSearchListActive(binding));
-        assertTrue(MessengerQuicksnapHelpers.collectActiveFriendRows(binding, true).isEmpty());
-        assertFalse(MessengerQuicksnapHelpers.readIsLoadingMore(binding));
-    }
-
-    @Test
-    public void pickerStackUpdatesInPlaceAcrossReRendersAndRestoresUnderlyingPickerOnDetach() {
-        FakeStateFlow picker1Main = new FakeStateFlow(java.util.Collections.emptyList());
-        FakeStateFlow picker1Search = new FakeStateFlow(java.util.Collections.emptyList());
-        FakeStateFlow picker1Ui = new FakeStateFlow(new FakeUiState(false));
-        FakeStateFlow picker1Loading = new FakeStateFlow(Boolean.FALSE);
-        FakeToggleFn3 fn1 = new FakeToggleFn3();
-
-        FakeStateFlow picker2Main = new FakeStateFlow(java.util.Collections.emptyList());
-        FakeStateFlow picker2Search = new FakeStateFlow(java.util.Collections.emptyList());
-        FakeStateFlow picker2Ui = new FakeStateFlow(new FakeUiState(false));
-        FakeStateFlow picker2Loading = new FakeStateFlow(Boolean.FALSE);
-        FakeToggleFn3 fn2 = new FakeToggleFn3();
-
-        // 1. Open AudiencePicker (picker1)
-        MessengerQuicksnapHelpers.bindAudiencePicker(picker1Main, picker1Search, picker1Ui, picker1Loading, fn1);
-        MessengerQuicksnapHelpers.PickerBinding b1 = MessengerQuicksnapHelpers.currentPicker();
-        assertTrue(b1 != null && b1.mainRowsFlow.get() == picker1Main);
-
-        // 2. Open nested ListEditor (picker2) on top
-        MessengerQuicksnapHelpers.bindAudiencePicker(picker2Main, picker2Search, picker2Ui, picker2Loading, fn2);
-        MessengerQuicksnapHelpers.PickerBinding b2 = MessengerQuicksnapHelpers.currentPicker();
-        assertTrue(b2 != null && b2.mainRowsFlow.get() == picker2Main);
-
-        // 3. Reactive Litho re-render of picker2 (must update in place, preserving identity!)
-        FakeToggleFn3 fn2Updated = new FakeToggleFn3();
-        MessengerQuicksnapHelpers.bindAudiencePicker(picker2Main, picker2Search, picker2Ui, picker2Loading, fn2Updated);
-        assertTrue(MessengerQuicksnapHelpers.currentPicker() == b2);
-        assertTrue(MessengerQuicksnapHelpers.currentPicker().onToggleFn3.get() == fn2Updated);
-
-        // 4. Background re-render of underlying picker1 must NOT hijack top of stack!
-        MessengerQuicksnapHelpers.bindAudiencePicker(picker1Main, picker1Search, picker1Ui, picker1Loading, fn1);
-        assertTrue(MessengerQuicksnapHelpers.currentPicker() == b2);
-
-        // 5. Detach ListEditor (picker2) -> restores AudiencePicker (picker1) cleanly
-        MessengerQuicksnapHelpers.popPickerIfMatches(b2, picker2Main);
-        assertTrue(MessengerQuicksnapHelpers.currentPicker() == b1);
-        assertTrue(MessengerQuicksnapHelpers.currentPicker().mainRowsFlow.get() == picker1Main);
-
-        // Verify URI scheme priority (file:// > content:// > https:// > http://)
-        assertTrue(MessengerQuicksnapHelpers.uriPriorityScore("file:///cache/a.jpg")
-                > MessengerQuicksnapHelpers.uriPriorityScore("content://media/1"));
-        assertTrue(MessengerQuicksnapHelpers.uriPriorityScore("content://media/1")
-                > MessengerQuicksnapHelpers.uriPriorityScore("https://cdn.fbcdn.net/a.jpg"));
-        assertTrue(MessengerQuicksnapHelpers.uriPriorityScore("https://cdn.fbcdn.net/a.jpg")
-                > MessengerQuicksnapHelpers.uriPriorityScore("http://cdn.fbcdn.net/a.jpg"));
     }
 
     @Test
@@ -413,14 +211,12 @@ public class MessengerExtensionTest {
                 assertFalse("Banned untranslated English '" + bad + "' in VI for " + f.id,
                         f.titleVi.contains(bad) || f.descVi.contains(bad));
             }
-            // Ensure zero Vietnamese accented characters leak into English copy
             assertEquals("Vietnamese char leaked in EN title for " + f.id,
                     f.titleEn.toLowerCase(java.util.Locale.US), MessengerI18n.fold(f.titleEn));
             assertEquals("Vietnamese char leaked in EN desc for " + f.id,
                     f.descEn.toLowerCase(java.util.Locale.US), MessengerI18n.fold(f.descEn));
         }
 
-        // Dynamic bilingual MessageLog formatting & localized Quicksnap save errors
         MessengerMessageLog.Entry mediaEntry = new MessengerMessageLog.Entry("m1", "unknown", "__ZAXOR_MEDIA__", 1700000000000L, false);
         MessengerMessageLog.Entry unsentEntry = new MessengerMessageLog.Entry("m2", "recalled", "__ZAXOR_UNSENT__:m2", 1700000000000L, true);
 
@@ -432,7 +228,6 @@ public class MessengerExtensionTest {
         assertTrue(viMedia.contains("Cuộc trò chuyện: Không rõ"));
         assertTrue(viUnsent.contains("[ĐÃ THU HỒI]"));
         assertTrue(viUnsent.contains("Tin nhắn đã bị thu hồi"));
-        assertTrue(MessengerQuicksnapHelpers.localizeSaveError(new java.io.IOException("Empty media payload")).contains("trống"));
 
         MessengerSettings.setLanguage("en");
         assertFalse(MessengerI18n.isVietnamese());
@@ -441,7 +236,6 @@ public class MessengerExtensionTest {
         assertTrue(enMedia.contains("[Media / Attachment]"));
         assertTrue(enMedia.contains("Thread: Unknown"));
         assertTrue(enUnsent.contains("[UNSENT]"));
-        assertTrue(MessengerQuicksnapHelpers.localizeSaveError(new java.io.IOException("Empty media payload")).contains("Empty media"));
     }
 
     @Test
@@ -498,22 +292,6 @@ public class MessengerExtensionTest {
         assertEquals("wav", MessengerVoiceAndStoryHelpers.sniffAudioFormat("RIFF0000WAVE".getBytes())[0]);
         assertEquals("mp3", MessengerVoiceAndStoryHelpers.sniffAudioFormat("ID3\3\0\0\0\0\0\0\0\0".getBytes())[0]);
 
-        // Hidden words diacritic-insensitive masking (VI & EN)
-        MessengerSettings.markApplied(MessengerPatchFeature.HIDE_KEYWORD_MESSAGES.id);
-        MessengerSettings.setFeatureEnabled(MessengerPatchFeature.HIDE_KEYWORD_MESSAGES, true);
-        MessengerSettings.setHiddenWordsCsv("quang cao, vay von");
-        MessengerSettings.setLanguage("vi");
-        assertEquals("[đã ẩn]", MessengerPrivacySafetyHelpers.maskHiddenWords("Nhận quảng cáo ưu đãi!"));
-        assertEquals("Tin nhắn bình thường", MessengerPrivacySafetyHelpers.maskHiddenWords("Tin nhắn bình thường"));
-        MessengerSettings.setLanguage("en");
-        assertEquals("[hidden]", MessengerPrivacySafetyHelpers.maskHiddenWords("Free vay von now"));
-
-        // Stop nearby scans Wi-Fi SSID/BSSID masking
-        MessengerSettings.markApplied(MessengerPatchFeature.STOP_NEARBY_SCANS.id);
-        MessengerSettings.setFeatureEnabled(MessengerPatchFeature.STOP_NEARBY_SCANS, true);
-        assertEquals("<unknown ssid>", MessengerPrivacySafetyHelpers.filterWifiSsid("\"HomeWiFi\""));
-        assertEquals("02:00:00:00:00:00", MessengerPrivacySafetyHelpers.filterWifiBssid("aa:bb:cc:dd:ee:ff"));
-
         // Local read state & badge deduction
         MessengerSettings.markApplied(MessengerPatchFeature.LOCAL_READ_STATE.id);
         MessengerSettings.setFeatureEnabled(MessengerPatchFeature.LOCAL_READ_STATE, true);
@@ -522,7 +300,7 @@ public class MessengerExtensionTest {
         MessengerPrivacySafetyHelpers.clearThreadLocallyRead("ONE_TO_ONE:42");
         assertEquals(3, MessengerPrivacySafetyHelpers.adjustUnreadBadgeCount(3));
 
-        // Unicode Bold & Italic conversion + Emoji Like fallback + Emoji Search mode
+        // Unicode Bold & Italic conversion + Emoji Like fallback
         String bold = MessengerAppearanceNavHelpers.toUnicodeStyled("Hi 9!", true);
         assertFalse("Hi 9!".equals(bold));
         assertTrue(bold.endsWith("!"));
@@ -530,45 +308,33 @@ public class MessengerExtensionTest {
         MessengerSettings.setFeatureEnabled(MessengerPatchFeature.USE_SYSTEM_EMOJI, true);
         assertEquals("\uD83D\uDC4D", MessengerAppearanceNavHelpers.filterEmojiSnippet("\uDB80\uDC00").toString());
 
-        MessengerSettings.markApplied(MessengerPatchFeature.KEEP_EMOJI_SEARCH.id);
-        MessengerSettings.setFeatureEnabled(MessengerPatchFeature.KEEP_EMOJI_SEARCH, true);
-        assertEquals("expression", MessengerAppearanceNavHelpers.filterEmojiSearchMode("expression_search"));
-
-        // C1 regression: isMessageLogActive stays true when MESSAGE_LOG is OFF but AUTO_REPLY or HIDE_KEYWORD_MESSAGES is ON
+        // MessageLog active state follows MESSAGE_LOG toggle cleanly
         MessengerSettings.markApplied(MessengerPatchFeature.MESSAGE_LOG.id);
-        MessengerSettings.setFeatureEnabled(MessengerPatchFeature.MESSAGE_LOG, false);
-        MessengerSettings.markApplied(MessengerPatchFeature.AUTO_REPLY.id);
-        MessengerSettings.setFeatureEnabled(MessengerPatchFeature.AUTO_REPLY, true);
         assertTrue(MessengerRuntime.isMessageLogActive());
-        MessengerSettings.setFeatureEnabled(MessengerPatchFeature.AUTO_REPLY, false);
-        MessengerSettings.setFeatureEnabled(MessengerPatchFeature.HIDE_KEYWORD_MESSAGES, false);
+        MessengerSettings.setFeatureEnabled(MessengerPatchFeature.MESSAGE_LOG, false);
         assertFalse(MessengerRuntime.isMessageLogActive());
 
         // Typed settings JSON backup/restore round-trip
         MessengerSettings.setBubblesMode("bubbles");
         MessengerSettings.setRefreshRateHz(120);
-        MessengerSettings.setStoryRingPct(40);
         MessengerSettings.setHomeHeaderText("X0R");
         MessengerSettings.setHomeHeaderCentered(true);
-        MessengerSettings.setAutoReplyKeywordsCsv("alo");
-        MessengerSettings.setAutoReplyText("Busy");
-        MessengerSettings.setAutoReplyCooldownSec(60);
         String exported = MessengerSettings.exportJson();
         MessengerSettings.resetAllToDefaults();
-        assertTrue(MessengerSettings.importJson(exported) >= 85);
+        assertTrue(MessengerSettings.importJson(exported) >= 60);
         assertEquals("bubbles", MessengerSettings.getBubblesMode());
         assertEquals(120, MessengerSettings.getRefreshRateHz());
-        assertEquals(40, MessengerSettings.getStoryRingPct());
         assertEquals("X0R", MessengerSettings.getHomeHeaderText());
         assertTrue(MessengerSettings.isHomeHeaderCentered());
-        assertEquals("alo", MessengerSettings.getAutoReplyKeywordsCsv());
-        assertEquals("Busy", MessengerSettings.getAutoReplyText());
-        assertEquals(60, MessengerSettings.getAutoReplyCooldownSec());
     }
 
     @Test
-    public void wave3Suite160FeaturesPureViEnAndHelpersWorkCorrectly() {
-        assertEquals(167, MessengerPatchFeature.values().length);
+    public void curatedFlagship85FeaturesPureViEnAndHelpersWorkCorrectly() {
+        assertEquals(85, MessengerPatchFeature.values().length);
+        assertTrue(MessengerPatchFeature.LIQUID_GLASS_TAB_BAR.defaultEnabled);
+        assertTrue(MessengerPatchFeature.TRANSLUCENT_CHAT_BARS.defaultEnabled);
+        assertTrue(MessengerPatchFeature.FLOATING_TAB_BAR.defaultEnabled);
+        assertTrue(MessengerPatchFeature.SEE_THROUGH_TAB_BAR.defaultEnabled);
         for (MessengerPatchFeature f : MessengerPatchFeature.values()) {
             assertFalse("Blank titleVi for " + f.id, f.titleVi == null || f.titleVi.trim().isEmpty());
             assertFalse("Blank titleEn for " + f.id, f.titleEn == null || f.titleEn.trim().isEmpty());
@@ -576,25 +342,11 @@ public class MessengerExtensionTest {
             assertFalse("Blank descEn for " + f.id, f.descEn == null || f.descEn.trim().isEmpty());
         }
 
-        // Quiet Mode timed break
-        MessengerSettings.markApplied(MessengerPatchFeature.QUIET_MODE.id);
-        MessengerSettings.setFeatureEnabled(MessengerPatchFeature.QUIET_MODE, true);
-        MessengerSettings.setQuietModeUntilMs(System.currentTimeMillis() + 60_000L);
-        assertTrue(MessengerSystemAndCallsHelpers.isQuietModeSilencingNow());
-        MessengerSettings.setQuietModeUntilMs(0L);
-        assertFalse(MessengerSystemAndCallsHelpers.isQuietModeSilencingNow());
-
         // Call recording WAV builder (stereo & mono)
         byte[] wavStereo = MessengerSystemAndCallsHelpers.buildWav(new byte[]{1, 0, 2, 0}, new byte[]{3, 0, 4, 0}, 16000, true);
         assertEquals(44 + 8, wavStereo.length);
         assertEquals('R', wavStereo[0]);
         assertEquals('W', wavStereo[8]);
-
-        // Video link embed URL resolver (YouTube, TikTok, Instagram, Facebook)
-        assertTrue(MessengerMediaAndMenusHelpers.resolveVideoEmbedUrl("https://youtu.be/dQw4w9WgXcQ").contains("youtube-nocookie.com/embed/dQw4w9WgXcQ"));
-        assertTrue(MessengerMediaAndMenusHelpers.resolveVideoEmbedUrl("https://www.tiktok.com/@u/video/71234567890").contains("tiktok.com/embed/v2/71234567890"));
-        assertTrue(MessengerMediaAndMenusHelpers.resolveVideoEmbedUrl("https://www.instagram.com/reel/AbCdEf123/").contains("instagram.com/p/AbCdEf123/embed/"));
-        assertTrue(MessengerMediaAndMenusHelpers.resolveVideoEmbedUrl("https://www.facebook.com/user/videos/987654").contains("plugins/video.php"));
 
         // Material You color remap + See-through tab bar alpha scaling
         MessengerSettings.markApplied(MessengerPatchFeature.MATERIAL_YOU_THEME.id);
@@ -611,7 +363,7 @@ public class MessengerExtensionTest {
         int alpha = (translucent >>> 24) & 0xFF;
         assertTrue("Expected ~50% alpha, got " + alpha, alpha >= 126 && alpha <= 130);
 
-        // Hidden chats, local pins, special contacts, seen borders, and quick presets
+        // Hidden chats, local pins, and quick presets
         MessengerSettings.markApplied(MessengerPatchFeature.HIDE_CHOSEN_CHATS.id);
         MessengerSettings.setFeatureEnabled(MessengerPatchFeature.HIDE_CHOSEN_CHATS, true);
         assertTrue(MessengerInboxAndChatHelpers.hideChat("ONE_TO_ONE:123:456", "Alice"));
@@ -623,14 +375,6 @@ public class MessengerExtensionTest {
         assertEquals(20, MessengerInboxAndChatHelpers.pinnedChatLimit(3));
         assertTrue(MessengerInboxAndChatHelpers.toggleLocalPin("ONE_TO_ONE:1:2"));
         assertTrue(MessengerInboxAndChatHelpers.isLocallyPinned("ONE_TO_ONE:1:2"));
-
-        MessengerSettings.markApplied(MessengerPatchFeature.SEEN_MESSAGE_BORDERS.id);
-        MessengerSettings.setFeatureEnabled(MessengerPatchFeature.SEEN_MESSAGE_BORDERS, true);
-        MessengerSettings.markApplied(MessengerPatchFeature.HIDE_READ_RECEIPTS.id);
-        MessengerPrivacyAndContactsHelpers.onConfirmedReadWatermark("T1", 1000L);
-        assertEquals(1, MessengerPrivacyAndContactsHelpers.computeMessageMarkerStyle("T1", true, 2000L, false));
-        assertEquals(3, MessengerPrivacyAndContactsHelpers.computeMessageMarkerStyle("T1", true, 2000L, true));
-        assertEquals(0, MessengerPrivacyAndContactsHelpers.computeMessageMarkerStyle("T1", true, 500L, false));
 
         // 1-tap quick preset
         MessengerSettings.markApplied(MessengerPatchFeature.SCREEN_REFRESH_RATE.id);
@@ -761,7 +505,7 @@ public class MessengerExtensionTest {
         assertTrue(replayed[0]);
         assertFalse(MessengerPrivacyAndContactsHelpers.isReplayingManualSeen());
 
-        // 3. Batch unsend job deduplication & date token matcher
+        // 3. Batch unsend job deduplication
         MessengerInboxAndChatHelpers.PendingUnsendJob j1 =
                 new MessengerInboxAndChatHelpers.PendingUnsendJob(new Object(), new Object(), new Object(), false, false, "mid.1");
         MessengerInboxAndChatHelpers.PendingUnsendJob j1Dup =
@@ -773,32 +517,12 @@ public class MessengerExtensionTest {
         assertEquals(2, MessengerInboxAndChatHelpers.enqueueBatchUnsendJob(j2));
         assertEquals(2, MessengerInboxAndChatHelpers.getPendingBatchUnsendCount());
 
-        List<String> tokens = MessengerInboxAndChatHelpers.buildDateMatchTokens(2026, 12, 7);
-        assertTrue(MessengerInboxAndChatHelpers.matchesAnyDateToken("7 thg 12, 10:30", tokens));
-        assertTrue(MessengerInboxAndChatHelpers.matchesAnyDateToken("Dec 7, 2026", tokens));
-        assertFalse(MessengerInboxAndChatHelpers.matchesAnyDateToken("Yesterday 08:00", tokens));
-
-        // 4. Hidden menu CSV getters/setters
-        MessengerMediaAndMenusHelpers.setHiddenChatMenuCsv("mute, archive");
-        assertEquals("mute, archive", MessengerMediaAndMenusHelpers.getHiddenChatMenuCsv());
-        MessengerMediaAndMenusHelpers.setHiddenProfileMenuCsv("block, report");
-        assertEquals("block, report", MessengerMediaAndMenusHelpers.getHiddenProfileMenuCsv());
-        MessengerMediaAndMenusHelpers.setHiddenMessageActionsCsv("FORWARD, BUMP");
-        assertEquals("FORWARD, BUMP", MessengerMediaAndMenusHelpers.getHiddenMessageActionsCsv());
-
-        // 5. Non-root SAF strict allowlist & date/thread boundary guards (Wave E5)
+        // 4. Non-root SAF strict allowlist & thread boundary guards (Wave E5)
         assertTrue(MessengerSettingsActivity.isSafeDestFileName("zaxor-custom-font.ttf"));
-        assertTrue(MessengerSettingsActivity.isSafeDestFileName("zaxor-tab-chats.png"));
-        assertTrue(MessengerSettingsActivity.isSafeDestFileName("zaxor-sound-send"));
         assertFalse(MessengerSettingsActivity.isSafeDestFileName("../evil.ttf"));
         assertFalse(MessengerSettingsActivity.isSafeDestFileName("zaxor/bad.png"));
         assertFalse(MessengerSettingsActivity.isSafeDestFileName("zaxor-arbitrary-overwrite.bin"));
         assertFalse(MessengerSettingsActivity.isSafeDestFileName("other.ttf"));
-
-        List<String> dec1Tokens = MessengerInboxAndChatHelpers.buildDateMatchTokens(2026, 12, 1);
-        assertTrue(MessengerInboxAndChatHelpers.matchesAnyDateToken("Dec 1, 2026", dec1Tokens));
-        assertFalse("Dec 1 must NOT match Dec 10", MessengerInboxAndChatHelpers.matchesAnyDateToken("Dec 10, 2026", dec1Tokens));
-        assertFalse("1/12 must NOT match 11/12", MessengerInboxAndChatHelpers.matchesAnyDateToken("11/12/2026", dec1Tokens));
 
         assertTrue(MessengerPrivacyAndContactsHelpers.threadIdTokenMatches("ONE_TO_ONE:12345:999", "12345"));
         assertFalse("123 must NOT match 12345", MessengerPrivacyAndContactsHelpers.threadIdTokenMatches("ONE_TO_ONE:12345:999", "123"));
@@ -807,7 +531,7 @@ public class MessengerExtensionTest {
         assertFalse("Distinct GROUP threads must NOT match on prefix",
                 MessengerPrivacyAndContactsHelpers.threadIdTokenMatches("GROUP:111", "GROUP:222"));
 
-        // 6. Wave G regression: Predictive Back Proxy handler must support hashCode/equals/toString inside HashMap without NPE
+        // 5. Wave G regression: Predictive Back Proxy handler must support hashCode/equals/toString inside HashMap without NPE
         Runnable backProxy = (Runnable) java.lang.reflect.Proxy.newProxyInstance(
                 Runnable.class.getClassLoader(),
                 new Class<?>[]{Runnable.class},
@@ -819,50 +543,6 @@ public class MessengerExtensionTest {
         assertFalse(backProxy.equals(new Object()));
         assertTrue(backProxy.toString().contains("MessengerPredictiveBackGuard"));
         assertEquals(Integer.valueOf(1000000), dispatcherMap.remove(backProxy));
-    }
-
-    @Test
-    public void waveJQuickTemplatesAndChatFocusTimerWorkCleanly() {
-        MessengerQuickTemplates.resetForTest();
-        assertNull(MessengerQuickTemplates.add("work", "   "));
-        MessengerQuickTemplates.Template t1 = MessengerQuickTemplates.add("work\u0007", "On my way\u202E in 5m!");
-        assertNotNull(t1);
-        assertEquals("work", t1.tag);
-        assertEquals("On my way in 5m!", t1.text);
-        MessengerQuickTemplates.Template t2 = MessengerQuickTemplates.add("greet", "Xin chào anh em!");
-        assertNotNull(t2);
-        assertEquals(1, MessengerQuickTemplates.search("xin chào").size());
-        assertEquals(1, MessengerQuickTemplates.search("work").size());
-        assertEquals(2, MessengerQuickTemplates.search("").size());
-        assertTrue(MessengerQuickTemplates.exportPlainText().contains("[greet] Xin chào anh em!"));
-        assertTrue(MessengerQuickTemplates.remove(t1.id));
-        assertFalse(MessengerQuickTemplates.remove(999_999L));
-        for (int i = 0; i < 40; i++) {
-            MessengerQuickTemplates.add("tag" + i, "Template #" + i);
-        }
-        assertEquals(MessengerQuickTemplates.MAX_TEMPLATES, MessengerQuickTemplates.list().size());
-        MessengerQuickTemplates.clearAll();
-        assertTrue(MessengerQuickTemplates.list().isEmpty());
-
-        MessengerFocusTimer.resetForTest();
-        MessengerSettings.setFocusLimitMin(999);
-        assertEquals(180, MessengerSettings.getFocusLimitMin());
-        MessengerSettings.setFocusLimitMin(2);
-        assertEquals(5, MessengerSettings.getFocusLimitMin());
-        MessengerSettings.setFocusLimitMin(25);
-        assertEquals(25, MessengerSettings.getFocusLimitMin());
-
-        long baseDay = 20_000L * 86_400_000L + 3_600_000L;
-        MessengerFocusTimer.simulateForegroundWindowForTest(baseDay, baseDay + 26 * 60_000L);
-        assertEquals(26, MessengerFocusTimer.getTodayMinutesAt(baseDay + 26 * 60_000L));
-        assertTrue(MessengerFocusTimer.shouldShowBreakReminder(true, 26, 25, baseDay + 26 * 60_000L, 0L));
-        assertFalse(MessengerFocusTimer.shouldShowBreakReminder(false, 26, 25, baseDay + 26 * 60_000L, 0L));
-        assertFalse("Cooldown must prevent spamming reminder",
-                MessengerFocusTimer.shouldShowBreakReminder(true, 28, 25, baseDay + 28 * 60_000L, baseDay + 26 * 60_000L));
-        assertTrue("Reminder allowed again after 10 min cooldown",
-                MessengerFocusTimer.shouldShowBreakReminder(true, 37, 25, baseDay + 37 * 60_000L, baseDay + 26 * 60_000L));
-        MessengerFocusTimer.resetToday();
-        assertEquals(0, MessengerFocusTimer.getTodayMinutesAt(baseDay + 38 * 60_000L));
     }
 
     public static final class FakeBadgeCalculator {
@@ -1196,38 +876,6 @@ public class MessengerExtensionTest {
             }
         }
         assertTrue("Lossless EXIF scrubber must preserve EXIF Orientation=6", foundOrient6);
-
-        // 3. Voice playback speed memory ON/OFF (strictly scoped to active voice-note context)
-        MessengerSettings.markApplied(MessengerPatchFeature.VOICE_SPEED_MEMORY.id);
-        MessengerWaveVHelpers.markVoiceNotePlaybackActive();
-        assertEquals(1.5f, MessengerWaveVHelpers.resolvePlaybackSpeed(1.5f), 0.001f);
-        assertEquals(1.5f, MessengerWaveVHelpers.resolvePlaybackSpeed(1.0f), 0.001f);
-        MessengerSettings.setFeatureEnabled(MessengerPatchFeature.VOICE_SPEED_MEMORY, false);
-        assertEquals(1.0f, MessengerWaveVHelpers.resolvePlaybackSpeed(1.0f), 0.001f);
-        MessengerWaveVHelpers.clearVoiceNotePlaybackActive();
-
-        // 4. Metered preload guard
-        assertTrue(MessengerWaveVHelpers.shouldThrottleMeteredPrefetch(true, true, false));
-        assertFalse(MessengerWaveVHelpers.shouldThrottleMeteredPrefetch(true, true, true));
-        assertFalse(MessengerWaveVHelpers.shouldThrottleMeteredPrefetch(true, false, false));
-        assertFalse(MessengerWaveVHelpers.shouldThrottleMeteredPrefetch(false, true, false));
-
-        // 5. Double-back exit guard
-        assertTrue(MessengerWaveVHelpers.shouldInterceptBackPressAt(true, true, true, 10_000L));
-        assertFalse(MessengerWaveVHelpers.shouldInterceptBackPressAt(true, true, true, 11_200L));
-        assertTrue(MessengerWaveVHelpers.shouldInterceptBackPressAt(true, true, true, 15_000L));
-        assertFalse(MessengerWaveVHelpers.shouldInterceptBackPressAt(false, true, true, 15_500L));
-        assertFalse(MessengerWaveVHelpers.shouldInterceptBackPressAt(true, false, true, 15_500L));
-
-        // 6. Compact quote & timestamp classifiers + Thermal tier
-        assertTrue(MessengerWaveVHelpers.isReplyQuoteResName("chat_quoted_message_body"));
-        assertFalse(MessengerWaveVHelpers.isReplyQuoteResName("composer_edit_text"));
-        assertTrue(MessengerWaveVHelpers.isTimestampCandidateText("", "10:42 PM"));
-        assertTrue(MessengerWaveVHelpers.isTimestampCandidateText("message_timestamp_view", "Yesterday"));
-        assertFalse(MessengerWaveVHelpers.isTimestampCandidateText("", "Hello world message"));
-        assertEquals(0, MessengerWaveVHelpers.evaluateThermalThrottleTier(false, true, 4));
-        assertEquals(1, MessengerWaveVHelpers.evaluateThermalThrottleTier(true, true, 0));
-        assertEquals(2, MessengerWaveVHelpers.evaluateThermalThrottleTier(true, false, 3));
     }
 
     private static void writeSegment(java.io.ByteArrayOutputStream out, int marker, byte[] payload) throws Exception {
@@ -1457,38 +1105,6 @@ public class MessengerExtensionTest {
         // Detaching clears saved overlay state cleanly
         listeners.get(0).onViewDetachedFromWindow(fakeOverlay);
         assertFalse(MessengerVoiceAndStoryHelpers.hasSavedChatHeadStateForTest(fakeOverlay));
-    }
-
-    @Test
-    public void voiceSpeedMemoryStrictlyScopesToVoiceNotesAndNeverAcceleratesVideos() {
-        MessengerSettings.markApplied(MessengerPatchFeature.VOICE_SPEED_MEMORY.id);
-        MessengerSettings.setFeatureEnabled(MessengerPatchFeature.VOICE_SPEED_MEMORY, true);
-        MessengerWaveVHelpers.setRememberedVoiceSpeed(1.75f);
-
-        // Non-voice video / Reels / Stories: voice context NOT armed -> speed NEVER altered!
-        assertFalse(MessengerWaveVHelpers.isVoiceNotePlaybackContextActiveAt(10_000L));
-        assertEquals(1.0f, MessengerWaveVHelpers.resolvePlaybackSpeedAt(1.0f, 10_000L), 0.001f);
-        assertEquals(1.25f, MessengerWaveVHelpers.resolvePlaybackSpeedAt(1.25f, 10_000L), 0.001f);
-        assertEquals("Video speed change must not overwrite saved voice speed",
-                1.75f, MessengerWaveVHelpers.getRememberedVoiceSpeed(), 0.001f);
-
-        // Active voice-note context armed -> reapplies remembered speed and records new voice speed
-        MessengerWaveVHelpers.markVoiceNotePlaybackActiveAt(10_000L);
-        assertTrue(MessengerWaveVHelpers.isVoiceNotePlaybackContextActiveAt(15_000L));
-        assertEquals(1.75f, MessengerWaveVHelpers.resolvePlaybackSpeedAt(1.0f, 15_000L), 0.001f);
-        assertEquals(2.0f, MessengerWaveVHelpers.resolvePlaybackSpeedAt(2.0f, 16_000L), 0.001f);
-        assertEquals(2.0f, MessengerWaveVHelpers.getRememberedVoiceSpeed(), 0.001f);
-
-        // Bounded playback window expiry -> subsequent video playback is NOT accelerated
-        assertFalse(MessengerWaveVHelpers.isVoiceNotePlaybackContextActiveAt(45_000L));
-        assertEquals(1.0f, MessengerWaveVHelpers.resolvePlaybackSpeedAt(1.0f, 45_000L), 0.001f);
-
-        // Explicit disarm (stop/release or video start) immediately restores normal video speed
-        MessengerWaveVHelpers.markVoiceNotePlaybackActiveAt(50_000L);
-        assertTrue(MessengerWaveVHelpers.isVoiceNotePlaybackContextActiveAt(51_000L));
-        MessengerWaveVHelpers.clearVoiceNotePlaybackActive();
-        assertFalse(MessengerWaveVHelpers.isVoiceNotePlaybackContextActiveAt(51_000L));
-        assertEquals(1.0f, MessengerWaveVHelpers.resolvePlaybackSpeedAt(1.0f, 51_000L), 0.001f);
     }
 
     @Test

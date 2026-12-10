@@ -1,20 +1,20 @@
 {
   "schema_version": "1.0.0",
   "wave": "Wave W (Global Omni + Gmail X0R + 222 Distinct Languages)",
-  "generated_at": "2026-12-09T10:24:08Z",
+  "generated_at": "2026-12-10T11:10:00Z",
   "repositories_probed": 332,
   "active_external_providers": 263,
   "portfolio_apps_count": 20,
-  "total_live_kazexor_patches": 1466,
+  "total_live_kazexor_patches": 1384,
   "total_unique_external_candidates": 1818,
   "global_status_counts": {
-    "ALREADY_IMPLEMENTED": 809,
+    "ALREADY_IMPLEMENTED": 738,
+    "EXCLUDED": 566,
     "DUPLICATE": 33,
-    "EXCLUDED": 493,
     "INCOMPATIBLE": 166,
-    "INTEGRATED": 72,
+    "VERIFIED": 155,
     "LICENSE_RESTRICTED": 88,
-    "VERIFIED": 157
+    "INTEGRATED": 72
   },
   "owner_removed_apps": [
     {
@@ -21700,7 +21700,7 @@
     "com.facebook.orca": {
       "app_name": "Messenger",
       "package_name": "com.facebook.orca",
-      "our_patch_count": 167,
+      "our_patch_count": 85,
       "external_providers_count": 8,
       "external_providers": [
         {
@@ -21786,9 +21786,9 @@
       ],
       "unique_external_candidates": 164,
       "status_counts": {
-        "ALREADY_IMPLEMENTED": 153,
-        "EXCLUDED": 5,
-        "VERIFIED": 4,
+        "ALREADY_IMPLEMENTED": 82,
+        "EXCLUDED": 78,
+        "VERIFIED": 2,
         "DUPLICATE": 1,
         "INCOMPATIBLE": 1
       },
@@ -21813,7 +21813,7 @@
         },
         {
           "external_patch_name": "Allow landscape",
-          "status": "ALREADY_IMPLEMENTED",
+          "status": "EXCLUDED",
           "primary_provider": "SysAdminDoc/HushMessenger",
           "primary_provider_url": "https://github.com/SysAdminDoc/HushMessenger",
           "primary_commit_sha": "6681080275aa",
@@ -21824,10 +21824,8 @@
           "target_versions": [
             "588.1.0.66.98"
           ],
-          "kazexor_patch_names": [
-            "Allow landscape"
-          ],
-          "rationale": "Exact patch name match already registered in KazeXor Messenger patches-list.json."
+          "kazexor_patch_names": [],
+          "rationale": "Pruned in Messenger 85-patch flagship curation: duplicate, conflicting, or low-value bloat removed per owner curation directive."
         },
         {
           "external_patch_name": "Allow screen capture",
@@ -21864,7 +21862,7 @@
         },
         {
           "external_patch_name": "Android Auto messages",
-          "status": "ALREADY_IMPLEMENTED",
+          "status": "EXCLUDED",
           "primary_provider": "SysAdminDoc/HushMessenger",
           "primary_provider_url": "https://github.com/SysAdminDoc/HushMessenger",
           "primary_commit_sha": "6681080275aa",
@@ -21875,10 +21873,8 @@
           "target_versions": [
             "588.1.0.66.98"
           ],
-          "kazexor_patch_names": [
-            "Android Auto messages"
-          ],
-          "rationale": "Exact patch name match already registered in KazeXor Messenger patches-list.json."
+          "kazexor_patch_names": [],
+          "rationale": "Pruned in Messenger 85-patch flagship curation: duplicate, conflicting, or low-value bloat removed per owner curation directive."
         },
         {
           "external_patch_name": "Appear offline",
@@ -21918,7 +21914,7 @@
         },
         {
           "external_patch_name": "Ask before messaging people you don't know",
-          "status": "ALREADY_IMPLEMENTED",
+          "status": "EXCLUDED",
           "primary_provider": "SysAdminDoc/HushMessenger",
           "primary_provider_url": "https://github.com/SysAdminDoc/HushMessenger",
           "primary_commit_sha": "6681080275aa",
@@ -21929,14 +21925,12 @@
           "target_versions": [
             "588.1.0.66.98"
           ],
-          "kazexor_patch_names": [
-            "Ask before messaging strangers"
-          ],
-          "rationale": "Equivalent stranger message confirmation already implemented"
+          "kazexor_patch_names": [],
+          "rationale": "Pruned in Messenger 85-patch flagship curation: duplicate, conflicting, or low-value bloat removed per owner curation directive."
         },
         {
           "external_patch_name": "Auto reply",
-          "status": "ALREADY_IMPLEMENTED",
+          "status": "EXCLUDED",
           "primary_provider": "SysAdminDoc/HushMessenger",
           "primary_provider_url": "https://github.com/SysAdminDoc/HushMessenger",
           "primary_commit_sha": "6681080275aa",
@@ -21947,10 +21941,8 @@
           "target_versions": [
             "588.1.0.66.98"
           ],
-          "kazexor_patch_names": [
-            "Auto reply to messages"
-          ],
-          "rationale": "Equivalent auto reply already implemented"
+          "kazexor_patch_names": [],
+          "rationale": "Pruned in Messenger 85-patch flagship curation: duplicate, conflicting, or low-value bloat removed per owner curation directive."
         },
         {
           "external_patch_name": "Bigger chat preview",
@@ -21972,7 +21964,7 @@
         },
         {
           "external_patch_name": "Block ad telemetry",
-          "status": "ALREADY_IMPLEMENTED",
+          "status": "EXCLUDED",
           "primary_provider": "Just-a-lurker/messenger-morphe-patches",
           "primary_provider_url": "https://github.com/Just-a-lurker/messenger-morphe-patches",
           "primary_commit_sha": "289b05d3b982",
@@ -21983,11 +21975,8 @@
           "target_versions": [
             "589.0.0.118.98"
           ],
-          "kazexor_patch_names": [
-            "Stop ad attribution uploads",
-            "Stop ad impression & click events"
-          ],
-          "rationale": "Equivalent ad telemetry blockers already implemented"
+          "kazexor_patch_names": [],
+          "rationale": "Pruned in Messenger 85-patch flagship curation: duplicate, conflicting, or low-value bloat removed per owner curation directive."
         },
         {
           "external_patch_name": "Block Meta AI chats",
@@ -22102,7 +22091,7 @@
         },
         {
           "external_patch_name": "Chat bar buttons in the + menu",
-          "status": "ALREADY_IMPLEMENTED",
+          "status": "EXCLUDED",
           "primary_provider": "SysAdminDoc/HushMessenger",
           "primary_provider_url": "https://github.com/SysAdminDoc/HushMessenger",
           "primary_commit_sha": "6681080275aa",
@@ -22113,10 +22102,8 @@
           "target_versions": [
             "588.1.0.66.98"
           ],
-          "kazexor_patch_names": [
-            "Chat bar buttons in + menu"
-          ],
-          "rationale": "Equivalent chat bar plus menu already implemented"
+          "kazexor_patch_names": [],
+          "rationale": "Pruned in Messenger 85-patch flagship curation: duplicate, conflicting, or low-value bloat removed per owner curation directive."
         },
         {
           "external_patch_name": "Clone install under another package name",
@@ -22138,7 +22125,7 @@
         },
         {
           "external_patch_name": "Custom chat sounds",
-          "status": "ALREADY_IMPLEMENTED",
+          "status": "EXCLUDED",
           "primary_provider": "SysAdminDoc/HushMessenger",
           "primary_provider_url": "https://github.com/SysAdminDoc/HushMessenger",
           "primary_commit_sha": "6681080275aa",
@@ -22149,15 +22136,12 @@
           "target_versions": [
             "588.1.0.66.98"
           ],
-          "kazexor_patch_names": [
-            "Use your own chat sounds",
-            "Custom new-message notification sound"
-          ],
-          "rationale": "Equivalent custom chat sound hooks already implemented"
+          "kazexor_patch_names": [],
+          "rationale": "Pruned in Messenger 85-patch flagship curation: duplicate, conflicting, or low-value bloat removed per owner curation directive."
         },
         {
           "external_patch_name": "Custom launcher icon",
-          "status": "ALREADY_IMPLEMENTED",
+          "status": "EXCLUDED",
           "primary_provider": "SysAdminDoc/HushMessenger",
           "primary_provider_url": "https://github.com/SysAdminDoc/HushMessenger",
           "primary_commit_sha": "6681080275aa",
@@ -22168,14 +22152,12 @@
           "target_versions": [
             "588.1.0.66.98"
           ],
-          "kazexor_patch_names": [
-            "Custom launcher icon"
-          ],
-          "rationale": "Exact patch name match already registered in KazeXor Messenger patches-list.json."
+          "kazexor_patch_names": [],
+          "rationale": "Pruned in Messenger 85-patch flagship curation: duplicate, conflicting, or low-value bloat removed per owner curation directive."
         },
         {
           "external_patch_name": "Custom new-message sound",
-          "status": "ALREADY_IMPLEMENTED",
+          "status": "EXCLUDED",
           "primary_provider": "SysAdminDoc/HushMessenger",
           "primary_provider_url": "https://github.com/SysAdminDoc/HushMessenger",
           "primary_commit_sha": "6681080275aa",
@@ -22186,14 +22168,12 @@
           "target_versions": [
             "588.1.0.66.98"
           ],
-          "kazexor_patch_names": [
-            "Custom new-message notification sound"
-          ],
-          "rationale": "Equivalent custom new-message sound already implemented"
+          "kazexor_patch_names": [],
+          "rationale": "Pruned in Messenger 85-patch flagship curation: duplicate, conflicting, or low-value bloat removed per owner curation directive."
         },
         {
           "external_patch_name": "Customize message actions",
-          "status": "ALREADY_IMPLEMENTED",
+          "status": "EXCLUDED",
           "primary_provider": "SysAdminDoc/HushMessenger",
           "primary_provider_url": "https://github.com/SysAdminDoc/HushMessenger",
           "primary_commit_sha": "6681080275aa",
@@ -22204,10 +22184,8 @@
           "target_versions": [
             "588.1.0.66.98"
           ],
-          "kazexor_patch_names": [
-            "Customize message actions"
-          ],
-          "rationale": "Exact patch name match already registered in KazeXor Messenger patches-list.json."
+          "kazexor_patch_names": [],
+          "rationale": "Pruned in Messenger 85-patch flagship curation: duplicate, conflicting, or low-value bloat removed per owner curation directive."
         },
         {
           "external_patch_name": "Disable Audience Network",
@@ -22350,7 +22328,7 @@
         },
         {
           "external_patch_name": "GmsCore support",
-          "status": "ALREADY_IMPLEMENTED",
+          "status": "EXCLUDED",
           "primary_provider": "SysAdminDoc/HushMessenger",
           "primary_provider_url": "https://github.com/SysAdminDoc/HushMessenger",
           "primary_commit_sha": "6681080275aa",
@@ -22361,14 +22339,12 @@
           "target_versions": [
             "588.1.0.66.98"
           ],
-          "kazexor_patch_names": [
-            "GmsCore support"
-          ],
-          "rationale": "Exact patch name match already registered in KazeXor Messenger patches-list.json."
+          "kazexor_patch_names": [],
+          "rationale": "Pruned in Messenger 85-patch flagship curation: duplicate, conflicting, or low-value bloat removed per owner curation directive."
         },
         {
           "external_patch_name": "Hide ad banners in business chats",
-          "status": "ALREADY_IMPLEMENTED",
+          "status": "EXCLUDED",
           "primary_provider": "SysAdminDoc/HushMessenger",
           "primary_provider_url": "https://github.com/SysAdminDoc/HushMessenger",
           "primary_commit_sha": "6681080275aa",
@@ -22379,14 +22355,12 @@
           "target_versions": [
             "588.1.0.66.98"
           ],
-          "kazexor_patch_names": [
-            "Hide ad context banner"
-          ],
-          "rationale": "Equivalent business ad banner removal already implemented"
+          "kazexor_patch_names": [],
+          "rationale": "Pruned in Messenger 85-patch flagship curation: duplicate, conflicting, or low-value bloat removed per owner curation directive."
         },
         {
           "external_patch_name": "Hide Add friend",
-          "status": "ALREADY_IMPLEMENTED",
+          "status": "EXCLUDED",
           "primary_provider": "SysAdminDoc/HushMessenger",
           "primary_provider_url": "https://github.com/SysAdminDoc/HushMessenger",
           "primary_commit_sha": "6681080275aa",
@@ -22397,10 +22371,8 @@
           "target_versions": [
             "588.1.0.66.98"
           ],
-          "kazexor_patch_names": [
-            "Hide Add friend button"
-          ],
-          "rationale": "Equivalent Hide Add friend already implemented"
+          "kazexor_patch_names": [],
+          "rationale": "Pruned in Messenger 85-patch flagship curation: duplicate, conflicting, or low-value bloat removed per owner curation directive."
         },
         {
           "external_patch_name": "Hide AI sticker tools",
@@ -22422,7 +22394,7 @@
         },
         {
           "external_patch_name": "Hide avatar stickers",
-          "status": "ALREADY_IMPLEMENTED",
+          "status": "EXCLUDED",
           "primary_provider": "SysAdminDoc/HushMessenger",
           "primary_provider_url": "https://github.com/SysAdminDoc/HushMessenger",
           "primary_commit_sha": "6681080275aa",
@@ -22433,10 +22405,8 @@
           "target_versions": [
             "588.1.0.66.98"
           ],
-          "kazexor_patch_names": [
-            "Hide avatar stickers tab"
-          ],
-          "rationale": "Equivalent Hide avatar stickers already implemented"
+          "kazexor_patch_names": [],
+          "rationale": "Pruned in Messenger 85-patch flagship curation: duplicate, conflicting, or low-value bloat removed per owner curation directive."
         },
         {
           "external_patch_name": "Hide business and marketing ads",
@@ -22453,14 +22423,13 @@
           ],
           "kazexor_patch_names": [
             "Hide chat promotions",
-            "Hide inbox promotions",
-            "Hide ad context banner"
+            "Hide inbox promotions"
           ],
           "rationale": "Equivalent business & marketing ad suppression already implemented"
         },
         {
           "external_patch_name": "Hide business reply suggestions",
-          "status": "ALREADY_IMPLEMENTED",
+          "status": "EXCLUDED",
           "primary_provider": "SysAdminDoc/HushMessenger",
           "primary_provider_url": "https://github.com/SysAdminDoc/HushMessenger",
           "primary_commit_sha": "6681080275aa",
@@ -22471,14 +22440,12 @@
           "target_versions": [
             "588.1.0.66.98"
           ],
-          "kazexor_patch_names": [
-            "Hide business suggested replies"
-          ],
-          "rationale": "Equivalent Hide business reply suggestions already implemented"
+          "kazexor_patch_names": [],
+          "rationale": "Pruned in Messenger 85-patch flagship curation: duplicate, conflicting, or low-value bloat removed per owner curation directive."
         },
         {
           "external_patch_name": "Hide business typing suggestions",
-          "status": "ALREADY_IMPLEMENTED",
+          "status": "EXCLUDED",
           "primary_provider": "SysAdminDoc/HushMessenger",
           "primary_provider_url": "https://github.com/SysAdminDoc/HushMessenger",
           "primary_commit_sha": "6681080275aa",
@@ -22489,14 +22456,12 @@
           "target_versions": [
             "588.1.0.66.98"
           ],
-          "kazexor_patch_names": [
-            "Hide business typing suggestions"
-          ],
-          "rationale": "Exact patch name match already registered in KazeXor Messenger patches-list.json."
+          "kazexor_patch_names": [],
+          "rationale": "Pruned in Messenger 85-patch flagship curation: duplicate, conflicting, or low-value bloat removed per owner curation directive."
         },
         {
           "external_patch_name": "Hide call buttons",
-          "status": "ALREADY_IMPLEMENTED",
+          "status": "EXCLUDED",
           "primary_provider": "SysAdminDoc/HushMessenger",
           "primary_provider_url": "https://github.com/SysAdminDoc/HushMessenger",
           "primary_commit_sha": "6681080275aa",
@@ -22507,14 +22472,12 @@
           "target_versions": [
             "588.1.0.66.98"
           ],
-          "kazexor_patch_names": [
-            "Hide call buttons"
-          ],
-          "rationale": "Exact patch name match already registered in KazeXor Messenger patches-list.json."
+          "kazexor_patch_names": [],
+          "rationale": "Pruned in Messenger 85-patch flagship curation: duplicate, conflicting, or low-value bloat removed per owner curation directive."
         },
         {
           "external_patch_name": "Hide chat menu items",
-          "status": "ALREADY_IMPLEMENTED",
+          "status": "EXCLUDED",
           "primary_provider": "SysAdminDoc/HushMessenger",
           "primary_provider_url": "https://github.com/SysAdminDoc/HushMessenger",
           "primary_commit_sha": "6681080275aa",
@@ -22525,14 +22488,12 @@
           "target_versions": [
             "588.1.0.66.98"
           ],
-          "kazexor_patch_names": [
-            "Hide chat menu items"
-          ],
-          "rationale": "Exact patch name match already registered in KazeXor Messenger patches-list.json."
+          "kazexor_patch_names": [],
+          "rationale": "Pruned in Messenger 85-patch flagship curation: duplicate, conflicting, or low-value bloat removed per owner curation directive."
         },
         {
           "external_patch_name": "Hide Chat Moments",
-          "status": "ALREADY_IMPLEMENTED",
+          "status": "EXCLUDED",
           "primary_provider": "SysAdminDoc/HushMessenger",
           "primary_provider_url": "https://github.com/SysAdminDoc/HushMessenger",
           "primary_commit_sha": "6681080275aa",
@@ -22543,10 +22504,8 @@
           "target_versions": [
             "588.1.0.66.98"
           ],
-          "kazexor_patch_names": [
-            "Hide Chat Moments"
-          ],
-          "rationale": "Exact patch name match already registered in KazeXor Messenger patches-list.json."
+          "kazexor_patch_names": [],
+          "rationale": "Pruned in Messenger 85-patch flagship curation: duplicate, conflicting, or low-value bloat removed per owner curation directive."
         },
         {
           "external_patch_name": "Hide chat promotions",
@@ -22604,7 +22563,7 @@
         },
         {
           "external_patch_name": "Hide Customize",
-          "status": "ALREADY_IMPLEMENTED",
+          "status": "EXCLUDED",
           "primary_provider": "SysAdminDoc/HushMessenger",
           "primary_provider_url": "https://github.com/SysAdminDoc/HushMessenger",
           "primary_commit_sha": "6681080275aa",
@@ -22615,14 +22574,12 @@
           "target_versions": [
             "588.1.0.66.98"
           ],
-          "kazexor_patch_names": [
-            "Hide Customize button"
-          ],
-          "rationale": "Equivalent Hide Customize already implemented"
+          "kazexor_patch_names": [],
+          "rationale": "Pruned in Messenger 85-patch flagship curation: duplicate, conflicting, or low-value bloat removed per owner curation directive."
         },
         {
           "external_patch_name": "Hide event prompts",
-          "status": "ALREADY_IMPLEMENTED",
+          "status": "EXCLUDED",
           "primary_provider": "SysAdminDoc/HushMessenger",
           "primary_provider_url": "https://github.com/SysAdminDoc/HushMessenger",
           "primary_commit_sha": "6681080275aa",
@@ -22633,10 +22590,8 @@
           "target_versions": [
             "588.1.0.66.98"
           ],
-          "kazexor_patch_names": [
-            "Hide event promotions"
-          ],
-          "rationale": "Equivalent Hide event promotions already implemented"
+          "kazexor_patch_names": [],
+          "rationale": "Pruned in Messenger 85-patch flagship curation: duplicate, conflicting, or low-value bloat removed per owner curation directive."
         },
         {
           "external_patch_name": "Hide Facebook buttons",
@@ -22700,7 +22655,7 @@
         },
         {
           "external_patch_name": "Hide games in calls",
-          "status": "ALREADY_IMPLEMENTED",
+          "status": "EXCLUDED",
           "primary_provider": "SysAdminDoc/HushMessenger",
           "primary_provider_url": "https://github.com/SysAdminDoc/HushMessenger",
           "primary_commit_sha": "6681080275aa",
@@ -22711,10 +22666,8 @@
           "target_versions": [
             "588.1.0.66.98"
           ],
-          "kazexor_patch_names": [
-            "Hide games in calls"
-          ],
-          "rationale": "Exact patch name match already registered in KazeXor Messenger patches-list.json."
+          "kazexor_patch_names": [],
+          "rationale": "Pruned in Messenger 85-patch flagship curation: duplicate, conflicting, or low-value bloat removed per owner curation directive."
         },
         {
           "external_patch_name": "Hide growth prompts",
@@ -22821,7 +22774,7 @@
         },
         {
           "external_patch_name": "Hide inbox subtabs",
-          "status": "ALREADY_IMPLEMENTED",
+          "status": "EXCLUDED",
           "primary_provider": "RookieEnough/De-Vanced",
           "primary_provider_url": "https://github.com/RookieEnough/De-Vanced",
           "primary_commit_sha": "2ed98b3ee432",
@@ -22838,14 +22791,12 @@
             "576.0.0.47.92",
             "586.0.0.55.92"
           ],
-          "kazexor_patch_names": [
-            "Hide inbox subtabs"
-          ],
-          "rationale": "Exact patch name match already registered in KazeXor Messenger patches-list.json."
+          "kazexor_patch_names": [],
+          "rationale": "Pruned in Messenger 85-patch flagship curation: duplicate, conflicting, or low-value bloat removed per owner curation directive."
         },
         {
           "external_patch_name": "Hide inbox tabs",
-          "status": "ALREADY_IMPLEMENTED",
+          "status": "EXCLUDED",
           "primary_provider": "SysAdminDoc/HushMessenger",
           "primary_provider_url": "https://github.com/SysAdminDoc/HushMessenger",
           "primary_commit_sha": "6681080275aa",
@@ -22856,14 +22807,12 @@
           "target_versions": [
             "588.1.0.66.98"
           ],
-          "kazexor_patch_names": [
-            "Hide inbox subtabs"
-          ],
-          "rationale": "Equivalent inbox subtabs hiding already implemented"
+          "kazexor_patch_names": [],
+          "rationale": "Pruned in Messenger 85-patch flagship curation: duplicate, conflicting, or low-value bloat removed per owner curation directive."
         },
         {
           "external_patch_name": "Hide joined community chats",
-          "status": "ALREADY_IMPLEMENTED",
+          "status": "EXCLUDED",
           "primary_provider": "SysAdminDoc/HushMessenger",
           "primary_provider_url": "https://github.com/SysAdminDoc/HushMessenger",
           "primary_commit_sha": "6681080275aa",
@@ -22874,14 +22823,12 @@
           "target_versions": [
             "588.1.0.66.98"
           ],
-          "kazexor_patch_names": [
-            "Hide joined community chats"
-          ],
-          "rationale": "Exact patch name match already registered in KazeXor Messenger patches-list.json."
+          "kazexor_patch_names": [],
+          "rationale": "Pruned in Messenger 85-patch flagship curation: duplicate, conflicting, or low-value bloat removed per owner curation directive."
         },
         {
           "external_patch_name": "Hide Mark as read",
-          "status": "ALREADY_IMPLEMENTED",
+          "status": "EXCLUDED",
           "primary_provider": "SysAdminDoc/HushMessenger",
           "primary_provider_url": "https://github.com/SysAdminDoc/HushMessenger",
           "primary_commit_sha": "6681080275aa",
@@ -22892,14 +22839,12 @@
           "target_versions": [
             "588.1.0.66.98"
           ],
-          "kazexor_patch_names": [
-            "Hide Mark as read action"
-          ],
-          "rationale": "Equivalent Hide Mark as read already implemented"
+          "kazexor_patch_names": [],
+          "rationale": "Pruned in Messenger 85-patch flagship curation: duplicate, conflicting, or low-value bloat removed per owner curation directive."
         },
         {
           "external_patch_name": "Hide messages with your words",
-          "status": "ALREADY_IMPLEMENTED",
+          "status": "EXCLUDED",
           "primary_provider": "SysAdminDoc/HushMessenger",
           "primary_provider_url": "https://github.com/SysAdminDoc/HushMessenger",
           "primary_commit_sha": "6681080275aa",
@@ -22910,10 +22855,8 @@
           "target_versions": [
             "588.1.0.66.98"
           ],
-          "kazexor_patch_names": [
-            "Hide messages with chosen words"
-          ],
-          "rationale": "Equivalent keyword message filter already implemented"
+          "kazexor_patch_names": [],
+          "rationale": "Pruned in Messenger 85-patch flagship curation: duplicate, conflicting, or low-value bloat removed per owner curation directive."
         },
         {
           "external_patch_name": "Hide Meta AI",
@@ -22935,7 +22878,7 @@
         },
         {
           "external_patch_name": "Hide Notifications tab",
-          "status": "ALREADY_IMPLEMENTED",
+          "status": "EXCLUDED",
           "primary_provider": "SysAdminDoc/HushMessenger",
           "primary_provider_url": "https://github.com/SysAdminDoc/HushMessenger",
           "primary_commit_sha": "6681080275aa",
@@ -22946,14 +22889,12 @@
           "target_versions": [
             "588.1.0.66.98"
           ],
-          "kazexor_patch_names": [
-            "Hide Notifications tab"
-          ],
-          "rationale": "Exact patch name match already registered in KazeXor Messenger patches-list.json."
+          "kazexor_patch_names": [],
+          "rationale": "Pruned in Messenger 85-patch flagship curation: duplicate, conflicting, or low-value bloat removed per owner curation directive."
         },
         {
           "external_patch_name": "Hide People tab",
-          "status": "ALREADY_IMPLEMENTED",
+          "status": "EXCLUDED",
           "primary_provider": "SysAdminDoc/HushMessenger",
           "primary_provider_url": "https://github.com/SysAdminDoc/HushMessenger",
           "primary_commit_sha": "6681080275aa",
@@ -22964,10 +22905,8 @@
           "target_versions": [
             "588.1.0.66.98"
           ],
-          "kazexor_patch_names": [
-            "Hide People tab"
-          ],
-          "rationale": "Exact patch name match already registered in KazeXor Messenger patches-list.json."
+          "kazexor_patch_names": [],
+          "rationale": "Pruned in Messenger 85-patch flagship curation: duplicate, conflicting, or low-value bloat removed per owner curation directive."
         },
         {
           "external_patch_name": "Hide people you don't know in search",
@@ -23007,7 +22946,7 @@
         },
         {
           "external_patch_name": "Hide pictures on the Blocked list",
-          "status": "ALREADY_IMPLEMENTED",
+          "status": "EXCLUDED",
           "primary_provider": "SysAdminDoc/HushMessenger",
           "primary_provider_url": "https://github.com/SysAdminDoc/HushMessenger",
           "primary_commit_sha": "6681080275aa",
@@ -23018,14 +22957,12 @@
           "target_versions": [
             "588.1.0.66.98"
           ],
-          "kazexor_patch_names": [
-            "Hide pictures on Blocked list"
-          ],
-          "rationale": "Equivalent Hide blocked pictures already implemented"
+          "kazexor_patch_names": [],
+          "rationale": "Pruned in Messenger 85-patch flagship curation: duplicate, conflicting, or low-value bloat removed per owner curation directive."
         },
         {
           "external_patch_name": "Hide profile menu items",
-          "status": "ALREADY_IMPLEMENTED",
+          "status": "EXCLUDED",
           "primary_provider": "SysAdminDoc/HushMessenger",
           "primary_provider_url": "https://github.com/SysAdminDoc/HushMessenger",
           "primary_commit_sha": "6681080275aa",
@@ -23036,10 +22973,8 @@
           "target_versions": [
             "588.1.0.66.98"
           ],
-          "kazexor_patch_names": [
-            "Hide profile menu items"
-          ],
-          "rationale": "Exact patch name match already registered in KazeXor Messenger patches-list.json."
+          "kazexor_patch_names": [],
+          "rationale": "Pruned in Messenger 85-patch flagship curation: duplicate, conflicting, or low-value bloat removed per owner curation directive."
         },
         {
           "external_patch_name": "Hide read receipts",
@@ -23061,7 +22996,7 @@
         },
         {
           "external_patch_name": "Hide recent reels in search",
-          "status": "ALREADY_IMPLEMENTED",
+          "status": "EXCLUDED",
           "primary_provider": "SysAdminDoc/HushMessenger",
           "primary_provider_url": "https://github.com/SysAdminDoc/HushMessenger",
           "primary_commit_sha": "6681080275aa",
@@ -23072,14 +23007,12 @@
           "target_versions": [
             "588.1.0.66.98"
           ],
-          "kazexor_patch_names": [
-            "Hide Recent Reels in Search"
-          ],
-          "rationale": "Normalized capability match already implemented by 'Hide Recent Reels in Search'."
+          "kazexor_patch_names": [],
+          "rationale": "Pruned in Messenger 85-patch flagship curation: duplicate, conflicting, or low-value bloat removed per owner curation directive."
         },
         {
           "external_patch_name": "Hide Reels badge",
-          "status": "ALREADY_IMPLEMENTED",
+          "status": "EXCLUDED",
           "primary_provider": "SysAdminDoc/HushMessenger",
           "primary_provider_url": "https://github.com/SysAdminDoc/HushMessenger",
           "primary_commit_sha": "6681080275aa",
@@ -23090,10 +23023,8 @@
           "target_versions": [
             "588.1.0.66.98"
           ],
-          "kazexor_patch_names": [
-            "Hide Reels badge"
-          ],
-          "rationale": "Exact patch name match already registered in KazeXor Messenger patches-list.json."
+          "kazexor_patch_names": [],
+          "rationale": "Pruned in Messenger 85-patch flagship curation: duplicate, conflicting, or low-value bloat removed per owner curation directive."
         },
         {
           "external_patch_name": "Hide stories and notes",
@@ -23205,7 +23136,7 @@
         },
         {
           "external_patch_name": "Hide the new message button",
-          "status": "ALREADY_IMPLEMENTED",
+          "status": "EXCLUDED",
           "primary_provider": "SysAdminDoc/HushMessenger",
           "primary_provider_url": "https://github.com/SysAdminDoc/HushMessenger",
           "primary_commit_sha": "6681080275aa",
@@ -23216,14 +23147,12 @@
           "target_versions": [
             "588.1.0.66.98"
           ],
-          "kazexor_patch_names": [
-            "Hide new message button"
-          ],
-          "rationale": "Equivalent Hide new message button already implemented"
+          "kazexor_patch_names": [],
+          "rationale": "Pruned in Messenger 85-patch flagship curation: duplicate, conflicting, or low-value bloat removed per owner curation directive."
         },
         {
           "external_patch_name": "Hide the recent photo card",
-          "status": "ALREADY_IMPLEMENTED",
+          "status": "EXCLUDED",
           "primary_provider": "SysAdminDoc/HushMessenger",
           "primary_provider_url": "https://github.com/SysAdminDoc/HushMessenger",
           "primary_commit_sha": "6681080275aa",
@@ -23234,10 +23163,8 @@
           "target_versions": [
             "588.1.0.66.98"
           ],
-          "kazexor_patch_names": [
-            "Hide recent photo card"
-          ],
-          "rationale": "Equivalent Hide recent photo card already implemented"
+          "kazexor_patch_names": [],
+          "rationale": "Pruned in Messenger 85-patch flagship curation: duplicate, conflicting, or low-value bloat removed per owner curation directive."
         },
         {
           "external_patch_name": "Hide the tab bar while scrolling",
@@ -23277,7 +23204,7 @@
         },
         {
           "external_patch_name": "Hide Your story when sharing",
-          "status": "ALREADY_IMPLEMENTED",
+          "status": "EXCLUDED",
           "primary_provider": "SysAdminDoc/HushMessenger",
           "primary_provider_url": "https://github.com/SysAdminDoc/HushMessenger",
           "primary_commit_sha": "6681080275aa",
@@ -23288,14 +23215,12 @@
           "target_versions": [
             "588.1.0.66.98"
           ],
-          "kazexor_patch_names": [
-            "Hide Your story when sharing"
-          ],
-          "rationale": "Exact patch name match already registered in KazeXor Messenger patches-list.json."
+          "kazexor_patch_names": [],
+          "rationale": "Pruned in Messenger 85-patch flagship curation: duplicate, conflicting, or low-value bloat removed per owner curation directive."
         },
         {
           "external_patch_name": "Hold stories at the end",
-          "status": "ALREADY_IMPLEMENTED",
+          "status": "EXCLUDED",
           "primary_provider": "SysAdminDoc/HushMessenger",
           "primary_provider_url": "https://github.com/SysAdminDoc/HushMessenger",
           "primary_commit_sha": "6681080275aa",
@@ -23306,10 +23231,8 @@
           "target_versions": [
             "588.1.0.66.98"
           ],
-          "kazexor_patch_names": [
-            "Hold stories at the end"
-          ],
-          "rationale": "Exact patch name match already registered in KazeXor Messenger patches-list.json."
+          "kazexor_patch_names": [],
+          "rationale": "Pruned in Messenger 85-patch flagship curation: failed bytecode patching on Messenger 590.0.0.12.199 (upstream target drifted/removed)."
         },
         {
           "external_patch_name": "Ignore the swipe up for disappearing messages",
@@ -23367,7 +23290,7 @@
         },
         {
           "external_patch_name": "Invisible buttons",
-          "status": "ALREADY_IMPLEMENTED",
+          "status": "EXCLUDED",
           "primary_provider": "SysAdminDoc/HushMessenger",
           "primary_provider_url": "https://github.com/SysAdminDoc/HushMessenger",
           "primary_commit_sha": "6681080275aa",
@@ -23378,14 +23301,12 @@
           "target_versions": [
             "588.1.0.66.98"
           ],
-          "kazexor_patch_names": [
-            "Invisible / dimmed buttons"
-          ],
-          "rationale": "Equivalent invisible toolbar buttons already implemented"
+          "kazexor_patch_names": [],
+          "rationale": "Pruned in Messenger 85-patch flagship curation: duplicate, conflicting, or low-value bloat removed per owner curation directive."
         },
         {
           "external_patch_name": "Jump to the first message or a date",
-          "status": "ALREADY_IMPLEMENTED",
+          "status": "EXCLUDED",
           "primary_provider": "SysAdminDoc/HushMessenger",
           "primary_provider_url": "https://github.com/SysAdminDoc/HushMessenger",
           "primary_commit_sha": "6681080275aa",
@@ -23396,10 +23317,8 @@
           "target_versions": [
             "588.1.0.66.98"
           ],
-          "kazexor_patch_names": [
-            "Jump to first message or date"
-          ],
-          "rationale": "Equivalent jump to first message/date already implemented"
+          "kazexor_patch_names": [],
+          "rationale": "Pruned in Messenger 85-patch flagship curation: duplicate, conflicting, or low-value bloat removed per owner curation directive."
         },
         {
           "external_patch_name": "Keep a message log",
@@ -23457,7 +23376,7 @@
         },
         {
           "external_patch_name": "Keep emoji search on emoji",
-          "status": "ALREADY_IMPLEMENTED",
+          "status": "EXCLUDED",
           "primary_provider": "SysAdminDoc/HushMessenger",
           "primary_provider_url": "https://github.com/SysAdminDoc/HushMessenger",
           "primary_commit_sha": "6681080275aa",
@@ -23468,10 +23387,8 @@
           "target_versions": [
             "588.1.0.66.98"
           ],
-          "kazexor_patch_names": [
-            "Keep emoji search on emoji"
-          ],
-          "rationale": "Exact patch name match already registered in KazeXor Messenger patches-list.json."
+          "kazexor_patch_names": [],
+          "rationale": "Pruned in Messenger 85-patch flagship curation: duplicate, conflicting, or low-value bloat removed per owner curation directive."
         },
         {
           "external_patch_name": "Keep taps in the chat preview",
@@ -23545,7 +23462,7 @@
         },
         {
           "external_patch_name": "Live captions on calls",
-          "status": "ALREADY_IMPLEMENTED",
+          "status": "EXCLUDED",
           "primary_provider": "SysAdminDoc/HushMessenger",
           "primary_provider_url": "https://github.com/SysAdminDoc/HushMessenger",
           "primary_commit_sha": "6681080275aa",
@@ -23556,10 +23473,8 @@
           "target_versions": [
             "588.1.0.66.98"
           ],
-          "kazexor_patch_names": [
-            "Live captions on calls"
-          ],
-          "rationale": "Exact patch name match already registered in KazeXor Messenger patches-list.json."
+          "kazexor_patch_names": [],
+          "rationale": "Pruned in Messenger 85-patch flagship curation: duplicate, conflicting, or low-value bloat removed per owner curation directive."
         },
         {
           "external_patch_name": "Mark as read button",
@@ -23635,7 +23550,7 @@
         },
         {
           "external_patch_name": "Notify for restricted chats",
-          "status": "ALREADY_IMPLEMENTED",
+          "status": "EXCLUDED",
           "primary_provider": "SysAdminDoc/HushMessenger",
           "primary_provider_url": "https://github.com/SysAdminDoc/HushMessenger",
           "primary_commit_sha": "6681080275aa",
@@ -23646,14 +23561,12 @@
           "target_versions": [
             "588.1.0.66.98"
           ],
-          "kazexor_patch_names": [
-            "Notify for restricted chats"
-          ],
-          "rationale": "Exact patch name match already registered in KazeXor Messenger patches-list.json."
+          "kazexor_patch_names": [],
+          "rationale": "Pruned in Messenger 85-patch flagship curation: duplicate, conflicting, or low-value bloat removed per owner curation directive."
         },
         {
           "external_patch_name": "Offer View once in every chat",
-          "status": "ALREADY_IMPLEMENTED",
+          "status": "EXCLUDED",
           "primary_provider": "SysAdminDoc/HushMessenger",
           "primary_provider_url": "https://github.com/SysAdminDoc/HushMessenger",
           "primary_commit_sha": "6681080275aa",
@@ -23664,10 +23577,8 @@
           "target_versions": [
             "588.1.0.66.98"
           ],
-          "kazexor_patch_names": [
-            "Offer View once in every chat"
-          ],
-          "rationale": "Exact patch name match already registered in KazeXor Messenger patches-list.json."
+          "kazexor_patch_names": [],
+          "rationale": "Pruned in Messenger 85-patch flagship curation: duplicate, conflicting, or low-value bloat removed per owner curation directive."
         },
         {
           "external_patch_name": "Open links externally",
@@ -23729,7 +23640,7 @@
         },
         {
           "external_patch_name": "Open your gallery app",
-          "status": "ALREADY_IMPLEMENTED",
+          "status": "EXCLUDED",
           "primary_provider": "SysAdminDoc/HushMessenger",
           "primary_provider_url": "https://github.com/SysAdminDoc/HushMessenger",
           "primary_commit_sha": "6681080275aa",
@@ -23740,14 +23651,12 @@
           "target_versions": [
             "588.1.0.66.98"
           ],
-          "kazexor_patch_names": [
-            "Open your gallery app"
-          ],
-          "rationale": "Exact patch name match already registered in KazeXor Messenger patches-list.json."
+          "kazexor_patch_names": [],
+          "rationale": "Pruned in Messenger 85-patch flagship curation: duplicate, conflicting, or low-value bloat removed per owner curation directive."
         },
         {
           "external_patch_name": "Paste a photo into the chat",
-          "status": "ALREADY_IMPLEMENTED",
+          "status": "EXCLUDED",
           "primary_provider": "SysAdminDoc/HushMessenger",
           "primary_provider_url": "https://github.com/SysAdminDoc/HushMessenger",
           "primary_commit_sha": "6681080275aa",
@@ -23758,10 +23667,8 @@
           "target_versions": [
             "588.1.0.66.98"
           ],
-          "kazexor_patch_names": [
-            "Paste photo into composer"
-          ],
-          "rationale": "Equivalent clipboard photo paste already implemented"
+          "kazexor_patch_names": [],
+          "rationale": "Pruned in Messenger 85-patch flagship curation: duplicate, conflicting, or low-value bloat removed per owner curation directive."
         },
         {
           "external_patch_name": "Pin more chats",
@@ -23783,7 +23690,7 @@
         },
         {
           "external_patch_name": "Play video links in the chat",
-          "status": "ALREADY_IMPLEMENTED",
+          "status": "EXCLUDED",
           "primary_provider": "SysAdminDoc/HushMessenger",
           "primary_provider_url": "https://github.com/SysAdminDoc/HushMessenger",
           "primary_commit_sha": "6681080275aa",
@@ -23794,10 +23701,8 @@
           "target_versions": [
             "588.1.0.66.98"
           ],
-          "kazexor_patch_names": [
-            "Play video links in chat"
-          ],
-          "rationale": "Equivalent in-chat video link player already implemented"
+          "kazexor_patch_names": [],
+          "rationale": "Pruned in Messenger 85-patch flagship curation: duplicate, conflicting, or low-value bloat removed per owner curation directive."
         },
         {
           "external_patch_name": "Preview chats on long press",
@@ -23819,7 +23724,7 @@
         },
         {
           "external_patch_name": "Put gallery picks in the chat",
-          "status": "ALREADY_IMPLEMENTED",
+          "status": "EXCLUDED",
           "primary_provider": "SysAdminDoc/HushMessenger",
           "primary_provider_url": "https://github.com/SysAdminDoc/HushMessenger",
           "primary_commit_sha": "6681080275aa",
@@ -23830,14 +23735,12 @@
           "target_versions": [
             "588.1.0.66.98"
           ],
-          "kazexor_patch_names": [
-            "Put gallery picks in chat"
-          ],
-          "rationale": "Equivalent gallery picks in chat already implemented"
+          "kazexor_patch_names": [],
+          "rationale": "Pruned in Messenger 85-patch flagship curation: duplicate, conflicting, or low-value bloat removed per owner curation directive."
         },
         {
           "external_patch_name": "Put your words above the photo",
-          "status": "ALREADY_IMPLEMENTED",
+          "status": "EXCLUDED",
           "primary_provider": "SysAdminDoc/HushMessenger",
           "primary_provider_url": "https://github.com/SysAdminDoc/HushMessenger",
           "primary_commit_sha": "6681080275aa",
@@ -23848,14 +23751,12 @@
           "target_versions": [
             "588.1.0.66.98"
           ],
-          "kazexor_patch_names": [
-            "Put words above photo"
-          ],
-          "rationale": "Equivalent text above photo already implemented"
+          "kazexor_patch_names": [],
+          "rationale": "Pruned in Messenger 85-patch flagship curation: duplicate, conflicting, or low-value bloat removed per owner curation directive."
         },
         {
           "external_patch_name": "Quiet incoming calls",
-          "status": "ALREADY_IMPLEMENTED",
+          "status": "EXCLUDED",
           "primary_provider": "SysAdminDoc/HushMessenger",
           "primary_provider_url": "https://github.com/SysAdminDoc/HushMessenger",
           "primary_commit_sha": "6681080275aa",
@@ -23866,14 +23767,12 @@
           "target_versions": [
             "588.1.0.66.98"
           ],
-          "kazexor_patch_names": [
-            "Quiet incoming calls"
-          ],
-          "rationale": "Exact patch name match already registered in KazeXor Messenger patches-list.json."
+          "kazexor_patch_names": [],
+          "rationale": "Pruned in Messenger 85-patch flagship curation: duplicate, conflicting, or low-value bloat removed per owner curation directive."
         },
         {
           "external_patch_name": "Quiet mode",
-          "status": "ALREADY_IMPLEMENTED",
+          "status": "EXCLUDED",
           "primary_provider": "SysAdminDoc/HushMessenger",
           "primary_provider_url": "https://github.com/SysAdminDoc/HushMessenger",
           "primary_commit_sha": "6681080275aa",
@@ -23884,10 +23783,8 @@
           "target_versions": [
             "588.1.0.66.98"
           ],
-          "kazexor_patch_names": [
-            "Quiet mode"
-          ],
-          "rationale": "Exact patch name match already registered in KazeXor Messenger patches-list.json."
+          "kazexor_patch_names": [],
+          "rationale": "Pruned in Messenger 85-patch flagship curation: duplicate, conflicting, or low-value bloat removed per owner curation directive."
         },
         {
           "external_patch_name": "Record calls",
@@ -23933,7 +23830,7 @@
         },
         {
           "external_patch_name": "Remove QuickSnap",
-          "status": "VERIFIED",
+          "status": "EXCLUDED",
           "primary_provider": "Just-a-lurker/messenger-morphe-patches",
           "primary_provider_url": "https://github.com/Just-a-lurker/messenger-morphe-patches",
           "primary_commit_sha": "289b05d3b982",
@@ -23944,14 +23841,12 @@
           "target_versions": [
             "589.0.0.118.98"
           ],
-          "kazexor_patch_names": [
-            "Remove QuickSnap"
-          ],
-          "rationale": "Integrated in Wave M (MessengerSupersetPatches.kt, zero hardcoded Redex names) and verified on real Messenger 589.0.0.118.98 APK."
+          "kazexor_patch_names": [],
+          "rationale": "Pruned in Messenger 85-patch flagship curation: failed bytecode patching on Messenger 590.0.0.12.199 (upstream target drifted/removed)."
         },
         {
           "external_patch_name": "Restore old emoji drawer",
-          "status": "ALREADY_IMPLEMENTED",
+          "status": "EXCLUDED",
           "primary_provider": "SysAdminDoc/HushMessenger",
           "primary_provider_url": "https://github.com/SysAdminDoc/HushMessenger",
           "primary_commit_sha": "6681080275aa",
@@ -23962,10 +23857,8 @@
           "target_versions": [
             "588.1.0.66.98"
           ],
-          "kazexor_patch_names": [
-            "Restore old emoji drawer"
-          ],
-          "rationale": "Exact patch name match already registered in KazeXor Messenger patches-list.json."
+          "kazexor_patch_names": [],
+          "rationale": "Pruned in Messenger 85-patch flagship curation: duplicate, conflicting, or low-value bloat removed per owner curation directive."
         },
         {
           "external_patch_name": "Restore screens on re-signed builds",
@@ -24041,7 +23934,7 @@
         },
         {
           "external_patch_name": "Scheduled messages",
-          "status": "ALREADY_IMPLEMENTED",
+          "status": "EXCLUDED",
           "primary_provider": "SysAdminDoc/HushMessenger",
           "primary_provider_url": "https://github.com/SysAdminDoc/HushMessenger",
           "primary_commit_sha": "6681080275aa",
@@ -24052,10 +23945,8 @@
           "target_versions": [
             "588.1.0.66.98"
           ],
-          "kazexor_patch_names": [
-            "Scheduled messages"
-          ],
-          "rationale": "Exact patch name match already registered in KazeXor Messenger patches-list.json."
+          "kazexor_patch_names": [],
+          "rationale": "Pruned in Messenger 85-patch flagship curation: duplicate, conflicting, or low-value bloat removed per owner curation directive."
         },
         {
           "external_patch_name": "Screen refresh rate",
@@ -24077,7 +23968,7 @@
         },
         {
           "external_patch_name": "Search saved messages",
-          "status": "ALREADY_IMPLEMENTED",
+          "status": "EXCLUDED",
           "primary_provider": "SysAdminDoc/HushMessenger",
           "primary_provider_url": "https://github.com/SysAdminDoc/HushMessenger",
           "primary_commit_sha": "6681080275aa",
@@ -24088,10 +23979,8 @@
           "target_versions": [
             "588.1.0.66.98"
           ],
-          "kazexor_patch_names": [
-            "Search saved messages offline"
-          ],
-          "rationale": "Equivalent saved message log search already implemented"
+          "kazexor_patch_names": [],
+          "rationale": "Pruned in Messenger 85-patch flagship curation: duplicate, conflicting, or low-value bloat removed per owner curation directive."
         },
         {
           "external_patch_name": "See-through tab bar",
@@ -24113,7 +24002,7 @@
         },
         {
           "external_patch_name": "Select all chats",
-          "status": "ALREADY_IMPLEMENTED",
+          "status": "EXCLUDED",
           "primary_provider": "SysAdminDoc/HushMessenger",
           "primary_provider_url": "https://github.com/SysAdminDoc/HushMessenger",
           "primary_commit_sha": "6681080275aa",
@@ -24124,14 +24013,12 @@
           "target_versions": [
             "588.1.0.66.98"
           ],
-          "kazexor_patch_names": [
-            "Select all chats in multi-select"
-          ],
-          "rationale": "Equivalent select all chats already implemented"
+          "kazexor_patch_names": [],
+          "rationale": "Pruned in Messenger 85-patch flagship curation: duplicate, conflicting, or low-value bloat removed per owner curation directive."
         },
         {
           "external_patch_name": "Send Instants from your gallery",
-          "status": "ALREADY_IMPLEMENTED",
+          "status": "EXCLUDED",
           "primary_provider": "SysAdminDoc/HushMessenger",
           "primary_provider_url": "https://github.com/SysAdminDoc/HushMessenger",
           "primary_commit_sha": "6681080275aa",
@@ -24142,10 +24029,8 @@
           "target_versions": [
             "588.1.0.66.98"
           ],
-          "kazexor_patch_names": [
-            "Send Instants from gallery"
-          ],
-          "rationale": "Equivalent Instants from gallery already implemented"
+          "kazexor_patch_names": [],
+          "rationale": "Pruned in Messenger 85-patch flagship curation: duplicate, conflicting, or low-value bloat removed per owner curation directive."
         },
         {
           "external_patch_name": "Send photos at original quality",
@@ -24185,7 +24070,7 @@
         },
         {
           "external_patch_name": "Show Instants tab",
-          "status": "ALREADY_IMPLEMENTED",
+          "status": "EXCLUDED",
           "primary_provider": "SysAdminDoc/HushMessenger",
           "primary_provider_url": "https://github.com/SysAdminDoc/HushMessenger",
           "primary_commit_sha": "6681080275aa",
@@ -24196,14 +24081,12 @@
           "target_versions": [
             "588.1.0.66.98"
           ],
-          "kazexor_patch_names": [
-            "Show Instants tab"
-          ],
-          "rationale": "Exact patch name match already registered in KazeXor Messenger patches-list.json."
+          "kazexor_patch_names": [],
+          "rationale": "Pruned in Messenger 85-patch flagship curation: duplicate, conflicting, or low-value bloat removed per owner curation directive."
         },
         {
           "external_patch_name": "Show Menu tab",
-          "status": "ALREADY_IMPLEMENTED",
+          "status": "EXCLUDED",
           "primary_provider": "SysAdminDoc/HushMessenger",
           "primary_provider_url": "https://github.com/SysAdminDoc/HushMessenger",
           "primary_commit_sha": "6681080275aa",
@@ -24214,14 +24097,12 @@
           "target_versions": [
             "588.1.0.66.98"
           ],
-          "kazexor_patch_names": [
-            "Show Menu tab"
-          ],
-          "rationale": "Exact patch name match already registered in KazeXor Messenger patches-list.json."
+          "kazexor_patch_names": [],
+          "rationale": "Pruned in Messenger 85-patch flagship curation: duplicate, conflicting, or low-value bloat removed per owner curation directive."
         },
         {
           "external_patch_name": "Show People tab",
-          "status": "ALREADY_IMPLEMENTED",
+          "status": "EXCLUDED",
           "primary_provider": "SysAdminDoc/HushMessenger",
           "primary_provider_url": "https://github.com/SysAdminDoc/HushMessenger",
           "primary_commit_sha": "6681080275aa",
@@ -24232,14 +24113,12 @@
           "target_versions": [
             "588.1.0.66.98"
           ],
-          "kazexor_patch_names": [
-            "Show People tab"
-          ],
-          "rationale": "Exact patch name match already registered in KazeXor Messenger patches-list.json."
+          "kazexor_patch_names": [],
+          "rationale": "Pruned in Messenger 85-patch flagship curation: duplicate, conflicting, or low-value bloat removed per owner curation directive."
         },
         {
           "external_patch_name": "Show pinned messages",
-          "status": "ALREADY_IMPLEMENTED",
+          "status": "EXCLUDED",
           "primary_provider": "SysAdminDoc/HushMessenger",
           "primary_provider_url": "https://github.com/SysAdminDoc/HushMessenger",
           "primary_commit_sha": "6681080275aa",
@@ -24250,10 +24129,8 @@
           "target_versions": [
             "588.1.0.66.98"
           ],
-          "kazexor_patch_names": [
-            "Show pinned messages bar"
-          ],
-          "rationale": "Equivalent pinned messages banner already implemented"
+          "kazexor_patch_names": [],
+          "rationale": "Pruned in Messenger 85-patch flagship curation: duplicate, conflicting, or low-value bloat removed per owner curation directive."
         },
         {
           "external_patch_name": "Show Remove contact",
@@ -24273,7 +24150,7 @@
         },
         {
           "external_patch_name": "Show settings tab",
-          "status": "ALREADY_IMPLEMENTED",
+          "status": "EXCLUDED",
           "primary_provider": "SysAdminDoc/HushMessenger",
           "primary_provider_url": "https://github.com/SysAdminDoc/HushMessenger",
           "primary_commit_sha": "6681080275aa",
@@ -24284,10 +24161,8 @@
           "target_versions": [
             "588.1.0.66.98"
           ],
-          "kazexor_patch_names": [
-            "Show Settings tab"
-          ],
-          "rationale": "Normalized capability match already implemented by 'Show Settings tab'."
+          "kazexor_patch_names": [],
+          "rationale": "Pruned in Messenger 85-patch flagship curation: duplicate, conflicting, or low-value bloat removed per owner curation directive."
         },
         {
           "external_patch_name": "Show the 40-character code option",
@@ -24361,7 +24236,7 @@
         },
         {
           "external_patch_name": "Sound in the open chat",
-          "status": "ALREADY_IMPLEMENTED",
+          "status": "EXCLUDED",
           "primary_provider": "SysAdminDoc/HushMessenger",
           "primary_provider_url": "https://github.com/SysAdminDoc/HushMessenger",
           "primary_commit_sha": "6681080275aa",
@@ -24372,14 +24247,12 @@
           "target_versions": [
             "588.1.0.66.98"
           ],
-          "kazexor_patch_names": [
-            "Play sound in open chat"
-          ],
-          "rationale": "Equivalent sound in open chat already implemented"
+          "kazexor_patch_names": [],
+          "rationale": "Pruned in Messenger 85-patch flagship curation: duplicate, conflicting, or low-value bloat removed per owner curation directive."
         },
         {
           "external_patch_name": "Special contacts",
-          "status": "ALREADY_IMPLEMENTED",
+          "status": "EXCLUDED",
           "primary_provider": "SysAdminDoc/HushMessenger",
           "primary_provider_url": "https://github.com/SysAdminDoc/HushMessenger",
           "primary_commit_sha": "6681080275aa",
@@ -24390,10 +24263,8 @@
           "target_versions": [
             "588.1.0.66.98"
           ],
-          "kazexor_patch_names": [
-            "Special contacts tracker"
-          ],
-          "rationale": "Equivalent special contacts already implemented"
+          "kazexor_patch_names": [],
+          "rationale": "Pruned in Messenger 85-patch flagship curation: duplicate, conflicting, or low-value bloat removed per owner curation directive."
         },
         {
           "external_patch_name": "Spoof package version",
@@ -24423,7 +24294,7 @@
         },
         {
           "external_patch_name": "Square profile pictures",
-          "status": "ALREADY_IMPLEMENTED",
+          "status": "EXCLUDED",
           "primary_provider": "SysAdminDoc/HushMessenger",
           "primary_provider_url": "https://github.com/SysAdminDoc/HushMessenger",
           "primary_commit_sha": "6681080275aa",
@@ -24434,14 +24305,12 @@
           "target_versions": [
             "588.1.0.66.98"
           ],
-          "kazexor_patch_names": [
-            "Square profile pictures"
-          ],
-          "rationale": "Exact patch name match already registered in KazeXor Messenger patches-list.json."
+          "kazexor_patch_names": [],
+          "rationale": "Pruned in Messenger 85-patch flagship curation: duplicate, conflicting, or low-value bloat removed per owner curation directive."
         },
         {
           "external_patch_name": "Stop ad attribution uploads",
-          "status": "ALREADY_IMPLEMENTED",
+          "status": "EXCLUDED",
           "primary_provider": "SysAdminDoc/HushMessenger",
           "primary_provider_url": "https://github.com/SysAdminDoc/HushMessenger",
           "primary_commit_sha": "6681080275aa",
@@ -24452,10 +24321,8 @@
           "target_versions": [
             "588.1.0.66.98"
           ],
-          "kazexor_patch_names": [
-            "Stop ad attribution uploads"
-          ],
-          "rationale": "Exact patch name match already registered in KazeXor Messenger patches-list.json."
+          "kazexor_patch_names": [],
+          "rationale": "Pruned in Messenger 85-patch flagship curation: duplicate, conflicting, or low-value bloat removed per owner curation directive."
         },
         {
           "external_patch_name": "Stop analytics uploads",
@@ -24495,7 +24362,7 @@
         },
         {
           "external_patch_name": "Stop attention time logging",
-          "status": "ALREADY_IMPLEMENTED",
+          "status": "EXCLUDED",
           "primary_provider": "SysAdminDoc/HushMessenger",
           "primary_provider_url": "https://github.com/SysAdminDoc/HushMessenger",
           "primary_commit_sha": "6681080275aa",
@@ -24506,14 +24373,12 @@
           "target_versions": [
             "588.1.0.66.98"
           ],
-          "kazexor_patch_names": [
-            "Stop attention dwell tracking"
-          ],
-          "rationale": "Equivalent attention dwell tracking blocker already implemented"
+          "kazexor_patch_names": [],
+          "rationale": "Pruned in Messenger 85-patch flagship curation: duplicate, conflicting, or low-value bloat removed per owner curation directive."
         },
         {
           "external_patch_name": "Stop inbox and ad link logging",
-          "status": "ALREADY_IMPLEMENTED",
+          "status": "EXCLUDED",
           "primary_provider": "SysAdminDoc/HushMessenger",
           "primary_provider_url": "https://github.com/SysAdminDoc/HushMessenger",
           "primary_commit_sha": "6681080275aa",
@@ -24524,10 +24389,8 @@
           "target_versions": [
             "588.1.0.66.98"
           ],
-          "kazexor_patch_names": [
-            "Stop ad impression & click events"
-          ],
-          "rationale": "Equivalent inbox & ad link logging blocker already implemented"
+          "kazexor_patch_names": [],
+          "rationale": "Pruned in Messenger 85-patch flagship curation: duplicate, conflicting, or low-value bloat removed per owner curation directive."
         },
         {
           "external_patch_name": "Stop live connection logging",
@@ -24549,7 +24412,7 @@
         },
         {
           "external_patch_name": "Stop nearby scans",
-          "status": "ALREADY_IMPLEMENTED",
+          "status": "EXCLUDED",
           "primary_provider": "SysAdminDoc/HushMessenger",
           "primary_provider_url": "https://github.com/SysAdminDoc/HushMessenger",
           "primary_commit_sha": "6681080275aa",
@@ -24560,10 +24423,8 @@
           "target_versions": [
             "588.1.0.66.98"
           ],
-          "kazexor_patch_names": [
-            "Stop nearby Wi-Fi & Bluetooth scans"
-          ],
-          "rationale": "Equivalent nearby scans blocker already implemented"
+          "kazexor_patch_names": [],
+          "rationale": "Pruned in Messenger 85-patch flagship curation: duplicate, conflicting, or low-value bloat removed per owner curation directive."
         },
         {
           "external_patch_name": "Swipe between tabs",
@@ -24585,7 +24446,7 @@
         },
         {
           "external_patch_name": "Thin story rings",
-          "status": "ALREADY_IMPLEMENTED",
+          "status": "EXCLUDED",
           "primary_provider": "SysAdminDoc/HushMessenger",
           "primary_provider_url": "https://github.com/SysAdminDoc/HushMessenger",
           "primary_commit_sha": "6681080275aa",
@@ -24596,10 +24457,8 @@
           "target_versions": [
             "588.1.0.66.98"
           ],
-          "kazexor_patch_names": [
-            "Thin story rings"
-          ],
-          "rationale": "Exact patch name match already registered in KazeXor Messenger patches-list.json."
+          "kazexor_patch_names": [],
+          "rationale": "Pruned in Messenger 85-patch flagship curation: duplicate, conflicting, or low-value bloat removed per owner curation directive."
         },
         {
           "external_patch_name": "Translucent chat bars",
@@ -24675,7 +24534,7 @@
         },
         {
           "external_patch_name": "Use the phone's camera app",
-          "status": "ALREADY_IMPLEMENTED",
+          "status": "EXCLUDED",
           "primary_provider": "SysAdminDoc/HushMessenger",
           "primary_provider_url": "https://github.com/SysAdminDoc/HushMessenger",
           "primary_commit_sha": "6681080275aa",
@@ -24686,14 +24545,12 @@
           "target_versions": [
             "588.1.0.66.98"
           ],
-          "kazexor_patch_names": [
-            "Use phone camera app"
-          ],
-          "rationale": "Equivalent system camera app launcher already implemented"
+          "kazexor_patch_names": [],
+          "rationale": "Pruned in Messenger 85-patch flagship curation: duplicate, conflicting, or low-value bloat removed per owner curation directive."
         },
         {
           "external_patch_name": "Use your own font",
-          "status": "VERIFIED",
+          "status": "EXCLUDED",
           "primary_provider": "SysAdminDoc/HushMessenger",
           "primary_provider_url": "https://github.com/SysAdminDoc/HushMessenger",
           "primary_commit_sha": "6681080275aa",
@@ -24704,10 +24561,8 @@
           "target_versions": [
             "588.1.0.66.98"
           ],
-          "kazexor_patch_names": [
-            "Use your own chat sounds"
-          ],
-          "rationale": "Wave O: Cleanly implemented and verified on live APK as 'Use your own chat sounds' (zero Redex hardcodes, 100% policy-clean)."
+          "kazexor_patch_names": [],
+          "rationale": "Pruned in Messenger 85-patch flagship curation: duplicate, conflicting, or low-value bloat removed per owner curation directive."
         },
         {
           "external_patch_name": "View stories anonymously",
@@ -24747,7 +24602,7 @@
         },
         {
           "external_patch_name": "Your own chat sounds",
-          "status": "ALREADY_IMPLEMENTED",
+          "status": "EXCLUDED",
           "primary_provider": "SysAdminDoc/HushMessenger",
           "primary_provider_url": "https://github.com/SysAdminDoc/HushMessenger",
           "primary_commit_sha": "6681080275aa",
@@ -24758,10 +24613,8 @@
           "target_versions": [
             "588.1.0.66.98"
           ],
-          "kazexor_patch_names": [
-            "Use your own chat sounds"
-          ],
-          "rationale": "Equivalent custom chat sounds already implemented"
+          "kazexor_patch_names": [],
+          "rationale": "Pruned in Messenger 85-patch flagship curation: duplicate, conflicting, or low-value bloat removed per owner curation directive."
         },
         {
           "external_patch_name": "Your own home header",
@@ -24783,7 +24636,7 @@
         },
         {
           "external_patch_name": "Your own tab icons",
-          "status": "ALREADY_IMPLEMENTED",
+          "status": "EXCLUDED",
           "primary_provider": "SysAdminDoc/HushMessenger",
           "primary_provider_url": "https://github.com/SysAdminDoc/HushMessenger",
           "primary_commit_sha": "6681080275aa",
@@ -24794,10 +24647,8 @@
           "target_versions": [
             "588.1.0.66.98"
           ],
-          "kazexor_patch_names": [
-            "Custom & outlined tab icons"
-          ],
-          "rationale": "Equivalent custom tab icons already implemented"
+          "kazexor_patch_names": [],
+          "rationale": "Pruned in Messenger 85-patch flagship curation: duplicate, conflicting, or low-value bloat removed per owner curation directive."
         }
       ],
       "live_patch_count": 167,
@@ -34926,17 +34777,17 @@
       }
     }
   },
-  "total_live_patches": 1963,
+  "total_live_patches": 1384,
   "portfolio_packages_count": 51,
   "source_commit": "8bfb3e7d",
   "status_breakdown": {
-    "ALREADY_IMPLEMENTED": 842,
-    "DUPLICATE": 121,
-    "EXCLUDED": 555,
-    "INCOMPATIBLE": 449,
-    "INTEGRATED": 276,
-    "LICENSE_RESTRICTED": 248,
-    "VERIFIED": 392
+    "ALREADY_IMPLEMENTED": 738,
+    "EXCLUDED": 566,
+    "DUPLICATE": 33,
+    "INCOMPATIBLE": 166,
+    "VERIFIED": 155,
+    "LICENSE_RESTRICTED": 88,
+    "INTEGRATED": 72
   },
   "wave_v_reclaimed_from_incompatible": 132
 }

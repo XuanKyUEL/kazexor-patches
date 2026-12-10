@@ -81,19 +81,6 @@ public final class MessengerVoiceAndStoryHelpers {
 
     private static final Set<String> SAVED_VOICE_HASHES =
             Collections.synchronizedSet(new LinkedHashSet<>());
-    private static final ConcurrentHashMap<Integer, String> SOUND_SLOT_CACHE =
-            new ConcurrentHashMap<>();
-    private static final List<ChatViewEntry> CHAT_VIEWS = new ArrayList<>();
-
-    private static final class ChatViewEntry {
-        final WeakReference<Object> fragment;
-        final WeakReference<View> rootView;
-
-        ChatViewEntry(Object fragment, View rootView) {
-            this.fragment = new WeakReference<>(fragment);
-            this.rootView = new WeakReference<>(rootView);
-        }
-    }
 
     private MessengerVoiceAndStoryHelpers() {}
 
@@ -103,48 +90,12 @@ public final class MessengerVoiceAndStoryHelpers {
         return MessengerSettings.isActive(MessengerPatchFeature.SAVE_ANY_STORY);
     }
 
-    // ── Offer View Once Everywhere ──────────────────────────────────────────
-
-    public static boolean shouldOfferViewOnce(boolean stockShow) {
-        return stockShow || MessengerSettings.isActive(MessengerPatchFeature.OFFER_VIEW_ONCE_EVERYWHERE);
-    }
-
-    // ── Hide Your Story When Sharing ────────────────────────────────────────
-
-    public static boolean shouldKeepShareStory(boolean stockShow) {
-        if (MessengerSettings.isActive(MessengerPatchFeature.HIDE_YOUR_STORY_ON_SHARE)) {
-            return false;
-        }
-        return stockShow;
-    }
-
-    public static Object filterStorySection(Object currentState, Object skipSentinel) {
-        if (MessengerSettings.isActive(MessengerPatchFeature.HIDE_YOUR_STORY_ON_SHARE)) {
-            return skipSentinel;
-        }
-        return currentState;
-    }
-
-    public static boolean shouldEnableStoryShareTarget(boolean stockEnabled) {
-        if (MessengerSettings.isActive(MessengerPatchFeature.HIDE_YOUR_STORY_ON_SHARE)) {
-            return false;
-        }
-        return stockEnabled;
-    }
-
-    // ── Hide Recent Photo Card ──────────────────────────────────────────────
-
-    public static boolean shouldHideRecentMedia() {
-        return MessengerSettings.isActive(MessengerPatchFeature.HIDE_RECENT_PHOTO_CARD);
-    }
-
     // ── Save Voice Messages on Play (Non-Root MediaStore) ───────────────────
 
     public static void onVoicePlayed(Uri uri) {
         if (uri == null) return;
         final String scheme = uri.getScheme();
         if (!"file".equalsIgnoreCase(scheme) && !"content".equalsIgnoreCase(scheme)) return;
-        MessengerWaveVHelpers.markVoiceNotePlaybackActive();
         MessengerMediaAndMenusHelpers.onVoiceUriResolved(uri);
         if (!MessengerSettings.isActive(MessengerPatchFeature.SAVE_VOICE_MESSAGES)) {
             return;
@@ -306,175 +257,6 @@ public final class MessengerVoiceAndStoryHelpers {
         } catch (Throwable ignored) {
             return null;
         }
-    }
-
-    // ── Paste Photo into Composer ───────────────────────────────────────────
-
-    public static void onChatViewCreated(Object fragment, View rootView) {
-        if (fragment == null || rootView == null) return;
-        synchronized (CHAT_VIEWS) {
-            Iterator<ChatViewEntry> it = CHAT_VIEWS.iterator();
-            while (it.hasNext()) {
-                ChatViewEntry e = it.next();
-                Object f = e.fragment.get();
-                View v = e.rootView.get();
-                if (f == null || v == null || f == fragment) {
-                    it.remove();
-                }
-            }
-            CHAT_VIEWS.add(new ChatViewEntry(fragment, rootView));
-            while (CHAT_VIEWS.size() > 8) {
-                CHAT_VIEWS.remove(0);
-            }
-        }
-    }
-
-    public static boolean onPhotoPasted(View targetView, ClipData clip) {
-        if (targetView == null || clip == null) return false;
-        if (!MessengerSettings.isActive(MessengerPatchFeature.PASTE_PHOTO_TO_COMPOSER)) return false;
-        try {
-            if (clip.getItemCount() != 1) return false;
-            Uri uri = clip.getItemAt(0).getUri();
-            if (uri == null || !"content".equalsIgnoreCase(uri.getScheme())) return false;
-
-            Context ctx = targetView.getContext();
-            String mime = resolveClipImageMime(ctx, clip.getDescription(), uri);
-            if (mime == null || !mime.startsWith("image/") || "image/gif".equalsIgnoreCase(mime)) {
-                return false;
-            }
-
-            Object chatFragment = findOwningChatFragment(targetView);
-            if (chatFragment == null) return false;
-
-            Intent data = new Intent(Intent.ACTION_GET_CONTENT);
-            data.setDataAndType(uri, mime);
-            data.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
-
-            Method onResult = findOnActivityResult(chatFragment.getClass());
-            if (onResult == null) return false;
-            onResult.invoke(chatFragment, PASTE_GALLERY_REQUEST_CODE, Activity.RESULT_OK, data);
-            MessengerLogger.i("Routed pasted photo to chat editor (" + mime + ")");
-            return true;
-        } catch (Throwable t) {
-            MessengerLogger.w("onPhotoPasted fallback: " + t.getClass().getSimpleName());
-            return false;
-        }
-    }
-
-    private static String resolveClipImageMime(Context ctx, ClipDescription desc, Uri uri) {
-        if (ctx != null) {
-            try {
-                String t = ctx.getContentResolver().getType(uri);
-                if (t != null && !t.isEmpty()) return t.toLowerCase(Locale.ROOT);
-            } catch (Throwable ignored) {}
-        }
-        if (desc != null) {
-            int n = desc.getMimeTypeCount();
-            for (int i = 0; i < n; i++) {
-                String m = desc.getMimeType(i);
-                if (m != null && m.toLowerCase(Locale.ROOT).startsWith("image/")) {
-                    return m.toLowerCase(Locale.ROOT);
-                }
-            }
-        }
-        return null;
-    }
-
-    private static Object findOwningChatFragment(View view) {
-        synchronized (CHAT_VIEWS) {
-            for (int i = CHAT_VIEWS.size() - 1; i >= 0; i--) {
-                ChatViewEntry e = CHAT_VIEWS.get(i);
-                Object frag = e.fragment.get();
-                View root = e.rootView.get();
-                if (frag == null || root == null) continue;
-                View cur = view;
-                while (cur != null) {
-                    if (cur == root) return frag;
-                    ViewParent parent = cur.getParent();
-                    cur = (parent instanceof View) ? (View) parent : null;
-                }
-            }
-        }
-        return null;
-    }
-
-    private static Method findOnActivityResult(Class<?> cls) {
-        for (Class<?> c = cls; c != null && c != Object.class; c = c.getSuperclass()) {
-            try {
-                Method m = c.getDeclaredMethod("onActivityResult", int.class, int.class, Intent.class);
-                m.setAccessible(true);
-                return m;
-            } catch (NoSuchMethodException ignored) {}
-        }
-        return null;
-    }
-
-    // ── Custom Chat Sounds (Runtime openRawResourceFd Hook) ─────────────────
-
-    public static AssetFileDescriptor openRawSound(Resources resources, int resId) {
-        if (resources == null) return null;
-        if (MessengerSettings.isActive(MessengerPatchFeature.CUSTOM_CHAT_SOUNDS)) {
-            try {
-                Context ctx = MessengerSettings.getAppContext();
-                if (ctx != null) {
-                    String slot = resolveSoundSlot(resources, resId);
-                    if (slot != null) {
-                        File custom = new File(new File(ctx.getFilesDir(), "zaxor_sounds"), slot + ".aud");
-                        if (custom.isFile() && custom.length() > 0 && custom.length() <= 1_048_576L) {
-                            ParcelFileDescriptor pfd =
-                                    ParcelFileDescriptor.open(custom, ParcelFileDescriptor.MODE_READ_ONLY);
-                            return new AssetFileDescriptor(pfd, 0L, custom.length());
-                        }
-                    }
-                }
-            } catch (Throwable t) {
-                MessengerLogger.w("openRawSound fallback: " + t.getClass().getSimpleName());
-            }
-        }
-        return resources.openRawResourceFd(resId);
-    }
-
-    private static String resolveSoundSlot(Resources res, int resId) {
-        String cached = SOUND_SLOT_CACHE.get(resId);
-        if (cached != null) return cached.isEmpty() ? null : cached;
-        String slot = "";
-        try {
-            String name = res.getResourceEntryName(resId);
-            if ("sound_send".equals(name)) slot = "send";
-            else if ("sound_sent".equals(name)) slot = "sent";
-            else if ("in_app_notification".equals(name)) slot = "in_app";
-        } catch (Throwable ignored) {}
-        if (slot.isEmpty()) {
-            try (InputStream is = res.openRawResource(resId)) {
-                MessageDigest md = MessageDigest.getInstance("SHA-256");
-                byte[] buf = new byte[4096];
-                int n;
-                int total = 0;
-                while ((n = is.read(buf)) != -1) {
-                    total += n;
-                    if (total > 512 * 1024) {
-                        md = null;
-                        break;
-                    }
-                    md.update(buf, 0, n);
-                }
-                String h = null;
-                if (md != null) {
-                    byte[] dig = md.digest();
-                    StringBuilder sb = new StringBuilder(dig.length * 2);
-                    for (byte b : dig) {
-                        sb.append(Character.forDigit((b >>> 4) & 0xF, 16));
-                        sb.append(Character.forDigit(b & 0xF, 16));
-                    }
-                    h = sb.toString();
-                }
-                if (SHA_SOUND_SEND.equals(h)) slot = "send";
-                else if (SHA_SOUND_SENT.equals(h)) slot = "sent";
-                else if (SHA_SOUND_IN_APP.equals(h)) slot = "in_app";
-            } catch (Throwable ignored) {}
-        }
-        SOUND_SLOT_CACHE.put(resId, slot);
-        return slot.isEmpty() ? null : slot;
     }
 
     // ── Android Native Bubbles Mode Gate & Bubble Keyboard Fix ──────────────

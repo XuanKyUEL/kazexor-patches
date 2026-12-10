@@ -31,25 +31,6 @@ val hideSearchSuggestedPatch = bytecodePatch(
 }
 
 @Suppress("unused")
-val hideSearchReelsPatch = bytecodePatch(
-    name = "Hide Recent Reels in Search",
-    description = "Removes recently viewed Reels rows from Messenger Search null-state results. [Toggle in Settings: Live]",
-    default = true,
-) {
-    compatibleWith(COMPATIBILITY_MESSENGER)
-    category(CATEGORY_DECLUTTER)
-    dependsOn(messengerSettingsMenuPatch)
-    extendWith(EXTENSION_FILE)
-
-    execute {
-        markMessengerFeatureApplied(MessengerFeatureId.HIDE_SEARCH_REELS)
-        if (!ensureSearchSectionsHooked()) {
-            throw PatchException("Messenger hideSearchReels: Could not match Search Section constructors")
-        }
-    }
-}
-
-@Suppress("unused")
 val hideSearchStrangersPatch = bytecodePatch(
     name = "Hide strangers in Search",
     description = "Removes non-contact strangers and More People suggestions from Messenger Search results. [Toggle in Settings: Live]",

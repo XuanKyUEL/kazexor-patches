@@ -29,7 +29,6 @@ import app.zaxor.patches.messenger.shared.MessengerConstants.MEDIA_MENUS_CLASS
 import app.zaxor.patches.messenger.shared.MessengerConstants.MEDIA_VIEW_FRAGMENT_CLASS
 import app.zaxor.patches.messenger.shared.MessengerConstants.PRIVACY_CONTACTS_CLASS
 import app.zaxor.patches.messenger.shared.MessengerConstants.PRIVACY_SAFETY_CLASS
-import app.zaxor.patches.messenger.shared.MessengerConstants.QUICKSNAP_CLASS
 import app.zaxor.patches.messenger.shared.MessengerConstants.RUNTIME_CLASS
 import app.zaxor.patches.messenger.shared.MessengerConstants.SYSTEM_CALLS_CLASS
 import app.zaxor.patches.messenger.shared.MessengerConstants.THREAD_KEY_TYPE
@@ -69,9 +68,7 @@ internal class MessengerRunState {
     var inboxThreadListFilterHooked = false
     var chatLongPressMenuHooked = false
     var callAudioPipelineHooked = false
-    var quietCallHooksInstalled = false
     var titleBarButtonsHooked = false
-    var externalMediaLauncherHooked = false
     var localReadAndBadgeHooked = false
     var inboxRefreshHooked = false
     var previewDialogHooked = false
@@ -1277,93 +1274,8 @@ internal fun ensureCallAudioPipelineHooked(): Boolean {
 }
 
 /**
- * Shared Wave 3 seam: installs incoming-call ring/vibrate/foreground silencing hooks once per run
- * for both QuietIncomingCallsPatch and QuietModePatch.
- */
-internal fun ensureQuietCallHooksInstalled(): Boolean {
-    val state = messengerRunState()
-    if (state.quietCallHooksInstalled) return true
-    var hooked = 0
-
-    var ringTarget: Pair<String, String>? = null
-    classDefForEach { cls ->
-        if (ringTarget != null || cls.type.startsWith(EXTENSION_PREFIX)) return@classDefForEach
-        for (m in cls.methods) {
-            if (m.name != "run" || m.parameterTypes.isNotEmpty() || m.implementation == null) continue
-            val strs = m.stringConstants()
-            if ("Maybe start ringing" in strs && "ringtone_disabled" in strs && "notifications_blocked" in strs) {
-                ringTarget = cls.type to m.hookId()
-                break
-            }
-        }
-    }
-    ringTarget?.let { (clsType, methodId) ->
-        val m = mutableClassDefBy(clsType).methods.first { it.hookId() == methodId }
-        val code = m.implementation!!.instructions.toList()
-        val alertSites = mutableListOf<Pair<Int, Int>>()
-        for (marker in listOf("Maybe start ringing", "Maybe start vibrate")) {
-            val logIdx = code.indexOfFirst { ins ->
-                ((ins as? ReferenceInstruction)?.reference as? StringReference)?.string == marker
-            }
-            if (logIdx <= 0) continue
-            val branchIdx = (logIdx - 1 downTo maxOf(0, logIdx - 8)).firstOrNull { idx ->
-                code[idx].opcode == Opcode.IF_EQZ && code.branchTarget(idx) > logIdx
-            }
-            if (branchIdx != null) {
-                val flagReg = (code[branchIdx] as OneRegisterInstruction).registerA
-                alertSites.add(branchIdx to flagReg)
-            }
-        }
-        for ((branchIdx, flagReg) in alertSites.sortedByDescending { it.first }) {
-            m.addInstructions(
-                branchIdx,
-                """
-                    invoke-static/range {v$flagReg .. v$flagReg}, $PRIVACY_SAFETY_CLASS->filterAllowCallAlert(Z)Z
-                    move-result v$flagReg
-                """.trimIndent(),
-            )
-            hooked++
-        }
-    }
-
-    val rtcCls = classDefByOrNull("Lcom/facebook/rtc/notification/RtcNotificationForegroundService;")
-    val fgPoster = rtcCls?.methods?.firstOrNull { m ->
-        AccessFlags.STATIC.isSet(m.accessFlags) &&
-            m.returnType == "V" &&
-            m.parameterTypes.size >= 2 &&
-            m.parameterTypes[0].toString() == "Landroid/app/Notification;" &&
-            m.parameterTypes[1].toString() == "Landroid/content/Context;" &&
-            m.implementation?.instructions?.any { ins ->
-                ((ins as? ReferenceInstruction)?.reference as? MethodReference)?.name == "startForeground"
-            } == true
-    }
-    if (fgPoster != null && fgPoster.localRegisterCount() >= 2) {
-        val m = mutableClassDefBy(rtcCls).methods.first { it.hookId() == fgPoster.hookId() }
-        val notifReg = m.parameterRegister(0)
-        val ctxReg = m.parameterRegister(1)
-        m.addInstructions(
-            0,
-            """
-                move-object/from16 v0, v$notifReg
-                move-object/from16 v1, v$ctxReg
-                invoke-static {v0, v1}, $PRIVACY_SAFETY_CLASS->quietCallNotification(Landroid/app/Notification;Landroid/content/Context;)Landroid/app/Notification;
-                move-result-object v0
-                move-object/from16 v$notifReg, v0
-            """.trimIndent(),
-        )
-        hooked++
-    }
-
-    if (hooked > 0) {
-        state.quietCallHooksInstalled = true
-        return true
-    }
-    return false
-}
-
-/**
  * Shared Wave 3 seam: hooks both chat title-bar button builders (legacy plugin bar + newer factory)
- * once per run for HideAddFriendPatch and MarkReadButtonPatch.
+ * once per run for MarkReadButtonPatch.
  */
 internal fun ensureTitleBarButtonsHooked(): Boolean {
     val state = messengerRunState()
@@ -1455,71 +1367,6 @@ internal fun ensureTitleBarButtonsHooked(): Boolean {
 
     if (hooked > 0) {
         state.titleBarButtonsHooked = true
-        return true
-    }
-    return false
-}
-
-/**
- * Shared Wave 3 seam: hooks Messenger's "ActivityLauncher" fragment starter once per run
- * for OpenGalleryAppPatch and UsePhoneCameraAppPatch.
- */
-internal fun ensureExternalMediaLauncherHooked(): Boolean {
-    val state = messengerRunState()
-    if (state.externalMediaLauncherHooked) return true
-    val targets = LinkedHashSet<Pair<String, String>>()
-    classDefForEach { cls ->
-        if (cls.type.startsWith(EXTENSION_PREFIX)) return@classDefForEach
-        for (m in cls.methods) {
-            if (AccessFlags.STATIC.isSet(m.accessFlags) || m.implementation == null) continue
-            val pts = m.parameterTypes.map { it.toString() }
-            if (pts.size == 2 && pts[0] == "Landroid/os/Bundle;" && m.returnType == "Z" &&
-                "ActivityLauncher" in m.stringConstants()
-            ) {
-                targets.add(cls.type to m.hookId())
-            }
-        }
-    }
-    var hooked = 0
-    for ((clsType, methodId) in targets) {
-        val m = mutableClassDefBy(clsType).methods.first { it.hookId() == methodId }
-        val bundleReg = m.parameterRegister(1)
-        val code = m.implementation!!.instructions.toList()
-        val launchSites = code.indices.filter { idx ->
-            val ref = (code[idx] as? ReferenceInstruction)?.reference as? MethodReference ?: return@filter false
-            val pts = ref.parameterTypes.map { it.toString() }
-            pts.size == 3 && pts[2] == "I" && (
-                (pts[0] == "Landroid/content/Intent;" && pts[1].endsWith("Fragment;")) ||
-                    (pts[0] == "Landroid/app/Activity;" && pts[1] == "Landroid/content/Intent;")
-                )
-        }
-        for (idx in launchSites.sortedDescending()) {
-            val ins = code[idx]
-            val ref = (ins as ReferenceInstruction).reference as MethodReference
-            val pts = ref.parameterTypes.map { it.toString() }
-            val regs = ins.invokeRegisters()
-            val isStatic = ins.opcode == Opcode.INVOKE_STATIC || ins.opcode == Opcode.INVOKE_STATIC_RANGE
-            val offset = if (isStatic) 0 else 1
-            if (regs.size < offset + 3) continue
-            val intentIdx = if (pts[0] == "Landroid/content/Intent;") offset else offset + 1
-            val intentReg = regs[intentIdx]
-            val codeReg = regs[offset + 2]
-            if (intentReg < 16 && bundleReg < 16 && codeReg < 16) {
-                m.addInstructions(
-                    idx,
-                    """
-                        invoke-static {v$intentReg, v$bundleReg}, $MEDIA_MENUS_CLASS->maybeSwapExternalMediaIntent(Landroid/content/Intent;Landroid/os/Bundle;)Landroid/content/Intent;
-                        move-result-object v$intentReg
-                        invoke-static {v$intentReg, v$codeReg}, $MEDIA_MENUS_CLASS->maybeSwapMediaRequestCode(Landroid/content/Intent;I)I
-                        move-result v$codeReg
-                    """.trimIndent(),
-                )
-                hooked++
-            }
-        }
-    }
-    if (hooked > 0) {
-        state.externalMediaLauncherHooked = true
         return true
     }
     return false
