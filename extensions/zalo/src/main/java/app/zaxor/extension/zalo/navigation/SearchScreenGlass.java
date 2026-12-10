@@ -126,18 +126,20 @@ public final class SearchScreenGlass {
                 if (editor != null) ChatScreenGlass.clearBackground(editor);
 
                 boolean isDark = ZaloUi.isDarkMode(root.getContext(), root);
+                int accent = LiquidGlassNav.resolveAccentColor(isDark);
                 if (dark == null || dark.booleanValue() != isDark) {
                     int fg = isDark ? 0xFFF2F5FA : LiquidGlassNav.LIGHT_HEADER_INK;
+                    int iconFg = isDark ? 0xFFEAF2FF : accent;
                     if (editor != null) {
                         editor.setTextColor(fg);
-                        editor.setHintTextColor(isDark ? 0xFFB4BECC : LiquidGlassNav.LIGHT_HEADER_HINT);
+                        editor.setHintTextColor(isDark ? 0xFFB8CCE6 : LiquidGlassNav.LIGHT_HEADER_HINT);
                     }
-                    tintButton(back, fg);
-                    tintButton(qr, fg);
+                    tintButton(back, iconFg);
+                    tintButton(qr, iconFg);
                     dark = isDark;
                 }
                 if (!isDark) {
-                    LiquidGlassNav.ensureDarkSearchIcons(headerRef);
+                    LiquidGlassNav.ensureAccentSearchIcons(headerRef, false);
                     if (editor != null && editor.getCurrentTextColor() != LiquidGlassNav.LIGHT_HEADER_INK) {
                         editor.setTextColor(LiquidGlassNav.LIGHT_HEADER_INK);
                     }
@@ -380,12 +382,16 @@ public final class SearchScreenGlass {
                 }
                 if (piece.getVisibility() != View.VISIBLE) piece.setVisibility(View.VISIBLE);
 
-                int tint = tab.isSelected() ? (dark ? 0xB00755BE : 0x220068FF) : Color.TRANSPARENT;
+                int accent = LiquidGlassNav.resolveAccentColor(dark);
+                int tint = tab.isSelected()
+                    ? LiquidGlassNav.withAlpha(accent, dark ? 0xA8 : 0x28)
+                    : (dark ? 0x16FFFFFF : 0x60EEF5FF);
                 if (colors[i] != tint || piece.getHeight() != h) {
                     colors[i] = tint;
                     rims[i].setColor(tint);
                     rims[i].setCornerRadius(h / 2f);
-                    rims[i].setStroke(Math.max(1, Math.round(density)), dark ? 0x52FFFFFF : 0x2E25374D);
+                    rims[i].setStroke(Math.max(1, Math.round(density * (tab.isSelected() ? 1.2f : 0.9f))),
+                        LiquidGlassNav.withAlpha(accent, tab.isSelected() ? (dark ? 0xC4 : 0x80) : (dark ? 0x42 : 0x36)));
                 }
                 int w = right - left;
                 if (piece.getLeft() != left || piece.getRight() != right || piece.getHeight() != h

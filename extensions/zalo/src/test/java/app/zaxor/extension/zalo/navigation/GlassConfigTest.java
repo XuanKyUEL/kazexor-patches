@@ -117,4 +117,32 @@ public class GlassConfigTest {
         assertEquals(1, GlassTabIndicator.resolveEqualSlotTabIndex(240f, 882f, 4));
         assertEquals(3, GlassTabIndicator.resolveEqualSlotTabIndex(900f, 882f, 4));
     }
+
+    @Test
+    public void dockNotificationBadgeSizesAndAnchorCenterStayBalancedInsideDock() {
+        float density = 3f;
+        // 1-char ("N", "5"): exact 16x16dp circle (48x48px @ 3x)
+        int[] oneChar = GlassTabIndicator.computeDockBadgeSizePx("N", density);
+        assertEquals(48, oneChar[0]);
+        assertEquals(48, oneChar[1]);
+        // 2-char ("5+"): balanced 19x16dp pill (57x48px @ 3x)
+        int[] twoChar = GlassTabIndicator.computeDockBadgeSizePx("5+", density);
+        assertEquals(57, twoChar[0]);
+        assertEquals(48, twoChar[1]);
+        // 3-char ("99+"): compact 23x16dp pill (69x48px @ 3x)
+        int[] threeChar = GlassTabIndicator.computeDockBadgeSizePx("99+", density);
+        assertEquals(69, threeChar[0]);
+        assertEquals(48, threeChar[1]);
+
+        // Anchor center hugs icon upper-right shoulder and clamps safely inside dock [100..900, 1800..1956]
+        float[] anchored = GlassTabIndicator.computeDockBadgeCenter(
+            210f, 1840f, twoChar[0], twoChar[1], 100f, 1800f, 900f, 1956f, density);
+        assertEquals(210f - 4.5f, anchored[0], 0.01f);
+        assertEquals(1840f + 6.0f, anchored[1], 0.01f);
+
+        // Near top edge of dock -> clamped with >= 3dp top clearance so badge never clips
+        float[] clampedTop = GlassTabIndicator.computeDockBadgeCenter(
+            210f, 1800f, twoChar[0], twoChar[1], 100f, 1800f, 900f, 1956f, density);
+        assertEquals(1800f + 24f + 9f, clampedTop[1], 0.01f);
+    }
 }

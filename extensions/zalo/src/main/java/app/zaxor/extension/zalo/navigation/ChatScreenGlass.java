@@ -549,7 +549,7 @@ public final class ChatScreenGlass {
                     makeHeaderTextReadable(title, density, false);
                     makeHeaderTextReadable(subtitle, density, true);
                     tintHeaderActionControls(headerRef, backBtn, title, subtitle,
-                        LiquidGlassNav.LIGHT_HEADER_INK, tintedIcons);
+                        LiquidGlassNav.resolveAccentColor(false), tintedIcons);
                 } else {
                     clearHeaderTextHalo(title);
                     clearHeaderTextHalo(subtitle);
@@ -1012,12 +1012,13 @@ public final class ChatScreenGlass {
                 LiquidGlassNav.registerHeader(piece);
                 LiquidGlassNav.applyThemeEdge(piece, dark);
                 if (!ChatScreenGlass.isSoftBlurEnabled(getContext())) {
+                    int accent = LiquidGlassNav.resolveAccentColor(dark);
                     GradientDrawable rim = new GradientDrawable(
                         GradientDrawable.Orientation.TOP_BOTTOM,
-                        dark ? new int[] { 0x1AFFFFFF, 0x04FFFFFF, 0x0BFFFFFF }
-                             : new int[] { 0x48FFFFFF, 0x10FFFFFF, 0x1CFFFFFF });
+                        dark ? new int[] { LiquidGlassNav.withAlpha(accent, 0x24), 0x05FFFFFF, LiquidGlassNav.withAlpha(accent, 0x14) }
+                             : new int[] { 0x52FFFFFF, LiquidGlassNav.withAlpha(accent, 0x0B), LiquidGlassNav.withAlpha(accent, 0x1B) });
                     rim.setCornerRadius(dp(20));
-                    rim.setStroke(Math.max(1, dp(1)), dark ? 0x54FFFFFF : 0x3625374D);
+                    rim.setStroke(Math.max(1, dp(1)), LiquidGlassNav.withAlpha(accent, dark ? 0x6A : 0x4E));
                     piece.setForeground(rim);
                 }
             }
