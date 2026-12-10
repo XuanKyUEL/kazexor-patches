@@ -9,9 +9,6 @@
 package app.zaxor.patches.zalo
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
-import app.morphe.patcher.patch.ApkFileType
-import app.morphe.patcher.patch.AppTarget
-import app.morphe.patcher.patch.Compatibility
 import app.morphe.patcher.patch.patch
 import com.android.tools.smali.dexlib2.iface.instruction.ReferenceInstruction
 
@@ -21,20 +18,10 @@ val oledNightDimmerPatch = patch(
     description = "Per-app OLED ultra-dimmer & warm amber blue-light filter scoped strictly to Zalo Activities with zero overlay permissions, safety-capped dim intensity (max 75%), optional 22:00-06:00 night schedule, and instant live preview.",
     default = true,
 ) {
-    compatibleWith(Compatibility(
-        name = "Zalo",
-        packageName = "com.zing.zalo",
-        description = "Fast and reliable messaging, HD voice and video calls, file sharing, and social moments.",
-        apkFileType = ApkFileType.APKM,
-        appIconColor = 0x0068FF,
-        targets = listOf(
-            AppTarget(version = "26.12.01", minSdk = 32),
-            AppTarget(version = null, minSdk = 26, isExperimental = true),
-        ),
-    ))
+    compatibleWith(ZALO_COMPATIBILITY)
 
     dependsOn(nativeSignaturePatch)
-    extendWith("extensions/zalo.mpe")
+    extendWith(ZALO_EXTENSION_FILE)
 
     execute {
         registerApplied(PatchId.OLED_NIGHT_DIMMER, selfReportedHook = true)

@@ -18,9 +18,6 @@ import app.morphe.patcher.fieldAccess
 import app.morphe.patcher.literal
 import app.morphe.patcher.methodCall
 import app.morphe.patcher.string
-import app.morphe.patcher.patch.ApkFileType
-import app.morphe.patcher.patch.AppTarget
-import app.morphe.patcher.patch.Compatibility
 import app.morphe.patcher.patch.classDefBy
 import app.morphe.patcher.patch.classDefForEach
 import app.morphe.patcher.patch.mutableClassDefBy
@@ -269,17 +266,10 @@ val chatHeadsPatch = patch(
     description = "Use Zalo's overlay chat heads rather than native Android bubbles on Android 11 and newer.",
     default = true,
 ) {
-    compatibleWith(Compatibility(
-        name = "Zalo",
-        packageName = "com.zing.zalo",
-        description = "Fast and reliable messaging, HD voice and video calls, file sharing, and social moments.",
-        apkFileType = ApkFileType.APKM,
-        appIconColor = 0x0068FF,
-        targets = listOf(AppTarget(version = "26.12.01", minSdk = 32), AppTarget(version = null, minSdk = 26, isExperimental = true)),
-    ))
+    compatibleWith(ZALO_COMPATIBILITY)
 
     dependsOn(nativeSignaturePatch)
-    extendWith("extensions/zalo.mpe")
+    extendWith(ZALO_EXTENSION_FILE)
 
     execute {
         registerApplied(PatchId.CHAT_HEADS_INSTEAD_OF_ANDROID_BUBBLES)
@@ -552,7 +542,7 @@ val chatHeadsPatch = patch(
                 }
             }
             if (controllerClassType != null) {
-                val controllerCls = mutableClassDefBy(controllerClassType!!)
+                val controllerCls = mutableClassDefBy(controllerClassType)
                 val visToggle = controllerCls.methods.firstOrNull { m ->
                     m.returnType == "V" && m.parameterTypes == listOf("Z") &&
                         m.implementation?.instructions?.any { ins ->

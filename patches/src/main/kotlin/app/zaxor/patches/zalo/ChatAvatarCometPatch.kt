@@ -10,13 +10,15 @@ package app.zaxor.patches.zalo
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.replaceInstruction
-import app.morphe.patcher.patch.ApkFileType
-import app.morphe.patcher.patch.AppTarget
-import app.morphe.patcher.patch.Compatibility
+import app.morphe.patcher.patch.classDefBy
 import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.patcher.patch.patch
 import com.android.tools.smali.dexlib2.iface.instruction.FiveRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.ReferenceInstruction
+import com.android.tools.smali.dexlib2.iface.reference.MethodReference
+
+private const val COMMON_ITEM_MODULE_VIEW = "Lcom/zing/zalo/ui/moduleview/message/TabMsgCommonItemModuleView;"
+private const val NORMAL_MSG_MODULE_VIEW = "Lcom/zing/zalo/ui/moduleview/message/NormalMsgModuleView;"
 
 @Suppress("unused")
 val chatAvatarCometPatch = patch(
@@ -24,22 +26,15 @@ val chatAvatarCometPatch = patch(
     description = "Draws a customizable animated glowing comet border around avatars in chats and the conversation list.",
     default = true,
 ) {
-    compatibleWith(Compatibility(
-        name = "Zalo",
-        packageName = "com.zing.zalo",
-        description = "Fast and reliable messaging, HD voice and video calls, file sharing, and social moments.",
-        apkFileType = ApkFileType.APKM,
-        appIconColor = 0x0068FF,
-        targets = listOf(AppTarget(version = "26.12.01", minSdk = 32), AppTarget(version = null, minSdk = 26, isExperimental = true)),
-    ))
+    compatibleWith(ZALO_COMPATIBILITY)
 
     dependsOn(nativeSignaturePatch)
-    extendWith("extensions/zalo.mpe")
+    extendWith(ZALO_EXTENSION_FILE)
 
     execute {
         registerApplied(PatchId.CHAT_AVATAR_COMET)
 
-        val chatRow = mutableClassDefBy("Lcom/zing/zalo/ui/chat/chatrow/ChatRow;")
+        val chatRow = mutableClassDefBy(ZALO_CHAT_ROW)
         val drawRow = chatRow.methods.single {
             it.name == "onDraw" && it.parameterTypes == listOf("Landroid/graphics/Canvas;") && it.returnType == "V"
         }
@@ -48,22 +43,39 @@ val chatAvatarCometPatch = patch(
             (drawRowInsns[it] as? ReferenceInstruction)?.reference?.toString() == "Landroid/graphics/Canvas;->restore()V"
         }
         val restoreCall = drawRowInsns[restoreIndex] as FiveRegisterInstruction
-        check(restoreCall.registerCount == 1 && restoreCall.registerC == 2) {
-            "Unexpected Canvas.restore() register in ChatRow.onDraw"
+        val canvasReg = restoreCall.registerC
+        check(
+            restoreCall.registerCount == 1 &&
+                canvasReg < 16 &&
+                drawRow.implementation!!.registerCount <= 16 &&
+                !app.zaxor.patches.shared.isParamRegisterClobbered(drawRow, 0),
+        ) {
+            "Unexpected Canvas.restore() register layout in ChatRow.onDraw (canvas=v$canvasReg)"
         }
         drawRow.replaceInstruction(
             restoreIndex,
-            "invoke-static {v1, v2}, $CHAT_AVATAR_COMET->drawRowAvatarAndRestore(Landroid/view/View;Landroid/graphics/Canvas;)V",
+            "invoke-static {p0, v$canvasReg}, $CHAT_AVATAR_COMET->drawRowAvatarAndRestore(Landroid/view/View;Landroid/graphics/Canvas;)V",
         )
 
-        val normalRow = mutableClassDefBy("Lcom/zing/zalo/ui/moduleview/message/NormalMsgModuleView;")
-        val createRow = normalRow.methods.single { it.name == "V" && it.returnType == "Lt3h;" }
-        val createInsns = createRow.implementation!!.instructions.toList()
-        val setAvatarIdx = createInsns.indices.single {
-            (createInsns[it] as? ReferenceInstruction)?.reference?.toString() ==
-                "Lcom/zing/zalo/ui/moduleview/message/TabMsgCommonItemModuleView;->setMAvatar(Lhx0;)V"
-        }
+        // Structurally resolve NormalMsgModuleView's row-node builder, base node type, and avatar module type
+        // from the unique call to TabMsgCommonItemModuleView.setMAvatar(AvatarModule)V (zero hardcoded R8 names).
+        val normalRow = mutableClassDefBy(NORMAL_MSG_MODULE_VIEW)
+        val rowAndSetAvatar = normalRow.methods.mapNotNull { method ->
+            val insns = method.implementation?.instructions?.toList() ?: return@mapNotNull null
+            val idx = insns.indexOfFirst { ins ->
+                val ref = (ins as? ReferenceInstruction)?.reference as? MethodReference ?: return@indexOfFirst false
+                ref.definingClass == COMMON_ITEM_MODULE_VIEW &&
+                    ref.name == "setMAvatar" &&
+                    ref.parameterTypes.size == 1 &&
+                    ref.returnType == "V"
+            }
+            if (idx < 0) null else Triple(method, insns, idx)
+        }.single()
+        val (createRow, createInsns, setAvatarIdx) = rowAndSetAvatar
+        val baseNodeType = createRow.returnType
         val setAvatarCall = createInsns[setAvatarIdx] as FiveRegisterInstruction
+        val setAvatarRef = (createInsns[setAvatarIdx] as ReferenceInstruction).reference as MethodReference
+        val avatarType = setAvatarRef.parameterTypes.single().toString()
         check(setAvatarCall.registerCount == 2)
         createRow.addInstructions(
             setAvatarIdx + 1,
@@ -71,20 +83,41 @@ val chatAvatarCometPatch = patch(
                 "$CHAT_AVATAR_COMET->markListAvatar(Landroid/view/View;Ljava/lang/Object;)V",
         )
 
-        val avatarModule = mutableClassDefBy("Lhx0;")
-        val drawAvatar = avatarModule.methods.single {
-            it.name == "t" && it.parameterTypes == listOf("Landroid/graphics/Canvas;") && it.returnType == "V"
+        // Structurally resolve the avatar module's draw(Canvas)V method by its super draw delegation.
+        val avatarModule = mutableClassDefBy(avatarType)
+        val avatarSuper = checkNotNull(avatarModule.superclass) { "Avatar module $avatarType has no superclass" }
+        val baseNodeFields = classDefBy(baseNodeType).fields
+            .filter { it.type == "I" }
+            .map { it.name }
+            .toSet()
+        check("l" in baseNodeFields && "m" in baseNodeFields) {
+            "Expected int bounds fields l/m on $baseNodeType, found $baseNodeFields"
         }
-        val avatarInsns = drawAvatar.implementation!!.instructions.toList()
-        val drawChildrenIdx = avatarInsns.indices.single {
-            (avatarInsns[it] as? ReferenceInstruction)?.reference?.toString() == "Lddc;->t(Landroid/graphics/Canvas;)V"
+        val drawAndSuperIdx = avatarModule.methods.mapNotNull { method ->
+            if (method.parameterTypes.map(CharSequence::toString) != listOf("Landroid/graphics/Canvas;") ||
+                method.returnType != "V"
+            ) {
+                return@mapNotNull null
+            }
+            val insns = method.implementation?.instructions?.toList() ?: return@mapNotNull null
+            val idx = insns.indexOfFirst { ins ->
+                val ref = (ins as? ReferenceInstruction)?.reference as? MethodReference ?: return@indexOfFirst false
+                ref.definingClass == avatarSuper &&
+                    ref.name == method.name &&
+                    ref.parameterTypes.map(CharSequence::toString) == listOf("Landroid/graphics/Canvas;") &&
+                    ref.returnType == "V"
+            }
+            if (idx < 0) null else method to idx
+        }.single()
+        val (drawAvatar, drawChildrenIdx) = drawAndSuperIdx
+        check(drawAvatar.implementation!!.registerCount in 4..16) {
+            "Unexpected register count in $avatarType->${drawAvatar.name}: ${drawAvatar.implementation!!.registerCount}"
         }
-        check(drawAvatar.implementation!!.registerCount == 9)
         drawAvatar.addInstructions(
             drawChildrenIdx + 1,
             """
-                iget v0, p0, Lt3h;->l:I
-                iget v1, p0, Lt3h;->m:I
+                iget v0, p0, $baseNodeType->l:I
+                iget v1, p0, $baseNodeType->m:I
                 invoke-static {p0, p1, v0, v1}, $CHAT_AVATAR_COMET->drawListAvatar(Ljava/lang/Object;Landroid/graphics/Canvas;II)V
             """.trimIndent(),
         )

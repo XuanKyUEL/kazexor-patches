@@ -368,10 +368,16 @@ public final class AuroraMotion {
                         view.setLayoutParams(lp);
                     }
                     view.setAlpha(1f);
-                    ACTIVE_VIEW_ANIMS.remove(view);
+                    synchronized (ACTIVE_VIEW_ANIMS) {
+                        if (ACTIVE_VIEW_ANIMS.get(view) == va) {
+                            ACTIVE_VIEW_ANIMS.remove(view);
+                        }
+                    }
                 }
             });
-            ACTIVE_VIEW_ANIMS.put(view, va);
+            synchronized (ACTIVE_VIEW_ANIMS) {
+                ACTIVE_VIEW_ANIMS.put(view, va);
+            }
             attachAutoCancelOnDetach(view, va);
             va.start();
         } else {
@@ -400,10 +406,16 @@ public final class AuroraMotion {
                         view.setLayoutParams(lp);
                     }
                     view.setAlpha(1f);
-                    ACTIVE_VIEW_ANIMS.remove(view);
+                    synchronized (ACTIVE_VIEW_ANIMS) {
+                        if (ACTIVE_VIEW_ANIMS.get(view) == va) {
+                            ACTIVE_VIEW_ANIMS.remove(view);
+                        }
+                    }
                 }
             });
-            ACTIVE_VIEW_ANIMS.put(view, va);
+            synchronized (ACTIVE_VIEW_ANIMS) {
+                ACTIVE_VIEW_ANIMS.put(view, va);
+            }
             attachAutoCancelOnDetach(view, va);
             va.start();
         }
@@ -414,8 +426,10 @@ public final class AuroraMotion {
             @Override public void onViewAttachedToWindow(View v) { }
             @Override public void onViewDetachedFromWindow(View v) {
                 v.removeOnAttachStateChangeListener(this);
-                if (ACTIVE_VIEW_ANIMS.get(v) == va) {
-                    ACTIVE_VIEW_ANIMS.remove(v);
+                synchronized (ACTIVE_VIEW_ANIMS) {
+                    if (ACTIVE_VIEW_ANIMS.get(v) == va) {
+                        ACTIVE_VIEW_ANIMS.remove(v);
+                    }
                 }
                 va.cancel();
             }
@@ -432,7 +446,11 @@ public final class AuroraMotion {
     }
 
     public static void cancelTrackedAnimator(View view) {
-        ValueAnimator existing = ACTIVE_VIEW_ANIMS.remove(view);
+        if (view == null) return;
+        ValueAnimator existing;
+        synchronized (ACTIVE_VIEW_ANIMS) {
+            existing = ACTIVE_VIEW_ANIMS.remove(view);
+        }
         if (existing != null) existing.cancel();
     }
 

@@ -13,7 +13,7 @@ package app.zaxor.patches.netflix.playback
 
 import app.morphe.patcher.Fingerprint
 import app.morphe.patcher.patch.PatchException
-import app.morphe.patcher.patch.bytecodePatch
+import app.morphe.patcher.patch.patch
 import app.zaxor.patches.netflix.settings.netflixSettingsMenuPatch
 import app.zaxor.patches.netflix.shared.NetflixConstants.CATEGORY_PLAYBACK
 import app.zaxor.patches.netflix.shared.NetflixConstants.COMPATIBILITY_NETFLIX
@@ -27,7 +27,7 @@ internal object PlayerActivityFingerprint : Fingerprint(
 )
 
 @Suppress("unused")
-val keepScreenAwakePatch = bytecodePatch(
+val keepScreenAwakePatch = patch(
     name = "Keep screen awake & Sleep timer",
     description = "Applies FLAG_KEEP_SCREEN_ON during playback and connects the in-app Sleep Timer to PlayerActivity. [Toggle in Settings: Live]",
     default = false,

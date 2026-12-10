@@ -1454,32 +1454,6 @@ final class LocketPatchesDialog extends Dialog {
                                     && LocketPatchesSettings.isActive(LocketPatchFeature.VIDEO_BGM_VOICE_FX)
                     );
                 }
-                if (feature == LocketPatchFeature.LIVE_NOW_PLAYING_SYNC) {
-                    TextView npSub = ui.addActionRow(
-                            card,
-                            "ic_music_note",
-                            LocketTheme.COLOR_GOLD,
-                            LocketTheme.COLOR_GOLD_TINT,
-                            LocketI18n.tr("🎧 Cấp quyền & Kiểm tra Đồng bộ Nhạc Thật", "🎧 Configure Live YouTube Music / Spotify Sync"),
-                            LocketI18n.tr(
-                                    "Mở bảng trạng thái đọc nhạc thật (YouTube Music / ReVanced / Spotify / SoundCloud)",
-                                    "Open live track detector & Notification Access setup for YT Music / Spotify"
-                            ),
-                            LocketTheme.COLOR_WHITE,
-                            () -> new LocketMusicSpooferDialog(hostActivity, theme, () -> {
-                                updateFeatureOptionRowStates(LocketPatchFeature.LIVE_NOW_PLAYING_SYNC);
-                            }).show()
-                    );
-                    View npRow = (View) npSub.getParent().getParent();
-                    registerSearchEntry(
-                            npRow,
-                            null,
-                            LocketI18n.sectionHeader(section) + " " + featTitle + " youtube music yt music spotify now playing sync notification access",
-                            "",
-                            () -> LocketPatchesSettings.isApplied(LocketPatchFeature.LIVE_NOW_PLAYING_SYNC)
-                                    && LocketPatchesSettings.isActive(LocketPatchFeature.LIVE_NOW_PLAYING_SYNC)
-                    );
-                }
                 if (feature == LocketPatchFeature.SCHEDULED_LOCKET_QUEUE) {
                     TextView sqSub = ui.addActionRow(
                             card,

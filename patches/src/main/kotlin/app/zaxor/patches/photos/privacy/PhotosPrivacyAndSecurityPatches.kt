@@ -11,30 +11,18 @@
 
 package app.zaxor.patches.photos.privacy
 
-import app.morphe.patcher.extensions.InstructionExtensions.addInstruction
-import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
-import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.patch.PatchException
-import app.morphe.patcher.patch.classDefByOrNull
-import app.morphe.patcher.patch.classDefForEach
-import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.patcher.patch.patch
-import app.morphe.patcher.util.smali.ExternalLabel
 import app.zaxor.patches.photos.settings.photosSettingsMenuPatch
 import app.zaxor.patches.photos.shared.PHOTOS_HOME_ACTIVITY_DESC
 import app.zaxor.patches.photos.shared.PhotosConstants.CATEGORY_PRIVACY
 import app.zaxor.patches.photos.shared.PhotosConstants.COMPATIBILITY_PHOTOS
 import app.zaxor.patches.photos.shared.PhotosConstants.EXTENSION_FILE
-import app.zaxor.patches.photos.shared.PhotosConstants.EXTENSION_PREFIX
 import app.zaxor.patches.photos.shared.PhotosConstants.HOOKS_CLASS
 import app.zaxor.patches.photos.shared.PhotosConstants.WINDOW_CONTROLLER_CLASS
 import app.zaxor.patches.photos.shared.PhotosFeatureId
+import app.zaxor.patches.photos.shared.PhotosPatchKernel
 import app.zaxor.patches.photos.shared.markPhotosFeatureApplied
-import app.zaxor.patches.photos.shared.photosLocalRegisterCount
-import app.zaxor.patches.photos.shared.photosMethodRef
-import com.android.tools.smali.dexlib2.Opcode
-import com.android.tools.smali.dexlib2.iface.instruction.FiveRegisterInstruction
-import com.android.tools.smali.dexlib2.iface.instruction.RegisterRangeInstruction
 
 // ---------------------------------------------------------------------------
 // 1. Biometric & PIN App Lock (Wave G Hardened — Immune to Master Pause & Safe Mode)
@@ -110,46 +98,13 @@ val photosSanitizeSharedLinksPatch = patch(
     execute {
         markPhotosFeatureApplied(PhotosFeatureId.SANITIZE_SHARED_LINKS)
 
-        val targetClasses = mutableListOf<String>()
-        classDefForEach { cls ->
-            if (cls.type.startsWith(EXTENSION_PREFIX)) return@classDefForEach
-            val hit = cls.methods.any { m ->
-                m.implementation?.instructions?.any { insn ->
-                    if (insn.opcode != Opcode.INVOKE_STATIC && insn.opcode != Opcode.INVOKE_STATIC_RANGE) return@any false
-                    val r = insn.photosMethodRef() ?: return@any false
-                    r.definingClass == "Landroid/content/Intent;" &&
-                        r.name == "createChooser" &&
-                        r.parameterTypes.firstOrNull()?.toString() == "Landroid/content/Intent;"
-                } == true
-            }
-            if (hit) targetClasses += cls.type
-        }
-
-        var sites = 0
-        for (clsType in targetClasses) {
-            val mutCls = mutableClassDefBy(clsType)
-            for (m in mutCls.methods) {
-                val insns = m.implementation?.instructions?.toList() ?: continue
-                for (i in insns.indices.reversed()) {
-                    val insn = insns[i]
-                    if (insn.opcode != Opcode.INVOKE_STATIC && insn.opcode != Opcode.INVOKE_STATIC_RANGE) continue
-                    val r = insn.photosMethodRef() ?: continue
-                    if (r.definingClass != "Landroid/content/Intent;" || r.name != "createChooser") continue
-                    if (r.parameterTypes.firstOrNull()?.toString() != "Landroid/content/Intent;") continue
-
-                    val intentReg = when (insn) {
-                        is FiveRegisterInstruction -> insn.registerC
-                        is RegisterRangeInstruction -> insn.startRegister
-                        else -> continue
-                    }
-                    m.addInstruction(
-                        i,
-                        "invoke-static/range { v$intentReg .. v$intentReg }, $HOOKS_CLASS->sanitizeOutgoingIntent(Landroid/content/Intent;)V",
-                    )
-                    sites++
-                }
-            }
-        }
+        val sites = PhotosPatchKernel.bindStaticCallFirstArgObserver(
+            targetClass = "Landroid/content/Intent;",
+            targetMethodName = "createChooser",
+            firstParamType = "Landroid/content/Intent;",
+            observerClass = HOOKS_CLASS,
+            observerMethod = "sanitizeOutgoingIntent",
+        )
         if (sites == 0) {
             throw PatchException("Photos: Could not locate any Intent.createChooser share sites.")
         }
@@ -162,7 +117,7 @@ val photosSanitizeSharedLinksPatch = patch(
 @Suppress("unused")
 val photosDoubleBackExitPatch = patch(
     name = "Double-back exit guard",
-    description = "Requires pressing Back twice within 2 seconds on the Home gallery before exiting (supports Android 13+ Predictive Back).",
+    description = "Requires pressing Back twice within 2 seconds on both the Home gallery and full-screen photo/video viewer before exiting (supports Android 13+ Predictive Back).",
     default = true,
 ) {
     compatibleWith(COMPATIBILITY_PHOTOS)
@@ -172,44 +127,22 @@ val photosDoubleBackExitPatch = patch(
 
     execute {
         markPhotosFeatureApplied(PhotosFeatureId.DOUBLE_BACK_EXIT)
-
-        var cursor: String? = PHOTOS_HOME_ACTIVITY_DESC
-        while (cursor != null && cursor != "Landroid/app/Activity;" && cursor != "Ljava/lang/Object;") {
-            val def = classDefByOrNull(cursor) ?: break
-            val hasBack = def.methods.any {
-                it.name == "onBackPressed" && it.parameterTypes.isEmpty() && it.returnType == "V" && it.implementation != null
-            }
-            if (hasBack) {
-                val mut = mutableClassDefBy(def.type).methods.single {
-                    it.name == "onBackPressed" && it.parameterTypes.isEmpty() && it.returnType == "V" && it.implementation != null
-                }
-                if (mut.photosLocalRegisterCount() >= 1) {
-                    val orig = mut.getInstruction(0)
-                    mut.addInstructionsWithLabels(
-                        0,
-                        """
-                            invoke-static/range { p0 .. p0 }, $WINDOW_CONTROLLER_CLASS->shouldInterceptBackPress(Landroid/app/Activity;)Z
-                            move-result v0
-                            if-eqz v0, :zaxor_photos_allow_back
-                            return-void
-                        """.trimIndent(),
-                        ExternalLabel("zaxor_photos_allow_back", orig),
-                    )
-                }
-                break
-            }
-            cursor = def.superclass
-        }
+        PhotosPatchKernel.bindActivityBackPressGuard(
+            startActivityDesc = PHOTOS_HOME_ACTIVITY_DESC,
+            guardClass = WINDOW_CONTROLLER_CLASS,
+            guardMethod = "shouldInterceptBackPress",
+            labelName = "zaxor_photos_allow_back",
+        )
     }
 }
 
 // ---------------------------------------------------------------------------
-// 6. Storage & Cache Diagnostics Cleaner
+// 6. Storage & Cache Diagnostics Cleaner (includes .nomedia shield & low-RAM trim)
 // ---------------------------------------------------------------------------
 @Suppress("unused")
 val photosCacheDiagnosticsCleanerPatch = patch(
     name = "Storage & cache cleaner",
-    description = "Adds an NIO symlink-safe cache analyzer and cleaner inside Photos X0R that clears temporary cache without ever touching user photos.",
+    description = "Adds an NIO symlink-safe cache analyzer and cleaner with automatic external-cache .nomedia shield and low-RAM expired thumbnail trim without touching user photos.",
     default = true,
 ) {
     compatibleWith(COMPATIBILITY_PHOTOS)
@@ -219,40 +152,5 @@ val photosCacheDiagnosticsCleanerPatch = patch(
 
     execute {
         markPhotosFeatureApplied(PhotosFeatureId.CACHE_DIAGNOSTICS_CLEANER)
-    }
-}
-
-// ---------------------------------------------------------------------------
-// 7-8. Wave P Offline Photo Notes Vault & .nomedia Cache Shield
-// ---------------------------------------------------------------------------
-@Suppress("unused")
-val photosLocalPhotoNotesVaultPatch = patch(
-    name = "Offline photo & album notes vault",
-    description = "Adds a 100% offline, sanitized private caption & trip notes vault inside Photos X0R with zero cloud upload.",
-    default = true,
-) {
-    compatibleWith(COMPATIBILITY_PHOTOS)
-    category(CATEGORY_PRIVACY)
-    dependsOn(photosSettingsMenuPatch)
-    extendWith(EXTENSION_FILE)
-
-    execute {
-        markPhotosFeatureApplied(PhotosFeatureId.LOCAL_PHOTO_NOTES_VAULT)
-    }
-}
-
-@Suppress("unused")
-val photosNomediaFolderShieldPatch = patch(
-    name = "Prevent temp cache gallery pollution (.nomedia)",
-    description = "Maintains .nomedia markers inside Photos X0R external cache directories so temporary scrubbed thumbnails never duplicate in Gallery.",
-    default = true,
-) {
-    compatibleWith(COMPATIBILITY_PHOTOS)
-    category(CATEGORY_PRIVACY)
-    dependsOn(photosSettingsMenuPatch)
-    extendWith(EXTENSION_FILE)
-
-    execute {
-        markPhotosFeatureApplied(PhotosFeatureId.NOMEDIA_FOLDER_SHIELD)
     }
 }

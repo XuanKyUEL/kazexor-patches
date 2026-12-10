@@ -11,16 +11,16 @@
 
 package app.zaxor.patches.netflix.playback
 
-import app.morphe.patcher.patch.bytecodePatch
 import app.zaxor.patches.netflix.settings.netflixSettingsMenuPatch
 import app.zaxor.patches.netflix.shared.NetflixConstants.CATEGORY_PLAYBACK
 import app.zaxor.patches.netflix.shared.NetflixConstants.COMPATIBILITY_NETFLIX
 import app.zaxor.patches.netflix.shared.NetflixConstants.EXTENSION_FILE
 import app.zaxor.patches.netflix.shared.NetflixFeatureId
 import app.zaxor.patches.netflix.shared.markNetflixFeatureApplied
+import app.morphe.patcher.patch.patch
 
 @Suppress("unused")
-val playerTouchLockPatch = bytecodePatch(
+val playerTouchLockPatch = patch(
     name = "Player screen touch lock",
     description = "Adds a 1-tap full-screen Touch Lock (Child Lock) to the in-player X0R Quick Toolbox that absorbs accidental taps and swipes until double-tapped to unlock. [Toggle in Settings: Live]",
     default = false,

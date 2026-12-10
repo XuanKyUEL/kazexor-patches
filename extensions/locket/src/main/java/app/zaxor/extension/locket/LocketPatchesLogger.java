@@ -391,7 +391,7 @@ public final class LocketPatchesLogger {
 
         IO_EXECUTOR.execute(() -> {
             final String report = buildFullLogReport(app);
-            final String fileName = "locket-patches-" + FILE_TS_FMT.format(Instant.now()) + ".log";
+            final String fileName = "kazexor-locket-" + FILE_TS_FMT.format(Instant.now()) + ".log";
 
             Uri savedUri = null;
             String savedHint = null;

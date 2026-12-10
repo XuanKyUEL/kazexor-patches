@@ -8,7 +8,6 @@
  */
 // patches/src/main/kotlin/app/zaxor/patches/locket/ui/CustomAppFontPatch.kt
 // Kotlin / Morphe Patcher (JVM 11, Android API 26) / Global React Native & Studio Custom Font + .TTF/.OTF Importer
-// Clean-room dynamic fingerprint patch inspired by toidicakhia/morphe-app-patches & MorpheApp/morphe-patches (GPL-3.0).
 
 package app.zaxor.patches.locket.ui
 

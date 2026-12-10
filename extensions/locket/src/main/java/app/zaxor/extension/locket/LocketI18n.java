@@ -486,8 +486,6 @@ public final class LocketI18n {
                 return "Studio Boomerang & Ghép ảnh thành Video Reel";
             case VIDEO_BGM_VOICE_FX:
                 return "Đổi giọng Video (Media3) & Ghép nhạc MP3/M4A";
-            case LIVE_NOW_PLAYING_SYNC:
-                return "Tự bắt nhạc đang nghe (YouTube Music / Spotify)";
             case SCHEDULED_LOCKET_QUEUE:
                 return "Hẹn giờ đăng Locket & Nhắc gửi 1 chạm";
             case MOMENT_SEARCH_VAULT:
@@ -764,8 +762,6 @@ public final class LocketI18n {
                 return "Mã hóa H.264 phần cứng biến 2–5 ảnh thành Video Slideshow Ken Burns hoặc biến video ngắn thành Boomerang xuôi-ngược";
             case VIDEO_BGM_VOICE_FX:
                 return "Đổi giọng Sóc chuột / Giọng trầm / Heli / Nightcore qua Media3 và ghép file nhạc nền MP3/M4A vào video xuất Movies/Locket";
-            case LIVE_NOW_PLAYING_SYNC:
-                return "Tự động đọc bài hát thật đang phát trên YouTube Music, ReVanced YT Music, Spotify & SoundCloud đẩy sống (<1ms) vào Now Playing";
             case SCHEDULED_LOCKET_QUEUE:
                 return "Lên lịch ảnh & chú thích cho mốc 00:00, 23:00 hoặc lặp hằng ngày; bắn thông báo kèm ảnh thu nhỏ & mở nạp sẵn 1 chạm";
             case MOMENT_SEARCH_VAULT:

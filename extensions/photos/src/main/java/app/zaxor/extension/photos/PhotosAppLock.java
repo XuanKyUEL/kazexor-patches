@@ -42,6 +42,8 @@ import android.widget.LinearLayout;
 import android.widget.TextView;
 import android.widget.Toast;
 
+import app.zaxor.aurora.AuroraBackGuard;
+
 import java.lang.ref.WeakReference;
 import java.lang.reflect.InvocationHandler;
 import java.lang.reflect.Method;
@@ -812,37 +814,19 @@ public final class PhotosAppLock {
         if (Build.VERSION.SDK_INT < 33 || activity == null) return;
         synchronized (API33_LOCK_BACK_CALLBACKS) {
             if (API33_LOCK_BACK_CALLBACKS.containsKey(activity)) return;
-            try {
-                Class<?> cbClass = Class.forName("android.window.OnBackInvokedCallback");
-                Method getDispatcher = Activity.class.getMethod("getOnBackInvokedDispatcher");
-                Object dispatcher = getDispatcher.invoke(activity);
-                if (dispatcher == null) return;
-                WeakReference<Activity> weakAct = new WeakReference<>(activity);
-                Object proxy = Proxy.newProxyInstance(
-                        cbClass.getClassLoader(),
-                        new Class<?>[]{cbClass},
-                        new InvocationHandler() {
-                            @Override
-                            public Object invoke(Object p, Method m, Object[] args) {
-                                String n = m.getName();
-                                if ("hashCode".equals(n)) return System.identityHashCode(p);
-                                if ("equals".equals(n)) return args != null && args.length == 1 && p == args[0];
-                                if ("toString".equals(n)) return "PhotosX0RLockBackProxy";
-                                if ("onBackInvoked".equals(n)) {
-                                    Activity a = weakAct.get();
-                                    if (a != null && !a.isFinishing()) {
-                                        a.moveTaskToBack(true);
-                                    }
-                                }
-                                return null;
-                            }
+            final WeakReference<Activity> weakAct = new WeakReference<>(activity);
+            Object proxy = AuroraBackGuard.registerPredictiveBack(
+                    activity,
+                    AuroraBackGuard.PRIORITY_OVERLAY,
+                    "PhotosX0RLockBackProxy",
+                    () -> {
+                        Activity a = weakAct.get();
+                        if (a != null && !a.isFinishing()) {
+                            a.moveTaskToBack(true);
                         }
-                );
-                // PRIORITY_OVERLAY = 1_000_000
-                Method reg = dispatcher.getClass().getMethod("registerOnBackInvokedCallback", int.class, cbClass);
-                reg.invoke(dispatcher, 1_000_000, proxy);
+                    });
+            if (proxy != null) {
                 API33_LOCK_BACK_CALLBACKS.put(activity, proxy);
-            } catch (Throwable ignored) {
             }
         }
     }
@@ -853,16 +837,6 @@ public final class PhotosAppLock {
         synchronized (API33_LOCK_BACK_CALLBACKS) {
             proxy = API33_LOCK_BACK_CALLBACKS.remove(activity);
         }
-        if (proxy == null) return;
-        try {
-            Class<?> cbClass = Class.forName("android.window.OnBackInvokedCallback");
-            Method getDispatcher = Activity.class.getMethod("getOnBackInvokedDispatcher");
-            Object dispatcher = getDispatcher.invoke(activity);
-            if (dispatcher != null) {
-                Method unreg = dispatcher.getClass().getMethod("unregisterOnBackInvokedCallback", cbClass);
-                unreg.invoke(dispatcher, proxy);
-            }
-        } catch (Throwable ignored) {
-        }
+        AuroraBackGuard.unregisterPredictiveBack(activity, proxy);
     }
 }

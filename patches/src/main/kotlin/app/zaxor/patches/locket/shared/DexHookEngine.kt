@@ -59,8 +59,6 @@ internal const val LOCKET_RESULT_ACTIVITY_NAME =
     "app.zaxor.extension.locket.LocketResultActivity"
 internal const val LOCKET_QUICK_SNAP_TILE_SERVICE_NAME =
     "app.zaxor.extension.locket.LocketQuickSnapTileService"
-internal const val LOCKET_NOW_PLAYING_LISTENER_SERVICE_NAME =
-    "app.zaxor.extension.locket.LocketNowPlayingListenerService"
 internal const val LOCKET_SCHEDULE_RECEIVER_NAME =
     "app.zaxor.extension.locket.LocketScheduleReceiver"
 internal const val LOCKET_WIDGET_ACTION_RECEIVER_NAME =
@@ -230,7 +228,6 @@ internal object PatchFeatureId {
     const val STICKER_OVERLAY_EDITOR = "sticker_overlay_editor"
     const val BOOMERANG_SLIDESHOW = "boomerang_slideshow"
     const val VIDEO_BGM_VOICE_FX = "video_bgm_voice_fx"
-    const val LIVE_NOW_PLAYING_SYNC = "live_now_playing_sync"
     const val SCHEDULED_LOCKET_QUEUE = "scheduled_locket_queue"
     const val MOMENT_SEARCH_VAULT = "moment_search_vault"
     const val WIDGET_PRO_ENCRYPTED_BACKUP = "widget_pro_encrypted_backup"

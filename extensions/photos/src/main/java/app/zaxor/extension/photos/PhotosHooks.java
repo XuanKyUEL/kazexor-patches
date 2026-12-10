@@ -12,6 +12,7 @@
 package app.zaxor.extension.photos;
 
 import android.content.Intent;
+import android.content.pm.FeatureInfo;
 import android.content.pm.PackageManager;
 import android.net.Uri;
 import android.os.Build;
@@ -218,10 +219,6 @@ public final class PhotosHooks {
 
         // 4. Memories & Creations launch nags
         if (PhotosSettings.isFeatureActive(PhotosPatchFeature.HIDE_MEMORIES_NAGS)) {
-            if (PhotosSettings.isFeatureActive(PhotosPatchFeature.RESTORE_MADE_FOR_YOU)
-                    && (lowerId.contains("made_for_you") || lowerId.contains("creation"))) {
-                return false;
-            }
             if ("GTM".equals(catName) || "FREE_FEATURES".equals(catName)) {
                 recordHit("hide_memories_nag");
                 return true;
@@ -312,37 +309,7 @@ public final class PhotosHooks {
         return active;
     }
 
-    // ---- Auto-Download AI Models (MDD), Made for You, Upload Photos Only, Timeline Filter, Floating Bar, Story Fonts, Exynos, Phenotype ----
-
-    public static boolean shouldAutoSeedAiModels() {
-        if (!PhotosSettings.isFeatureActive(PhotosPatchFeature.AUTO_DOWNLOAD_AI_MODELS)) {
-            return false;
-        }
-        String mode = PhotosSettings.getAiModelsBypassMode();
-        boolean active = "auto_seed".equals(mode) || "bypass_mdd_wait".equals(mode);
-        if (active) recordHit("auto_download_ai_models");
-        return active;
-    }
-
-    public static boolean shouldBypassMddWait() {
-        if (!PhotosSettings.isFeatureActive(PhotosPatchFeature.AUTO_DOWNLOAD_AI_MODELS)) {
-            return false;
-        }
-        recordHit("mdd_wait_bypass");
-        return true;
-    }
-
-    public static boolean shouldRestoreMadeForYou() {
-        boolean active = PhotosSettings.isFeatureActive(PhotosPatchFeature.RESTORE_MADE_FOR_YOU);
-        if (active) recordHit("restore_made_for_you");
-        return active;
-    }
-
-    public static boolean shouldAllowLocalCreationDownload() {
-        boolean active = PhotosSettings.isFeatureActive(PhotosPatchFeature.RESTORE_MADE_FOR_YOU);
-        if (active) recordHit("creation_local_download");
-        return active;
-    }
+    // ---- Upload Photos Only & Timeline Folder Filter ----
 
     public static boolean shouldUploadPhotosOnly() {
         boolean active = PhotosSettings.isFeatureActive(PhotosPatchFeature.UPLOAD_PHOTOS_ONLY);
@@ -375,45 +342,54 @@ public final class PhotosHooks {
         return PhotosTimelineFilter.rewriteTimelineSql(sql);
     }
 
-    public static int getFloatingTabBarStyleCode() {
-        if (!PhotosSettings.isFeatureActive(PhotosPatchFeature.FLOATING_TAB_BAR)) {
-            return 0;
-        }
-        String style = PhotosSettings.getFloatingTabBarStyle();
-        recordHit("floating_tab_bar_" + style);
-        if ("compact".equals(style)) return 1;
-        if ("minimal".equals(style)) return 2;
-        return 0;
+    // ---- Clean-Room Pixel Device Profile & Capability Matrix ----
+
+    public static String resolveDeviceManufacturer(String original) {
+        return PhotosDeviceProfileEngine.resolveBuildIdentity(PhotosDeviceProfileEngine.SLOT_MANUFACTURER, original);
     }
 
-    public static boolean shouldEnableStoryFontsAndCarousel() {
-        boolean active = PhotosSettings.isFeatureActive(PhotosPatchFeature.STORY_FONTS_MEMORY_CAROUSEL);
-        if (active) recordHit("story_fonts_memory_carousel");
-        return active;
+    public static String resolveDeviceBrand(String original) {
+        return PhotosDeviceProfileEngine.resolveBuildIdentity(PhotosDeviceProfileEngine.SLOT_BRAND, original);
     }
 
-    public static boolean shouldApplyExynosVideoCompat() {
-        boolean active = PhotosSettings.isFeatureActive(PhotosPatchFeature.EXYNOS_VIDEO_COMPAT);
-        if (active) recordHit("exynos_video_compat");
-        return active;
+    public static String resolveDeviceModel(String original) {
+        return PhotosDeviceProfileEngine.resolveBuildIdentity(PhotosDeviceProfileEngine.SLOT_MODEL, original);
     }
 
-    public static boolean isExynosEncoderName(String codecName) {
-        if (codecName == null) return false;
-        String lower = codecName.toLowerCase(Locale.ROOT);
-        return lower.startsWith("omx.exynos.") || lower.startsWith("c2.exynos.");
+    public static String resolveDeviceCodename(String original) {
+        return PhotosDeviceProfileEngine.resolveBuildIdentity(PhotosDeviceProfileEngine.SLOT_DEVICE, original);
     }
 
-    public static boolean filterPhenotypeBool(String flagName, boolean original) {
-        return PhotosPhenotypeManager.resolveBooleanFlag(flagName, original);
+    public static String resolveDeviceProduct(String original) {
+        return PhotosDeviceProfileEngine.resolveBuildIdentity(PhotosDeviceProfileEngine.SLOT_PRODUCT, original);
     }
 
-    public static long filterPhenotypeLong(String flagName, long original) {
-        return PhotosPhenotypeManager.resolveLongFlag(flagName, original);
+    public static String resolveDeviceFingerprint(String original) {
+        return PhotosDeviceProfileEngine.resolveBuildIdentity(PhotosDeviceProfileEngine.SLOT_FINGERPRINT, original);
     }
 
-    public static String filterPhenotypeString(String flagName, String original) {
-        return PhotosPhenotypeManager.resolveStringFlag(flagName, original);
+    public static String resolveDeviceBuildId(String original) {
+        return PhotosDeviceProfileEngine.resolveBuildIdentity(PhotosDeviceProfileEngine.SLOT_ID, original);
+    }
+
+    public static String resolveDeviceBuildTags(String original) {
+        return PhotosDeviceProfileEngine.resolveBuildIdentity(PhotosDeviceProfileEngine.SLOT_TAGS, original);
+    }
+
+    public static String resolveDeviceBuildType(String original) {
+        return PhotosDeviceProfileEngine.resolveBuildIdentity(PhotosDeviceProfileEngine.SLOT_TYPE, original);
+    }
+
+    public static boolean evaluateSystemFeature(PackageManager pm, String featureName) {
+        return PhotosDeviceProfileEngine.evaluateSystemFeature(pm, featureName);
+    }
+
+    public static boolean evaluateSystemFeature(PackageManager pm, String featureName, int version) {
+        return PhotosDeviceProfileEngine.evaluateSystemFeature(pm, featureName, version);
+    }
+
+    public static FeatureInfo[] filterAvailableSystemFeatures(PackageManager pm) {
+        return PhotosDeviceProfileEngine.filterAvailableSystemFeatures(pm);
     }
 
     public static boolean shouldFixSelectedAccount() {

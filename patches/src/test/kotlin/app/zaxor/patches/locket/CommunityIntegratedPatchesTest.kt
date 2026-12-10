@@ -34,7 +34,10 @@ import app.zaxor.patches.locket.share.bulkSaveMomentsPatch
 import app.zaxor.patches.locket.ui.defaultStartTabPatch
 import app.zaxor.patches.locket.ui.highRefreshRatePatch
 import app.zaxor.patches.locket.widget.cleanMinimalWidgetPatch
+import app.zaxor.patches.locket.shared.HbcTestFixtures
+import app.zaxor.patches.locket.shared.SyntheticFunction
 import app.zaxor.patches.locket.shared.hermes.CommunityEnhancementsRewriter
+import app.zaxor.patches.locket.shared.hermes.HbcDecoder
 import app.zaxor.patches.locket.shared.hermes.HbcDocument
 import app.zaxor.patches.locket.shared.hermes.HbcOpcodes
 import app.zaxor.patches.locket.shared.hermes.HermesMutation
@@ -139,6 +142,174 @@ class CommunityIntegratedPatchesTest {
             ]
         """.trimIndent()
         assertEquals("""[{"section":"General","text":"Fit check"}]""", CommunityEnhancementsRewriter.minifyJson(raw))
+    }
+
+    @Test
+    fun `ShowUsernamesInFriendLists structurally rewrites CFG diamond across arbitrary registers`() {
+        val strings = listOf("AddFriendFromContact", "username")
+        // Non-1.247.3 register layout (r2, r3, r4, r5, r6, r7) and custom skip offset (+0x34):
+        // +0  StrictNeq r2, r3, r1
+        // +4  Mov       r4, r2
+        // +7  JmpFalse  +7 (-> +14), r2
+        // +10 LessEq    r4, r3, r5
+        // +14 JmpFalse  +9 (-> +23), r4
+        // +17 Not       r6, r7
+        // +20 Not       r4, r6
+        // +23 JmpFalse  +0x34, r4
+        // +26 Ret       r4
+        val code = byteArrayOf(
+            HbcOpcodes.OP_STRICT_NEQ, 2, 3, 1,
+            HbcOpcodes.OP_MOV, 4, 2,
+            HbcOpcodes.OP_JMP_FALSE, 7, 2,
+            HbcOpcodes.OP_LESS_EQ, 4, 3, 5,
+            HbcOpcodes.OP_JMP_FALSE, 9, 4,
+            HbcOpcodes.OP_NOT, 6, 7,
+            HbcOpcodes.OP_NOT, 4, 6,
+            HbcOpcodes.OP_JMP_FALSE, 0x34, 4,
+            HbcOpcodes.OP_RET, 4,
+        )
+        val bundle = HbcTestFixtures.buildBundle(
+            strings = strings,
+            functions = listOf(SyntheticFunction(nameId = 0, code = code, frameSize = 12)),
+        )
+
+        val result = HermesPatcher.patch(bundle, HermesMutation.ShowUsernamesInFriendLists)
+        assertEquals(1, result.appliedSites.size)
+        assertEquals(0, result.appliedSites.single().functionIndex)
+
+        val reparsed = HbcDocument.parse(result.bytes)
+        val patchedMeta = reparsed.readFunctionMeta(0)
+        val patchedCode = reparsed.copySlice(patchedMeta.codeOffset, patchedMeta.codeSize)
+        assertEquals(HbcOpcodes.OP_JMP, patchedCode[7])
+        assertEquals(10.toByte(), patchedCode[8])
+        assertEquals(HbcOpcodes.OP_UNREACHABLE, patchedCode[9])
+        HbcTestFixtures.assertValidSha1Footer(result.bytes)
+    }
+
+    @Test
+    fun `InjectExtraCaptionPresets structurally rewrites overlayItems and chains with Vietnamese pack in both orders`() {
+        val paddedStockJson = """
+            [
+              {
+                "section": "Standard",
+                "items": [
+                  {
+                    "overlay_id": "caption:standard",
+                    "source": "remote",
+                    "caption": {
+                      "text": "Stock \u2728"
+                    }
+                  }
+                ]
+              }
+            ]
+        """.trimIndent() + " ".repeat(2200)
+        val strings = listOf(
+            "overlayItems",
+            paddedStockJson,
+            "overlay_items",
+            "Invalid JSON in overlay_items",
+            "__turboModuleProxy",
+            "nativeModuleProxy",
+            "RNFBConfigModule",
+            "getConstants",
+        )
+        fun sid(s: String) = strings.indexOf(s)
+        // Deliberately tiny 12-byte stock getter with zero relation to Locket 1.247.3 hex bytes.
+        val getterCode = byteArrayOf(
+            HbcOpcodes.OP_LOAD_CONST_STRING, 0, sid(paddedStockJson).toByte(), 0,
+            HbcOpcodes.OP_MOV, 1, 0,
+            HbcOpcodes.OP_MOV, 0, 1,
+            HbcOpcodes.OP_RET, 0,
+        )
+        val bundle = HbcTestFixtures.buildBundle(
+            strings = strings,
+            functions = listOf(SyntheticFunction(nameId = sid("overlayItems"), code = getterCode, frameSize = 4)),
+        )
+
+        val forward = HermesPatcher.patchTagged(
+            bundle,
+            listOf(
+                TaggedMutation("Extra caption presets", HermesMutation.InjectExtraCaptionPresets),
+                TaggedMutation("Vietnamese viral caption pack", HermesMutation.InjectVietnameseCaptionPresets()),
+            ),
+        )
+        val reparsedForward = HbcDocument.parse(forward.bytes)
+        val (_, updatedJson) = reparsedForward.findUniqueStringContaining("caption:fit_check", "extra presets")
+        assertTrue(updatedJson.contains("caption:late_night"))
+        assertTrue(updatedJson.contains("caption:standard"))
+        assertEquals(2, forward.appliedSites.size)
+        HbcTestFixtures.assertValidSha1Footer(forward.bytes)
+
+        val reversed = HermesPatcher.patchTagged(
+            bundle,
+            listOf(
+                TaggedMutation("Vietnamese viral caption pack", HermesMutation.InjectVietnameseCaptionPresets()),
+                TaggedMutation("Extra caption presets", HermesMutation.InjectExtraCaptionPresets),
+            ),
+        )
+        val reparsedReversed = HbcDocument.parse(reversed.bytes)
+        val (_, updatedJsonRev) = reparsedReversed.findUniqueStringContaining("caption:coffee_run", "extra presets rev")
+        assertTrue(updatedJsonRev.contains("caption:sunset"))
+        assertEquals(2, reversed.appliedSites.size)
+        HbcTestFixtures.assertValidSha1Footer(reversed.bytes)
+    }
+
+    @Test
+    fun `KeepReactionAnimations dynamically decodes arbitrary registers, cache slots, and string IDs`() {
+        val strings = listOf(
+            "play",
+            "Easing",
+            "out",
+            "quad",
+            "easing",
+            "reduceMotion",
+        )
+        fun sid(s: String) = strings.indexOf(s)
+        fun u16(v: Int) = byteArrayOf((v and 0xFF).toByte(), ((v ushr 8) and 0xFF).toByte())
+
+        // Non-1.247.3 registers (cfg=r1, mod=r2, env=r3, slot=2, easingObj=r4, fn=r5, val=r6) & cache slots (3, 4, 5).
+        val code = byteArrayOf(
+            HbcOpcodes.OP_LOAD_FROM_ENVIRONMENT, 2, 3, 2,
+            HbcOpcodes.OP_GET_BY_ID, 4, 2, 3, *u16(sid("Easing")),
+            HbcOpcodes.OP_GET_BY_ID, 5, 4, 4, *u16(sid("out")),
+            HbcOpcodes.OP_GET_BY_ID, 6, 2, 3, *u16(sid("Easing")),
+            HbcOpcodes.OP_GET_BY_ID, 6, 6, 5, *u16(sid("quad")),
+            HbcOpcodes.OP_CALL2, 6, 5, 4, 6,
+            HbcOpcodes.OP_PUT_NEW_OWN_BY_ID, 1, 6, *u16(sid("easing")),
+            HbcOpcodes.OP_RET, 1,
+        )
+        val bundle = HbcTestFixtures.buildBundle(
+            strings = strings,
+            functions = listOf(SyntheticFunction(nameId = sid("play"), code = code, frameSize = 16, readCacheCount = 6)),
+        )
+
+        val result = HermesPatcher.patch(bundle, HermesMutation.KeepReactionAnimations)
+        assertEquals(1, result.appliedSites.size)
+        val site = result.appliedSites.single()
+        assertEquals(0, site.functionIndex)
+        assertEquals(6, site.register)
+
+        val reparsed = HbcDocument.parse(result.bytes)
+        val patchedMeta = reparsed.readFunctionMeta(0)
+        val patchedCode = reparsed.copySlice(patchedMeta.codeOffset, patchedMeta.codeSize)
+        assertEquals(code.size, patchedCode.size, "In-place reaction animation patch must preserve exact function size.")
+        // Jump from PC 0 lands cleanly on LoadFromEnvironment r2, r3, 2 followed by Easing, quad, easing, reduceMotion!
+        val entryJmp = HbcDecoder.decodeJump(patchedCode, 0)
+        val bodyStart = entryJmp?.targetRelPc ?: 0
+        val envLoad = HbcDecoder.decodeLoadFromEnvironment(patchedCode, bodyStart)
+        assertEquals(2, envLoad?.dstReg)
+        assertEquals(3, envLoad?.envReg)
+        assertEquals(2, envLoad?.slot)
+        assertTrue(
+            HbcDecoder.containsAllStringRefs(
+                patchedCode,
+                listOf(sid("Easing"), sid("quad"), sid("easing"), sid("reduceMotion")),
+                startOff = bodyStart,
+            ),
+            "Patched body must reference Easing, quad, easing, and reduceMotion.",
+        )
+        HbcTestFixtures.assertValidSha1Footer(result.bytes)
     }
 
     @Test

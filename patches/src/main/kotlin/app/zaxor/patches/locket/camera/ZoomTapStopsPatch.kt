@@ -11,17 +11,15 @@
 
 package app.zaxor.patches.locket.camera
 
-import app.morphe.patcher.Fingerprint
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
-import app.morphe.patcher.opcode
 import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.patch.stringOption
 import app.zaxor.patches.locket.network.spoofFirebaseCertPatch
-import com.android.tools.smali.dexlib2.Opcode
 import app.zaxor.patches.locket.settings.locketSettingsMenuPatch
 import app.zaxor.patches.locket.shared.Constants.CATEGORY_CAMERA_MEDIA
 import app.zaxor.patches.locket.shared.Constants.COMPATIBILITY_LOCKET
+import app.zaxor.patches.locket.shared.LocketSharedDexAnchors
 import app.zaxor.patches.locket.shared.PatchFeatureId
 import app.zaxor.patches.locket.shared.PatchOptionId
 import app.zaxor.patches.locket.shared.applyPatchDefaultInMainApplication
@@ -32,13 +30,6 @@ import app.zaxor.patches.locket.shared.queueBundleMutations
 
 private const val LOCKET_CAMERA_HARDWARE_PRO_CLASS =
     "Lapp/zaxor/extension/locket/LocketCameraHardwarePro;"
-
-private val cameraControllerSetZoomFingerprint = Fingerprint(
-    name = "setZoom",
-    parameters = listOf("D"),
-    returnType = "Lcom/margelo/nitro/core/Promise;",
-    filters = listOf(opcode(Opcode.NEW_INSTANCE)),
-)
 
 /**
  * Attachment: `getNextZoomValue(neutralZoom, currentZoom, minZoom)` in HBC v96 and
@@ -88,8 +79,8 @@ val zoomTapStopsPatch = patch(
         // delegates to LocketCameraHardwarePro.clampNativeZoomRequest(Object, double) which
         // guards NaN/Infinity, handles float-narrowing endpoint precision, and avoids clamping to
         // (1.0, 1.0) when CameraX ZoomState LiveData is not yet populated (Issue #32).
-        val setZoomMethod = cameraControllerSetZoomFingerprint.method
-        val controllerClass = mutableClassDefBy(cameraControllerSetZoomFingerprint.classDef.type)
+        val setZoomMethod = LocketSharedDexAnchors.nitroCameraControllerSetZoomFingerprint.method
+        val controllerClass = mutableClassDefBy(LocketSharedDexAnchors.nitroCameraControllerSetZoomFingerprint.classDef.type)
         setZoomMethod.addInstructions(
             0,
             """

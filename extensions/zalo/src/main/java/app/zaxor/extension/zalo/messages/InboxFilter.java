@@ -54,6 +54,7 @@ import app.zaxor.extension.zalo.buglog.ZaxorLog;
 import app.zaxor.extension.zalo.navigation.ChatScreenGlass;
 import app.zaxor.extension.zalo.settings.ZaxorPrefs;
 import app.zaxor.extension.zalo.shared.ZaloEnv;
+import app.zaxor.extension.zalo.shared.ZaloReflectCache;
 import app.zaxor.extension.zalo.ui.ZaloUi;
 
 /**
@@ -154,14 +155,6 @@ public final class InboxFilter {
     private static volatile boolean defaultApplied;
     private static volatile CountSnapshot lastCounts = CountSnapshot.empty();
 
-    private static volatile Class<?> g74Class;
-    private static volatile Field g74ConvField;
-    private static volatile Method g74UnreadMethod;
-    private static volatile Field g74UnreadField;
-    private static volatile Field g74PinnedField;
-    private static volatile Method g74PinnedMethod;
-    private static volatile Field convUidField;
-    private static volatile Method convStrangerMethod;
     private static volatile Field convTimestampField;
     private static volatile Method pinStoreLookupMethod;
     private static volatile Object cachedPinStore;
@@ -1158,50 +1151,32 @@ public final class InboxFilter {
         return null;
     }
 
-    private static boolean isConversationRow(Object item) throws ClassNotFoundException {
-        Class<?> cls = g74Class;
-        if (cls == null) {
-            cls = Class.forName("g74", false, item.getClass().getClassLoader());
-            g74Class = cls;
-        }
-        return cls.isInstance(item);
+    private static boolean isConversationRow(Object item) {
+        Class<?> cls = ZaloReflectCache.findClass(item.getClass().getClassLoader(), "g74");
+        return cls != null && cls.isInstance(item);
     }
 
     private static Object conversationOf(Object item) throws ReflectiveOperationException {
-        Field field = g74ConvField;
-        if (field == null) {
-            field = item.getClass().getField("f");
-            g74ConvField = field;
-        }
+        Field field = ZaloReflectCache.findPublicField(item.getClass(), "f");
+        if (field == null) throw new NoSuchFieldException("f");
         return field.get(item);
     }
 
     private static String conversationUid(Object conv) throws ReflectiveOperationException {
-        Field field = convUidField;
-        if (field == null) {
-            field = conv.getClass().getField("b");
-            convUidField = field;
-        }
+        Field field = ZaloReflectCache.findPublicField(conv.getClass(), "b");
+        if (field == null) throw new NoSuchFieldException("b");
         Object value = field.get(conv);
         return value instanceof String ? (String) value : null;
     }
 
     private static boolean isUnread(Object item) {
         try {
-            Method m = g74UnreadMethod;
-            if (m == null) {
-                m = item.getClass().getMethod("h");
-                g74UnreadMethod = m;
-            }
-            if (Boolean.TRUE.equals(m.invoke(item))) return true;
+            Method m = ZaloReflectCache.findPublicMethod(item.getClass(), "h");
+            if (m != null && Boolean.TRUE.equals(m.invoke(item))) return true;
         } catch (ReflectiveOperationException | RuntimeException ignored) { }
         try {
-            Field f = g74UnreadField;
-            if (f == null) {
-                f = item.getClass().getField("h");
-                g74UnreadField = f;
-            }
-            return f.getBoolean(item);
+            Field f = ZaloReflectCache.findPublicField(item.getClass(), "h");
+            return f != null && f.getBoolean(item);
         } catch (ReflectiveOperationException | RuntimeException ignored) {
             return false;
         }
@@ -1209,12 +1184,8 @@ public final class InboxFilter {
 
     private static boolean isStranger(Object conv) {
         try {
-            Method m = convStrangerMethod;
-            if (m == null) {
-                m = conv.getClass().getMethod("u0");
-                convStrangerMethod = m;
-            }
-            return Boolean.TRUE.equals(m.invoke(conv));
+            Method m = ZaloReflectCache.findPublicMethod(conv.getClass(), "u0");
+            return m != null && Boolean.TRUE.equals(m.invoke(conv));
         } catch (ReflectiveOperationException | RuntimeException ignored) {
             return false;
         }
@@ -1225,11 +1196,13 @@ public final class InboxFilter {
         Object cur = cachedPinStore;
         if (cur != null) return cur;
         try {
-            Class<?> storeCls = Class.forName("vfj", false, loader);
-            Object companion = storeCls.getField("Companion").get(null);
-            Object store = companion.getClass().getMethod("a").invoke(companion);
+            Class<?> storeCls = ZaloReflectCache.findClass(loader, "vfj");
+            Field compField = ZaloReflectCache.findPublicField(storeCls, "Companion");
+            Object companion = compField == null ? null : compField.get(null);
+            Method getStore = companion == null ? null : ZaloReflectCache.findPublicMethod(companion.getClass(), "a");
+            Object store = getStore == null ? null : getStore.invoke(companion);
             if (store != null) {
-                pinStoreLookupMethod = store.getClass().getMethod("c", String.class);
+                pinStoreLookupMethod = ZaloReflectCache.findPublicMethod(store.getClass(), "c", String.class);
                 cachedPinStore = store;
             }
             return store;
@@ -1242,20 +1215,12 @@ public final class InboxFilter {
     private static boolean isRowPinned(Object item, String uid, Object pinStore) {
         if (item == null) return false;
         try {
-            Field f = g74PinnedField;
-            if (f == null) {
-                f = item.getClass().getField("e");
-                g74PinnedField = f;
-            }
-            if (f.getType() == boolean.class && f.getBoolean(item)) return true;
+            Field f = ZaloReflectCache.findPublicField(item.getClass(), "e");
+            if (f != null && f.getType() == boolean.class && f.getBoolean(item)) return true;
         } catch (ReflectiveOperationException | RuntimeException ignored) { }
         try {
-            Method m = g74PinnedMethod;
-            if (m == null) {
-                m = item.getClass().getMethod("r");
-                g74PinnedMethod = m;
-            }
-            if (Boolean.TRUE.equals(m.invoke(item))) return true;
+            Method m = ZaloReflectCache.findPublicMethod(item.getClass(), "r");
+            if (m != null && Boolean.TRUE.equals(m.invoke(item))) return true;
         } catch (ReflectiveOperationException | RuntimeException ignored) { }
         if (pinStore != null && pinStoreLookupMethod != null && uid != null && !uid.isEmpty()) {
             try {
@@ -1273,16 +1238,14 @@ public final class InboxFilter {
                 return f.getLong(conv);
             }
             for (String candidate : new String[] { "lastMessageTime", "timestamp", "time", "g", "j", "k" }) {
-                try {
-                    Field field = conv.getClass().getField(candidate);
-                    if (field.getType() == long.class) {
-                        long v = field.getLong(conv);
-                        if (v > 1_000_000_000_000L) {
-                            convTimestampField = field;
-                            return v;
-                        }
+                Field field = ZaloReflectCache.findPublicField(conv.getClass(), candidate);
+                if (field != null && field.getType() == long.class) {
+                    long v = field.getLong(conv);
+                    if (v > 1_000_000_000_000L) {
+                        convTimestampField = field;
+                        return v;
                     }
-                } catch (NoSuchFieldException ignored) { }
+                }
             }
         } catch (ReflectiveOperationException | RuntimeException ignored) { }
         return 0L;

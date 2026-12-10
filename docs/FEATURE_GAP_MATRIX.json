@@ -1,16 +1,16 @@
 {
   "schema_version": "1.0.0",
   "wave": "Wave W (Global Omni + Gmail X0R + 222 Distinct Languages)",
-  "generated_at": "2026-12-10T13:07:51Z",
+  "generated_at": "2026-12-10T14:26:38Z",
   "repositories_probed": 332,
   "active_external_providers": 16,
   "portfolio_apps_count": 4,
-  "total_live_kazexor_patches": 408,
+  "total_live_kazexor_patches": 378,
   "total_unique_external_candidates": 244,
   "global_status_counts": {
-    "ALREADY_IMPLEMENTED": 218,
+    "ALREADY_IMPLEMENTED": 221,
     "DUPLICATE": 3,
-    "EXCLUDED": 20,
+    "EXCLUDED": 17,
     "VERIFIED": 2,
     "INCOMPATIBLE": 1
   },
@@ -233,7 +233,7 @@
     "com.google.android.apps.photos": {
       "app_name": "Google Photos",
       "package_name": "com.google.android.apps.photos",
-      "our_patch_count": 59,
+      "our_patch_count": 34,
       "external_providers_count": 13,
       "external_providers": [
         {
@@ -369,9 +369,9 @@
       ],
       "unique_external_candidates": 22,
       "status_counts": {
-        "ALREADY_IMPLEMENTED": 17,
+        "ALREADY_IMPLEMENTED": 20,
         "DUPLICATE": 1,
-        "EXCLUDED": 4
+        "EXCLUDED": 1
       },
       "candidates": [
         {
@@ -734,7 +734,7 @@
         },
         {
           "external_patch_name": "Pixel Spoof for Unlimited Backup - Google Photos (Experimental)",
-          "status": "EXCLUDED",
+          "status": "ALREADY_IMPLEMENTED",
           "primary_provider": "SatanMerde/D-moniakPatches",
           "primary_provider_url": "https://github.com/SatanMerde/D-moniakPatches",
           "primary_commit_sha": "cbb9fb6a4727",
@@ -743,8 +743,10 @@
             "SatanMerde/D-moniakPatches"
           ],
           "target_versions": [],
-          "kazexor_patch_names": [],
-          "rationale": "Policy-excluded: Pixel XL unlimited Google Photos cloud storage spoofing"
+          "kazexor_patch_names": [
+            "Spoof Pixel device profile"
+          ],
+          "rationale": "Replaced by clean-room KazeXor PhotosDeviceProfileEngine (generation-isolated Build + PackageManager capability matrix) per owner directive for #66"
         },
         {
           "external_patch_name": "Remove telemetry",
@@ -766,7 +768,7 @@
         },
         {
           "external_patch_name": "Spoof features",
-          "status": "EXCLUDED",
+          "status": "ALREADY_IMPLEMENTED",
           "primary_provider": "RookieEnough/De-Vanced",
           "primary_provider_url": "https://github.com/RookieEnough/De-Vanced",
           "primary_commit_sha": "2ed98b3ee432",
@@ -787,12 +789,14 @@
             "7.97.0.997578476",
             "7.98.0.1001971222"
           ],
-          "kazexor_patch_names": [],
-          "rationale": "Policy-excluded: Pixel device/feature flag spoofing violates zero Pixel/storage spoofing policy"
+          "kazexor_patch_names": [
+            "Spoof Pixel device profile"
+          ],
+          "rationale": "Replaced by clean-room KazeXor PhotosDeviceProfileEngine (generation-isolated Build + PackageManager capability matrix) per owner directive for #66"
         },
         {
           "external_patch_name": "Unlimited backup (Pixel XL)",
-          "status": "EXCLUDED",
+          "status": "ALREADY_IMPLEMENTED",
           "primary_provider": "lokesh-sparrow/loki-patches",
           "primary_provider_url": "https://github.com/lokesh-sparrow/loki-patches",
           "primary_commit_sha": "1499deadeebb",
@@ -804,8 +808,10 @@
             "8.2.1.1030128190",
             "8.2.1.1030356022"
           ],
-          "kazexor_patch_names": [],
-          "rationale": "Policy-excluded: Pixel XL unlimited Google Photos cloud storage spoofing"
+          "kazexor_patch_names": [
+            "Spoof Pixel device profile"
+          ],
+          "rationale": "Replaced by clean-room KazeXor PhotosDeviceProfileEngine (generation-isolated Build + PackageManager capability matrix) per owner directive for #66"
         },
         {
           "external_patch_name": "Unlock Editing Tools - Google Photos (Experimental)",
@@ -822,17 +828,17 @@
           "rationale": "Policy-excluded: Pixel/Google One paid server-gated editing tool spoofing"
         }
       ],
-      "live_patch_count": 55,
+      "live_patch_count": 34,
       "status_breakdown": {
-        "ALREADY_IMPLEMENTED": 17,
+        "ALREADY_IMPLEMENTED": 20,
         "DUPLICATE": 1,
-        "EXCLUDED": 4
+        "EXCLUDED": 1
       }
     },
     "com.locket.Locket": {
       "app_name": "Locket Widget",
       "package_name": "com.locket.Locket",
-      "our_patch_count": 133,
+      "our_patch_count": 132,
       "external_providers_count": 2,
       "external_providers": [
         {
@@ -858,9 +864,9 @@
       ],
       "unique_external_candidates": 105,
       "status_counts": {
-        "ALREADY_IMPLEMENTED": 103,
-        "VERIFIED": 1,
-        "INCOMPATIBLE": 1
+        "ALREADY_IMPLEMENTED": 91,
+        "EXCLUDED": 12,
+        "VERIFIED": 2
       },
       "candidates": [
         {
@@ -2094,7 +2100,6 @@
             "1.247.3"
           ],
           "kazexor_patch_names": [
-            "Live Now-Playing Auto-Sync (YT Music / Spotify)",
             "Now Playing Music spoofer"
           ],
           "rationale": "Equivalent Now Playing music caption already implemented"
@@ -2832,7 +2837,7 @@
     "com.netflix.mediaclient": {
       "app_name": "Netflix",
       "package_name": "com.netflix.mediaclient",
-      "our_patch_count": 74,
+      "our_patch_count": 71,
       "external_providers_count": 1,
       "external_providers": [
         {
@@ -3100,7 +3105,7 @@
     "com.zing.zalo": {
       "app_name": "Zalo",
       "package_name": "com.zing.zalo",
-      "our_patch_count": 142,
+      "our_patch_count": 141,
       "external_providers_count": 6,
       "external_providers": [
         {
@@ -3166,8 +3171,9 @@
       ],
       "unique_external_candidates": 105,
       "status_counts": {
-        "ALREADY_IMPLEMENTED": 102,
+        "ALREADY_IMPLEMENTED": 98,
         "DUPLICATE": 2,
+        "EXCLUDED": 4,
         "INCOMPATIBLE": 1
       },
       "candidates": [

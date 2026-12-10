@@ -7,7 +7,7 @@
  * and visibly credit https://github.com/k4z3x0r/kazexor-patches.
  */
 // patches/src/main/kotlin/app/zaxor/patches/locket/camera/FasterCameraShutterPatch.kt
-// Kotlin / Morphe Patcher (JVM 11, Android API 26) / Locket Widget Faster camera shutter patch
+// Kotlin / Morphe Patcher 2.7 (JVM 11, Android API 26) / Clean-room KazeXor LocketPolicyKernel fast shutter
 
 package app.zaxor.patches.locket.camera
 
@@ -16,11 +16,10 @@ import app.zaxor.patches.locket.network.spoofFirebaseCertPatch
 import app.zaxor.patches.locket.settings.locketSettingsMenuPatch
 import app.zaxor.patches.locket.shared.Constants.CATEGORY_CAMERA_MEDIA
 import app.zaxor.patches.locket.shared.Constants.COMPATIBILITY_LOCKET
+import app.zaxor.patches.locket.shared.LocketPolicyKernel.bindHermesPolicy
 import app.zaxor.patches.locket.shared.PatchFeatureId
 import app.zaxor.patches.locket.shared.hermes.HbcOpcodes
 import app.zaxor.patches.locket.shared.hermes.HermesMutation
-import app.zaxor.patches.locket.shared.markFeatureAppliedInMainApplication
-import app.zaxor.patches.locket.shared.queueBundleMutations
 
 @Suppress("unused")
 val fasterCameraShutterPatch = patch(
@@ -34,10 +33,9 @@ val fasterCameraShutterPatch = patch(
     dependsOn(spoofFirebaseCertPatch, locketSettingsMenuPatch)
 
     execute {
-        markFeatureAppliedInMainApplication(PatchFeatureId.FAST_CAMERA)
-
-        queueBundleMutations(
-            "Faster camera shutter",
+        bindHermesPolicy(
+            featureId = PatchFeatureId.FAST_CAMERA,
+            label = "Faster camera shutter",
             HermesMutation.GuardWithRNFBConfig(
                 functionName = "isApiLevelInRange",
                 configKey = "take_photo_api_levels",

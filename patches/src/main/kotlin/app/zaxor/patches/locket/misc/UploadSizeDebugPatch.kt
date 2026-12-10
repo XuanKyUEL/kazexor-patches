@@ -11,7 +11,6 @@
 
 package app.zaxor.patches.locket.misc
 
-import app.morphe.patcher.Fingerprint
 import app.morphe.patcher.extensions.InstructionExtensions.addInstruction
 import app.morphe.patcher.patch.patch
 import app.zaxor.patches.locket.network.spoofFirebaseCertPatch
@@ -19,24 +18,9 @@ import app.zaxor.patches.locket.settings.locketSettingsMenuPatch
 import app.zaxor.patches.locket.shared.Constants.CATEGORY_SYSTEM_TOOLS
 import app.zaxor.patches.locket.shared.Constants.COMPATIBILITY_LOCKET
 import app.zaxor.patches.locket.shared.LOCKET_UPLOAD_DEBUG_CLASS
+import app.zaxor.patches.locket.shared.LocketSharedDexAnchors
 import app.zaxor.patches.locket.shared.PatchFeatureId
 import app.zaxor.patches.locket.shared.markFeatureAppliedInMainApplication
-import com.android.tools.smali.dexlib2.AccessFlags
-
-private val storagePutFileFingerprint = Fingerprint(
-    definingClass = "Lio/invertase/firebase/storage/ReactNativeFirebaseStorageModule;",
-    name = "putFile",
-    parameters = listOf(
-        "Ljava/lang/String;",
-        "Ljava/lang/String;",
-        "Ljava/lang/String;",
-        "Lcom/facebook/react/bridge/ReadableMap;",
-        "I",
-        "Lcom/facebook/react/bridge/Promise;",
-    ),
-    returnType = "V",
-    accessFlags = listOf(AccessFlags.PUBLIC),
-)
 
 /**
  * Hooks `ReactNativeFirebaseStorageModule.putFile(...)` to show a toast and logcat entry reporting
@@ -56,7 +40,7 @@ val uploadSizeDebugPatch = patch(
     execute {
         markFeatureAppliedInMainApplication(PatchFeatureId.UPLOAD_SIZE_DEBUG)
 
-        storagePutFileFingerprint.method.addInstruction(
+        LocketSharedDexAnchors.firebaseStoragePutFileFingerprint.method.addInstruction(
             0,
             "invoke-static/range { p1 .. p3 }, $LOCKET_UPLOAD_DEBUG_CLASS->onPutFile(" +
                 "Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V",

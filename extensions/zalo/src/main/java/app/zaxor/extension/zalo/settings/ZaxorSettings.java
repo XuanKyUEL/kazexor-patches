@@ -461,10 +461,6 @@ public final class ZaxorSettings {
         ZaxorSettingsPage.attach2(root, anchor, ZaxorSettingsPage.FEATURE2_CONFIRM_UNFRIEND_LEAVE);
     }
 
-    public static void attachVoiceSpeedMemory(View root, View anchor) {
-        ZaxorSettingsPage.attach2(root, anchor, ZaxorSettingsPage.FEATURE2_VOICE_SPEED_MEMORY);
-    }
-
     public static void attachAutoSaveChatDrafts(View root, View anchor) {
         ZaxorSettingsPage.attach2(root, anchor, ZaxorSettingsPage.FEATURE2_AUTO_SAVE_CHAT_DRAFTS);
     }

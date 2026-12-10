@@ -42,22 +42,23 @@ public final class RecordingSender {
     /** Larger recordings (long video calls) are kept on the device only. */
     private static final long MAX_SEND_BYTES = 1024L * 1024 * 1024;
 
-    // Obfuscated Zalo 26.12.01 names, kept in one place (checked by CallRecordingPatch at patch time).
-    private static final String KCLASS_OF = "ugl";          // static kz4 a(Class)
-    private static final String KCLASS = "kz4";
-    private static final String DI_GET = "a";               // MainApplication.a(kz4) -> Object
-    private static final String SEND_FILE_USE_CASE = "mkn";
-    private static final String USE_CASE_FACTORY = "s";     // mkn.s : cm6
-    private static final String USE_CASE_QUEUE = "t";       // mkn.t : wln
-    private static final String FILE_INFO = "jca";          // (path, name, ext, size, copyTime, dateAdded, checksum)
-    private static final String FACTORY_PARAMS = "bm6";     // (uid, jca, int)
-    private static final String FACTORY_BUILD = "C";        // cm6.C(Object, Continuation) -> h04
-    private static final String MESSAGE = "h04";
-    private static final String MESSAGE_ID = "b";           // h04.b : MessageId
+    private static final String DI_GET = "a";               // MainApplication.a(kclass) -> Object
+    private static final String USE_CASE_FACTORY = "s";     // useCase.s : factory
+    private static final String USE_CASE_QUEUE = "t";       // useCase.t : queue
+    private static final String FACTORY_BUILD = "C";        // factory.C(Object, Continuation) -> message
+    private static final String MESSAGE_ID = "b";           // message.b : MessageId
     private static final String CLIENT_ID = "a";            // MessageId.a : String
-    private static final String QUEUE_PARAMS = "uln";       // (h04, uid) -> "chat_send"
-    private static final String QUEUE_SEND = "d";           // wln.d(Object, p33)
-    private static final String CALLBACK = "p33";
+    private static final String QUEUE_SEND = "d";           // queue.d(Object, callback)
+
+    // Baked at patch time from structural DEX resolution in CallRecordingPatch (26.12.01 defaults for JVM tests).
+    private static String bakedKClassOf() { return "ugl"; }
+    private static String bakedKClass() { return "kz4"; }
+    private static String bakedSendFileUseCase() { return "mkn"; }
+    private static String bakedFileInfo() { return "jca"; }
+    private static String bakedFactoryParams() { return "bm6"; }
+    private static String bakedMessageClass() { return "h04"; }
+    private static String bakedQueueParams() { return "uln"; }
+    private static String bakedCallbackClass() { return "p33"; }
 
     private static final class Pending {
         final File copy;
@@ -200,17 +201,17 @@ public final class RecordingSender {
             throws Exception {
         Object useCase = sendFileUseCase(context);
         Object factory = useCase.getClass().getField(USE_CASE_FACTORY).get(useCase);
-        Class<?> infoClass = Class.forName(FILE_INFO);
+        Class<?> infoClass = Class.forName(bakedFileInfo());
         Constructor<?> infoInit = infoClass.getConstructor(String.class, String.class, String.class,
             long.class, long.class, long.class, String.class);
         Object info = infoInit.newInstance(file.getAbsolutePath(), name, extension, file.length(), 0L,
             file.lastModified(), "");
-        Object params = Class.forName(FACTORY_PARAMS).getConstructor(String.class, infoClass, int.class)
+        Object params = Class.forName(bakedFactoryParams()).getConstructor(String.class, infoClass, int.class)
             .newInstance(uid, info, FILE_SOURCE_CHAT_ATTACH);
         Object message = factory.getClass()
             .getMethod(FACTORY_BUILD, Object.class, Class.forName("kotlin.coroutines.Continuation"))
             .invoke(factory, params, null);
-        if (message == null || !message.getClass().getName().equals(MESSAGE)) {
+        if (message == null || !message.getClass().getName().equals(bakedMessageClass())) {
             throw new IllegalStateException("unexpected message " + message);
         }
         return message;
@@ -220,16 +221,16 @@ public final class RecordingSender {
         Context context = ZaloEnv.appContext(Patch.CALL_RECORDING);
         Object useCase = sendFileUseCase(context);
         Object queue = useCase.getClass().getField(USE_CASE_QUEUE).get(useCase);
-        Class<?> messageClass = Class.forName(MESSAGE);
-        Object params = Class.forName(QUEUE_PARAMS).getConstructor(messageClass, String.class).newInstance(message, uid);
-        queue.getClass().getMethod(QUEUE_SEND, Object.class, Class.forName(CALLBACK)).invoke(queue, params, null);
+        Class<?> messageClass = Class.forName(bakedMessageClass());
+        Object params = Class.forName(bakedQueueParams()).getConstructor(messageClass, String.class).newInstance(message, uid);
+        queue.getClass().getMethod(QUEUE_SEND, Object.class, Class.forName(bakedCallbackClass())).invoke(queue, params, null);
     }
 
     private static Object sendFileUseCase(Context context) throws Exception {
         if (context == null) throw new IllegalStateException("no context");
-        Class<?> kclassType = Class.forName(KCLASS);
-        Object kclass = Class.forName(KCLASS_OF).getMethod("a", Class.class)
-            .invoke(null, Class.forName(SEND_FILE_USE_CASE));
+        Class<?> kclassType = Class.forName(bakedKClass());
+        Object kclass = Class.forName(bakedKClassOf()).getMethod("a", Class.class)
+            .invoke(null, Class.forName(bakedSendFileUseCase()));
         Object useCase = context.getClass().getMethod(DI_GET, kclassType).invoke(context, kclass);
         if (useCase == null) throw new IllegalStateException("send-file use case unavailable");
         return useCase;

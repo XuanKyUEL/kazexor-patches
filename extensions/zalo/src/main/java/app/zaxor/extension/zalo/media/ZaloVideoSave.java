@@ -42,8 +42,12 @@ public final class ZaloVideoSave {
     private static final int ITEM_TYPE = 9001;
     private static final String CONTENT = "com.zing.zalo.shortvideo.domain.entity.content.Content";
     private static final String VIDEO = "com.zing.zalo.shortvideo.domain.entity.content.Video";
-    private static final String ITEM = "yr7"; // obfuscated action-sheet row model, pinned (checked by the patch)
     private static final Handler MAIN = new Handler(Looper.getMainLooper());
+
+    /** Baked at patch time from VideoActionBottomSheet's click parameter descriptor. */
+    private static String bakedItemClassName() {
+        return "yr7";
+    }
 
     private static Integer downloadIconRes() {
         Context context = ZaloEnv.appContext(Patch.SAVE_MEDIA);
@@ -64,7 +68,7 @@ public final class ZaloVideoSave {
                 explainMissing(sheet);
                 return;
             }
-            Class<?> itemClass = Class.forName(ITEM, false, sheet.getClass().getClassLoader());
+            Class<?> itemClass = Class.forName(bakedItemClassName(), false, sheet.getClass().getClassLoader());
             for (Constructor<?> constructor : itemClass.getDeclaredConstructors()) {
                 Class<?>[] types = constructor.getParameterTypes();
                 if (types.length == 6 && types[0] == int.class && types[1] == String.class
@@ -83,7 +87,7 @@ public final class ZaloVideoSave {
     /** x2() hook: returns true when the click was ours (the original handler must be skipped). */
     public static boolean onItemClick(Object sheet, Object item) {
         try {
-            if (item == null || !ITEM.equals(item.getClass().getName())) return false;
+            if (item == null || !bakedItemClassName().equals(item.getClass().getName())) return false;
             Field type = item.getClass().getDeclaredField("a");
             type.setAccessible(true);
             if (type.getInt(item) != ITEM_TYPE) return false;

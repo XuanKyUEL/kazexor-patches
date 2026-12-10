@@ -48,8 +48,6 @@ private val photoOutputGetQualityFingerprint = Fingerprint(
  * from `"balanced"` to `"speed"` (`CAPTURE_MODE_ZERO_SHUTTER_LAG`); left disabled by default because
  * Android 15–17 multi-lens Camera2 HALs (e.g. OnePlus/ColorOS) can freeze or black out zoomed Photo
  * preview when ZSL attaches a private reprocessing stream to Photo mode (Issue #32).
- *
- * Inspired by toidicakhia/morphe-app-patches (GPL-3.0), upgraded for single-pass HBC v96 + live Settings.
  */
 @Suppress("unused")
 val fasterPhotoFallbackPatch = patch(
