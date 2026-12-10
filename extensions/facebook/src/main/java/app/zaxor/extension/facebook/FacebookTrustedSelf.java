@@ -1,6 +1,7 @@
 // extensions/facebook/src/main/java/app/zaxor/extension/facebook/FacebookTrustedSelf.java
 // Java / Android API 26+ / Own-UID TrustedApp family check helper for re-signed builds
 // GPL-3.0 upstream credit: Just-a-lurker/facebook-morphe-patches@603ab8d5
+// Modified by https://github.com/k4z3x0r/kazexor-patches
 
 package app.zaxor.extension.facebook;
 

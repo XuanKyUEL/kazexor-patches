@@ -1,6 +1,7 @@
 // extensions/soundcloud/src/main/java/app/zaxor/extension/soundcloud/auto/QueueExport.java
 // Java / Android API 26+ / Exports SoundCloud's real play queue to platform MediaSession for Android Auto Up Next
 // Derived from johninnld/nl-morphe-patches (GPL-3.0).
+// Modified by https://github.com/k4z3x0r/kazexor-patches
 
 package app.zaxor.extension.soundcloud.auto;
 

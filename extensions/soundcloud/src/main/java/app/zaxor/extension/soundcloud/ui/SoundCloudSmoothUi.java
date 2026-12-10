@@ -1,6 +1,7 @@
 // extensions/soundcloud/src/main/java/app/zaxor/extension/soundcloud/ui/SoundCloudSmoothUi.java
 // Java / Android API 26+ / 120Hz smooth Likes scrolling & hardware-layer-aware player sheet collapse
 // Derived from Allvoid/arsound (GPL-3.0).
+// Modified by https://github.com/k4z3x0r/kazexor-patches
 
 package app.zaxor.extension.soundcloud.ui;
 

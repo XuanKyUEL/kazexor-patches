@@ -1,6 +1,7 @@
 // patches/src/main/kotlin/app/zaxor/patches/soundcloud/system/SquarePlayerWidgetPatch.kt
 // Kotlin / Morphe Patcher 2.7 (JVM 11, Android API 26) / Compact 2x2 dark square home-screen player widget
 // Inspired by Allvoid/arsound SquarePlayerWidgetPatch (GPL-3.0).
+// Modified by https://github.com/k4z3x0r/kazexor-patches
 
 package app.zaxor.patches.soundcloud.system
 

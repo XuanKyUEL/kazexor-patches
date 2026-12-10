@@ -1,6 +1,7 @@
 // patches/src/main/kotlin/app/zaxor/patches/tiktok/TikTokPatches.kt
 // Kotlin / Morphe Patcher 2.7 (JVM 11, Android API 26) / 20 Non-Root Policy-Clean Patches for TikTok X0R
 // GPL-3.0 credits: SysAdminDoc/hushfeed (89a84da), icysymmetra/tiktok-patches-for-morphe (8759b34), MorpheApp
+// Modified by https://github.com/k4z3x0r/kazexor-patches
 
 package app.zaxor.patches.tiktok
 

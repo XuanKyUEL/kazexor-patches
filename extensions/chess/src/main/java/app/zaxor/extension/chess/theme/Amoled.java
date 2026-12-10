@@ -1,5 +1,6 @@
 /*
  * Derived from hyzor/hyzor-morphe-patches & ImNoammm/Noams-Morphe-Patches (GPL-3.0),
+ * Modified by https://github.com/k4z3x0r/kazexor-patches
  * expanded with Curated Dark Theme Palettes for KazeXor Chess X0R.
  */
 package app.zaxor.extension.chess.theme;

@@ -1,6 +1,7 @@
 // patches/src/main/kotlin/app/zaxor/patches/spotify/playback/ShufflePlusPatch.kt
 // Kotlin / Morphe Patcher 2.7 / Fisher-Yates SecureRandom Shuffle+ with Recently-Played Cooldown
 // Derived from spicetify/morphe-patches & farbener/shuffle-plus-spotify (GPL-3.0).
+// Modified by https://github.com/k4z3x0r/kazexor-patches
 
 package app.zaxor.patches.spotify.playback
 

@@ -1,6 +1,7 @@
 // extensions/soundcloud/src/main/java/app/zaxor/extension/soundcloud/audio/SoundCloudForegroundGuard.java
 // Java / Android API 26+ / Prevents Android 14-17 MediaService foreground demotion audio dropouts
 // Derived from Allvoid/arsound (GPL-3.0).
+// Modified by https://github.com/k4z3x0r/kazexor-patches
 
 package app.zaxor.extension.soundcloud.audio;
 

@@ -1,6 +1,7 @@
 // patches/src/main/kotlin/app/zaxor/patches/spotify/system/AndroidAutoSupportPatch.kt
 // Kotlin / Morphe Patcher 2.7 (JVM 11, Android API 26) / Native Android Auto Car App Library host support
 // Adapted from johninnld/nl-morphe-patches AndroidAutoSupportPatch (GPL-3.0). Does NOT alter Free/Premium restrictions.
+// Modified by https://github.com/k4z3x0r/kazexor-patches
 
 package app.zaxor.patches.spotify.system
 

@@ -1,6 +1,7 @@
 // patches/src/main/kotlin/app/zaxor/patches/spotify/playback/ShuffleFromCarControlsPatch.kt
 // Kotlin / Morphe Patcher 2.7 / Route Android Auto & external shuffle commands to Shuffle+
 // Derived from farbener/shuffle-plus-spotify (GPL-3.0).
+// Modified by https://github.com/k4z3x0r/kazexor-patches
 
 package app.zaxor.patches.spotify.playback
 

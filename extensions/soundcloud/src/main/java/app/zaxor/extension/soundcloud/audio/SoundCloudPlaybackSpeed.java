@@ -1,6 +1,7 @@
 // extensions/soundcloud/src/main/java/app/zaxor/extension/soundcloud/audio/SoundCloudPlaybackSpeed.java
 // Java / Android API 26+ / Media3 playback speed, vinyl/podcast pitch & player volume control (sleep fade-out)
 // Portions derived from Allvoid/arsound (GPL-3.0).
+// Modified by https://github.com/k4z3x0r/kazexor-patches
 
 package app.zaxor.extension.soundcloud.audio;
 

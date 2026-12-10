@@ -1,6 +1,7 @@
 // patches/src/main/kotlin/app/zaxor/patches/spotify/ui/AudioOnlyModePatch.kt
 // Kotlin / Morphe Patcher 2.7 (JVM 11, Android API 26) / Live-toggleable Audio-Only Mode (disables Canvas & video codecs)
 // Derived from menipdf-svg/Spotify-patch (GPL-3.0), split into an independent opt-in live switch.
+// Modified by https://github.com/k4z3x0r/kazexor-patches
 
 package app.zaxor.patches.spotify.ui
 

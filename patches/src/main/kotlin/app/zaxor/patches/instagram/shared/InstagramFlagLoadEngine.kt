@@ -1,6 +1,7 @@
 // patches/src/main/kotlin/app/zaxor/patches/instagram/shared/InstagramFlagLoadEngine.kt
 // Kotlin / Morphe Patcher 2.7 (JVM 11, Android API 26) / Shared MobileConfig FlagLoad engine for Instagram 450–457+
 // Adapted from SysAdminDoc/HushGram (GPL-3.0) with zero hardcoded Redex class names.
+// Modified by https://github.com/k4z3x0r/kazexor-patches
 
 package app.zaxor.patches.instagram.shared
 

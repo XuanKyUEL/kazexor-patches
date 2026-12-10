@@ -1,6 +1,7 @@
 // patches/src/main/kotlin/app/zaxor/patches/soundcloud/ui/AmoledDarkThemePatch.kt
 // Kotlin / Morphe Patcher 2.7 (JVM 11, Android API 26) / True black (#000000) AMOLED dark theme (Liquid Glass aware)
 // Portions derived from Hoo-dles/morphe-patches, V4n1X/morphe-patches, and longthree1/morphe-patches (GPL-3.0).
+// Modified by https://github.com/k4z3x0r/kazexor-patches
 
 package app.zaxor.patches.soundcloud.ui
 

@@ -1,3 +1,9 @@
+/*
+ * Source: https://github.com/fangkampanat/gmaps-patches (GPL-3.0)
+ * Modified by https://github.com/k4z3x0r/kazexor-patches
+ * Changes: Integrated with Aurora X0R navigation settings and API 26+ compatibility hardening.
+ */
+
 package app.waze.elevenlabs.extension;
 
 import android.app.Activity;

@@ -6,6 +6,7 @@
 /*
  * Copyright 2026 HushThreads contributors
  * https://github.com/SysAdminDoc/HushThreads
+ * Modified by https://github.com/k4z3x0r/kazexor-patches
  *
  * Contributed by Cuhosuaxemay (https://github.com/Cuhosuaxemay) in pull requests #21 and #35.
  */

@@ -1,6 +1,7 @@
 // extensions/soundcloud/src/main/java/app/zaxor/extension/soundcloud/audio/SoundCloudQueueSwipe.java
 // Java / Android API 26+ / Swipe-left gesture on Up Next queue rows to queue track as Play Next
 // Portions derived from Allvoid/arsound (GPL-3.0).
+// Modified by https://github.com/k4z3x0r/kazexor-patches
 
 package app.zaxor.extension.soundcloud.audio;
 

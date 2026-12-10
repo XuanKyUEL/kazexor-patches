@@ -1,6 +1,7 @@
 // extensions/soundcloud/src/main/java/app/zaxor/extension/soundcloud/audio/SoundCloudLyrics.java
 // Java / Android API 26+ / Synced & plain lyrics viewer powered by open LRCLIB API + live MediaMetadata capture
 // Inspired by Allvoid/arsound LyricsPatch (GPL-3.0).
+// Modified by https://github.com/k4z3x0r/kazexor-patches
 
 package app.zaxor.extension.soundcloud.audio;
 

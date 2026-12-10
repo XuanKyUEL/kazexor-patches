@@ -6,6 +6,7 @@
 /*
  * Copyright 2026 HushGram contributors
  * https://github.com/SysAdminDoc/HushGram
+ * Modified by https://github.com/k4z3x0r/kazexor-patches
  *
  * Modified for HushThreads (Threads), 2026.
  */

@@ -1,3 +1,9 @@
+/*
+ * Source: https://gitlab.com/johninnl/nl-morphe-patches (GPL-3.0)
+ * Modified by https://github.com/k4z3x0r/kazexor-patches
+ * Changes: Updated for Google Maps 26.49 guidance compatibility and live KazeXor settings integration.
+ */
+
 package org.ungoogled.ui;
 
 import android.content.Context;

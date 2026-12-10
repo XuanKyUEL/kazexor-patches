@@ -1,6 +1,7 @@
 // patches/src/main/kotlin/app/zaxor/patches/facebook/system/FacebookWaveOAppearanceSystemPatches.kt
 // Kotlin / Morphe Patcher 2.7 (JVM 11, Android API 26) / 12 Wave O Appearance, Typography, Telemetry, Upsells, Transitions & GC Patches (589.0.0.103.55)
 // Adapted from SysAdminDoc/HushFacebook v0.27.0 & DeVanced OptimizeFacebookPatch (GPL-3.0) with zero hardcoded Redex class names.
+// Modified by https://github.com/k4z3x0r/kazexor-patches
 
 package app.zaxor.patches.facebook.system
 

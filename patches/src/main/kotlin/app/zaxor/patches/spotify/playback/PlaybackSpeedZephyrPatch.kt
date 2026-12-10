@@ -1,6 +1,7 @@
 // patches/src/main/kotlin/app/zaxor/patches/spotify/playback/PlaybackSpeedZephyrPatch.kt
 // Pure bytecode enablement of Spotify's built-in android-zephyr song speed menu flags (zero native binary blobs).
 // Inspired by miercolesv/miercolesv-patches (GPL-3.0).
+// Modified by https://github.com/k4z3x0r/kazexor-patches
 
 package app.zaxor.patches.spotify.playback
 

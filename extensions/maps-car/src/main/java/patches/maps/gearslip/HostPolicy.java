@@ -1,3 +1,9 @@
+/*
+ * Source: https://gitlab.com/johninnl/nl-morphe-patches (GPL-3.0)
+ * Modified by https://github.com/k4z3x0r/kazexor-patches
+ * Changes: Updated host policy for KazeXor dual 26.44/26.47/26.49 Maps Android Auto support.
+ */
+
 package patches.maps.gearslip;
 
 /**

@@ -1,6 +1,7 @@
 // extensions/soundcloud/src/main/java/app/zaxor/extension/soundcloud/ui/SoundCloudWidgetHeart.java
 // Java / Android API 26+ / Dynamic contrast-fitted album-art heart tint for SoundCloud home screen widget
 // Derived from Allvoid/arsound WidgetHeart (GPL-3.0).
+// Modified by https://github.com/k4z3x0r/kazexor-patches
 
 package app.zaxor.extension.soundcloud.ui;
 

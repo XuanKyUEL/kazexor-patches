@@ -1,3 +1,9 @@
+/*
+ * Source: https://gitlab.com/johninnl/nl-morphe-patches (GPL-3.0)
+ * Modified by https://github.com/k4z3x0r/kazexor-patches
+ * Changes: Updated for KazeXor Maps Wave 7 overlay and live toggle integration.
+ */
+
 package org.ungoogled.ui;
 
 import android.content.Context;

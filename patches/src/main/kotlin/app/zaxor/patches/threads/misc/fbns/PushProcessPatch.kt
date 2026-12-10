@@ -6,6 +6,7 @@
 /*
  * Copyright 2026 HushThreads contributors
  * https://github.com/SysAdminDoc/HushThreads
+ * Modified by https://github.com/k4z3x0r/kazexor-patches
  *
  * Found by counting the push process's threads on 450 across returns after Android's idle stop
  * (2026-10-10).

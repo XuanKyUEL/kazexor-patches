@@ -12,6 +12,7 @@
  *
  * The 52 by 32 dp pill switch follows HushGram's settings screen
  * (https://github.com/SysAdminDoc/HushGram).
+ * Modified by https://github.com/k4z3x0r/kazexor-patches
  */
 package app.zaxor.extension.threads.settings;
 

@@ -1,6 +1,7 @@
 // patches/src/main/kotlin/app/zaxor/patches/gmail/shared/GmailConstants.kt
 // Kotlin / Morphe Patcher 2.7 / Constants & multi-version compatibility for Gmail X0R
 // Portions derived from bearinmindcat/morphe-patches and Mlkem/Morphe (GPL-3.0).
+// Modified by https://github.com/k4z3x0r/kazexor-patches
 
 package app.zaxor.patches.gmail.shared
 

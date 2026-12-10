@@ -1,3 +1,9 @@
+/*
+ * Source: https://github.com/bearinmindcat/morphe-patches (GPL-3.0)
+ * Modified by https://github.com/k4z3x0r/kazexor-patches
+ * Changes: Extended safe resource lookup helpers for KazeXor Maps overlays.
+ */
+
 package org.ungoogled.ui;
 
 import android.app.Activity;

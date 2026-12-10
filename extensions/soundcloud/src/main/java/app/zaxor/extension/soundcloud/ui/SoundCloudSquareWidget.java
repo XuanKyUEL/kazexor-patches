@@ -1,6 +1,7 @@
 // extensions/soundcloud/src/main/java/app/zaxor/extension/soundcloud/ui/SoundCloudSquareWidget.java
 // Java / Android API 26+ / Compact 2x2 dark square home-screen player widget synced with live playback
 // Inspired by Allvoid/arsound SquarePlayerWidgetPatch (GPL-3.0).
+// Modified by https://github.com/k4z3x0r/kazexor-patches
 
 package app.zaxor.extension.soundcloud.ui;
 

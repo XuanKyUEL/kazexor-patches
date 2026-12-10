@@ -1,6 +1,7 @@
 // patches/src/main/kotlin/app/zaxor/patches/soundcloud/shared/SoundCloudHookEngine.kt
 // Kotlin / Morphe Patcher 2.7 (JVM 11, Android API 26) / Idempotent SoundCloud bytecode & resource helpers
 // Portions derived from 2kshoka/morphe-patches, longthree1/morphe-patches, and Allvoid/arsound (GPL-3.0).
+// Modified by https://github.com/k4z3x0r/kazexor-patches
 
 package app.zaxor.patches.soundcloud.shared
 

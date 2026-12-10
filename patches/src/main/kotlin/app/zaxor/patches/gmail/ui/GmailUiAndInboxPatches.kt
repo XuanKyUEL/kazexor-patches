@@ -1,6 +1,7 @@
 // patches/src/main/kotlin/app/zaxor/patches/gmail/ui/GmailUiAndInboxPatches.kt
 // Kotlin / Morphe Patcher 2.7 / Gmail Hide AI, Hide Upsells, Black Theme, Extra Compact List, Mark as Read & App Name
 // Portions derived from bearinmindcat/morphe-patches (GPL-3.0).
+// Modified by https://github.com/k4z3x0r/kazexor-patches
 
 package app.zaxor.patches.gmail.ui
 

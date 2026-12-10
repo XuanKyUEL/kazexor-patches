@@ -9,6 +9,7 @@
  *
  * Built on SysAdminDoc/Hushfacebook (GPL-3.0). The feed cache's merge as the place to take ads out
  * is the one zeldrisho/morphe-patches found: https://github.com/zeldrisho/morphe-patches
+ * Modified by https://github.com/k4z3x0r/kazexor-patches
  */
 package app.zaxor.patches.threads.ads
 

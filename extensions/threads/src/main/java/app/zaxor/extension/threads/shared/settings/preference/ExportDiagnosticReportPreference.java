@@ -9,6 +9,7 @@
  *
  * Copyright 2026 icysymmetra/tiktok-patches-for-morphe contributors
  * https://github.com/icysymmetra/tiktok-patches-for-morphe
+ * Modified by https://github.com/k4z3x0r/kazexor-patches
  *
  * Modified for Hushfacebook (Facebook), 2026.
  */

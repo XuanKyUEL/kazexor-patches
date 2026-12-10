@@ -1,6 +1,7 @@
 // patches/src/main/kotlin/app/zaxor/patches/locket/shared/hermes/Wave9HermesRewriter.kt
 // Kotlin / Morphe Patcher (JVM 11, Android API 26) / Dynamic HBC v96 rewriters for Wave 9 Morphe Community Essence patches
 // Clean-room dynamic rewriters inspired by toidicakhia/morphe-app-patches (GPL-3.0).
+// Modified by https://github.com/k4z3x0r/kazexor-patches
 
 package app.zaxor.patches.locket.shared.hermes
 

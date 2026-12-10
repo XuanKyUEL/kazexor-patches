@@ -1,6 +1,7 @@
 // extensions/soundcloud/src/main/java/app/zaxor/extension/soundcloud/ui/SoundCloudStreamReposts.java
 // Java / Android API 26+ / Filters track & playlist reposts out of legacy Feed and GraphQL Following feed
 // Derived from Allvoid/arsound (GPL-3.0).
+// Modified by https://github.com/k4z3x0r/kazexor-patches
 
 package app.zaxor.extension.soundcloud.ui;
 

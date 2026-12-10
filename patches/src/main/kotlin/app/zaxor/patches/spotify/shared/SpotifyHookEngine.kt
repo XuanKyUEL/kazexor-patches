@@ -1,6 +1,7 @@
 // patches/src/main/kotlin/app/zaxor/patches/spotify/shared/SpotifyHookEngine.kt
 // Kotlin / Morphe Patcher 2.7 (JVM 11, Android API 26) / Version-resilient idempotent Spotify hook helpers
 // Portions inspired by spicetify/morphe-patches, pablobaro/pablobaro-morphe-patches, sircoderin/morphe-patches,
+// Modified by https://github.com/k4z3x0r/kazexor-patches
 // farbener/shuffle-plus-spotify & menipdf-svg/Spotify-patch (GPL-3.0).
 
 package app.zaxor.patches.spotify.shared

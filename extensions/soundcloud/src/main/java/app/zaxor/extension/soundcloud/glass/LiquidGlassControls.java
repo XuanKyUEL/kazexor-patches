@@ -1,6 +1,7 @@
 // extensions/soundcloud/src/main/java/app/zaxor/extension/soundcloud/glass/LiquidGlassControls.java
 // Java / Android API 33+ AGSL / Lens refraction & chromatic dispersion shader for Liquid Glass tab bar
 // Derived from 2kshoka/morphe-patches (GPL-3.0), upgraded with live Zaxor SoundCloud Settings tuning.
+// Modified by https://github.com/k4z3x0r/kazexor-patches
 
 package app.zaxor.extension.soundcloud.glass;
 

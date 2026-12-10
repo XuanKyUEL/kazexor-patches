@@ -1,6 +1,7 @@
 /*
  * Copyright 2026 PrathxmOp
  * https://github.com/PrathxmOp/Prathxm-Patches
+ * Modified by https://github.com/k4z3x0r/kazexor-patches
  *
  * Ported into hyzor's chess.com patches (GPL-3.0).
  */

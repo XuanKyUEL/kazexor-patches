@@ -1,6 +1,7 @@
 // patches/src/main/kotlin/app/zaxor/patches/soundcloud/playback/PlayModeNotificationPatch.kt
 // Kotlin / Morphe Patcher 2.7 (JVM 11, Android API 26) / Notification rate-limit pacing & 5-mode Play Mode controller
 // Portions derived from Allvoid/arsound PlayModePatch (GPL-3.0).
+// Modified by https://github.com/k4z3x0r/kazexor-patches
 
 package app.zaxor.patches.soundcloud.playback
 

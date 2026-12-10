@@ -6,6 +6,7 @@
 /*
  * Copyright 2026 HushThreads contributors
  * https://github.com/SysAdminDoc/HushThreads
+ * Modified by https://github.com/k4z3x0r/kazexor-patches
  *
  * Found by reading 457 (2026-11-27). The idea comes from HushGram's "Hide group buttons on the
  * share sheet", which does the same on Instagram's own share sheet. Contributed by NikolaJyun

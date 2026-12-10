@@ -1,6 +1,7 @@
 // extensions/photos/src/main/java/app/zaxor/extension/photos/PhotosTimelineSqlRewriter.java
 // Java / Android API 26+ / Pure-Java v8.3 timeline SQL rewriting helpers for PhotosTimelineFilter
 // GPL-3.0 upstream credit: Akash-Sriram/morphe-google-photos@bed01b4c
+// Modified by https://github.com/k4z3x0r/kazexor-patches
 
 package app.zaxor.extension.photos;
 

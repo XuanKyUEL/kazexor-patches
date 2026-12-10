@@ -1,6 +1,7 @@
 // extensions/tinder/src/main/java/app/zaxor/extension/tinder/TinderSignature.java
 // Java / Android API 26+ / Pure non-root own-package official Tinder signature spoofer & versionCode restoration
 // Adapted from MorpheApp/morphe-patches, SysAdminDoc/HushThreads & WaggBR/Wagg13Patch_Morphe (GPL-3.0).
+// Modified by https://github.com/k4z3x0r/kazexor-patches
 
 package app.zaxor.extension.tinder;
 

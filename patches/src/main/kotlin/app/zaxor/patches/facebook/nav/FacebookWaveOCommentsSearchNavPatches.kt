@@ -1,6 +1,7 @@
 // patches/src/main/kotlin/app/zaxor/patches/facebook/nav/FacebookWaveOCommentsSearchNavPatches.kt
 // Kotlin / Morphe Patcher 2.7 (JVM 11, Android API 26) / 24 Wave O Comments, Search, Profile, Chats, Nav, Menu & Share Patches (589.0.0.103.55)
 // Adapted from SysAdminDoc/HushFacebook v0.27.0 (GPL-3.0) with zero hardcoded Redex class names.
+// Modified by https://github.com/k4z3x0r/kazexor-patches
 
 package app.zaxor.patches.facebook.nav
 

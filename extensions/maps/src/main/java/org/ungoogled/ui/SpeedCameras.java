@@ -1,3 +1,9 @@
+/*
+ * Source: https://gitlab.com/johninnl/nl-morphe-patches (GPL-3.0)
+ * Modified by https://github.com/k4z3x0r/kazexor-patches
+ * Changes: Unified speed camera alerts with Blitzer.de, Flock, and VIETMAP LIVE widget routing.
+ */
+
 package org.ungoogled.ui;
 
 import android.app.Activity;

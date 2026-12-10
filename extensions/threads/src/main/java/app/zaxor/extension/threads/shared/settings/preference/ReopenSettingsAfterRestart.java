@@ -9,6 +9,7 @@
  *
  * Copyright 2026 HushPinterest contributors
  * https://github.com/SysAdminDoc/HushPinterest
+ * Modified by https://github.com/k4z3x0r/kazexor-patches
  *
  * Built on SysAdminDoc/hushfeed (GPL-3.0).
  */

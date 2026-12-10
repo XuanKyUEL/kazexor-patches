@@ -9,6 +9,7 @@
  *
  * Forked from:
  * https://gitlab.com/ReVanced/revanced-patches/-/blob/main/patches/src/main/kotlin/app/revanced/patches/shared/misc/extension/Fingerprints.kt
+ * Modified by https://github.com/k4z3x0r/kazexor-patches
  */
 package app.zaxor.patches.threads.misc.extension
 

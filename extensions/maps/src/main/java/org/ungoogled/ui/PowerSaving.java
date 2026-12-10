@@ -1,3 +1,9 @@
+/*
+ * Source: https://gitlab.com/johninnl/nl-morphe-patches (GPL-3.0)
+ * Modified by https://github.com/k4z3x0r/kazexor-patches
+ * Changes: Integrated with KazeXor Thermal Battery Shield and clipboard/lifecycle hardening.
+ */
+
 package org.ungoogled.ui;
 
 import android.app.Activity;

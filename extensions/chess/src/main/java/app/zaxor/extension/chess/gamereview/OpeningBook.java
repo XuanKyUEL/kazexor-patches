@@ -3,6 +3,7 @@
  * https://github.com/PrathxmOp/Prathxm-Patches
  *
  * Derived from / ported from https://github.com/VenusIsJaded/Prathxm-Patches (GPL-3.0)
+ * Modified by https://github.com/k4z3x0r/kazexor-patches
  *
  * Ported into Noam's chess.com patches (GPL-3.0).
  */

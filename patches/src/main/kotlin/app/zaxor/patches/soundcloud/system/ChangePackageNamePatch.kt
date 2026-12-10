@@ -1,6 +1,7 @@
 // patches/src/main/kotlin/app/zaxor/patches/soundcloud/system/ChangePackageNamePatch.kt
 // Kotlin / Morphe Patcher 2.7 (JVM 11, Android API 26) / Side-by-side package rename with permission & provider isolation
 // Portions derived from Allvoid/arsound ChangePackageNamePatch (GPL-3.0).
+// Modified by https://github.com/k4z3x0r/kazexor-patches
 
 package app.zaxor.patches.soundcloud.system
 

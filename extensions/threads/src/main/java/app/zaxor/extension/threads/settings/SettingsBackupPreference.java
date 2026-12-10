@@ -10,6 +10,7 @@
  * Forked from:
  * https://github.com/SysAdminDoc/hushfeed/blob/bcc57ee555f4346c4eb1cbdae9f6ca8a3fa6fef4/extensions/tiktok/src/main/java/app/morphe/extension/tiktok/settings/preference/SettingsBackupPreference.java
  * Copyright 2026 Hushfeed contributors (GPL-3.0).
+ * Modified by https://github.com/k4z3x0r/kazexor-patches
  *
  * Modified for Hushfacebook (Facebook), 2026: two rows, Export settings and Import settings, on the
  * framework preference page inside Hushfacebook's settings dialog; an import is read and shown as a

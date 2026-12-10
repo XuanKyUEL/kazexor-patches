@@ -1,6 +1,7 @@
 // extensions/spotify/src/main/java/app/zaxor/extension/spotify/playback/SpotifyPlaybackExtras.java
 // Java / Android API 26+ / AutoSkipExplicit, AutoSkipVideo, TrashBin, KeepRepeatOne, RandomSong, A-B Loop, Stats, NoisyGuard, MixAudio & Shake
 // Portions derived from spicetify/morphe-patches & DesmondNdunda/Nightwave (GPL-3.0).
+// Modified by https://github.com/k4z3x0r/kazexor-patches
 
 package app.zaxor.extension.spotify.playback;
 

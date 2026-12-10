@@ -1,6 +1,7 @@
-// Portions derived from zeldrisho/morphe-patches (GPL-3.0):
+// Portions derived from https://github.com/zeldrisho/morphe-patches (GPL-3.0):
 // patches/src/main/kotlin/com/zeldrisho/patches/zalo/{backup,microg}/
-// Modified by K4Z3X0R on <2026-10-20>: merged into a single patch, ...
+// Modified by https://github.com/k4z3x0r/kazexor-patches
+// Changes: unified Drive backup and microG-RE hooks into one patch, added Android 13-15 foreground OAuth consent recovery (#27), and integrated Aurora X0R settings.
 
 package app.zaxor.patches.zalo
 

@@ -1,6 +1,7 @@
 // patches/src/main/kotlin/app/zaxor/patches/tinder/swipe/TinderSwipePatches.kt
 // Kotlin / Morphe Patcher 2.7 (JVM 11, Android API 26) / 9 Swipe & Discovery patches (Zero hardcoded R8 names)
 // Unlimited Rewind, Distance First, Block User Button & Version Badge inspired by WaggBR/Wagg13Patch_Morphe (GPL-3.0).
+// Modified by https://github.com/k4z3x0r/kazexor-patches
 
 package app.zaxor.patches.tinder.swipe
 

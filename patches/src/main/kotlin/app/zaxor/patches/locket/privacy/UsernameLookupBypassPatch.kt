@@ -1,6 +1,7 @@
 // patches/src/main/kotlin/app/zaxor/patches/locket/privacy/UsernameLookupBypassPatch.kt
 // Kotlin / Morphe Patcher (JVM 11, Android API 26) / Bypass Play Integrity for username search on non-root builds
 // Clean-room dynamic fingerprint patch inspired by toidicakhia/morphe-app-patches (GPL-3.0).
+// Modified by https://github.com/k4z3x0r/kazexor-patches
 
 package app.zaxor.patches.locket.privacy
 

@@ -1,6 +1,7 @@
 // extensions/soundcloud/src/main/java/app/zaxor/extension/soundcloud/sleeptimer/SleepTimerController.java
 // Java / Pure JVM / State controller for sleep timer dialog
 // Derived from 2kshoka/morphe-patches (GPL-3.0).
+// Modified by https://github.com/k4z3x0r/kazexor-patches
 
 package app.zaxor.extension.soundcloud.sleeptimer;
 

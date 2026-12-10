@@ -1,6 +1,7 @@
 // patches/src/main/kotlin/app/zaxor/patches/gmail/privacy/GmailPrivacyAndAdsPatches.kt
 // Kotlin / Morphe Patcher 2.7 / Gmail Ads, Telemetry, Remote Image Blocker, Link Tracker Stripper, Smart Compose & Link Guard
 // Portions derived from bearinmindcat/morphe-patches (GPL-3.0).
+// Modified by https://github.com/k4z3x0r/kazexor-patches
 
 package app.zaxor.patches.gmail.privacy
 

@@ -1,6 +1,7 @@
 // extensions/tinder/src/main/java/app/zaxor/extension/tinder/TinderDistanceOrder.java
 // Java / Android API 26+ / Dynamic zero-hardcoded-field-name Distance-First Tappy slide reorderer
 // Inspired by WaggBR/Wagg13Patch_Morphe TinderDistanceOrder (GPL-3.0), upgraded for live toggle & R8 resilience.
+// Modified by https://github.com/k4z3x0r/kazexor-patches
 
 package app.zaxor.extension.tinder;
 

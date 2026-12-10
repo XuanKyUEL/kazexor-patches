@@ -1,6 +1,7 @@
 // extensions/facebooklite/src/main/java/app/zaxor/extension/facebooklite/FacebookLiteCore.java
 // Java / Android API 26+ / Unified Facebook Lite X0R Feature Enum, System Font Guard, Clean Links & Runtime
 // GPL-3.0 credits: sonnytf/patches (7aefa49), MorpheApp
+// Modified by https://github.com/k4z3x0r/kazexor-patches
 
 package app.zaxor.extension.facebooklite;
 

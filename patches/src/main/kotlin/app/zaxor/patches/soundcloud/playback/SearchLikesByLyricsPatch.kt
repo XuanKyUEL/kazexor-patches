@@ -1,6 +1,7 @@
 // patches/src/main/kotlin/app/zaxor/patches/soundcloud/playback/SearchLikesByLyricsPatch.kt
 // Kotlin / Morphe Patcher 2.7 (JVM 11, Android API 26) / Search Liked Tracks by locally cached LRCLIB lyrics
 // Portions derived from Allvoid/arsound LyricsSearchPatch (GPL-3.0).
+// Modified by https://github.com/k4z3x0r/kazexor-patches
 
 package app.zaxor.patches.soundcloud.playback
 

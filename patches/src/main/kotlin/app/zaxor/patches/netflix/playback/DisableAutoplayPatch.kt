@@ -1,6 +1,7 @@
 // patches/src/main/kotlin/app/zaxor/patches/netflix/playback/DisableAutoplayPatch.kt
 // Kotlin / Morphe Patcher 2.7 (JVM 11, Android API 26) / Disable autoplay previews & next-episode (R8-resilient)
 // Portions derived from semicoloncolonel/mobile-morphe-patches (GPL-3.0).
+// Modified by https://github.com/k4z3x0r/kazexor-patches
 
 package app.zaxor.patches.netflix.playback
 

@@ -1,6 +1,7 @@
 // extensions/soundcloud/src/main/java/app/zaxor/extension/soundcloud/sleeptimer/SleepTimerDialog.java
 // Java / Android API 26+ / Bilingual circular Sleep Timer dialog with saved presets & fade-out toggle
 // Derived from 2kshoka/morphe-patches (GPL-3.0), upgraded with bilingual VI/EN UI and fade-out switch.
+// Modified by https://github.com/k4z3x0r/kazexor-patches
 
 package app.zaxor.extension.soundcloud.sleeptimer;
 

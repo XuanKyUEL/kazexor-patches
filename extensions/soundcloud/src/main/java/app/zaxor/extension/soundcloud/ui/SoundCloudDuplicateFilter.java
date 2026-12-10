@@ -1,6 +1,7 @@
 // extensions/soundcloud/src/main/java/app/zaxor/extension/soundcloud/ui/SoundCloudDuplicateFilter.java
 // Java / Android API 26+ / Filters duplicate recommendations and promoted/ad sections in Home & Search
 // Portions derived from Allvoid/arsound (GPL-3.0).
+// Modified by https://github.com/k4z3x0r/kazexor-patches
 
 package app.zaxor.extension.soundcloud.ui;
 

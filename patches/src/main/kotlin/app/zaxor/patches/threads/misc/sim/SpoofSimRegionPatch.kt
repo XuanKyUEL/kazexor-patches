@@ -6,6 +6,7 @@
 /*
  * Copyright 2026 HushThreads contributors
  * https://github.com/SysAdminDoc/HushThreads
+ * Modified by https://github.com/k4z3x0r/kazexor-patches
  *
  * Asked for in #25. Hushfeed's SIM spoof (GPL-3.0) was the behavior reference: the same
  * TelephonyManager and CellIdentity reads, each answered right after its move-result. Found on 455

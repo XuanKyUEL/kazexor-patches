@@ -2,6 +2,7 @@
  * Generated data, do not edit: Lichess chess-openings (https://github.com/lichess-org/chess-openings),
  * CC0, 3815 named openings. Ported from PrathxmOp's OpeningBookData
  * (https://github.com/PrathxmOp/Prathxm-Patches, GPL-3.0); the script that generated it was not published.
+ * Modified by https://github.com/k4z3x0r/kazexor-patches
  */
 
 package app.zaxor.extension.chess.gamereview;

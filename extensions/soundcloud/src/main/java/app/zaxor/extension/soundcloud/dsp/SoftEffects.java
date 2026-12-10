@@ -2,6 +2,7 @@
 // Java / Pure JVM DSP / Full software sound shaping pipeline:
 // Preamp, Bass Shelf, 10-Band EQ, Schroeder Reverb, Stereo Balance/Mono/Width, ITU-R BS.1770 Normalizer & Safe Peak Limiter
 // Portions derived from Allvoid/arsound (GPL-3.0).
+// Modified by https://github.com/k4z3x0r/kazexor-patches
 
 package app.zaxor.extension.soundcloud.dsp;
 

@@ -1,6 +1,7 @@
 // extensions/soundcloud/src/main/java/app/zaxor/extension/soundcloud/dsp/EffectParams.java
 // Java / Pure JVM DSP / Immutable audio effect parameter snapshot (10-band EQ, Reverb, Loudness, Balance, Mono, Width, Safe Ceiling)
 // Portions derived from Allvoid/arsound (GPL-3.0).
+// Modified by https://github.com/k4z3x0r/kazexor-patches
 
 package app.zaxor.extension.soundcloud.dsp;
 

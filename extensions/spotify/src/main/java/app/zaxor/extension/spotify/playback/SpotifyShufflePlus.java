@@ -1,6 +1,7 @@
 // extensions/spotify/src/main/java/app/zaxor/extension/spotify/playback/SpotifyShufflePlus.java
 // Java / Android API 26+ / Fisher-Yates SecureRandom Shuffle+, RecentlyPlayed cooldown & CommandShuffle
 // Derived from spicetify/morphe-patches & farbener/shuffle-plus-spotify (GPL-3.0).
+// Modified by https://github.com/k4z3x0r/kazexor-patches
 
 package app.zaxor.extension.spotify.playback;
 

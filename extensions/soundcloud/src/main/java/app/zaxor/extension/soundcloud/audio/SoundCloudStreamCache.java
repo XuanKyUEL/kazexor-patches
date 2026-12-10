@@ -1,6 +1,7 @@
 // extensions/soundcloud/src/main/java/app/zaxor/extension/soundcloud/audio/SoundCloudStreamCache.java
 // Java / Android API 26+ / ExoPlayer stream cache sizing (up to 20 GB), auto-pruning & safe storage fallback
 // Derived from Allvoid/arsound (GPL-3.0).
+// Modified by https://github.com/k4z3x0r/kazexor-patches
 
 package app.zaxor.extension.soundcloud.audio;
 

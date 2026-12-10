@@ -1,3 +1,9 @@
+/*
+ * Source: https://github.com/bearinmindcat/morphe-patches (GPL-3.0)
+ * Modified by https://github.com/k4z3x0r/kazexor-patches
+ * Changes: Fixed Google Maps 26.49 Placemark hasAd() sponsored search filtering (Issue #28).
+ */
+
 package org.ungoogled.ui;
 
 import app.zaxor.extension.maps.ZaxorMapsPrefs;

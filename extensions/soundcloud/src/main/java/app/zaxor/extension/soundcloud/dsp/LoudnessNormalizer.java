@@ -1,6 +1,7 @@
 // extensions/soundcloud/src/main/java/app/zaxor/extension/soundcloud/dsp/LoudnessNormalizer.java
 // Java / Pure JVM DSP / ITU-R BS.1770 K-weighted dynamics-preserving loudness normalizer (-14 LUFS)
 // Derived from Allvoid/arsound (GPL-3.0).
+// Modified by https://github.com/k4z3x0r/kazexor-patches
 
 package app.zaxor.extension.soundcloud.dsp;
 

@@ -1,3 +1,9 @@
+/*
+ * Source: https://github.com/bearinmindcat/morphe-patches (GPL-3.0)
+ * Modified by https://github.com/k4z3x0r/kazexor-patches
+ * Changes: Hardened for Android API 26-38 compatibility and Aurora X0R v4.0 styling.
+ */
+
 package org.ungoogled.ui;
 
 import android.app.Activity;

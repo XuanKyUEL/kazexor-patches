@@ -1,5 +1,6 @@
 /*
  * Derived from hyzor/hyzor-morphe-patches, ImNoammm/Noams-Morphe-Patches, and PrathxmOp/Prathxm-Patches (GPL-3.0).
+ * Modified by https://github.com/k4z3x0r/kazexor-patches
  * Hardened Fair-Play edition for KazeXor Chess X0R: strictly post-game / archived / standalone analysis ONLY.
  */
 package app.zaxor.extension.chess.stockfish;

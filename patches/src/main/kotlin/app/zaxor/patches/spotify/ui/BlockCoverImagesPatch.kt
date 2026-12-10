@@ -1,6 +1,7 @@
 // patches/src/main/kotlin/app/zaxor/patches/spotify/ui/BlockCoverImagesPatch.kt
 // Kotlin / Morphe Patcher 2.7 (JVM 11, Android API 26) / Live-toggleable Minimal Data Saver (cover image decode filter)
 // Derived from menipdf-svg/Spotify-patch (GPL-3.0), upgraded to an opt-in live switch.
+// Modified by https://github.com/k4z3x0r/kazexor-patches
 
 package app.zaxor.patches.spotify.ui
 

@@ -1,6 +1,7 @@
 // extensions/spotify/src/main/java/app/zaxor/extension/spotify/ui/SpotifyNowPlayingScrollLock.java
 // Java / Android API 26+ / Live-toggleable Now Playing vertical scroll lock with draggable padlock button
 // Derived from sujaan13/spotify-scroll-lock-patches (GPL-3.0).
+// Modified by https://github.com/k4z3x0r/kazexor-patches
 
 package app.zaxor.extension.spotify.ui;
 

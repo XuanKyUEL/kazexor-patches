@@ -6,6 +6,7 @@
 /*
  * Copyright 2026 HushThreads contributors
  * https://github.com/SysAdminDoc/HushThreads
+ * Modified by https://github.com/k4z3x0r/kazexor-patches
  *
  * Built on SysAdminDoc/Hushfacebook (GPL-3.0), whose patch of the same name answers Facebook's
  * return checks. Threads' checks were found by reading 449 and 448 (2026-10-02), and carried to

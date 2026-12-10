@@ -5,6 +5,7 @@
  */
 /*
  * Forked from https://github.com/SysAdminDoc/Hushfacebook at c15d4f79 (GPL-3.0),
+ * Modified by https://github.com/k4z3x0r/kazexor-patches
  * modified for HushThreads (Threads), 2026.
  *
  * Split out of RestoreTrustPatch.kt. The FBNS signer read itself was found by measuring #6 on

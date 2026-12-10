@@ -1,3 +1,9 @@
+/*
+ * Source: https://gitlab.com/johninnl/nl-morphe-patches (GPL-3.0)
+ * Modified by https://github.com/k4z3x0r/kazexor-patches
+ * Changes: Fixed Android API 29/31 foreground-service and START_STICKY location crashes.
+ */
+
 package org.ungoogled.ui;
 
 import android.app.Activity;

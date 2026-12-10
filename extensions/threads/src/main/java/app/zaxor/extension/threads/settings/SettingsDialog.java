@@ -14,6 +14,7 @@
  *
  * The green Tap to apply changes bar and the Undo bar follow HushGram's settings dialog
  * (https://github.com/SysAdminDoc/HushGram, SettingsDialog.java).
+ * Modified by https://github.com/k4z3x0r/kazexor-patches
  */
 package app.zaxor.extension.threads.settings;
 

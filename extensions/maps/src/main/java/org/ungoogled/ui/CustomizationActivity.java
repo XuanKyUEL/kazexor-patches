@@ -1,3 +1,9 @@
+/*
+ * Source: https://github.com/bearinmindcat/morphe-patches & https://gitlab.com/johninnl/nl-morphe-patches (GPL-3.0)
+ * Modified by https://github.com/k4z3x0r/kazexor-patches
+ * Changes: Integrated Aurora X0R v4.0 hub, 222-language UI, Maps 26.49 fixes, and Driving/Thermal/GPX controls.
+ */
+
 package org.ungoogled.ui;
 
 import android.app.Activity;

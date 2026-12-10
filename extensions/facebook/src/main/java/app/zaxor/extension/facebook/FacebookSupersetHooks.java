@@ -1,5 +1,6 @@
 // extensions/facebook/src/main/java/app/zaxor/extension/facebook/FacebookSupersetHooks.java
 // Java / Android API 26+ / Wave M Superset Runtime Hooks for Facebook X0R (GPL-3.0, adapted from SysAdminDoc/HushFacebook & MorpheApp)
+// Modified by https://github.com/k4z3x0r/kazexor-patches
 // Zero-stub, 100% fail-open, thread-safe, API-26 pure (no direct API 28/30/33 symbols).
 
 package app.zaxor.extension.facebook;

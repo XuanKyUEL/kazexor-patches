@@ -10,6 +10,7 @@
  * Forked from:
  * https://github.com/SysAdminDoc/hushfeed/blob/bcc57ee555f4346c4eb1cbdae9f6ca8a3fa6fef4/extensions/tiktok/src/main/java/app/morphe/extension/tiktok/settings/SettingsBackup.java
  * Copyright 2026 Hushfeed contributors (GPL-3.0).
+ * Modified by https://github.com/k4z3x0r/kazexor-patches
  *
  * Modified for Hushfacebook (Facebook), 2026: an exact list of the switches in place of every
  * setting, no Feature Gate Lab, reset, undo or journal, an import read into a preview before

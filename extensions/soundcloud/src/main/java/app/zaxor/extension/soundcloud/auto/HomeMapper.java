@@ -1,6 +1,7 @@
 // extensions/soundcloud/src/main/java/app/zaxor/extension/soundcloud/auto/HomeMapper.java
 // Java / Pure JVM / Maps SoundCloud phone Home responses to Android Auto media items
 // Derived from johninnld/nl-morphe-patches (GPL-3.0).
+// Modified by https://github.com/k4z3x0r/kazexor-patches
 
 package app.zaxor.extension.soundcloud.auto;
 

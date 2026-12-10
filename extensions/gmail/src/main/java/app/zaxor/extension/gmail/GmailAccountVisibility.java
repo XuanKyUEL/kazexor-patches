@@ -1,5 +1,6 @@
 // extensions/gmail/src/main/java/app/zaxor/extension/gmail/GmailAccountVisibility.java
 // Inspired by Mlkem/Morphe (GPL-3.0): ca.mlkem.gmail.AccountVisibility
+// Modified by https://github.com/k4z3x0r/kazexor-patches
 // Rebuilt cleanly with zero hardcoded R8 names (reflection/interface-based) & bilingual Gmail X0R UI.
 
 package app.zaxor.extension.gmail;

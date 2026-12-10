@@ -1,5 +1,6 @@
 // patches/src/main/kotlin/app/zaxor/patches/spotify/ui/NowPlayingScrollLockPatch.kt
 // Derived from sujaan13/spotify-scroll-lock-patches (GPL-3.0), upgraded with live Spotify X0R toggle.
+// Modified by https://github.com/k4z3x0r/kazexor-patches
 
 package app.zaxor.patches.spotify.ui
 

@@ -11,6 +11,7 @@
  * is the one zeldrisho/morphe-patches found: https://github.com/zeldrisho/morphe-patches
  * The feed unit types read as ads are the ones MrxSiN/ThreadsHideAds named (2.0.0, GPL-3.0):
  * https://github.com/MrxSiN/ThreadsHideAds
+ * Modified by https://github.com/k4z3x0r/kazexor-patches
  */
 package app.zaxor.patches.threads.ads
 

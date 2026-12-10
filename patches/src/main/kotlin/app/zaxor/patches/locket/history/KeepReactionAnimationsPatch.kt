@@ -1,6 +1,7 @@
 // patches/src/main/kotlin/app/zaxor/patches/locket/history/KeepReactionAnimationsPatch.kt
 // Kotlin / Morphe Patcher (JVM 11, Android API 26) / Keep reaction emoji rain visible when Android animations are off
 // Inspired by toidicakhia/morphe-app-patches@34a226fd (GPL-3.0).
+// Modified by https://github.com/k4z3x0r/kazexor-patches
 
 package app.zaxor.patches.locket.history
 

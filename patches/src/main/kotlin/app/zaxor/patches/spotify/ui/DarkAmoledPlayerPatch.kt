@@ -1,5 +1,6 @@
 // patches/src/main/kotlin/app/zaxor/patches/spotify/ui/DarkAmoledPlayerPatch.kt
 // Derived from pablobaro/pablobaro-morphe-patches DarkPlayer.kt (GPL-3.0), upgraded to 100% live runtime palette switching.
+// Modified by https://github.com/k4z3x0r/kazexor-patches
 
 package app.zaxor.patches.spotify.ui
 

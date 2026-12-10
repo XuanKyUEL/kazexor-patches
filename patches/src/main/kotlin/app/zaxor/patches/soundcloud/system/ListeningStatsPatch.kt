@@ -1,6 +1,7 @@
 // patches/src/main/kotlin/app/zaxor/patches/soundcloud/system/ListeningStatsPatch.kt
 // Kotlin / Morphe Patcher 2.7 (JVM 11, Android API 26) / 100% private local on-device listening statistics
 // Portions derived from Allvoid/arsound ListeningStatsPatch (GPL-3.0).
+// Modified by https://github.com/k4z3x0r/kazexor-patches
 
 package app.zaxor.patches.soundcloud.system
 

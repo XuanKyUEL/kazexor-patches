@@ -7,6 +7,7 @@
  * Forked from https://github.com/SysAdminDoc/Hushfacebook at 0afb0e33 (GPL-3.0),
  * which forked it from
  * https://github.com/andrewliang25/morphe-patches/blob/5db2e57e133aede5297c48b419168cf30fd89953/extensions/extension/src/main/java/app/andrewliang/extension/ExternalBrowser.java
+ * Modified by https://github.com/k4z3x0r/kazexor-patches
  * Copyright 2026 Andrew Liang (GPL-3.0).
  *
  * Modified for HushThreads (Threads), 2026.

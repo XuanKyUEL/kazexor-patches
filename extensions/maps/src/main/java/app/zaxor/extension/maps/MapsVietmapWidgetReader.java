@@ -11,6 +11,7 @@ import java.util.regex.Pattern;
 /**
  * Pure parser for VIETMAP LIVE's official home-screen widget RemoteViews hierarchy
  * (adapted from ShindouAris/morphe-patches GPL-3.0 commit c1c222e, 2026-12-07).
+ * Modified by https://github.com/k4z3x0r/kazexor-patches
  *
  * Extracts current speed (km/h), road speed limit (km/h), overspeed status, and
  * upcoming camera/speed-limit warning distance in meters without root or VietMap patching.

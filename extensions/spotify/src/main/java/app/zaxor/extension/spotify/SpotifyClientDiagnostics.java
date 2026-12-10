@@ -1,5 +1,6 @@
 // extensions/spotify/src/main/java/app/zaxor/extension/spotify/SpotifyClientDiagnostics.java
 // Java / Android API 26+ / Read-only Spotify Client Diagnostics (adapted from pablobaro/pablobaro-morphe-patches, GPL-3.0)
+// Modified by https://github.com/k4z3x0r/kazexor-patches
 // Never logs tokens, cookies, headers, query strings, raw URLs, or exception messages. Strictly read-only.
 
 package app.zaxor.extension.spotify;

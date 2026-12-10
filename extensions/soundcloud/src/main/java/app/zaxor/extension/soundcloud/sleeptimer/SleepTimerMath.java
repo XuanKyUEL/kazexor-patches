@@ -1,6 +1,7 @@
 // extensions/soundcloud/src/main/java/app/zaxor/extension/soundcloud/sleeptimer/SleepTimerMath.java
 // Java / Pure JVM / Circular sleep timer angle, inertia, formatting & preset math
 // Derived from 2kshoka/morphe-patches (GPL-3.0), upgraded for VI/EN bilingual support.
+// Modified by https://github.com/k4z3x0r/kazexor-patches
 
 package app.zaxor.extension.soundcloud.sleeptimer;
 

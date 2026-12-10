@@ -1,6 +1,7 @@
 // patches/src/main/kotlin/app/zaxor/patches/soundcloud/ui/StopIdleDiscoverAnimationsPatch.kt
 // Kotlin / Morphe Patcher 2.7 (JVM 11, Android API 26) / Stops idle infinite Compose animations on Discover tab
 // Portions derived from Allvoid/arsound FeedMuteIconPatch (GPL-3.0).
+// Modified by https://github.com/k4z3x0r/kazexor-patches
 
 package app.zaxor.patches.soundcloud.ui
 

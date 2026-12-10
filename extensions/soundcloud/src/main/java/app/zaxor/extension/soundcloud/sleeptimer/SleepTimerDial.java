@@ -1,6 +1,7 @@
 // extensions/soundcloud/src/main/java/app/zaxor/extension/soundcloud/sleeptimer/SleepTimerDial.java
 // Java / Android API 26+ / Circular haptic sleep timer selector dial (bilingual VI/EN)
 // Derived from 2kshoka/morphe-patches (GPL-3.0).
+// Modified by https://github.com/k4z3x0r/kazexor-patches
 
 package app.zaxor.extension.soundcloud.sleeptimer;
 

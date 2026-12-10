@@ -1,5 +1,6 @@
 // extensions/gmail/src/main/java/app/zaxor/extension/gmail/GmailAvatars.java
 // Portions derived from bearinmindcat/morphe-patches (GPL-3.0): org.ungoogled.gmail.Avatars
+// Modified by https://github.com/k4z3x0r/kazexor-patches
 // Upgraded for Gmail X0R with live Settings toggle.
 
 package app.zaxor.extension.gmail;

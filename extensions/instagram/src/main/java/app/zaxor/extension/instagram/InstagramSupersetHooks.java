@@ -1,5 +1,6 @@
 // extensions/instagram/src/main/java/app/zaxor/extension/instagram/InstagramSupersetHooks.java
 // Java / Android API 26+ / Wave M Superset Runtime Hooks for Instagram X0R (GPL-3.0, adapted from SysAdminDoc/HushGram)
+// Modified by https://github.com/k4z3x0r/kazexor-patches
 // Zero-stub, 100% fail-open, thread-safe, API-26 pure.
 
 package app.zaxor.extension.instagram;

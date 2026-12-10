@@ -29,6 +29,7 @@ import java.util.zip.ZipOutputStream;
  * into a temporary ZIP archive for user-initiated export via Android's Storage Access Framework
  * (ACTION_CREATE_DOCUMENT).
  * Ported from ShindouAris/morphe-patches-google-maps (GPL-3.0).
+ * Modified by https://github.com/k4z3x0r/kazexor-patches
  */
 final class DebugLogExport {
     static final int MAX_LOGCAT_BYTES = 4 * 1024 * 1024;

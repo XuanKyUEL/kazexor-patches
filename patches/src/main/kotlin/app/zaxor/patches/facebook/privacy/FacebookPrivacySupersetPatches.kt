@@ -1,6 +1,7 @@
 // patches/src/main/kotlin/app/zaxor/patches/facebook/privacy/FacebookPrivacySupersetPatches.kt
 // Kotlin / Morphe Patcher 2.7 (JVM 11, Android API 26) / 7 Wave M Privacy & Anti-Tracking Superset patches for Facebook X0R
 // Adapted from SysAdminDoc/HushFacebook (GPL-3.0) with zero hardcoded Redex class names.
+// Modified by https://github.com/k4z3x0r/kazexor-patches
 
 package app.zaxor.patches.facebook.privacy
 

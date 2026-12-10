@@ -17,6 +17,7 @@
  *
  * Modified for Hushfacebook (Facebook), 2026. The Facebook target followed
  * https://github.com/andrewliang25/morphe-patches/blob/5db2e57e133aede5297c48b419168cf30fd89953/patches/src/main/kotlin/app/andrewliang/patches/shared/Constants.kt
+ * Modified by https://github.com/k4z3x0r/kazexor-patches
  * (GPL-3.0, Andrew Liang). HushThreads replaced it with the Threads target.
  *
  * Central Morphe `Compatibility` metadata so Morphe Manager shows human-readable app names.

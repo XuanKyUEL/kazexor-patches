@@ -1,6 +1,7 @@
 // extensions/gmail/src/main/java/app/zaxor/extension/gmail/GmailPush.java
 // Java / Android API 26+ / MicroG-RE 7.4.0+ FCM/GNP push token re-registration & routing
 // Portions derived from bearinmindcat/morphe-patches (org.ungoogled.gmail.Push, GPL-3.0).
+// Modified by https://github.com/k4z3x0r/kazexor-patches
 
 package app.zaxor.extension.gmail;
 

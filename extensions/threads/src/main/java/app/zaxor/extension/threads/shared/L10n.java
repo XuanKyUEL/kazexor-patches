@@ -10,6 +10,7 @@
  * Forked from:
  * https://github.com/SysAdminDoc/hushfeed/blob/1f1f81a29ffbe8468a41067b22c05a50283ef9c4/extensions/tiktok/src/main/java/app/morphe/extension/tiktok/settings/L10n.java
  * Copyright 2026 Hushfeed contributors (GPL-3.0).
+ * Modified by https://github.com/k4z3x0r/kazexor-patches
  *
  * Modified for Hushfacebook (Facebook), 2026: moved into the shared library so the settings
  * code there reads the same tables, the pseudo-locales en-XA and ar-XB, list joining and

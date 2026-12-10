@@ -1,5 +1,6 @@
 // extensions/gmail/src/main/java/app/zaxor/extension/gmail/GmailDone.java
 // Portions derived from bearinmindcat/morphe-patches (GPL-3.0): org.ungoogled.gmail.Done
+// Modified by https://github.com/k4z3x0r/kazexor-patches
 // Adapted for Gmail X0R by K4Z3X0R.
 
 package app.zaxor.extension.gmail;

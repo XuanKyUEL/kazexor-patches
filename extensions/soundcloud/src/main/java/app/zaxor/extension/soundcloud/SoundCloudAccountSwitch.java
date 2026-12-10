@@ -1,6 +1,7 @@
 // extensions/soundcloud/src/main/java/app/zaxor/extension/soundcloud/SoundCloudAccountSwitch.java
 // Java / Android API 26+ / Multi-account switcher & Android hidden-account sign-in recovery
 // Inspired by Allvoid/arsound AccountSwitchPatch & SignInAccountPatch (GPL-3.0).
+// Modified by https://github.com/k4z3x0r/kazexor-patches
 
 package app.zaxor.extension.soundcloud;
 

@@ -1,5 +1,6 @@
 /*
  * Derived from quwi26/Quwis-Patches (GPL-3.0) and adapted for KazeXor Chess X0R.
+ * Modified by https://github.com/k4z3x0r/kazexor-patches
  */
 package app.zaxor.patches.chess.gamereview
 

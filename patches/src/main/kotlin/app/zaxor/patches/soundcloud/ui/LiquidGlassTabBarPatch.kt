@@ -1,6 +1,7 @@
 // patches/src/main/kotlin/app/zaxor/patches/soundcloud/ui/LiquidGlassTabBarPatch.kt
 // Kotlin / Morphe Patcher 2.7 (JVM 11, Android API 26) / Live-tunable AGSL Liquid Glass tab bar & mini-player
 // Portions derived from 2kshoka/morphe-patches (GPL-3.0).
+// Modified by https://github.com/k4z3x0r/kazexor-patches
 
 package app.zaxor.patches.soundcloud.ui
 

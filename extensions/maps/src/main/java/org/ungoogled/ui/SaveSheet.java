@@ -1,3 +1,9 @@
+/*
+ * Source: https://gitlab.com/johninnl/nl-morphe-patches (GPL-3.0)
+ * Modified by https://github.com/k4z3x0r/kazexor-patches
+ * Changes: Hardened sheet lifecycle and integrated with KazeXor Maps settings.
+ */
+
 package org.ungoogled.ui;
 
 import android.app.Activity;

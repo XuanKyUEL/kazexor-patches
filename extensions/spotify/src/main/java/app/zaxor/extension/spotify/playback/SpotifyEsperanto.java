@@ -1,6 +1,7 @@
 // extensions/spotify/src/main/java/app/zaxor/extension/spotify/playback/SpotifyEsperanto.java
 // Java / Android API 26+ / Protobuf request builders & state parsers for Spotify Esperanto services
 // Derived from spicetify/morphe-patches, farbener/shuffle-plus-spotify & DesmondNdunda/Nightwave (GPL-3.0).
+// Modified by https://github.com/k4z3x0r/kazexor-patches
 
 package app.zaxor.extension.spotify.playback;
 

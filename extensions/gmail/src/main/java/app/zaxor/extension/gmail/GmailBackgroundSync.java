@@ -1,6 +1,7 @@
 // extensions/gmail/src/main/java/app/zaxor/extension/gmail/GmailBackgroundSync.java
 // Java / Android API 26+ / MicroG-RE periodic mail sync scheduler for Gmail X0R
 // Portions derived from bearinmindcat/morphe-patches (org.ungoogled.gmail.BackgroundSync, GPL-3.0).
+// Modified by https://github.com/k4z3x0r/kazexor-patches
 
 package app.zaxor.extension.gmail;
 

@@ -1,6 +1,7 @@
 // extensions/soundcloud/src/main/java/app/zaxor/extension/soundcloud/dsp/Biquad.java
 // Java / Pure JVM DSP / Robert Bristow-Johnson Audio EQ Cookbook biquad filter with click-free gliding
 // Derived from Allvoid/arsound (GPL-3.0).
+// Modified by https://github.com/k4z3x0r/kazexor-patches
 
 package app.zaxor.extension.soundcloud.dsp;
 

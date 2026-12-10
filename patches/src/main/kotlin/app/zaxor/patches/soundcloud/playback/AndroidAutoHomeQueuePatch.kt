@@ -1,6 +1,7 @@
 // patches/src/main/kotlin/app/zaxor/patches/soundcloud/playback/AndroidAutoHomeQueuePatch.kt
 // Kotlin / Morphe Patcher 2.7 (JVM 11, Android API 26) / Android Auto Home SDUI & Up Next Queue Export
 // Portions derived from johninnld/nl-morphe-patches and longthree1/morphe-patches (GPL-3.0).
+// Modified by https://github.com/k4z3x0r/kazexor-patches
 
 package app.zaxor.patches.soundcloud.playback
 

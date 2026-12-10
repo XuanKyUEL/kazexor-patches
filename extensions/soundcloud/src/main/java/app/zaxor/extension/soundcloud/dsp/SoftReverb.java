@@ -1,6 +1,7 @@
 // extensions/soundcloud/src/main/java/app/zaxor/extension/soundcloud/dsp/SoftReverb.java
 // Java / Pure JVM DSP / Lightweight Schroeder stereo reverb (4 damped comb + 2 all-pass per channel)
 // Derived from Allvoid/arsound (GPL-3.0).
+// Modified by https://github.com/k4z3x0r/kazexor-patches
 
 package app.zaxor.extension.soundcloud.dsp;
 

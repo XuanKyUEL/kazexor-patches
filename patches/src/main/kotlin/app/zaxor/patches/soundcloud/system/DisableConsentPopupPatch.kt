@@ -1,6 +1,7 @@
 // patches/src/main/kotlin/app/zaxor/patches/soundcloud/system/DisableConsentPopupPatch.kt
 // Kotlin / Morphe Patcher 2.7 (JVM 11, Android API 26) / Skip OneTrust consent popup via SoundCloud's NoopPrivacyConsentController
 // Portions derived from V4n1X/morphe-patches & 2kshoka/morphe-patches (GPL-3.0).
+// Modified by https://github.com/k4z3x0r/kazexor-patches
 
 package app.zaxor.patches.soundcloud.system
 

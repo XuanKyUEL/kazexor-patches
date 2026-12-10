@@ -1,6 +1,7 @@
 // patches/src/main/kotlin/app/zaxor/patches/spotify/system/DiagnoseSpotifyClientPatch.kt
 // Kotlin / Morphe Patcher 2.7 (JVM 11, Android API 26) / Read-Only Spotify Client Diagnostics
 // Adapted from pablobaro/pablobaro-morphe-patches (GPL-3.0). Zero obfuscated class anchors, zero token logging.
+// Modified by https://github.com/k4z3x0r/kazexor-patches
 
 package app.zaxor.patches.spotify.system
 

@@ -1,5 +1,6 @@
 // patches/src/main/kotlin/app/zaxor/patches/spotify/playback/RandomSongPickerPatch.kt
 // Derived from spicetify/morphe-patches (GPL-3.0).
+// Modified by https://github.com/k4z3x0r/kazexor-patches
 
 package app.zaxor.patches.spotify.playback
 

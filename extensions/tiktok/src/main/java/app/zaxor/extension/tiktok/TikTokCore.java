@@ -1,6 +1,7 @@
 // extensions/tiktok/src/main/java/app/zaxor/extension/tiktok/TikTokCore.java
 // Java / Android API 26+ / Unified TikTok X0R Feature Enum, Feed/Ad/Telemetry/URL Filter & Runtime
 // GPL-3.0 credits: SysAdminDoc/hushfeed (89a84da), icysymmetra/tiktok-patches-for-morphe (8759b34), MorpheApp
+// Modified by https://github.com/k4z3x0r/kazexor-patches
 
 package app.zaxor.extension.tiktok;
 

@@ -9,6 +9,7 @@
  *
  * The country, network code and carrier of each region follow Hushfeed's SIM presets
  * (https://github.com/SysAdminDoc/hushfeed, GPL-3.0).
+ * Modified by https://github.com/k4z3x0r/kazexor-patches
  */
 package app.zaxor.extension.threads.misc;
 

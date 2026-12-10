@@ -1,6 +1,7 @@
 // extensions/tinder/src/main/java/app/zaxor/extension/tinder/TinderBlockButton.java
 // Java / Android API 26+ / Dynamic zero-hardcoded-R8 Block User Button + Confirm Super Like + Swipe Stats hook
 // Inspired by WaggBR/Wagg13Patch_Morphe TinderSwipeBlockUserPatch (GPL-3.0), upgraded to dynamic resolution & live toggle.
+// Modified by https://github.com/k4z3x0r/kazexor-patches
 
 package app.zaxor.extension.tinder;
 

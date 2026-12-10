@@ -1,6 +1,7 @@
 // extensions/soundcloud/src/main/java/app/zaxor/extension/soundcloud/sleeptimer/SleepTimerIds.java
 // Java / Android API 26+ / Dynamic runtime resource ID resolver for injected TrackMenuItem rows
 // Portions derived from 2kshoka/morphe-patches (GPL-3.0).
+// Modified by https://github.com/k4z3x0r/kazexor-patches
 
 package app.zaxor.extension.soundcloud.sleeptimer;
 

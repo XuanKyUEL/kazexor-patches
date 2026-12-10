@@ -1,6 +1,7 @@
 // extensions/spotify/src/main/java/app/zaxor/extension/spotify/ui/SpotifyHomeScrollRestore.java
 // Java / Android API 26+ / Live-toggleable Home vertical & carousel scroll position restoration
 // Derived from sircoderin/morphe-patches (GPL-3.0), enhanced with live SpotifySettings guard.
+// Modified by https://github.com/k4z3x0r/kazexor-patches
 
 package app.zaxor.extension.spotify.ui;
 

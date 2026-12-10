@@ -6,6 +6,7 @@
 /*
  * Copyright 2026 HushThreads contributors
  * https://github.com/SysAdminDoc/HushThreads
+ * Modified by https://github.com/k4z3x0r/kazexor-patches
  *
  * Found by reading 449 and 448 and by a method trace of 449 on an emulator (2026-10-02), and
  * carried to 450 by reading its reshaped PostVideo and playback effect (2026-10-06). The Instagram

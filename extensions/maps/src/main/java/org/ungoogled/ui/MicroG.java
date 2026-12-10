@@ -1,3 +1,9 @@
+/*
+ * Source: https://github.com/bearinmindcat/morphe-patches & https://gitlab.com/johninnl/nl-morphe-patches (GPL-3.0)
+ * Modified by https://github.com/k4z3x0r/kazexor-patches
+ * Changes: Added MicroG-RE 7.5+ hidden-account diagnostics and Maps 26.49 compatibility.
+ */
+
 package org.ungoogled.ui;
 
 import android.accounts.Account;

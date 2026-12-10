@@ -1,6 +1,7 @@
 /*
  * Dynamic Meta AI MobileConfig prefix technique adapted from De-Vanced / ReVanced (GPL-3.0).
  * Plugin gate integration adapted from HushMessenger (GPL-3.0).
+ * Modified by https://github.com/k4z3x0r/kazexor-patches
  */
 package app.zaxor.patches.messenger.ads
 

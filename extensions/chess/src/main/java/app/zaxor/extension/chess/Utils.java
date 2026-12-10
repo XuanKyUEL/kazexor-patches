@@ -1,5 +1,6 @@
 /*
  * Derived from ImNoammm/Noams-Morphe-Patches, hyzor/hyzor-morphe-patches,
+ * Modified by https://github.com/k4z3x0r/kazexor-patches
  * quwi26/Quwis-Patches, and PrathxmOp/Prathxm-Patches (GPL-3.0),
  * expanded into KazeXor Chess X0R.
  */

@@ -1,6 +1,7 @@
 // patches/src/main/kotlin/app/zaxor/patches/soundcloud/playback/PlayAlongWithOtherAppsPatch.kt
 // Kotlin / Morphe Patcher 2.7 (JVM 11, Android API 26) / Play audio alongside other apps (still pauses for calls)
 // Portions derived from Allvoid/arsound (GPL-3.0).
+// Modified by https://github.com/k4z3x0r/kazexor-patches
 
 package app.zaxor.patches.soundcloud.playback
 

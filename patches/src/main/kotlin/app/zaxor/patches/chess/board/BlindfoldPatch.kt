@@ -1,5 +1,6 @@
 /*
  * Derived from PrathxmOp/Prathxm-Patches (GPL-3.0) and hardened for Chess.com 4.10.33-googleplay.
+ * Modified by https://github.com/k4z3x0r/kazexor-patches
  */
 package app.zaxor.patches.chess.board
 

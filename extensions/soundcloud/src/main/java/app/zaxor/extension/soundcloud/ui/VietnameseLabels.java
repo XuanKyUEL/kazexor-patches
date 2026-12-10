@@ -1,6 +1,7 @@
 // extensions/soundcloud/src/main/java/app/zaxor/extension/soundcloud/ui/VietnameseLabels.java
 // Java / Android API 26+ / Dynamic Vietnamese translation for SoundCloud SDUI & section labels
 // Derived from longthree1/morphe-patches (GPL-3.0).
+// Modified by https://github.com/k4z3x0r/kazexor-patches
 
 package app.zaxor.extension.soundcloud.ui;
 

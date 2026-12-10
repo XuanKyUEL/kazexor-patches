@@ -1,6 +1,7 @@
 /*
  * Ported and adapted for KazeXor Patches (Threads X0R) from
  * https://github.com/SysAdminDoc/HushThreads (GPL-3.0).
+ * Modified by https://github.com/k4z3x0r/kazexor-patches
  */
 package app.zaxor.extension.threads.shared;
 

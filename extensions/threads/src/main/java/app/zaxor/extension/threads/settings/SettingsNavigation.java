@@ -12,6 +12,7 @@
  *
  * The main page and category pages follow HushGram's settings screen
  * (https://github.com/SysAdminDoc/HushGram, HushgramPreferenceFragment.java and SettingsDialog.java).
+ * Modified by https://github.com/k4z3x0r/kazexor-patches
  */
 package app.zaxor.extension.threads.settings;
 

@@ -1,6 +1,7 @@
 /*
  * The online-game activity list below is from PrathxmOp's isLiveMatch() fair-play gate.
  * https://github.com/PrathxmOp/Prathxm-Patches (GPL-3.0)
+ * Modified by https://github.com/k4z3x0r/kazexor-patches
  */
 
 package app.zaxor.extension.chess.gamereview;

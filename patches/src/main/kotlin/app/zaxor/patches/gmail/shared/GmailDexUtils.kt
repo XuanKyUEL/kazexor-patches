@@ -1,6 +1,7 @@
 // patches/src/main/kotlin/app/zaxor/patches/gmail/shared/GmailDexUtils.kt
 // Kotlin / Morphe Patcher 2.7 / DEX structural discovery, label-safe injection & MicroG-RE routing helpers for Gmail X0R
 // Portions derived from bearinmindcat/morphe-patches (org.ungoogled.patches.gmail.GmailDex & shared, GPL-3.0).
+// Modified by https://github.com/k4z3x0r/kazexor-patches
 
 package app.zaxor.patches.gmail.shared
 

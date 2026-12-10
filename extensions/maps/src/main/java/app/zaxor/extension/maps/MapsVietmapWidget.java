@@ -21,6 +21,7 @@ import java.util.List;
 /**
  * 100% Non-Root AppWidgetHost reader for stock VIETMAP LIVE's VMAlertWidgetProvider
  * (adapted from ShindouAris/morphe-patches GPL-3.0 commit c1c222e, 2026-12-07).
+ * Modified by https://github.com/k4z3x0r/kazexor-patches
  *
  * Uses Android's standard ACTION_APPWIDGET_BIND user consent flow (zero root, zero VietMap
  * patching, zero QUERY_ALL_PACKAGES) and feeds live speed limits & upcoming camera alerts

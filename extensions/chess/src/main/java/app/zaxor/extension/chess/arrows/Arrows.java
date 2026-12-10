@@ -1,5 +1,6 @@
 /*
  * Derived from hyzor/hyzor-morphe-patches, quwi26/Quwis-Patches, and PrathxmOp/Prathxm-Patches (GPL-3.0),
+ * Modified by https://github.com/k4z3x0r/kazexor-patches
  * adapted for KazeXor Chess X0R.
  */
 package app.zaxor.extension.chess.arrows;

@@ -1,6 +1,7 @@
 // patches/src/main/kotlin/app/zaxor/patches/soundcloud/ui/CuratedThemePalettePatch.kt
 // Kotlin / Morphe Patcher 2.7 (JVM 11, Android API 26) / Curated dark color palettes (Catppuccin, Nord, Dracula, Tokyo Night, Midnight Ocean)
 // Inspired by Allvoid/arsound ThemeCatalog (GPL-3.0).
+// Modified by https://github.com/k4z3x0r/kazexor-patches
 
 package app.zaxor.patches.soundcloud.ui
 

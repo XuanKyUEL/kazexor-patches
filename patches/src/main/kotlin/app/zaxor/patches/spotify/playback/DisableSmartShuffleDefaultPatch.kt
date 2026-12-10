@@ -1,6 +1,7 @@
 // patches/src/main/kotlin/app/zaxor/patches/spotify/playback/DisableSmartShuffleDefaultPatch.kt
 // Kotlin / Morphe Patcher 2.7 / Version-resilient Disable Smart Shuffle default (zero hardcoded Lp/*)
 // Inspired by dunecache/oyasumi-patches (GPL-3.0), upgraded to structural resolution & runtime switch.
+// Modified by https://github.com/k4z3x0r/kazexor-patches
 
 package app.zaxor.patches.spotify.playback
 

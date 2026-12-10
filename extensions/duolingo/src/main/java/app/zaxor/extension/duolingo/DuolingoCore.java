@@ -1,6 +1,7 @@
 // extensions/duolingo/src/main/java/app/zaxor/extension/duolingo/DuolingoCore.java
 // Java / Android API 26+ / Unified Duolingo X0R Feature Enum, Study Focus Pomodoro Timer & Runtime
 // GPL-3.0 credits (incl. §7(b)): hyzor/hyzor-morphe-patches (4aad84e), hxreborn/morphe-patches (e898390), MorpheApp
+// Modified by https://github.com/k4z3x0r/kazexor-patches
 
 package app.zaxor.extension.duolingo;
 

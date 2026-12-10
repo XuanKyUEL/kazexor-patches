@@ -1,5 +1,6 @@
 // patches/src/main/kotlin/app/zaxor/patches/gmail/privacy/GmailAccountSwitcherVisibilityPatch.kt
 // Inspired by Mlkem/Morphe (GPL-3.0): ca.mlkem.gmail.GmailPatches
+// Modified by https://github.com/k4z3x0r/kazexor-patches
 // Modernized for Gmail X0R with 100% structural discovery (zero hardcoded R8 class or method names).
 
 package app.zaxor.patches.gmail.privacy

@@ -10,6 +10,7 @@
  * Modified for Hushfacebook (Facebook), 2026.
  * Copyright 2026 Hushfeed contributors
  * https://github.com/SysAdminDoc/hushfeed
+ * Modified by https://github.com/k4z3x0r/kazexor-patches
  *
  * Built on icysymmetra/tiktok-patches-for-morphe (GPL-3.0).
  */

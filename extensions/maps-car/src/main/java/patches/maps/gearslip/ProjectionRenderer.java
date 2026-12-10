@@ -1,3 +1,9 @@
+/*
+ * Source: https://gitlab.com/johninnl/nl-morphe-patches (GPL-3.0)
+ * Modified by https://github.com/k4z3x0r/kazexor-patches
+ * Changes: Hardened projection renderer bounds for Maps 26.47/26.49 Android Auto.
+ */
+
 package patches.maps.gearslip;
 
 import android.app.Service;

@@ -1,6 +1,7 @@
 // patches/src/main/kotlin/app/zaxor/patches/spotify/ui/CustomThemePalettePatch.kt
 // Kotlin / Morphe Patcher 2.7 / Pitch-black AMOLED + 6 curated dark palettes across XML resources & Compose literals
 // Derived from pablobaro/pablobaro-morphe-patches (GPL-3.0), expanded with curated studio palettes.
+// Modified by https://github.com/k4z3x0r/kazexor-patches
 
 package app.zaxor.patches.spotify.ui
 

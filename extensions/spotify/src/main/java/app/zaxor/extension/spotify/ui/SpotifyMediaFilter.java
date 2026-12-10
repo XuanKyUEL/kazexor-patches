@@ -1,6 +1,7 @@
 // extensions/spotify/src/main/java/app/zaxor/extension/spotify/ui/SpotifyMediaFilter.java
 // Java / Android API 26+ / Independent live-toggleable Audio-Only Mode (video codecs) & Minimal Data Saver (cover images)
 // Derived from menipdf-svg/Spotify-patch (GPL-3.0), upgraded from always-on to independent live switches (default OFF).
+// Modified by https://github.com/k4z3x0r/kazexor-patches
 
 package app.zaxor.extension.spotify.ui;
 

@@ -1,6 +1,7 @@
 // patches/src/main/kotlin/app/zaxor/patches/spotify/ui/RestoreHomeScrollPatch.kt
 // Kotlin / Morphe Patcher 2.7 / Live-toggleable Home vertical & carousel scroll position restoration
 // Derived from sircoderin/morphe-patches (GPL-3.0), upgraded with Spotify X0R live toggle & safe diagnostics.
+// Modified by https://github.com/k4z3x0r/kazexor-patches
 
 package app.zaxor.patches.spotify.ui
 

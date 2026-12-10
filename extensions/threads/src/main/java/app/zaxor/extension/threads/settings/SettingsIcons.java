@@ -9,6 +9,7 @@
  *
  * Copyright 2026 Hushfacebook contributors
  * https://github.com/SysAdminDoc/Hushfacebook
+ * Modified by https://github.com/k4z3x0r/kazexor-patches
  *
  * Material Design outlined icons, Copyright Google LLC, Apache-2.0.
  * Source revision: bd8cb85bd4bad964fe6918f79665bb40c3a8efef. See NOTICE for the license.

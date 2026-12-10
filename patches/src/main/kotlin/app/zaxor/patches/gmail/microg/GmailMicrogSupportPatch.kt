@@ -1,6 +1,7 @@
 // patches/src/main/kotlin/app/zaxor/patches/gmail/microg/GmailMicrogSupportPatch.kt
 // Kotlin / Morphe Patcher 2.7 / Side-by-side non-root MicroG-RE support for Gmail X0R
 // Portions derived from bearinmindcat/morphe-patches (GPL-3.0).
+// Modified by https://github.com/k4z3x0r/kazexor-patches
 // SECURITY POLICY: Play Protect / device certification screens are strictly NOT bypassed.
 
 package app.zaxor.patches.gmail.microg

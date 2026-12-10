@@ -1,6 +1,7 @@
 // extensions/soundcloud/src/main/java/app/zaxor/extension/soundcloud/ui/SoundCloudLikesWidgetFix.java
 // Java / Android API 26+ / Safe BitmapFactory decoding for Likes widget + Android 8-10 edge-to-edge guard
 // Portions derived from Allvoid/arsound (GPL-3.0).
+// Modified by https://github.com/k4z3x0r/kazexor-patches
 
 package app.zaxor.extension.soundcloud.ui;
 

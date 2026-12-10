@@ -1,6 +1,7 @@
 // patches/src/main/kotlin/app/zaxor/patches/facebooklite/FacebookLitePatches.kt
 // Kotlin / Morphe Patcher 2.7 (JVM 11, Android API 26) / 9 Non-Root Policy-Clean Patches for Facebook Lite X0R
 // GPL-3.0 credits: sonnytf/patches (7aefa49), MorpheApp
+// Modified by https://github.com/k4z3x0r/kazexor-patches
 
 package app.zaxor.patches.facebooklite
 

@@ -12,6 +12,7 @@
  *
  * Forked from:
  * https://github.com/andrewliang25/morphe-patches/blob/5db2e57e133aede5297c48b419168cf30fd89953/extensions/extension/src/main/java/app/andrewliang/extension/DashSave.java
+ * Modified by https://github.com/k4z3x0r/kazexor-patches
  * Copyright 2026 Andrew Liang (GPL-3.0).
  *
  * Modified for Hushfacebook (Facebook), 2026.

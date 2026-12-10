@@ -1,5 +1,6 @@
 // extensions/discord/src/main/java/app/zaxor/extension/discord/DiscordGifGridPause.java
 // Java / Android API 26+ / Grid-aware GIF picker pauser (adapted from Axandel GPL-3.0 + live toggle & 356.11 reflection)
+// Modified by https://github.com/k4z3x0r/kazexor-patches
 
 package app.zaxor.extension.discord;
 

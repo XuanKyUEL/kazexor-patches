@@ -22,6 +22,7 @@ import android.widget.TextView;
 /**
  * Runtime half of the Ungoogled Maps UI patches, merged into Maps as a patch
  * extension. Ported from the ungoogled-maps build tooling's classes11.dex.
+ * Modified by https://github.com/k4z3x0r/kazexor-patches
  *
  * "Rectangle shapes" uses two mechanisms, both keyed off one preference:
  *

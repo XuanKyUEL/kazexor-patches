@@ -1,5 +1,6 @@
 /*
  * Adapted from HushMessenger / Hushfacebook / Andrew Liang morphe-patches (GPL-3.0).
+ * Modified by https://github.com/k4z3x0r/kazexor-patches
  * See NOTICE and docs/messenger/THIRD_PARTY_NOTICES.md.
  */
 package app.zaxor.patches.messenger.setup

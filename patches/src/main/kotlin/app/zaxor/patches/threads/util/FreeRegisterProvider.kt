@@ -10,6 +10,7 @@
  * Modified for Hushfacebook (Facebook), 2026.
  * Copyright 2025 Morphe.
  * https://github.com/MorpheApp/morphe-patches-library
+ * Modified by https://github.com/k4z3x0r/kazexor-patches
  *
  * File-Specific License Notice (GPLv3 Section 7 Terms)
  *

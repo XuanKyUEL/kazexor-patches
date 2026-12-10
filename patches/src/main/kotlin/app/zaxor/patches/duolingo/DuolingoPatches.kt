@@ -1,6 +1,7 @@
 // patches/src/main/kotlin/app/zaxor/patches/duolingo/DuolingoPatches.kt
 // Kotlin / Morphe Patcher 2.7 (JVM 11, Android API 26) / 11 Non-Root Policy-Clean Patches for Duolingo X0R
 // GPL-3.0 credits (incl. §7(b)): hyzor/hyzor-morphe-patches (4aad84e), hxreborn/morphe-patches (e898390), MorpheApp
+// Modified by https://github.com/k4z3x0r/kazexor-patches
 
 package app.zaxor.patches.duolingo
 

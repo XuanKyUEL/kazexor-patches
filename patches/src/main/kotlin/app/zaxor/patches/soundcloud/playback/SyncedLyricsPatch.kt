@@ -1,6 +1,7 @@
 // patches/src/main/kotlin/app/zaxor/patches/soundcloud/playback/SyncedLyricsPatch.kt
 // Kotlin / Morphe Patcher 2.7 (JVM 11, Android API 26) / Synced LRCLIB lyrics viewer & real MediaMetadata capture
 // Inspired by Allvoid/arsound LyricsPatch (GPL-3.0).
+// Modified by https://github.com/k4z3x0r/kazexor-patches
 
 package app.zaxor.patches.soundcloud.playback
 

@@ -1,3 +1,9 @@
+/*
+ * Source: https://gitlab.com/johninnl/nl-morphe-patches (GPL-3.0)
+ * Modified by https://github.com/k4z3x0r/kazexor-patches
+ * Changes: Updated native guidance bindings for Google Maps 26.49.
+ */
+
 package patches.maps.gearslip;
 
 import android.content.Context;

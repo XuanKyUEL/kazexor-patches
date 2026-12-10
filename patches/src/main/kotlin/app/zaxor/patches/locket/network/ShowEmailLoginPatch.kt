@@ -1,6 +1,7 @@
 // patches/src/main/kotlin/app/zaxor/patches/locket/network/ShowEmailLoginPatch.kt
 // Kotlin / Morphe Patcher (JVM 11, Android API 26) / Keep email sign-in & sign-up visible on re-signed builds
 // Clean-room dynamic patch inspired by toidicakhia/morphe-app-patches (GPL-3.0).
+// Modified by https://github.com/k4z3x0r/kazexor-patches
 
 package app.zaxor.patches.locket.network
 

@@ -14,6 +14,7 @@
  *
  * The risk notice, the ? that keeps a switch's description in a sheet and the red "Meta can see
  * this." lines follow HushGram's settings screen (https://github.com/SysAdminDoc/HushGram,
+ * Modified by https://github.com/k4z3x0r/kazexor-patches
  * HushgramPreferenceFragment.java).
  */
 package app.zaxor.extension.threads.settings;

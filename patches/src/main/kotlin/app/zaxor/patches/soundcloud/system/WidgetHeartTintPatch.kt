@@ -1,6 +1,7 @@
 // patches/src/main/kotlin/app/zaxor/patches/soundcloud/system/WidgetHeartTintPatch.kt
 // Kotlin / Morphe Patcher 2.7 (JVM 11, Android API 26) / Dynamic album-art contrast-fitted tint on player widget heart
 // Derived from Allvoid/arsound PlayerWidgetHeartPatch (GPL-3.0).
+// Modified by https://github.com/k4z3x0r/kazexor-patches
 
 package app.zaxor.patches.soundcloud.system
 

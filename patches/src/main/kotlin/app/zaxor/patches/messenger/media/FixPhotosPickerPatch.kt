@@ -1,5 +1,6 @@
 /*
  * Adapted from mnhqngl/quang-patches (GPL-3.0). See NOTICE and docs/messenger/THIRD_PARTY_NOTICES.md.
+ * Modified by https://github.com/k4z3x0r/kazexor-patches
  */
 package app.zaxor.patches.messenger.media
 

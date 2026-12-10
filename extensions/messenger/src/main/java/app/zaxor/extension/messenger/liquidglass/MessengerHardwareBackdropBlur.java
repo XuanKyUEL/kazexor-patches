@@ -3,6 +3,7 @@
  * pure Java for the Zaxor Messenger iOS 27.3 RC Liquid Glass GPU pipeline.
  *
  * MIT License — Copyright (c) 2025-2026 pandadog
+ * Modified by https://github.com/k4z3x0r/kazexor-patches
  */
 package app.zaxor.extension.messenger.liquidglass;
 

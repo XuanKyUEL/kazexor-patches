@@ -1,3 +1,9 @@
+/*
+ * Source: https://github.com/bearinmindcat/morphe-patches (GPL-3.0)
+ * Modified by https://github.com/k4z3x0r/kazexor-patches
+ * Changes: Hardened media app discovery for Android 11+ package visibility and live toggle support.
+ */
+
 package org.ungoogled.ui;
 
 import android.content.Context;
