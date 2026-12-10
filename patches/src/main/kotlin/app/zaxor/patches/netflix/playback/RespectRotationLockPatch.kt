@@ -11,7 +11,6 @@
 
 package app.zaxor.patches.netflix.playback
 
-import app.morphe.patcher.patch.bytecodePatch
 import app.zaxor.patches.netflix.settings.netflixSettingsMenuPatch
 import app.zaxor.patches.netflix.shared.NetflixConstants.CATEGORY_PLAYBACK
 import app.zaxor.patches.netflix.shared.NetflixConstants.COMPATIBILITY_NETFLIX
@@ -19,9 +18,10 @@ import app.zaxor.patches.netflix.shared.NetflixConstants.EXTENSION_FILE
 import app.zaxor.patches.netflix.shared.NetflixFeatureId
 import app.zaxor.patches.netflix.shared.ensureOrientationIntercepted
 import app.zaxor.patches.netflix.shared.markNetflixFeatureApplied
+import app.morphe.patcher.patch.patch
 
 @Suppress("unused")
-val respectRotationLockPatch = bytecodePatch(
+val respectRotationLockPatch = patch(
     name = "Respect rotation lock",
     description = "Keeps the player on one side of landscape while auto-rotate is off via KazeXor's orientation policy state machine instead of flipping upside down. [Toggle in Settings: Live]",
     default = false,

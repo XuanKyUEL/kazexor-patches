@@ -25,6 +25,7 @@ import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.Opcode
 import com.android.tools.smali.dexlib2.iface.ClassDef
 import com.android.tools.smali.dexlib2.iface.Method
+import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.ReferenceInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.TwoRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.reference.FieldReference
@@ -329,6 +330,153 @@ internal object NetflixPolicyBinder {
             throw PatchException("Netflix policy target '$description' failed to bind any getters")
         }
         return count
+    }
+
+    /**
+     * Intercepts `iput-object` stores to [targetFieldNames] inside constructors of classes declaring
+     * all [requiredListFields] of type `Ljava/util/List;`, filtering each value via
+     * `NetflixRuntime.<runtimeFilterMethod>(List)List` with high-register-safe `invoke-static/range`.
+     */
+    fun bindListFieldStores(
+        requiredListFields: Set<String>,
+        targetFieldNames: Set<String>,
+        runtimeFilterMethod: String,
+        description: String,
+    ): Int {
+        val ownerTypes = mutableListOf<String>()
+        classDefForEach { cls ->
+            if (cls.type.startsWith(EXTENSION_PREFIX)) return@classDefForEach
+            val listFields = cls.fields.filter { it.type == "Ljava/util/List;" }.map { it.name }.toSet()
+            if (requiredListFields.all { it in listFields }) {
+                ownerTypes += cls.type
+            }
+        }
+        var hooks = 0
+        for (ownerType in ownerTypes) {
+            val mutCls = mutableClassDefBy(ownerType)
+            for (ctor in mutCls.methods) {
+                if (ctor.name != "<init>") continue
+                val insns = ctor.implementation?.instructions?.toList() ?: continue
+                for (idx in insns.indices.reversed()) {
+                    val ins = insns[idx]
+                    if (ins.opcode != Opcode.IPUT_OBJECT) continue
+                    val ref = (ins as ReferenceInstruction).reference as? FieldReference ?: continue
+                    if (ref.name !in targetFieldNames) continue
+                    val reg = (ins as TwoRegisterInstruction).registerA
+                    ctor.addInstructions(
+                        idx,
+                        """
+                            invoke-static/range {v$reg .. v$reg}, $RUNTIME_CLASS->$runtimeFilterMethod(Ljava/util/List;)Ljava/util/List;
+                            move-result-object v$reg
+                        """.trimIndent(),
+                    )
+                    hooks++
+                }
+            }
+        }
+        if (hooks == 0) {
+            throw PatchException("Netflix policy target '$description' list field stores not found")
+        }
+        return hooks
+    }
+
+    /**
+     * Wraps every `return` in a boolean-returning method through `NetflixRuntime.<runtimeFilterMethod>(String, Z)Z`,
+     * safely handling arbitrary return registers including `v16+` when `registerCount >= 2`.
+     */
+    fun bindTaggedBooleanReturns(
+        method: MutableMethod,
+        tag: String,
+        runtimeFilterMethod: String,
+    ): Int {
+        val impl = method.implementation ?: return 0
+        if (impl.registerCount < 2) return 0
+        val insns = impl.instructions.toList()
+        var hooks = 0
+        for (idx in insns.indices.reversed()) {
+            val ins = insns[idx]
+            if (ins.opcode != Opcode.RETURN) continue
+            val reg = (ins as OneRegisterInstruction).registerA
+            val strReg = if (reg == 0) 1 else 0
+            val valReg = if (reg < 16) reg else 1
+            val lines = buildList {
+                if (reg >= 16) add("move/from16 v$valReg, v$reg")
+                add("""const-string v$strReg, "${escapeSmali(tag)}"""")
+                add("invoke-static {v$strReg, v$valReg}, $RUNTIME_CLASS->$runtimeFilterMethod(Ljava/lang/String;Z)Z")
+                add("move-result v$valReg")
+                if (reg >= 16) add("move/16 v$reg, v$valReg")
+            }
+            method.addInstructions(idx, lines.joinToString("\n"))
+            hooks++
+        }
+        return hooks
+    }
+
+    /**
+     * Wraps every `return` inside 0-arg `I`/`Z` reader methods referencing [targetFieldNames] on
+     * [fieldOwnerDescriptor] via high-register-safe `invoke-static/range {v$reg .. v$reg}` (works
+     * even when `registerCount == 1` or `reg >= 16`, with zero scratch registers or synthetic branches).
+     */
+    fun bindPrimitiveFieldReaderReturns(
+        fieldOwnerDescriptor: String,
+        targetFieldNames: Set<String>,
+        intFilterMethod: String,
+        specialIntFieldName: String?,
+        specialIntFilterMethod: String?,
+        boolFilterMethod: String,
+        description: String,
+    ): Int {
+        val matches = mutableListOf<Triple<String, String, String>>()
+        classDefForEach { cls ->
+            if (cls.type.startsWith(EXTENSION_PREFIX)) return@classDefForEach
+            for (m in cls.methods) {
+                if (m.parameterTypes.isNotEmpty()) continue
+                if (m.returnType != "I" && m.returnType != "Z") continue
+                val insns = m.implementation?.instructions ?: continue
+                val readsTarget = insns.any { ins ->
+                    ins.opcode == Opcode.IGET &&
+                        ((ins as? ReferenceInstruction)?.reference as? FieldReference)?.let { ref ->
+                            ref.definingClass == fieldOwnerDescriptor && ref.name in targetFieldNames
+                        } == true
+                }
+                if (readsTarget) {
+                    matches += Triple(cls.type, m.name, m.returnType)
+                }
+            }
+        }
+        var hooks = 0
+        for ((ownerType, methodName, retType) in matches.distinct()) {
+            val mutMethod = mutableClassDefBy(ownerType).methods.firstOrNull {
+                it.name == methodName && it.parameterTypes.isEmpty() && it.returnType == retType && it.implementation != null
+            } ?: continue
+            val insns = mutMethod.implementation!!.instructions.toList()
+            val readsSpecial = specialIntFieldName != null && insns.any { ins ->
+                ins.opcode == Opcode.IGET &&
+                    ((ins as? ReferenceInstruction)?.reference as? FieldReference)?.name == specialIntFieldName
+            }
+            val filterSig = when {
+                retType == "Z" -> "$boolFilterMethod(Z)Z"
+                readsSpecial && specialIntFilterMethod != null -> "$specialIntFilterMethod(I)I"
+                else -> "$intFilterMethod(I)I"
+            }
+            for (idx in insns.indices.reversed()) {
+                val ins = insns[idx]
+                if (ins.opcode != Opcode.RETURN) continue
+                val reg = (ins as OneRegisterInstruction).registerA
+                mutMethod.addInstructions(
+                    idx,
+                    """
+                        invoke-static/range {v$reg .. v$reg}, $RUNTIME_CLASS->$filterSig
+                        move-result v$reg
+                    """.trimIndent(),
+                )
+                hooks++
+            }
+        }
+        if (hooks == 0) {
+            throw PatchException("Netflix policy target '$description' reader methods not found")
+        }
+        return hooks
     }
 
     /**

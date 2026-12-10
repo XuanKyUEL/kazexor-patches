@@ -16,9 +16,9 @@ import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLa
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.patch.booleanOption
-import app.morphe.patcher.patch.bytecodePatch
 import app.morphe.patcher.patch.classDefForEach
 import app.morphe.patcher.patch.mutableClassDefBy
+import app.morphe.patcher.patch.patch
 import app.morphe.patcher.util.smali.ExternalLabel
 import app.zaxor.patches.netflix.settings.netflixSettingsMenuPatch
 import app.zaxor.patches.netflix.shared.NetflixConstants.CATEGORY_ADS
@@ -37,7 +37,7 @@ import com.android.tools.smali.dexlib2.iface.instruction.ReferenceInstruction
 import com.android.tools.smali.dexlib2.iface.reference.MethodReference
 
 @Suppress("unused")
-val blockUmaPopupsPatch = bytecodePatch(
+val blockUmaPopupsPatch = patch(
     name = "Block UMA promo & upsell popups",
     description = "Suppresses server-pushed UMA promo, survey, and plan-upsell dialogs/banners while preserving critical blocking account alerts unless overridden. [Toggle in Settings: Live]",
     default = false,

@@ -11,7 +11,6 @@
 
 package app.zaxor.patches.netflix.playback
 
-import app.morphe.patcher.patch.bytecodePatch
 import app.zaxor.patches.netflix.settings.netflixSettingsMenuPatch
 import app.zaxor.patches.netflix.shared.NetflixConstants.CATEGORY_PLAYBACK
 import app.zaxor.patches.netflix.shared.NetflixConstants.COMPATIBILITY_NETFLIX
@@ -22,11 +21,12 @@ import app.zaxor.patches.netflix.shared.NetflixPolicyBinder.VoidGuardSpec
 import app.zaxor.patches.netflix.shared.NetflixPolicyBinder.bindMatchingVoidMethods
 import app.zaxor.patches.netflix.shared.markNetflixFeatureApplied
 import app.zaxor.patches.netflix.shared.paramTypeStrings
+import app.morphe.patcher.patch.patch
 
 private const val LAYOUT_PARAMS_TYPE = "Landroid/view/WindowManager\$LayoutParams;"
 
 @Suppress("unused")
-val keepBrightnessPatch = bytecodePatch(
+val keepBrightnessPatch = patch(
     name = "Keep screen brightness",
     description = "Stops Netflix from overriding your system screen brightness during playback. [Toggle in Settings: Live]",
     default = false,

@@ -13,11 +13,11 @@ package app.zaxor.patches.netflix.setup
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstruction
 import app.morphe.patcher.patch.PatchException
-import app.morphe.patcher.patch.bytecodePatch
+import app.morphe.patcher.patch.classDefByOrNull
 import app.morphe.patcher.patch.document
-import app.morphe.patcher.patch.packageMetadata
+import app.morphe.patcher.patch.mutableClassDefBy
+import app.morphe.patcher.patch.patch
 import app.morphe.patcher.patch.resourceFile
-import app.morphe.patcher.patch.resourcePatch
 import app.zaxor.patches.netflix.shared.NetflixConstants.CATEGORY_SETUP
 import app.zaxor.patches.netflix.shared.NetflixConstants.COMPATIBILITY_NETFLIX
 import app.zaxor.patches.netflix.shared.NetflixConstants.EXTENSION_FILE
@@ -28,7 +28,6 @@ import app.zaxor.patches.netflix.shared.markNetflixFeatureApplied
 import app.zaxor.patches.netflix.shared.paramTypeStrings
 import app.zaxor.patches.netflix.shared.setNetflixApplicationClass
 import org.w3c.dom.Element
-import java.util.WeakHashMap
 
 private object NativePayloadAnchor
 
@@ -36,28 +35,16 @@ private const val TARGET_ABI = "arm64-v8a"
 private const val NATIVE_SHIM_NAME = "libnfkill.so"
 private const val BUNDLE_PROBE_LIB = "libsqlcipher.so"
 
-private val resolvedAppDescriptors = WeakHashMap<Any, String>()
+@Suppress("unused")
+val bypassTamperProtectionPatch = patch(
+    name = "Bypass tamper protection",
+    description = "Keeps a patched (re-signed) Netflix build from killing its own process after launch using bundled libnfkill.so. Non-root compatible and preserves Widevine L1. Required for all other Netflix patches.",
+    default = true,
+) {
+    category(CATEGORY_SETUP)
+    compatibleWith(COMPATIBILITY_NETFLIX)
+    extendWith(EXTENSION_FILE)
 
-private fun storeManifestApplicationDescriptor(descriptor: String) {
-    synchronized(resolvedAppDescriptors) {
-        resolvedAppDescriptors[packageMetadata] = descriptor
-    }
-}
-
-private fun requireManifestApplicationDescriptor(): String {
-    val descriptor = synchronized(resolvedAppDescriptors) { resolvedAppDescriptors[packageMetadata] }
-    if (descriptor.isNullOrEmpty()) {
-        throw PatchException("Netflix Application class was not resolved from AndroidManifest.xml")
-    }
-    return descriptor
-}
-
-/**
- * Resource-stage bootstrapper: validates arm64-v8a APKM/APKS split presence, packages the prebuilt
- * 16 KB-aligned arm64-v8a native shim (attributed under GPL-3.0 in NOTICE & docs/PROVENANCE.md),
- * enables `android:extractNativeLibs`, and records the Application DEX descriptor per-session.
- */
-private val stageNativeTamperPayloadPatch = resourcePatch {
     execute {
         val hasArm64Split = runCatching {
             resourceFile("lib/$TARGET_ABI/$BUNDLE_PROBE_LIB").exists()
@@ -78,33 +65,16 @@ private val stageNativeTamperPayloadPatch = resourcePatch {
         dest.parentFile?.mkdirs()
         dest.outputStream().use { it.write(payload) }
 
-        document("AndroidManifest.xml").use { manifest ->
+        val appDescriptor = document("AndroidManifest.xml").use { manifest ->
             val appEl = manifest.getElementsByTagName("application").item(0) as? Element
                 ?: throw PatchException("Netflix AndroidManifest.xml missing <application> element")
             appEl.setAttribute("android:extractNativeLibs", "true")
 
             val pkgName = manifest.documentElement.getAttribute("package")
             val appName = appEl.getAttribute("android:name")
-            storeManifestApplicationDescriptor(
-                NetflixPolicyBinder.resolveApplicationDescriptor(pkgName, appName),
-            )
+            NetflixPolicyBinder.resolveApplicationDescriptor(pkgName, appName)
         }
-    }
-}
 
-@Suppress("unused")
-val bypassTamperProtectionPatch = bytecodePatch(
-    name = "Bypass tamper protection",
-    description = "Keeps a patched (re-signed) Netflix build from killing its own process after launch using bundled libnfkill.so. Non-root compatible and preserves Widevine L1. Required for all other Netflix patches.",
-    default = true,
-) {
-    category(CATEGORY_SETUP)
-    compatibleWith(COMPATIBILITY_NETFLIX)
-    dependsOn(stageNativeTamperPayloadPatch)
-    extendWith(EXTENSION_FILE)
-
-    execute {
-        val appDescriptor = requireManifestApplicationDescriptor()
         if (classDefByOrNull(appDescriptor) == null) {
             throw PatchException("Resolved Netflix Application class $appDescriptor not found in DEX")
         }

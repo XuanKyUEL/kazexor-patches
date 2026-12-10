@@ -719,7 +719,7 @@ object HermesPatcher {
                         add(stringIds.getValue("getStreakConfig"))
                     }
                     is HermesMutation.ShowUsernamesInFriendLists -> Unit
-                    is HermesMutation.InjectExtraCaptionPresets -> Unit
+                    is HermesMutation.InjectExtraCaptionPresets -> add(stringIds.getValue("overlayItems"))
                     is HermesMutation.KeepReactionAnimations -> Unit
                     is HermesMutation.InjectVietnameseCaptionPresets -> add(stringIds.getValue("overlayItems"))
                     is HermesMutation.UnlockMonthlyRewind247 ->
@@ -907,7 +907,7 @@ object HermesPatcher {
                     is HermesMutation.ShowUsernamesInFriendLists ->
                         appliedSites.add(CommunityEnhancementsRewriter.applyShowUsernamesInFriendLists(doc, m))
                     is HermesMutation.InjectExtraCaptionPresets ->
-                        appliedSites.add(CommunityEnhancementsRewriter.applyInjectExtraCaptionPresets(doc, m))
+                        appliedSites.add(CommunityEnhancementsRewriter.applyInjectExtraCaptionPresets(doc, stringIds, m))
                     is HermesMutation.KeepReactionAnimations ->
                         appliedSites.add(CommunityEnhancementsRewriter.applyKeepReactionAnimations(doc, stringIds, m))
                     is HermesMutation.InjectVietnameseCaptionPresets ->
@@ -1344,7 +1344,7 @@ object HermesPatcher {
                     add("getConstants")
                 }
                 is HermesMutation.ShowUsernamesInFriendLists -> Unit
-                is HermesMutation.InjectExtraCaptionPresets -> Unit
+                is HermesMutation.InjectExtraCaptionPresets -> add("overlayItems")
                 is HermesMutation.KeepReactionAnimations -> {
                     add("Easing"); add("quad"); add("easing"); add("reduceMotion")
                 }

@@ -11,7 +11,6 @@
 
 package app.zaxor.patches.netflix.playback
 
-import app.morphe.patcher.patch.bytecodePatch
 import app.zaxor.patches.netflix.settings.netflixSettingsMenuPatch
 import app.zaxor.patches.netflix.shared.NetflixConstants.CATEGORY_PLAYBACK
 import app.zaxor.patches.netflix.shared.NetflixConstants.COMPATIBILITY_NETFLIX
@@ -22,9 +21,10 @@ import app.zaxor.patches.netflix.shared.NetflixPolicyBinder.ParameterFilterSpec
 import app.zaxor.patches.netflix.shared.NetflixPolicyBinder.bindBooleanFieldReaders
 import app.zaxor.patches.netflix.shared.NetflixPolicyBinder.bindBooleanParameterFilter
 import app.zaxor.patches.netflix.shared.markNetflixFeatureApplied
+import app.morphe.patcher.patch.patch
 
 @Suppress("unused")
-val enablePictureInPicturePatch = bytecodePatch(
+val enablePictureInPicturePatch = patch(
     name = "Picture-in-Picture always on",
     description = "Keeps Picture-in-Picture available even when Netflix disables it for your device via server config. [Toggle in Settings: Live]",
     default = false,

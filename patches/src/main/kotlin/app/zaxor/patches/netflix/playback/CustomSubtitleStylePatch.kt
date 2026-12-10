@@ -13,11 +13,11 @@ package app.zaxor.patches.netflix.playback
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.patch.PatchException
-import app.morphe.patcher.patch.bytecodePatch
 import app.morphe.patcher.patch.classDefForEach
 import app.morphe.patcher.patch.intOption
 import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.patcher.patch.stringOption
+import app.morphe.patcher.patch.patch
 import app.zaxor.patches.netflix.settings.netflixSettingsMenuPatch
 import app.zaxor.patches.netflix.shared.NetflixConstants.CATEGORY_PLAYBACK
 import app.zaxor.patches.netflix.shared.NetflixConstants.COMPATIBILITY_NETFLIX
@@ -37,7 +37,7 @@ import com.android.tools.smali.dexlib2.iface.reference.FieldReference
 import com.android.tools.smali.dexlib2.iface.reference.MethodReference
 
 @Suppress("unused")
-val customSubtitleStylePatch = bytecodePatch(
+val customSubtitleStylePatch = patch(
     name = "Custom subtitle styling",
     description = "Overrides subtitle text color, font size (75%–175%), bottom vertical margin (2%–22%), font style (Bold/Serif/Mono), drop shadow / outline edge, and background opacity live inside Netflix X0R Settings. [Toggle in Settings: Live]",
     default = false,

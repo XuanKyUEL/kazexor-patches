@@ -4,6 +4,7 @@
 package app.zaxor.extension.netflix;
 
 import android.content.pm.ActivityInfo;
+import android.net.NetworkCapabilities;
 
 import org.junit.After;
 import org.junit.Before;
@@ -209,5 +210,38 @@ public final class NetflixCleanRoomTest {
                         false, true, NetflixRotationLock.ORIENT_PORTRAIT, true,
                         ActivityInfo.SCREEN_ORIENTATION_SENSOR_LANDSCAPE)
         );
+    }
+
+    @Test
+    public void networkTransportPolicy_hidesVpnSpoofsWifiAndMasksCellularCleanly() {
+        // VPN hiding suppresses TRANSPORT_VPN regardless of Wi-Fi spoof
+        assertFalse(NetflixRuntime.evaluateNetworkTransport(NetworkCapabilities.TRANSPORT_VPN, true, true, false));
+        assertTrue(NetflixRuntime.evaluateNetworkTransport(NetworkCapabilities.TRANSPORT_VPN, true, false, false));
+        assertFalse(NetflixRuntime.evaluateNetworkTransport(NetworkCapabilities.TRANSPORT_VPN, false, false, true));
+
+        // Wi-Fi spoofing forces TRANSPORT_WIFI=true and TRANSPORT_CELLULAR=false
+        assertTrue(NetflixRuntime.evaluateNetworkTransport(NetworkCapabilities.TRANSPORT_WIFI, false, false, true));
+        assertFalse(NetflixRuntime.evaluateNetworkTransport(NetworkCapabilities.TRANSPORT_CELLULAR, true, false, true));
+        assertTrue(NetflixRuntime.evaluateNetworkTransport(NetworkCapabilities.TRANSPORT_CELLULAR, true, false, false));
+
+        // Non-targeted transports (e.g. Ethernet) pass through verbatim
+        assertTrue(NetflixRuntime.evaluateNetworkTransport(NetworkCapabilities.TRANSPORT_ETHERNET, true, true, true));
+        assertFalse(NetflixRuntime.evaluateNetworkTransport(NetworkCapabilities.TRANSPORT_ETHERNET, false, true, true));
+    }
+
+    @Test
+    public void forcedUpdateFilters_overrideVersionAndLifeDaysWhenActive() {
+        NetflixSettings.markApplied(NetflixPatchFeature.BYPASS_FORCED_UPDATE.id);
+
+        NetflixSettings.setFeatureEnabled(NetflixPatchFeature.BYPASS_FORCED_UPDATE, false);
+        assertEquals(50900, NetflixRuntime.filterForcedUpdateInt(50900));
+        assertEquals(365, NetflixRuntime.filterMaxAppLifeDays(365));
+        assertTrue(NetflixRuntime.filterForcedUpdateBool(true));
+
+        NetflixSettings.setFeatureEnabled(NetflixPatchFeature.BYPASS_FORCED_UPDATE, true);
+        assertEquals(0, NetflixRuntime.filterForcedUpdateInt(50900));
+        assertEquals(Integer.MAX_VALUE, NetflixRuntime.filterMaxAppLifeDays(365));
+        assertFalse(NetflixRuntime.filterForcedUpdateBool(true));
+        assertFalse(NetflixRuntime.filterForcedUpdateBool(false));
     }
 }

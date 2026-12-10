@@ -22,6 +22,7 @@ import java.util.Locale;
 import app.zaxor.extension.zalo.buglog.Patch;
 import app.zaxor.extension.zalo.buglog.ZaxorLog;
 import app.zaxor.extension.zalo.settings.ZaxorPrefs;
+import app.zaxor.extension.zalo.shared.ZaloReflectCache;
 
 /**
  * Live per-side custom text and bubble-background color renderer for Zalo chat message rows.
@@ -482,26 +483,12 @@ public final class ChatTextColor {
     }
 
     private static Field findDeclaredField(ClassLoader loader, String className, String fieldName) {
-        try {
-            Class<?> cls = Class.forName(className, false, loader);
-            Field f = cls.getDeclaredField(fieldName);
-            f.setAccessible(true);
-            return f;
-        } catch (ClassNotFoundException | NoSuchFieldException ignored) {
-            return null;
-        }
+        Class<?> cls = ZaloReflectCache.findClass(loader, className);
+        return ZaloReflectCache.findField(cls, fieldName);
     }
 
     private static Field findField(Class<?> cls, String name) {
-        for (Class<?> cur = cls; cur != null && cur != Object.class; cur = cur.getSuperclass()) {
-            try {
-                Field f = cur.getDeclaredField(name);
-                f.setAccessible(true);
-                return f;
-            } catch (NoSuchFieldException ignored) {
-            }
-        }
-        return null;
+        return ZaloReflectCache.findField(cls, name);
     }
 
     private static boolean readDimmed(View row) {

@@ -18,10 +18,11 @@ import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.replaceInstruction
 import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.patch.classDefForEach
+import app.morphe.patcher.patch.deleteResource
 import app.morphe.patcher.patch.document
 import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.patcher.patch.patch
-import app.morphe.patcher.patch.resourcePatch
+import app.morphe.patcher.patch.resourceFile
 import app.morphe.patcher.patch.stringOption
 import app.morphe.patcher.util.smali.ExternalLabel
 import app.zaxor.patches.photos.settings.photosSettingsMenuPatch
@@ -323,17 +324,6 @@ val photosHidePrintShopOffersPatch = patch(
 // ---------------------------------------------------------------------------
 // 5. Remove telemetry & analytics (Clearcut, Primes, Surveys, Firebase, Cronet, GrowthKit)
 // ---------------------------------------------------------------------------
-private val photosTelemetryAssetPurgePatch = resourcePatch {
-    execute {
-        for (pkg in TELEMETRY_PRIVACY_RULE.stripPhenotypePackages) {
-            val assetRel = "assets/phenotype/${pkg.replace('.', '_')}_package_metadata.binarypb"
-            if (get(assetRel).exists()) {
-                delete(assetRel)
-            }
-        }
-    }
-}
-
 @Suppress("unused")
 val photosRemoveTelemetryPatch = patch(
     name = "Remove telemetry & analytics",
@@ -342,11 +332,18 @@ val photosRemoveTelemetryPatch = patch(
 ) {
     compatibleWith(COMPATIBILITY_PHOTOS)
     category(CATEGORY_CLEAN_AI)
-    dependsOn(photosSettingsMenuPatch, photosTelemetryAssetPurgePatch)
+    dependsOn(photosSettingsMenuPatch)
     extendWith(EXTENSION_FILE)
 
     execute {
         markPhotosFeatureApplied(PhotosFeatureId.REMOVE_TELEMETRY)
+
+        for (pkg in TELEMETRY_PRIVACY_RULE.stripPhenotypePackages) {
+            val assetRel = "assets/phenotype/${pkg.replace('.', '_')}_package_metadata.binarypb"
+            if (resourceFile(assetRel).exists()) {
+                deleteResource(assetRel)
+            }
+        }
 
         val manifestReport = document("AndroidManifest.xml").use { manifest ->
             PhotosPatchKernel.applyManifestPrivacy(manifest, TELEMETRY_PRIVACY_RULE)
@@ -423,10 +420,10 @@ val photosRemoveTelemetryPatch = patch(
                     it.parameterTypes.isEmpty() &&
                         it.returnType.startsWith("L") &&
                         !AccessFlags.STATIC.isSet(it.accessFlags) &&
-                        it.returnType.toString() in immediateCls.interfaces
+                        it.returnType in immediateCls.interfaces
                 }
                 if (startMethods.size in 1..2) {
-                    val futureType = startMethods.first().returnType.toString()
+                    val futureType = startMethods.first().returnType
                     val voidFutureField = immediateCls.fields.singleOrNull {
                         AccessFlags.STATIC.isSet(it.accessFlags) &&
                             AccessFlags.PUBLIC.isSet(it.accessFlags) &&

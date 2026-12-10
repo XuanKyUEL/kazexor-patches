@@ -11,7 +11,6 @@
 
 package app.zaxor.patches.netflix.playback
 
-import app.morphe.patcher.patch.bytecodePatch
 import app.zaxor.patches.netflix.settings.netflixSettingsMenuPatch
 import app.zaxor.patches.netflix.shared.NetflixConstants.CATEGORY_PLAYBACK
 import app.zaxor.patches.netflix.shared.NetflixConstants.COMPATIBILITY_NETFLIX
@@ -21,9 +20,10 @@ import app.zaxor.patches.netflix.shared.NetflixPolicyBinder.VoidGuardSpec
 import app.zaxor.patches.netflix.shared.NetflixPolicyBinder.bindMatchingVoidMethods
 import app.zaxor.patches.netflix.shared.markNetflixFeatureApplied
 import app.zaxor.patches.netflix.shared.stringConstants
+import app.morphe.patcher.patch.patch
 
 @Suppress("unused")
-val disablePauseTimeoutPatch = bytecodePatch(
+val disablePauseTimeoutPatch = patch(
     name = "Disable pause timeout",
     description = "Stops Netflix from closing the video player after several minutes of being paused, preserving your resume position. [Toggle in Settings: Live]",
     default = false,

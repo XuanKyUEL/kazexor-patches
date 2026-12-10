@@ -14,10 +14,11 @@ package app.zaxor.patches.photos.viewer
 import app.morphe.patcher.extensions.InstructionExtensions.replaceInstruction
 import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.patch.classDefForEach
+import app.morphe.patcher.patch.decode
 import app.morphe.patcher.patch.document
 import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.patcher.patch.patch
-import app.morphe.patcher.patch.resourcePatch
+import app.morphe.patcher.patch.resourceFile
 import app.morphe.patcher.patch.stringOption
 import app.zaxor.patches.photos.settings.photosSettingsMenuPatch
 import app.zaxor.patches.photos.shared.GuardOutcome
@@ -57,10 +58,20 @@ private fun formatInvokeRegisters(insn: Instruction): String? = when (insn) {
 // ---------------------------------------------------------------------------
 // 1. AMOLED pure black dark theme (Dynamic semantic + sRGB luminance classifier)
 // ---------------------------------------------------------------------------
-private val photosAmoledColorsResourcePatch = resourcePatch {
+@Suppress("unused")
+val photosAmoledDarkThemePatch = patch(
+    name = "AMOLED pure black dark theme",
+    description = "Dynamically converts dark-theme surfaces, bars, and gallery viewer backdrops to pure #000000 via KazeXor's semantic luminance classifier while keeping Light Mode untouched.",
+    default = true,
+) {
+    compatibleWith(COMPATIBILITY_PHOTOS)
+    category(CATEGORY_VIEWER)
+    dependsOn(photosSettingsMenuPatch)
+    extendWith(EXTENSION_FILE)
+
     execute {
         decode("res/values/colors.xml", "res/values-night*/colors.xml", "res/values-v*/colors.xml")
-        val resDir = get("res")
+        val resDir = resourceFile("res")
         if (!resDir.isDirectory) {
             throw PatchException("Photos: Decoded res directory not found for AMOLED theme.")
         }
@@ -81,21 +92,6 @@ private val photosAmoledColorsResourcePatch = resourcePatch {
         if (transformed == 0) {
             throw PatchException("Photos: Dynamic AMOLED color classifier matched 0 dark surface tokens.")
         }
-    }
-}
-
-@Suppress("unused")
-val photosAmoledDarkThemePatch = patch(
-    name = "AMOLED pure black dark theme",
-    description = "Dynamically converts dark-theme surfaces, bars, and gallery viewer backdrops to pure #000000 via KazeXor's semantic luminance classifier while keeping Light Mode untouched.",
-    default = true,
-) {
-    compatibleWith(COMPATIBILITY_PHOTOS)
-    category(CATEGORY_VIEWER)
-    dependsOn(photosSettingsMenuPatch, photosAmoledColorsResourcePatch)
-    extendWith(EXTENSION_FILE)
-
-    execute {
         markPhotosFeatureApplied(PhotosFeatureId.AMOLED_DARK_THEME)
     }
 }

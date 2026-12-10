@@ -16,10 +16,10 @@ import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.instructions
 import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.patch.booleanOption
-import app.morphe.patcher.patch.bytecodePatch
 import app.morphe.patcher.patch.classDefBy
 import app.morphe.patcher.patch.classDefForEach
 import app.morphe.patcher.patch.mutableClassDefBy
+import app.morphe.patcher.patch.patch
 import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod
 import app.zaxor.patches.netflix.settings.netflixSettingsMenuPatch
 import app.zaxor.patches.netflix.shared.NetflixConstants.AUTO_SKIPPER_CLASS
@@ -157,7 +157,7 @@ private fun bindPostPlayNextEpisodeCtas() {
 }
 
 @Suppress("unused")
-val autoSkipPatch = bytecodePatch(
+val autoSkipPatch = patch(
     name = "Auto-skip intros & recaps",
     description = "Automatically taps Skip Intro, Skip Recap, and optional immediate Next Episode in Netflix's Compose player via KazeXor's cached-reflection CTA skipper. [Toggle in Settings: Live]",
     default = false,

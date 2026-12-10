@@ -285,16 +285,21 @@ public final class NetflixRuntime {
             }
             float current = 1.0f;
             if (getMethodName != null && !getMethodName.isEmpty()) {
-                Method gm = session.getClass().getMethod(getMethodName);
-                Object r = gm.invoke(session);
-                if (r instanceof Float) {
-                    current = (Float) r;
+                Method gm = findCachedPublicMethod(session.getClass(), getMethodName);
+                if (gm != null) {
+                    Object r = gm.invoke(session);
+                    if (r instanceof Float) {
+                        current = (Float) r;
+                    }
                 }
             }
             if (Math.abs(current - 1.0f) > 0.02f) {
                 return;
             }
-            Method sm = session.getClass().getMethod(setMethodName, float.class);
+            Method sm = findCachedPublicMethod(session.getClass(), setMethodName, float.class);
+            if (sm == null) {
+                return;
+            }
             sm.invoke(session, target);
             String sig = "speed:" + target;
             if (!sig.equals(lastSpeedApplyLog)) {
@@ -303,6 +308,31 @@ public final class NetflixRuntime {
             }
         } catch (Throwable t) {
             NetflixLogger.error("applyPersistentSpeedIfNeeded failed", t);
+        }
+    }
+
+    private static final java.util.concurrent.ConcurrentHashMap<String, Method> REFLECT_METHOD_CACHE =
+            new java.util.concurrent.ConcurrentHashMap<>();
+
+    private static Method findCachedPublicMethod(Class<?> cls, String name, Class<?>... params) {
+        if (cls == null || name == null || name.isEmpty()) {
+            return null;
+        }
+        StringBuilder key = new StringBuilder(cls.getName()).append('#').append(name);
+        for (Class<?> p : params) {
+            key.append(':').append(p.getName());
+        }
+        String cacheKey = key.toString();
+        Method cached = REFLECT_METHOD_CACHE.get(cacheKey);
+        if (cached != null) {
+            return cached;
+        }
+        try {
+            Method resolved = cls.getMethod(name, params);
+            Method prev = REFLECT_METHOD_CACHE.putIfAbsent(cacheKey, resolved);
+            return prev != null ? prev : resolved;
+        } catch (Throwable ignored) {
+            return null;
         }
     }
 
@@ -319,7 +349,10 @@ public final class NetflixRuntime {
             return false;
         }
         try {
-            Method sm = session.getClass().getMethod(methodName, float.class);
+            Method sm = findCachedPublicMethod(session.getClass(), methodName, float.class);
+            if (sm == null) {
+                return false;
+            }
             sm.invoke(session, speed);
             NetflixLogger.info("Applied live playback speed: " + speed + "x");
             return true;
@@ -363,16 +396,22 @@ public final class NetflixRuntime {
     private static boolean hasSupportFragmentBackStack(Object fm, int depth) {
         if (fm == null || depth > 4) return false;
         try {
-            Object cnt = fm.getClass().getMethod("getBackStackEntryCount").invoke(fm);
-            if (cnt instanceof Integer && ((Integer) cnt) > 0) return true;
-            Object frags = fm.getClass().getMethod("getFragments").invoke(fm);
+            Method countMethod = findCachedPublicMethod(fm.getClass(), "getBackStackEntryCount");
+            if (countMethod != null) {
+                Object cnt = countMethod.invoke(fm);
+                if (cnt instanceof Integer && ((Integer) cnt) > 0) return true;
+            }
+            Method fragsMethod = findCachedPublicMethod(fm.getClass(), "getFragments");
+            Object frags = fragsMethod != null ? fragsMethod.invoke(fm) : null;
             if (frags instanceof List) {
                 for (Object f : (List<?>) frags) {
                     if (f == null) continue;
                     try {
-                        Object visible = f.getClass().getMethod("isVisible").invoke(f);
+                        Method visMethod = findCachedPublicMethod(f.getClass(), "isVisible");
+                        Object visible = visMethod != null ? visMethod.invoke(f) : null;
                         if (!Boolean.TRUE.equals(visible)) continue;
-                        Object childFm = f.getClass().getMethod("getChildFragmentManager").invoke(f);
+                        Method childFmMethod = findCachedPublicMethod(f.getClass(), "getChildFragmentManager");
+                        Object childFm = childFmMethod != null ? childFmMethod.invoke(f) : null;
                         if (hasSupportFragmentBackStack(childFm, depth + 1)) return true;
                     } catch (Throwable ignored) {}
                 }
@@ -393,7 +432,8 @@ public final class NetflixRuntime {
             if (m != null) {
                 Object disp = m.invoke(activity);
                 if (disp != null) {
-                    Object has = disp.getClass().getMethod("hasEnabledCallbacks").invoke(disp);
+                    Method hasEnabled = findCachedPublicMethod(disp.getClass(), "hasEnabledCallbacks");
+                    Object has = hasEnabled != null ? hasEnabled.invoke(disp) : null;
                     if (Boolean.TRUE.equals(has)) return true;
                 }
             }
@@ -1962,6 +2002,53 @@ public final class NetflixRuntime {
         } catch (Throwable ignored) {
             return false;
         }
+    }
+
+    /**
+     * Direct replacement for {@link NetworkCapabilities#hasTransport(int)} handling all registers
+     * (including {@code v16+}) and both constant and dynamic transport type arguments.
+     */
+    public static boolean hasNetworkTransport(NetworkCapabilities caps, int transportType) {
+        boolean raw = false;
+        if (caps != null) {
+            try {
+                raw = caps.hasTransport(transportType);
+            } catch (Throwable ignored) {
+                raw = false;
+            }
+        }
+        return evaluateNetworkTransport(transportType, raw, shouldHideVpn(), shouldSpoofWifi());
+    }
+
+    /** Pure deterministic transport policy evaluator (unit-tested on JVM). */
+    static boolean evaluateNetworkTransport(
+            int transportType,
+            boolean rawHasTransport,
+            boolean hideVpn,
+            boolean spoofWifi
+    ) {
+        if (transportType == NetworkCapabilities.TRANSPORT_VPN) {
+            return rawHasTransport && !hideVpn;
+        }
+        if (transportType == NetworkCapabilities.TRANSPORT_WIFI) {
+            return rawHasTransport || spoofWifi;
+        }
+        if (transportType == NetworkCapabilities.TRANSPORT_CELLULAR) {
+            return rawHasTransport && !spoofWifi;
+        }
+        return rawHasTransport;
+    }
+
+    public static int filterForcedUpdateInt(int original) {
+        return shouldBypassForcedUpdate() ? 0 : original;
+    }
+
+    public static int filterMaxAppLifeDays(int original) {
+        return shouldBypassForcedUpdate() ? Integer.MAX_VALUE : original;
+    }
+
+    public static boolean filterForcedUpdateBool(boolean original) {
+        return !shouldBypassForcedUpdate() && original;
     }
 
     public static boolean isVpnInterfaceName(String name) {

@@ -11,8 +11,8 @@
 
 package app.zaxor.patches.netflix.appearance
 
-import app.morphe.patcher.patch.bytecodePatch
 import app.morphe.patcher.patch.intOption
+import app.morphe.patcher.patch.patch
 import app.zaxor.patches.netflix.playback.playerABLoopPatch
 import app.zaxor.patches.netflix.settings.netflixSettingsMenuPatch
 import app.zaxor.patches.netflix.shared.NetflixConstants.CATEGORY_APPEARANCE
@@ -38,7 +38,7 @@ private val watchGuardMinutesOption = intOption(
 ) { it in 15..240 }
 
 @Suppress("unused")
-val watchTimeGuardPatch = bytecodePatch(
+val watchTimeGuardPatch = patch(
     name = "Local watch-time binge guard",
     description = "Shows a gentle 100% on-device break reminder after configurable continuous watch minutes (30–120m). [Toggle in Settings: Live]",
     default = false,
