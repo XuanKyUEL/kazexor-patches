@@ -18,9 +18,9 @@ KazeXor Patches is an independent community patch bundle compatible with Morphe.
 
 ## 2. Third-Party Libraries & Embedded Datasets (Active 4-App Bundle)
 
-### Prebuilt Native Tamper Shim (`libnfkill.so` — `GNU GPL-3.0`)
+### Legacy Native Tamper Shim (`libnfkill.so` — `GNU GPL-3.0`, Historical Reference — Replaced)
 - **Source:** https://github.com/semicoloncolonel/mobile-morphe-patches
-- **Used in:** `patches/src/main/resources/netflix/native/arm64-v8a/libnfkill.so` (16 KB `PT_LOAD`-aligned ARM64 ELF binary packaged for non-root Netflix builds while preserving Widevine L1). All accompanying Kotlin/Java source modules and the genre catalog (`kazexor_genre_catalog.json`) are clean-room KazeXor implementations.
+- **Status:** Permanently replaced in active code by KazeXor's clean-room W^X 16 KB BTI/PAC AArch64 engine `libkxguard.so` (source in `native/kxguard/`, reproducible builder `native/kxguard/build_kxguard.py`). Retained here for Git history transparency.
 
 ### Liquid-Glass-Android (`MIT License` — Historical Reference, Replaced)
 - **Source:** https://github.com/QWEA0/Liquid-Glass-Android

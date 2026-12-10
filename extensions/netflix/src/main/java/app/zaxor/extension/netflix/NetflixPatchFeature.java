@@ -23,8 +23,8 @@ public enum NetflixPatchFeature {
             false,
             "Vượt bảo vệ chống sửa đổi (Tamper)",
             "Bypass tamper protection",
-            "Nạp libnfkill.so lúc khởi động để bản vá chạy ổn định không cần root (giữ nguyên Widevine L1).",
-            "Loads libnfkill.so at startup so re-signed builds run without root (Widevine L1 preserved)."
+            "Nạp libkxguard.so (W^X clean-room KazeXor) lúc khởi động để bản vá chạy ổn định không cần root (giữ nguyên Widevine L1).",
+            "Loads KazeXor's clean-room W^X libkxguard.so at startup so re-signed builds run without root (Widevine L1 preserved)."
     ),
     AUTO_SKIP(
             "auto_skip",

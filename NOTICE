@@ -127,9 +127,10 @@ Locket Widget (com.locket.Locket):
 
 Netflix (com.netflix.mediaclient):
 - semicoloncolonel/mobile-morphe-patches (https://github.com/semicoloncolonel/mobile-morphe-patches,
-  GPL-3.0: prebuilt 16 KB-aligned arm64-v8a native binary libnfkill.so; Kotlin/Java
-  playback hooks and genre catalog replaced by clean-room KazeXor NetflixPolicyBinder,
-  NetflixGenreCatalog / kazexor_genre_catalog.json, NetflixAutoSkipper & NetflixRotationLock)
+  GPL-3.0: historical community reference; legacy libnfkill.so, hidden_genres.tsv, and Kotlin/Java
+  hooks permanently replaced in active code by clean-room KazeXor native/kxguard/ -> libkxguard.so,
+  NetflixPolicyBinder, NetflixGenreCatalog / kazexor_genre_catalog.json, NetflixAutoSkipper &
+  NetflixRotationLock)
 - ajstrick81/morphe-androidtv-patches (https://github.com/ajstrick81/morphe-androidtv-patches,
   GPL-3.0: network fingerprint minimization research)
 

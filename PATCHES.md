@@ -1,6 +1,6 @@
 # Patches
 
-> Generated from `patches-list.json` — **v1.97.0** (`main`) · **378 patches** across **4 apps** · back to [README](README.md)
+> Generated from `patches-list.json` — **v1.98.0-dev.1** (`dev`) · **378 patches** across **4 apps** · back to [README](README.md)
 
 ---
 
@@ -211,7 +211,7 @@
 | **Block promo notifications &amp; permission nags** | Suppresses marketing/recommendation push notifications (messages &amp; NGC channels) and "Turn on Notifications" nag dialogs while preserving playback and download notifications. [Toggle in Settings: Live] |
 | **Block telemetry &amp; analytics** | Strips Advertising ID / Install Referrer permissions, disables Firebase Analytics collection, and suppresses non-essential CL/Bugsnag telemetry uploads. [Toggle in Settings: Live]<br><sub>Options: Strip AD_ID &amp; Install Referrer permissions</sub> |
 | **Bypass forced update** | Prevents Netflix from blocking playback or forcing an app upgrade via DeviceConfigData appMinVersion / maxAppLifeDays. [Toggle in Settings: Live] |
-| **Bypass tamper protection** | Keeps a patched (re-signed) Netflix build from killing its own process after launch using bundled libnfkill.so. Non-root compatible and preserves Widevine L1. Required for all other Netflix patches. |
+| **Bypass tamper protection** | Keeps a patched (re-signed) Netflix build from killing its own process after launch using KazeXor's clean-room W^X AArch64 native guard (libkxguard.so). Non-root compatible and preserves Widevine L1. Required for all other Netflix patches. |
 | **Cinema night filter, Extra-Dim &amp; OLED Blackout** | Adds Extra-Dim (below 1% brightness), warm blue-light night tint (Warm / Candle / Amber), and 1-tap OLED pure-black screen blackout to PlayerActivity. [Toggle in Settings: Live]<br><sub>Options: Default Extra-Dim strength, Default blue-light tint</sub> |
 | **Custom UI font scale for browse cards** | Scales Netflix browse typography from 85% to 125% for easier readability or denser title rows, strictly skipping PlayerActivity so subtitle layout and DRM video surfaces remain untouched. [Toggle in Settings: Live] |
 | **Custom app name** | Changes the Netflix launcher app name (default: Netflix X0R). [Patch-time]<br><sub>Options: App name</sub> |
