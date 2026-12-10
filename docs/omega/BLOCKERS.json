@@ -1,69 +1,19 @@
 {
-  "schemaVersion": "1.0.0",
-  "mission": "KAZEXOR_OMEGA_MAIN_UPDATE",
-  "generatedAt": "2026-12-10T10:15:00Z",
+  "schemaVersion": "2.0.0",
+  "mission": "MORPHE_FINAL_COMPLIANCE",
+  "generatedAt": "2026-12-10T11:38:10Z",
   "blockers": [
     {
       "id": "BLK-001",
-      "code": "NON_ROOT_DEVICE_UNAVAILABLE",
-      "severity": "EXTERNAL_HARDWARE_DEPENDENCY"
+      "code": "NON_ROOT_DEDICATED_HARDWARE_UNAVAILABLE",
+      "severity": "EXTERNAL_HARDWARE_DEPENDENCY",
+      "note": "Connected physical Android 15 device (49d8c506) verified ART/launch on non-root clone builds without root escalation; a dedicated stock unrooted device without KernelSU is not currently attached."
     },
     {
       "id": "BLK-002",
-      "code": "MISSING_OFFICIAL_STOCK_APK_BASELINE",
+      "code": "STOCK_APK_BASELINES_PARTIAL",
       "severity": "EXTERNAL_ARTIFACT_DEPENDENCY",
-      "affectedChannelsCount": 37,
-      "affectedPackages": [
-        "com.cloudflare.onedotonedotonedotone",
-        "com.alightcreative.motion",
-        "com.brave.browser_beta",
-        "com.brave.browser",
-        "com.brave.browser_nightly",
-        "com.intsig.camscanner",
-        "com.chess",
-        "deezer.android.app",
-        "com.discord",
-        "com.duolingo",
-        "com.facebook.lite",
-        "com.google.android.apps.maps",
-        "com.camerasideas.instashot",
-        "com.nexstreaming.app.kinemasterfree",
-        "com.adobe.lrmobile",
-        "jp.naver.line.android",
-        "com.picsart.studio",
-        "com.pinterest",
-        "com.reddit.frontpage",
-        "com.bigwinepot.nwdn.international",
-        "com.snapchat.android",
-        "com.spotify.music",
-        "org.telegram.messenger",
-        "org.telegram.messenger.web",
-        "com.instagram.barcelona",
-        "com.zhiliaoapp.musically.go",
-        "com.tinder",
-        "com.truecaller",
-        "tv.twitch.android.app",
-        "com.vsco.cam",
-        "com.whatsapp",
-        "com.twitter.android",
-        "com.google.android.youtube.tv",
-        "com.google.android.apps.youtube.kids",
-        "com.google.android.apps.youtube.unplugged",
-        "com.google.android.youtube.tvunplugged",
-        "com.google.android.apps.youtube.vr.oculus"
-      ]
-    },
-    {
-      "id": "BLK-003",
-      "code": "EXCLUDED_BY_USER_DIRECTIVE",
-      "severity": "USER_SCOPE_BOUNDARY",
-      "excludedPackages": [
-        "com.locket.Locket",
-        "com.netflix.mediaclient",
-        "com.netflix.ninja",
-        "com.zing.zalo"
-      ],
-      "note": "Locket, Zalo, and Netflix were left 100% untouched from origin/main (809ac764) per explicit owner directive."
+      "note": "Official stock APKs available locally in this session: Messenger 590.0.0.12.199, Messenger 589.0.0.118.98, TikTok 48.2.1. Remaining apps are verified via Gradle build, JUnit/Robolectric tests, AnimalSniffer API 26, and 18 CI gates (plus prior recorded hardware waves)."
     }
   ]
 }

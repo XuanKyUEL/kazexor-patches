@@ -6,7 +6,7 @@ Generated & verified via `scripts/localization_quality_gate.py --root . --strict
 - **Total Verified Offline Bundled Locales**: **248** (`231` LTR + **17** RTL: `ar`, `ar-EG`, `ar-MA`, `ar-SA`, `bal`, `bm-Nkoo`, `ckb`, `dv`, `fa`, `he`, `ms-Arab`, `pa-Arab`, `ps`, `sd`, `ug`, `ur`, `yi`)
 - **Keys per Locale**: **204** (Patch Settings chrome, Theme Studio, Patch Banner Studio, Language Center, Support & Diagnostics ONLY — host application native UI untouched)
 - **Total Verified Offline Strings**: **50,592** (`100.0%` key completeness, `0` missing, `0` placeholder mismatches, `0` generator drift, `0` warnings)
-- **Deterministic SHA-256 Language Packs**: **248** gzipped data-only packs in `docs/l10n/packs/` + 14/14 universal deliverables in `docs/l10n/` + `docs/l10n/application-language-coverage.json` (49/49 apps)
+- **Deterministic SHA-256 Language Packs**: **248** gzipped data-only packs in `docs/l10n/packs/` + 14/14 universal deliverables in `docs/l10n/` + `docs/l10n/application-language-coverage.json` (20/20 active apps)
 - **Primary 1-Tap Quick Switch**: `Tiếng Việt` & `English` permanently pinned on every app's Patch Settings homepage and Language Center header (zero dialog, zero restart, strict Patch-Settings-only isolation)
 - **Offline Search Engine**: `AuroraLocaleSearchEngine.java` (5-tier ranking, Vietnamese `đ/Đ` & Unicode diacritic folding, multi-language country queries, ISO/BCP-47/script codes, Damerau-Levenshtein fuzzy match)
 - **Additional Threads Host TSV Catalogs**: **11**

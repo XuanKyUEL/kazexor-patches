@@ -1,27 +1,30 @@
 {
-  "schemaVersion": "1.0.0",
-  "mission": "KAZEXOR_OMEGA_MAIN_UPDATE",
-  "generatedAt": "2026-12-10T10:15:00Z",
-  "baseCommit": "809ac764",
-  "targetBranch": "origin/main",
-  "excludedPackages": [
-    "com.locket.Locket",
-    "com.netflix.mediaclient",
-    "com.netflix.ninja",
-    "com.zing.zalo"
+  "schemaVersion": "2.0.0",
+  "mission": "MORPHE_FINAL_COMPLIANCE",
+  "generatedAt": "2026-12-10T11:38:10Z",
+  "baselineOriginMain": "44a11a500955bbb9d7a6edc8d059db05838a208e",
+  "previousOriginDev": "5a96fbf6f23f170298bfd9091bd1329a3d998a6c",
+  "previousLocalDev": "3ebcffbcae0233debbfebfe3129a1e13dd494c01",
+  "backupBranches": [
+    "backup/origin-dev-5a96fbf6-20261210",
+    "backup/local-dev-3ebcffbc-20261210",
+    "backup/local-main-02108666-20261210"
   ],
+  "targetBranch": "dev",
   "totals": {
-    "appsInRepo": 49,
-    "packageChannels": 52,
-    "uniquePatches": 1911,
-    "catalogAssignments": 1979,
+    "appsInRepo": 20,
+    "packageChannels": 20,
+    "extensionModules": 21,
+    "uniquePatches": 1384,
+    "ciGatesPassed": 18,
+    "ciGatesTotal": 18,
     "gradleBuildAndTestsPass": true,
-    "animalSnifferApi26Violations": 0,
-    "inScopeAndroid15BaselinesPassed": 12
+    "animalSnifferApi26Violations": 0
   },
   "mppArtifact": {
-    "path": "patches/build/libs/patches-1.91.0.mpp",
-    "sizeBytes": 69579472,
-    "sha256": "c80b9b32fc52b53ede0f28a7adb276ee1e7d1de2a390be5db5ce57fdaf08ea94"
+    "path": "patches/build/libs/patches-1.94.0.mpp",
+    "sizeBytes": 39259381,
+    "sha256": "a5ff5bda8845f8b37c5dea4b8faf7af70bf821663a380181e4a08790adc3b409",
+    "removedAppClassFiles": 0
   }
 }

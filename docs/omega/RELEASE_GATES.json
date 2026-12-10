@@ -1,17 +1,11 @@
 {
-  "schemaVersion": "1.0.0",
-  "mission": "KAZEXOR_OMEGA_MAIN_UPDATE",
-  "generatedAt": "2026-12-10T10:15:00Z",
-  "excludedByUserDirective": [
-    "com.locket.Locket",
-    "com.netflix.mediaclient",
-    "com.netflix.ninja",
-    "com.zing.zalo"
-  ],
+  "schemaVersion": "2.0.0",
+  "mission": "MORPHE_FINAL_COMPLIANCE",
+  "generatedAt": "2026-12-10T11:38:10Z",
   "gates": [
     {
       "id": "GATE-01",
-      "name": "Multi-Module Gradle Build & Unit Tests (50 extensions + shared-ui + patches)",
+      "name": "Full Gradle Build & Unit Tests (21 extensions + shared-ui + :patches:test)",
       "status": "PASS"
     },
     {
@@ -21,30 +15,29 @@
     },
     {
       "id": "GATE-03",
-      "name": "All 18 CI Static, Quality, Security, Localization, Support, Overlay & Return-Hook Gates",
+      "name": "All 18 Automated CI Quality, Security, Localization, Support, Overlay & Return-Hook Gates",
       "status": "PASS"
     },
     {
       "id": "GATE-04",
-      "name": "In-Scope Policy & Provenance Purges (CapCut pro/, Photos, Tinder, Instagram, Messenger, Facebook, Threads, Snapchat + NOTICE)",
+      "name": "README, Provenance, Upstream Attribution & Third-Party Notices Compliance",
       "status": "PASS"
     },
     {
       "id": "GATE-05",
-      "name": "Morphe CLI + dexdump -c (270/270 DEX) + apksigner + Android 15 ART/Launch on 12/12 In-Scope Official Baselines",
+      "name": "GitHub Actions dev-first Workflow Hardening & README Generator Check",
       "status": "PASS"
     },
     {
       "id": "GATE-06",
-      "name": "Dedicated Non-Root Hardware Verification (su = NO_SU)",
-      "status": "BLOCKED_EXTERNAL_DEPENDENCY",
-      "blockerCode": "NON_ROOT_DEVICE_UNAVAILABLE"
+      "name": "Morphe CLI --validate + dexdump -c + apksigner + Physical Android 15 ART QA (Messenger 590)",
+      "status": "PASS"
     },
     {
       "id": "GATE-07",
-      "name": "Official Stock APK Patching for Remaining 37 In-Scope Channels",
-      "status": "BLOCKED_EXTERNAL_DEPENDENCY",
-      "blockerCode": "MISSING_OFFICIAL_STOCK_APK_BASELINE"
+      "name": "Dedicated Non-Root Hardware (su = NO_SU)",
+      "status": "BLOCKED",
+      "blockerCode": "NON_ROOT_DEDICATED_HARDWARE_UNAVAILABLE"
     }
   ]
 }
