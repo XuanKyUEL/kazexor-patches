@@ -1,6 +1,6 @@
 {
   "NOTE": "Do NOT manually edit this file. This file is automatically updated when semantic release (release.yml) runs. Manually editing this file can break your releases and break third party tools that use this file.",
-  "version": "1.86.0",
+  "version": "1.87.0",
   "patches": [
     {
       "name": "1-tap driving profiles",
@@ -16761,7 +16761,7 @@
     },
     {
       "name": "Chat screen glass",
-      "description": "Opt-in Liquid Glass & Soft Blur styling for Chat screen header/composer and Global Search bar plus pulsing Unread Glow halo on dock tabs, while preserving all native buttons.",
+      "description": "Full Liquid Glass & Soft Blur engine for Chat header/composer, Global Search bar, Main top bar, and Glass dialogs plus pulsing Unread Glow halo on dock tabs, while preserving all native buttons.",
       "default": true,
       "category": null,
       "compatiblePackages": [
@@ -57865,7 +57865,7 @@
     },
     {
       "name": "Inbox filter chips",
-      "description": "Adds a quick horizontal filter bar (All, Unread, Direct, Groups, Strangers, OA) at the top of the Messages tab, toggleable in Zaxor Settings.",
+      "description": "Adds a Liquid Glass horizontal filter bar (All, Unread, Direct, Groups, Strangers, OA) with live unread counters and local custom Chat Tags (Tem chat) at the top of Messages and in conversation long-press menus.",
       "default": true,
       "category": null,
       "compatiblePackages": [
@@ -62023,8 +62023,8 @@
     },
     {
       "name": "Liquid glass navigation bar",
-      "description": "Turn the main-screen tab bar into a floating glass pill that content scrolls behind. Can be switched off in Zaxor Settings.",
-      "default": false,
+      "description": "Turn the main-screen tab bar into a floating refractive glass pill that content scrolls behind, synced live with Chat/Search/Filter Liquid Glass. Can be switched off in Zaxor Settings.",
+      "default": true,
       "category": null,
       "compatiblePackages": [
         {

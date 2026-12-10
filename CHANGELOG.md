@@ -1,3 +1,9 @@
+## [1.87.0](https://github.com/k4z3x0r/kazexor-patches/compare/v1.86.0...v1.87.0) (2026-12-10)
+
+### ✨ New Features
+
+* **zalo:** upgrade Full Liquid Glass v2, local Chat Tags, Dock Stretch, Bubble Glass, Lunar Calendar, and launcher icon recovery ([b154b24](https://github.com/k4z3x0r/kazexor-patches/commit/b154b2436acacffe1d1b922b4a66915f4b954011))
+
 ## [1.86.0](https://github.com/k4z3x0r/kazexor-patches/compare/v1.85.2...v1.86.0) (2026-12-10)
 
 ### ✨ New Features
