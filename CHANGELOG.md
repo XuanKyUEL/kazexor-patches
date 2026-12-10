@@ -1,3 +1,19 @@
+## [1.85.0](https://github.com/k4z3x0r/kazexor-patches/compare/v1.84.0...v1.85.0) (2026-12-10)
+
+### ✨ New Features
+
+* add Android device and release readiness checks ([b6200ed](https://github.com/k4z3x0r/kazexor-patches/commit/b6200eda9d6a311b19c46c5a18cacfacdfd8a340))
+* add compatibility monitoring and review gates ([e56ac07](https://github.com/k4z3x0r/kazexor-patches/commit/e56ac07d0ac3e16d100f0c2d3b8a9585c467f661))
+* **locket:** add persistent tappable iOS-style camera filter pill ([5093718](https://github.com/k4z3x0r/kazexor-patches/commit/50937182d9458c36189f985b0fdc9a7510b71256))
+* **zalo:** close the open Mini Chat with an edge swipe on the HyperOS home screen ([5c0ceef](https://github.com/k4z3x0r/kazexor-patches/commit/5c0ceefbb75fc312373d90f6c094dc7ae54c017e))
+
+### 🐛 Bug Fixes
+
+* **zalo:** keep Mini Chat overlays under Android's touch occlusion limit ([01ede75](https://github.com/k4z3x0r/kazexor-patches/commit/01ede7522db722ebc655a1348c5a94e0631ce096))
+* **zalo:** keep Zalo's own Mini Chat window flags while the window is hidden ([9e5650b](https://github.com/k4z3x0r/kazexor-patches/commit/9e5650b076793d97b7fa866770b8d5af5080e75e))
+* **zalo:** let taps reach apps that filter obscured touches around a resting Mini Chat bubble ([26270d2](https://github.com/k4z3x0r/kazexor-patches/commit/26270d2770655c09fd42514511c2fc45c15bfdc7))
+* **zalo:** lift the Mini Chat composer fully above the keyboard ([99a7b55](https://github.com/k4z3x0r/kazexor-patches/commit/99a7b55041f5edcbbd462ad5d47b1b139d59c87d))
+
 ## [1.84.0](https://github.com/k4z3x0r/kazexor-patches/compare/v1.83.0...v1.84.0) (2026-12-09)
 
 ### ✨ New Features
