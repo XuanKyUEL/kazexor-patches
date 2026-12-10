@@ -83,4 +83,18 @@ public class ChatScreenGlassTest {
         // Extreme negative offset still capped by maxExtraPx so narrow headers keep title room
         assertEquals(72, ChatScreenGlass.computeHeaderTitleExtraStartPx(200, 100, 42, 72));
     }
+
+    @Test
+    public void rightmostHeaderActionBeatsIntermediateTrailingPlaceholder() {
+        // Simulates My Documents chat header (width=1080): back(40), trailing slot(580), search(720), check(840), menu(960)
+        int[] lefts = new int[] { 40, 580, 720, 840, 960 };
+        int[] widths = new int[] { 96, 96, 96, 96, 96 };
+        assertEquals(4, ChatScreenGlass.selectRightmostActionIndex(lefts, widths, 0, 1080));
+
+        // Ignores zero-width hidden buttons and left-half views
+        assertEquals(1, ChatScreenGlass.selectRightmostActionIndex(
+            new int[] { 40, 880, 960 }, new int[] { 96, 96, 0 }, 0, 1080));
+        assertEquals(-1, ChatScreenGlass.selectRightmostActionIndex(
+            new int[] { 40, 200 }, new int[] { 96, 120 }, 0, 1080));
+    }
 }

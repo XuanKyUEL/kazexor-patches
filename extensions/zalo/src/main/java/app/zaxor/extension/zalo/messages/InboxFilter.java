@@ -925,6 +925,35 @@ public final class InboxFilter {
         }
     }
 
+    /**
+     * Pure top-padding calculator ensuring the conversation list clears a floating or overlapping
+     * {@link InboxTabDock} without stacking duplicate padding across layout passes or leaving row 0
+     * occluded underneath the glass capsule.
+     */
+    public static int computeRequiredListTopPadding(
+            int currentPaddingTop,
+            int appliedExtraTop,
+            int dockBottomInWindow,
+            int listTopInWindow,
+            int fallbackHeightPx,
+            boolean overlayMode,
+            int gapPx,
+            boolean barVisible
+    ) {
+        int baseTop = Math.max(0, currentPaddingTop - Math.max(0, appliedExtraTop));
+        if (!barVisible) {
+            return baseTop;
+        }
+        int overlap = dockBottomInWindow - listTopInWindow;
+        int extra;
+        if (overlayMode) {
+            extra = Math.max(Math.max(0, fallbackHeightPx), Math.max(0, overlap)) + Math.max(0, gapPx);
+        } else {
+            extra = overlap > 0 ? (overlap + Math.max(0, gapPx)) : 0;
+        }
+        return baseTop + extra;
+    }
+
     /** Hooked at the end of MessagesView.o5(...) to attach the floating Liquid Glass tab dock. */
     public static void attachFilterBar(View root) {
         if (root == null) return;
@@ -933,9 +962,7 @@ public final class InboxFilter {
             if (context == null) return;
             if (root.findViewWithTag(BAR_TAG) != null) return;
 
-            int rvId = context.getResources().getIdentifier(
-                "recycler_view_msgList", "id", context.getPackageName());
-            View listView = rvId == 0 ? null : root.findViewById(rvId);
+            View listView = findMessagesListView(root, context);
             if (listView == null || !(listView.getParent() instanceof ViewGroup)) {
                 ZaxorLog.w(Patch.INBOX_FILTER_CHIPS, TAG, "recycler_view_msgList unavailable");
                 return;
@@ -948,6 +975,7 @@ public final class InboxFilter {
             if (handle == null) return;
 
             final BarHandle mounted = handle;
+            bindListClearanceGuard(mounted);
             synchronized (LOCK) {
                 BARS.put(mounted.rootView, new WeakReference<>(mounted));
             }
@@ -956,6 +984,7 @@ public final class InboxFilter {
                     synchronized (LOCK) {
                         BARS.put(v, new WeakReference<>(mounted));
                     }
+                    v.post(() -> ensureListClearsDock(mounted, isEnabled(v.getContext())));
                 }
                 @Override public void onViewDetachedFromWindow(View v) {
                     synchronized (LOCK) {
@@ -978,6 +1007,103 @@ public final class InboxFilter {
                 "floating tab dock attached inPlace=" + mounted.inPlaceMode + " overlay=" + mounted.overlayMode);
         } catch (Throwable failure) {
             ZaxorLog.swallowedOnce(Patch.INBOX_FILTER_CHIPS, TAG, "attachFilterBar failed", failure);
+        }
+    }
+
+    private static View findMessagesListView(View root, Context context) {
+        String pkg = context.getPackageName();
+        for (String name : new String[] { "recycler_view_msgList", "messageslist" }) {
+            int id = context.getResources().getIdentifier(name, "id", pkg);
+            if (id == 0 && !"com.zing.zalo".equals(pkg)) {
+                id = context.getResources().getIdentifier(name, "id", "com.zing.zalo");
+            }
+            if (id != 0) {
+                View candidate = root.findViewById(id);
+                if (candidate != null && candidate.getParent() instanceof ViewGroup) {
+                    return candidate;
+                }
+            }
+        }
+        return null;
+    }
+
+    private static void bindListClearanceGuard(BarHandle handle) {
+        if (handle == null || handle.rootView == null || handle.listView == null) return;
+        View.OnLayoutChangeListener guard = (v, l, t, r, b, ol, ot, or, ob) -> {
+            if (handle.adjustingPadding) return;
+            Context ctx = handle.rootView.getContext();
+            if (ctx == null) return;
+            ensureListClearsDock(handle, isEnabled(ctx));
+        };
+        handle.rootView.addOnLayoutChangeListener(guard);
+        handle.listView.addOnLayoutChangeListener(guard);
+        handle.rootView.post(() -> {
+            Context ctx = handle.rootView.getContext();
+            if (ctx != null) ensureListClearsDock(handle, isEnabled(ctx));
+        });
+    }
+
+    static void ensureListClearsDock(BarHandle handle, boolean visible) {
+        if (handle == null || handle.rootView == null || handle.listView == null || handle.adjustingPadding) return;
+        View listView = handle.listView;
+        View dockView = handle.rootView;
+        int dockBottom = 0;
+        int listTop = 0;
+        if (dockView.getHeight() > 0 && listView.getHeight() > 0) {
+            dockView.getLocationInWindow(handle.dockLoc);
+            listView.getLocationInWindow(handle.listLoc);
+            dockBottom = handle.dockLoc[1] + dockView.getHeight();
+            listTop = handle.listLoc[1];
+        }
+        int curTop = listView.getPaddingTop();
+        int gapPx = ZaloUi.px(dockView.getContext(), 4);
+        int targetTop = computeRequiredListTopPadding(
+            curTop, handle.appliedExtraTop, dockBottom, listTop,
+            handle.heightPx, handle.overlayMode, gapPx, visible);
+        int baseTop = Math.max(0, curTop - Math.max(0, handle.appliedExtraTop));
+        int nextExtra = visible ? Math.max(0, targetTop - baseTop) : 0;
+
+        if (visible && nextExtra > 0 && listView instanceof ViewGroup) {
+            ((ViewGroup) listView).setClipToPadding(false);
+        }
+        handle.adjustingPadding = true;
+        try {
+            if (curTop != targetTop) {
+                listView.setPadding(
+                    listView.getPaddingLeft(),
+                    targetTop,
+                    listView.getPaddingRight(),
+                    listView.getPaddingBottom());
+            }
+            handle.appliedExtraTop = nextExtra;
+            // If RecyclerView already laid out row 0 at y=0 before top padding arrived, shift row 0 cleanly below dock
+            // via post() so RecyclerView.scrollBy runs outside its layout pass (and works even when R8 obfuscates scrollToPosition).
+            if (visible && nextExtra > 0 && listView instanceof ViewGroup) {
+                ViewGroup vg = (ViewGroup) listView;
+                if (vg.getChildCount() > 0 && !listView.canScrollVertically(-1)) {
+                    View first = vg.getChildAt(0);
+                    if (first != null && first.getTop() < targetTop - 2) {
+                        final int wanted = targetTop;
+                        listView.post(() -> {
+                            if (!listView.isAttachedToWindow() || listView.canScrollVertically(-1)) return;
+                            if (((ViewGroup) listView).getChildCount() == 0) return;
+                            View topChild = ((ViewGroup) listView).getChildAt(0);
+                            if (topChild != null && topChild.getTop() < wanted - 2) {
+                                int delta = topChild.getTop() - wanted;
+                                try {
+                                    listView.scrollBy(0, delta);
+                                } catch (RuntimeException ignored) {
+                                    try {
+                                        listView.getClass().getMethod("scrollToPosition", int.class).invoke(listView, 0);
+                                    } catch (ReflectiveOperationException | RuntimeException ignored2) { }
+                                }
+                            }
+                        });
+                    }
+                }
+            }
+        } finally {
+            handle.adjustingPadding = false;
         }
     }
 
@@ -1154,16 +1280,8 @@ public final class InboxFilter {
             handle.rootView.setVisibility(visible ? View.VISIBLE : View.GONE);
             if (handle.inPlaceMode && handle.backup != null) {
                 applyInPlaceRowState(handle, visible);
-            } else if (handle.overlayMode && handle.listView != null) {
-                int targetTop = visible ? handle.baseTopPadding + handle.heightPx : handle.baseTopPadding;
-                if (handle.listView.getPaddingTop() != targetTop) {
-                    handle.listView.setPadding(
-                        handle.listView.getPaddingLeft(),
-                        targetTop,
-                        handle.listView.getPaddingRight(),
-                        handle.listView.getPaddingBottom());
-                }
             }
+            ensureListClearsDock(handle, visible);
             if (!visible) return;
 
             Context context = handle.rootView.getContext();
@@ -1463,7 +1581,11 @@ public final class InboxFilter {
         final boolean overlayMode;
         final boolean inPlaceMode;
         final NativeRowBackup backup;
+        final int[] dockLoc = new int[2];
+        final int[] listLoc = new int[2];
         int baseTopPadding;
+        int appliedExtraTop;
+        boolean adjustingPadding;
 
         BarHandle(View rootView, InboxTabDock dock, View listView, int heightPx,
                 boolean overlayMode, boolean inPlaceMode, NativeRowBackup backup) {

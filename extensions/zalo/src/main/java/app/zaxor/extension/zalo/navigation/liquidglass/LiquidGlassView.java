@@ -149,6 +149,18 @@ public class LiquidGlassView extends FrameLayout {
         invalidate();
     }
 
+    public static boolean shouldSampleBackdrop(
+            float rawOffsetY,
+            boolean sampleNearestEdge,
+            boolean sampleBelow,
+            int sourceHeight,
+            int glassHeight
+    ) {
+        if (sourceHeight <= 0 || glassHeight <= 0) return false;
+        if (sampleNearestEdge || sampleBelow) return true;
+        return (rawOffsetY + glassHeight) > 0f && rawOffsetY < sourceHeight;
+    }
+
     public static float computeBackdropOffsetY(
             float rawOffsetY,
             boolean sampleNearestEdge,
@@ -241,6 +253,11 @@ public class LiquidGlassView extends FrameLayout {
         if (backdropSource != null) return backdropSource;
         ViewParent p = getParent();
         return p instanceof View ? (View) p : null;
+    }
+
+    boolean shouldCaptureBackdrop(int rawOffsetY) {
+        int srcH = backdropSource != null ? backdropSource.getHeight() : 0;
+        return shouldSampleBackdrop(rawOffsetY, clampNearestEdge, clampAboveSource, srcH, getHeight());
     }
 
     float computeClampedBackdropY(int rawOffsetY) {

@@ -60,7 +60,9 @@ final class FrostedGlassSurface {
         host.getLocationOnScreen(glassCoords);
         source.getLocationOnScreen(sourceCoords);
         float dx = glassCoords[0] - sourceCoords[0];
-        float dy = host.computeClampedBackdropY(glassCoords[1] - sourceCoords[1]);
+        int rawOffsetY = glassCoords[1] - sourceCoords[1];
+        boolean shouldSample = host.shouldCaptureBackdrop(rawOffsetY);
+        float dy = host.computeClampedBackdropY(rawOffsetY);
 
         surfaceNode.setPosition(0, 0, width, height);
         Canvas rec = surfaceNode.beginRecording(width, height);
@@ -69,12 +71,14 @@ final class FrostedGlassSurface {
             if (baseColor != 0) {
                 rec.drawColor(baseColor);
             }
-            rec.translate(-dx, -dy);
-            host.setSamplingInProgress(true);
-            try {
-                sampler.captureScene(rec, source, host);
-            } finally {
-                host.setSamplingInProgress(false);
+            if (shouldSample) {
+                rec.translate(-dx, -dy);
+                host.setSamplingInProgress(true);
+                try {
+                    sampler.captureScene(rec, source, host);
+                } finally {
+                    host.setSamplingInProgress(false);
+                }
             }
         } finally {
             surfaceNode.endRecording();
