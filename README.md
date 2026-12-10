@@ -41,7 +41,7 @@ For complete per-patch entries see [`PATCHES.md`](PATCHES.md); for code-level pr
 The table below reflects the **19 applications** currently distributed in `patches-list.json` and is automatically synced on release. Browse full patch descriptions and options in [`PATCHES.md`](PATCHES.md) or the categorized guide in [`docs/PATCHES.md`](docs/PATCHES.md).
 
 <!-- PATCHES_START -->
-> **[v1.95.1-dev.1](https://github.com/k4z3x0r/kazexor-patches/releases/tag/v1.95.1-dev.1)**&nbsp;&nbsp;&middot;&nbsp;&nbsp;`dev`&nbsp;&nbsp;&middot;&nbsp;&nbsp;**1356 patches** across **19 apps**&nbsp;&nbsp;&middot;&nbsp;&nbsp;[Full details](PATCHES.md)
+> **[v1.95.1-dev.2](https://github.com/k4z3x0r/kazexor-patches/releases/tag/v1.95.1-dev.2)**&nbsp;&nbsp;&middot;&nbsp;&nbsp;`dev`&nbsp;&nbsp;&middot;&nbsp;&nbsp;**1356 patches** across **19 apps**&nbsp;&nbsp;&middot;&nbsp;&nbsp;[Full details](PATCHES.md)
 
 | # | App | Patches | Version | Package |
 |---|---|---|---|---|
