@@ -1,3 +1,9 @@
+## [1.99.1-dev.2](https://github.com/k4z3x0r/kazexor-patches/compare/v1.99.1-dev.1...v1.99.1-dev.2) (2026-12-10)
+
+### 🐛 Bug Fixes
+
+* **zalo:** fix Light Mode glass contrast, non-overlapping backdrop ghosting, chat header/composer overlap, and InboxFilter row clearance ([792c2df](https://github.com/k4z3x0r/kazexor-patches/commit/792c2df8b4d63ed7adbb86109ed11bd901148e38))
+
 ## [1.99.1-dev.1](https://github.com/k4z3x0r/kazexor-patches/compare/v1.99.0...v1.99.1-dev.1) (2026-12-10)
 
 ### 🐛 Bug Fixes
