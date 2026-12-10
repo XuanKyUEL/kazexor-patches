@@ -27,7 +27,7 @@ import app.zaxor.patches.locket.shared.PatchFeatureId
 import app.zaxor.patches.locket.shared.PatchOptionId
 import app.zaxor.patches.locket.shared.applyPatchDefaultInMainApplication
 import app.zaxor.patches.locket.shared.localRegisterCount
-import app.zaxor.patches.locket.shared.markFeatureAppliedInMainApplication
+import app.zaxor.patches.locket.shared.LocketPolicyKernel
 
 private const val BACKDROP_COLOR_MODULE_CLASS = "Lcom/locket/Locket/BackdropColor/BackdropColorModule;"
 private const val CHROME_RAMP_MANAGER_CLASS = "Lcom/locket/Locket/ChromeRamp/ChromeRampViewManager;"
@@ -63,7 +63,7 @@ private val getBackdropColorFingerprint = Fingerprint(
  */
 @Suppress("unused")
 val amoledBackdropThemePatch = patch(
-    name = "AMOLED black & custom backdrop theme",
+    name = "True-black & curated backdrop themes",
     description = "Overrides Locket's dynamic feed & history backdrop colors live to Pure AMOLED Black (#000000) or 6 curated dark palettes with zero restart. [Toggle in Settings: Live, default OFF]",
     default = true,
 ) {
@@ -90,7 +90,7 @@ val amoledBackdropThemePatch = patch(
     ) { value -> value in ALLOWED_THEME_PRESETS }
 
     execute {
-        markFeatureAppliedInMainApplication(PatchFeatureId.AMOLED_BACKDROP_THEME)
+        LocketPolicyKernel.bindFeaturePolicy(PatchFeatureId.AMOLED_BACKDROP_THEME)
         val resolved = (backdropThemePreset ?: "amoled_black").takeIf { it in ALLOWED_THEME_PRESETS }
             ?: "amoled_black"
         applyPatchDefaultInMainApplication(PatchOptionId.BACKDROP_THEME_PRESET, resolved)

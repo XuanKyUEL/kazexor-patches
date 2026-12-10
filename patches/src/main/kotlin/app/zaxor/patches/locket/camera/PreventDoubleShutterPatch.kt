@@ -18,8 +18,7 @@ import app.zaxor.patches.locket.shared.Constants.CATEGORY_CAMERA_MEDIA
 import app.zaxor.patches.locket.shared.Constants.COMPATIBILITY_LOCKET
 import app.zaxor.patches.locket.shared.PatchFeatureId
 import app.zaxor.patches.locket.shared.hermes.HermesMutation
-import app.zaxor.patches.locket.shared.markFeatureAppliedInMainApplication
-import app.zaxor.patches.locket.shared.queueBundleMutations
+import app.zaxor.patches.locket.shared.LocketPolicyKernel
 
 /**
  * Attachment: `captureButtonOnPress` (`?anon_0_`) inner `takeSnapshot` exception handler.
@@ -32,7 +31,7 @@ import app.zaxor.patches.locket.shared.queueBundleMutations
  */
 @Suppress("unused")
 val preventDoubleShutterPatch = patch(
-    name = "Prevent double shutter firing",
+    name = "Debounce accidental double-shutter taps",
     description = "Prevents duplicate full-photo shutter fallback on snapshot errors unless the camera preview truly had no frame ready. [Toggle in Settings: Restart]",
     default = true,
 ) {
@@ -42,10 +41,9 @@ val preventDoubleShutterPatch = patch(
     dependsOn(spoofFirebaseCertPatch, locketSettingsMenuPatch)
 
     execute {
-        markFeatureAppliedInMainApplication(PatchFeatureId.PREVENT_DOUBLE_SHUTTER)
-
-        queueBundleMutations(
-            "Prevent double shutter firing",
+        LocketPolicyKernel.bindHermesPolicy(
+            featureId = PatchFeatureId.PREVENT_DOUBLE_SHUTTER,
+            label = "Debounce accidental double-shutter taps",
             HermesMutation.FilterSnapshotFallbackCatch(
                 configKey = "Camera is not ready for a snapshot",
             ),

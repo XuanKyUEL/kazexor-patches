@@ -12,6 +12,8 @@ import android.content.Context;
 
 import java.io.File;
 import java.lang.reflect.Constructor;
+import java.lang.reflect.Field;
+import java.lang.reflect.Method;
 import java.util.HashMap;
 import java.util.Map;
 
@@ -19,6 +21,7 @@ import app.zaxor.extension.zalo.buglog.ZaxorLog;
 import app.zaxor.extension.zalo.buglog.Patch;
 import app.zaxor.extension.zalo.settings.ZaxorPrefs;
 import app.zaxor.extension.zalo.shared.ZaloEnv;
+import app.zaxor.extension.zalo.shared.ZaloReflectCache;
 
 /**
  * Auto-send of a saved call recording: sends a private cache copy as a file message to the 1-1
@@ -197,20 +200,32 @@ public final class RecordingSender {
 
     // ---- Zalo bridge (reflection) ----
 
+    private static Class<?> requireClass(String name) throws ClassNotFoundException {
+        Class<?> cls = ZaloReflectCache.findClass(name);
+        if (cls == null) throw new ClassNotFoundException(name);
+        return cls;
+    }
+
     private static Object buildFileMessage(Context context, File file, String name, String extension, String uid)
             throws Exception {
         Object useCase = sendFileUseCase(context);
-        Object factory = useCase.getClass().getField(USE_CASE_FACTORY).get(useCase);
-        Class<?> infoClass = Class.forName(bakedFileInfo());
-        Constructor<?> infoInit = infoClass.getConstructor(String.class, String.class, String.class,
+        Field factoryField = ZaloReflectCache.findPublicField(useCase.getClass(), USE_CASE_FACTORY);
+        if (factoryField == null) throw new NoSuchFieldException(USE_CASE_FACTORY);
+        Object factory = factoryField.get(useCase);
+        Class<?> infoClass = requireClass(bakedFileInfo());
+        Constructor<?> infoInit = ZaloReflectCache.findConstructor(infoClass, String.class, String.class, String.class,
             long.class, long.class, long.class, String.class);
+        if (infoInit == null) throw new NoSuchMethodException("FileInfo ctor");
         Object info = infoInit.newInstance(file.getAbsolutePath(), name, extension, file.length(), 0L,
             file.lastModified(), "");
-        Object params = Class.forName(bakedFactoryParams()).getConstructor(String.class, infoClass, int.class)
-            .newInstance(uid, info, FILE_SOURCE_CHAT_ATTACH);
-        Object message = factory.getClass()
-            .getMethod(FACTORY_BUILD, Object.class, Class.forName("kotlin.coroutines.Continuation"))
-            .invoke(factory, params, null);
+        Class<?> paramsCls = requireClass(bakedFactoryParams());
+        Constructor<?> paramsCtor = ZaloReflectCache.findConstructor(paramsCls, String.class, infoClass, int.class);
+        if (paramsCtor == null) throw new NoSuchMethodException("FactoryParams ctor");
+        Object params = paramsCtor.newInstance(uid, info, FILE_SOURCE_CHAT_ATTACH);
+        Method buildMethod = ZaloReflectCache.findPublicMethod(
+            factory.getClass(), FACTORY_BUILD, Object.class, requireClass("kotlin.coroutines.Continuation"));
+        if (buildMethod == null) throw new NoSuchMethodException(FACTORY_BUILD);
+        Object message = buildMethod.invoke(factory, params, null);
         if (message == null || !message.getClass().getName().equals(bakedMessageClass())) {
             throw new IllegalStateException("unexpected message " + message);
         }
@@ -220,18 +235,30 @@ public final class RecordingSender {
     private static void enqueue(Object message, String uid) throws Exception {
         Context context = ZaloEnv.appContext(Patch.CALL_RECORDING);
         Object useCase = sendFileUseCase(context);
-        Object queue = useCase.getClass().getField(USE_CASE_QUEUE).get(useCase);
-        Class<?> messageClass = Class.forName(bakedMessageClass());
-        Object params = Class.forName(bakedQueueParams()).getConstructor(messageClass, String.class).newInstance(message, uid);
-        queue.getClass().getMethod(QUEUE_SEND, Object.class, Class.forName(bakedCallbackClass())).invoke(queue, params, null);
+        Field queueField = ZaloReflectCache.findPublicField(useCase.getClass(), USE_CASE_QUEUE);
+        if (queueField == null) throw new NoSuchFieldException(USE_CASE_QUEUE);
+        Object queue = queueField.get(useCase);
+        Class<?> messageClass = requireClass(bakedMessageClass());
+        Class<?> queueParamsCls = requireClass(bakedQueueParams());
+        Constructor<?> qpCtor = ZaloReflectCache.findConstructor(queueParamsCls, messageClass, String.class);
+        if (qpCtor == null) throw new NoSuchMethodException("QueueParams ctor");
+        Object params = qpCtor.newInstance(message, uid);
+        Method sendMethod = ZaloReflectCache.findPublicMethod(
+            queue.getClass(), QUEUE_SEND, Object.class, requireClass(bakedCallbackClass()));
+        if (sendMethod == null) throw new NoSuchMethodException(QUEUE_SEND);
+        sendMethod.invoke(queue, params, null);
     }
 
     private static Object sendFileUseCase(Context context) throws Exception {
         if (context == null) throw new IllegalStateException("no context");
-        Class<?> kclassType = Class.forName(bakedKClass());
-        Object kclass = Class.forName(bakedKClassOf()).getMethod("a", Class.class)
-            .invoke(null, Class.forName(bakedSendFileUseCase()));
-        Object useCase = context.getClass().getMethod(DI_GET, kclassType).invoke(context, kclass);
+        Class<?> kclassType = requireClass(bakedKClass());
+        Class<?> kclassOf = requireClass(bakedKClassOf());
+        Method kclassMethod = ZaloReflectCache.findPublicMethod(kclassOf, "a", Class.class);
+        if (kclassMethod == null) throw new NoSuchMethodException("kclassOf.a");
+        Object kclass = kclassMethod.invoke(null, requireClass(bakedSendFileUseCase()));
+        Method diGet = ZaloReflectCache.findPublicMethod(context.getClass(), DI_GET, kclassType);
+        if (diGet == null) throw new NoSuchMethodException(DI_GET);
+        Object useCase = diGet.invoke(context, kclass);
         if (useCase == null) throw new IllegalStateException("send-file use case unavailable");
         return useCase;
     }

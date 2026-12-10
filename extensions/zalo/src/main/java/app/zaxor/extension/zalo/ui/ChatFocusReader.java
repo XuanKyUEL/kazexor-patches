@@ -39,6 +39,7 @@ import app.zaxor.extension.zalo.buglog.Patch;
 import app.zaxor.extension.zalo.buglog.ZaxorLog;
 import app.zaxor.extension.zalo.settings.ZaxorPrefs;
 import app.zaxor.extension.zalo.shared.ZaloEnv;
+import app.zaxor.extension.zalo.shared.ZaloReflectCache;
 
 /**
  * Compact floating Focus Reader & Quick-Jump pill inside {@code ChatView}.
@@ -463,39 +464,16 @@ public final class ChatFocusReader {
 
     private static View resolveViewField(Object obj, String fieldName) {
         if (obj == null || fieldName == null) return null;
-        try {
-            for (Class<?> c = obj.getClass(); c != null && c != Object.class; c = c.getSuperclass()) {
-                try {
-                    Field f = c.getDeclaredField(fieldName);
-                    f.setAccessible(true);
-                    Object v = f.get(obj);
-                    return v instanceof View ? (View) v : null;
-                } catch (NoSuchFieldException ignored) { }
-            }
-        } catch (Throwable ignored) { }
-        return null;
+        Object v = ZaloReflectCache.readField(obj, fieldName);
+        return v instanceof View ? (View) v : null;
     }
 
     private static Method findNoArgMethod(Class<?> cls, String name) {
-        for (Class<?> c = cls; c != null && c != Object.class; c = c.getSuperclass()) {
-            try {
-                Method m = c.getDeclaredMethod(name);
-                m.setAccessible(true);
-                return m;
-            } catch (NoSuchMethodException ignored) { }
-        }
-        return null;
+        return ZaloReflectCache.findMethod(cls, name);
     }
 
     private static Method findIntMethod(Class<?> cls, String name) {
-        for (Class<?> c = cls; c != null && c != Object.class; c = c.getSuperclass()) {
-            try {
-                Method m = c.getDeclaredMethod(name, int.class);
-                m.setAccessible(true);
-                return m;
-            } catch (NoSuchMethodException ignored) { }
-        }
-        return null;
+        return ZaloReflectCache.findMethod(cls, name, int.class);
     }
 
     private static void pruneClearedLocked() {

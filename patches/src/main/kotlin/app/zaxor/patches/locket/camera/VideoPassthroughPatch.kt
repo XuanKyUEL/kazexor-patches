@@ -18,7 +18,7 @@ import app.zaxor.patches.locket.shared.Constants.CATEGORY_CAMERA_MEDIA
 import app.zaxor.patches.locket.shared.Constants.COMPATIBILITY_LOCKET
 import app.zaxor.patches.locket.shared.PatchFeatureId
 import app.zaxor.patches.locket.shared.installVideoTransformerAndEncoderHooks
-import app.zaxor.patches.locket.shared.markFeatureAppliedInMainApplication
+import app.zaxor.patches.locket.shared.LocketPolicyKernel
 
 /**
  * Attachment: `VideoTransformer.cropVideo` via shared idempotent `installVideoTransformerAndEncoderHooks()`.
@@ -30,7 +30,7 @@ import app.zaxor.patches.locket.shared.markFeatureAppliedInMainApplication
  */
 @Suppress("unused")
 val videoPassthroughPatch = patch(
-    name = "Lossless square video passthrough",
+    name = "Zero-recrop square video passthrough",
     description = "Skips Media3 video re-encoding and stream-copies directly when a video already matches target square dimensions and upload size limit. [Toggle in Settings: Live]",
     default = true,
 ) {
@@ -40,7 +40,7 @@ val videoPassthroughPatch = patch(
     dependsOn(spoofFirebaseCertPatch, locketSettingsMenuPatch)
 
     execute {
-        markFeatureAppliedInMainApplication(PatchFeatureId.VIDEO_PASSTHROUGH)
+        LocketPolicyKernel.bindFeaturePolicy(PatchFeatureId.VIDEO_PASSTHROUGH)
         installVideoTransformerAndEncoderHooks()
     }
 }

@@ -21,7 +21,7 @@ private const val NATIVE_UTILS_SO = "lib/arm64-v8a/libnative_utils.so"
 
 @Suppress("unused")
 val nativeSignaturePatch = patch(
-    name = "Native signature fix",
+    name = "ELF64 native signature verifier fix",
     description = "Allow Zalo 26.12.01 ARM64 to start after patching and re-signing using KazeXor's ELF64 executable-segment AArch64 scanner. ARMv7 is not supported.",
     default = true,
 ) {

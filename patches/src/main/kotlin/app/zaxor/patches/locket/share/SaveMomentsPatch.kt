@@ -18,8 +18,7 @@ import app.zaxor.patches.locket.shared.Constants.CATEGORY_CAMERA_MEDIA
 import app.zaxor.patches.locket.shared.Constants.COMPATIBILITY_LOCKET
 import app.zaxor.patches.locket.shared.PatchFeatureId
 import app.zaxor.patches.locket.shared.hermes.HermesMutation
-import app.zaxor.patches.locket.shared.markFeatureAppliedInMainApplication
-import app.zaxor.patches.locket.shared.queueBundleMutations
+import app.zaxor.patches.locket.shared.LocketPolicyKernel
 
 /**
  * Attachment: `useCurrentHistoryMoment`, Rewind video config mapper, and `useShareMoment`.
@@ -30,7 +29,7 @@ import app.zaxor.patches.locket.shared.queueBundleMutations
  */
 @Suppress("unused")
 val saveMomentsPatch = patch(
-    name = "Save & share any moment",
+    name = "Direct moment download & share",
     description = "Unlocks History sharing on restricted/celebrity accounts, exports raw video Memories as MP4, and removes Rewind watermarks. [Toggle in Settings: Restart]",
     default = true,
 ) {
@@ -40,10 +39,9 @@ val saveMomentsPatch = patch(
     dependsOn(spoofFirebaseCertPatch, locketSettingsMenuPatch)
 
     execute {
-        markFeatureAppliedInMainApplication(PatchFeatureId.SAVE_MOMENTS)
-
-        queueBundleMutations(
-            "Save & share any moment",
+        LocketPolicyKernel.bindHermesPolicy(
+            featureId = PatchFeatureId.SAVE_MOMENTS,
+            label = "Direct moment download & share",
             HermesMutation.UnlockMomentSavingAndSharing(
                 configKey = "android_history_share_config",
             ),

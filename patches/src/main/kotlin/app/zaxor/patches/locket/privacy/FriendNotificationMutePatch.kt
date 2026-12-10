@@ -31,12 +31,10 @@ import app.zaxor.patches.locket.shared.LOCKET_NOTIFICATION_PRIVACY_CLASS
 import app.zaxor.patches.locket.shared.LocketSharedDexAnchors
 import app.zaxor.patches.locket.shared.PatchFeatureId
 import app.zaxor.patches.locket.shared.PatchOptionId
-import app.zaxor.patches.locket.shared.applyPatchDefaultInMainApplication
 import app.zaxor.patches.locket.shared.hermes.HermesMutation
 import app.zaxor.patches.locket.shared.localRegisterCount
-import app.zaxor.patches.locket.shared.markFeatureAppliedInMainApplication
-import app.zaxor.patches.locket.shared.queueBundleMutations
 import app.zaxor.patches.locket.shared.smaliRegisterName
+import app.zaxor.patches.locket.shared.LocketPolicyKernel
 
 private const val NOTIFICATION_HANDLER_CLASS = "Lcom/locket/Locket/NotificationHandler;"
 private const val NOTIFICATION_TYPE = "Landroid/app/Notification;"
@@ -59,7 +57,7 @@ private const val STRING_TYPE = "Ljava/lang/String;"
  */
 @Suppress("unused")
 val friendNotificationMutePatch = patch(
-    name = "Per-friend notification mute",
+    name = "Selective per-friend alert mute",
     description = "Silences push notifications (moments, Group Chats, reactions, and Rollcalls) from chosen friends live while optionally still delivering their 1-on-1 direct messages. [Toggle in Settings: Live]",
     default = true,
 ) {
@@ -79,11 +77,11 @@ val friendNotificationMutePatch = patch(
     execute {
         val resolvedAllowDms = allowDirectMessages ?: false
 
-        markFeatureAppliedInMainApplication(PatchFeatureId.FRIEND_NOTIF_MUTE)
-        applyPatchDefaultInMainApplication(PatchOptionId.FRIEND_MUTE_ALLOW_DMS, resolvedAllowDms.toString())
-
-        queueBundleMutations(
-            "Per-friend notification mute",
+        LocketPolicyKernel.bindHermesOptionPolicy(
+            featureId = PatchFeatureId.FRIEND_NOTIF_MUTE,
+            optionId = PatchOptionId.FRIEND_MUTE_ALLOW_DMS,
+            optionValue = resolvedAllowDms.toString(),
+            label = "Selective per-friend alert mute",
             HermesMutation.CommandChannel,
             HermesMutation.FriendDirectorySync,
         )

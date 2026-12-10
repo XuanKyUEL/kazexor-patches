@@ -9,6 +9,7 @@
 // extensions/netflix/src/main/java/app/zaxor/extension/netflix/NetflixPlayerToolbox.java
 package app.zaxor.extension.netflix;
 
+import app.zaxor.aurora.AuroraReflectCache;
 import android.app.Activity;
 import android.app.AlertDialog;
 import android.content.Context;
@@ -275,12 +276,10 @@ public final class NetflixPlayerToolbox {
         }
         String name = seekMethodName;
         if (name != null && !name.isEmpty()) {
-            try {
-                Method m = cls.getDeclaredMethod(name, long.class);
-                m.setAccessible(true);
+            Method m = AuroraReflectCache.findMethod(cls, name, long.class);
+            if (m != null) {
                 cachedSeekMethod = m;
                 return m;
-            } catch (Throwable ignored) {
             }
         }
         return null;

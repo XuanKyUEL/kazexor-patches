@@ -18,12 +18,11 @@ import app.zaxor.patches.locket.shared.Constants.CATEGORY_CAMERA_MEDIA
 import app.zaxor.patches.locket.shared.Constants.COMPATIBILITY_LOCKET
 import app.zaxor.patches.locket.shared.PatchFeatureId
 import app.zaxor.patches.locket.shared.hermes.HermesMutation
-import app.zaxor.patches.locket.shared.markFeatureAppliedInMainApplication
-import app.zaxor.patches.locket.shared.queueBundleMutations
+import app.zaxor.patches.locket.shared.LocketPolicyKernel
 
 @Suppress("unused")
 val defaultBackCameraPatch = patch(
-    name = "Default back camera",
+    name = "Launch viewfinder on rear lens",
     description = "Starts the main camera on the back lens instead of the front selfie camera. [Toggle in Settings: Restart]",
     default = true,
 ) {
@@ -33,10 +32,9 @@ val defaultBackCameraPatch = patch(
     dependsOn(spoofFirebaseCertPatch, locketSettingsMenuPatch)
 
     execute {
-        markFeatureAppliedInMainApplication(PatchFeatureId.DEFAULT_BACK_CAMERA)
-
-        queueBundleMutations(
-            "Default back camera",
+        LocketPolicyKernel.bindHermesPolicy(
+            featureId = PatchFeatureId.DEFAULT_BACK_CAMERA,
+            label = "Launch viewfinder on rear lens",
             HermesMutation.GuardInitialCameraFacing(
                 configKey = "cameraPosition",
             ),

@@ -289,7 +289,7 @@ private val vaultJobServicePatch = patch {
 
 @Suppress("unused")
 val mediaVaultPatch = patch(
-    name = "Chat File Keeper",
+    name = "Local chat attachment keeper",
     description = "Experimental: this patch is still being tested and may not work correctly yet. " +
         "Backs up chat photos, videos, voice messages and files, encrypted, to your own S3 server and " +
         "shows them again in the chat after Zalo deletes them from its servers. Set up in Zaxor Settings.",

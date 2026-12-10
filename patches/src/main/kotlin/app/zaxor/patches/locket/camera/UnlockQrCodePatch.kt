@@ -22,7 +22,7 @@ import app.zaxor.patches.locket.shared.hermes.HermesMutation
 
 @Suppress("unused")
 val unlockQrCodePatch = patch(
-    name = "Unlock QR code & scanner",
+    name = "Enable QR friend code & scanner",
     description = "Enables Locket's hidden 3D gyroscope QR profile card and in-app camera QR friend scanner. [Toggle in Settings: Restart]",
     default = true,
 ) {
@@ -34,7 +34,7 @@ val unlockQrCodePatch = patch(
     execute {
         bindHermesPolicy(
             featureId = PatchFeatureId.UNLOCK_QR_CODE,
-            label = "Unlock QR code & scanner",
+            label = "Enable QR friend code & scanner",
             HermesMutation.UnlockQrCode(
                 configKey = "android_qr_code_config",
             ),

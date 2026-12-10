@@ -12,6 +12,9 @@ import app.morphe.patcher.Fingerprint
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.replaceInstruction
 import app.morphe.patcher.patch.classDefBy
+import app.morphe.patcher.patch.classDefByOrNull
+import app.morphe.patcher.patch.classDefForEach
+import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.string
 import com.android.tools.smali.dexlib2.Opcode
@@ -19,9 +22,11 @@ import com.android.tools.smali.dexlib2.iface.instruction.FiveRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.Instruction
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.ReferenceInstruction
+import com.android.tools.smali.dexlib2.iface.instruction.TwoRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.reference.FieldReference
 import com.android.tools.smali.dexlib2.iface.reference.MethodReference
 import com.android.tools.smali.dexlib2.iface.reference.StringReference
+import com.android.tools.smali.dexlib2.iface.reference.TypeReference
 
 private object RecentContactsStorageLimitFingerprint : Fingerprint(
     parameters = emptyList(),
@@ -36,24 +41,33 @@ private object RecentContactsDisplayLimitFingerprint : Fingerprint(
 )
 
 private object RecentContactSectionFingerprint : Fingerprint(
-    definingClass = "Lecl;",
     name = "<init>",
-    parameters = listOf("Lun1;", "Llvb;"),
     returnType = "V",
-)
-
-private object RecentContactBindingFingerprint : Fingerprint(
-    definingClass = "Lwub;",
-    name = "D",
-    parameters = listOf("Landroidx/recyclerview/widget/o;", "I"),
-    returnType = "V",
-)
-
-private object RecentContactTileFingerprint : Fingerprint(
-    definingClass = "Lytb;",
-    name = "F",
-    parameters = listOf("Landroid/view/ViewGroup;", "I"),
-    returnType = "Landroidx/recyclerview/widget/o;",
+    custom = { method, _ ->
+        val insns = method.implementation?.instructions
+        if (insns == null) {
+            false
+        } else {
+            var hasPrestateContactTitle = false
+            var hasSetAdapter = false
+            for (ins in insns) {
+                when (ins.opcode) {
+                    Opcode.SGET -> {
+                        val f = (ins as ReferenceInstruction).reference as? FieldReference
+                        if (f?.name == "global_search_tab_contact_prestate_contact") hasPrestateContactTitle = true
+                    }
+                    Opcode.INVOKE_VIRTUAL -> {
+                        val m = (ins as ReferenceInstruction).reference as? MethodReference
+                        if (m?.definingClass == "Landroidx/recyclerview/widget/RecyclerView;" && m.name == "setAdapter") {
+                            hasSetAdapter = true
+                        }
+                    }
+                    else -> {}
+                }
+            }
+            hasPrestateContactTitle && hasSetAdapter
+        }
+    },
 )
 
 private fun Instruction.methodSignature(): String? {
@@ -77,8 +91,6 @@ val searchRecentContactsGridPatch = patch(
         check(RecentContactsStorageLimitFingerprint.matchAll(1..1).size == 1)
         check(RecentContactsDisplayLimitFingerprint.matchAll(1..1).size == 1)
         check(RecentContactSectionFingerprint.matchAll(1..1).size == 1)
-        check(RecentContactBindingFingerprint.matchAll(1..1).size == 1)
-        check(RecentContactTileFingerprint.matchAll(1..1).size == 1)
 
         val storageLimit = RecentContactsStorageLimitFingerprint.method
         val storageCode = checkNotNull(storageLimit.implementation).instructions.toList()
@@ -136,6 +148,7 @@ val searchRecentContactsGridPatch = patch(
         )
 
         val section = RecentContactSectionFingerprint.method
+        val sectionType = section.definingClass
         val setup = checkNotNull(section.implementation).instructions.toList()
         val adapterCall = setup.single { ins ->
             val ref = (ins as? ReferenceInstruction)?.reference as? MethodReference ?: return@single false
@@ -169,11 +182,73 @@ val searchRecentContactsGridPatch = patch(
                 "$SEARCH_RECENT_CONTACTS_GRID->install(Landroid/view/View;Ljava/lang/Object;Ljava/lang/Object;)V",
         )
 
-        val binding = RecentContactBindingFingerprint.method
+        // Structurally resolve tile adapter field on sectionType and its onCreateViewHolder (zero R8 pins).
+        val sectionClassDef = classDefBy(sectionType)
+        val (sectionAdapterField, tileAdapterType, tileMethodName, tileReturnType) = sectionClassDef.fields.mapNotNull { field ->
+            val cls = classDefByOrNull(field.type) ?: return@mapNotNull null
+            val creator = cls.methods.singleOrNull { m ->
+                m.parameterTypes.map(CharSequence::toString) == listOf("Landroid/view/ViewGroup;", "I") &&
+                    m.returnType.startsWith("Landroidx/recyclerview/widget/") &&
+                    m.implementation?.instructions?.any { ins ->
+                        ins.opcode == Opcode.SGET &&
+                            ((ins as ReferenceInstruction).reference as? FieldReference)?.name ==
+                            "layout_global_search_contact_horizontal_item"
+                    } == true
+            } ?: return@mapNotNull null
+            listOf(field.name, cls.type, creator.name, creator.returnType)
+        }.single()
+
+        // Structurally resolve the outer RecyclerView.Adapter onBindViewHolder handling sectionType.
+        val bindingMatches = mutableListOf<Triple<String, String, List<String>>>()
+        classDefForEach { cls ->
+            for (m in cls.methods) {
+                if (m.returnType != "V" || m.parameterTypes.size != 2) continue
+                if (!m.parameterTypes[0].toString().startsWith("Landroidx/recyclerview/widget/")) continue
+                if (m.parameterTypes[1].toString() != "I") continue
+                val insns = m.implementation?.instructions ?: continue
+                val castsSection = insns.any { ins ->
+                    ins.opcode == Opcode.CHECK_CAST &&
+                        ((ins as ReferenceInstruction).reference as? TypeReference)?.type == sectionType
+                }
+                val readsSectionAdapter = insns.any { ins ->
+                    ins.opcode == Opcode.IGET_OBJECT &&
+                        ((ins as ReferenceInstruction).reference as? FieldReference)?.let { f ->
+                            f.definingClass == sectionType &&
+                                f.name == sectionAdapterField &&
+                                f.type == tileAdapterType
+                        } == true
+                }
+                if (castsSection && readsSectionAdapter) {
+                    bindingMatches += Triple(cls.type, m.name, m.parameterTypes.map(CharSequence::toString))
+                }
+            }
+        }
+        val (bindingClassType, bindingMethodName, bindingParamTypes) = bindingMatches.single()
+        val binding = mutableClassDefBy(bindingClassType).methods.single {
+            it.name == bindingMethodName &&
+                it.returnType == "V" &&
+                it.parameterTypes.map(CharSequence::toString) == bindingParamTypes
+        }
         val binds = checkNotNull(binding.implementation).instructions.toList()
-        // Structurally resolve ListAdapter.submitList(List)V fed by an IGET_OBJECT of a List field (zero R8 pins).
-        val submitIdx = binds.indices.single { index ->
+        // Scope strictly to the sectionType branch so sibling ViewHolder submitList() calls never collide.
+        val castIdx = binds.indices.single { idx ->
+            binds[idx].opcode == Opcode.CHECK_CAST &&
+                ((binds[idx] as ReferenceInstruction).reference as? TypeReference)?.type == sectionType
+        }
+        val branchEndIdx = (castIdx + 1 until binds.size).first { binds[it].opcode == Opcode.RETURN_VOID }
+        val adapterLoadIdx = (castIdx + 1 until branchEndIdx).single { idx ->
+            binds[idx].opcode == Opcode.IGET_OBJECT &&
+                ((binds[idx] as ReferenceInstruction).reference as? FieldReference)?.let { f ->
+                    f.definingClass == sectionType &&
+                        f.name == sectionAdapterField &&
+                        f.type == tileAdapterType
+                } == true
+        }
+        val adapterReg = (binds[adapterLoadIdx] as TwoRegisterInstruction).registerA
+        val submitIdx = (adapterLoadIdx + 1 until branchEndIdx).single { index ->
             if (binds[index].opcode != Opcode.INVOKE_VIRTUAL) return@single false
+            val call = binds[index] as? FiveRegisterInstruction ?: return@single false
+            if (call.registerC != adapterReg) return@single false
             val ref = (binds[index] as ReferenceInstruction).reference as? MethodReference ?: return@single false
             val prevField = (binds.getOrNull(index - 1) as? ReferenceInstruction)?.reference as? FieldReference
             ref.returnType == "V" &&
@@ -196,7 +271,11 @@ val searchRecentContactsGridPatch = patch(
             """.trimIndent(),
         )
 
-        val tile = RecentContactTileFingerprint.method
+        val tile = mutableClassDefBy(tileAdapterType).methods.single {
+            it.name == tileMethodName &&
+                it.returnType == tileReturnType &&
+                it.parameterTypes.map(CharSequence::toString) == listOf("Landroid/view/ViewGroup;", "I")
+        }
         val tiles = checkNotNull(tile.implementation).instructions.toList()
         val inflateIdx = tiles.indices.single {
             tiles[it].methodSignature() == "Landroid/view/LayoutInflater;->inflate(ILandroid/view/ViewGroup;Z)"

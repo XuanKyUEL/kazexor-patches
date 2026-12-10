@@ -106,15 +106,19 @@ internal object PhotosPatchKernel {
      * Rewrites matching `const-string` / `const-string/jumbo` instructions across all non-extension
      * DEX classes using [mapper], returning the total number of rewritten instructions.
      */
-    fun rewriteDexStringLiterals(mapper: (String) -> String?): Int {
+    fun rewriteDexStringLiterals(
+        skipMethod: (com.android.tools.smali.dexlib2.iface.Method) -> Boolean = { false },
+        mapper: (String) -> String?,
+    ): Int {
         val candidateTypes = mutableListOf<String>()
         classDefForEach { cls ->
             if (cls.type.startsWith(EXTENSION_PREFIX)) return@classDefForEach
             val hasMatch = cls.methods.any { m ->
-                m.implementation?.instructions?.any { insn ->
-                    (insn.opcode == Opcode.CONST_STRING || insn.opcode == Opcode.CONST_STRING_JUMBO) &&
-                        insn.photosStringRef()?.let(mapper) != null
-                } == true
+                !skipMethod(m) &&
+                    m.implementation?.instructions?.any { insn ->
+                        (insn.opcode == Opcode.CONST_STRING || insn.opcode == Opcode.CONST_STRING_JUMBO) &&
+                            insn.photosStringRef()?.let(mapper) != null
+                    } == true
             }
             if (hasMatch) candidateTypes += cls.type
         }
@@ -122,6 +126,7 @@ internal object PhotosPatchKernel {
         for (clsType in candidateTypes) {
             val mutCls = mutableClassDefBy(clsType)
             for (mutMethod in mutCls.methods) {
+                if (skipMethod(mutMethod)) continue
                 val insns = mutMethod.implementation?.instructions?.toList() ?: continue
                 for (i in insns.indices) {
                     val insn = insns[i]
@@ -505,7 +510,49 @@ internal object PhotosPatchKernel {
             "com.google.iid.TOKEN_REQUEST" to "$VENDOR_NAMESPACE.iid.TOKEN_REQUEST",
         )
 
-        private val EXACT_LITERALS = PERMISSION_MAP + ACTION_MAP + mapOf(
+        /**
+         * GMS / MDD / Auth / Cast / Phenotype service-binding and activity intent actions declared
+         * under `app.revanced.*` by MicroG-RE (`app.revanced.android.gms`). Routing these ensures
+         * Phenotype Heterodyne sync and on-demand MDD model downloads (e.g. Portrait blur / Editor V2)
+         * bind cleanly to MicroG-RE instead of failing silently with unresolved intents.
+         */
+        val SERVICE_AND_INTENT_MAP = mapOf(
+            "com.google.android.gms.phenotype.service.START" to "$GMS_PACKAGE.phenotype.service.START",
+            "com.google.android.mdd.service.START" to "$VENDOR_NAMESPACE.android.mdd.service.START",
+            "com.google.android.gms.auth.service.START" to "$GMS_PACKAGE.auth.service.START",
+            "com.google.android.gms.auth.api.signin.service.START" to "$GMS_PACKAGE.auth.api.signin.service.START",
+            "com.google.android.gms.auth.api.credentials.service.START" to "$GMS_PACKAGE.auth.api.credentials.service.START",
+            "com.google.android.gms.signin.service.START" to "$GMS_PACKAGE.signin.service.START",
+            "com.google.android.gms.chimera.container.moduleinstall.ModuleInstallService.START" to
+                "$GMS_PACKAGE.chimera.container.moduleinstall.ModuleInstallService.START",
+            "com.google.android.gms.droidguard.service.START" to "$GMS_PACKAGE.droidguard.service.START",
+            "com.google.android.gms.gmscompliance.service.START" to "$GMS_PACKAGE.gmscompliance.service.START",
+            "com.google.android.gms.pseudonymous.service.START" to "$GMS_PACKAGE.pseudonymous.service.START",
+            "com.google.android.gms.people.service.START" to "$GMS_PACKAGE.people.service.START",
+            "com.google.android.gms.cast.service.BIND_CAST_DEVICE_CONTROLLER_SERVICE" to
+                "$GMS_PACKAGE.cast.service.BIND_CAST_DEVICE_CONTROLLER_SERVICE",
+            "com.google.android.gms.cast.remote_display.service.START" to "$GMS_PACKAGE.cast.remote_display.service.START",
+            "com.google.android.gms.inappreach.service.START" to "$GMS_PACKAGE.inappreach.service.START",
+            "com.google.android.gms.location.reporting.service.START" to "$GMS_PACKAGE.location.reporting.service.START",
+            "com.google.android.gms.semanticlocationhistory.service.START" to "$GMS_PACKAGE.semanticlocationhistory.service.START",
+            "com.google.android.gms.nearby.connection.service.START" to "$GMS_PACKAGE.nearby.connection.service.START",
+            "com.google.android.gms.nearby.messages.service.NearbyMessagesService.START" to
+                "$GMS_PACKAGE.nearby.messages.service.NearbyMessagesService.START",
+            "com.google.android.gms.nearby.sharing.START_SERVICE" to "$GMS_PACKAGE.nearby.sharing.START_SERVICE",
+            "com.google.android.gms.googlehelp.service.GoogleHelpService.START" to
+                "$GMS_PACKAGE.googlehelp.service.GoogleHelpService.START",
+            "com.google.android.gms.auth.GOOGLE_SIGN_IN" to "$GMS_PACKAGE.auth.GOOGLE_SIGN_IN",
+            "com.google.android.gms.accountsettings.action.VIEW_SETTINGS" to "$GMS_PACKAGE.accountsettings.action.VIEW_SETTINGS",
+            "com.google.android.gms.googlehelp.HELP" to "$GMS_PACKAGE.googlehelp.HELP",
+            "com.google.android.gms.location.settings.GOOGLE_LOCATION_SETTINGS" to
+                "$GMS_PACKAGE.location.settings.GOOGLE_LOCATION_SETTINGS",
+            "com.google.android.gms.wearable.BIND" to "$GMS_PACKAGE.wearable.BIND",
+            "com.google.android.gms.wearable.BIND_LISTENER" to "$GMS_PACKAGE.wearable.BIND_LISTENER",
+            "com.google.android.gms.wearable.DATA_CHANGED" to "$GMS_PACKAGE.wearable.DATA_CHANGED",
+            "com.google.android.gms.wearable.MESSAGE_RECEIVED" to "$GMS_PACKAGE.wearable.MESSAGE_RECEIVED",
+        )
+
+        private val EXACT_LITERALS = PERMISSION_MAP + ACTION_MAP + SERVICE_AND_INTENT_MAP + mapOf(
             "com.google" to VENDOR_NAMESPACE,
             "subscribedfeeds" to "$VENDOR_NAMESPACE.subscribedfeeds",
             "com.google.android.gms" to GMS_PACKAGE,

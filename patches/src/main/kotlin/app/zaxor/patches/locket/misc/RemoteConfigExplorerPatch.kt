@@ -31,10 +31,10 @@ import app.zaxor.patches.locket.shared.PatchFeatureId
 import app.zaxor.patches.locket.shared.indexAfterSuperCall
 import app.zaxor.patches.locket.shared.localRegisterCount
 import app.zaxor.patches.locket.shared.mainApplicationOnCreateFingerprint
-import app.zaxor.patches.locket.shared.markFeatureAppliedInMainApplication
 import app.zaxor.patches.locket.shared.replaceAndShiftPreservingLabels
 import app.zaxor.patches.locket.shared.rnfbConfigGetConstantsFingerprint
 import app.zaxor.patches.locket.shared.smaliRegisterName
+import app.zaxor.patches.locket.shared.LocketPolicyKernel
 
 private const val STRING_TYPE = "Ljava/lang/String;"
 private const val MAP_TYPE = "Ljava/util/Map;"
@@ -52,7 +52,7 @@ private const val BUNDLE_TYPE = "Landroid/os/Bundle;"
  */
 @Suppress("unused")
 val remoteConfigExplorerPatch = patch(
-    name = "Remote Config explorer",
+    name = "Live Remote Config flag inspector",
     description = "Adds an in-app Firebase Remote Config browser & typed override editor inside Locket Patches Settings (live for native getters, restart for JS). [Toggle in Settings: Live]",
     default = true,
 ) {
@@ -62,7 +62,7 @@ val remoteConfigExplorerPatch = patch(
     dependsOn(spoofFirebaseCertPatch, locketSettingsMenuPatch)
 
     execute {
-        markFeatureAppliedInMainApplication(PatchFeatureId.REMOTE_CONFIG_EXPLORER)
+        LocketPolicyKernel.bindFeaturePolicy(PatchFeatureId.REMOTE_CONFIG_EXPLORER)
 
         // 1. Dynamically resolve UniversalFirebaseConfigModule (`Lwj/m;`) from RNFBConfigModule.module field.
         val rnfbConfigClass = rnfbConfigGetConstantsFingerprint.classDef

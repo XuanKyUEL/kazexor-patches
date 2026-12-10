@@ -18,12 +18,11 @@ import app.zaxor.patches.locket.shared.Constants.CATEGORY_FEED_PRIVACY
 import app.zaxor.patches.locket.shared.Constants.COMPATIBILITY_LOCKET
 import app.zaxor.patches.locket.shared.PatchFeatureId
 import app.zaxor.patches.locket.shared.hermes.HermesMutation
-import app.zaxor.patches.locket.shared.markFeatureAppliedInMainApplication
-import app.zaxor.patches.locket.shared.queueBundleMutations
+import app.zaxor.patches.locket.shared.LocketPolicyKernel
 
 @Suppress("unused")
 val keepReactionAnimationsPatch = patch(
-    name = "Keep reaction animations",
+    name = "Preserve smooth reaction particle motion",
     description = "Keeps the emoji rain visible after sending or receiving a reaction even when Android system animations are turned off (e.g. Remove animations). [Patch-time only]",
     default = true,
 ) {
@@ -33,10 +32,9 @@ val keepReactionAnimationsPatch = patch(
     dependsOn(spoofFirebaseCertPatch, locketSettingsMenuPatch)
 
     execute {
-        markFeatureAppliedInMainApplication(PatchFeatureId.KEEP_REACTION_ANIMATIONS)
-
-        queueBundleMutations(
-            "Keep reaction animations",
+        LocketPolicyKernel.bindHermesPolicy(
+            featureId = PatchFeatureId.KEEP_REACTION_ANIMATIONS,
+            label = "Preserve smooth reaction particle motion",
             HermesMutation.KeepReactionAnimations,
         )
     }

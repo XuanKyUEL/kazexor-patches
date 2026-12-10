@@ -14,7 +14,7 @@ import kotlin.test.assertTrue
 class ZoomTapStopsPatchTest {
     @Test
     fun `patch metadata, defaults, options, and dependencies are configured properly`() {
-        assertEquals("Extended zoom tap stops", zoomTapStopsPatch.name)
+        assertEquals("Multi-step optical zoom presets", zoomTapStopsPatch.name)
         assertTrue(zoomTapStopsPatch.default)
         assertEquals("com.locket.Locket", zoomTapStopsPatch.compatibility?.single()?.packageName)
         assertTrue(spoofFirebaseCertPatch in zoomTapStopsPatch.dependencies)

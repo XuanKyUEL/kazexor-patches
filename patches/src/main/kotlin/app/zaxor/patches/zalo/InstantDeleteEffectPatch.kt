@@ -144,11 +144,11 @@ val instantDeleteEffectPatch = patch(
                         "str_snackbar_title_undo_deleting_multiple_messages"
                 } == true
         }
-        check(snackbarMethod.implementation!!.registerCount <= 16)
+        check(snackbarMethod.implementation!!.registerCount <= 255)
         snackbarMethod.addInstructions(
             0,
             """
-                invoke-static {p2}, $INSTANT_DELETE_EFFECT->filterShowDeleteSnackbar(Z)Z
+                invoke-static/range {p2 .. p2}, $INSTANT_DELETE_EFFECT->filterShowDeleteSnackbar(Z)Z
                 move-result p2
             """.trimIndent(),
         )

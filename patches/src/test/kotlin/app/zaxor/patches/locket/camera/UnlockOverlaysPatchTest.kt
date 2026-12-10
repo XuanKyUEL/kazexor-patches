@@ -12,7 +12,7 @@ import kotlin.test.assertTrue
 class UnlockOverlaysPatchTest {
     @Test
     fun `patch metadata, default enabled state, and dependencies are configured properly`() {
-        assertEquals("Unlock all caption overlays", unlockOverlaysPatch.name)
+        assertEquals("Enable all interactive caption overlays", unlockOverlaysPatch.name)
         assertTrue(unlockOverlaysPatch.default)
         assertEquals("com.locket.Locket", unlockOverlaysPatch.compatibility?.single()?.packageName)
         assertTrue(spoofFirebaseCertPatch in unlockOverlaysPatch.dependencies)

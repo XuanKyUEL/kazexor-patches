@@ -36,7 +36,7 @@ import com.android.tools.smali.dexlib2.immutable.reference.ImmutableMethodRefere
 
 @Suppress("unused")
 val amoledDarkThemePatch = patch(
-    name = "AMOLED dark theme",
+    name = "True-black OLED cinema theme",
     description = "Remaps dark gray backgrounds and Activity windows to pure #000000 AMOLED black dynamically. [Toggle in Settings: Live (recreate screen)]",
     default = false,
 ) {

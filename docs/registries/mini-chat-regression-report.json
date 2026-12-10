@@ -1,6 +1,6 @@
 {
   "schema": "kazexor-mini-chat-regression-report-v2",
-  "generated_at": "2026-12-10T13:10:03Z",
+  "generated_at": "2026-12-10T20:08:55Z",
   "status": "PASS",
   "mini_chat": {
     "zalo": {
@@ -42,10 +42,6 @@
         "module": "photos",
         "system_overlay_files": [],
         "fullscreen_dimmer_or_hud_files": [
-          {
-            "file": "extensions/photos/src/main/java/app/zaxor/extension/photos/PhotosWaveVController.java",
-            "non_blocking_verified": true
-          },
           {
             "file": "extensions/photos/src/main/java/app/zaxor/extension/photos/PhotosWindowController.java",
             "non_blocking_verified": true

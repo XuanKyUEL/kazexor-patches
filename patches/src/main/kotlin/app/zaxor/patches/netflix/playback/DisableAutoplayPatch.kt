@@ -25,7 +25,7 @@ import app.zaxor.patches.netflix.shared.markNetflixFeatureApplied
 
 @Suppress("unused")
 val disableAutoplayPatch = patch(
-    name = "Disable autoplay",
+    name = "Control trailer & next-episode autoplay",
     description = "Stops Netflix from auto-playing preview trailers while browsing and/or auto-advancing to the next episode. Each option is toggleable live in Settings. [Toggle in Settings: Live]",
     default = false,
 ) {

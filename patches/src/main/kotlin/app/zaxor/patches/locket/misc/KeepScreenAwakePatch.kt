@@ -17,7 +17,7 @@ import app.zaxor.patches.locket.settings.locketSettingsMenuPatch
 import app.zaxor.patches.locket.shared.Constants.CATEGORY_SYSTEM_TOOLS
 import app.zaxor.patches.locket.shared.Constants.COMPATIBILITY_LOCKET
 import app.zaxor.patches.locket.shared.PatchFeatureId
-import app.zaxor.patches.locket.shared.markFeatureAppliedInMainApplication
+import app.zaxor.patches.locket.shared.LocketPolicyKernel
 
 /**
  * Applies `WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON` on `MainActivity` whenever enabled in
@@ -25,7 +25,7 @@ import app.zaxor.patches.locket.shared.markFeatureAppliedInMainApplication
  */
 @Suppress("unused")
 val keepScreenAwakePatch = patch(
-    name = "Keep screen awake",
+    name = "Prevent display sleep while viewing",
     description = "Prevents the screen from dimming or sleeping while Locket is open (ideal for framing shots, self-timers, or reading History). [Toggle in Settings: Live, default OFF]",
     default = true,
 ) {
@@ -35,6 +35,6 @@ val keepScreenAwakePatch = patch(
     dependsOn(spoofFirebaseCertPatch, locketSettingsMenuPatch)
 
     execute {
-        markFeatureAppliedInMainApplication(PatchFeatureId.KEEP_SCREEN_AWAKE)
+        LocketPolicyKernel.bindFeaturePolicy(PatchFeatureId.KEEP_SCREEN_AWAKE)
     }
 }

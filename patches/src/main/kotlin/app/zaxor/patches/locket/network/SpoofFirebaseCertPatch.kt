@@ -48,7 +48,7 @@ internal val locketCertProducerFingerprints = certProducerSpecs.map { (owner, me
  */
 @Suppress("unused")
 val spoofFirebaseCertPatch = patch(
-    name = "Spoof Firebase signing certificate",
+    name = "Firebase signature header compatibility",
     description = "Spoofs Locket's original release certificate SHA-1 for Firebase Installations, Remote Config, App Check, and Auth requests after re-signing. [Patch-time base dependency]",
     default = true,
 ) {

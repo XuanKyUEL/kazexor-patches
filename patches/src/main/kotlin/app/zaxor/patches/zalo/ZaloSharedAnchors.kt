@@ -597,6 +597,14 @@ internal object ZaloMessagesBoxAnchor {
     object BoxRowBuilderFingerprint : Fingerprint(
         returnType = "V",
         accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.FINAL),
+        parameters = listOf(
+            ZALO_CONVERSATION_MODEL,
+            "Ljava/util/ArrayList;",
+            "I",
+            "Z",
+            "I",
+            "L",
+        ),
         filters = listOf(
             literal(3),
             literal(4),

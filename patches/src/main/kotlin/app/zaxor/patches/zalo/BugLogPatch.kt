@@ -18,7 +18,7 @@ private const val DEFAULT_FEEDBACK_ENDPOINT = "https://zaxor-feedback.k4z3x0r.wo
 
 @Suppress("unused")
 val bugLogPatch = patch(
-    name = "Bug log",
+    name = "Zalo X0R diagnostic log",
     description = "Adds a Debugging section to Zaxor Settings with a local log, 1-tap feedback/bug reporting, " +
         "and 1-tap log sharing. Errors, crashes and ANRs are always recorded and named by patch.",
     default = true,

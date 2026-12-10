@@ -11,6 +11,7 @@
 
 package app.zaxor.extension.locket;
 
+import app.zaxor.aurora.AuroraReflectCache;
 import android.graphics.Bitmap;
 import android.graphics.BitmapShader;
 import android.graphics.Canvas;
@@ -556,14 +557,23 @@ public final class LocketPhotoProcessor {
         Runnable applyMode = () -> {
             try {
                 ClassLoader cl = previewView.getClass().getClassLoader();
-                Class<?> modeEnum = Class.forName(PREVIEW_IMPL_MODE_CLASS, false, cl);
+                Class<?> modeEnum = AuroraReflectCache.findClass(cl, PREVIEW_IMPL_MODE_CLASS);
+                if (modeEnum == null) {
+                    return;
+                }
                 Object modeValue = Enum.valueOf((Class<Enum>) modeEnum, wantCompat ? "COMPATIBLE" : "PERFORMANCE");
-                java.lang.reflect.Method setter = previewView.getClass().getMethod("setImplementationMode", modeEnum);
+                java.lang.reflect.Method setter = AuroraReflectCache.findPublicMethod(
+                        previewView.getClass(), "setImplementationMode", modeEnum);
+                if (setter == null) {
+                    return;
+                }
                 setter.invoke(previewView, modeValue);
                 synchronized (FILTER_SYNC_LOCK) {
                     LAST_PREVIEW_COMPAT_MODE.put(previewView, wantCompat);
                 }
-                Object rawView = previewView.getClass().getMethod("getView").invoke(previewView);
+                java.lang.reflect.Method getViewMethod = AuroraReflectCache.findPublicMethod(
+                        previewView.getClass(), "getView");
+                Object rawView = getViewMethod != null ? getViewMethod.invoke(previewView) : null;
                 if (rawView instanceof View) {
                     View v = (View) rawView;
                     v.post(() -> applyLivePreviewFilter(v));

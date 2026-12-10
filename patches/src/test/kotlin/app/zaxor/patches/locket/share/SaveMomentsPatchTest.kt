@@ -12,7 +12,7 @@ import kotlin.test.assertTrue
 class SaveMomentsPatchTest {
     @Test
     fun `patch metadata, default enabled state, and dependencies are configured properly`() {
-        assertEquals("Save & share any moment", saveMomentsPatch.name)
+        assertEquals("Direct moment download & share", saveMomentsPatch.name)
         assertTrue(saveMomentsPatch.default)
         assertEquals("com.locket.Locket", saveMomentsPatch.compatibility?.single()?.packageName)
         assertTrue(spoofFirebaseCertPatch in saveMomentsPatch.dependencies)

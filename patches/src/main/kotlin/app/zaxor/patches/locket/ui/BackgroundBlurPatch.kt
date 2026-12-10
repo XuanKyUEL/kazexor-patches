@@ -19,12 +19,11 @@ import app.zaxor.patches.locket.shared.Constants.COMPATIBILITY_LOCKET
 import app.zaxor.patches.locket.shared.PatchFeatureId
 import app.zaxor.patches.locket.shared.hermes.HbcOpcodes
 import app.zaxor.patches.locket.shared.hermes.HermesMutation
-import app.zaxor.patches.locket.shared.markFeatureAppliedInMainApplication
-import app.zaxor.patches.locket.shared.queueBundleMutations
+import app.zaxor.patches.locket.shared.LocketPolicyKernel
 
 @Suppress("unused")
 val backgroundBlurPatch = patch(
-    name = "Frosted background blur",
+    name = "Translucent frosted backdrop blur",
     description = "Enables Locket's frosted glass background blur across navigation bars, reply bars, and sheets. [Toggle in Settings: Restart]",
     default = true,
 ) {
@@ -34,10 +33,9 @@ val backgroundBlurPatch = patch(
     dependsOn(spoofFirebaseCertPatch, locketSettingsMenuPatch)
 
     execute {
-        markFeatureAppliedInMainApplication(PatchFeatureId.BACKGROUND_BLUR)
-
-        queueBundleMutations(
-            "Frosted background blur",
+        LocketPolicyKernel.bindHermesPolicy(
+            featureId = PatchFeatureId.BACKGROUND_BLUR,
+            label = "Translucent frosted backdrop blur",
             HermesMutation.GuardWithRNFBConfig(
                 functionName = "androidBackgroundBlurEnabled",
                 configKey = "android_background_blur_enabled",

@@ -19,12 +19,11 @@ import app.zaxor.patches.locket.shared.Constants.COMPATIBILITY_LOCKET
 import app.zaxor.patches.locket.shared.PatchFeatureId
 import app.zaxor.patches.locket.shared.hermes.HbcOpcodes
 import app.zaxor.patches.locket.shared.hermes.HermesMutation
-import app.zaxor.patches.locket.shared.markFeatureAppliedInMainApplication
-import app.zaxor.patches.locket.shared.queueBundleMutations
+import app.zaxor.patches.locket.shared.LocketPolicyKernel
 
 @Suppress("unused")
 val disableHapticsPatch = patch(
-    name = "Disable haptic feedback",
+    name = "Silence tactile vibration feedback",
     description = "Disables vibration and haptic feedback across camera, tabs, and buttons. [Toggle in Settings: Restart (defaults OFF)]",
     default = true,
 ) {
@@ -34,10 +33,9 @@ val disableHapticsPatch = patch(
     dependsOn(spoofFirebaseCertPatch, locketSettingsMenuPatch)
 
     execute {
-        markFeatureAppliedInMainApplication(PatchFeatureId.DISABLE_HAPTICS)
-
-        queueBundleMutations(
-            "Disable haptic feedback",
+        LocketPolicyKernel.bindHermesPolicy(
+            featureId = PatchFeatureId.DISABLE_HAPTICS,
+            label = "Silence tactile vibration feedback",
             HermesMutation.GuardWithRNFBConfig(
                 functionName = "androidHapticsEnabled",
                 configKey = "android_haptics_enabled",

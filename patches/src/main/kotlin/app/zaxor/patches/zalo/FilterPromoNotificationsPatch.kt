@@ -36,7 +36,7 @@ private object PromoNotificationDispatcherFingerprint : Fingerprint(
 
 @Suppress("unused")
 val filterPromoNotificationsPatch = patch(
-    name = "Filter promo notifications",
+    name = "Mute promotional push alerts",
     description = "Filters Timeline, Stories, and Zalo Video push notifications while keeping message, call, " +
         "friend-request, and birthday notifications intact. Toggleable in Zaxor Settings.",
     default = true,

@@ -27,7 +27,7 @@ import app.zaxor.patches.locket.shared.PatchFeatureId
 import app.zaxor.patches.locket.shared.indexAfterSuperCall
 import app.zaxor.patches.locket.shared.localRegisterCount
 import app.zaxor.patches.locket.shared.mainApplicationOnCreateFingerprint
-import app.zaxor.patches.locket.shared.markFeatureAppliedInMainApplication
+import app.zaxor.patches.locket.shared.LocketPolicyKernel
 import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.Opcode
 import com.android.tools.smali.dexlib2.iface.instruction.Instruction
@@ -171,7 +171,7 @@ private object CallableContextInspector {
 
 @Suppress("unused")
 val usernameLookupBypassPatch = patch(
-    name = "Bypass Play Integrity for username search",
+    name = "Cached username lookup fallback",
     description = "Fixes @username friend search on non-root patched APKs without Play Integrity using KazeXor's TTL-cached locket.cam & fetchUserV2 fallback when App Check is unavailable. [Toggle in Settings: Live]",
     default = true,
 ) {
@@ -181,7 +181,7 @@ val usernameLookupBypassPatch = patch(
     dependsOn(spoofFirebaseCertPatch, locketSettingsMenuPatch)
 
     execute {
-        markFeatureAppliedInMainApplication(PatchFeatureId.USERNAME_LOOKUP_BYPASS)
+        LocketPolicyKernel.bindFeaturePolicy(PatchFeatureId.USERNAME_LOOKUP_BYPASS)
 
         val dispatcher = callableHttpDispatcherFingerprint.method
         val locals = dispatcher.localRegisterCount()

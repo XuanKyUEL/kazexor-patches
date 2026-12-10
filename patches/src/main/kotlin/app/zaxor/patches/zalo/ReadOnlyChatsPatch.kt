@@ -25,7 +25,7 @@ private object ReadOnlyActionBarButtonFingerprint : Fingerprint(
 
 @Suppress("unused")
 val readOnlyChatsPatch = patch(
-    name = "Read-only chats",
+    name = "Per-chat read-only composer lock",
     description = "Long-press a conversation in the Messages list to lock it read-only, preventing accidental messages, reactions, or calls.",
     default = true,
 ) {

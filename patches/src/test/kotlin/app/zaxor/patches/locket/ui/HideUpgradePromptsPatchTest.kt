@@ -11,7 +11,7 @@ import kotlin.test.assertTrue
 class HideUpgradePromptsPatchTest {
     @Test
     fun `patch metadata, default enabled state, and spoof dependency are configured properly`() {
-        assertEquals("Hide upgrade and invite prompts", hideUpgradePromptsPatch.name)
+        assertEquals("Hide upsell & referral banners", hideUpgradePromptsPatch.name)
         assertTrue(hideUpgradePromptsPatch.default)
         assertEquals(1, hideUpgradePromptsPatch.compatibility?.size)
         assertEquals("com.locket.Locket", hideUpgradePromptsPatch.compatibility?.single()?.packageName)

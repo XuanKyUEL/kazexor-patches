@@ -11,6 +11,7 @@
 
 package app.zaxor.extension.locket;
 
+import app.zaxor.aurora.AuroraReflectCache;
 import android.text.TextUtils;
 
 import org.json.JSONArray;
@@ -134,8 +135,13 @@ public final class LocketUsernameLookup {
         }
         LocketPatchesLogger.info("UsernameLookup", "Resolving @" + username + " via cached KazeXor fallback");
         try {
-            Class<?> tasksCls = Class.forName("com.google.android.gms.tasks.Tasks");
-            Method callMethod = tasksCls.getMethod("call", Executor.class, Callable.class);
+            Class<?> tasksCls = AuroraReflectCache.findClass("com.google.android.gms.tasks.Tasks");
+            Method callMethod = tasksCls != null
+                    ? AuroraReflectCache.findPublicMethod(tasksCls, "call", Executor.class, Callable.class)
+                    : null;
+            if (callMethod == null) {
+                return null;
+            }
             Callable<Object> job = () -> {
                 Map<String, Object> result;
                 try {
@@ -401,9 +407,14 @@ public final class LocketUsernameLookup {
         if (clsName == null || clsName.isEmpty()) {
             throw new IllegalStateException("HttpsCallableResult wrapper class not configured.");
         }
-        Class<?> wrapper = Class.forName(clsName);
-        Constructor<?> ctor = wrapper.getDeclaredConstructor(Object.class);
-        ctor.setAccessible(true);
+        Class<?> wrapper = AuroraReflectCache.findClass(clsName);
+        if (wrapper == null) {
+            throw new ClassNotFoundException("Wrapper class unavailable: " + clsName);
+        }
+        Constructor<?> ctor = AuroraReflectCache.findConstructor(wrapper, Object.class);
+        if (ctor == null) {
+            throw new NoSuchMethodException("Constructor(Object) missing on " + clsName);
+        }
         return ctor.newInstance(result);
     }
 

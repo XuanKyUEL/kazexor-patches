@@ -37,7 +37,7 @@ private const val BUNDLE_PROBE_LIB = "libsqlcipher.so"
 
 @Suppress("unused")
 val bypassTamperProtectionPatch = patch(
-    name = "Bypass tamper protection",
+    name = "KazeXor native launch guard (Widevine-L1 safe)",
     description = "Keeps a patched (re-signed) Netflix build from killing its own process after launch using KazeXor's clean-room W^X AArch64 native guard (libkxguard.so). Non-root compatible and preserves Widevine L1. Required for all other Netflix patches.",
     default = true,
 ) {

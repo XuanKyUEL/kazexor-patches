@@ -232,6 +232,23 @@ class PhotosExtensionSyncTest {
             "content://app.revanced.android.gms.phenotype/photos",
             PhotosPatchKernel.MicroGRouteTable.mapDexString("content://com.google.android.gms.phenotype/photos"),
         )
+        // MicroG-RE service bind actions for Phenotype Heterodyne sync & MDD on-demand editor models
+        assertEquals(
+            "app.revanced.android.gms.phenotype.service.START",
+            PhotosPatchKernel.MicroGRouteTable.mapDexString("com.google.android.gms.phenotype.service.START"),
+        )
+        assertEquals(
+            "app.revanced.android.mdd.service.START",
+            PhotosPatchKernel.MicroGRouteTable.mapDexString("com.google.android.mdd.service.START"),
+        )
+        assertEquals(
+            "app.revanced.android.gms.auth.service.START",
+            PhotosPatchKernel.MicroGRouteTable.mapDexString("com.google.android.gms.auth.service.START"),
+        )
+        // AIDL descriptors, update broadcast actions, and Phenotype registration metadata keys MUST remain untouched
+        assertEquals(null, PhotosPatchKernel.MicroGRouteTable.mapDexString("com.google.android.gms.phenotype.internal.IPhenotypeService"))
+        assertEquals(null, PhotosPatchKernel.MicroGRouteTable.mapDexString("com.google.android.gms.phenotype.UPDATE"))
+        assertEquals(null, PhotosPatchKernel.MicroGRouteTable.mapDexString("com.google.android.gms.phenotype.registration.binarypb:"))
         assertEquals(null, PhotosPatchKernel.MicroGRouteTable.mapDexString("https://photos.google.com"))
 
         // Internal KazeXor namespaces excluded from both PackageManager & Build hooks

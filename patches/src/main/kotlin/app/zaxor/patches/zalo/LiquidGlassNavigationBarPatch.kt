@@ -85,7 +85,7 @@ private object MainTabCreateViewFingerprint : Fingerprint(
 
 @Suppress("unused")
 val liquidGlassNavigationBarPatch = patch(
-    name = "Liquid glass navigation bar",
+    name = "PrismGlass AGSL navigation dock",
     description = "Turn the main-screen tab bar into a floating refractive glass pill that content scrolls behind, synced live with Chat/Search/Filter Liquid Glass. " +
         "Can be switched off in Zaxor Settings.",
     default = true,

@@ -25,7 +25,7 @@ import app.zaxor.patches.locket.shared.hermes.HermesMutation
 
 @Suppress("unused")
 val unsendDeletePatch = patch(
-    name = "Unsend & delete",
+    name = "Retract & delete sent items",
     description = "Unlocks Group Chat message unsend, removes the 24-hour DM unsend limit, and enables deleting any History moment. [Toggle in Settings: Restart]",
     default = true,
 ) {
@@ -48,7 +48,7 @@ val unsendDeletePatch = patch(
             featureId = PatchFeatureId.UNSEND_DELETE,
             optionId = PatchOptionId.UNSEND_SKIP_CONFIRMATION,
             optionValue = skipConfirm.toString(),
-            label = "Unsend & delete",
+            label = "Retract & delete sent items",
             HermesMutation.GuardWithRNFBConfig(
                 functionName = "androidUnsendMessageEnabled",
                 configKey = "android_unsend_message_enabled",

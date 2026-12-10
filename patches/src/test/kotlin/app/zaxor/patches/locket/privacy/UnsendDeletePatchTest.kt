@@ -12,7 +12,7 @@ import kotlin.test.assertTrue
 class UnsendDeletePatchTest {
     @Test
     fun `patch metadata, defaults, dependencies, and options are configured properly`() {
-        assertEquals("Unsend & delete", unsendDeletePatch.name)
+        assertEquals("Retract & delete sent items", unsendDeletePatch.name)
         assertTrue(unsendDeletePatch.default)
         assertEquals("com.locket.Locket", unsendDeletePatch.compatibility?.single()?.packageName)
         assertTrue(spoofFirebaseCertPatch in unsendDeletePatch.dependencies)

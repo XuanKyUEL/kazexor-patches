@@ -163,7 +163,7 @@ val photosOledNightDimmerPatch = patch(
 // ---------------------------------------------------------------------------
 @Suppress("unused")
 val photosDisableHapticsPatch = patch(
-    name = "Disable haptic feedback",
+    name = "Silence viewer haptic feedback",
     description = "Suppresses View haptic taps and Vibrator pulses across Google Photos interactions. Toggleable live in Photos X0R.",
     default = false,
 ) {

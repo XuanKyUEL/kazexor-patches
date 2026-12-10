@@ -60,7 +60,7 @@ private object ZaloFontStartupFingerprint : Fingerprint(
 
 @Suppress("unused")
 val customFontPatch = patch(
-    name = "Custom font",
+    name = "Custom chat & UI typeface",
     description = "Choose a font in Zaxor Settings for Zalo's text, chat messages, info card, options, and contacts.",
     default = true,
 ) {

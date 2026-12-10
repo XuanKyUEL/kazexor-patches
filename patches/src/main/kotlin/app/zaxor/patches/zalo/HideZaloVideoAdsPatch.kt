@@ -151,7 +151,7 @@ private fun MutableMethod.returnEarlyWhenHidden(index: Int, register: Int, retur
 
 @Suppress("unused")
 val hideZaloVideoAdsPatch = patch(
-    name = "Hide Zalo Video ads",
+    name = "Remove ZVideo feed ads",
     description = "Stop Zalo Video from loading sponsored videos, overlay, comment and outstream ads when enabled in Zaxor Settings.",
     default = true,
 ) {

@@ -71,4 +71,16 @@ public class ChatScreenGlassTest {
         int[] collapsed = ChatScreenGlass.computeComposerPillBounds(100, 120, 108, 12);
         assertEquals(collapsed[0], collapsed[1]);
     }
+
+    @Test
+    public void headerTitleStartInsetClearsLeftGlassBorderAndCapsSafely() {
+        // Title overlapping left border (pillLeft=159, title starts at 156, minInset=42px -> needs +45px)
+        assertEquals(45, ChatScreenGlass.computeHeaderTitleExtraStartPx(159, 156, 42, 72));
+        // Title flush with border (pillLeft=159, title at 159 -> needs +42px)
+        assertEquals(42, ChatScreenGlass.computeHeaderTitleExtraStartPx(159, 159, 42, 72));
+        // Title already comfortably inside capsule -> 0 extra padding
+        assertEquals(0, ChatScreenGlass.computeHeaderTitleExtraStartPx(159, 205, 42, 72));
+        // Extreme negative offset still capped by maxExtraPx so narrow headers keep title room
+        assertEquals(72, ChatScreenGlass.computeHeaderTitleExtraStartPx(200, 100, 42, 72));
+    }
 }

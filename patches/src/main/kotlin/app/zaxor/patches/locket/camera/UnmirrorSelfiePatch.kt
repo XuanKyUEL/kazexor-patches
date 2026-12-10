@@ -18,8 +18,7 @@ import app.zaxor.patches.locket.shared.Constants.CATEGORY_CAMERA_MEDIA
 import app.zaxor.patches.locket.shared.Constants.COMPATIBILITY_LOCKET
 import app.zaxor.patches.locket.shared.PatchFeatureId
 import app.zaxor.patches.locket.shared.hermes.HermesMutation
-import app.zaxor.patches.locket.shared.markFeatureAppliedInMainApplication
-import app.zaxor.patches.locket.shared.queueBundleMutations
+import app.zaxor.patches.locket.shared.LocketPolicyKernel
 
 /**
  * Attachment: `captureButtonOnPress`, `PostcaptureMediaPreview`, `generateCaptureThumbnail`, and `generateThumbnail`.
@@ -29,7 +28,7 @@ import app.zaxor.patches.locket.shared.queueBundleMutations
  */
 @Suppress("unused")
 val unmirrorSelfiePatch = patch(
-    name = "Unmirror front camera",
+    name = "Natural unmirrored selfie orientation",
     description = "Horizontally flips front-camera selfies so preview and uploaded photos match what you see. [Toggle in Settings: Restart (defaults OFF)]",
     default = true,
 ) {
@@ -39,10 +38,9 @@ val unmirrorSelfiePatch = patch(
     dependsOn(spoofFirebaseCertPatch, locketSettingsMenuPatch)
 
     execute {
-        markFeatureAppliedInMainApplication(PatchFeatureId.UNMIRROR_SELFIE)
-
-        queueBundleMutations(
-            "Unmirror front camera",
+        LocketPolicyKernel.bindHermesPolicy(
+            featureId = PatchFeatureId.UNMIRROR_SELFIE,
+            label = "Natural unmirrored selfie orientation",
             HermesMutation.UnmirrorFrontCameraSelfie(
                 configKey = "is_mirrored",
             ),

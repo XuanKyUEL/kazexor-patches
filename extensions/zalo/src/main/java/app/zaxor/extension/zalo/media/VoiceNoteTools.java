@@ -40,6 +40,8 @@ import app.zaxor.extension.zalo.buglog.ZaxorLog;
 import app.zaxor.extension.zalo.chat.MessageMenuRegistry;
 import app.zaxor.extension.zalo.settings.ZaxorPrefs;
 import app.zaxor.extension.zalo.shared.ZaloEnv;
+import app.zaxor.extension.zalo.shared.ZaloReflectCache;
+import java.lang.ref.WeakReference;
 
 /**
  * Voice note playback speed multiplier (1.0x / 1.25x / 1.5x / 2.0x) and 1-tap voice note saver
@@ -54,6 +56,7 @@ public final class VoiceNoteTools {
 
     private static volatile String lastPlayedVoicePath;
     private static volatile float lastNonDefaultVoiceSpeed = 1.0f;
+    private static final ThreadLocal<WeakReference<Object>> ACTIVE_SOUND_MANAGER = new ThreadLocal<>();
 
     private static final ExecutorService IO_EXECUTOR = Executors.newSingleThreadExecutor(r -> {
         Thread t = new Thread(r, "zaxor-voice-save");
@@ -143,14 +146,29 @@ public final class VoiceNoteTools {
         return "2.0x";
     }
 
-    /** Hooked right after {@code MediaPlayer.start()} in {@code Lepo.start()}. */
+    /** Captures the active SoundManager at {@code start()} entry so high-register frames never pass {@code p0}. */
+    public static void beginVoiceStart(Object soundManager) {
+        if (soundManager == null) {
+            ACTIVE_SOUND_MANAGER.remove();
+        } else {
+            ACTIVE_SOUND_MANAGER.set(new WeakReference<>(soundManager));
+        }
+    }
+
+    /** High-register-safe hook invoked right after {@code MediaPlayer.start()}. */
+    public static void onActiveVoicePlayerStart(MediaPlayer player) {
+        WeakReference<Object> ref = ACTIVE_SOUND_MANAGER.get();
+        ACTIVE_SOUND_MANAGER.remove();
+        onVoicePlayerStart(player, ref == null ? null : ref.get());
+    }
+
+    /** Hooked right after {@code MediaPlayer.start()} in {@code SoundManager.start()}. */
     public static void onVoicePlayerStart(MediaPlayer player, Object soundManager) {
         try {
             if (soundManager != null) {
                 try {
-                    Field f = soundManager.getClass().getDeclaredField(bakedPlayerPathField());
-                    f.setAccessible(true);
-                    Object val = f.get(soundManager);
+                    Field f = ZaloReflectCache.findField(soundManager.getClass(), bakedPlayerPathField());
+                    Object val = f != null ? f.get(soundManager) : null;
                     if (val instanceof String && !((String) val).isEmpty()) {
                         lastPlayedVoicePath = (String) val;
                     }

@@ -27,7 +27,7 @@ private const val LAYOUT_PARAMS_TYPE = "Landroid/view/WindowManager\$LayoutParam
 
 @Suppress("unused")
 val keepBrightnessPatch = patch(
-    name = "Keep screen brightness",
+    name = "Preserve system screen brightness",
     description = "Stops Netflix from overriding your system screen brightness during playback. [Toggle in Settings: Live]",
     default = false,
 ) {

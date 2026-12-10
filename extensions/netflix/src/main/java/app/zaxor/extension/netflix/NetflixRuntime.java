@@ -1081,8 +1081,11 @@ public final class NetflixRuntime {
                 return;
             }
             try {
-                Class<?> outer = Class.forName(
+                Class<?> outer = AuroraReflectCache.findClass(
                         "com.netflix.mediaclient.ui.home.impl.repository.graphql.transformers.depp.GraphQLLomoOnDepp");
+                if (outer == null) {
+                    return;
+                }
                 for (Class<?> inner : outer.getDeclaredClasses()) {
                     for (Method m : inner.getDeclaredMethods()) {
                         if (!java.lang.reflect.Modifier.isStatic(m.getModifiers())) {
@@ -2682,12 +2685,18 @@ public final class NetflixRuntime {
             try {
                 Method m = cachedVibrateAttrsMethod;
                 if (m == null) {
-                    Class<?> attrsClass = Class.forName("android.os.VibrationAttributes");
-                    m = Vibrator.class.getMethod("vibrate", VibrationEffect.class, attrsClass);
-                    cachedVibrateAttrsMethod = m;
+                    Class<?> attrsClass = AuroraReflectCache.findClass("android.os.VibrationAttributes");
+                    m = attrsClass != null
+                            ? AuroraReflectCache.findPublicMethod(Vibrator.class, "vibrate", VibrationEffect.class, attrsClass)
+                            : null;
+                    if (m != null) {
+                        cachedVibrateAttrsMethod = m;
+                    }
                 }
-                m.invoke(vibrator, effect, attrs);
-                return;
+                if (m != null) {
+                    m.invoke(vibrator, effect, attrs);
+                    return;
+                }
             } catch (Throwable ignored) {
             }
         }
@@ -2817,7 +2826,10 @@ public final class NetflixRuntime {
                 ).show();
                 return;
             }
-            Class<?> cls = Class.forName(className);
+            Class<?> cls = AuroraReflectCache.findClass(className);
+            if (cls == null) {
+                throw new ClassNotFoundException("ProfileDetailsActivity unavailable: " + className);
+            }
             Intent i = new Intent(context, cls);
             i.putExtra("extra_profile_id", guid);
             if (!(context instanceof Activity)) {
@@ -3036,8 +3048,14 @@ public final class NetflixRuntime {
             json.put("windowColor", "transparent");
             json.put("windowOpacity", "NONE");
 
-            Class<?> cls = Class.forName(prefClassName);
-            Object custom = cls.getConstructor(String.class).newInstance(json.toString());
+            Class<?> cls = AuroraReflectCache.findClass(prefClassName);
+            java.lang.reflect.Constructor<?> ctor = cls != null
+                    ? AuroraReflectCache.findConstructor(cls, String.class)
+                    : null;
+            if (ctor == null) {
+                return original;
+            }
+            Object custom = ctor.newInstance(json.toString());
             String sig = color + "/" + sizePct + "%/" + bgOpacity + "/" + edge;
             if (!sig.equals(lastSubtitleStyleLog)) {
                 lastSubtitleStyleLog = sig;

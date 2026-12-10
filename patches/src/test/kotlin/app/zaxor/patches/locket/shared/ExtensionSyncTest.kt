@@ -484,7 +484,7 @@ class ExtensionSyncTest {
 
         // 3. Every feature ID is marked applied in some Kotlin patch (direct or via LocketPolicyKernel).
         val markedConsts = Regex(
-            """(?:markFeatureAppliedInMainApplication\(\s*|(?:bindHermesPolicy|bindHermesOptionPolicy|bindHermesWithDexVoidGuard|bindViewfinderSurfacePolicy)\([^)]*featureId\s*=\s*)PatchFeatureId\.([A-Z0-9_]+)""",
+            """(?:markFeatureAppliedInMainApplication\(\s*|(?:bindFeaturePolicy|bindFeatureOptionsPolicy|bindHermesPolicy|bindHermesOptionPolicy|bindHermesMultiOptionPolicy|bindHermesWithDexVoidGuard|bindViewfinderSurfacePolicy)\([^)]*(?:featureId\s*=\s*)?)PatchFeatureId\.([A-Z0-9_]+)""",
             RegexOption.DOT_MATCHES_ALL,
         )
             .findAll(patchSources.joinToString("\n") { it.second })
@@ -677,11 +677,11 @@ class ExtensionSyncTest {
         assertEquals(javaOptionIds, kotlinOptionIds, "Kotlin PatchOptionId must match Java LocketPatchOption 1-to-1.")
 
         val appliedDefaultConsts = Regex(
-            """(?:applyPatchDefaultInMainApplication\(\s*|bindHermesOptionPolicy\([^)]*optionId\s*=\s*)PatchOptionId\.([A-Z0-9_]+),""",
+            """(?:applyPatchDefaultInMainApplication\(\s*|bindHermesOptionPolicy\([^)]*optionId\s*=\s*)PatchOptionId\.([A-Z0-9_]+),|PatchOptionId\.([A-Z0-9_]+)\s+to\s+""",
             RegexOption.DOT_MATCHES_ALL,
         )
             .findAll(patchSources.joinToString("\n") { it.second })
-            .map { it.groupValues[1] }
+            .map { it.groupValues[1].ifEmpty { it.groupValues[2] } }
             .toSet()
         assertEquals(161, appliedDefaultConsts.size, "All 161 PatchOptionId constants must register defaults in patches.")
 

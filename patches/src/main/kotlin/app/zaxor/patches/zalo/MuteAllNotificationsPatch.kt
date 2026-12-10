@@ -193,7 +193,7 @@ private fun MutableMethod.registersLiveAt(start: Int, registers: Set<Int>): Stri
 
 @Suppress("unused")
 val muteAllNotificationsPatch = patch(
-    name = "Mute @All notifications",
+    name = "Silence group @All mentions",
     description = "Block @All and forced notifications in muted group chats. Configurable in Zaxor Settings and per group in the group options.",
     default = true,
 ) {

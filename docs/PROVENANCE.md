@@ -1,6 +1,6 @@
 # KazeXor Patches — Provenance, Originality & Classification Ledger
 
-> **Focused 4-App Portfolio:** **4 Applications · 378 Patches · 4 Extension Modules + `shared-ui` + `native/kxguard/`** (`0` upstream-modified Kotlin/Java/C sources, `0` prebuilt third-party binaries; 100% clean-room KazeXor)  
+> **Focused 4-App Portfolio:** **4 Applications · 378 Patches · 4 Extension Modules + `shared-ui` + `native/kxguard/`** (`0` upstream-modified Kotlin/Java/C sources, `0` prebuilt third-party binaries, `0/378` exact patch-name collisions across 332 tracked external repos; 100% clean-room KazeXor)  
 > **Upstream Repository Directory:** [`docs/UPSTREAM.md`](UPSTREAM.md) · **Legal Notices:** [`NOTICE`](../NOTICE) · [`THIRD_PARTY_NOTICES.md`](../THIRD_PARTY_NOTICES.md)
 
 This document records the code-level provenance audit of every retained module in KazeXor Patches. It distinguishes independently developed KazeXor code from attributed open-source derivatives and framework infrastructure, and records the permanent removal of all 15 overlapping third-party app suites (`953` patches removed) plus 30 earlier consolidated apps.
