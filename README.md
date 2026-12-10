@@ -98,7 +98,7 @@ Nếu bạn sử dụng, fork, trích xuất mã nguồn hoặc phân phối l�
 
 Việc không tuân thủ các điều khoản trên sẽ tự động chấm dứt quyền sử dụng giấy phép theo **GPL-3.0 §8**.
 
-Thông báo bản quyền, giấy phép thành phần bên thứ ba và hồ sơ tuân thủ nguồn mở được lưu trữ theo quy định tại [`NOTICE`](NOTICE) và [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md).
+Thông báo bản quyền, giấy phép thành phần bên thứ ba, nguồn tham khảo cộng đồng và hồ sơ nguồn gốc mã nguồn được lưu trữ minh bạch tại [`docs/UPSTREAM.md`](docs/UPSTREAM.md), [`docs/PROVENANCE.md`](docs/PROVENANCE.md), [`NOTICE`](NOTICE) và [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md).
 
 ---
 
@@ -197,5 +197,7 @@ If you use, fork, extract code from, or redistribute any part of this repository
 4. **Respect project branding:** Do not use `KazeXor`, `KazeXor Patches`, `Aurora X0R`, or `Morphe` as the name/branding of forks or derivative works (`GPL-3.0 §7(c)`).
 
 Failure to comply with these terms automatically terminates license rights under **GPL-3.0 §8**.
+
+Upstream ecosystem references, provenance records, and third-party license notices are maintained transparently in [`docs/UPSTREAM.md`](docs/UPSTREAM.md), [`docs/PROVENANCE.md`](docs/PROVENANCE.md), [`NOTICE`](NOTICE), and [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md).
 
 Copyright notices, third-party component licenses, and open-source legal records are maintained in [`NOTICE`](NOTICE) and [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md).
