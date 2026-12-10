@@ -1,332 +1,22 @@
 {
-  "schemaVersion": "1.0.0",
-  "mission": "KAZEXOR_OMEGA_MAIN_UPDATE",
-  "generatedAt": "2026-12-10T10:15:00Z",
-  "baseCommit": "809ac764",
-  "branch": "main",
+  "schemaVersion": "2.0.0",
+  "mission": "MORPHE_FINAL_COMPLIANCE",
+  "generatedAt": "2026-12-10T11:56:23Z",
+  "baselineOriginMain": "42022a09",
+  "bundleVersion": "1.95.0",
   "summary": {
-    "totalApplications": 49,
-    "totalPackageChannels": 52,
-    "inScopeChannels": 48,
-    "excludedByUserDirective": [
-      "com.locket.Locket",
-      "com.netflix.mediaclient",
-      "com.netflix.ninja",
-      "com.zing.zalo"
-    ],
-    "uniquePatches": 1911,
-    "catalogAssignments": 1979,
-    "android15DeviceVerifiedPackages": 11,
-    "android15DeviceVerifiedBaselines": 12,
-    "missingOfficialStockApkChannels": 37
+    "totalApplications": 19,
+    "totalPackageChannels": 19,
+    "extensionModules": 20,
+    "uniquePatches": 1375,
+    "universalPatches": 0,
+    "removedAppsPurgedTotal": 30
   },
   "applications": [
-    {
-      "name": "1.1.1.1",
-      "packageName": "com.cloudflare.onedotonedotonedotone",
-      "formFactor": "MOBILE",
-      "scope": "IN_SCOPE",
-      "patchCount": 8,
-      "targets": [
-        {
-          "version": "6.38.12",
-          "versionCodes": null,
-          "isExperimental": false,
-          "minSdk": 26,
-          "description": null
-        },
-        {
-          "version": "6.38.11",
-          "versionCodes": null,
-          "isExperimental": false,
-          "minSdk": 26,
-          "description": null
-        },
-        {
-          "version": null,
-          "versionCodes": null,
-          "isExperimental": true,
-          "minSdk": null,
-          "description": null
-        }
-      ],
-      "verificationStatus": "BUILD_UNIT_BRIDGE_API26_CI_PASS_AWAITING_STOCK_APK",
-      "externalBlocker": "MISSING_OFFICIAL_STOCK_APK_BASELINE",
-      "android15BaselinesVerified": []
-    },
-    {
-      "name": "Alight Motion",
-      "packageName": "com.alightcreative.motion",
-      "formFactor": "MOBILE",
-      "scope": "IN_SCOPE",
-      "patchCount": 9,
-      "targets": [
-        {
-          "version": "5.0.273.1028425",
-          "versionCodes": null,
-          "isExperimental": false,
-          "minSdk": null,
-          "description": null
-        },
-        {
-          "version": "5.0.270.1002578",
-          "versionCodes": null,
-          "isExperimental": false,
-          "minSdk": null,
-          "description": null
-        }
-      ],
-      "verificationStatus": "BUILD_UNIT_BRIDGE_API26_CI_PASS_AWAITING_STOCK_APK",
-      "externalBlocker": "MISSING_OFFICIAL_STOCK_APK_BASELINE",
-      "android15BaselinesVerified": []
-    },
-    {
-      "name": "Brave Beta",
-      "packageName": "com.brave.browser_beta",
-      "formFactor": "MOBILE",
-      "scope": "IN_SCOPE",
-      "patchCount": 26,
-      "targets": [
-        {
-          "version": "1.102.64",
-          "versionCodes": {
-            "ARM64_V8A": 430206404
-          },
-          "isExperimental": false,
-          "minSdk": 29,
-          "description": null
-        },
-        {
-          "version": null,
-          "versionCodes": null,
-          "isExperimental": true,
-          "minSdk": 29,
-          "description": null
-        }
-      ],
-      "verificationStatus": "BUILD_UNIT_BRIDGE_API26_CI_PASS_AWAITING_STOCK_APK",
-      "externalBlocker": "MISSING_OFFICIAL_STOCK_APK_BASELINE",
-      "android15BaselinesVerified": []
-    },
-    {
-      "name": "Brave Browser",
-      "packageName": "com.brave.browser",
-      "formFactor": "MOBILE",
-      "scope": "IN_SCOPE",
-      "patchCount": 26,
-      "targets": [
-        {
-          "version": "1.100.62",
-          "versionCodes": {
-            "ARM64_V8A": 430006204
-          },
-          "isExperimental": false,
-          "minSdk": 29,
-          "description": null
-        },
-        {
-          "version": null,
-          "versionCodes": null,
-          "isExperimental": true,
-          "minSdk": 29,
-          "description": null
-        }
-      ],
-      "verificationStatus": "BUILD_UNIT_BRIDGE_API26_CI_PASS_AWAITING_STOCK_APK",
-      "externalBlocker": "MISSING_OFFICIAL_STOCK_APK_BASELINE",
-      "android15BaselinesVerified": []
-    },
-    {
-      "name": "Brave Nightly",
-      "packageName": "com.brave.browser_nightly",
-      "formFactor": "MOBILE",
-      "scope": "IN_SCOPE",
-      "patchCount": 26,
-      "targets": [
-        {
-          "version": "1.103.19",
-          "versionCodes": {
-            "ARM64_V8A": 430301904
-          },
-          "isExperimental": false,
-          "minSdk": 29,
-          "description": null
-        },
-        {
-          "version": null,
-          "versionCodes": null,
-          "isExperimental": true,
-          "minSdk": 29,
-          "description": null
-        }
-      ],
-      "verificationStatus": "BUILD_UNIT_BRIDGE_API26_CI_PASS_AWAITING_STOCK_APK",
-      "externalBlocker": "MISSING_OFFICIAL_STOCK_APK_BASELINE",
-      "android15BaselinesVerified": []
-    },
-    {
-      "name": "CamScanner",
-      "packageName": "com.intsig.camscanner",
-      "formFactor": "MOBILE",
-      "scope": "IN_SCOPE",
-      "patchCount": 10,
-      "targets": [
-        {
-          "version": "7.29.6.2611250000",
-          "versionCodes": null,
-          "isExperimental": false,
-          "minSdk": 26,
-          "description": null
-        },
-        {
-          "version": "7.27.0.2609220000",
-          "versionCodes": null,
-          "isExperimental": false,
-          "minSdk": 26,
-          "description": null
-        },
-        {
-          "version": "7.24.5.2608200000",
-          "versionCodes": null,
-          "isExperimental": false,
-          "minSdk": 26,
-          "description": null
-        },
-        {
-          "version": null,
-          "versionCodes": null,
-          "isExperimental": true,
-          "minSdk": null,
-          "description": null
-        }
-      ],
-      "verificationStatus": "BUILD_UNIT_BRIDGE_API26_CI_PASS_AWAITING_STOCK_APK",
-      "externalBlocker": "MISSING_OFFICIAL_STOCK_APK_BASELINE",
-      "android15BaselinesVerified": []
-    },
-    {
-      "name": "Candy Crush Saga",
-      "packageName": "com.king.candycrushsaga",
-      "formFactor": "MOBILE",
-      "scope": "IN_SCOPE",
-      "patchCount": 12,
-      "targets": [
-        {
-          "version": "1.342.1.1",
-          "versionCodes": null,
-          "isExperimental": false,
-          "minSdk": 24,
-          "description": null
-        },
-        {
-          "version": "1.341.2.1",
-          "versionCodes": null,
-          "isExperimental": false,
-          "minSdk": 24,
-          "description": null
-        },
-        {
-          "version": "1.340.0.1",
-          "versionCodes": null,
-          "isExperimental": false,
-          "minSdk": 24,
-          "description": null
-        },
-        {
-          "version": null,
-          "versionCodes": null,
-          "isExperimental": true,
-          "minSdk": null,
-          "description": null
-        }
-      ],
-      "verificationStatus": "BUILD_UNIT_CLI_DEX_ANDROID15_ART_LAUNCH_PASS",
-      "externalBlocker": "NON_ROOT_DEVICE_UNAVAILABLE",
-      "android15BaselinesVerified": [
-        {
-          "id": "candycrush_1342",
-          "stockVersion": "1.342.1.1",
-          "appliedCount": 9,
-          "failedCount": 0,
-          "dexCount": 7,
-          "dexPass": true,
-          "apksignerPass": true,
-          "artStatus": "PASS",
-          "artHardVerifyErrors": 0,
-          "launchAlive": true,
-          "launchPid": "23396",
-          "fatalCount": 0,
-          "uninstalledCleanly": true
-        }
-      ]
-    },
-    {
-      "name": "CapCut",
-      "packageName": "com.lemon.lvoverseas",
-      "formFactor": "MOBILE",
-      "scope": "IN_SCOPE",
-      "patchCount": 79,
-      "targets": [
-        {
-          "version": "20.5.0",
-          "versionCodes": {
-            "ARM64_V8A": 20501600
-          },
-          "isExperimental": false,
-          "minSdk": 26,
-          "description": null
-        },
-        {
-          "version": "20.3.0",
-          "versionCodes": {
-            "ARM64_V8A": 20300002
-          },
-          "isExperimental": false,
-          "minSdk": 26,
-          "description": null
-        },
-        {
-          "version": "20.0.0",
-          "versionCodes": {
-            "ARM64_V8A": 20001600
-          },
-          "isExperimental": false,
-          "minSdk": 26,
-          "description": null
-        },
-        {
-          "version": null,
-          "versionCodes": null,
-          "isExperimental": true,
-          "minSdk": 26,
-          "description": null
-        }
-      ],
-      "verificationStatus": "BUILD_UNIT_CLI_DEX_ANDROID15_ART_LAUNCH_PASS",
-      "externalBlocker": "NON_ROOT_DEVICE_UNAVAILABLE",
-      "android15BaselinesVerified": [
-        {
-          "id": "capcut_2050",
-          "stockVersion": "20.5.0",
-          "appliedCount": 40,
-          "failedCount": 0,
-          "dexCount": 41,
-          "dexPass": true,
-          "apksignerPass": true,
-          "artStatus": "PASS",
-          "artHardVerifyErrors": 0,
-          "launchAlive": true,
-          "launchPid": "13619",
-          "fatalCount": 0,
-          "uninstalledCleanly": true
-        }
-      ]
-    },
     {
       "name": "Chess.com",
       "packageName": "com.chess",
       "formFactor": "MOBILE",
-      "scope": "IN_SCOPE",
       "patchCount": 61,
       "targets": [
         {
@@ -344,48 +34,12 @@
           "description": null
         }
       ],
-      "verificationStatus": "BUILD_UNIT_BRIDGE_API26_CI_PASS_AWAITING_STOCK_APK",
-      "externalBlocker": "MISSING_OFFICIAL_STOCK_APK_BASELINE",
-      "android15BaselinesVerified": []
-    },
-    {
-      "name": "Deezer",
-      "packageName": "deezer.android.app",
-      "formFactor": "MOBILE",
-      "scope": "IN_SCOPE",
-      "patchCount": 9,
-      "targets": [
-        {
-          "version": "9.0.27.3",
-          "versionCodes": null,
-          "isExperimental": false,
-          "minSdk": 26,
-          "description": null
-        },
-        {
-          "version": "9.0.26.3",
-          "versionCodes": null,
-          "isExperimental": false,
-          "minSdk": 26,
-          "description": null
-        },
-        {
-          "version": "1.0.1.1",
-          "versionCodes": null,
-          "isExperimental": false,
-          "minSdk": 26,
-          "description": null
-        }
-      ],
-      "verificationStatus": "BUILD_UNIT_BRIDGE_API26_CI_PASS_AWAITING_STOCK_APK",
-      "externalBlocker": "MISSING_OFFICIAL_STOCK_APK_BASELINE",
-      "android15BaselinesVerified": []
+      "verificationStatus": "BUILD_UNIT_API26_CI_PASS"
     },
     {
       "name": "Discord",
       "packageName": "com.discord",
       "formFactor": "MOBILE",
-      "scope": "IN_SCOPE",
       "patchCount": 60,
       "targets": [
         {
@@ -405,15 +59,12 @@
           "description": null
         }
       ],
-      "verificationStatus": "BUILD_UNIT_BRIDGE_API26_CI_PASS_AWAITING_STOCK_APK",
-      "externalBlocker": "MISSING_OFFICIAL_STOCK_APK_BASELINE",
-      "android15BaselinesVerified": []
+      "verificationStatus": "BUILD_UNIT_API26_CI_PASS"
     },
     {
       "name": "Duolingo",
       "packageName": "com.duolingo",
       "formFactor": "MOBILE",
-      "scope": "IN_SCOPE",
       "patchCount": 11,
       "targets": [
         {
@@ -445,15 +96,12 @@
           "description": null
         }
       ],
-      "verificationStatus": "BUILD_UNIT_BRIDGE_API26_CI_PASS_AWAITING_STOCK_APK",
-      "externalBlocker": "MISSING_OFFICIAL_STOCK_APK_BASELINE",
-      "android15BaselinesVerified": []
+      "verificationStatus": "BUILD_UNIT_API26_CI_PASS"
     },
     {
       "name": "Facebook",
       "packageName": "com.facebook.katana",
       "formFactor": "MOBILE",
-      "scope": "IN_SCOPE",
       "patchCount": 169,
       "targets": [
         {
@@ -473,31 +121,12 @@
           "description": null
         }
       ],
-      "verificationStatus": "BUILD_UNIT_CLI_DEX_ANDROID15_ART_LAUNCH_PASS",
-      "externalBlocker": "NON_ROOT_DEVICE_UNAVAILABLE",
-      "android15BaselinesVerified": [
-        {
-          "id": "facebook_589",
-          "stockVersion": "589.0.0.100.55",
-          "appliedCount": 69,
-          "failedCount": 0,
-          "dexCount": 36,
-          "dexPass": true,
-          "apksignerPass": true,
-          "artStatus": "PASS",
-          "artHardVerifyErrors": 0,
-          "launchAlive": true,
-          "launchPid": "18680",
-          "fatalCount": 0,
-          "uninstalledCleanly": true
-        }
-      ]
+      "verificationStatus": "BUILD_UNIT_API26_CI_PASS"
     },
     {
       "name": "Facebook Lite",
       "packageName": "com.facebook.lite",
       "formFactor": "MOBILE",
-      "scope": "IN_SCOPE",
       "patchCount": 9,
       "targets": [
         {
@@ -515,108 +144,49 @@
           "description": null
         }
       ],
-      "verificationStatus": "BUILD_UNIT_BRIDGE_API26_CI_PASS_AWAITING_STOCK_APK",
-      "externalBlocker": "MISSING_OFFICIAL_STOCK_APK_BASELINE",
-      "android15BaselinesVerified": []
+      "verificationStatus": "BUILD_UNIT_API26_CI_PASS"
     },
     {
-      "name": "Gboard",
-      "packageName": "com.google.android.inputmethod.latin",
+      "name": "Messenger",
+      "packageName": "com.facebook.orca",
       "formFactor": "MOBILE",
-      "scope": "IN_SCOPE",
-      "patchCount": 48,
+      "patchCount": 85,
       "targets": [
         {
-          "version": "18.8.3.1022711984-release-arm64-v8a",
-          "versionCodes": {
-            "ARM64_V8A": 176125038
-          },
+          "version": "590.0.0.12.199",
+          "versionCodes": null,
           "isExperimental": false,
-          "minSdk": 26,
+          "minSdk": 28,
+          "description": null
+        },
+        {
+          "version": "589.0.0.118.98",
+          "versionCodes": null,
+          "isExperimental": false,
+          "minSdk": 28,
+          "description": null
+        },
+        {
+          "version": "588.1.0.66.98",
+          "versionCodes": null,
+          "isExperimental": false,
+          "minSdk": 28,
           "description": null
         },
         {
           "version": null,
           "versionCodes": null,
           "isExperimental": true,
-          "minSdk": 26,
+          "minSdk": 28,
           "description": null
         }
       ],
-      "verificationStatus": "BUILD_UNIT_CLI_DEX_ANDROID15_ART_LAUNCH_PASS",
-      "externalBlocker": "NON_ROOT_DEVICE_UNAVAILABLE",
-      "android15BaselinesVerified": [
-        {
-          "id": "gboard_1883",
-          "stockVersion": "18.8.3.1022711984-beta-arm64-v8a",
-          "appliedCount": 41,
-          "failedCount": 0,
-          "dexCount": 6,
-          "dexPass": true,
-          "apksignerPass": true,
-          "artStatus": "PASS",
-          "artHardVerifyErrors": 0,
-          "launchAlive": true,
-          "launchPid": "9695",
-          "fatalCount": 0,
-          "uninstalledCleanly": true
-        }
-      ]
-    },
-    {
-      "name": "Gmail",
-      "packageName": "com.google.android.gm",
-      "formFactor": "MOBILE",
-      "scope": "IN_SCOPE",
-      "patchCount": 20,
-      "targets": [
-        {
-          "version": "2026.11.09.1019722178.Release",
-          "versionCodes": null,
-          "isExperimental": false,
-          "minSdk": 32,
-          "description": null
-        },
-        {
-          "version": "2026.11.02.1012472355.Release",
-          "versionCodes": null,
-          "isExperimental": false,
-          "minSdk": 32,
-          "description": null
-        },
-        {
-          "version": null,
-          "versionCodes": null,
-          "isExperimental": false,
-          "minSdk": 26,
-          "description": null
-        }
-      ],
-      "verificationStatus": "BUILD_UNIT_CLI_DEX_ANDROID15_ART_LAUNCH_PASS",
-      "externalBlocker": "NON_ROOT_DEVICE_UNAVAILABLE",
-      "android15BaselinesVerified": [
-        {
-          "id": "gmail_2026",
-          "stockVersion": "2026.11.09.1019722178.Release",
-          "appliedCount": 12,
-          "failedCount": 0,
-          "dexCount": 12,
-          "dexPass": true,
-          "apksignerPass": true,
-          "artStatus": "PASS",
-          "artHardVerifyErrors": 0,
-          "launchAlive": true,
-          "launchPid": "8900",
-          "fatalCount": 0,
-          "uninstalledCleanly": true
-        }
-      ]
+      "verificationStatus": "BUILD_UNIT_API26_CI_MORPHE_CLI_DEX_ANDROID15_ART_PASS"
     },
     {
       "name": "Google Maps",
       "packageName": "com.google.android.apps.maps",
       "formFactor": "MOBILE",
-      "scope": "IN_SCOPE",
       "patchCount": 107,
       "targets": [
         {
@@ -656,15 +226,12 @@
           "description": null
         }
       ],
-      "verificationStatus": "BUILD_UNIT_BRIDGE_API26_CI_PASS_AWAITING_STOCK_APK",
-      "externalBlocker": "MISSING_OFFICIAL_STOCK_APK_BASELINE",
-      "android15BaselinesVerified": []
+      "verificationStatus": "BUILD_UNIT_API26_CI_PASS"
     },
     {
       "name": "Google Photos",
       "packageName": "com.google.android.apps.photos",
       "formFactor": "MOBILE",
-      "scope": "IN_SCOPE",
       "patchCount": 59,
       "targets": [
         {
@@ -685,57 +252,42 @@
           "description": null
         }
       ],
-      "verificationStatus": "BUILD_UNIT_CLI_DEX_ANDROID15_ART_LAUNCH_PASS",
-      "externalBlocker": "NON_ROOT_DEVICE_UNAVAILABLE",
-      "android15BaselinesVerified": [
-        {
-          "id": "photos_821",
-          "stockVersion": "8.2.1.1030128190",
-          "appliedCount": 32,
-          "failedCount": 0,
-          "dexCount": 11,
-          "dexPass": true,
-          "apksignerPass": true,
-          "artStatus": "PASS",
-          "artHardVerifyErrors": 0,
-          "launchAlive": true,
-          "launchPid": "7592",
-          "fatalCount": 0,
-          "uninstalledCleanly": true
-        }
-      ]
+      "verificationStatus": "BUILD_UNIT_API26_CI_PASS"
     },
     {
-      "name": "InShot",
-      "packageName": "com.camerasideas.instashot",
+      "name": "Gmail",
+      "packageName": "com.google.android.gm",
       "formFactor": "MOBILE",
-      "scope": "IN_SCOPE",
-      "patchCount": 9,
+      "patchCount": 20,
       "targets": [
         {
-          "version": "2.243.1555",
+          "version": "2026.11.09.1019722178.Release",
           "versionCodes": null,
           "isExperimental": false,
-          "minSdk": null,
+          "minSdk": 32,
           "description": null
         },
         {
-          "version": "2.214.1539",
+          "version": "2026.11.02.1012472355.Release",
           "versionCodes": null,
           "isExperimental": false,
-          "minSdk": null,
+          "minSdk": 32,
+          "description": null
+        },
+        {
+          "version": null,
+          "versionCodes": null,
+          "isExperimental": false,
+          "minSdk": 26,
           "description": null
         }
       ],
-      "verificationStatus": "BUILD_UNIT_BRIDGE_API26_CI_PASS_AWAITING_STOCK_APK",
-      "externalBlocker": "MISSING_OFFICIAL_STOCK_APK_BASELINE",
-      "android15BaselinesVerified": []
+      "verificationStatus": "BUILD_UNIT_API26_CI_PASS"
     },
     {
       "name": "Instagram",
       "packageName": "com.instagram.android",
       "formFactor": "MOBILE",
-      "scope": "IN_SCOPE",
       "patchCount": 58,
       "targets": [
         {
@@ -760,123 +312,78 @@
           "description": null
         }
       ],
-      "verificationStatus": "BUILD_UNIT_CLI_DEX_ANDROID15_ART_LAUNCH_PASS",
-      "externalBlocker": "NON_ROOT_DEVICE_UNAVAILABLE",
-      "android15BaselinesVerified": [
-        {
-          "id": "instagram_458",
-          "stockVersion": "458.0.0.58.163",
-          "appliedCount": 48,
-          "failedCount": 0,
-          "dexCount": 33,
-          "dexPass": true,
-          "apksignerPass": true,
-          "artStatus": "PASS",
-          "artHardVerifyErrors": 0,
-          "launchAlive": true,
-          "launchPid": "16099",
-          "fatalCount": 0,
-          "uninstalledCleanly": true
-        }
-      ]
+      "verificationStatus": "BUILD_UNIT_API26_CI_PASS"
     },
     {
-      "name": "KineMaster",
-      "packageName": "com.nexstreaming.app.kinemasterfree",
+      "name": "Threads",
+      "packageName": "com.instagram.barcelona",
       "formFactor": "MOBILE",
-      "scope": "IN_SCOPE",
-      "patchCount": 9,
+      "patchCount": 73,
       "targets": [
         {
-          "version": "8.2.20.37538.GP",
+          "version": "457.0.0.57.74",
           "versionCodes": null,
           "isExperimental": false,
-          "minSdk": null,
-          "description": null
-        }
-      ],
-      "verificationStatus": "BUILD_UNIT_BRIDGE_API26_CI_PASS_AWAITING_STOCK_APK",
-      "externalBlocker": "MISSING_OFFICIAL_STOCK_APK_BASELINE",
-      "android15BaselinesVerified": []
-    },
-    {
-      "name": "Lightroom Mobile",
-      "packageName": "com.adobe.lrmobile",
-      "formFactor": "MOBILE",
-      "scope": "IN_SCOPE",
-      "patchCount": 10,
-      "targets": [
-        {
-          "version": "12.0.02",
-          "versionCodes": null,
-          "isExperimental": false,
-          "minSdk": null,
-          "description": null
-        },
-        {
-          "version": "11.5.31",
-          "versionCodes": null,
-          "isExperimental": false,
-          "minSdk": null,
-          "description": null
-        },
-        {
-          "version": "6.2.1",
-          "versionCodes": null,
-          "isExperimental": false,
-          "minSdk": null,
-          "description": null
-        }
-      ],
-      "verificationStatus": "BUILD_UNIT_BRIDGE_API26_CI_PASS_AWAITING_STOCK_APK",
-      "externalBlocker": "MISSING_OFFICIAL_STOCK_APK_BASELINE",
-      "android15BaselinesVerified": []
-    },
-    {
-      "name": "LINE",
-      "packageName": "jp.naver.line.android",
-      "formFactor": "MOBILE",
-      "scope": "IN_SCOPE",
-      "patchCount": 9,
-      "targets": [
-        {
-          "version": "26.19.2",
-          "versionCodes": null,
-          "isExperimental": false,
-          "minSdk": 30,
-          "description": null
-        },
-        {
-          "version": "26.19.0",
-          "versionCodes": null,
-          "isExperimental": false,
-          "minSdk": 30,
-          "description": null
-        },
-        {
-          "version": "26.18.2",
-          "versionCodes": null,
-          "isExperimental": false,
-          "minSdk": 30,
+          "minSdk": 28,
           "description": null
         },
         {
           "version": null,
           "versionCodes": null,
           "isExperimental": true,
-          "minSdk": null,
+          "minSdk": 28,
           "description": null
         }
       ],
-      "verificationStatus": "BUILD_UNIT_BRIDGE_API26_CI_PASS_AWAITING_STOCK_APK",
-      "externalBlocker": "MISSING_OFFICIAL_STOCK_APK_BASELINE",
-      "android15BaselinesVerified": []
+      "verificationStatus": "BUILD_UNIT_API26_CI_PASS"
+    },
+    {
+      "name": "CapCut",
+      "packageName": "com.lemon.lvoverseas",
+      "formFactor": "MOBILE",
+      "patchCount": 79,
+      "targets": [
+        {
+          "version": "20.5.0",
+          "versionCodes": {
+            "ARM64_V8A": 20501600
+          },
+          "isExperimental": false,
+          "minSdk": 26,
+          "description": null
+        },
+        {
+          "version": "20.3.0",
+          "versionCodes": {
+            "ARM64_V8A": 20300002
+          },
+          "isExperimental": false,
+          "minSdk": 26,
+          "description": null
+        },
+        {
+          "version": "20.0.0",
+          "versionCodes": {
+            "ARM64_V8A": 20001600
+          },
+          "isExperimental": false,
+          "minSdk": 26,
+          "description": null
+        },
+        {
+          "version": null,
+          "versionCodes": null,
+          "isExperimental": true,
+          "minSdk": 26,
+          "description": null
+        }
+      ],
+      "verificationStatus": "BUILD_UNIT_API26_CI_PASS"
     },
     {
       "name": "Locket Widget",
       "packageName": "com.locket.Locket",
       "formFactor": "MOBILE",
-      "scope": "SKIPPED_BY_USER_DIRECTIVE",
       "patchCount": 141,
       "targets": [
         {
@@ -908,86 +415,12 @@
           "description": null
         }
       ],
-      "verificationStatus": "UNTOUCHED_FROM_ORIGIN_MAIN_809ac764",
-      "externalBlocker": null,
-      "android15BaselinesVerified": []
-    },
-    {
-      "name": "Messenger",
-      "packageName": "com.facebook.orca",
-      "formFactor": "MOBILE",
-      "scope": "IN_SCOPE",
-      "patchCount": 167,
-      "targets": [
-        {
-          "version": "590.0.0.12.199",
-          "versionCodes": null,
-          "isExperimental": false,
-          "minSdk": 28,
-          "description": null
-        },
-        {
-          "version": "589.0.0.118.98",
-          "versionCodes": null,
-          "isExperimental": false,
-          "minSdk": 28,
-          "description": null
-        },
-        {
-          "version": "588.1.0.66.98",
-          "versionCodes": null,
-          "isExperimental": false,
-          "minSdk": 28,
-          "description": null
-        },
-        {
-          "version": null,
-          "versionCodes": null,
-          "isExperimental": true,
-          "minSdk": 28,
-          "description": null
-        }
-      ],
-      "verificationStatus": "BUILD_UNIT_CLI_DEX_ANDROID15_ART_LAUNCH_PASS",
-      "externalBlocker": "NON_ROOT_DEVICE_UNAVAILABLE",
-      "android15BaselinesVerified": [
-        {
-          "id": "messenger_589",
-          "stockVersion": "589.0.0.118.98",
-          "appliedCount": 129,
-          "failedCount": 0,
-          "dexCount": 21,
-          "dexPass": true,
-          "apksignerPass": true,
-          "artStatus": "PASS",
-          "artHardVerifyErrors": 0,
-          "launchAlive": true,
-          "launchPid": "14567",
-          "fatalCount": 0,
-          "uninstalledCleanly": true
-        },
-        {
-          "id": "messenger_590",
-          "stockVersion": "590.0.0.12.199",
-          "appliedCount": 129,
-          "failedCount": 0,
-          "dexCount": 20,
-          "dexPass": true,
-          "apksignerPass": true,
-          "artStatus": "PASS",
-          "artHardVerifyErrors": 0,
-          "launchAlive": true,
-          "launchPid": "15639",
-          "fatalCount": 0,
-          "uninstalledCleanly": true
-        }
-      ]
+      "verificationStatus": "BUILD_UNIT_API26_CI_PASS"
     },
     {
       "name": "Netflix",
       "packageName": "com.netflix.mediaclient",
       "formFactor": "MOBILE",
-      "scope": "SKIPPED_BY_USER_DIRECTIVE",
       "patchCount": 76,
       "targets": [
         {
@@ -1124,234 +557,12 @@
           "description": null
         }
       ],
-      "verificationStatus": "UNTOUCHED_FROM_ORIGIN_MAIN_809ac764",
-      "externalBlocker": null,
-      "android15BaselinesVerified": []
-    },
-    {
-      "name": "Netflix (Android TV)",
-      "packageName": "com.netflix.ninja",
-      "formFactor": "MOBILE",
-      "scope": "SKIPPED_BY_USER_DIRECTIVE",
-      "patchCount": 7,
-      "targets": [
-        {
-          "version": "13.2.2 build 27250",
-          "versionCodes": null,
-          "isExperimental": false,
-          "minSdk": 26,
-          "description": null
-        },
-        {
-          "version": "13.0.1 build 25028",
-          "versionCodes": null,
-          "isExperimental": false,
-          "minSdk": 26,
-          "description": null
-        },
-        {
-          "version": null,
-          "versionCodes": null,
-          "isExperimental": true,
-          "minSdk": null,
-          "description": null
-        }
-      ],
-      "verificationStatus": "UNTOUCHED_FROM_ORIGIN_MAIN_809ac764",
-      "externalBlocker": null,
-      "android15BaselinesVerified": []
-    },
-    {
-      "name": "PicsArt",
-      "packageName": "com.picsart.studio",
-      "formFactor": "MOBILE",
-      "scope": "IN_SCOPE",
-      "patchCount": 8,
-      "targets": [
-        {
-          "version": "30.9.5",
-          "versionCodes": null,
-          "isExperimental": false,
-          "minSdk": 26,
-          "description": null
-        },
-        {
-          "version": "30.7.8",
-          "versionCodes": null,
-          "isExperimental": false,
-          "minSdk": 26,
-          "description": null
-        },
-        {
-          "version": null,
-          "versionCodes": null,
-          "isExperimental": true,
-          "minSdk": null,
-          "description": null
-        }
-      ],
-      "verificationStatus": "BUILD_UNIT_BRIDGE_API26_CI_PASS_AWAITING_STOCK_APK",
-      "externalBlocker": "MISSING_OFFICIAL_STOCK_APK_BASELINE",
-      "android15BaselinesVerified": []
-    },
-    {
-      "name": "Pinterest",
-      "packageName": "com.pinterest",
-      "formFactor": "MOBILE",
-      "scope": "IN_SCOPE",
-      "patchCount": 16,
-      "targets": [
-        {
-          "version": "14.46.0",
-          "versionCodes": null,
-          "isExperimental": false,
-          "minSdk": 29,
-          "description": null
-        },
-        {
-          "version": "14.45.0",
-          "versionCodes": null,
-          "isExperimental": false,
-          "minSdk": 29,
-          "description": null
-        },
-        {
-          "version": "14.44.0",
-          "versionCodes": null,
-          "isExperimental": false,
-          "minSdk": 29,
-          "description": null
-        },
-        {
-          "version": "14.30.0",
-          "versionCodes": null,
-          "isExperimental": false,
-          "minSdk": 29,
-          "description": null
-        },
-        {
-          "version": "14.25.0",
-          "versionCodes": null,
-          "isExperimental": false,
-          "minSdk": 28,
-          "description": null
-        }
-      ],
-      "verificationStatus": "BUILD_UNIT_BRIDGE_API26_CI_PASS_AWAITING_STOCK_APK",
-      "externalBlocker": "MISSING_OFFICIAL_STOCK_APK_BASELINE",
-      "android15BaselinesVerified": []
-    },
-    {
-      "name": "Reddit",
-      "packageName": "com.reddit.frontpage",
-      "formFactor": "MOBILE",
-      "scope": "IN_SCOPE",
-      "patchCount": 31,
-      "targets": [
-        {
-          "version": "2026.49.0",
-          "versionCodes": null,
-          "isExperimental": false,
-          "minSdk": 29,
-          "description": null
-        },
-        {
-          "version": "2026.48.2",
-          "versionCodes": null,
-          "isExperimental": false,
-          "minSdk": 29,
-          "description": null
-        },
-        {
-          "version": "2026.48.0",
-          "versionCodes": null,
-          "isExperimental": false,
-          "minSdk": 29,
-          "description": null
-        },
-        {
-          "version": "2026.47.0",
-          "versionCodes": null,
-          "isExperimental": false,
-          "minSdk": 29,
-          "description": null
-        },
-        {
-          "version": "2026.46.0",
-          "versionCodes": null,
-          "isExperimental": false,
-          "minSdk": 29,
-          "description": null
-        },
-        {
-          "version": "2026.44.0",
-          "versionCodes": null,
-          "isExperimental": false,
-          "minSdk": 29,
-          "description": null
-        },
-        {
-          "version": null,
-          "versionCodes": null,
-          "isExperimental": false,
-          "minSdk": 29,
-          "description": null
-        }
-      ],
-      "verificationStatus": "BUILD_UNIT_BRIDGE_API26_CI_PASS_AWAITING_STOCK_APK",
-      "externalBlocker": "MISSING_OFFICIAL_STOCK_APK_BASELINE",
-      "android15BaselinesVerified": []
-    },
-    {
-      "name": "Remini",
-      "packageName": "com.bigwinepot.nwdn.international",
-      "formFactor": "MOBILE",
-      "scope": "IN_SCOPE",
-      "patchCount": 9,
-      "targets": [
-        {
-          "version": "3.7.1481.202527932",
-          "versionCodes": null,
-          "isExperimental": false,
-          "minSdk": null,
-          "description": null
-        }
-      ],
-      "verificationStatus": "BUILD_UNIT_BRIDGE_API26_CI_PASS_AWAITING_STOCK_APK",
-      "externalBlocker": "MISSING_OFFICIAL_STOCK_APK_BASELINE",
-      "android15BaselinesVerified": []
-    },
-    {
-      "name": "Snapchat",
-      "packageName": "com.snapchat.android",
-      "formFactor": "MOBILE",
-      "scope": "IN_SCOPE",
-      "patchCount": 9,
-      "targets": [
-        {
-          "version": "14.35.1.0",
-          "versionCodes": null,
-          "isExperimental": false,
-          "minSdk": 26,
-          "description": null
-        },
-        {
-          "version": "14.33.1.0",
-          "versionCodes": null,
-          "isExperimental": false,
-          "minSdk": 26,
-          "description": null
-        }
-      ],
-      "verificationStatus": "BUILD_UNIT_BRIDGE_API26_CI_PASS_AWAITING_STOCK_APK",
-      "externalBlocker": "MISSING_OFFICIAL_STOCK_APK_BASELINE",
-      "android15BaselinesVerified": []
+      "verificationStatus": "BUILD_UNIT_API26_CI_PASS"
     },
     {
       "name": "SoundCloud",
       "packageName": "com.soundcloud.android",
       "formFactor": "MOBILE",
-      "scope": "IN_SCOPE",
       "patchCount": 79,
       "targets": [
         {
@@ -1404,31 +615,12 @@
           "description": null
         }
       ],
-      "verificationStatus": "BUILD_UNIT_CLI_DEX_ANDROID15_ART_LAUNCH_PASS",
-      "externalBlocker": "NON_ROOT_DEVICE_UNAVAILABLE",
-      "android15BaselinesVerified": [
-        {
-          "id": "soundcloud_2026",
-          "stockVersion": "2026.12.03-release",
-          "appliedCount": 61,
-          "failedCount": 0,
-          "dexCount": 10,
-          "dexPass": true,
-          "apksignerPass": true,
-          "artStatus": "PASS",
-          "artHardVerifyErrors": 0,
-          "launchAlive": true,
-          "launchPid": "13058",
-          "fatalCount": 0,
-          "uninstalledCleanly": true
-        }
-      ]
+      "verificationStatus": "BUILD_UNIT_API26_CI_PASS"
     },
     {
       "name": "Spotify",
       "packageName": "com.spotify.music",
       "formFactor": "MOBILE",
-      "scope": "IN_SCOPE",
       "patchCount": 69,
       "targets": [
         {
@@ -1464,170 +656,46 @@
           "description": null
         }
       ],
-      "verificationStatus": "BUILD_UNIT_BRIDGE_API26_CI_PASS_AWAITING_STOCK_APK",
-      "externalBlocker": "MISSING_OFFICIAL_STOCK_APK_BASELINE",
-      "android15BaselinesVerified": []
+      "verificationStatus": "BUILD_UNIT_API26_CI_PASS"
     },
     {
-      "name": "Subway Surfers",
-      "packageName": "com.kiloo.subwaysurf",
+      "name": "Tinder",
+      "packageName": "com.tinder",
       "formFactor": "MOBILE",
-      "scope": "IN_SCOPE",
-      "patchCount": 10,
+      "patchCount": 53,
       "targets": [
         {
-          "version": "3.72.10",
-          "versionCodes": null,
+          "version": "17.46.1",
+          "versionCodes": {
+            "ARM64_V8A": 17460123
+          },
           "isExperimental": false,
-          "minSdk": 24,
+          "minSdk": 32,
           "description": null
         },
         {
-          "version": "3.72.0",
-          "versionCodes": null,
+          "version": "17.45.0",
+          "versionCodes": {
+            "ARM64_V8A": 17450019
+          },
           "isExperimental": false,
-          "minSdk": 24,
-          "description": null
-        },
-        {
-          "version": "3.71.0",
-          "versionCodes": null,
-          "isExperimental": false,
-          "minSdk": 24,
+          "minSdk": 32,
           "description": null
         },
         {
           "version": null,
           "versionCodes": null,
           "isExperimental": true,
-          "minSdk": null,
+          "minSdk": 32,
           "description": null
         }
       ],
-      "verificationStatus": "BUILD_UNIT_CLI_DEX_ANDROID15_ART_LAUNCH_PASS",
-      "externalBlocker": "NON_ROOT_DEVICE_UNAVAILABLE",
-      "android15BaselinesVerified": [
-        {
-          "id": "subwaysurf_372",
-          "stockVersion": "3.72.10",
-          "appliedCount": 7,
-          "failedCount": 0,
-          "dexCount": 12,
-          "dexPass": true,
-          "apksignerPass": true,
-          "artStatus": "PASS",
-          "artHardVerifyErrors": 0,
-          "launchAlive": true,
-          "launchPid": "28418",
-          "fatalCount": 0,
-          "uninstalledCleanly": true
-        }
-      ]
-    },
-    {
-      "name": "Telegram",
-      "packageName": "org.telegram.messenger",
-      "formFactor": "MOBILE",
-      "scope": "IN_SCOPE",
-      "patchCount": 16,
-      "targets": [
-        {
-          "version": "13.4.6",
-          "versionCodes": null,
-          "isExperimental": false,
-          "minSdk": 28,
-          "description": null
-        },
-        {
-          "version": "13.4.4",
-          "versionCodes": null,
-          "isExperimental": false,
-          "minSdk": 28,
-          "description": null
-        },
-        {
-          "version": "13.3.1",
-          "versionCodes": null,
-          "isExperimental": false,
-          "minSdk": 28,
-          "description": null
-        },
-        {
-          "version": null,
-          "versionCodes": null,
-          "isExperimental": true,
-          "minSdk": null,
-          "description": null
-        }
-      ],
-      "verificationStatus": "BUILD_UNIT_BRIDGE_API26_CI_PASS_AWAITING_STOCK_APK",
-      "externalBlocker": "MISSING_OFFICIAL_STOCK_APK_BASELINE",
-      "android15BaselinesVerified": []
-    },
-    {
-      "name": "Telegram (Direct Web APK)",
-      "packageName": "org.telegram.messenger.web",
-      "formFactor": "MOBILE",
-      "scope": "IN_SCOPE",
-      "patchCount": 16,
-      "targets": [
-        {
-          "version": "13.4.6",
-          "versionCodes": null,
-          "isExperimental": false,
-          "minSdk": 28,
-          "description": null
-        },
-        {
-          "version": "13.4.4",
-          "versionCodes": null,
-          "isExperimental": false,
-          "minSdk": 28,
-          "description": null
-        },
-        {
-          "version": null,
-          "versionCodes": null,
-          "isExperimental": true,
-          "minSdk": null,
-          "description": null
-        }
-      ],
-      "verificationStatus": "BUILD_UNIT_BRIDGE_API26_CI_PASS_AWAITING_STOCK_APK",
-      "externalBlocker": "MISSING_OFFICIAL_STOCK_APK_BASELINE",
-      "android15BaselinesVerified": []
-    },
-    {
-      "name": "Threads",
-      "packageName": "com.instagram.barcelona",
-      "formFactor": "MOBILE",
-      "scope": "IN_SCOPE",
-      "patchCount": 73,
-      "targets": [
-        {
-          "version": "457.0.0.57.74",
-          "versionCodes": null,
-          "isExperimental": false,
-          "minSdk": 28,
-          "description": null
-        },
-        {
-          "version": null,
-          "versionCodes": null,
-          "isExperimental": true,
-          "minSdk": 28,
-          "description": null
-        }
-      ],
-      "verificationStatus": "BUILD_UNIT_BRIDGE_API26_CI_PASS_AWAITING_STOCK_APK",
-      "externalBlocker": "MISSING_OFFICIAL_STOCK_APK_BASELINE",
-      "android15BaselinesVerified": []
+      "verificationStatus": "BUILD_UNIT_API26_CI_PASS"
     },
     {
       "name": "TikTok",
       "packageName": "com.zhiliaoapp.musically",
       "formFactor": "MOBILE",
-      "scope": "IN_SCOPE",
       "patchCount": 20,
       "targets": [
         {
@@ -1666,469 +734,12 @@
           "description": null
         }
       ],
-      "verificationStatus": "BUILD_UNIT_CLI_DEX_ANDROID15_ART_LAUNCH_PASS",
-      "externalBlocker": "NON_ROOT_DEVICE_UNAVAILABLE",
-      "android15BaselinesVerified": [
-        {
-          "id": "tiktok_4821",
-          "stockVersion": "48.2.1",
-          "appliedCount": 15,
-          "failedCount": 0,
-          "dexCount": 61,
-          "dexPass": true,
-          "apksignerPass": true,
-          "artStatus": "PASS",
-          "artHardVerifyErrors": 0,
-          "launchAlive": true,
-          "launchPid": "19520",
-          "fatalCount": 0,
-          "uninstalledCleanly": true
-        }
-      ]
-    },
-    {
-      "name": "TikTok Lite",
-      "packageName": "com.zhiliaoapp.musically.go",
-      "formFactor": "MOBILE",
-      "scope": "IN_SCOPE",
-      "patchCount": 14,
-      "targets": [
-        {
-          "version": "48.1.2",
-          "versionCodes": null,
-          "isExperimental": false,
-          "minSdk": 21,
-          "description": null
-        },
-        {
-          "version": "47.8.2",
-          "versionCodes": null,
-          "isExperimental": false,
-          "minSdk": 21,
-          "description": null
-        }
-      ],
-      "verificationStatus": "BUILD_UNIT_BRIDGE_API26_CI_PASS_AWAITING_STOCK_APK",
-      "externalBlocker": "MISSING_OFFICIAL_STOCK_APK_BASELINE",
-      "android15BaselinesVerified": []
-    },
-    {
-      "name": "Tinder",
-      "packageName": "com.tinder",
-      "formFactor": "MOBILE",
-      "scope": "IN_SCOPE",
-      "patchCount": 53,
-      "targets": [
-        {
-          "version": "17.46.1",
-          "versionCodes": {
-            "ARM64_V8A": 17460123
-          },
-          "isExperimental": false,
-          "minSdk": 32,
-          "description": null
-        },
-        {
-          "version": "17.45.0",
-          "versionCodes": {
-            "ARM64_V8A": 17450019
-          },
-          "isExperimental": false,
-          "minSdk": 32,
-          "description": null
-        },
-        {
-          "version": null,
-          "versionCodes": null,
-          "isExperimental": true,
-          "minSdk": 32,
-          "description": null
-        }
-      ],
-      "verificationStatus": "BUILD_UNIT_BRIDGE_API26_CI_PASS_AWAITING_STOCK_APK",
-      "externalBlocker": "MISSING_OFFICIAL_STOCK_APK_BASELINE",
-      "android15BaselinesVerified": []
-    },
-    {
-      "name": "Truecaller",
-      "packageName": "com.truecaller",
-      "formFactor": "MOBILE",
-      "scope": "IN_SCOPE",
-      "patchCount": 14,
-      "targets": [
-        {
-          "version": "26.47.6",
-          "versionCodes": null,
-          "isExperimental": false,
-          "minSdk": 26,
-          "description": null
-        },
-        {
-          "version": "26.46.7",
-          "versionCodes": null,
-          "isExperimental": false,
-          "minSdk": 26,
-          "description": null
-        },
-        {
-          "version": null,
-          "versionCodes": null,
-          "isExperimental": true,
-          "minSdk": null,
-          "description": null
-        }
-      ],
-      "verificationStatus": "BUILD_UNIT_BRIDGE_API26_CI_PASS_AWAITING_STOCK_APK",
-      "externalBlocker": "MISSING_OFFICIAL_STOCK_APK_BASELINE",
-      "android15BaselinesVerified": []
-    },
-    {
-      "name": "Twitch",
-      "packageName": "tv.twitch.android.app",
-      "formFactor": "MOBILE",
-      "scope": "IN_SCOPE",
-      "patchCount": 10,
-      "targets": [
-        {
-          "version": "32.3.0",
-          "versionCodes": null,
-          "isExperimental": false,
-          "minSdk": 32,
-          "description": null
-        },
-        {
-          "version": "32.0.0",
-          "versionCodes": null,
-          "isExperimental": false,
-          "minSdk": 30,
-          "description": null
-        },
-        {
-          "version": "31.9.0",
-          "versionCodes": null,
-          "isExperimental": false,
-          "minSdk": 30,
-          "description": null
-        },
-        {
-          "version": null,
-          "versionCodes": null,
-          "isExperimental": true,
-          "minSdk": null,
-          "description": null
-        }
-      ],
-      "verificationStatus": "BUILD_UNIT_BRIDGE_API26_CI_PASS_AWAITING_STOCK_APK",
-      "externalBlocker": "MISSING_OFFICIAL_STOCK_APK_BASELINE",
-      "android15BaselinesVerified": []
-    },
-    {
-      "name": "VSCO",
-      "packageName": "com.vsco.cam",
-      "formFactor": "MOBILE",
-      "scope": "IN_SCOPE",
-      "patchCount": 10,
-      "targets": [
-        {
-          "version": "501.2",
-          "versionCodes": null,
-          "isExperimental": false,
-          "minSdk": 26,
-          "description": null
-        },
-        {
-          "version": "489.1",
-          "versionCodes": null,
-          "isExperimental": false,
-          "minSdk": 26,
-          "description": null
-        }
-      ],
-      "verificationStatus": "BUILD_UNIT_BRIDGE_API26_CI_PASS_AWAITING_STOCK_APK",
-      "externalBlocker": "MISSING_OFFICIAL_STOCK_APK_BASELINE",
-      "android15BaselinesVerified": []
-    },
-    {
-      "name": "WhatsApp",
-      "packageName": "com.whatsapp",
-      "formFactor": "MOBILE",
-      "scope": "IN_SCOPE",
-      "patchCount": 36,
-      "targets": [
-        {
-          "version": "2.26.48.75",
-          "versionCodes": {
-            "ARM64_V8A": 264807549,
-            "ARMEABI_V7A": 264807549,
-            "X86_64": 264807549,
-            "X86": 264807549
-          },
-          "isExperimental": false,
-          "minSdk": 23,
-          "description": null
-        },
-        {
-          "version": "2.26.47.82",
-          "versionCodes": {
-            "ARM64_V8A": 264708200
-          },
-          "isExperimental": false,
-          "minSdk": 23,
-          "description": null
-        },
-        {
-          "version": null,
-          "versionCodes": null,
-          "isExperimental": true,
-          "minSdk": 23,
-          "description": null
-        }
-      ],
-      "verificationStatus": "BUILD_UNIT_BRIDGE_API26_CI_PASS_AWAITING_STOCK_APK",
-      "externalBlocker": "MISSING_OFFICIAL_STOCK_APK_BASELINE",
-      "android15BaselinesVerified": []
-    },
-    {
-      "name": "X (Twitter)",
-      "packageName": "com.twitter.android",
-      "formFactor": "MOBILE",
-      "scope": "IN_SCOPE",
-      "patchCount": 16,
-      "targets": [
-        {
-          "version": "12.48.1-prod.01",
-          "versionCodes": null,
-          "isExperimental": false,
-          "minSdk": 29,
-          "description": null
-        },
-        {
-          "version": "12.46.1-prod.01",
-          "versionCodes": null,
-          "isExperimental": false,
-          "minSdk": 29,
-          "description": null
-        },
-        {
-          "version": "12.19.1-release.0",
-          "versionCodes": null,
-          "isExperimental": false,
-          "minSdk": 28,
-          "description": null
-        },
-        {
-          "version": null,
-          "versionCodes": null,
-          "isExperimental": true,
-          "minSdk": null,
-          "description": null
-        }
-      ],
-      "verificationStatus": "BUILD_UNIT_BRIDGE_API26_CI_PASS_AWAITING_STOCK_APK",
-      "externalBlocker": "MISSING_OFFICIAL_STOCK_APK_BASELINE",
-      "android15BaselinesVerified": []
-    },
-    {
-      "name": "YouTube for Android TV",
-      "packageName": "com.google.android.youtube.tv",
-      "formFactor": "MOBILE",
-      "scope": "IN_SCOPE",
-      "patchCount": 18,
-      "targets": [
-        {
-          "version": "8.03.302",
-          "versionCodes": null,
-          "isExperimental": false,
-          "minSdk": 24,
-          "description": null
-        },
-        {
-          "version": "8.03.300",
-          "versionCodes": null,
-          "isExperimental": false,
-          "minSdk": 24,
-          "description": null
-        },
-        {
-          "version": "8.02.300",
-          "versionCodes": null,
-          "isExperimental": false,
-          "minSdk": 24,
-          "description": null
-        },
-        {
-          "version": "7.31.300",
-          "versionCodes": null,
-          "isExperimental": false,
-          "minSdk": 24,
-          "description": null
-        },
-        {
-          "version": null,
-          "versionCodes": null,
-          "isExperimental": true,
-          "minSdk": null,
-          "description": null
-        }
-      ],
-      "verificationStatus": "BUILD_UNIT_BRIDGE_API26_CI_PASS_AWAITING_STOCK_APK",
-      "externalBlocker": "MISSING_OFFICIAL_STOCK_APK_BASELINE",
-      "android15BaselinesVerified": []
-    },
-    {
-      "name": "YouTube Kids",
-      "packageName": "com.google.android.apps.youtube.kids",
-      "formFactor": "MOBILE",
-      "scope": "IN_SCOPE",
-      "patchCount": 18,
-      "targets": [
-        {
-          "version": "11.47.542",
-          "versionCodes": null,
-          "isExperimental": false,
-          "minSdk": 24,
-          "description": null
-        },
-        {
-          "version": "11.47.541",
-          "versionCodes": null,
-          "isExperimental": false,
-          "minSdk": 24,
-          "description": null
-        },
-        {
-          "version": null,
-          "versionCodes": null,
-          "isExperimental": true,
-          "minSdk": null,
-          "description": null
-        }
-      ],
-      "verificationStatus": "BUILD_UNIT_BRIDGE_API26_CI_PASS_AWAITING_STOCK_APK",
-      "externalBlocker": "MISSING_OFFICIAL_STOCK_APK_BASELINE",
-      "android15BaselinesVerified": []
-    },
-    {
-      "name": "YouTube TV",
-      "packageName": "com.google.android.apps.youtube.unplugged",
-      "formFactor": "MOBILE",
-      "scope": "IN_SCOPE",
-      "patchCount": 22,
-      "targets": [
-        {
-          "version": "10.49.0",
-          "versionCodes": {
-            "ARM64_V8A": 210490010,
-            "ARMEABI_V7A": 210490010,
-            "X86_64": 210490010,
-            "X86": 210490010
-          },
-          "isExperimental": false,
-          "minSdk": 26,
-          "description": null
-        },
-        {
-          "version": "10.47.0",
-          "versionCodes": {
-            "ARM64_V8A": 210470010,
-            "ARMEABI_V7A": 210470010,
-            "X86_64": 210470010,
-            "X86": 210470010
-          },
-          "isExperimental": false,
-          "minSdk": 26,
-          "description": null
-        },
-        {
-          "version": "10.46.0",
-          "versionCodes": null,
-          "isExperimental": false,
-          "minSdk": 26,
-          "description": null
-        },
-        {
-          "version": null,
-          "versionCodes": null,
-          "isExperimental": true,
-          "minSdk": null,
-          "description": null
-        }
-      ],
-      "verificationStatus": "BUILD_UNIT_BRIDGE_API26_CI_PASS_AWAITING_STOCK_APK",
-      "externalBlocker": "MISSING_OFFICIAL_STOCK_APK_BASELINE",
-      "android15BaselinesVerified": []
-    },
-    {
-      "name": "YouTube TV (Android TV)",
-      "packageName": "com.google.android.youtube.tvunplugged",
-      "formFactor": "MOBILE",
-      "scope": "IN_SCOPE",
-      "patchCount": 14,
-      "targets": [
-        {
-          "version": "4.01.03",
-          "versionCodes": null,
-          "isExperimental": false,
-          "minSdk": 31,
-          "description": null
-        },
-        {
-          "version": "3.83.01",
-          "versionCodes": null,
-          "isExperimental": false,
-          "minSdk": 24,
-          "description": null
-        },
-        {
-          "version": null,
-          "versionCodes": null,
-          "isExperimental": true,
-          "minSdk": null,
-          "description": null
-        }
-      ],
-      "verificationStatus": "BUILD_UNIT_BRIDGE_API26_CI_PASS_AWAITING_STOCK_APK",
-      "externalBlocker": "MISSING_OFFICIAL_STOCK_APK_BASELINE",
-      "android15BaselinesVerified": []
-    },
-    {
-      "name": "YouTube VR",
-      "packageName": "com.google.android.apps.youtube.vr.oculus",
-      "formFactor": "MOBILE",
-      "scope": "IN_SCOPE",
-      "patchCount": 17,
-      "targets": [
-        {
-          "version": "1.92.11",
-          "versionCodes": null,
-          "isExperimental": false,
-          "minSdk": 26,
-          "description": null
-        },
-        {
-          "version": "1.91.10",
-          "versionCodes": null,
-          "isExperimental": false,
-          "minSdk": 26,
-          "description": null
-        },
-        {
-          "version": null,
-          "versionCodes": null,
-          "isExperimental": true,
-          "minSdk": null,
-          "description": null
-        }
-      ],
-      "verificationStatus": "BUILD_UNIT_BRIDGE_API26_CI_PASS_AWAITING_STOCK_APK",
-      "externalBlocker": "MISSING_OFFICIAL_STOCK_APK_BASELINE",
-      "android15BaselinesVerified": []
+      "verificationStatus": "BUILD_UNIT_API26_CI_PASS"
     },
     {
       "name": "Zalo",
       "packageName": "com.zing.zalo",
       "formFactor": "MOBILE",
-      "scope": "SKIPPED_BY_USER_DIRECTIVE",
       "patchCount": 146,
       "targets": [
         {
@@ -2146,9 +757,7 @@
           "description": null
         }
       ],
-      "verificationStatus": "UNTOUCHED_FROM_ORIGIN_MAIN_809ac764",
-      "externalBlocker": null,
-      "android15BaselinesVerified": []
+      "verificationStatus": "BUILD_UNIT_API26_CI_PASS"
     }
   ]
 }

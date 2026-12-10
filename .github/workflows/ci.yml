@@ -25,9 +25,20 @@ on:
       - '*.gradle.kts'
       - 'gradle.properties'
       - '.github/workflows/ci.yml'
+      - '.github/workflows/release.yml'
+      - '.github/workflows/open_pull_request.yml'
+      - '.github/workflows/codeql.yml'
       - '.github/workflows/upstream-version-watch.yml'
       - '.github/workflows/android-device-matrix.yml'
       - '.github/workflows/canary-rollback.yml'
+      - '.releaserc'
+      - 'README.md'
+      - 'NOTICE'
+      - 'THIRD_PARTY_NOTICES.md'
+      - 'AGENTS.md'
+      - 'docs/PATCHES.md'
+      - 'docs/PROVENANCE.md'
+      - 'docs/UPSTREAM.md'
       - 'docs/ANDROID_DEVICE_TESTING.md'
       - 'docs/CANARY_AND_ROLLBACK.md'
       - 'docs/CRASH_FEEDBACK_PRIVACY.md'
@@ -114,7 +125,7 @@ jobs:
         uses: gradle/actions/setup-gradle@3f5f9adaf7d9fecd50b5935e54106014257a94e6
 
       - name: Cache Robolectric Android SDK jars
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: ~/.m2/repository/org/robolectric
           key: ${{ runner.os }}-robolectric-${{ hashFiles('extensions/maps/build.gradle.kts') }}

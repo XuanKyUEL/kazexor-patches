@@ -18,8 +18,10 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
-      - name: Checkout
+      - name: Checkout dev branch
         uses: actions/checkout@v7
+        with:
+          ref: dev
 
       - name: Setup Node
         uses: actions/setup-node@v7
@@ -44,4 +46,4 @@ jobs:
             exit 0
           fi
           git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -m "chore: refresh upstream app version snapshot"
-          git push
+          git push origin HEAD:dev

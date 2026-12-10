@@ -24,7 +24,7 @@ CI enforces these limits:
 These JVM timing checks are regression guards, not physical-device first-frame measurements. The `.mpp` check measures the exact artifact named by the generated patch catalog.
 
 ## Architecture Overview
-Aurora X0R provides a unified, zero-dependency, Android 7–18 (API 24–38) universal localization and Right-to-Left (RTL) layout engine shared across **all 15 patched Android applications** via `shared-ui/`:
+Aurora X0R provides a unified, zero-dependency, Android 7–18 (API 24–38) universal localization and Right-to-Left (RTL) layout engine shared across **all 19 patched Android applications** via `shared-ui/`:
 
 - **Global Language Discovery (`scripts/universal_language_discovery.py`)**:
   - Cross-references authoritative registries: **IANA Language Subtag Registry**, **SIL ISO 639-3**, **ISO 15924**, and **Unicode CLDR** (`availableLocales`, `likelySubtags`, `parentLocales`, English names & territories).
@@ -32,7 +32,7 @@ Aurora X0R provides a unified, zero-dependency, Android 7–18 (API 24–38) uni
 - **Translation Pipeline & Memory (`scripts/universal_translation_engine.py`)**:
   - Maintains `docs/l10n/terminology-glossary.json`, `docs/l10n/translation-memory.json`, `docs/l10n/translation-completeness.json`, `docs/l10n/translation-quality-report.json`, and SHA-256-verified data-only `.json.gz` language packs in `docs/l10n/packs/` (`docs/l10n/language-pack-manifest.json`).
 - **Scalable Runtime (`shared-ui/src/main/java/app/zaxor/aurora/`)**:
-  - `AuroraGlobalStrings.java`: Deterministic 7-bit ASCII compiled catalog for verified embedded locales (`53` verified languages × `192` keys = `10,176` verified strings) with lazy `AtomicReferenceArray<String[]>` caching.
+  - `AuroraGlobalStrings.java`: Deterministic 7-bit ASCII compiled catalog for verified embedded locales (`222` distinct languages + `26` regional/script variants = `248` locales × `204` keys = `50,592` verified strings) with lazy `AtomicReferenceArray<String[]>` caching.
   - `AuroraLocaleRegistry.java`: Compact Base64+GZIP TSV registry (`~21 KB`) containing all **659+ CLDR/XOR locales**, parent-locale inheritance chains, script metadata, and global RTL script detection (`Arab`, `Hebr`, `Syrc`, `Thaa`, `Nkoo`, `Adlm`, `Mand`, `Samr`, `Mend`, `Rohg`, `Yezi`).
   - `AuroraLanguagePackManager.java`: Data-only, SHA-256-verified offline/external language pack loader in `files/aurora_l10n/packs/` with `.bak` rollback (zero executable code loading, non-root).
   - `AuroraI18n.java`: Android `LocaleList` (API 24+) + legacy `Locale.getDefault()` resolution, parent-locale fallback, `bidiIsolate` (Unicode FSI/PDI `\u2068...\u2069`), CLDR/ICU formatting (`formatNumber`, `formatPercent`, `formatDate`, `compareLocaleAware`, `normalizeNfc`), and diacritic-/script-aware `foldForSearch`.
