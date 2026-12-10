@@ -1,3 +1,9 @@
+## [1.90.0](https://github.com/k4z3x0r/kazexor-patches/compare/v1.89.0...v1.90.0) (2026-12-10)
+
+### ✨ New Features
+
+* **zalo:** upgrade chat classifier to floating iOS 27.3 RC Liquid Glass tab dock with inline top editor, drag-reorder, anchored color popover, and 3-piece chat glass rims ([944f8d0](https://github.com/k4z3x0r/kazexor-patches/commit/944f8d0e6191abc808a380fa3be1a278405beacb))
+
 ## [1.89.0](https://github.com/k4z3x0r/kazexor-patches/compare/v1.88.0...v1.89.0) (2026-12-10)
 
 ### ✨ New Features
