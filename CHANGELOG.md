@@ -1,3 +1,9 @@
+## [1.97.0-dev.2](https://github.com/k4z3x0r/kazexor-patches/compare/v1.97.0-dev.1...v1.97.0-dev.2) (2026-12-10)
+
+### 🔧 Improvements
+
+* **photos:** prune 21 bloat patches (55->34) & harden 4K upload/120Hz smoothness ([cd327dc](https://github.com/k4z3x0r/kazexor-patches/commit/cd327dcd827f9370dd7be5fc7f262598c51a1678))
+
 ## [1.97.0-dev.1](https://github.com/k4z3x0r/kazexor-patches/compare/v1.96.0...v1.97.0-dev.1) (2026-12-10)
 
 ### ✨ New Features
