@@ -1,3 +1,10 @@
+## [1.99.1](https://github.com/k4z3x0r/kazexor-patches/compare/v1.99.0...v1.99.1) (2026-12-10)
+
+### 🐛 Bug Fixes
+
+* **photos:** auto-bootstrap MicroG-RE Phenotype flag sync and clarify runtime boundaries ([#66](https://github.com/k4z3x0r/kazexor-patches/issues/66)) ([1411440](https://github.com/k4z3x0r/kazexor-patches/commit/1411440c700e04e2f88a76727508a554f64f9f73))
+* **zalo:** fix Light Mode glass contrast, non-overlapping backdrop ghosting, chat header/composer overlap, and InboxFilter row clearance ([792c2df](https://github.com/k4z3x0r/kazexor-patches/commit/792c2df8b4d63ed7adbb86109ed11bd901148e38))
+
 ## [1.99.1-dev.2](https://github.com/k4z3x0r/kazexor-patches/compare/v1.99.1-dev.1...v1.99.1-dev.2) (2026-12-10)
 
 ### 🐛 Bug Fixes
