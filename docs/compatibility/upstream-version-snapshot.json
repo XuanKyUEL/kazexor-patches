@@ -26,7 +26,7 @@
     {
       "packageName": "com.brave.browser",
       "version": "1.100.62",
-      "updatedMs": 1796239235000,
+      "updatedMs": 1796844381000,
       "available": true,
       "sourceFingerprint": ""
     },
@@ -82,7 +82,7 @@
     {
       "packageName": "com.facebook.katana",
       "version": null,
-      "updatedMs": 1796199999000,
+      "updatedMs": 1796817799000,
       "available": true,
       "sourceFingerprint": ""
     },
@@ -152,7 +152,7 @@
     {
       "packageName": "com.google.android.youtube.tv",
       "version": "5.30.304",
-      "updatedMs": 1796409122000,
+      "updatedMs": 1796856391000,
       "available": true,
       "sourceFingerprint": ""
     },
@@ -201,7 +201,7 @@
     {
       "packageName": "com.lemon.lvoverseas",
       "version": "20.5.0",
-      "updatedMs": 1796650700000,
+      "updatedMs": 1796820584000,
       "available": true,
       "sourceFingerprint": ""
     },
@@ -256,7 +256,7 @@
     },
     {
       "packageName": "com.snapchat.android",
-      "version": "14.35.1.0",
+      "version": "14.36.0.53",
       "updatedMs": 1796758923000,
       "available": true,
       "sourceFingerprint": ""
