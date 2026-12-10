@@ -1,3 +1,10 @@
+## [1.85.1](https://github.com/k4z3x0r/kazexor-patches/compare/v1.85.0...v1.85.1) (2026-12-10)
+
+### 🔧 Improvements
+
+* **discord,messenger:** curate Discord (219->60) and Messenger (175->171) to verified hooks and sync README ([7871822](https://github.com/k4z3x0r/kazexor-patches/commit/787182266c9a775ccc6a9d26b2fbd3cdbb92aba5))
+* **instagram:** curate Instagram X0R catalog from 302 to 64 focused patches ([48d2147](https://github.com/k4z3x0r/kazexor-patches/commit/48d21479a5749a41d5a4410b858a459a91279523))
+
 ## [1.85.0](https://github.com/k4z3x0r/kazexor-patches/compare/v1.84.0...v1.85.0) (2026-12-10)
 
 ### ✨ New Features
