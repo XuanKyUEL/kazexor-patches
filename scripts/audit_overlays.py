@@ -40,11 +40,19 @@ def audit_mini_chat_controls() -> Dict[str, Any]:
 
     zalo_checks = {
         "has_max_obscuring_opacity_api31": "getMaximumObscuringOpacityForTouch" in zalo_java,
-        "has_stacked_opacity_cap": "computeStackedOverlayOpacityCap" in zalo_java,
+        # reconcileOverlayWindows sets every window's alpha; passthrough windows share one stacked budget.
+        "has_stacked_opacity_cap": re.search(
+            r"budget = passthroughAlphaBudget\([^;]*passthroughWindows\)", zalo_java
+        ) is not None,
         "has_non_touch_modal_enforcement": "FLAG_NOT_TOUCH_MODAL" in zalo_java,
         "has_dim_behind_strip_on_hidden_or_passthrough": "FLAG_DIM_BEHIND" in zalo_java,
-        "has_bitmask_delta_hide_show_restore": "addedFlagsMask" in zalo_java and "clearedFlagsMask" in zalo_java,
-        "has_transparent_empty_proxy_collapse": "isTransparentEmptyProxyView" in zalo_java,
+        # After every WindowManager call, restoreZaloParams takes off the flag bits the window policy
+        # added and puts back the ones it cleared.
+        "has_bitmask_delta_hide_show_restore": "lp.flags = (lp.flags & ~sent.addedFlags) | sent.clearedFlags" in zalo_java,
+        # A plain View that takes no touches gets a 0x0 window.
+        "has_transparent_empty_proxy_collapse": re.search(
+            r"if \(isEmptyTouchProxy\) \{\s*inoutFlagsWH\[1\] = 0;\s*inoutFlagsWH\[2\] = 0;", zalo_java
+        ) is not None,
         "has_set_visibility_sync": "setOverlayVisibilityAndSync" in zalo_java and "setOverlayVisibilityAndSync" in zalo_kt,
         "has_safe_window_add_update_remove": all(
             k in zalo_kt for k in ("safeAddOverlayView", "safeUpdateOverlayLayout", "safeRemoveOverlayView", "safeRemoveOverlayViewImmediate")
