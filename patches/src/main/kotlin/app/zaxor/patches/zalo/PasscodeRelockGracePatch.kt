@@ -170,7 +170,7 @@ private val passcodeGraceOptionsPatch = patch {
 
 @Suppress("unused")
 val passcodeRelockGracePatch = patch(
-    name = "Passcode relock grace",
+    name = "Configurable passcode relock delay",
     description = "Adds 5, 10 and 30 minute options to Zalo's passcode lock timeout, plus a " +
         "\"When app closes or screen turns off\" option that keeps Zalo unlocked while you switch apps " +
         "and locks it when the screen turns off or Zalo is closed.",

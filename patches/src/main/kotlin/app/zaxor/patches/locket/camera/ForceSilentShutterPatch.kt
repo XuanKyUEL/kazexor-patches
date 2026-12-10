@@ -40,7 +40,7 @@ private val shouldPlayShutterSoundFingerprint = Fingerprint(
 
 @Suppress("unused")
 val forceSilentShutterPatch = patch(
-    name = "Force-silent shutter",
+    name = "Silent shutter capture mode",
     description = "Forces the camera shutter completely silent even when Remote Config sets shutterSound=\"on\" or on JP/KR regional defaults, without affecting capture callbacks. [Toggle in Settings: Live]",
     default = true,
 ) {

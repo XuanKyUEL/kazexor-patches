@@ -27,7 +27,7 @@ import app.zaxor.patches.locket.shared.PatchOptionId
 import app.zaxor.patches.locket.shared.applyPatchDefaultInMainApplication
 import app.zaxor.patches.locket.shared.ensureMainActivityTouchHooked
 import app.zaxor.patches.locket.shared.ensurePreviewGridDrawableHooked
-import app.zaxor.patches.locket.shared.markFeatureAppliedInMainApplication
+import app.zaxor.patches.locket.shared.LocketPolicyKernel
 
 /**
  * Attachment: `HybridPreviewViewManager.createViewInstance(...)View`,
@@ -41,7 +41,7 @@ import app.zaxor.patches.locket.shared.markFeatureAppliedInMainApplication
  */
 @Suppress("unused")
 val cameraGridOverlayPatch = patch(
-    name = "Camera grid overlay",
+    name = "Viewfinder composition guide grid",
     description = "Draws a live composition grid (Rule of Thirds, 4x4, Golden Ratio, or Crosshair) and a quick toggle button on the viewfinder without appearing in captured photos. [Toggle in Settings: Live, default OFF]",
     default = true,
 ) {
@@ -81,7 +81,7 @@ val cameraGridOverlayPatch = patch(
     )
 
     execute {
-        markFeatureAppliedInMainApplication(PatchFeatureId.CAMERA_GRID_OVERLAY)
+        LocketPolicyKernel.bindFeaturePolicy(PatchFeatureId.CAMERA_GRID_OVERLAY)
 
         val resolvedStyle = (gridStyle ?: "thirds").takeIf {
             it in setOf("thirds", "grid4", "golden", "crosshair")

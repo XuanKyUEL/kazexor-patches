@@ -24,6 +24,7 @@ import app.zaxor.extension.zalo.buglog.Patch;
 import app.zaxor.extension.zalo.buglog.ZaxorLog;
 import app.zaxor.extension.zalo.settings.ZaxorPrefs;
 import app.zaxor.extension.zalo.shared.ZaloEnv;
+import app.zaxor.extension.zalo.shared.ZaloReflectCache;
 import app.zaxor.extension.zalo.ui.ZaloUi;
 
 /**
@@ -176,7 +177,8 @@ public final class ReactionControls {
 
     private static void openEmojiPicker(ViewGroup picker, boolean dark, boolean vi) {
         try {
-            Object listener = findMethod(picker.getClass(), "getListener").invoke(picker);
+            Method getListener = ZaloReflectCache.findMethod(picker.getClass(), "getListener");
+            Object listener = getListener != null ? getListener.invoke(picker) : null;
             if (listener == null) return;
             EmojiReactionDialog.show(picker.getContext(), dark, vi, emoji -> sendCustomEmoji(picker, listener, emoji));
         } catch (Throwable failure) {
@@ -188,18 +190,20 @@ public final class ReactionControls {
         try {
             if (listener == null || emoji == null || emoji.isEmpty()) return;
             ClassLoader cl = picker.getClass().getClassLoader();
-            Class<?> modelCls = Class.forName(bakedReactionModelClass(), false, cl);
-            Constructor<?> ctor = modelCls.getDeclaredConstructor(
-                int.class, int.class, int.class, long.class, String.class);
-            ctor.setAccessible(true);
+            Class<?> modelCls = ZaloReflectCache.findClass(cl, bakedReactionModelClass());
+            Constructor<?> ctor = modelCls != null
+                ? ZaloReflectCache.findConstructor(modelCls, int.class, int.class, int.class, long.class, String.class)
+                : null;
+            if (ctor == null) return;
             Object reactionObj = ctor.newInstance(
                 UNICODE_REACTION_TYPE, 0, 1, System.currentTimeMillis(), emoji);
-            Method sendMethod = findMethod(listener.getClass(),
+            Method sendMethod = ZaloReflectCache.findMethod(listener.getClass(),
                 bakedListenerSendMethod(), modelCls, String.class);
+            if (sendMethod == null) return;
             sendMethod.invoke(listener, reactionObj, "csc_msg_bubble");
             try {
-                Method dismissMethod = findMethod(listener.getClass(), bakedListenerDismissMethod());
-                dismissMethod.invoke(listener);
+                Method dismissMethod = ZaloReflectCache.findMethod(listener.getClass(), bakedListenerDismissMethod());
+                if (dismissMethod != null) dismissMethod.invoke(listener);
             } catch (Throwable ignored) { }
             ZaxorLog.i(Patch.REACTION_CONTROLS, TAG, "sent custom emoji reaction");
         } catch (Throwable failure) {
@@ -207,27 +211,11 @@ public final class ReactionControls {
         }
     }
 
-    private static Method findMethod(Class<?> cls, String name, Class<?>... params) throws NoSuchMethodException {
-        for (Class<?> c = cls; c != null; c = c.getSuperclass()) {
-            try {
-                Method m = c.getDeclaredMethod(name, params);
-                m.setAccessible(true);
-                return m;
-            } catch (NoSuchMethodException ignored) { }
-        }
-        throw new NoSuchMethodException(cls.getName() + "." + name);
-    }
-
     private static Method resolveSetMeasuredDimension() {
         Method cached = setMeasuredDimensionMethod;
         if (cached != null) return cached;
-        try {
-            Method m = View.class.getDeclaredMethod("setMeasuredDimension", int.class, int.class);
-            m.setAccessible(true);
-            setMeasuredDimensionMethod = m;
-            return m;
-        } catch (Throwable ignored) {
-            return null;
-        }
+        Method m = ZaloReflectCache.findMethod(View.class, "setMeasuredDimension", int.class, int.class);
+        if (m != null) setMeasuredDimensionMethod = m;
+        return m;
     }
 }

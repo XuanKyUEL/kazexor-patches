@@ -452,6 +452,7 @@ public final class InboxTabDock extends LiquidGlassView {
         addButton.setContentDescription(vietnamese ? "Th\u00eam tab t\u00f9y ch\u1ec9nh" : "Add custom tab");
         addButton.setTextColor(dark ? 0xFF9098A1 : 0xFF707882);
 
+        boolean keyChanged = nextKey != null && selectedKey != null && !nextKey.equals(selectedKey);
         selectTabView(nextSelected, nextKey, nextAccent);
 
         if (scrollTarget != null) {
@@ -461,6 +462,29 @@ public final class InboxTabDock extends LiquidGlassView {
                 int scrollTo = Math.max(0, targetRight - scroller.getWidth());
                 scroller.smoothScrollTo(scrollTo, 0);
             });
+        } else if (keyChanged) {
+            if (nextSelected != null && isInsideScroller(nextSelected)) {
+                final View target = nextSelected;
+                final int edgePad = dp(ctx, 18);
+                scroller.post(() -> {
+                    int viewportW = scroller.getWidth();
+                    if (viewportW <= 0) return;
+                    int sx = scroller.getScrollX();
+                    int leftBound = target.getLeft() - edgePad;
+                    int rightBound = target.getRight() + edgePad;
+                    if (leftBound < sx) {
+                        scroller.smoothScrollTo(Math.max(0, leftBound), 0);
+                    } else if (rightBound > sx + viewportW) {
+                        scroller.smoothScrollTo(Math.max(0, rightBound - viewportW), 0);
+                    }
+                });
+            } else if (allActive) {
+                scroller.post(() -> {
+                    if (scroller.getScrollX() > 0) {
+                        scroller.smoothScrollTo(0, 0);
+                    }
+                });
+            }
         }
     }
 

@@ -25,7 +25,7 @@ private object StrangerBoxNotificationGateFingerprint : Fingerprint(
 
 @Suppress("unused")
 val enableStrangerNotificationsPatch = patch(
-    name = "Enable stranger notifications",
+    name = "Allow non-friend message alerts",
     description = "Adds an opt-in switch in Zaxor Settings to allow out-of-app notifications for Stranger Box messages.",
     default = true,
 ) {

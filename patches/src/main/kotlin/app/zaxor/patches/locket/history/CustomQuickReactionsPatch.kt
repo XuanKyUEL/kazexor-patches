@@ -24,8 +24,8 @@ import app.zaxor.patches.locket.shared.PatchOptionId
 import app.zaxor.patches.locket.shared.applyPatchDefaultInMainApplication
 import app.zaxor.patches.locket.shared.hermes.HermesMutation
 import app.zaxor.patches.locket.shared.hermes.Wave2FeaturesRewriter
-import app.zaxor.patches.locket.shared.markFeatureAppliedInMainApplication
 import app.zaxor.patches.locket.shared.queueBundleMutations
+import app.zaxor.patches.locket.shared.LocketPolicyKernel
 
 private const val DEFAULT_EMOJIS = "❤️ 🔥 😂 😭 💀"
 
@@ -37,7 +37,7 @@ private const val DEFAULT_EMOJIS = "❤️ 🔥 😂 😭 💀"
  */
 @Suppress("unused")
 val customQuickReactionsPatch = patch(
-    name = "Custom quick reactions",
+    name = "Configurable quick-react emoji bar",
     description = "Replaces the Moment quick-reaction bar with your own custom emojis. [Toggle in Settings: Restart (defaults OFF)]",
     default = true,
 ) {
@@ -70,7 +70,7 @@ val customQuickReactionsPatch = patch(
     )
 
     execute {
-        markFeatureAppliedInMainApplication(PatchFeatureId.CUSTOM_QUICK_REACTIONS)
+        LocketPolicyKernel.bindFeaturePolicy(PatchFeatureId.CUSTOM_QUICK_REACTIONS)
 
         val rawEmojis = emojis ?: DEFAULT_EMOJIS
         val parsed = try {
@@ -83,7 +83,7 @@ val customQuickReactionsPatch = patch(
         applyPatchDefaultInMainApplication(PatchOptionId.QUICK_REACTIONS_PIN_ORDER, pin.toString())
 
         queueBundleMutations(
-            "Custom quick reactions",
+            "Configurable quick-react emoji bar",
             HermesMutation.CustomQuickReactions(
                 configKey = "quick_reaction_params",
                 emojiCodePoints = parsed,

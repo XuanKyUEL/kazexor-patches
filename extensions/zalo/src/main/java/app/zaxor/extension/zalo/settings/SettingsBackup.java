@@ -166,6 +166,7 @@ public final class SettingsBackup extends Fragment {
             ZaxorPrefs.INBOX_FILTER_CHIPS,
             ZaxorPrefs.INBOX_FILTER_SHOW_COUNTS,
             ZaxorPrefs.INBOX_FILTER_GLASS,
+            ZaxorPrefs.INBOX_FILTER_SWIPE_TABS,
             ZaxorPrefs.CHAT_TAGS_ENABLED,
             ZaxorPrefs.CHAT_TAGS_SHOW_ROW_BADGE,
             ZaxorPrefs.HIDE_ME_QR_WALLET,

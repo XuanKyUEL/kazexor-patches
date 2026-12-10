@@ -53,7 +53,7 @@ internal fun installSharedConversationMenuHook(patchId: String) {
     val menuClick = ZaloConversationMenuAnchor.MenuClickFingerprint.method
     val clickCode = checkNotNull(menuClick.implementation).instructions.toList()
     if (clickCode.none { (it as? ReferenceInstruction)?.reference?.toString() == MENU_CLICK_REF }) {
-        check(menuClick.implementation!!.registerCount in 2..16) {
+        check(menuClick.implementation!!.registerCount in 2..255) {
             "ConversationContextMenuView.${menuClick.name} register count out of range: " +
                 "${menuClick.implementation!!.registerCount}"
         }
@@ -61,7 +61,7 @@ internal fun installSharedConversationMenuHook(patchId: String) {
         menuClick.addInstructionsWithLabels(
             0,
             """
-                invoke-static {p0}, $MENU_CLICK_REF
+                invoke-static/range {p0 .. p0}, $MENU_CLICK_REF
                 move-result v0
                 if-eqz v0, :zaxor_native_conv_menu
                 return-void

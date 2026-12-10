@@ -12,7 +12,7 @@ import kotlin.test.assertTrue
 class BackgroundBlurPatchTest {
     @Test
     fun `patch metadata, default enabled state, and dependencies are configured properly`() {
-        assertEquals("Frosted background blur", backgroundBlurPatch.name)
+        assertEquals("Translucent frosted backdrop blur", backgroundBlurPatch.name)
         assertTrue(backgroundBlurPatch.default)
         assertEquals(1, backgroundBlurPatch.compatibility?.size)
         assertEquals("com.locket.Locket", backgroundBlurPatch.compatibility?.single()?.packageName)

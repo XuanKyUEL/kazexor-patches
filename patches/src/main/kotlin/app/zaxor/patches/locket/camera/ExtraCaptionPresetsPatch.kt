@@ -22,7 +22,7 @@ import app.zaxor.patches.locket.shared.hermes.HermesMutation
 
 @Suppress("unused")
 val extraCaptionPresetsPatch = patch(
-    name = "Extra caption presets",
+    name = "Expanded curated caption packs",
     description = "Adds 8 decorative emoji & gradient caption cards (Fit check, Coffee run, On my way, Weekend, Good vibes, Photo dump, Sunset, Late night) to the caption picker. [Patch-time only]",
     default = true,
 ) {
@@ -34,7 +34,7 @@ val extraCaptionPresetsPatch = patch(
     execute {
         bindHermesPolicy(
             featureId = PatchFeatureId.EXTRA_CAPTION_PRESETS,
-            label = "Extra caption presets",
+            label = "Expanded curated caption packs",
             HermesMutation.InjectExtraCaptionPresets,
         )
     }

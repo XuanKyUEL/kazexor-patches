@@ -27,8 +27,8 @@ import app.zaxor.patches.locket.shared.PatchFeatureId
 import app.zaxor.patches.locket.shared.PatchOptionId
 import app.zaxor.patches.locket.shared.applyPatchDefaultInMainApplication
 import app.zaxor.patches.locket.shared.localRegisterCount
-import app.zaxor.patches.locket.shared.markFeatureAppliedInMainApplication
 import app.zaxor.patches.locket.shared.smaliRegisterName
+import app.zaxor.patches.locket.shared.LocketPolicyKernel
 import com.android.tools.smali.dexlib2.AccessFlags
 
 private const val NOTIFICATION_WORKER_CLASS = "Lcom/locket/Locket/NotificationWorker;"
@@ -58,7 +58,7 @@ private val ALLOWED_PRIVACY_TEXTS = setOf("generic", "minimal", "dots")
  */
 @Suppress("unused")
 val notificationPrivacyShieldPatch = patch(
-    name = "Notification privacy shield",
+    name = "Lockscreen push notification redactor",
     description = "Masks sender names, DM text, captions, and preview thumbnails on incoming push notifications (Lockscreen-only or Always Stealth mode) while keeping notification taps working. [Toggle in Settings: Live, default OFF]",
     default = true,
 ) {
@@ -93,7 +93,7 @@ val notificationPrivacyShieldPatch = patch(
     ) { value -> value in ALLOWED_PRIVACY_TEXTS }
 
     execute {
-        markFeatureAppliedInMainApplication(PatchFeatureId.NOTIFICATION_PRIVACY_SHIELD)
+        LocketPolicyKernel.bindFeaturePolicy(PatchFeatureId.NOTIFICATION_PRIVACY_SHIELD)
 
         val resolvedMode = (privacyMode ?: "lockscreen").takeIf { it in ALLOWED_PRIVACY_MODES } ?: "lockscreen"
         val resolvedText = (placeholderText ?: "generic").takeIf { it in ALLOWED_PRIVACY_TEXTS } ?: "generic"

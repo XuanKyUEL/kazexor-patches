@@ -86,7 +86,7 @@ val photosFloatingSettingsPillPatch = patch(
 // ---------------------------------------------------------------------------
 @Suppress("unused")
 val photosFixSelectedAccountPatch = patch(
-    name = "Fix selected account persistence",
+    name = "Preserve active MicroG account across restarts",
     description = "Prevents Google Photos from clearing the selected Google account after cold start when running under MicroG-RE (live toggleable in Photos X0R).",
     default = true,
 ) {
@@ -207,7 +207,17 @@ val photosGmsCoreSupportPatch = patch(
                     else -> listOf("android:permission", "android:readPermission", "android:writePermission")
                 }
                 for (attr in attrs) {
-                    val routed = MicroGRouteTable.PERMISSION_MAP[el.getAttribute(attr)] ?: continue
+                    val cur = el.getAttribute(attr)
+                    // MicroG-RE broadcasts com.google.android.gms.phenotype.UPDATE without holding stock
+                    // GMS's signature-level PHENOTYPE_UPDATE_BROADCAST permission; drop that guard on
+                    // receivers so Heterodyne flag/MDD refreshes actually reach Photos.
+                    if (el.tagName == "receiver" && attr == "android:permission" &&
+                        cur == "com.google.android.gms.permission.PHENOTYPE_UPDATE_BROADCAST"
+                    ) {
+                        el.removeAttribute(attr)
+                        continue
+                    }
+                    val routed = MicroGRouteTable.PERMISSION_MAP[cur] ?: continue
                     el.setAttribute(attr, routed)
                 }
             }
@@ -258,7 +268,7 @@ val photosGmsCoreSupportPatch = patch(
     }
 
     finalize {
-        val rewritten = PhotosPatchKernel.rewriteDexStringLiterals(MicroGRouteTable::mapDexString)
+        val rewritten = PhotosPatchKernel.rewriteDexStringLiterals(mapper = MicroGRouteTable::mapDexString)
         if (rewritten < 30) {
             throw PatchException("Photos: MicroG-RE DEX router rewrote only $rewritten literals (expected >= 30).")
         }
@@ -369,7 +379,31 @@ val photosChangePackageNamePatch = patch(
         val runState = currentPhotosState()
         val renamedMap = runState.cloneRenamedMap
         val targetPkg = runState.cloneTargetPkg
-        PhotosPatchKernel.rewriteDexStringLiterals { value ->
+        PhotosPatchKernel.rewriteDexStringLiterals(
+            // Preserve the upstream Phenotype & MDD Heterodyne config package name ("com.google.android.apps.photos")
+            // inside PhenotypeFlagCommitter and Persephone MDD ClientFileGroup populators so on-demand editor
+            // models (e.g. Portrait blur) still resolve their Heterodyne configs under side-by-side Clone installs.
+            skipMethod = { m ->
+                val insns = m.implementation?.instructions
+                if (insns == null) {
+                    false
+                } else {
+                    var hasPhenotypePrefs = false
+                    var hasPhotosLiteral = false
+                    var callsGetPackageName = false
+                    for (insn in insns) {
+                        val s = insn.photosStringRef()
+                        if (s == "$PACKAGE_NAME.phenotype") hasPhenotypePrefs = true
+                        if (s == PACKAGE_NAME) hasPhotosLiteral = true
+                        val ref = insn.photosMethodRef()
+                        if (ref != null && ref.definingClass == "Landroid/content/Context;" && ref.name == "getPackageName") {
+                            callsGetPackageName = true
+                        }
+                    }
+                    hasPhenotypePrefs || (m.parameterTypes.isEmpty() && hasPhotosLiteral && callsGetPackageName)
+                }
+            },
+        ) { value ->
             renamedMap[value]?.let { return@rewriteDexStringLiterals it }
             if (value.startsWith("content://")) {
                 val rest = value.removePrefix("content://")

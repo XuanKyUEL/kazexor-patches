@@ -23,8 +23,8 @@ import app.zaxor.patches.locket.shared.PatchFeatureId
 import app.zaxor.patches.locket.shared.hermes.HbcOpcodes
 import app.zaxor.patches.locket.shared.hermes.HermesMutation
 import app.zaxor.patches.locket.shared.localRegisterCount
-import app.zaxor.patches.locket.shared.markFeatureAppliedInMainApplication
 import app.zaxor.patches.locket.shared.queueBundleMutations
+import app.zaxor.patches.locket.shared.LocketPolicyKernel
 
 private const val OVERLAY_FALLBACK_CLASS = "Lapp/zaxor/extension/locket/LocketOverlayFallback;"
 private const val RNFB_FUNCTIONS_MODULE_CLASS = "Lio/invertase/firebase/functions/ReactNativeFirebaseFunctionsModule;"
@@ -69,7 +69,7 @@ private val httpsCallableFromUrlFingerprint = Fingerprint(
  */
 @Suppress("unused")
 val fixWeatherLocationOverlaysPatch = patch(
-    name = "Fix Weather & Location overlays",
+    name = "Reliable Weather & Location caption data",
     description = "Restores live Weather (MET Norway / wttr.in / Open-Meteo failover) and Location search (OpenStreetMap Photon / Nominatim) overlays broken by App Check on re-signed APKs. [Toggle in Settings: Live]",
     default = true,
 ) {
@@ -79,7 +79,7 @@ val fixWeatherLocationOverlaysPatch = patch(
     dependsOn(spoofFirebaseCertPatch, locketSettingsMenuPatch)
 
     execute {
-        markFeatureAppliedInMainApplication(PatchFeatureId.FIX_WEATHER_LOCATION_OVERLAYS)
+        LocketPolicyKernel.bindFeaturePolicy(PatchFeatureId.FIX_WEATHER_LOCATION_OVERLAYS)
 
         val interceptSmali = """
             move-object/from16 v0, p5
@@ -103,7 +103,7 @@ val fixWeatherLocationOverlaysPatch = patch(
         callableFromUrlMethod.addInstructionsWithLabels(0, interceptSmali)
 
         queueBundleMutations(
-            "Fix Weather & Location overlays",
+            "Reliable Weather & Location caption data",
             HermesMutation.GuardWithRNFBConfig(
                 functionName = "androidLocationCaptionRecaptchaEnabled",
                 configKey = "android_location_caption_recaptcha_enabled",

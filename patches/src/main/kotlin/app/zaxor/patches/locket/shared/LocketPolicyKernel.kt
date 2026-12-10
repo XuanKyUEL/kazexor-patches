@@ -34,6 +34,26 @@ import com.android.tools.smali.dexlib2.iface.reference.StringReference
 internal object LocketPolicyKernel {
 
     /**
+     * Registers a DEX/runtime-backed [featureId] in `MainApplication` via KazeXor's unified policy kernel.
+     */
+    fun bindFeaturePolicy(featureId: String) {
+        markFeatureAppliedInMainApplication(featureId)
+    }
+
+    /**
+     * Registers [featureId] and persists one or more `(optionId to optionValue)` defaults in `MainApplication`.
+     */
+    fun bindFeatureOptionsPolicy(
+        featureId: String,
+        vararg defaults: Pair<String, String>,
+    ) {
+        markFeatureAppliedInMainApplication(featureId)
+        for ((optionId, optionValue) in defaults) {
+            applyPatchDefaultInMainApplication(optionId, optionValue)
+        }
+    }
+
+    /**
      * Registers [featureId] in `MainApplication` and queues one or more single-pass HBC v96 mutations.
      */
     fun bindHermesPolicy(
@@ -59,6 +79,24 @@ internal object LocketPolicyKernel {
     ) {
         markFeatureAppliedInMainApplication(featureId)
         applyPatchDefaultInMainApplication(optionId, optionValue)
+        if (mutations.isNotEmpty()) {
+            queueBundleMutations(label, *mutations)
+        }
+    }
+
+    /**
+     * Registers [featureId], persists multiple `(optionId to optionValue)` defaults, and queues single-pass HBC v96 mutations.
+     */
+    fun bindHermesMultiOptionPolicy(
+        featureId: String,
+        defaults: List<Pair<String, String>>,
+        label: String,
+        vararg mutations: HermesMutation,
+    ) {
+        markFeatureAppliedInMainApplication(featureId)
+        for ((optionId, optionValue) in defaults) {
+            applyPatchDefaultInMainApplication(optionId, optionValue)
+        }
         if (mutations.isNotEmpty()) {
             queueBundleMutations(label, *mutations)
         }

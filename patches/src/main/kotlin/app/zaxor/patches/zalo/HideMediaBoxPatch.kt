@@ -20,7 +20,7 @@ import com.android.tools.smali.dexlib2.iface.instruction.ReferenceInstruction
 
 @Suppress("unused")
 val hideMediaBoxPatch = patch(
-    name = "Hide Media Box in Messages",
+    name = "Hide Media inbox folder",
     description = "Hide the Media Box row in Messages when enabled in Zaxor Settings.",
     default = true,
 ) {

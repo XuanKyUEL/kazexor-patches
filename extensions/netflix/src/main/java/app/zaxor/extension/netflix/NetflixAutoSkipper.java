@@ -11,6 +11,7 @@
 
 package app.zaxor.extension.netflix;
 
+import app.zaxor.aurora.AuroraReflectCache;
 import android.os.Handler;
 import android.os.Looper;
 
@@ -251,10 +252,7 @@ public final class NetflixAutoSkipper {
         }
         Field field = null;
         if (stateFieldName != null && !stateFieldName.isEmpty()) {
-            field = findFieldRecursive(lambdaClass, stateFieldName);
-            if (field != null) {
-                field.setAccessible(true);
-            }
+            field = AuroraReflectCache.findField(lambdaClass, stateFieldName);
         }
         Method invoker = locateZeroArgInvoker(lambdaClass);
         if (invoker != null) {
@@ -263,18 +261,6 @@ public final class NetflixAutoSkipper {
         CachedLambdaHandle built = new CachedLambdaHandle(field, invoker);
         HANDLE_CACHE.put(lambdaClass, built);
         return built;
-    }
-
-    private static Field findFieldRecursive(Class<?> type, String name) {
-        Class<?> cur = type;
-        while (cur != null && cur != Object.class) {
-            try {
-                return cur.getDeclaredField(name);
-            } catch (NoSuchFieldException ignored) {
-                cur = cur.getSuperclass();
-            }
-        }
-        return null;
     }
 
     private static Method locateZeroArgInvoker(Class<?> type) {

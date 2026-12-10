@@ -87,7 +87,7 @@ val photosOnlyRealCameraDcimPatch = patch(
 // ---------------------------------------------------------------------------
 @Suppress("unused")
 val photosEnableDcimBackupControlPatch = patch(
-    name = "Enable DCIM folders backup control",
+    name = "Granular DCIM subfolder backup toggles",
     description = "Unlocks individual cloud backup toggles for Camera and every other DCIM subfolder (opt-in; live toggleable in Photos X0R).",
     default = false,
 ) {
@@ -107,7 +107,7 @@ val photosEnableDcimBackupControlPatch = patch(
 // ---------------------------------------------------------------------------
 @Suppress("unused")
 val photosFixDcimClassificationPatch = patch(
-    name = "Fix DCIM folder classification",
+    name = "Accurate DCIM folder media classification",
     description = "Filters forced LocalMedia inCameraFolder flags for full manual DCIM folder backup control (opt-in; live toggleable in Photos X0R).",
     default = false,
 ) {

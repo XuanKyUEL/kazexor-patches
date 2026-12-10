@@ -19,8 +19,7 @@ import app.zaxor.patches.locket.shared.Constants.COMPATIBILITY_LOCKET
 import app.zaxor.patches.locket.shared.PatchFeatureId
 import app.zaxor.patches.locket.shared.hermes.HbcOpcodes
 import app.zaxor.patches.locket.shared.hermes.HermesMutation
-import app.zaxor.patches.locket.shared.markFeatureAppliedInMainApplication
-import app.zaxor.patches.locket.shared.queueBundleMutations
+import app.zaxor.patches.locket.shared.LocketPolicyKernel
 
 /**
  * Attachment: `androidUploadUseWebpThumbnail` (`func#16905`, referenced by Moment image upload,
@@ -31,7 +30,7 @@ import app.zaxor.patches.locket.shared.queueBundleMutations
  */
 @Suppress("unused")
 val forceJpegUploadsPatch = patch(
-    name = "Force crisp JPEG uploads",
+    name = "High-clarity JPEG upload encoder",
     description = "Disables Android's WebP thumbnail down-conversion so Locket uploads crisp universal JPEG images matching iOS quality. [Toggle in Settings: Restart]",
     default = true,
 ) {
@@ -41,10 +40,9 @@ val forceJpegUploadsPatch = patch(
     dependsOn(spoofFirebaseCertPatch, locketSettingsMenuPatch)
 
     execute {
-        markFeatureAppliedInMainApplication(PatchFeatureId.FORCE_JPEG_UPLOADS)
-
-        queueBundleMutations(
-            "Force crisp JPEG uploads",
+        LocketPolicyKernel.bindHermesPolicy(
+            featureId = PatchFeatureId.FORCE_JPEG_UPLOADS,
+            label = "High-clarity JPEG upload encoder",
             HermesMutation.GuardWithRNFBConfig(
                 functionName = "androidUploadUseWebpThumbnail",
                 configKey = "android_upload_use_webp_thumbnail",

@@ -19,8 +19,7 @@ import app.zaxor.patches.locket.shared.Constants.COMPATIBILITY_LOCKET
 import app.zaxor.patches.locket.shared.PatchFeatureId
 import app.zaxor.patches.locket.shared.hermes.HbcOpcodes
 import app.zaxor.patches.locket.shared.hermes.HermesMutation
-import app.zaxor.patches.locket.shared.markFeatureAppliedInMainApplication
-import app.zaxor.patches.locket.shared.queueBundleMutations
+import app.zaxor.patches.locket.shared.LocketPolicyKernel
 
 /**
  * Hides "Add Friends" suggestion cards injected into the History feed and marks QR discovery and
@@ -28,7 +27,7 @@ import app.zaxor.patches.locket.shared.queueBundleMutations
  */
 @Suppress("unused")
 val hideHistoryFriendCardPatch = patch(
-    name = "Hide History friend suggestions",
+    name = "Hide friend recommendation cards",
     description = "Removes injected friend-suggestion cards from the History feed and dismisses nagging QR & username discovery tooltips. [Toggle in Settings: Restart]",
     default = true,
 ) {
@@ -38,10 +37,9 @@ val hideHistoryFriendCardPatch = patch(
     dependsOn(spoofFirebaseCertPatch, locketSettingsMenuPatch)
 
     execute {
-        markFeatureAppliedInMainApplication(PatchFeatureId.HIDE_HISTORY_FRIEND_CARD)
-
-        queueBundleMutations(
-            "Hide History friend suggestions",
+        LocketPolicyKernel.bindHermesPolicy(
+            featureId = PatchFeatureId.HIDE_HISTORY_FRIEND_CARD,
+            label = "Hide friend recommendation cards",
             HermesMutation.GuardWithRNFBConfig(
                 functionName = "androidHistoryFriendCardEnabled",
                 configKey = "android_history_friend_card_enabled",

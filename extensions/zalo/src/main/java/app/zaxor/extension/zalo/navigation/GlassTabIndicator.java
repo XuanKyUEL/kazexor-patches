@@ -50,6 +50,11 @@ public final class GlassTabIndicator implements ViewTreeObserver.OnPreDrawListen
     static final float DRAG_TAU_MS = 28f;
     static final float LIFT_TAU_MS = 60f;
     static final float GROW_DP = 5f;
+    static final float COMPACT_PAD_X_DP = 6f;
+    static final float COMPACT_PAD_Y_DP = 7f;
+    static final float MAX_COMPACT_DROP_WIDTH_DP = 56f;
+    static final float MAX_PAD_Y_RATIO = 0.14f;
+    static final float SELECTED_ICON_SCALE = 1.15f;
     static final int UNREAD_COLOR = 0xFFFF454F;
     static final int UNREAD_DIAMETER_DP = 18;
     static final int UNREAD_TEXT_DP = 10;
@@ -113,10 +118,10 @@ public final class GlassTabIndicator implements ViewTreeObserver.OnPreDrawListen
         this.pager = pager;
         Context ctx = pill.getContext();
         touchSlop = ViewConfiguration.get(ctx).getScaledTouchSlop();
-        padX = LiquidGlassNav.dpf(pill, 6f);
-        padY = LiquidGlassNav.dpf(pill, 5f);
+        padX = LiquidGlassNav.dpf(pill, COMPACT_PAD_X_DP);
+        padY = LiquidGlassNav.dpf(pill, COMPACT_PAD_Y_DP);
         liftGrow = LiquidGlassNav.dpf(pill, GROW_DP);
-        bevel = LiquidGlassNav.dpf(pill, 10f);
+        bevel = LiquidGlassNav.dpf(pill, 8f);
         refract = LiquidGlassNav.dpf(pill, 3f);
         liftRefract = LiquidGlassNav.dpf(pill, 12f);
         restBlur = LiquidGlassNav.dpf(pill, 4f);
@@ -238,6 +243,74 @@ public final class GlassTabIndicator implements ViewTreeObserver.OnPreDrawListen
         return Math.min(padY * 0.6f, stretchAmount * 0.06f);
     }
 
+    /** Computes the compact active-pill width for an icon-only dock slot, capped to avoid oversized droplets. */
+    public static float computeCompactDropWidth(float slotWidth, float padX, float maxDropWidthPx) {
+        if (slotWidth <= 0f || maxDropWidthPx <= 0f) return 0f;
+        return Math.max(0f, Math.min(slotWidth - padX * 2f, maxDropWidthPx));
+    }
+
+    /**
+     * Computes {@code [left, width]} for the compact icon-only dock active droplet, centered
+     * directly on the equal-width slot center {@code (slotPosition + 0.5) * slotWidth}.
+     */
+    public static float[] computeCompactDropBounds(
+            float rowOffset,
+            float rowWidth,
+            int tabCount,
+            float slotPosition,
+            float padX,
+            float maxDropWidthPx
+    ) {
+        if (tabCount <= 0 || rowWidth <= 0f) return new float[] { rowOffset, 0f };
+        float slotWidth = rowWidth / (float) tabCount;
+        float clampedPos = Math.max(0f, Math.min(tabCount - 1, slotPosition));
+        float dropWidth = computeCompactDropWidth(slotWidth, padX, maxDropWidthPx);
+        float center = rowOffset + (clampedPos + 0.5f) * slotWidth;
+        return new float[] { center - dropWidth / 2f, dropWidth };
+    }
+
+    /**
+     * Derives the interpolated logical tab index in {@code [0, count - 1]} from Zalo's weighted
+     * tab widths so the droplet glides smoothly between equal-width icon centers during transitions.
+     */
+    public static float resolveWeightedSlotPosition(int[] childWidths, int fallbackSelected) {
+        if (childWidths == null || childWidths.length == 0) return 0f;
+        int count = childWidths.length;
+        int narrow = Integer.MAX_VALUE;
+        for (int w : childWidths) {
+            if (w < narrow) narrow = w;
+        }
+        float weight = 0f;
+        float weightedIndex = 0f;
+        // Ignore <=2px LinearLayout integer-rounding jitter across unselected equal-weight tabs.
+        int roundingSlop = 2;
+        for (int i = 0; i < count; i++) {
+            int extra = childWidths[i] - narrow;
+            if (extra <= roundingSlop) continue;
+            float effective = extra - roundingSlop;
+            weight += effective;
+            weightedIndex += effective * i;
+        }
+        if (weight <= 0f) {
+            return Math.max(0, Math.min(count - 1, fallbackSelected));
+        }
+        return Math.max(0f, Math.min(count - 1, weightedIndex / weight));
+    }
+
+    /** Caps vertical inset proportionally so both 52dp live docks and 46dp previews stay concentric. */
+    public static float resolveEffectivePadY(float configuredPadY, int hostHeight) {
+        if (hostHeight <= 0) return Math.max(0f, configuredPadY);
+        return Math.max(0f, Math.min(configuredPadY, hostHeight * MAX_PAD_Y_RATIO));
+    }
+
+    /** Maps a local touch X coordinate onto an equal-width tab slot index in {@code [0, tabCount - 1]}. */
+    public static int resolveEqualSlotTabIndex(float localX, float rowWidth, int tabCount) {
+        if (tabCount <= 0) return -1;
+        if (rowWidth <= 0f) return 0;
+        int idx = (int) Math.floor((localX * tabCount) / rowWidth);
+        return Math.max(0, Math.min(tabCount - 1, idx));
+    }
+
     /** Smooth breathing pulse in [0, 1] over a 2.25s cosine cycle; static 0.55 when animators are disabled. */
     public static float unreadPulse() {
         boolean animEnabled = true;
@@ -275,11 +348,35 @@ public final class GlassTabIndicator implements ViewTreeObserver.OnPreDrawListen
 
         if (!dropEnabled) return;
 
+        boolean compact = isIconOnlyDock(row);
         float slotWidth = row.getWidth() / (float) count;
         float rowOffset = row.getLeft() + tabBar.getLeft();
         float targetLeft;
         float targetWidth;
-        if (dragging) {
+        if (compact) {
+            float maxDropW = LiquidGlassNav.dpf(pill, MAX_COMPACT_DROP_WIDTH_DP);
+            if (dragging) {
+                targetWidth = computeCompactDropWidth(slotWidth, padX, maxDropW);
+                float min = rowOffset + padX;
+                float max = Math.max(min, rowOffset + row.getWidth() - padX - targetWidth);
+                targetLeft = Math.max(min, Math.min(max, fingerX - targetWidth / 2f));
+            } else if (releaseTab >= 0 && holdRelease(row, slotWidth)) {
+                float[] bounds = computeCompactDropBounds(
+                    rowOffset, row.getWidth(), count, releaseTab, padX, maxDropW);
+                targetLeft = bounds[0];
+                targetWidth = bounds[1];
+            } else {
+                int[] childWidths = new int[count];
+                for (int index = 0; index < count; index++) {
+                    childWidths[index] = row.getChildAt(index).getWidth();
+                }
+                float slotPos = resolveWeightedSlotPosition(childWidths, currentPagerItem());
+                float[] bounds = computeCompactDropBounds(
+                    rowOffset, row.getWidth(), count, slotPos, padX, maxDropW);
+                targetLeft = bounds[0];
+                targetWidth = bounds[1];
+            }
+        } else if (dragging) {
             int index = tabAt(row, fingerX);
             targetWidth = Math.max(slotWidth, row.getChildAt(Math.max(0, index)).getWidth());
             float min = rowOffset;
@@ -331,7 +428,10 @@ public final class GlassTabIndicator implements ViewTreeObserver.OnPreDrawListen
         float travel = Math.abs((targetLeft + targetWidth / 2f) - (left + width / 2f));
         float rowLeft = rowOffset;
         float rowRight = rowLeft + row.getWidth();
-        float edgeRoom = Math.max(0f, Math.min(left - rowLeft, rowRight - left - width));
+        float minEdgeInset = compact ? padX * 0.5f : 0f;
+        float edgeRoom = Math.max(0f, Math.min(
+            left - (rowLeft + minEdgeInset),
+            (rowRight - minEdgeInset) - left - width));
         boolean outside = dragging && (fingerX < rowLeft || fingerX > rowRight);
         float stretchAmount = outside ? 0f : Math.min(stretch(width, travel), LiquidGlassNav.dpf(pill, 4f));
         float grow = outside ? 0f : Math.min(growth(lift, liftGrow), LiquidGlassNav.dpf(pill, 1.25f));
@@ -342,11 +442,13 @@ public final class GlassTabIndicator implements ViewTreeObserver.OnPreDrawListen
             grow *= scale;
         }
 
-        float l = left + padX - stretchAmount / 2f - grow;
-        float r = left + width - padX + stretchAmount / 2f + grow;
-        float squeezeAmount = squeeze(padY, stretchAmount);
-        float t = padY + squeezeAmount - grow * 0.8f;
-        float b = host.getHeight() - padY - squeezeAmount + grow * 0.8f;
+        float insetX = compact ? 0f : padX;
+        float effectivePadY = resolveEffectivePadY(padY, host.getHeight());
+        float l = left + insetX - stretchAmount / 2f - grow;
+        float r = left + width - insetX + stretchAmount / 2f + grow;
+        float squeezeAmount = squeeze(effectivePadY, stretchAmount);
+        float t = effectivePadY + squeezeAmount - grow * 0.8f;
+        float b = host.getHeight() - effectivePadY - squeezeAmount + grow * 0.8f;
 
         float clampedW = Math.max(0f, Math.min(host.getWidth(), r - l));
         float clampedL = Math.max(0f, Math.min(host.getWidth() - clampedW, (l + r - clampedW) / 2f));
@@ -371,12 +473,12 @@ public final class GlassTabIndicator implements ViewTreeObserver.OnPreDrawListen
             View icon = row.getChildAt(i).findViewById(activeId);
             if (icon == null) continue;
             float cur = icon.getScaleX();
-            if (Math.abs(cur - 1.25f) > 0.005f) {
-                float next = cur < 1.01f ? 1.12f : (cur + (1.25f - cur) * 0.36f);
-                if (Math.abs(next - 1.25f) < 0.008f) next = 1.25f;
+            if (Math.abs(cur - SELECTED_ICON_SCALE) > 0.005f) {
+                float next = cur < 1.01f ? 1.08f : (cur + (SELECTED_ICON_SCALE - cur) * 0.36f);
+                if (Math.abs(next - SELECTED_ICON_SCALE) < 0.008f) next = SELECTED_ICON_SCALE;
                 icon.setScaleX(next);
                 icon.setScaleY(next);
-                if (next < 1.25f) pill.postInvalidateOnAnimation();
+                if (next < SELECTED_ICON_SCALE) pill.postInvalidateOnAnimation();
             }
         }
     }
@@ -681,12 +783,24 @@ public final class GlassTabIndicator implements ViewTreeObserver.OnPreDrawListen
 
     private int resourceId(String name) {
         Context ctx = pill.getContext();
-        return ctx.getResources().getIdentifier(name, "id", ctx.getPackageName());
+        int id = ctx.getResources().getIdentifier(name, "id", ctx.getPackageName());
+        if (id == 0 && !"com.zing.zalo".equals(ctx.getPackageName())) {
+            id = ctx.getResources().getIdentifier(name, "id", "com.zing.zalo");
+        }
+        return id;
+    }
+
+    private static boolean isIconOnlyDock(LinearLayout row) {
+        return row != null && row.getChildCount() > 0 && row.getChildAt(0) instanceof ViewGroup;
     }
 
     private int tabAt(LinearLayout row, float x) {
         float local = x - row.getLeft() - tabBar.getLeft();
         int count = row.getChildCount();
+        if (count <= 0) return -1;
+        if (isIconOnlyDock(row)) {
+            return resolveEqualSlotTabIndex(local, row.getWidth(), count);
+        }
         for (int index = 0; index < count; index++) {
             View child = row.getChildAt(index);
             if (local < child.getRight()) return index;

@@ -18,8 +18,7 @@ import app.zaxor.patches.locket.shared.Constants.CATEGORY_FEED_PRIVACY
 import app.zaxor.patches.locket.shared.Constants.COMPATIBILITY_LOCKET
 import app.zaxor.patches.locket.shared.PatchFeatureId
 import app.zaxor.patches.locket.shared.hermes.HermesMutation
-import app.zaxor.patches.locket.shared.markFeatureAppliedInMainApplication
-import app.zaxor.patches.locket.shared.queueBundleMutations
+import app.zaxor.patches.locket.shared.LocketPolicyKernel
 
 /**
  * Attachment:
@@ -37,7 +36,7 @@ import app.zaxor.patches.locket.shared.queueBundleMutations
  */
 @Suppress("unused")
 val localFriendMutePatch = patch(
-    name = "Local friend feed mute",
+    name = "Hide selected friends from feed",
     description = "Hides chosen friends' moments from your History feed and Catch Up deck locally without unadding or notifying them, while keeping recipient pickers intact. [Toggle in Settings: Restart]",
     default = true,
 ) {
@@ -47,10 +46,9 @@ val localFriendMutePatch = patch(
     dependsOn(spoofFirebaseCertPatch, locketSettingsMenuPatch)
 
     execute {
-        markFeatureAppliedInMainApplication(PatchFeatureId.LOCAL_FRIEND_MUTE)
-
-        queueBundleMutations(
-            "Local friend feed mute",
+        LocketPolicyKernel.bindHermesPolicy(
+            featureId = PatchFeatureId.LOCAL_FRIEND_MUTE,
+            label = "Hide selected friends from feed",
             HermesMutation.CommandChannel,
             HermesMutation.FriendDirectorySync,
             HermesMutation.LocalFriendMute(

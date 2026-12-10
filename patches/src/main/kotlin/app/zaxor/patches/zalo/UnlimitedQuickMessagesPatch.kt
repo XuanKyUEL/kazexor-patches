@@ -85,7 +85,7 @@ private data class QuickMessageSite(
 
 @Suppress("unused")
 val unlimitedQuickMessagesPatch = patch(
-    name = "Unlimited quick messages",
+    name = "Uncapped quick-reply templates",
     description = "Remove the client-side limit on the number of quick messages, ignoring the server-provided cap.",
     default = true,
 ) {
@@ -232,13 +232,35 @@ val unlimitedQuickMessagesPatch = patch(
         }
         val textObjType = itemCtor.parameterTypes[3].toString()
         val mediaWrapperType = itemCtor.parameterTypes[4].toString()
-        val textToJsonMethod = classDefBy(textObjType).methods.single {
+        val textObjCls = classDefBy(textObjType)
+        val textToJsonCandidates = textObjCls.methods.filter {
             it.parameterTypes.isEmpty() && it.returnType == "Lorg/json/JSONObject;"
         }
+        val textToJsonMethod = textToJsonCandidates.singleOrNull()
+            ?: textToJsonCandidates.single { m ->
+                val strings = (m.implementation?.instructions ?: emptyList())
+                    .filter { it.opcode == Opcode.CONST_STRING }
+                    .mapNotNull { ((it as ReferenceInstruction).reference as? com.android.tools.smali.dexlib2.iface.reference.StringReference)?.string }
+                    .toSet()
+                "title" in strings && "params" in strings
+            }
         val mediaWrapperCls = classDefBy(mediaWrapperType)
-        val mediaToJsonMethod = mediaWrapperCls.methods.single {
+        val mediaToJsonCandidates = mediaWrapperCls.methods.filter {
             it.parameterTypes.isEmpty() && it.returnType == "Lorg/json/JSONObject;"
         }
+        val mediaToJsonMethod = mediaToJsonCandidates.singleOrNull()
+            ?: mediaToJsonCandidates.single { m ->
+                val insns = m.implementation?.instructions ?: emptyList()
+                val hasPhotoId = insns.any {
+                    it.opcode == Opcode.CONST_STRING &&
+                        ((it as ReferenceInstruction).reference as? com.android.tools.smali.dexlib2.iface.reference.StringReference)?.string == "photoId"
+                }
+                val hasArrayList = insns.any {
+                    it.opcode == Opcode.CHECK_CAST &&
+                        ((it as ReferenceInstruction).reference as? TypeReference)?.type == "Ljava/util/ArrayList;"
+                }
+                hasPhotoId && hasArrayList
+            }
         check(mediaWrapperCls.methods.any { m ->
             m.name == "<init>" && m.returnType == "V" &&
                 m.parameterTypes.map(CharSequence::toString) == listOf("I", "Ljava/lang/String;", "Ljava/util/ArrayList;")
@@ -278,8 +300,7 @@ val unlimitedQuickMessagesPatch = patch(
         var storeGetterName: String? = null
         val photoWrapperCandidates = mutableListOf<Pair<String, String>>()
 
-        val mediaCheckedTypes = mediaWrapperCls.methods
-            .flatMap { m -> m.implementation?.instructions ?: emptyList() }
+        val mediaCheckedTypes = (mediaToJsonMethod.implementation?.instructions ?: emptyList())
             .filter { it.opcode == Opcode.CHECK_CAST }
             .mapNotNull { ((it as ReferenceInstruction).reference as? TypeReference)?.type }
             .toSet()
@@ -407,7 +428,7 @@ val unlimitedQuickMessagesPatch = patch(
             invoke-static {}, $LOCAL_QUICK_MESSAGES->exit()V
             new-instance v0, $resolvedResultCallback
             const/4 v1, 0x0
-            invoke-direct {v0, p0, v1}, $resolvedResultCallback-><init>($viewModelType,I)V
+            invoke-direct {v0, p0, v1}, $resolvedResultCallback-><init>(${viewModelType}I)V
             const/4 v1, 0x0
             invoke-virtual {v0, v1}, $resolvedResultCallback->${callbackMethod.name}(Ljava/lang/Object;)V
             return-void
@@ -466,7 +487,7 @@ val unlimitedQuickMessagesPatch = patch(
             invoke-static {}, $LOCAL_QUICK_MESSAGES->exit()V
             new-instance v0, $resolvedResultCallback
             const/4 v1, 0x2
-            invoke-direct {v0, p0, v1}, $resolvedResultCallback-><init>($viewModelType,I)V
+            invoke-direct {v0, p0, v1}, $resolvedResultCallback-><init>(${viewModelType}I)V
             const/4 v1, 0x0
             invoke-virtual {v0, v1}, $resolvedResultCallback->${callbackMethod.name}(Ljava/lang/Object;)V
             return-void

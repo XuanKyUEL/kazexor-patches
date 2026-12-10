@@ -20,7 +20,7 @@ import app.zaxor.patches.locket.shared.Constants.COMPATIBILITY_LOCKET
 import app.zaxor.patches.locket.shared.LOCKET_UPLOAD_DEBUG_CLASS
 import app.zaxor.patches.locket.shared.LocketSharedDexAnchors
 import app.zaxor.patches.locket.shared.PatchFeatureId
-import app.zaxor.patches.locket.shared.markFeatureAppliedInMainApplication
+import app.zaxor.patches.locket.shared.LocketPolicyKernel
 
 /**
  * Hooks `ReactNativeFirebaseStorageModule.putFile(...)` to show a toast and logcat entry reporting
@@ -28,7 +28,7 @@ import app.zaxor.patches.locket.shared.markFeatureAppliedInMainApplication
  */
 @Suppress("unused")
 val uploadSizeDebugPatch = patch(
-    name = "Upload size debug",
+    name = "Media upload size inspector HUD",
     description = "Shows the exact photo/video file size as a toast and log entry right before Firebase Storage upload. [Toggle in Settings: Live, opt-in]",
     default = false,
 ) {
@@ -38,7 +38,7 @@ val uploadSizeDebugPatch = patch(
     dependsOn(spoofFirebaseCertPatch, locketSettingsMenuPatch)
 
     execute {
-        markFeatureAppliedInMainApplication(PatchFeatureId.UPLOAD_SIZE_DEBUG)
+        LocketPolicyKernel.bindFeaturePolicy(PatchFeatureId.UPLOAD_SIZE_DEBUG)
 
         LocketSharedDexAnchors.firebaseStoragePutFileFingerprint.method.addInstruction(
             0,

@@ -17,7 +17,7 @@ private const val BACKUP_MEDIA_LIMIT_KEY = "BACKUP_MEDIA_LIMIT_TIME_DAY"
 
 @Suppress("unused")
 val removeBackupMediaLimitPatch = patch(
-    name = "Remove media backup age limit",
+    name = "Unlimited cloud backup media age",
     description = "Overrides BACKUP_MEDIA_LIMIT_TIME_DAY readers to 0 using high-register-safe instructions so Zalo backs up older media without an age cutoff.",
     default = true,
 ) {

@@ -31,7 +31,7 @@ private val nimbusAdsInitializeFingerprint = Fingerprint(
 
 @Suppress("unused")
 val removeAdsPatch = patch(
-    name = "Remove ads",
+    name = "Ad-free History & feed",
     description = "Disables history feed ads, ad reporting, client-side ad eligibility gates, and Nimbus ad SDK startup. [Toggle in Settings: Restart]",
     default = true,
 ) {
@@ -43,7 +43,7 @@ val removeAdsPatch = patch(
     execute {
         bindHermesWithDexVoidGuard(
             featureId = PatchFeatureId.REMOVE_ADS,
-            label = "Remove ads",
+            label = "Ad-free History & feed",
             fingerprint = nimbusAdsInitializeFingerprint,
             HermesMutation.GuardWithRNFBConfig(
                 functionName = "androidHistoryAdsEnabled",

@@ -31,7 +31,7 @@ private val appUpdateStartUpdateFingerprint = Fingerprint(
 
 @Suppress("unused")
 val bypassForcedUpdatesPatch = patch(
-    name = "Bypass forced updates",
+    name = "Skip mandatory version upgrade gates",
     description = "Prevents forced update dialogs, Google Play in-app update flows, and automatic review prompts. [Toggle in Settings: Live (native Play update flow)]",
     default = true,
 ) {
@@ -43,7 +43,7 @@ val bypassForcedUpdatesPatch = patch(
     execute {
         bindHermesWithDexVoidGuard(
             featureId = PatchFeatureId.BYPASS_UPDATES,
-            label = "Bypass forced updates",
+            label = "Skip mandatory version upgrade gates",
             fingerprint = appUpdateStartUpdateFingerprint,
             HermesMutation.GeneratorEarlyReturn(
                 functionName = "?anon_0_",

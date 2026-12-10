@@ -40,7 +40,7 @@ private val photosDefaultLanguageOption = stringOption(
 
 @Suppress("unused")
 val photosSettingsMenuPatch = patch(
-    name = "Settings menu",
+    name = "Photos X0R settings hub",
     description = "Adds the bilingual (Vietnamese/English) 'Photos X0R' Aurora X0R v2 control hub accessible via the floating X0R pill, launcher shortcut, and zaxor-photos://settings deep link with live ON/OFF switches, search, Quick Profiles, EXIF Privacy Lab, MicroG-RE Guide, Cache Cleaner, Diagnostics, and JSON Backup.",
     default = true,
 ) {

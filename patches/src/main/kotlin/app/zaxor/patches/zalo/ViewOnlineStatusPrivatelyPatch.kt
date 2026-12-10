@@ -78,7 +78,7 @@ private object ChatOnlineListRefresh : Fingerprint(
 
 @Suppress("unused")
 val viewOnlineStatusPrivatelyPatch = patch(
-    name = "View online status privately",
+    name = "Stealth online presence viewer",
     description = "Hide your activity and show confirmed current-online status in the individual chat header when available.",
     default = true,
 ) {

@@ -38,8 +38,8 @@ import app.zaxor.patches.locket.shared.indexAfterSuperCall
 import app.zaxor.patches.locket.shared.localRegisterCount
 import app.zaxor.patches.locket.shared.mainActivityOnNewIntentFingerprint
 import app.zaxor.patches.locket.shared.mainApplicationOnCreateFingerprint
-import app.zaxor.patches.locket.shared.markFeatureAppliedInMainApplication
 import app.zaxor.patches.locket.shared.smaliRegisterName
+import app.zaxor.patches.locket.shared.LocketPolicyKernel
 
 private const val CONTEXT_TYPE = "Landroid/content/Context;"
 private const val ACTIVITY_TYPE = "Landroid/app/Activity;"
@@ -92,7 +92,7 @@ private val cameraSplashOnCreateFingerprint = Fingerprint(
  */
 @Suppress("unused")
 val widgetControlPatch = patch(
-    name = "Widget refresh control",
+    name = "Configurable widget sync scheduler",
     description = "Customize the home-screen widget background refresh interval (0 = Manual only, 1-14 min AlarmManager, 15-720 min WorkManager) with live rescheduling. [Toggle in Settings: Live]",
     default = true,
 ) {
@@ -118,7 +118,7 @@ val widgetControlPatch = patch(
     )
 
     execute {
-        markFeatureAppliedInMainApplication(PatchFeatureId.WIDGET_CONTROL)
+        LocketPolicyKernel.bindFeaturePolicy(PatchFeatureId.WIDGET_CONTROL)
 
         val resolvedMinutes = (refreshIntervalMinutes ?: 15).coerceIn(0, 720)
         val resolvedStealthOpen = stealthOpen ?: false

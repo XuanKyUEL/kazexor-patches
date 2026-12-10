@@ -22,7 +22,7 @@ import app.zaxor.patches.locket.shared.hermes.HermesMutation
 
 @Suppress("unused")
 val ghostModePatch = patch(
-    name = "Ghost mode",
+    name = "Stealth moment viewing mode",
     description = "Prevents Locket from marking viewed History moments as seen and adds a manual mark-as-viewed eye icon on friend moments. [Toggle in Settings: Restart (defaults OFF)]",
     default = true,
 ) {
@@ -34,7 +34,7 @@ val ghostModePatch = patch(
     execute {
         bindHermesPolicy(
             featureId = PatchFeatureId.GHOST_MODE,
-            label = "Ghost mode",
+            label = "Stealth moment viewing mode",
             HermesMutation.GhostMomentManualView(
                 configKey = "android_mark_moment_as_viewed",
             ),

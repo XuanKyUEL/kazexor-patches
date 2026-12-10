@@ -442,10 +442,9 @@ public final class ChatTextColor {
                     if (mf == null) mf = findField(row.getClass(), msgName);
                     if (mf != null && !mf.getType().isPrimitive()) {
                         Field sf = findField(mf.getType(), senderName);
-                        Class<?> uidCls = Class.forName(uidClsName, false, loader);
-                        Field uf = uidCls.getDeclaredField(uidFieldName);
-                        uf.setAccessible(true);
-                        if (sf != null) {
+                        Class<?> uidCls = ZaloReflectCache.findClass(loader, uidClsName);
+                        Field uf = uidCls != null ? ZaloReflectCache.findField(uidCls, uidFieldName) : null;
+                        if (sf != null && uf != null) {
                             msgField = mf;
                             senderField = sf;
                             currentUidField = uf;
@@ -456,18 +455,13 @@ public final class ChatTextColor {
                 String bFillName = bakedBubbleFillField();
                 String bTopName = bakedBubbleTopFillField();
                 if (!bClsName.isEmpty() && !bFillName.isEmpty()) {
-                    Class<?> bCls = Class.forName(bClsName, false, loader);
-                    Field bf = bCls.getDeclaredField(bFillName);
-                    bf.setAccessible(true);
-                    if (bf.getType() == int.class) {
+                    Class<?> bCls = ZaloReflectCache.findClass(loader, bClsName);
+                    Field bf = bCls != null ? ZaloReflectCache.findField(bCls, bFillName) : null;
+                    if (bf != null && bf.getType() == int.class) {
                         Field btf = null;
                         if (!bTopName.isEmpty() && !bTopName.equals(bFillName)) {
-                            try {
-                                Field cand = bCls.getDeclaredField(bTopName);
-                                cand.setAccessible(true);
-                                if (cand.getType() == int.class) btf = cand;
-                            } catch (NoSuchFieldException ignored) {
-                            }
+                            Field cand = ZaloReflectCache.findField(bCls, bTopName);
+                            if (cand != null && cand.getType() == int.class) btf = cand;
                         }
                         bubbleClass = bCls;
                         bubbleFillField = bf;

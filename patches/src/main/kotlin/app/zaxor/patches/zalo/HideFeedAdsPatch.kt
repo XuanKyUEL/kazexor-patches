@@ -14,7 +14,7 @@ private const val TIMELINE_VIEW = "Lcom/zing/zalo/social/presentation/timeline/v
 
 @Suppress("unused")
 val hideFeedAdsPatch = patch(
-    name = "Hide feed ads",
+    name = "Remove Timeline sponsored cards",
     description = "Remove sponsored and advertising items from Zalo's user feed when enabled in Zaxor Settings.",
     default = true,
 ) {

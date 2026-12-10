@@ -25,8 +25,8 @@ import app.zaxor.patches.locket.shared.PatchOptionId
 import app.zaxor.patches.locket.shared.applyPatchDefaultInMainApplication
 import app.zaxor.patches.locket.shared.hermes.HermesMutation
 import app.zaxor.patches.locket.shared.hermes.Wave4HermesRewriter
-import app.zaxor.patches.locket.shared.markFeatureAppliedInMainApplication
 import app.zaxor.patches.locket.shared.queueBundleMutations
+import app.zaxor.patches.locket.shared.LocketPolicyKernel
 
 private const val LOCKET_CAMERA_HARDWARE_PRO_CLASS =
     "Lapp/zaxor/extension/locket/LocketCameraHardwarePro;"
@@ -42,7 +42,7 @@ private const val LOCKET_CAMERA_HARDWARE_PRO_CLASS =
  */
 @Suppress("unused")
 val zoomTapStopsPatch = patch(
-    name = "Extended zoom tap stops",
+    name = "Multi-step optical zoom presets",
     description = "Customize the camera zoom pill stop cycle (e.g. 0.5x / 1x / 3x or 0.5x / 1x / 2x / 3x) with live presets & custom lists, safely clamped to each lens's hardware range. [Toggle in Settings: Restart]",
     default = true,
 ) {
@@ -69,7 +69,7 @@ val zoomTapStopsPatch = patch(
     }
 
     execute {
-        markFeatureAppliedInMainApplication(PatchFeatureId.ZOOM_TAP_STOPS)
+        LocketPolicyKernel.bindFeaturePolicy(PatchFeatureId.ZOOM_TAP_STOPS)
 
         val parsedStops = Wave4HermesRewriter.parseZoomStops(zoomStops ?: "0.5, 1, 2, 3")
         val canonicalEditable = Wave4HermesRewriter.formatZoomStopsEditable(parsedStops)
@@ -103,7 +103,7 @@ val zoomTapStopsPatch = patch(
 
         // 2. Hermes getNextZoomValue customizable stop array.
         queueBundleMutations(
-            "Extended zoom tap stops",
+            "Multi-step optical zoom presets",
             HermesMutation.ZoomTapStops(
                 configKey = "neutralZoom",
                 defaultStops = parsedStops,

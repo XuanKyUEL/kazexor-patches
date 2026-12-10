@@ -18,8 +18,7 @@ import app.zaxor.patches.locket.shared.Constants.CATEGORY_FEED_PRIVACY
 import app.zaxor.patches.locket.shared.Constants.COMPATIBILITY_LOCKET
 import app.zaxor.patches.locket.shared.PatchFeatureId
 import app.zaxor.patches.locket.shared.hermes.HermesMutation
-import app.zaxor.patches.locket.shared.markFeatureAppliedInMainApplication
-import app.zaxor.patches.locket.shared.queueBundleMutations
+import app.zaxor.patches.locket.shared.LocketPolicyKernel
 
 /**
  * Unlocks Locket's time-gated Monthly Rewind video recap 24/7/365 by feeding a schema-validated
@@ -28,7 +27,7 @@ import app.zaxor.patches.locket.shared.queueBundleMutations
  */
 @Suppress("unused")
 val monthlyRewind247Patch = patch(
-    name = "Monthly Rewind 24/7",
+    name = "Always-accessible Monthly Rewind",
     description = "Unlocks Locket's Monthly Rewind video recap generator and Journal banner every day of the month instead of only during the brief end-of-month window. [Toggle in Settings: Restart]",
     default = true,
 ) {
@@ -38,10 +37,9 @@ val monthlyRewind247Patch = patch(
     dependsOn(spoofFirebaseCertPatch, locketSettingsMenuPatch)
 
     execute {
-        markFeatureAppliedInMainApplication(PatchFeatureId.MONTHLY_REWIND_247)
-
-        queueBundleMutations(
-            "Monthly Rewind 24/7",
+        LocketPolicyKernel.bindHermesPolicy(
+            featureId = PatchFeatureId.MONTHLY_REWIND_247,
+            label = "Always-accessible Monthly Rewind",
             HermesMutation.UnlockMonthlyRewind247(
                 configKey = "widget_rewind_monthly_schedule",
             ),

@@ -25,7 +25,7 @@ import app.morphe.patcher.patch.patch
 
 @Suppress("unused")
 val enablePictureInPicturePatch = patch(
-    name = "Picture-in-Picture always on",
+    name = "Always-available Picture-in-Picture",
     description = "Keeps Picture-in-Picture available even when Netflix disables it for your device via server config. [Toggle in Settings: Live]",
     default = false,
 ) {

@@ -15,6 +15,7 @@ import android.os.Looper;
 import java.io.File;
 import java.io.IOException;
 import java.lang.reflect.Field;
+import java.lang.reflect.Method;
 import java.nio.ByteBuffer;
 import java.text.SimpleDateFormat;
 import java.util.Date;
@@ -24,6 +25,7 @@ import app.zaxor.extension.zalo.buglog.ZaxorLog;
 import app.zaxor.extension.zalo.buglog.Patch;
 import app.zaxor.extension.zalo.settings.ZaxorPrefs;
 import app.zaxor.extension.zalo.shared.ZaloEnv;
+import app.zaxor.extension.zalo.shared.ZaloReflectCache;
 
 /**
  * Process-wide group call recorder.
@@ -476,7 +478,9 @@ public final class GroupCallRecorder {
         try {
             Field field = groupFlagField;
             if (field == null) {
-                field = Class.forName(GROUP_FLAG_CLASS).getField(GROUP_FLAG);
+                Class<?> flagCls = ZaloReflectCache.findClass(GROUP_FLAG_CLASS);
+                field = flagCls != null ? ZaloReflectCache.findPublicField(flagCls, GROUP_FLAG) : null;
+                if (field == null) return false;
                 groupFlagField = field;
             }
             return field.getBoolean(null);
@@ -494,9 +498,11 @@ public final class GroupCallRecorder {
     /** dvb.a().b(): GroupCallPeerJNI.group_call_peer_is_in_call on the current group handle (read only). */
     private static boolean groupPeerInCall() {
         try {
-            Class<?> holder = Class.forName(bakedGroupPeerHolder());
-            Object peer = holder.getMethod("a").invoke(null);
-            return peer != null && Boolean.TRUE.equals(holder.getMethod("b").invoke(peer));
+            Class<?> holder = ZaloReflectCache.findClass(bakedGroupPeerHolder());
+            Method getPeer = holder != null ? ZaloReflectCache.findPublicMethod(holder, "a") : null;
+            Object peer = getPeer != null ? getPeer.invoke(null) : null;
+            Method isInCall = peer != null ? ZaloReflectCache.findPublicMethod(holder, "b") : null;
+            return isInCall != null && Boolean.TRUE.equals(isInCall.invoke(peer));
         } catch (Throwable failure) {
             ZaxorLog.swallowedOnce(Patch.CALL_RECORDING, TAG, "group in-call check failed", failure);
             return false;
@@ -506,8 +512,11 @@ public final class GroupCallRecorder {
     /** callback.a(): the group call model, or null. */
     private static Object groupModel() {
         try {
-            Object callback = Class.forName(bakedGroupCallbackHolder()).getField(GROUP_CALLBACK_FIELD).get(null);
-            return callback == null ? null : callback.getClass().getMethod(GROUP_MODEL).invoke(callback);
+            Class<?> cbHolder = ZaloReflectCache.findClass(bakedGroupCallbackHolder());
+            Field cbField = cbHolder != null ? ZaloReflectCache.findPublicField(cbHolder, GROUP_CALLBACK_FIELD) : null;
+            Object callback = cbField != null ? cbField.get(null) : null;
+            Method modelMethod = callback != null ? ZaloReflectCache.findPublicMethod(callback.getClass(), GROUP_MODEL) : null;
+            return modelMethod == null ? null : modelMethod.invoke(callback);
         } catch (Throwable failure) {
             ZaxorLog.swallowedOnce(Patch.CALL_RECORDING, TAG, "group call model unavailable", failure);
             return null;
@@ -549,8 +558,11 @@ public final class GroupCallRecorder {
             ZaxorLog.swallowedOnce(Patch.CALL_RECORDING, TAG, "group name unavailable, trying group info", failure);
         }
         try {
-            Object info = Class.forName(GROUP_INFO_HOLDER).getField("a").get(null);
-            Object value = info == null ? null : info.getClass().getField(GROUP_INFO_NAME).get(info);
+            Class<?> infoHolder = ZaloReflectCache.findClass(GROUP_INFO_HOLDER);
+            Field infoField = infoHolder != null ? ZaloReflectCache.findPublicField(infoHolder, "a") : null;
+            Object info = infoField != null ? infoField.get(null) : null;
+            Field nameField = info != null ? ZaloReflectCache.findPublicField(info.getClass(), GROUP_INFO_NAME) : null;
+            Object value = nameField == null ? null : nameField.get(info);
             return value instanceof String ? (String) value : "";
         } catch (Throwable failure) {
             ZaxorLog.swallowedOnce(Patch.CALL_RECORDING, TAG, "group info name unavailable, recording unnamed", failure);

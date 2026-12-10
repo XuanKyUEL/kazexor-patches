@@ -11,6 +11,7 @@
 
 package app.zaxor.extension.locket;
 
+import app.zaxor.aurora.AuroraReflectCache;
 import android.os.Handler;
 import android.os.Looper;
 import android.view.View;
@@ -118,12 +119,17 @@ public final class LocketBackdropTheme {
         try {
             Method resolve = resolveMethod;
             if (resolve == null) {
-                Class<?> promiseClass = Class.forName(
-                        "com.facebook.react.bridge.Promise",
-                        false,
-                        promise.getClass().getClassLoader()
+                Class<?> promiseClass = AuroraReflectCache.findClass(
+                        promise.getClass().getClassLoader(),
+                        "com.facebook.react.bridge.Promise"
                 );
-                resolve = promiseClass.getMethod("resolve", Object.class);
+                if (promiseClass == null) {
+                    return false;
+                }
+                resolve = AuroraReflectCache.findPublicMethod(promiseClass, "resolve", Object.class);
+                if (resolve == null) {
+                    return false;
+                }
                 resolveMethod = resolve;
             }
             String hex = getActiveHexColor();

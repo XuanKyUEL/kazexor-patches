@@ -47,7 +47,7 @@ private object ZaloReceiverHandleFingerprint : Fingerprint(
 
 @Suppress("unused")
 val notificationMarkAsReadPatch = patch(
-    name = "Mark as read from notifications",
+    name = "Quick mark-read notification action",
     description = "Adds Mark as read to chat, reaction, message error and missed Zalo call notifications, " +
         "and Mark all as read when two or more conversations have notifications. " +
         "Read receipts follow the Hide read receipts setting.",

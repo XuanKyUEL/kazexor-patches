@@ -26,10 +26,9 @@ import app.zaxor.patches.locket.shared.Constants.COMPATIBILITY_LOCKET
 import app.zaxor.patches.locket.shared.LOCKET_CLEAN_WIDGET_CLASS
 import app.zaxor.patches.locket.shared.PatchFeatureId
 import app.zaxor.patches.locket.shared.PatchOptionId
-import app.zaxor.patches.locket.shared.applyPatchDefaultInMainApplication
 import app.zaxor.patches.locket.shared.localRegisterCount
-import app.zaxor.patches.locket.shared.markFeatureAppliedInMainApplication
 import app.zaxor.patches.locket.shared.smaliRegisterName
+import app.zaxor.patches.locket.shared.LocketPolicyKernel
 import com.android.tools.smali.dexlib2.Opcode
 import com.android.tools.smali.dexlib2.iface.instruction.FiveRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.Instruction
@@ -69,7 +68,7 @@ private val widgetUpdateApplyFingerprint = Fingerprint(
  */
 @Suppress("unused")
 val cleanMinimalWidgetPatch = patch(
-    name = "Minimalist home-screen widget",
+    name = "Clean frameless home widget layout",
     description = "Turns Locket's home-screen widget into a clean minimalist photo frame by selectively hiding caption overlays, sender avatar, unread/streak badges, or decorative frames live. [Toggle in Settings: Live, default OFF]",
     default = true,
 ) {
@@ -111,12 +110,13 @@ val cleanMinimalWidgetPatch = patch(
     )
 
     execute {
-        markFeatureAppliedInMainApplication(PatchFeatureId.CLEAN_MINIMAL_WIDGET)
-
-        applyPatchDefaultInMainApplication(PatchOptionId.WIDGET_HIDE_CAPTIONS, (hideCaptions ?: true).toString())
-        applyPatchDefaultInMainApplication(PatchOptionId.WIDGET_HIDE_SENDER_AVATAR, (hideSenderAvatar ?: false).toString())
-        applyPatchDefaultInMainApplication(PatchOptionId.WIDGET_HIDE_BADGES, (hideBadges ?: true).toString())
-        applyPatchDefaultInMainApplication(PatchOptionId.WIDGET_HIDE_FRAME, (hideFrame ?: false).toString())
+        LocketPolicyKernel.bindFeatureOptionsPolicy(
+            featureId = PatchFeatureId.CLEAN_MINIMAL_WIDGET,
+            PatchOptionId.WIDGET_HIDE_CAPTIONS to (hideCaptions ?: true).toString(),
+            PatchOptionId.WIDGET_HIDE_SENDER_AVATAR to (hideSenderAvatar ?: false).toString(),
+            PatchOptionId.WIDGET_HIDE_BADGES to (hideBadges ?: true).toString(),
+            PatchOptionId.WIDGET_HIDE_FRAME to (hideFrame ?: false).toString(),
+        )
 
         // Dynamically locate the Locket widget update helper calling renderer->render(..., RemoteViews, I, I)V
         // immediately before AppWidgetManager.updateAppWidget(I, RemoteViews)V.

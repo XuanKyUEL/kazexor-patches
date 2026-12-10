@@ -22,7 +22,7 @@ import com.android.tools.smali.dexlib2.iface.reference.MethodReference
 
 @Suppress("unused")
 val hideBusinessBoxPatch = patch(
-    name = "Hide Business Box in Messages",
+    name = "Hide Business inbox folder",
     description = "Hide the Business Box row in Messages when enabled in Zaxor Settings.",
     default = true,
 ) {

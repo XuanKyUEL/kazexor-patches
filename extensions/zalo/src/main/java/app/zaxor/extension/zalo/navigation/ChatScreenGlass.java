@@ -84,6 +84,9 @@ public final class ChatScreenGlass {
     static final String TAG_CHAT_COMPOSER_GLASS = "zaxor_chat_composer_glass";
     static final String TAG_SEARCH_PAGE_GLASS = "zaxor_search_page_glass";
     private static final String CHAT_ACTION_BUTTON_CLASS = "com.zing.zalo.ui.chat.actionbar.ChatViewActionBarButton";
+    /** Minimum horizontal breathing room between the middle glass pill's left rim and chat header text. */
+    static final int HEADER_TITLE_START_INSET_DP = 14;
+    static final int HEADER_TITLE_MAX_EXTRA_DP = 24;
 
     private static final Object LOCK = new Object();
     private static final WeakHashMap<View, SurfaceRecord> SURFACES = new WeakHashMap<>();
@@ -161,6 +164,17 @@ public final class ChatScreenGlass {
         int left = leftCenterX + half + gapPx + 3;
         int right = rightCenterX - half - gapPx - 3;
         return new int[] { left, Math.max(left, right) };
+    }
+
+    /**
+     * Pure start-inset calculator for the chat header title/subtitle inside the 3-piece Liquid Glass
+     * middle capsule so text never overlaps or clips against the left curved glass border.
+     */
+    public static int computeHeaderTitleExtraStartPx(int pillLeft, int contentBaseLeft, int minInsetPx, int maxExtraPx) {
+        int desiredLeft = pillLeft + Math.max(0, minInsetPx);
+        int needed = desiredLeft - contentBaseLeft;
+        if (needed <= 0) return 0;
+        return Math.min(needed, Math.max(0, maxExtraPx));
     }
 
     /** Creates a multi-layer specular Liquid Glass drawable usable on bars, chips, and sheets. */
@@ -464,14 +478,17 @@ public final class ChatScreenGlass {
         final View initialSubtitle = headerButton(header, "getMiddleSubTitleItem");
         final float density = composerView.getResources().getDisplayMetrics().density;
         final WeakHashMap<View, Boolean> tintedIcons = new WeakHashMap<>();
+        final WeakHashMap<View, int[]> headerStartPaddings = new WeakHashMap<>();
         final int[] rightBtnLoc = new int[2];
         final int[] actionBtnLoc = new int[2];
+        final int[] titleLoc = new int[2];
 
         final ViewTreeObserver.OnPreDrawListener preDraw = () -> {
             Context ctx = root.getContext();
             if (!isChatScreenGlassEnabled(ctx)) {
                 headerStrip.hide();
                 composerStrip.hide();
+                restoreHeaderStartPaddings(headerStartPaddings);
                 return true;
             }
             boolean dark = ZaloUi.isDarkMode(ctx, root);
@@ -485,6 +502,11 @@ public final class ChatScreenGlass {
                 View subtitle = initialSubtitle != null && initialSubtitle.isShown()
                     ? initialSubtitle : headerButton(headerRef, "getMiddleSubTitleItem");
                 headerStrip.header(backBtn, title, rightHeaderBtn);
+                if (backBtn != null && backBtn.isShown() && headerStrip.hasCenterPill()) {
+                    alignHeaderTitleInset(
+                        headerRef, backBtn, rightHeaderBtn, title, subtitle,
+                        headerStrip.centerPillLeftInWindow(), density, headerStartPaddings, titleLoc);
+                }
                 clearBackground(headerRef);
                 clearBackground(headerParent);
                 if (root.hasWindowFocus()) {
@@ -644,6 +666,96 @@ public final class ChatScreenGlass {
         }
     }
 
+    static boolean isDedicatedHeaderMiddleContainer(View candidate, View headerRoot, View backBtn, View rightBtn) {
+        if (!(candidate instanceof ViewGroup) || candidate == headerRoot) return false;
+        if (candidate == backBtn || candidate == rightBtn) return false;
+        if (backBtn != null && isAncestorOf(candidate, backBtn)) return false;
+        if (rightBtn != null && isAncestorOf(candidate, rightBtn)) return false;
+        return true;
+    }
+
+    static void alignHeaderTitleInset(
+            View headerRef,
+            View backBtn,
+            View rightBtn,
+            View title,
+            View subtitle,
+            int pillLeftInWindow,
+            float density,
+            WeakHashMap<View, int[]> paddedState,
+            int[] scratchLoc
+    ) {
+        if (headerRef == null || title == null || !title.isShown() || title.getWidth() <= 0) return;
+        if (headerRef.getLayoutDirection() == View.LAYOUT_DIRECTION_RTL) return;
+
+        int minInsetPx = Math.round(HEADER_TITLE_START_INSET_DP * density);
+        int maxExtraCapPx = Math.round(HEADER_TITLE_MAX_EXTRA_DP * density);
+
+        ViewParent tp = title.getParent();
+        View container = (tp instanceof View && isDedicatedHeaderMiddleContainer((View) tp, headerRef, backBtn, rightBtn))
+            ? (View) tp
+            : null;
+        if (container != null) {
+            applyHeaderStartPadding(container, title, pillLeftInWindow, minInsetPx, maxExtraCapPx, paddedState, scratchLoc);
+            if (subtitle != null && subtitle.isShown() && subtitle.getWidth() > 0
+                    && subtitle != container && !isAncestorOf(container, subtitle)) {
+                applyHeaderStartPadding(subtitle, subtitle, pillLeftInWindow, minInsetPx, maxExtraCapPx, paddedState, scratchLoc);
+            }
+        } else {
+            applyHeaderStartPadding(title, title, pillLeftInWindow, minInsetPx, maxExtraCapPx, paddedState, scratchLoc);
+            if (subtitle != null && subtitle.isShown() && subtitle.getWidth() > 0 && subtitle != title) {
+                applyHeaderStartPadding(subtitle, subtitle, pillLeftInWindow, minInsetPx, maxExtraCapPx, paddedState, scratchLoc);
+            }
+        }
+    }
+
+    private static void applyHeaderStartPadding(
+            View target,
+            View textAnchor,
+            int pillLeftInWindow,
+            int minInsetPx,
+            int maxExtraCapPx,
+            WeakHashMap<View, int[]> paddedState,
+            int[] scratchLoc
+    ) {
+        if (target != textAnchor && target.isLayoutRequested()) return;
+        int curStart = target.getPaddingStart();
+        int[] state = paddedState.get(target);
+        boolean matchesApplied = state != null && curStart == state[1];
+        int baseStart = matchesApplied ? state[0] : curStart;
+        int appliedExtra = matchesApplied ? (state[1] - state[0]) : 0;
+
+        textAnchor.getLocationInWindow(scratchLoc);
+        int contentBaseLeft = scratchLoc[0] + textAnchor.getPaddingStart() - appliedExtra;
+        int widthCap = target.getWidth() > 0
+            ? Math.max(minInsetPx, target.getWidth() / 4)
+            : maxExtraCapPx;
+        int maxExtraPx = Math.min(maxExtraCapPx, widthCap);
+        int extra = computeHeaderTitleExtraStartPx(pillLeftInWindow, contentBaseLeft, minInsetPx, maxExtraPx);
+        int wantedStart = baseStart + extra;
+
+        paddedState.put(target, new int[] { baseStart, wantedStart });
+        if (curStart != wantedStart) {
+            target.setPaddingRelative(
+                wantedStart,
+                target.getPaddingTop(),
+                target.getPaddingEnd(),
+                target.getPaddingBottom());
+        }
+    }
+
+    static void restoreHeaderStartPaddings(WeakHashMap<View, int[]> paddedState) {
+        if (paddedState.isEmpty()) return;
+        for (java.util.Map.Entry<View, int[]> entry : new ArrayList<>(paddedState.entrySet())) {
+            View v = entry.getKey();
+            int[] state = entry.getValue();
+            if (v != null && state != null && v.getPaddingStart() == state[1] && state[0] != state[1]) {
+                v.setPaddingRelative(state[0], v.getPaddingTop(), v.getPaddingEnd(), v.getPaddingBottom());
+            }
+        }
+        paddedState.clear();
+    }
+
     private static boolean tintChatIcon(View view) {
         if (view == null || !CHAT_ACTION_BUTTON_CLASS.equals(view.getClass().getName())) {
             return false;
@@ -759,7 +871,7 @@ public final class ChatScreenGlass {
                 return;
             }
             titleAnchor.getLocationInWindow(position);
-            int left = (position[0] - origin[0]) - dp(6);
+            int left = Math.max(dp(8), (position[0] - origin[0]) - dp(HEADER_TITLE_START_INSET_DP));
             rightBtn.getLocationInWindow(position);
             int rightBtnLeft = position[0] - origin[0];
             int centerY = (position[1] - origin[1]) + rightBtn.getHeight() / 2;
@@ -851,6 +963,14 @@ public final class ChatScreenGlass {
                     piece.setVisibility(View.INVISIBLE);
                 }
             }
+        }
+
+        boolean hasCenterPill() {
+            return pieces[1].getVisibility() == View.VISIBLE && pieces[1].getWidth() > 0;
+        }
+
+        int centerPillLeftInWindow() {
+            return origin[0] + pieces[1].getLeft();
         }
 
         private void circle(int index, View anchor, int diameter) {

@@ -12,7 +12,7 @@ import kotlin.test.assertTrue
 class AccountExportAndLinkPatchTest {
     @Test
     fun `patch metadata, defaults, and dependencies are configured properly`() {
-        assertEquals("Account export & copy link", accountExportAndLinkPatch.name)
+        assertEquals("Account data export & profile link copy", accountExportAndLinkPatch.name)
         assertTrue(accountExportAndLinkPatch.default)
         assertEquals("com.locket.Locket", accountExportAndLinkPatch.compatibility?.single()?.packageName)
         assertTrue(spoofFirebaseCertPatch in accountExportAndLinkPatch.dependencies)

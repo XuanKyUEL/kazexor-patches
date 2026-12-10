@@ -22,7 +22,7 @@ import app.morphe.patcher.patch.patch
 
 @Suppress("unused")
 val respectRotationLockPatch = patch(
-    name = "Respect rotation lock",
+    name = "Enforce system landscape rotation lock",
     description = "Keeps the player on one side of landscape while auto-rotate is off via KazeXor's orientation policy state machine instead of flipping upside down. [Toggle in Settings: Live]",
     default = false,
 ) {

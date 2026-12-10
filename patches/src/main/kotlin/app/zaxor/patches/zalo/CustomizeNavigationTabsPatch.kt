@@ -68,7 +68,7 @@ private object MainTabResumeFingerprint : Fingerprint(
 
 @Suppress("unused")
 val customizeNavigationTabsPatch = patch(
-    name = "Customize navigation tabs",
+    name = "Rearrange bottom navigation tabs",
     description = "Hide and reorder the tabs of Zalo's main navigation bar in Zaxor Settings. " +
         "The first tab opens when Zalo starts.",
     default = true,

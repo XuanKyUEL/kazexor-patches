@@ -17,7 +17,7 @@ import app.zaxor.patches.locket.settings.locketSettingsMenuPatch
 import app.zaxor.patches.locket.shared.Constants.CATEGORY_FEED_PRIVACY
 import app.zaxor.patches.locket.shared.Constants.COMPATIBILITY_LOCKET
 import app.zaxor.patches.locket.shared.PatchFeatureId
-import app.zaxor.patches.locket.shared.markFeatureAppliedInMainApplication
+import app.zaxor.patches.locket.shared.LocketPolicyKernel
 
 /**
  * Attachment: `MainActivity.onResume` (`LocketPatchesEntry.applyWindowPreferences`) and
@@ -29,7 +29,7 @@ import app.zaxor.patches.locket.shared.markFeatureAppliedInMainApplication
  */
 @Suppress("unused")
 val recentsPrivacyShieldPatch = patch(
-    name = "Hide Locket in Recents",
+    name = "Blur app preview in Recents switcher",
     description = "Blanks Locket's thumbnail in Android's Recent Apps switcher without requiring biometric lock and without breaking in-app screenshots on Android 13+. [Toggle in Settings: Live, default OFF]",
     default = true,
 ) {
@@ -39,6 +39,6 @@ val recentsPrivacyShieldPatch = patch(
     dependsOn(spoofFirebaseCertPatch, locketSettingsMenuPatch)
 
     execute {
-        markFeatureAppliedInMainApplication(PatchFeatureId.RECENTS_PRIVACY_SHIELD)
+        LocketPolicyKernel.bindFeaturePolicy(PatchFeatureId.RECENTS_PRIVACY_SHIELD)
     }
 }

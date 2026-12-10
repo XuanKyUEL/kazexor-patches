@@ -60,7 +60,7 @@ import app.zaxor.patches.locket.shared.smaliRegisterName
  */
 @Suppress("unused")
 val locketSettingsMenuPatch = patch(
-    name = "Settings menu",
+    name = "Aurora X0R settings hub",
     description = "Adds a Locket-styled 'Locket Patches' bottom sheet inside Locket's Support settings to toggle patches live or on restart, plus a master Pause all patches switch.",
     default = true,
 ) {
@@ -191,7 +191,7 @@ val locketSettingsMenuPatch = patch(
         }
 
         queueBundleMutations(
-            "Settings menu",
+            "Aurora X0R settings hub",
             HermesMutation.RemoteConfigReturnConst(
                 functionName = "betaFeaturesEnabled",
                 getterMethodName = "getBoolean",

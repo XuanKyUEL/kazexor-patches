@@ -23,7 +23,7 @@ import app.zaxor.patches.locket.shared.LocketSharedDexAnchors
 import app.zaxor.patches.locket.shared.PatchFeatureId
 import app.zaxor.patches.locket.shared.PatchOptionId
 import app.zaxor.patches.locket.shared.applyPatchDefaultInMainApplication
-import app.zaxor.patches.locket.shared.markFeatureAppliedInMainApplication
+import app.zaxor.patches.locket.shared.LocketPolicyKernel
 
 private val ALLOWED_SCOPES = setOf("all", "photos", "videos")
 
@@ -34,7 +34,7 @@ private val ALLOWED_SCOPES = setOf("all", "photos", "videos")
  */
 @Suppress("unused")
 val autoSaveSentMomentsPatch = patch(
-    name = "Auto-save sent moments",
+    name = "Automatic local backup of sent moments",
     description = "Automatically saves a clean copy of every photo and/or video Moment you send directly into DCIM/Locket without saving discarded retakes or avatars. [Toggle in Settings: Live]",
     default = true,
 ) {
@@ -57,7 +57,7 @@ val autoSaveSentMomentsPatch = patch(
     ) { value -> value in ALLOWED_SCOPES }
 
     execute {
-        markFeatureAppliedInMainApplication(PatchFeatureId.AUTO_SAVE_SENT_MOMENTS)
+        LocketPolicyKernel.bindFeaturePolicy(PatchFeatureId.AUTO_SAVE_SENT_MOMENTS)
 
         val resolvedScope = (autoSaveScope ?: "all").takeIf { it in ALLOWED_SCOPES } ?: "all"
         applyPatchDefaultInMainApplication(PatchOptionId.AUTO_SAVE_SENT_SCOPE, resolvedScope)

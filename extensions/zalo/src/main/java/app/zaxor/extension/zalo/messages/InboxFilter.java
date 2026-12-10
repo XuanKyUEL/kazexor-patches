@@ -8,6 +8,7 @@
  */
 package app.zaxor.extension.zalo.messages;
 
+import android.animation.ValueAnimator;
 import android.app.Activity;
 import android.app.Dialog;
 import android.content.Context;
@@ -24,9 +25,14 @@ import android.os.Looper;
 import android.util.TypedValue;
 import android.view.Gravity;
 import android.view.HapticFeedbackConstants;
+import android.view.MotionEvent;
+import android.view.VelocityTracker;
 import android.view.View;
+import android.view.ViewConfiguration;
 import android.view.ViewGroup;
+import android.view.ViewParent;
 import android.view.Window;
+import android.view.animation.DecelerateInterpolator;
 import android.widget.CheckBox;
 import android.widget.FrameLayout;
 import android.widget.LinearLayout;
@@ -37,7 +43,9 @@ import android.widget.Toast;
 
 import java.lang.ref.WeakReference;
 import java.lang.reflect.Field;
+import java.lang.reflect.InvocationHandler;
 import java.lang.reflect.Method;
+import java.lang.reflect.Proxy;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
@@ -149,6 +157,8 @@ public final class InboxFilter {
      * WeakHashMap key in memory across Activity / MessagesView recreations.
      */
     private static final WeakHashMap<View, WeakReference<BarHandle>> BARS = new WeakHashMap<>();
+    private static final WeakHashMap<View, Boolean> SWIPE_INSTALLED = new WeakHashMap<>();
+    private static volatile RecyclerTouchBridge cachedTouchBridge;
     private static volatile Mode activeMode = Mode.ALL;
     private static volatile String activeTagId;
     private static volatile String pendingScrollTagId;
@@ -183,6 +193,153 @@ public final class InboxFilter {
         if (context == null) return;
         ZaxorPrefs.of(context).edit().putBoolean(ZaxorPrefs.INBOX_FILTER_GLASS, enabled).apply();
         refreshAllBars(false);
+    }
+
+    public static boolean isSwipeTabsEnabled(Context context) {
+        return isEnabled(context) && ZaxorPrefs.bool(context, ZaxorPrefs.INBOX_FILTER_SWIPE_TABS, true);
+    }
+
+    public static void setSwipeTabsEnabled(Context context, boolean enabled) {
+        if (context == null) return;
+        ZaxorPrefs.of(context).edit().putBoolean(ZaxorPrefs.INBOX_FILTER_SWIPE_TABS, enabled).apply();
+    }
+
+    /** Immutable entry describing one tab position on the floating InboxTabDock (left to right). */
+    public static final class TabSlot {
+        public final Mode mode;
+        public final String tagId;
+
+        private TabSlot(Mode mode, String tagId) {
+            this.mode = mode;
+            this.tagId = tagId;
+        }
+
+        public static TabSlot ofMode(Mode mode) {
+            return new TabSlot(mode == null ? Mode.ALL : mode, null);
+        }
+
+        public static TabSlot ofTag(String tagId) {
+            return new TabSlot(Mode.ALL, tagId);
+        }
+
+        public boolean matches(Mode currentMode, String currentTagId) {
+            if (tagId != null) {
+                return tagId.equals(currentTagId);
+            }
+            return currentTagId == null && mode == (currentMode == null ? Mode.ALL : currentMode);
+        }
+
+        @Override
+        public boolean equals(Object o) {
+            if (this == o) return true;
+            if (!(o instanceof TabSlot)) return false;
+            TabSlot other = (TabSlot) o;
+            return mode == other.mode && (tagId == null ? other.tagId == null : tagId.equals(other.tagId));
+        }
+
+        @Override
+        public int hashCode() {
+            return 31 * mode.hashCode() + (tagId != null ? tagId.hashCode() : 0);
+        }
+    }
+
+    /**
+     * Pure tab-order builder matching {@link InboxTabDock#renderState} left-to-right:
+     * {@code ALL}, then custom user tags (when enabled), then visible built-in modes.
+     */
+    public static List<TabSlot> buildTabOrder(boolean tagsEnabled, List<ChatTags.Tag> customTags, Set<Mode> visibleModes) {
+        List<TabSlot> order = new ArrayList<>();
+        order.add(TabSlot.ofMode(Mode.ALL));
+        if (tagsEnabled && customTags != null) {
+            for (ChatTags.Tag tag : customTags) {
+                if (tag != null && tag.id != null && !tag.id.isEmpty()) {
+                    order.add(TabSlot.ofTag(tag.id));
+                }
+            }
+        }
+        for (Mode mode : TOGGLEABLE_MODES) {
+            if (visibleModes == null || visibleModes.contains(mode)) {
+                order.add(TabSlot.ofMode(mode));
+            }
+        }
+        return order;
+    }
+
+    /** Returns the index of the active tab in {@code tabs}, defaulting to 0 ({@link Mode#ALL}). */
+    public static int findActiveTabIndex(List<TabSlot> tabs, Mode currentMode, String currentTagId) {
+        if (tabs == null || tabs.isEmpty()) return 0;
+        for (int i = 0; i < tabs.size(); i++) {
+            if (tabs.get(i).matches(currentMode, currentTagId)) return i;
+        }
+        return 0;
+    }
+
+    /**
+     * Pure horizontal swipe target resolver: {@code delta = +1} moves right to the next tab,
+     * {@code delta = -1} moves left to the previous tab; returns {@code null} at boundaries.
+     */
+    public static TabSlot resolveSwipedTab(List<TabSlot> tabs, Mode currentMode, String currentTagId, int delta) {
+        if (tabs == null || tabs.size() <= 1 || delta == 0) return null;
+        int cur = findActiveTabIndex(tabs, currentMode, currentTagId);
+        int next = cur + (delta > 0 ? 1 : -1);
+        if (next < 0 || next >= tabs.size()) return null;
+        return tabs.get(next);
+    }
+
+    /**
+     * Pure swipe-gesture classifier returning {@code +1} (swipe left -> next tab), {@code -1}
+     * (swipe right -> previous tab), or {@code 0} (cancel / stay on current tab).
+     */
+    public static int computeSwipeDirection(
+            float dx,
+            float dy,
+            float velocityX,
+            float touchSlop,
+            float distanceThreshold,
+            float velocityThreshold
+    ) {
+        float absDx = Math.abs(dx);
+        float absDy = Math.abs(dy);
+        if (absDx <= touchSlop || absDx <= absDy * 1.15f) return 0;
+        boolean passedDistance = absDx >= distanceThreshold;
+        boolean passedFling = Math.abs(velocityX) >= velocityThreshold
+            && absDx >= touchSlop * 1.5f
+            && (dx * velocityX > 0f);
+        if (!passedDistance && !passedFling) return 0;
+        return dx < 0f ? 1 : -1;
+    }
+
+    /** Pure damped drag visual offset (rubber-banded stronger when at first/last tab boundary). */
+    public static float computeDampedSwipeOffset(float dx, boolean canStepInDirection, float maxOffsetPx) {
+        if (dx == 0f || maxOffsetPx <= 0f) return 0f;
+        float ceiling = canStepInDirection ? maxOffsetPx : maxOffsetPx * 0.35f;
+        float ratio = Math.min(1f, Math.abs(dx) / (maxOffsetPx * 4f));
+        float eased = ceiling * (1f - (1f - ratio) * (1f - ratio));
+        return Math.copySign(eased, dx);
+    }
+
+    static List<TabSlot> currentTabOrder(Context context) {
+        if (context == null) return Collections.singletonList(TabSlot.ofMode(Mode.ALL));
+        boolean tagsEnabled = ChatTags.isEnabled(context);
+        List<ChatTags.Tag> tags = tagsEnabled ? ChatTags.getTags(context) : Collections.emptyList();
+        return buildTabOrder(tagsEnabled, tags, getVisibleModes(context));
+    }
+
+    static boolean canStepActiveTab(Context context, int delta) {
+        return resolveSwipedTab(currentTabOrder(context), activeMode, activeTagId, delta) != null;
+    }
+
+    /** Switches to the adjacent visible inbox tab ({@code +1} next, {@code -1} previous). */
+    public static boolean stepActiveTab(Context context, int delta) {
+        if (context == null || !isEnabled(context)) return false;
+        TabSlot next = resolveSwipedTab(currentTabOrder(context), activeMode, activeTagId, delta);
+        if (next == null) return false;
+        if (next.tagId != null) {
+            selectTagId(next.tagId);
+        } else {
+            setActiveMode(next.mode);
+        }
+        return true;
     }
 
     /** Returns the clean default visible built-in modes ({@link Mode#PRIORITY}, {@link Mode#OTHER}). */
@@ -816,6 +973,7 @@ public final class InboxFilter {
                 }
             }
             applyBarState(mounted, enabled);
+            attachSwipeTabSwitcher(listView);
             ZaxorLog.i(Patch.INBOX_FILTER_CHIPS, TAG,
                 "floating tab dock attached inPlace=" + mounted.inPlaceMode + " overlay=" + mounted.overlayMode);
         } catch (Throwable failure) {
@@ -1316,6 +1474,464 @@ public final class InboxFilter {
             this.overlayMode = overlayMode;
             this.inPlaceMode = inPlaceMode;
             this.backup = backup;
+        }
+    }
+
+    // ==================== horizontal swipe on conversation list -> switch inbox tabs ====================
+
+    static boolean attachSwipeTabSwitcher(View listView) {
+        if (listView == null) return false;
+        synchronized (LOCK) {
+            if (Boolean.TRUE.equals(SWIPE_INSTALLED.get(listView))) return true;
+        }
+        InboxSwipeTouchController controller = new InboxSwipeTouchController(listView);
+        if (!RecyclerTouchBridge.attach(listView, controller)) {
+            return false;
+        }
+        synchronized (LOCK) {
+            SWIPE_INSTALLED.put(listView, Boolean.TRUE);
+        }
+        listView.addOnAttachStateChangeListener(new View.OnAttachStateChangeListener() {
+            @Override public void onViewAttachedToWindow(View v) { }
+            @Override public void onViewDetachedFromWindow(View v) {
+                controller.resetImmediate();
+            }
+        });
+        return true;
+    }
+
+    /**
+     * Structurally discovers {@code RecyclerView.OnItemTouchListener} & {@code addOnItemTouchListener}
+     * without hardcoding R8-obfuscated names, confirming registration via list-field containment.
+     */
+    private static final class RecyclerTouchBridge {
+        final Class<?> rvClass;
+        final Class<?> listenerInterface;
+        final Method addMethod;
+        final Method interceptMethod;
+        final Method touchMethod;
+        final Method disallowMethod;
+
+        RecyclerTouchBridge(Class<?> rvClass, Class<?> listenerInterface, Method addMethod,
+                Method interceptMethod, Method touchMethod, Method disallowMethod) {
+            this.rvClass = rvClass;
+            this.listenerInterface = listenerInterface;
+            this.addMethod = addMethod;
+            this.interceptMethod = interceptMethod;
+            this.touchMethod = touchMethod;
+            this.disallowMethod = disallowMethod;
+        }
+
+        static boolean attach(View listView, InboxSwipeTouchController controller) {
+            try {
+                Class<?> rvClass = findRecyclerViewClass(listView.getClass());
+                if (rvClass == null) return false;
+
+                RecyclerTouchBridge cached = cachedTouchBridge;
+                if (cached != null && cached.rvClass == rvClass) {
+                    Object proxy = cached.newProxy(controller);
+                    cached.addMethod.invoke(listView, proxy);
+                    return true;
+                }
+
+                List<Method> candidates = new ArrayList<>();
+                Class<?> listenerIface = null;
+                Method interceptM = null;
+                Method touchM = null;
+                Method disallowM = null;
+
+                for (Method m : rvClass.getMethods()) {
+                    if (m.getReturnType() != void.class) continue;
+                    Class<?>[] params = m.getParameterTypes();
+                    if (params.length != 1 || !params[0].isInterface()) continue;
+                    Class<?> iface = params[0];
+                    Method[] ifaceMethods = iface.getMethods();
+                    if (ifaceMethods.length != 3) continue;
+                    Method candIntercept = null;
+                    Method candTouch = null;
+                    Method candDisallow = null;
+                    for (Method im : ifaceMethods) {
+                        Class<?>[] ip = im.getParameterTypes();
+                        if (im.getReturnType() == boolean.class && ip.length == 2
+                                && ip[0].isAssignableFrom(rvClass) && ip[1] == MotionEvent.class) {
+                            candIntercept = im;
+                        } else if (im.getReturnType() == void.class && ip.length == 2
+                                && ip[0].isAssignableFrom(rvClass) && ip[1] == MotionEvent.class) {
+                            candTouch = im;
+                        } else if (im.getReturnType() == void.class && ip.length == 1
+                                && ip[0] == boolean.class) {
+                            candDisallow = im;
+                        }
+                    }
+                    if (candIntercept != null && candTouch != null && candDisallow != null) {
+                        if (listenerIface == null) {
+                            listenerIface = iface;
+                            interceptM = candIntercept;
+                            touchM = candTouch;
+                            disallowM = candDisallow;
+                        }
+                        if (iface == listenerIface) {
+                            candidates.add(m);
+                        }
+                    }
+                }
+                if (listenerIface == null || candidates.isEmpty()) return false;
+
+                // Prefer unobfuscated addOnItemTouchListener when present.
+                for (Method m : candidates) {
+                    if ("addOnItemTouchListener".equals(m.getName())) {
+                        RecyclerTouchBridge bridge = new RecyclerTouchBridge(
+                            rvClass, listenerIface, m, interceptM, touchM, disallowM);
+                        Object proxy = bridge.newProxy(controller);
+                        m.invoke(listView, proxy);
+                        cachedTouchBridge = bridge;
+                        return true;
+                    }
+                }
+
+                // Obfuscated R8 build: probe candidate (OnItemTouchListener)->void methods
+                // (add vs remove) and verify the proxy landed inside one of RecyclerView's List fields.
+                List<Field> listFields = collectListFields(rvClass);
+                RecyclerTouchBridge probeBridge = new RecyclerTouchBridge(
+                    rvClass, listenerIface, candidates.get(0), interceptM, touchM, disallowM);
+                Object proxy = probeBridge.newProxy(controller);
+                for (Method m : candidates) {
+                    m.invoke(listView, proxy);
+                    if (containsIdentity(listView, listFields, proxy)) {
+                        cachedTouchBridge = new RecyclerTouchBridge(
+                            rvClass, listenerIface, m, interceptM, touchM, disallowM);
+                        return true;
+                    }
+                }
+                return false;
+            } catch (Throwable failure) {
+                ZaxorLog.swallowedOnce(Patch.INBOX_FILTER_CHIPS, TAG, "swipe listener attach failed", failure);
+                return false;
+            }
+        }
+
+        private Object newProxy(InboxSwipeTouchController controller) {
+            InvocationHandler handler = (proxy, method, args) -> {
+                if (method.getDeclaringClass() == Object.class) {
+                    String name = method.getName();
+                    if ("equals".equals(name)) return proxy == (args != null && args.length > 0 ? args[0] : null);
+                    if ("hashCode".equals(name)) return System.identityHashCode(proxy);
+                    if ("toString".equals(name)) return "InboxSwipeTouchListener";
+                }
+                if (method.equals(interceptMethod)) {
+                    View rv = args != null && args.length > 0 && args[0] instanceof View ? (View) args[0] : null;
+                    MotionEvent ev = args != null && args.length > 1 && args[1] instanceof MotionEvent ? (MotionEvent) args[1] : null;
+                    return controller.onInterceptTouchEvent(rv, ev);
+                }
+                if (method.equals(touchMethod)) {
+                    View rv = args != null && args.length > 0 && args[0] instanceof View ? (View) args[0] : null;
+                    MotionEvent ev = args != null && args.length > 1 && args[1] instanceof MotionEvent ? (MotionEvent) args[1] : null;
+                    controller.onTouchEvent(rv, ev);
+                    return null;
+                }
+                if (method.equals(disallowMethod)) {
+                    boolean disallow = args != null && args.length > 0 && Boolean.TRUE.equals(args[0]);
+                    controller.onRequestDisallowInterceptTouchEvent(disallow);
+                    return null;
+                }
+                return null;
+            };
+            return Proxy.newProxyInstance(listenerInterface.getClassLoader(),
+                new Class<?>[] { listenerInterface }, handler);
+        }
+
+        private static Class<?> findRecyclerViewClass(Class<?> start) {
+            Class<?> fallback = null;
+            for (Class<?> c = start; c != null && c != View.class && c != Object.class; c = c.getSuperclass()) {
+                if ("androidx.recyclerview.widget.RecyclerView".equals(c.getName())) return c;
+                if (fallback == null && c.getSimpleName().contains("RecyclerView")) fallback = c;
+            }
+            return fallback != null ? fallback : start;
+        }
+
+        private static List<Field> collectListFields(Class<?> rvClass) {
+            List<Field> out = new ArrayList<>();
+            for (Field f : rvClass.getDeclaredFields()) {
+                if (java.lang.reflect.Modifier.isStatic(f.getModifiers())) continue;
+                if (List.class.isAssignableFrom(f.getType())) {
+                    f.setAccessible(true);
+                    out.add(f);
+                }
+            }
+            return out;
+        }
+
+        private static boolean containsIdentity(Object target, List<Field> fields, Object needle) {
+            for (Field f : fields) {
+                try {
+                    Object val = f.get(target);
+                    if (val instanceof List) {
+                        List<?> list = (List<?>) val;
+                        for (int i = 0; i < list.size(); i++) {
+                            if (list.get(i) == needle) return true;
+                        }
+                    }
+                } catch (IllegalAccessException | RuntimeException ignored) { }
+            }
+            return false;
+        }
+    }
+
+    /**
+     * Intercepts horizontal swipes on {@code recycler_view_msgList} to switch between active
+     * {@link InboxFilter} tabs while preventing Zalo's main {@code ViewPager} from switching
+     * bottom dock tabs (Tin nhắn -> Danh bạ). Preserves vertical scrolling, pull-to-refresh,
+     * row taps/long-presses, and horizontal child carousels (e.g. Stories).
+     */
+    private static final class InboxSwipeTouchController {
+        private final WeakReference<View> listRef;
+        private final int touchSlop;
+        private final int minFlingVelocity;
+        private final int maxFlingVelocity;
+        private final float distanceThresholdPx;
+        private final float maxDragOffsetPx;
+        private final float entrySlidePx;
+
+        private WeakReference<ViewParent> pagerRef;
+        private VelocityTracker velocityTracker;
+        private int activePointerId = MotionEvent.INVALID_POINTER_ID;
+        private float downX;
+        private float downY;
+        private float lastX;
+        private float lastY;
+        private boolean tracking;
+        private boolean lockedVertical;
+        private boolean lockedChild;
+        private boolean swiping;
+
+        InboxSwipeTouchController(View listView) {
+            this.listRef = new WeakReference<>(listView);
+            Context ctx = listView.getContext();
+            ViewConfiguration vc = ViewConfiguration.get(ctx);
+            float density = ctx.getResources().getDisplayMetrics().density;
+            this.touchSlop = Math.max(8, vc.getScaledTouchSlop());
+            this.minFlingVelocity = vc.getScaledMinimumFlingVelocity();
+            this.maxFlingVelocity = vc.getScaledMaximumFlingVelocity();
+            this.distanceThresholdPx = 52f * density;
+            this.maxDragOffsetPx = 28f * density;
+            this.entrySlidePx = 14f * density;
+        }
+
+        boolean onInterceptTouchEvent(View rv, MotionEvent ev) {
+            if (rv == null || ev == null) return false;
+            Context ctx = rv.getContext();
+            int action = ev.getActionMasked();
+            if (action == MotionEvent.ACTION_DOWN) {
+                resetGesture(rv, false);
+                if (!isSwipeTabsEnabled(ctx) || currentTabOrder(ctx).size() <= 1) {
+                    return false;
+                }
+                activePointerId = ev.getPointerId(0);
+                downX = lastX = ev.getX(0);
+                downY = lastY = ev.getY(0);
+                tracking = true;
+                velocityTracker = VelocityTracker.obtain();
+                velocityTracker.addMovement(ev);
+                // Block ONLY the ancestor ViewPager (bottom dock pager), leaving intermediate
+                // pull-to-refresh / vertical scrollers inside MessagesView completely unaffected.
+                ViewParent pager = resolveViewPager(rv);
+                if (pager != null) {
+                    pager.requestDisallowInterceptTouchEvent(true);
+                }
+                return false;
+            }
+            if (!tracking) return false;
+            if (action == MotionEvent.ACTION_POINTER_DOWN) {
+                lockedVertical = true;
+                return false;
+            }
+            if (action == MotionEvent.ACTION_UP || action == MotionEvent.ACTION_CANCEL) {
+                resetGesture(rv, true);
+                return false;
+            }
+            if (action != MotionEvent.ACTION_MOVE) return false;
+            if (lockedVertical || lockedChild) return false;
+
+            if (velocityTracker != null) velocityTracker.addMovement(ev);
+            int idx = ev.findPointerIndex(activePointerId);
+            if (idx < 0) idx = 0;
+            lastX = ev.getX(idx);
+            lastY = ev.getY(idx);
+            float dx = lastX - downX;
+            float dy = lastY - downY;
+            float absDx = Math.abs(dx);
+            float absDy = Math.abs(dy);
+
+            if (absDy > touchSlop && absDy >= absDx) {
+                lockedVertical = true;
+                return false;
+            }
+            if (absDx > touchSlop && absDx > absDy * 1.3f) {
+                if (rv instanceof ViewGroup && canChildScrollHorizontally((ViewGroup) rv, dx, downX, downY)) {
+                    lockedChild = true;
+                    return false;
+                }
+                swiping = true;
+                ViewParent parent = rv.getParent();
+                if (parent != null) parent.requestDisallowInterceptTouchEvent(true);
+                return true;
+            }
+            return false;
+        }
+
+        void onTouchEvent(View rv, MotionEvent ev) {
+            if (rv == null || ev == null || !swiping) return;
+            Context ctx = rv.getContext();
+            if (velocityTracker != null) velocityTracker.addMovement(ev);
+            int action = ev.getActionMasked();
+            int idx = ev.findPointerIndex(activePointerId);
+            if (idx < 0) idx = 0;
+
+            switch (action) {
+                case MotionEvent.ACTION_MOVE: {
+                    lastX = ev.getX(idx);
+                    lastY = ev.getY(idx);
+                    float dx = lastX - downX;
+                    int dir = dx < 0f ? 1 : -1;
+                    boolean canStep = canStepActiveTab(ctx, dir);
+                    rv.animate().cancel();
+                    rv.setTranslationX(computeDampedSwipeOffset(dx, canStep, maxDragOffsetPx));
+                    break;
+                }
+                case MotionEvent.ACTION_UP: {
+                    lastX = ev.getX(idx);
+                    lastY = ev.getY(idx);
+                    float dx = lastX - downX;
+                    float dy = lastY - downY;
+                    float vx = 0f;
+                    if (velocityTracker != null) {
+                        velocityTracker.computeCurrentVelocity(1000, maxFlingVelocity);
+                        vx = velocityTracker.getXVelocity(activePointerId);
+                    }
+                    float distThresh = rv.getWidth() > 0
+                        ? Math.min(distanceThresholdPx, rv.getWidth() * 0.16f)
+                        : distanceThresholdPx;
+                    int delta = computeSwipeDirection(
+                        dx, dy, vx, touchSlop, distThresh, Math.max(minFlingVelocity * 2f, 450f));
+                    boolean switched = delta != 0 && stepActiveTab(ctx, delta);
+                    resetGesture(rv, false);
+                    if (switched) {
+                        try { rv.performHapticFeedback(HapticFeedbackConstants.CLOCK_TICK); } catch (Throwable ignored) { }
+                        animateSettle(rv, delta * entrySlidePx);
+                    } else {
+                        animateSettle(rv, rv.getTranslationX());
+                    }
+                    break;
+                }
+                case MotionEvent.ACTION_CANCEL:
+                    resetGesture(rv, true);
+                    break;
+                default:
+                    break;
+            }
+        }
+
+        void onRequestDisallowInterceptTouchEvent(boolean disallow) {
+            if (disallow) {
+                View rv = listRef.get();
+                resetGesture(rv, true);
+            }
+        }
+
+        void resetImmediate() {
+            View rv = listRef.get();
+            resetGesture(rv, false);
+            if (rv != null) {
+                rv.animate().cancel();
+                if (rv.getTranslationX() != 0f) rv.setTranslationX(0f);
+            }
+        }
+
+        private void resetGesture(View rv, boolean settleTranslation) {
+            tracking = false;
+            lockedVertical = false;
+            lockedChild = false;
+            swiping = false;
+            activePointerId = MotionEvent.INVALID_POINTER_ID;
+            if (velocityTracker != null) {
+                velocityTracker.recycle();
+                velocityTracker = null;
+            }
+            ViewParent pager = pagerRef != null ? pagerRef.get() : null;
+            if (pager != null) {
+                pager.requestDisallowInterceptTouchEvent(false);
+            }
+            if (settleTranslation && rv != null && rv.getTranslationX() != 0f) {
+                animateSettle(rv, rv.getTranslationX());
+            }
+        }
+
+        private static void animateSettle(View rv, float fromTx) {
+            if (rv == null) return;
+            rv.animate().cancel();
+            boolean animOn = true;
+            try {
+                animOn = Build.VERSION.SDK_INT < Build.VERSION_CODES.O || ValueAnimator.areAnimatorsEnabled();
+            } catch (Throwable ignored) { }
+            if (!animOn || Math.abs(fromTx) < 0.5f) {
+                rv.setTranslationX(0f);
+                return;
+            }
+            rv.setTranslationX(fromTx);
+            rv.animate()
+                .translationX(0f)
+                .setDuration(175L)
+                .setInterpolator(new DecelerateInterpolator(1.5f))
+                .start();
+        }
+
+        private ViewParent resolveViewPager(View start) {
+            ViewParent cached = pagerRef != null ? pagerRef.get() : null;
+            if (cached != null) return cached;
+            Context ctx = start.getContext();
+            int pagerId = ctx.getResources().getIdentifier("pager", "id", ctx.getPackageName());
+            for (ViewParent p = start.getParent(); p != null; p = p.getParent()) {
+                if (isViewPager(p, pagerId)) {
+                    pagerRef = new WeakReference<>(p);
+                    return p;
+                }
+            }
+            return null;
+        }
+
+        private static boolean isViewPager(ViewParent parent, int pagerId) {
+            if (parent instanceof View && pagerId != 0 && ((View) parent).getId() == pagerId) {
+                return true;
+            }
+            for (Class<?> c = parent.getClass(); c != null && c != ViewGroup.class && c != Object.class; c = c.getSuperclass()) {
+                String name = c.getName();
+                if ("com.zing.v4.view.ViewPager".equals(name)
+                        || "androidx.viewpager.widget.ViewPager".equals(name)
+                        || "androidx.viewpager2.widget.ViewPager2".equals(name)
+                        || c.getSimpleName().contains("ViewPager")) {
+                    return true;
+                }
+            }
+            return false;
+        }
+
+        private static boolean canChildScrollHorizontally(ViewGroup group, float dx, float x, float y) {
+            int direction = dx > 0f ? -1 : 1;
+            int scrollX = group.getScrollX();
+            int scrollY = group.getScrollY();
+            for (int i = group.getChildCount() - 1; i >= 0; i--) {
+                View child = group.getChildAt(i);
+                if (child.getVisibility() != View.VISIBLE) continue;
+                float cx = x + scrollX - child.getLeft() - child.getTranslationX();
+                float cy = y + scrollY - child.getTop() - child.getTranslationY();
+                if (cx < 0f || cx >= child.getWidth() || cy < 0f || cy >= child.getHeight()) continue;
+                if (child.canScrollHorizontally(direction)) return true;
+                if (child instanceof ViewGroup
+                        && canChildScrollHorizontally((ViewGroup) child, dx, cx, cy)) {
+                    return true;
+                }
+            }
+            return false;
         }
     }
 }
