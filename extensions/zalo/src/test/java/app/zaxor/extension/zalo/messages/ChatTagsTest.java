@@ -137,4 +137,46 @@ public class ChatTagsTest {
         assertEquals(5, resetKeys.size());
         assertFalse(resetKeys.contains(perAccountKey));
     }
+
+    @Test
+    public void quickTabCreationDragReorderBatchDeleteAndCardBlendWorkPurely() {
+        List<ChatTags.Tag> list = new ArrayList<>();
+        assertEquals("T\u00f9y ch\u1ecdn", ChatTags.nextQuickTabName(list, true));
+        assertEquals("Custom", ChatTags.nextQuickTabName(list, false));
+
+        int c1 = ChatTags.nextUnusedColor(list);
+        list.add(new ChatTags.Tag("t1", "T\u00f9y ch\u1ecdn", c1));
+        assertEquals("T\u00f9y ch\u1ecdn 2", ChatTags.nextQuickTabName(list, true));
+
+        int c2 = ChatTags.nextUnusedColor(list);
+        assertTrue("Second quick tab should pick a distinct color", c2 != c1);
+        list.add(new ChatTags.Tag("t2", "CTY", c2));
+        list.add(new ChatTags.Tag("t3", "VIP", ChatTags.nextUnusedColor(list)));
+
+        // Reorder forward and backward cleanly
+        List<ChatTags.Tag> moved = ChatTags.reorderTags(list, 0, 2);
+        assertEquals("t2", moved.get(0).id);
+        assertEquals("t3", moved.get(1).id);
+        assertEquals("t1", moved.get(2).id);
+
+        List<ChatTags.Tag> movedBack = ChatTags.reorderTags(moved, 2, 0);
+        assertEquals("t1", movedBack.get(0).id);
+        assertEquals(3, ChatTags.reorderTags(movedBack, -1, 5).size());
+
+        // Batch delete preserves survivor order
+        Set<String> deleteSet = new LinkedHashSet<>(Arrays.asList("t1", "t3"));
+        List<ChatTags.Tag> remaining = ChatTags.removeTagsByIds(list, deleteSet);
+        assertEquals(1, remaining.size());
+        assertEquals("t2", remaining.get(0).id);
+
+        // Card blend stays opaque and shifts surface toward accent
+        int blended = ChatTags.blendRowCardColor(0xFF202020, 0xFF0060FF);
+        assertEquals(0xFF000000, blended & 0xFF000000);
+        assertTrue((blended & 0xFF) > 0x40);
+
+        for (int i = 0; i < ChatTags.PALETTE.length; i++) {
+            assertFalse(ChatTags.colorName(i, true).isEmpty());
+            assertFalse(ChatTags.colorName(i, false).isEmpty());
+        }
+    }
 }

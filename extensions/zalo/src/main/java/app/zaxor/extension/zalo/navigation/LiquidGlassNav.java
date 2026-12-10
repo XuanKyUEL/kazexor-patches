@@ -102,7 +102,7 @@ public final class LiquidGlassNav {
     }
 
     /** Registers a floating header/button/strip glass view so live config changes update it in place. */
-    static void registerHeader(LiquidGlassView view) {
+    public static void registerHeader(LiquidGlassView view) {
         if (view == null) return;
         HEADERS.put(view, Boolean.TRUE);
         applyHeaderLook(view, GlassConfig.fromPrefs(view.getContext()));
@@ -392,7 +392,7 @@ public final class LiquidGlassNav {
      * Light theme: a white pill over white content needs an edge and a soft shadow to read as a
      * separate layer (the lens rim highlight is white too).
      */
-    static void applyThemeEdge(LiquidGlassView view, boolean dark) {
+    public static void applyThemeEdge(LiquidGlassView view, boolean dark) {
         if (ChatScreenGlass.isSoftBlurEnabled(view.getContext()) || dark) return;
         view.setLensHairline(true);
         view.setElevation(dp(view, LIGHT_ELEVATION_DP));

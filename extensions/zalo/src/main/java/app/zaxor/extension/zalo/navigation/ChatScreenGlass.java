@@ -705,11 +705,13 @@ public final class ChatScreenGlass {
                 addView(piece, new FrameLayout.LayoutParams(0, 0));
                 LiquidGlassNav.registerHeader(piece);
                 LiquidGlassNav.applyThemeEdge(piece, dark);
-                if (!dark || (i == 1 && TAG_SEARCH_PAGE_GLASS.equals(tag))) {
-                    GradientDrawable rim = new GradientDrawable();
-                    rim.setColor(Color.TRANSPARENT);
-                    rim.setCornerRadius(dp(18));
-                    rim.setStroke(Math.max(1, dp(1)), dark ? 0x66FFFFFF : 0x59000000);
+                if (!ChatScreenGlass.isSoftBlurEnabled(getContext())) {
+                    GradientDrawable rim = new GradientDrawable(
+                        GradientDrawable.Orientation.TOP_BOTTOM,
+                        dark ? new int[] { 0x1AFFFFFF, 0x04FFFFFF, 0x0BFFFFFF }
+                             : new int[] { 0x36FFFFFF, 0x08FFFFFF, 0x14FFFFFF });
+                    rim.setCornerRadius(dp(20));
+                    rim.setStroke(Math.max(1, dp(1)), dark ? 0x54FFFFFF : 0x4E25374D);
                     piece.setForeground(rim);
                 }
             }
@@ -728,7 +730,7 @@ public final class ChatScreenGlass {
 
         void header(View back, View titleAnchor, View rightBtn) {
             getLocationInWindow(origin);
-            int circleSize = dp(36);
+            int circleSize = dp(40);
             circle(0, back, circleSize);
             circle(2, rightBtn, circleSize);
             if (titleAnchor == null || !titleAnchor.isShown() || rightBtn == null || !rightBtn.isShown()
@@ -741,7 +743,7 @@ public final class ChatScreenGlass {
             rightBtn.getLocationInWindow(position);
             int rightBtnLeft = position[0] - origin[0];
             int centerY = (position[1] - origin[1]) + rightBtn.getHeight() / 2;
-            int gap = dp(4);
+            int gap = dp(5);
             int right = pieces[2].getLeft() - gap;
             if (back != null && back.isShown()) {
                 left = pieces[0].getRight() + gap;
@@ -757,7 +759,7 @@ public final class ChatScreenGlass {
                     break;
                 }
             }
-            int pillHeight = Math.round(circleSize * 1.3f);
+            int pillHeight = Math.round(circleSize * 1.15f);
             place(1, left, centerY - pillHeight / 2, right - left, pillHeight);
         }
 
@@ -771,7 +773,7 @@ public final class ChatScreenGlass {
             int rightCenterX = (position[0] - origin[0]) + rightBtn.getWidth() / 2;
             int rightCenterY = (position[1] - origin[1]) + rightBtn.getHeight() / 2;
 
-            int circleSize = Math.min(dp(36), Math.min(leftBtn.getWidth(), rightBtn.getWidth()));
+            int circleSize = Math.min(dp(38), Math.min(leftBtn.getWidth(), rightBtn.getWidth()));
             int baseHeight = dp(36);
             if (input instanceof TextView && ((TextView) input).getLineCount() > 1) {
                 baseHeight = Math.max(baseHeight, input.getHeight());

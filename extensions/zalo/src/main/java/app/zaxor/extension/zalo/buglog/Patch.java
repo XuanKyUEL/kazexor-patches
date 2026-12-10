@@ -93,7 +93,7 @@ public enum Patch {
     CONVERSATION_GLASS_MENU("conversation-glass-menu", "navigation.ConversationGlass"),
     SEARCH_RECENT_CONTACTS_GRID("search-recent-contacts-grid", "navigation.SearchRecentContactsGrid"),
     READ_ONLY_CHATS("read-only-chats", "chat.ReadOnlyChats"),
-    INBOX_FILTER_CHIPS("inbox-filter-chips", "messages.InboxFilter", "messages.ChatTags"),
+    INBOX_FILTER_CHIPS("inbox-filter-chips", "messages.InboxFilter", "messages.InboxTabDock", "messages.ChatTags"),
     HIDE_ZALO_UPDATE_PROMPTS("hide-zalo-update-prompts", "extras.ZaxorExtras#isZaloUpdatePromptsHidden"),
     CONFIRM_BEFORE_CALL("confirm-before-call", "call.CallConfirmation"),
     NOTIFICATION_HISTORY("notification-history", "messages.NotificationHistory", "messages.NotificationHistoryPage"),

@@ -1801,8 +1801,8 @@ public final class ZaxorSettingsPage {
             LinearLayout chipGroup = ZaloUi.linkedRows(list, context, darkMode);
             String chipLabel = vietnamese ? "Tab phân loại chat & Tem chat" : "Chat filter tabs & Custom tags";
             String chipNote = vietnamese
-                ? "Thanh lọc kính lỏng (Tất cả · Chưa đọc · Cá nhân · Nhóm · Người lạ · OA) + Tem chat tùy chỉnh & đếm tin chưa đọc"
-                : "Liquid Glass filter tabs (All · Unread · Direct · Groups · Strangers · OA) + custom colored Chat Tags & live unread counts";
+                ? "Thanh tab kính lỏng nổi thay thế Ưu tiên/Khác: Tất cả · Tab màu tùy chỉnh · Ưu tiên · Khác · Chưa đọc · Nhóm · Người lạ · OA, bấm + thêm tab ngay & nhấn giữ sửa trực tiếp bên trên"
+                : "Floating Liquid Glass tab dock replacing Priority/Other: All · Custom colored tabs · Priority · Other · Unread · Groups · Strangers · OA, 1-tap + quick add & direct inline top editor";
             boolean chipMasterOn = prefs.getBoolean(ZaxorPrefs.INBOX_FILTER_CHIPS, true);
             boolean tagsOn = prefs.getBoolean(ZaxorPrefs.CHAT_TAGS_ENABLED, true);
             View[] chipChildren = new View[6];
@@ -1867,7 +1867,7 @@ public final class ZaxorSettingsPage {
             ZaloUi.setRowNote(ZaloUi.rowTitle(chipChildren[4]), badgeLabel, badgeNote, darkMode);
             SettingsSearch.tagKeywords(chipChildren[4], "tem chat badge pill row preview nhan mau dong chat");
 
-            String manageTitle = vietnamese ? "Quản lý tem chat (Tạo / Sửa màu tem)" : "Manage chat tags (Create / Recolor)";
+            String manageTitle = vietnamese ? "Quản lý tab phân loại (Sửa tên / Kéo sắp xếp / Đổi màu)" : "Manage custom tabs (Rename / Reorder / Color)";
             View manageRow = ZaloUi.row(context, manageTitle, ZaloUi.zdsIcon(context, "setting", darkMode), true, darkMode, null);
             TextView manageLabel = ZaloUi.rowTitle(manageRow);
             Runnable updateTagCountNote = () -> {

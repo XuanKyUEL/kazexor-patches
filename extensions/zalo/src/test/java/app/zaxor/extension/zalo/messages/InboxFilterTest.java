@@ -11,6 +11,8 @@ public class InboxFilterTest {
     public void matchesAllSixModesAccurately() {
         // Direct unread friend
         assertTrue(InboxFilter.matches(InboxFilter.Mode.ALL, true, false, false, false));
+        assertTrue(InboxFilter.matches(InboxFilter.Mode.PRIORITY, true, false, false, false));
+        assertFalse(InboxFilter.matches(InboxFilter.Mode.OTHER, true, false, false, false));
         assertTrue(InboxFilter.matches(InboxFilter.Mode.UNREAD, true, false, false, false));
         assertTrue(InboxFilter.matches(InboxFilter.Mode.DIRECT, true, false, false, false));
         assertFalse(InboxFilter.matches(InboxFilter.Mode.GROUPS, true, false, false, false));
@@ -19,6 +21,8 @@ public class InboxFilterTest {
 
         // Read group
         assertTrue(InboxFilter.matches(InboxFilter.Mode.ALL, false, true, false, false));
+        assertTrue(InboxFilter.matches(InboxFilter.Mode.PRIORITY, false, true, false, false));
+        assertFalse(InboxFilter.matches(InboxFilter.Mode.OTHER, false, true, false, false));
         assertFalse(InboxFilter.matches(InboxFilter.Mode.UNREAD, false, true, false, false));
         assertFalse(InboxFilter.matches(InboxFilter.Mode.DIRECT, false, true, false, false));
         assertTrue(InboxFilter.matches(InboxFilter.Mode.GROUPS, false, true, false, false));
@@ -26,11 +30,15 @@ public class InboxFilterTest {
         assertFalse(InboxFilter.matches(InboxFilter.Mode.OA, false, true, false, false));
 
         // Unread stranger
+        assertTrue(InboxFilter.matches(InboxFilter.Mode.OTHER, true, false, true, false));
+        assertFalse(InboxFilter.matches(InboxFilter.Mode.PRIORITY, true, false, true, false));
         assertTrue(InboxFilter.matches(InboxFilter.Mode.STRANGERS, true, false, true, false));
         assertTrue(InboxFilter.matches(InboxFilter.Mode.UNREAD, true, false, true, false));
         assertFalse(InboxFilter.matches(InboxFilter.Mode.DIRECT, true, false, true, false));
 
         // Official Account
+        assertTrue(InboxFilter.matches(InboxFilter.Mode.OTHER, false, false, false, true));
+        assertFalse(InboxFilter.matches(InboxFilter.Mode.PRIORITY, false, false, false, true));
         assertTrue(InboxFilter.matches(InboxFilter.Mode.OA, false, false, false, true));
         assertFalse(InboxFilter.matches(InboxFilter.Mode.DIRECT, false, false, false, true));
         assertFalse(InboxFilter.matches(InboxFilter.Mode.STRANGERS, false, false, true, true));
@@ -40,6 +48,10 @@ public class InboxFilterTest {
     public void labelsAreLocalizedInVietnameseAndEnglish() {
         assertEquals("T\u1ea5t c\u1ea3", InboxFilter.Mode.ALL.label(true));
         assertEquals("All", InboxFilter.Mode.ALL.label(false));
+        assertEquals("\u01afu ti\u00ean", InboxFilter.Mode.PRIORITY.label(true));
+        assertEquals("Priority", InboxFilter.Mode.PRIORITY.label(false));
+        assertEquals("Kh\u00e1c", InboxFilter.Mode.OTHER.label(true));
+        assertEquals("Other", InboxFilter.Mode.OTHER.label(false));
         assertEquals("Ch\u01b0a \u0111\u1ecdc", InboxFilter.Mode.UNREAD.label(true));
         assertEquals("Ng\u01b0\u1eddi l\u1ea1", InboxFilter.Mode.STRANGERS.label(true));
         assertEquals("OA", InboxFilter.Mode.OA.label(true));
@@ -52,6 +64,8 @@ public class InboxFilterTest {
         assertEquals(InboxFilter.Mode.ALL, InboxFilter.parseMode("UNKNOWN"));
         assertEquals(InboxFilter.Mode.UNREAD, InboxFilter.parseMode("unread"));
         assertEquals(InboxFilter.Mode.GROUPS, InboxFilter.parseMode(" GROUPS "));
+        assertEquals(InboxFilter.Mode.PRIORITY, InboxFilter.parseMode("priority"));
+        assertEquals(InboxFilter.Mode.OTHER, InboxFilter.parseMode(" OTHER "));
         assertEquals(InboxFilter.Mode.OA, InboxFilter.parseMode("oa"));
     }
 
@@ -86,6 +100,8 @@ public class InboxFilterTest {
 
         InboxFilter.CountSnapshot snap = new InboxFilter.CountSnapshot(modeUnread, tagUnread);
         assertEquals(0, snap.unreadFor(InboxFilter.Mode.ALL));
+        assertEquals(2, snap.unreadFor(InboxFilter.Mode.PRIORITY));
+        assertEquals(2, snap.unreadFor(InboxFilter.Mode.OTHER));
         assertEquals(4, snap.unreadFor(InboxFilter.Mode.UNREAD));
         assertEquals(1, snap.unreadFor(InboxFilter.Mode.DIRECT));
         assertEquals(1, snap.unreadFor(InboxFilter.Mode.GROUPS));
@@ -107,5 +123,36 @@ public class InboxFilterTest {
         // Tie on pin & timestamp: preserves original index order
         assertTrue(InboxFilter.compareRowEntries(false, 5000L, 1, false, 5000L, 4) < 0);
         assertEquals(0, InboxFilter.compareRowEntries(true, 5000L, 2, true, 5000L, 2));
+    }
+
+    @Test
+    public void tabDockEasingBadgesAndFrostedGlassColorsAreWellBehaved() {
+        assertEquals(0f, InboxTabDock.easeSlide(0f), 0.0001f);
+        assertEquals(1f, InboxTabDock.easeSlide(1f), 0.0001f);
+        assertEquals(0f, InboxTabDock.easeSlide(-0.5f), 0.0001f);
+        assertEquals(1f, InboxTabDock.easeSlide(1.5f), 0.0001f);
+        float mid = InboxTabDock.easeSlide(0.3f);
+        assertTrue("Exponential ease should accelerate quickly (" + mid + ")", mid > 0.75f && mid < 1f);
+        assertTrue(InboxTabDock.easeSlide(0.6f) > mid);
+
+        assertEquals("", InboxTabDock.formatBadgeText(0));
+        assertEquals("", InboxTabDock.formatBadgeText(-3));
+        assertEquals("4", InboxTabDock.formatBadgeText(4));
+        assertEquals("99", InboxTabDock.formatBadgeText(99));
+        assertEquals("99+", InboxTabDock.formatBadgeText(100));
+
+        int[] darkPill = InboxTabDock.resolveActivePillColors(true);
+        int[] lightPill = InboxTabDock.resolveActivePillColors(false);
+        assertEquals(3, darkPill.length);
+        assertEquals(3, lightPill.length);
+        assertTrue(((darkPill[0] >>> 24) & 0xFF) >= 0x90);
+        assertTrue(((lightPill[0] >>> 24) & 0xFF) >= 0x90);
+
+        int[] darkFrost = InboxTabDock.resolveFrostedGradientColors(0xFF0068FF, true);
+        int[] lightFrost = InboxTabDock.resolveFrostedGradientColors(0xFF10B981, false);
+        assertEquals(0x000068FF, darkFrost[0] & 0x00FFFFFF);
+        assertEquals(0x000068FF, darkFrost[1] & 0x00FFFFFF);
+        assertTrue(((darkFrost[1] >>> 24) & 0xFF) > ((darkFrost[0] >>> 24) & 0xFF));
+        assertEquals(0x0010B981, lightFrost[2] & 0x00FFFFFF);
     }
 }

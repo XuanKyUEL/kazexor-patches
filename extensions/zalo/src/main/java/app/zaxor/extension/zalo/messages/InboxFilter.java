@@ -1,22 +1,19 @@
 package app.zaxor.extension.zalo.messages;
 
 import android.content.Context;
-import android.graphics.Color;
-import android.graphics.Typeface;
-import android.graphics.drawable.GradientDrawable;
+import android.content.res.ColorStateList;
+import android.graphics.drawable.Drawable;
+import android.graphics.drawable.RippleDrawable;
 import android.os.Build;
 import android.os.Handler;
 import android.os.Looper;
-import android.util.TypedValue;
 import android.view.Gravity;
-import android.view.HapticFeedbackConstants;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.FrameLayout;
-import android.widget.HorizontalScrollView;
 import android.widget.LinearLayout;
 import android.widget.RelativeLayout;
-import android.widget.TextView;
+import android.widget.Toast;
 
 import java.lang.ref.WeakReference;
 import java.lang.reflect.Field;
@@ -30,31 +27,32 @@ import java.util.Locale;
 import java.util.Map;
 import java.util.WeakHashMap;
 
-import app.zaxor.aurora.AuroraMotion;
 import app.zaxor.extension.zalo.buglog.Patch;
 import app.zaxor.extension.zalo.buglog.ZaxorLog;
 import app.zaxor.extension.zalo.navigation.ChatScreenGlass;
-import app.zaxor.extension.zalo.navigation.LiquidGlassNav;
-import app.zaxor.extension.zalo.navigation.liquidglass.LiquidGlassView;
 import app.zaxor.extension.zalo.settings.ZaxorPrefs;
 import app.zaxor.extension.zalo.shared.ZaloEnv;
 import app.zaxor.extension.zalo.ui.ZaloUi;
 
 /**
- * Horizontal quick-filter chip bar at the top of Zalo's Messages tab
- * (All, Unread, Direct, Groups, Strangers, OA + dynamic local custom Chat Tags "Tem chat")
- * with live unread counters, quick "+ Tag" manager trigger, and real-time Liquid Glass backdrop.
+ * Floating iOS 27.3 RC Liquid Glass chat-classifier tab dock at the top of Zalo's Messages tab
+ * (All, custom colored frosted-glass user tabs, Priority, Other, Unread, Direct, Groups,
+ * Strangers, OA) with glowing 18dp red unread badges, in-place {@code ZdsTabBar} replacement,
+ * 1-tap {@code +} quick tab creation, anchored color popover, and direct top inline editor.
  */
 public final class InboxFilter {
     private InboxFilter() { }
 
     private static final String TAG = "InboxFilter";
     private static final String BAR_TAG = "zaxor-inbox-filter-bar";
+    private static final String ZDS_TAB_BAR_CLASS = "com.zing.zalo.zdesign.component.tab.ZdsTabBar";
     private static final String MY_CLOUD_UID = "204278670";
     private static final String ZALO_SYSTEM_UID = "68386082";
 
     public enum Mode {
         ALL,
+        PRIORITY,
+        OTHER,
         UNREAD,
         DIRECT,
         GROUPS,
@@ -64,6 +62,8 @@ public final class InboxFilter {
         public String label(boolean vietnamese) {
             switch (this) {
                 case ALL: return vietnamese ? "T\u1ea5t c\u1ea3" : "All";
+                case PRIORITY: return vietnamese ? "\u01afu ti\u00ean" : "Priority";
+                case OTHER: return vietnamese ? "Kh\u00e1c" : "Other";
                 case UNREAD: return vietnamese ? "Ch\u01b0a \u0111\u1ecdc" : "Unread";
                 case DIRECT: return vietnamese ? "C\u00e1 nh\u00e2n" : "Direct";
                 case GROUPS: return vietnamese ? "Nh\u00f3m" : "Groups";
@@ -115,6 +115,7 @@ public final class InboxFilter {
     private static final WeakHashMap<View, WeakReference<BarHandle>> BARS = new WeakHashMap<>();
     private static volatile Mode activeMode = Mode.ALL;
     private static volatile String activeTagId;
+    private static volatile String pendingScrollTagId;
     private static volatile boolean defaultApplied;
     private static volatile CountSnapshot lastCounts = CountSnapshot.empty();
 
@@ -216,6 +217,21 @@ public final class InboxFilter {
         MessagesTab.refreshList(Patch.INBOX_FILTER_CHIPS);
     }
 
+    /** Selects a custom tag directly without toggling off (used by the floating glass tab dock). */
+    public static void selectTagId(String tagId) {
+        String clean = ChatTags.sanitizeTagId(tagId);
+        if (clean.isEmpty()) {
+            setActiveMode(Mode.ALL);
+            return;
+        }
+        defaultApplied = true;
+        if (clean.equals(activeTagId) && activeMode == Mode.ALL) return;
+        activeTagId = clean;
+        activeMode = Mode.ALL;
+        refreshAllBars(true);
+        MessagesTab.refreshList(Patch.INBOX_FILTER_CHIPS);
+    }
+
     public static void setActiveTagId(String tagId) {
         String clean = ChatTags.sanitizeTagId(tagId);
         if (clean.isEmpty()) {
@@ -279,6 +295,8 @@ public final class InboxFilter {
     public static boolean matches(Mode mode, boolean unread, boolean group, boolean stranger, boolean official) {
         if (mode == null || mode == Mode.ALL) return true;
         switch (mode) {
+            case PRIORITY: return !stranger && !official;
+            case OTHER: return stranger || official;
             case UNREAD: return unread;
             case GROUPS: return group;
             case OA: return official;
@@ -301,6 +319,11 @@ public final class InboxFilter {
             modeUnread[Mode.STRANGERS.ordinal()]++;
         } else {
             modeUnread[Mode.DIRECT.ordinal()]++;
+        }
+        if (!stranger && !official) {
+            modeUnread[Mode.PRIORITY.ordinal()]++;
+        } else {
+            modeUnread[Mode.OTHER.ordinal()]++;
         }
         if (tagUnread != null && assignedTagIds != null && !assignedTagIds.isEmpty()) {
             for (String tagId : assignedTagIds) {
@@ -433,7 +456,7 @@ public final class InboxFilter {
         }
     }
 
-    /** Hooked at the end of MessagesView.o5(...) to attach the horizontal filter & tag bar. */
+    /** Hooked at the end of MessagesView.o5(...) to attach the floating Liquid Glass tab dock. */
     public static void attachFilterBar(View root) {
         if (root == null) return;
         try {
@@ -448,47 +471,21 @@ public final class InboxFilter {
                 ZaxorLog.w(Patch.INBOX_FILTER_CHIPS, TAG, "recycler_view_msgList unavailable");
                 return;
             }
-            ViewGroup parent = (ViewGroup) listView.getParent();
-            boolean dark = ZaloUi.isDarkMode(context, root);
-            int barHeightPx = ZaloUi.px(context, 46);
 
-            boolean overlayMode = !(parent instanceof LinearLayout
-                && ((LinearLayout) parent).getOrientation() == LinearLayout.VERTICAL);
-
-            BarHandle handle = buildBar(context, dark, listView, barHeightPx, overlayMode);
-            if (!overlayMode) {
-                int idx = parent.indexOfChild(listView);
-                LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(
-                    ViewGroup.LayoutParams.MATCH_PARENT, barHeightPx);
-                parent.addView(handle.rootView, Math.max(0, idx), lp);
-            } else {
-                handle.baseTopPadding = listView.getPaddingTop();
-                ViewGroup.LayoutParams lp;
-                if (parent instanceof FrameLayout) {
-                    FrameLayout.LayoutParams flp = new FrameLayout.LayoutParams(
-                        ViewGroup.LayoutParams.MATCH_PARENT, barHeightPx);
-                    flp.gravity = Gravity.TOP;
-                    lp = flp;
-                } else if (parent instanceof RelativeLayout) {
-                    RelativeLayout.LayoutParams rlp = new RelativeLayout.LayoutParams(
-                        ViewGroup.LayoutParams.MATCH_PARENT, barHeightPx);
-                    rlp.addRule(RelativeLayout.ALIGN_PARENT_TOP);
-                    lp = rlp;
-                } else {
-                    lp = new ViewGroup.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, barHeightPx);
-                }
-                parent.addView(handle.rootView, lp);
-                if (listView instanceof ViewGroup) {
-                    ((ViewGroup) listView).setClipToPadding(false);
-                }
+            BarHandle handle = tryMountInPlaceOfNativeTabBar(root, context, listView);
+            if (handle == null) {
+                handle = mountFallbackAboveList(context, listView);
             }
+            if (handle == null) return;
+
+            final BarHandle mounted = handle;
             synchronized (LOCK) {
-                BARS.put(handle.rootView, new WeakReference<>(handle));
+                BARS.put(mounted.rootView, new WeakReference<>(mounted));
             }
-            handle.rootView.addOnAttachStateChangeListener(new View.OnAttachStateChangeListener() {
+            mounted.rootView.addOnAttachStateChangeListener(new View.OnAttachStateChangeListener() {
                 @Override public void onViewAttachedToWindow(View v) {
                     synchronized (LOCK) {
-                        BARS.put(v, new WeakReference<>(handle));
+                        BARS.put(v, new WeakReference<>(mounted));
                     }
                 }
                 @Override public void onViewDetachedFromWindow(View v) {
@@ -506,63 +503,156 @@ public final class InboxFilter {
                     MessagesTab.refreshList(Patch.INBOX_FILTER_CHIPS);
                 }
             }
-            applyBarState(handle, enabled);
-            ZaxorLog.i(Patch.INBOX_FILTER_CHIPS, TAG, "filter bar attached overlay=" + handle.overlayMode);
+            applyBarState(mounted, enabled);
+            ZaxorLog.i(Patch.INBOX_FILTER_CHIPS, TAG,
+                "floating tab dock attached inPlace=" + mounted.inPlaceMode + " overlay=" + mounted.overlayMode);
         } catch (Throwable failure) {
             ZaxorLog.swallowedOnce(Patch.INBOX_FILTER_CHIPS, TAG, "attachFilterBar failed", failure);
         }
     }
 
-    private static BarHandle buildBar(Context context, boolean dark, View listView, int heightPx, boolean overlayMode) {
-        FrameLayout rootView = new FrameLayout(context);
-        rootView.setTag(BAR_TAG);
-        rootView.setClickable(true);
-        rootView.setFocusable(false);
+    /**
+     * Replaces Zalo's native {@code ZdsTabBar} in-place inside its {@link LinearLayout} row so
+     * there is a single floating iOS 27.3 RC Liquid Glass tab dock right below the floating search bar.
+     */
+    private static BarHandle tryMountInPlaceOfNativeTabBar(View root, Context context, View listView) {
+        View zdsTabBar = findViewByClassName(root, ZDS_TAB_BAR_CLASS);
+        if (zdsTabBar == null || !(zdsTabBar.getParent() instanceof View)) return null;
+        View nativeSlot = (View) zdsTabBar.getParent();
+        if (!(nativeSlot.getParent() instanceof LinearLayout)) return null;
+        if (!(nativeSlot.getLayoutParams() instanceof LinearLayout.LayoutParams)) return null;
 
-        // Live GPU Liquid Glass backdrop (only used in overlay mode on Android 12+ where listView is a sibling).
-        LiquidGlassView glassBackdrop = null;
-        if (overlayMode && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
-            glassBackdrop = new LiquidGlassView(context);
-            glassBackdrop.setCornerRadius(0f);
-            glassBackdrop.setClickable(false);
-            glassBackdrop.setFocusable(false);
-            glassBackdrop.setPressEffect(false);
-            glassBackdrop.setSampleNearestSourceEdge(true);
-            glassBackdrop.setBackdropSource(listView);
-            glassBackdrop.setBackdropBaseColor(LiquidGlassNav.resolveBackdropBaseColor(listView, context));
-            glassBackdrop.setDynamicBackground(true);
-            rootView.addView(glassBackdrop, new FrameLayout.LayoutParams(
-                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
+        LinearLayout tabRow = (LinearLayout) nativeSlot.getParent();
+        InboxTabDock dock = createDock(context, listView, false);
+        dock.setTag(BAR_TAG);
+
+        LinearLayout.LayoutParams dockLp = new LinearLayout.LayoutParams(
+            ViewGroup.LayoutParams.MATCH_PARENT, ZaloUi.px(context, InboxTabDock.DOCK_HEIGHT_DP));
+        dockLp.gravity = Gravity.BOTTOM;
+        int sideMargin = ZaloUi.px(context, InboxTabDock.DOCK_SIDE_MARGIN_DP);
+        dockLp.setMarginStart(sideMargin);
+        dockLp.setMarginEnd(sideMargin);
+
+        // Save stock geometry so disabling InboxFilter restores native ZdsTabBar cleanly.
+        LinearLayout.LayoutParams origSlotLp = (LinearLayout.LayoutParams) nativeSlot.getLayoutParams();
+        NativeRowBackup backup = new NativeRowBackup(
+            tabRow, nativeSlot, zdsTabBar,
+            tabRow.getBackground(), tabRow.getPaddingStart(), tabRow.getPaddingTop(),
+            tabRow.getPaddingEnd(), tabRow.getPaddingBottom(),
+            origSlotLp.width, origSlotLp.weight, origSlotLp.getMarginStart(), origSlotLp.getMarginEnd());
+
+        // Detect optional native filter funnel sibling inside tabRow and float it onto the left of "Tất cả".
+        View filterSibling = findNativeFilterSibling(tabRow, nativeSlot);
+        if (filterSibling != null && filterSibling.getLayoutParams() instanceof LinearLayout.LayoutParams) {
+            LinearLayout.LayoutParams flp = (LinearLayout.LayoutParams) filterSibling.getLayoutParams();
+            backup.attachFilterSibling(filterSibling, flp.width, flp.weight, flp.getMarginEnd(), flp.gravity);
         }
 
-        LinearLayout content = new LinearLayout(context);
-        content.setOrientation(LinearLayout.VERTICAL);
+        int insertIndex = Math.max(0, tabRow.indexOfChild(nativeSlot) + 1);
+        tabRow.addView(dock, insertIndex, dockLp);
 
-        HorizontalScrollView scroll = new HorizontalScrollView(context);
-        scroll.setHorizontalScrollBarEnabled(false);
-        scroll.setOverScrollMode(View.OVER_SCROLL_NEVER);
+        return new BarHandle(dock, dock, listView, ZaloUi.px(context, InboxTabDock.DOCK_HEIGHT_DP),
+            false, true, backup);
+    }
 
-        LinearLayout row = new LinearLayout(context);
-        row.setOrientation(LinearLayout.HORIZONTAL);
-        row.setGravity(Gravity.CENTER_VERTICAL);
-        int padH = ZaloUi.px(context, 12);
-        row.setPadding(padH, ZaloUi.px(context, 6), padH, ZaloUi.px(context, 6));
+    private static BarHandle mountFallbackAboveList(Context context, View listView) {
+        ViewGroup parent = (ViewGroup) listView.getParent();
+        int wrapperHeightPx = ZaloUi.px(context, InboxTabDock.DOCK_HEIGHT_DP + 8);
+        boolean overlayMode = !(parent instanceof LinearLayout
+            && ((LinearLayout) parent).getOrientation() == LinearLayout.VERTICAL);
 
-        scroll.addView(row, new ViewGroup.LayoutParams(
-            ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.MATCH_PARENT));
+        FrameLayout wrapper = new FrameLayout(context);
+        wrapper.setTag(BAR_TAG);
+        wrapper.setClipChildren(false);
+        wrapper.setClipToPadding(false);
 
-        content.addView(scroll, new LinearLayout.LayoutParams(
-            ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f));
+        InboxTabDock dock = createDock(context, listView, overlayMode);
+        FrameLayout.LayoutParams dockLp = new FrameLayout.LayoutParams(
+            ViewGroup.LayoutParams.MATCH_PARENT, ZaloUi.px(context, InboxTabDock.DOCK_HEIGHT_DP),
+            Gravity.CENTER_VERTICAL);
+        int sideMargin = ZaloUi.px(context, InboxTabDock.DOCK_SIDE_MARGIN_DP);
+        dockLp.setMarginStart(sideMargin);
+        dockLp.setMarginEnd(sideMargin);
+        wrapper.addView(dock, dockLp);
 
-        View divider = new View(context);
-        divider.setBackgroundColor(ZaloUi.divider(context, dark));
-        content.addView(divider, new LinearLayout.LayoutParams(
-            ViewGroup.LayoutParams.MATCH_PARENT, Math.max(1, ZaloUi.px(context, 0.5f))));
+        BarHandle handle = new BarHandle(wrapper, dock, listView, wrapperHeightPx, overlayMode, false, null);
+        if (!overlayMode) {
+            int idx = parent.indexOfChild(listView);
+            LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, wrapperHeightPx);
+            parent.addView(wrapper, Math.max(0, idx), lp);
+        } else {
+            handle.baseTopPadding = listView.getPaddingTop();
+            ViewGroup.LayoutParams lp;
+            if (parent instanceof FrameLayout) {
+                FrameLayout.LayoutParams flp = new FrameLayout.LayoutParams(
+                    ViewGroup.LayoutParams.MATCH_PARENT, wrapperHeightPx);
+                flp.gravity = Gravity.TOP;
+                lp = flp;
+            } else if (parent instanceof RelativeLayout) {
+                RelativeLayout.LayoutParams rlp = new RelativeLayout.LayoutParams(
+                    ViewGroup.LayoutParams.MATCH_PARENT, wrapperHeightPx);
+                rlp.addRule(RelativeLayout.ALIGN_PARENT_TOP);
+                lp = rlp;
+            } else {
+                lp = new ViewGroup.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, wrapperHeightPx);
+            }
+            parent.addView(wrapper, lp);
+            if (listView instanceof ViewGroup) {
+                ((ViewGroup) listView).setClipToPadding(false);
+            }
+        }
+        return handle;
+    }
 
-        rootView.addView(content, new FrameLayout.LayoutParams(
-            ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
+    private static InboxTabDock createDock(Context context, View listView, boolean alwaysSample) {
+        InboxTabDock dock = new InboxTabDock(context, new InboxTabDock.Callbacks() {
+            @Override
+            public void onSelectAll() {
+                setActiveMode(Mode.ALL);
+            }
 
-        return new BarHandle(rootView, content, row, divider, glassBackdrop, listView, heightPx, overlayMode);
+            @Override
+            public void onSelectMode(Mode mode) {
+                setActiveMode(mode);
+            }
+
+            @Override
+            public void onSelectCustomTag(ChatTags.Tag tag, View tabView, boolean alreadySelected) {
+                if (tag == null) return;
+                if (alreadySelected) {
+                    boolean dark = ZaloUi.isDarkMode(tabView.getContext(), tabView);
+                    boolean vi = ZaloEnv.isVietnamese(Patch.INBOX_FILTER_CHIPS, tabView.getContext());
+                    ChatTags.showColorPopover(tabView, tag.id, dark, vi, () -> refreshAllBars(false));
+                } else {
+                    selectTagId(tag.id);
+                }
+            }
+
+            @Override
+            public void onLongPressTab(String initialTagId) {
+                boolean dark = ZaloUi.isDarkMode(context);
+                boolean vi = ZaloEnv.isVietnamese(Patch.INBOX_FILTER_CHIPS, context);
+                ChatTags.showInlineTabEditor(context, initialTagId, dark, vi, () -> refreshAllBars(false));
+            }
+
+            @Override
+            public void onQuickAddTab() {
+                boolean vi = ZaloEnv.isVietnamese(Patch.INBOX_FILTER_CHIPS, context);
+                ChatTags.Tag created = ChatTags.createQuickTag(context, vi);
+                if (created != null) {
+                    pendingScrollTagId = created.id;
+                    refreshAllBars(false);
+                } else {
+                    Toast.makeText(context,
+                        vi ? "\u0110\u00e3 \u0111\u1ea1t t\u1ed1i \u0111a " + ChatTags.MAX_TAGS + " tab t\u00f9y ch\u1ec9nh"
+                           : "Maximum " + ChatTags.MAX_TAGS + " custom tabs reached",
+                        Toast.LENGTH_SHORT).show();
+                }
+            }
+        });
+        dock.setConversationBackdrop(listView, alwaysSample);
+        return dock;
     }
 
     public static void refreshAllBars(boolean scrollToTop) {
@@ -592,7 +682,9 @@ public final class InboxFilter {
     private static void applyBarState(BarHandle handle, boolean visible) {
         try {
             handle.rootView.setVisibility(visible ? View.VISIBLE : View.GONE);
-            if (handle.overlayMode && handle.listView != null) {
+            if (handle.inPlaceMode && handle.backup != null) {
+                applyInPlaceRowState(handle, visible);
+            } else if (handle.overlayMode && handle.listView != null) {
                 int targetTop = visible ? handle.baseTopPadding + handle.heightPx : handle.baseTopPadding;
                 if (handle.listView.getPaddingTop() != targetTop) {
                     handle.listView.setPadding(
@@ -611,166 +703,139 @@ public final class InboxFilter {
             boolean softBlur = ChatScreenGlass.isSoftBlurEnabled(context);
             boolean showCounts = isShowCountsEnabled(context);
             boolean tagsEnabled = ChatTags.isEnabled(context);
+            List<ChatTags.Tag> tags = tagsEnabled ? ChatTags.getTags(context) : Collections.emptyList();
+            String scrollTarget = pendingScrollTagId;
+            pendingScrollTagId = null;
 
-            // Apply bar background: live LiquidGlassView backdrop (API 31+ overlay) or specular glass or flat surface.
-            if (glassOn && handle.glassBackdrop != null && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
-                handle.glassBackdrop.setVisibility(View.VISIBLE);
-                handle.glassBackdrop.setBackdropBaseColor(
-                    LiquidGlassNav.resolveBackdropBaseColor(handle.listView, context));
-                LiquidGlassNav.styleSurface(handle.glassBackdrop, context, dark, softBlur);
-                handle.rootView.setBackground(null);
-                handle.divider.setBackgroundColor(ChatScreenGlass.resolveHairlineColor(dark, softBlur));
-            } else {
-                if (handle.glassBackdrop != null) {
-                    handle.glassBackdrop.setVisibility(View.GONE);
-                }
-                if (glassOn) {
-                    LiquidGlassNav.GlassConfig config = LiquidGlassNav.GlassConfig.fromPrefs(context);
-                    handle.rootView.setBackground(
-                        ChatScreenGlass.createSurfaceDrawable(context, dark, softBlur, config, 0f, false));
-                    handle.divider.setBackgroundColor(ChatScreenGlass.resolveHairlineColor(dark, softBlur));
-                } else {
-                    handle.rootView.setBackgroundColor(ZaloUi.surface(context, dark));
-                    handle.divider.setBackgroundColor(ZaloUi.divider(context, dark));
-                }
-            }
-
-            CountSnapshot counts = lastCounts;
-            Mode selectedMode = activeMode;
-            String selectedTag = tagsEnabled ? activeTagId : null;
-            int accent = ZaloUi.accentColor(dark);
-            int onAccent = ZaloUi.onAccentColor(dark);
-            int inactiveBg = glassOn
-                ? (dark ? 0x2AFFFFFF : 0xA8FFFFFF)
-                : (dark ? 0xFF23262C : 0xFFF0F2F5);
-            int inactiveBorder = glassOn
-                ? (dark ? 0x38FFFFFF : 0x24000000)
-                : (dark ? 0xFF353A44 : 0xFFE1E5EB);
-            int inactiveText = dark ? 0xFFE2E6EE : 0xFF2B3240;
-            int radius = ZaloUi.px(context, 16);
-            int stroke = Math.max(1, ZaloUi.px(context, 0.75f));
-            int gap = ZaloUi.px(context, 7);
-
-            handle.row.removeAllViews();
-
-            // 1. Built-in classification tabs
-            Mode[] modes = Mode.values();
-            for (int i = 0; i < modes.length; i++) {
-                Mode mode = modes[i];
-                String label = formatChipLabel(mode.label(vietnamese), counts.unreadFor(mode), showCounts);
-                boolean active = selectedTag == null && mode == selectedMode;
-                TextView chip = createChipView(context, label, active, accent, onAccent,
-                    inactiveBg, inactiveBorder, inactiveText, radius, stroke, dark, glassOn);
-                chip.setOnClickListener(v -> {
-                    try { v.performHapticFeedback(HapticFeedbackConstants.CLOCK_TICK); } catch (Throwable ignored) { }
-                    setActiveMode(mode);
-                });
-                LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(
-                    ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-                if (i > 0) lp.setMarginStart(gap);
-                handle.row.addView(chip, lp);
-            }
-
-            // 2. Local custom Chat Tags ("Tem chat") + quick manager button
-            if (tagsEnabled) {
-                List<ChatTags.Tag> tags = ChatTags.getTags(context);
-                View sep = new View(context);
-                sep.setBackgroundColor(inactiveBorder);
-                LinearLayout.LayoutParams sepLp = new LinearLayout.LayoutParams(
-                    Math.max(1, ZaloUi.px(context, 1)), ZaloUi.px(context, 18));
-                sepLp.setMarginStart(ZaloUi.px(context, 9));
-                sepLp.setMarginEnd(ZaloUi.px(context, 2));
-                handle.row.addView(sep, sepLp);
-
-                for (ChatTags.Tag tag : tags) {
-                    boolean active = tag.id.equals(selectedTag);
-                    int tagUnread = counts.unreadForTag(tag.id);
-                    String base = active ? tag.name : ("\u25cf " + tag.name);
-                    String label = formatChipLabel(base, tagUnread, showCounts);
-                    int tagTextOnActive = ChatTags.contrastTextColor(tag.color);
-                    int tagBorder = active ? tag.color : ((tag.color & 0x00FFFFFF) | (dark ? 0x66000000 : 0x55000000));
-                    int tagInactiveBg = glassOn
-                        ? ((tag.color & 0x00FFFFFF) | (dark ? 0x26000000 : 0x1A000000))
-                        : ((tag.color & 0x00FFFFFF) | (dark ? 0x22000000 : 0x16000000));
-                    TextView chip = createChipView(context, label, active, tag.color, tagTextOnActive,
-                        tagInactiveBg, tagBorder, active ? tagTextOnActive : inactiveText, radius, stroke, dark, glassOn);
-                    chip.setOnClickListener(v -> {
-                        try { v.performHapticFeedback(HapticFeedbackConstants.CLOCK_TICK); } catch (Throwable ignored) { }
-                        setActiveTagId(tag.id);
-                    });
-                    chip.setOnLongClickListener(v -> {
-                        ChatTags.showManagerDialog(context, dark, vietnamese, () -> refreshAllBars(false));
-                        return true;
-                    });
-                    LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(
-                        ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-                    lp.setMarginStart(gap);
-                    handle.row.addView(chip, lp);
-                }
-
-                // Compact "+ Tem" / "+ Tag" quick manager chip
-                String addLabel = vietnamese ? "+ Tem" : "+ Tag";
-                TextView manageChip = createChipView(context, addLabel, false, accent, onAccent,
-                    inactiveBg, inactiveBorder, accent, radius, stroke, dark, glassOn);
-                manageChip.setTypeface(Typeface.DEFAULT_BOLD);
-                manageChip.setOnClickListener(v ->
-                    ChatTags.showManagerDialog(context, dark, vietnamese, () -> refreshAllBars(false)));
-                LinearLayout.LayoutParams mlp = new LinearLayout.LayoutParams(
-                    ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-                mlp.setMarginStart(gap);
-                handle.row.addView(manageChip, mlp);
-            }
+            handle.dock.renderState(
+                dark, vietnamese, glassOn, softBlur, showCounts, tagsEnabled,
+                tags, activeMode, tagsEnabled ? activeTagId : null, lastCounts, scrollTarget);
         } catch (Throwable failure) {
             ZaxorLog.swallowedOnce(Patch.INBOX_FILTER_CHIPS, TAG, "applyBarState failed", failure);
         }
     }
 
-    private static TextView createChipView(Context context, String label, boolean active,
-            int activeBg, int activeText, int inactiveBg, int inactiveBorder, int inactiveText,
-            int radius, int stroke, boolean dark, boolean glassOn) {
-        TextView chip = ZaloUi.text(context, label, dark);
-        chip.setTextSize(TypedValue.COMPLEX_UNIT_SP, 12.5f);
-        chip.setGravity(Gravity.CENTER);
-        chip.setSingleLine(true);
-        chip.setPadding(ZaloUi.px(context, 12), ZaloUi.px(context, 5),
-            ZaloUi.px(context, 12), ZaloUi.px(context, 5));
-        chip.setClickable(true);
-        chip.setFocusable(true);
-        GradientDrawable bg;
+    private static void applyInPlaceRowState(BarHandle handle, boolean active) {
+        NativeRowBackup b = handle.backup;
+        Context ctx = handle.rootView.getContext();
+        LinearLayout.LayoutParams slotLp = (LinearLayout.LayoutParams) b.nativeSlot.getLayoutParams();
         if (active) {
-            if (glassOn) {
-                int topHighlight = Color.argb(
-                    Math.min(255, Color.alpha(activeBg)),
-                    Math.min(255, Color.red(activeBg) + 22),
-                    Math.min(255, Color.green(activeBg) + 22),
-                    Math.min(255, Color.blue(activeBg) + 22));
-                bg = new GradientDrawable(GradientDrawable.Orientation.TOP_BOTTOM, new int[] { topHighlight, activeBg });
-                bg.setStroke(stroke, dark ? 0x66FFFFFF : 0x7AFFFFFF);
-            } else {
-                bg = new GradientDrawable();
-                bg.setColor(activeBg);
+            if (isGlassBarEnabled(ctx)) {
+                b.tabRow.setBackground(null);
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
+                    b.tabRow.setForeground(null);
+                }
             }
-            chip.setTextColor(activeText);
-            chip.setTypeface(Typeface.DEFAULT_BOLD);
+            b.tabRow.setClipChildren(false);
+            b.tabRow.setClipToPadding(false);
+            b.tabRow.setPaddingRelative(0, b.origPadTop, 0, 0);
+
+            if (slotLp.width != 0 || slotLp.weight != 0f) {
+                slotLp.width = 0;
+                slotLp.weight = 0f;
+                slotLp.setMarginStart(0);
+                slotLp.setMarginEnd(0);
+                b.nativeSlot.setLayoutParams(slotLp);
+            }
+            if (b.zdsTabBar.getVisibility() != View.INVISIBLE) {
+                b.zdsTabBar.setVisibility(View.INVISIBLE);
+            }
+            if (b.filterSibling != null && b.filterSibling.getVisibility() == View.VISIBLE) {
+                floatNativeFilter(b, handle.dock, ctx);
+                handle.dock.setNativeFilterFloated(true);
+            } else {
+                handle.dock.setNativeFilterFloated(false);
+            }
         } else {
-            if (glassOn) {
-                int topAlpha = Math.min(255, Color.alpha(inactiveBg) + (dark ? 16 : 22));
-                int topTint = (topAlpha << 24) | (inactiveBg & 0x00FFFFFF);
-                bg = new GradientDrawable(GradientDrawable.Orientation.TOP_BOTTOM, new int[] { topTint, inactiveBg });
-            } else {
-                bg = new GradientDrawable();
-                bg.setColor(inactiveBg);
+            b.tabRow.setBackground(b.origRowBg);
+            b.tabRow.setPaddingRelative(b.origPadStart, b.origPadTop, b.origPadEnd, b.origPadBottom);
+            slotLp.width = b.origSlotWidth;
+            slotLp.weight = b.origSlotWeight;
+            slotLp.setMarginStart(b.origSlotMarginStart);
+            slotLp.setMarginEnd(b.origSlotMarginEnd);
+            b.nativeSlot.setLayoutParams(slotLp);
+            b.zdsTabBar.setVisibility(View.VISIBLE);
+            if (b.filterSibling != null && b.filterSibling.getLayoutParams() instanceof LinearLayout.LayoutParams) {
+                LinearLayout.LayoutParams flp = (LinearLayout.LayoutParams) b.filterSibling.getLayoutParams();
+                flp.width = b.origFilterWidth;
+                flp.weight = b.origFilterWeight;
+                flp.setMarginEnd(b.origFilterMarginEnd);
+                flp.gravity = b.origFilterGravity;
+                b.filterSibling.setLayoutParams(flp);
+                b.filterSibling.setTranslationX(0f);
+                if (Build.VERSION.SDK_INT >= 21) b.filterSibling.setTranslationZ(0f);
             }
-            bg.setStroke(stroke, inactiveBorder);
-            chip.setTextColor(inactiveText);
-            chip.setTypeface(Typeface.DEFAULT);
         }
-        bg.setCornerRadius(radius);
-        chip.setBackground(bg);
-        if (glassOn) {
-            AuroraMotion.attachSpringPress(chip, null);
+    }
+
+    private static void floatNativeFilter(NativeRowBackup b, InboxTabDock dock, Context ctx) {
+        View sibling = b.filterSibling;
+        if (sibling == null || !(sibling.getLayoutParams() instanceof LinearLayout.LayoutParams)) return;
+        int w = ZaloUi.px(ctx, 42);
+        LinearLayout.LayoutParams flp = (LinearLayout.LayoutParams) sibling.getLayoutParams();
+        if (flp.width != w || flp.getMarginEnd() != -w || flp.weight != 0f) {
+            flp.width = w;
+            flp.weight = 0f;
+            flp.setMarginEnd(-w);
+            flp.gravity = Gravity.CENTER_VERTICAL;
+            sibling.setLayoutParams(flp);
         }
-        return chip;
+        if (Build.VERSION.SDK_INT >= 21) {
+            sibling.setTranslationZ(ZaloUi.px(ctx, 2));
+        }
+        clearSiblingRipples(sibling);
+        if (!b.filterAlignedBound) {
+            b.filterAlignedBound = true;
+            Runnable align = () -> {
+                if (dock.getVisibility() != View.VISIBLE || !sibling.isShown()) return;
+                float tx = dock.getLeft() - sibling.getLeft();
+                if (Math.abs(sibling.getTranslationX() - tx) >= 0.5f) {
+                    sibling.setTranslationX(tx);
+                }
+            };
+            sibling.addOnLayoutChangeListener((v, l, t, r, bot, ol, ot, or, ob) -> align.run());
+            dock.addOnLayoutChangeListener((v, l, t, r, bot, ol, ot, or, ob) -> align.run());
+            dock.post(align);
+        }
+    }
+
+    private static void clearSiblingRipples(View view) {
+        Drawable bg = view.getBackground();
+        if (bg instanceof RippleDrawable) {
+            ((RippleDrawable) bg).setColor(ColorStateList.valueOf(0));
+        }
+        if (view instanceof ViewGroup) {
+            ViewGroup vg = (ViewGroup) view;
+            for (int i = 0; i < vg.getChildCount(); i++) {
+                clearSiblingRipples(vg.getChildAt(i));
+            }
+        }
+    }
+
+    private static View findNativeFilterSibling(LinearLayout tabRow, View nativeSlot) {
+        for (int i = 0; i < tabRow.getChildCount(); i++) {
+            View child = tabRow.getChildAt(i);
+            if (child == nativeSlot || child instanceof InboxTabDock) continue;
+            if (child instanceof LinearLayout
+                    && child.getVisibility() == View.VISIBLE
+                    && ((ViewGroup) child).getChildCount() > 0) {
+                return child;
+            }
+        }
+        return null;
+    }
+
+    private static View findViewByClassName(View node, String className) {
+        if (node == null) return null;
+        if (className.equals(node.getClass().getName())) return node;
+        if (node instanceof ViewGroup) {
+            ViewGroup vg = (ViewGroup) node;
+            for (int i = 0; i < vg.getChildCount(); i++) {
+                View hit = findViewByClassName(vg.getChildAt(i), className);
+                if (hit != null) return hit;
+            }
+        }
+        return null;
     }
 
     private static boolean isConversationRow(Object item) throws ClassNotFoundException {
@@ -903,27 +968,71 @@ public final class InboxFilter {
         return 0L;
     }
 
+    private static final class NativeRowBackup {
+        final LinearLayout tabRow;
+        final View nativeSlot;
+        final View zdsTabBar;
+        final Drawable origRowBg;
+        final int origPadStart;
+        final int origPadTop;
+        final int origPadEnd;
+        final int origPadBottom;
+        final int origSlotWidth;
+        final float origSlotWeight;
+        final int origSlotMarginStart;
+        final int origSlotMarginEnd;
+        View filterSibling;
+        int origFilterWidth;
+        float origFilterWeight;
+        int origFilterMarginEnd;
+        int origFilterGravity;
+        boolean filterAlignedBound;
+
+        NativeRowBackup(LinearLayout tabRow, View nativeSlot, View zdsTabBar,
+                Drawable origRowBg, int origPadStart, int origPadTop, int origPadEnd, int origPadBottom,
+                int origSlotWidth, float origSlotWeight, int origSlotMarginStart, int origSlotMarginEnd) {
+            this.tabRow = tabRow;
+            this.nativeSlot = nativeSlot;
+            this.zdsTabBar = zdsTabBar;
+            this.origRowBg = origRowBg;
+            this.origPadStart = origPadStart;
+            this.origPadTop = origPadTop;
+            this.origPadEnd = origPadEnd;
+            this.origPadBottom = origPadBottom;
+            this.origSlotWidth = origSlotWidth;
+            this.origSlotWeight = origSlotWeight;
+            this.origSlotMarginStart = origSlotMarginStart;
+            this.origSlotMarginEnd = origSlotMarginEnd;
+        }
+
+        void attachFilterSibling(View sibling, int width, float weight, int marginEnd, int gravity) {
+            this.filterSibling = sibling;
+            this.origFilterWidth = width;
+            this.origFilterWeight = weight;
+            this.origFilterMarginEnd = marginEnd;
+            this.origFilterGravity = gravity;
+        }
+    }
+
     private static final class BarHandle {
-        final FrameLayout rootView;
-        final LinearLayout content;
-        final LinearLayout row;
-        final View divider;
-        final LiquidGlassView glassBackdrop;
+        final View rootView;
+        final InboxTabDock dock;
         final View listView;
         final int heightPx;
         final boolean overlayMode;
+        final boolean inPlaceMode;
+        final NativeRowBackup backup;
         int baseTopPadding;
 
-        BarHandle(FrameLayout rootView, LinearLayout content, LinearLayout row, View divider,
-                LiquidGlassView glassBackdrop, View listView, int heightPx, boolean overlayMode) {
+        BarHandle(View rootView, InboxTabDock dock, View listView, int heightPx,
+                boolean overlayMode, boolean inPlaceMode, NativeRowBackup backup) {
             this.rootView = rootView;
-            this.content = content;
-            this.row = row;
-            this.divider = divider;
-            this.glassBackdrop = glassBackdrop;
+            this.dock = dock;
             this.listView = listView;
             this.heightPx = heightPx;
             this.overlayMode = overlayMode;
+            this.inPlaceMode = inPlaceMode;
+            this.backup = backup;
         }
     }
 }

@@ -36,7 +36,7 @@ import app.zaxor.extension.zalo.ui.ZaloUi;
  * iOS 26 icon-only dock centering, 1.25x selected icon scaling, crisp 18dp red unread badge, and
  * breathing {@link RadialGradient} unread glow halo.
  */
-final class GlassTabIndicator implements ViewTreeObserver.OnPreDrawListener, View.OnTouchListener {
+public final class GlassTabIndicator implements ViewTreeObserver.OnPreDrawListener, View.OnTouchListener {
     /** Smoothing time constants: settling after a jump, following a finger, and press lift. */
     static final float SETTLE_TAU_MS = 75f;
     static final float DRAG_TAU_MS = 28f;
@@ -218,20 +218,20 @@ final class GlassTabIndicator implements ViewTreeObserver.OnPreDrawListener, Vie
 
     // ==================== pure physics helpers ====================
 
-    static float stretch(float width, float travel) {
+    public static float stretch(float width, float travel) {
         return Math.min(width * 0.35f, travel * 0.45f);
     }
 
-    static float growth(float lift, float liftGrow) {
+    public static float growth(float lift, float liftGrow) {
         return lift * liftGrow;
     }
 
-    static float squeeze(float padY, float stretchAmount) {
+    public static float squeeze(float padY, float stretchAmount) {
         return Math.min(padY * 0.6f, stretchAmount * 0.06f);
     }
 
     /** Smooth breathing pulse in [0, 1] over a 2.25s cosine cycle; static 0.55 when animators are disabled. */
-    static float unreadPulse() {
+    public static float unreadPulse() {
         boolean animEnabled = true;
         try {
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {

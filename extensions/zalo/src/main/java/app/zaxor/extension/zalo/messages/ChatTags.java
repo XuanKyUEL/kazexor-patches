@@ -1,6 +1,7 @@
 package app.zaxor.extension.zalo.messages;
 
 import android.app.Activity;
+import android.app.AlertDialog;
 import android.app.Dialog;
 import android.content.Context;
 import android.content.SharedPreferences;
@@ -12,20 +13,27 @@ import android.graphics.Typeface;
 import android.graphics.drawable.ColorDrawable;
 import android.graphics.drawable.Drawable;
 import android.graphics.drawable.GradientDrawable;
+import android.os.Build;
+import android.text.InputFilter;
 import android.text.SpannableStringBuilder;
 import android.text.Spanned;
 import android.text.TextUtils;
 import android.text.style.ReplacementSpan;
 import android.util.TypedValue;
 import android.view.Gravity;
+import android.view.HapticFeedbackConstants;
+import android.view.MotionEvent;
 import android.view.View;
 import android.view.ViewGroup;
 import android.view.Window;
+import android.view.WindowManager;
+import android.view.inputmethod.EditorInfo;
 import android.widget.CheckBox;
 import android.widget.EditText;
 import android.widget.FrameLayout;
 import android.widget.HorizontalScrollView;
 import android.widget.LinearLayout;
+import android.widget.PopupWindow;
 import android.widget.ScrollView;
 import android.widget.TextView;
 import android.widget.Toast;
@@ -39,10 +47,12 @@ import java.util.Locale;
 import java.util.Map;
 import java.util.Set;
 
+import app.zaxor.aurora.AuroraMotion;
 import app.zaxor.extension.zalo.buglog.Patch;
 import app.zaxor.extension.zalo.buglog.ZaxorLog;
 import app.zaxor.extension.zalo.chat.ConversationMenuRegistry;
 import app.zaxor.extension.zalo.navigation.ChatScreenGlass;
+import app.zaxor.extension.zalo.navigation.LiquidGlassNav;
 import app.zaxor.extension.zalo.settings.ZaxorPrefs;
 import app.zaxor.extension.zalo.shared.SimpleJson;
 import app.zaxor.extension.zalo.shared.ZaloEnv;
@@ -333,6 +343,103 @@ public final class ChatTags {
         return out;
     }
 
+    /** Returns localized display name for one of the quick-pick palette colors. */
+    public static String colorName(int paletteIndex, boolean vietnamese) {
+        int idx = Math.floorMod(paletteIndex, PALETTE.length);
+        switch (idx) {
+            case 0: return vietnamese ? "\u0110\u1ecf" : "Red";
+            case 1: return vietnamese ? "Xanh d\u01b0\u01a1ng" : "Blue";
+            case 2: return vietnamese ? "Xanh l\u00e1" : "Green";
+            case 3: return vietnamese ? "V\u00e0ng" : "Gold";
+            case 4: return vietnamese ? "T\u00edm" : "Violet";
+            case 5: return vietnamese ? "Xanh ng\u1ecdc" : "Cyan";
+            case 6: return vietnamese ? "H\u1ed3ng" : "Pink";
+            case 7: return vietnamese ? "Cam" : "Orange";
+            case 8: return vietnamese ? "Ch\u00e0m" : "Indigo";
+            default: return vietnamese ? "X\u00e1m" : "Slate";
+        }
+    }
+
+    /** Picks the first unused vibrant color from the primary 8-color palette for a new quick tab. */
+    public static int nextUnusedColor(List<Tag> existing) {
+        int pool = Math.min(8, PALETTE.length);
+        Set<Integer> used = new LinkedHashSet<>();
+        if (existing != null) {
+            for (Tag t : existing) {
+                if (t != null) used.add(normalizeColor(t.color));
+            }
+        }
+        // Order: Blue, Green, Orange, Violet, Pink, Cyan, Gold, Red (visually distinct on dark/light glass)
+        int[] order = { 1, 2, 7, 4, 6, 5, 3, 0 };
+        for (int idx : order) {
+            if (idx < pool && !used.contains(PALETTE[idx])) {
+                return PALETTE[idx];
+            }
+        }
+        int fallback = existing == null ? 0 : existing.size();
+        return PALETTE[order[fallback % order.length]];
+    }
+
+    /** Generates the next unique quick-tab label ("Tùy chọn", "Tùy chọn 2", ...). */
+    public static String nextQuickTabName(List<Tag> existing, boolean vietnamese) {
+        String base = vietnamese ? "T\u00f9y ch\u1ecdn" : "Custom";
+        Set<String> names = new LinkedHashSet<>();
+        if (existing != null) {
+            for (Tag t : existing) {
+                if (t != null && t.name != null) {
+                    names.add(t.name.trim().toLowerCase(Locale.ROOT));
+                }
+            }
+        }
+        if (!names.contains(base.toLowerCase(Locale.ROOT))) return base;
+        for (int n = 2; n < 100; n++) {
+            String candidate = base + " " + n;
+            if (!names.contains(candidate.toLowerCase(Locale.ROOT))) return candidate;
+        }
+        return base;
+    }
+
+    /** Pure bounds-safe reorder helper returning a new tag list with {@code fromIndex} moved to {@code toIndex}. */
+    public static List<Tag> reorderTags(List<Tag> tags, int fromIndex, int toIndex) {
+        if (tags == null) return Collections.emptyList();
+        List<Tag> copy = new ArrayList<>(tags);
+        if (fromIndex < 0 || fromIndex >= copy.size()
+                || toIndex < 0 || toIndex >= copy.size()
+                || fromIndex == toIndex) {
+            return copy;
+        }
+        Tag moved = copy.remove(fromIndex);
+        copy.add(toIndex, moved);
+        return copy;
+    }
+
+    /** Pure batch-removal helper returning a new list without any tag whose id is in {@code idsToRemove}. */
+    public static List<Tag> removeTagsByIds(List<Tag> tags, Set<String> idsToRemove) {
+        if (tags == null) return Collections.emptyList();
+        if (idsToRemove == null || idsToRemove.isEmpty()) return new ArrayList<>(tags);
+        List<Tag> out = new ArrayList<>(tags.size());
+        for (Tag tag : tags) {
+            if (tag != null && !idsToRemove.contains(tag.id)) {
+                out.add(tag);
+            }
+        }
+        return out;
+    }
+
+    /** Blends {@code 75% surface + 25% accent} for soft tinted editor row cards (pure bit-ops for JVM tests). */
+    public static int blendRowCardColor(int surfaceColor, int accentColor) {
+        int sr = (surfaceColor >> 16) & 0xFF;
+        int sg = (surfaceColor >> 8) & 0xFF;
+        int sb = surfaceColor & 0xFF;
+        int ar = (accentColor >> 16) & 0xFF;
+        int ag = (accentColor >> 8) & 0xFF;
+        int ab = accentColor & 0xFF;
+        int r = (sr * 3 + ar) / 4;
+        int g = (sg * 3 + ag) / 4;
+        int b = (sb * 3 + ab) / 4;
+        return 0xFF000000 | (r << 16) | (g << 8) | b;
+    }
+
     /** Plain-text prefix format used as graceful fallback when a TextModule strips spans. */
     public static String formatRowBadgePrefix(List<Tag> tags) {
         if (tags == null || tags.isEmpty()) return "";
@@ -401,6 +508,77 @@ public final class ChatTags {
         InboxFilter.validateActiveTag(context);
         InboxFilter.refreshAllBars(false);
         MessagesTab.refreshList(Patch.INBOX_FILTER_CHIPS);
+    }
+
+    /** Creates and immediately persists a new quick tab directly from the floating tab dock's '+' button. */
+    public static Tag createQuickTag(Context context, boolean vietnamese) {
+        if (context == null) return null;
+        List<Tag> current = new ArrayList<>(getTags(context));
+        if (current.size() >= MAX_TAGS) return null;
+        String name = nextQuickTabName(current, vietnamese);
+        int color = nextUnusedColor(current);
+        String id = generateUniqueTagId(name, current);
+        Tag created = new Tag(id, name, color);
+        current.add(created);
+        saveTags(context, current);
+        return created;
+    }
+
+    /** Persists a drag-reorder swap of custom tabs. */
+    public static boolean moveTag(Context context, int fromIndex, int toIndex) {
+        if (context == null || fromIndex == toIndex) return false;
+        List<Tag> current = getTags(context);
+        if (fromIndex < 0 || fromIndex >= current.size() || toIndex < 0 || toIndex >= current.size()) {
+            return false;
+        }
+        saveTags(context, reorderTags(current, fromIndex, toIndex));
+        return true;
+    }
+
+    /** Renames a single custom tab by id and refreshes all bars live. */
+    public static boolean renameTag(Context context, String tagId, String rawName) {
+        if (context == null || tagId == null || tagId.isEmpty()) return false;
+        String clean = sanitizeTagName(rawName);
+        if (clean.isEmpty()) return false;
+        List<Tag> current = new ArrayList<>(getTags(context));
+        boolean changed = false;
+        for (int i = 0; i < current.size(); i++) {
+            Tag tag = current.get(i);
+            if (tag.id.equals(tagId)) {
+                if (clean.equals(tag.name)) return false;
+                current.set(i, new Tag(tag.id, clean, tag.color));
+                changed = true;
+                break;
+            }
+        }
+        if (changed) saveTags(context, current);
+        return changed;
+    }
+
+    /** Updates a custom tab's color by id and refreshes all bars & conversation rows live. */
+    public static boolean recolorTag(Context context, String tagId, int newColor) {
+        if (context == null || tagId == null || tagId.isEmpty()) return false;
+        int normalized = normalizeColor(newColor);
+        List<Tag> current = new ArrayList<>(getTags(context));
+        boolean changed = false;
+        for (int i = 0; i < current.size(); i++) {
+            Tag tag = current.get(i);
+            if (tag.id.equals(tagId)) {
+                if (tag.color == normalized) return false;
+                current.set(i, new Tag(tag.id, tag.name, normalized));
+                changed = true;
+                break;
+            }
+        }
+        if (changed) saveTags(context, current);
+        return changed;
+    }
+
+    /** Batch-deletes custom tabs by id, pruning orphan conversation assignments. */
+    public static void deleteTags(Context context, Set<String> tagIds) {
+        if (context == null || tagIds == null || tagIds.isEmpty()) return;
+        List<Tag> updated = removeTagsByIds(getTags(context), tagIds);
+        saveTags(context, updated);
     }
 
     private static void ensureAssignmentsLoadedLocked(Context context, String suffix) {
@@ -645,7 +823,7 @@ public final class ChatTags {
         dialog.setCanceledOnTouchOutside(true);
 
         LinearLayout box = buildGlassDialogShell(dialog, activity, dark,
-            vi ? "G\u1eafn tem ph\u00e2n lo\u1ea1i chat" : "Assign chat tags");
+            vi ? "Chuy\u1ec3n sang tab / G\u1eafn tem" : "Move to tab / Chat tags");
 
         TextView subtitle = ZaloUi.text(activity,
             vi ? "Ch\u1ecdn t\u1ed1i \u0111a " + MAX_TAGS_PER_CHAT + " tem cho h\u1ed9i tho\u1ea1i n\u00e0y"
@@ -780,137 +958,618 @@ public final class ChatTags {
         showGlassDialog(dialog, box, activity, dark);
     }
 
-    /** Opens the full Tag Manager dialog (create, edit, recolor, delete, reset defaults). */
+    /** Opens the full inline tab manager (used from Zaxor Settings and long-pressing the tab dock). */
     public static void showManagerDialog(Context context, boolean dark, boolean vi, Runnable onChanged) {
+        showInlineTabEditor(context, null, dark, vi, onChanged);
+    }
+
+    /**
+     * Compact anchored 8-color Liquid Glass swatch popover displayed directly below an active
+     * custom tab pill (or an editor row's color pill) for instant 1-tap frosted glass recoloring.
+     */
+    public static void showColorPopover(View anchor, String tagId, boolean dark, boolean vi, Runnable onChanged) {
+        if (anchor == null || tagId == null || tagId.isEmpty()) return;
+        Context ctx = anchor.getContext();
+        Activity activity = ZaloEnv.activityOf(ctx);
+        if (activity == null || activity.isFinishing() || activity.isDestroyed()) return;
+        Tag target = findTagById(activity, tagId);
+        if (target == null) return;
+
+        int popupWidth = ZaloUi.px(activity, 148);
+        LinearLayout content = new LinearLayout(activity);
+        content.setOrientation(LinearLayout.VERTICAL);
+        int pad = ZaloUi.px(activity, 6);
+        content.setPadding(pad, pad, pad, pad);
+
+        LiquidGlassNav.GlassConfig cfg = LiquidGlassNav.GlassConfig.fromPrefs(activity);
+        boolean softBlur = ChatScreenGlass.isSoftBlurEnabled(activity);
+        content.setBackground(ChatScreenGlass.createSurfaceDrawable(activity, dark, softBlur, cfg, 14f, true));
+        if (Build.VERSION.SDK_INT >= 21) {
+            content.setClipToOutline(true);
+            content.setElevation(ZaloUi.px(activity, 12));
+        }
+
+        PopupWindow popup = new PopupWindow(
+            content, popupWidth, ViewGroup.LayoutParams.WRAP_CONTENT, true);
+        popup.setBackgroundDrawable(new ColorDrawable(Color.TRANSPARENT));
+        popup.setOutsideTouchable(true);
+        if (Build.VERSION.SDK_INT >= 21) {
+            popup.setElevation(ZaloUi.px(activity, 12));
+        }
+
+        int[] order = { 1, 2, 7, 4, 6, 5, 3, 0 };
+        for (int idx : order) {
+            final int color = PALETTE[idx];
+            boolean selected = normalizeColor(target.color) == color;
+            FrameLayout row = new FrameLayout(activity);
+            String label = colorName(idx, vi);
+            row.setContentDescription(selected ? (label + (vi ? " \u00b7 \u0110ang ch\u1ecdn" : " \u00b7 Selected")) : label);
+            if (selected) {
+                GradientDrawable selBg = new GradientDrawable();
+                selBg.setColor(Color.argb(112, Color.red(color), Color.green(color), Color.blue(color)));
+                selBg.setCornerRadius(ZaloUi.px(activity, 8));
+                row.setBackground(selBg);
+            }
+            View bar = new View(activity);
+            GradientDrawable barBg = new GradientDrawable();
+            barBg.setColor(color);
+            barBg.setCornerRadius(ZaloUi.px(activity, 5));
+            bar.setBackground(barBg);
+            FrameLayout.LayoutParams blp = new FrameLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ZaloUi.px(activity, 12), Gravity.CENTER_VERTICAL);
+            int marginH = ZaloUi.px(activity, 10);
+            blp.setMargins(marginH, 0, marginH, 0);
+            row.addView(bar, blp);
+
+            row.setOnClickListener(v -> {
+                try { v.performHapticFeedback(HapticFeedbackConstants.CLOCK_TICK); } catch (Throwable ignored) { }
+                popup.dismiss();
+                recolorTag(activity, tagId, color);
+                if (onChanged != null) onChanged.run();
+            });
+            content.addView(row, new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ZaloUi.px(activity, 34)));
+        }
+
+        try {
+            int xOff = (anchor.getWidth() - popupWidth) / 2;
+            popup.showAsDropDown(anchor, xOff, ZaloUi.px(activity, 6));
+            content.setAlpha(0f);
+            content.setScaleX(0.92f);
+            content.setScaleY(0.92f);
+            content.animate()
+                .alpha(1f)
+                .scaleX(1f)
+                .scaleY(1f)
+                .setDuration(180L)
+                .start();
+        } catch (RuntimeException failure) {
+            ZaxorLog.swallowedOnce(Patch.INBOX_FILTER_CHIPS, TAG, "showColorPopover failed", failure);
+        }
+    }
+
+    /**
+     * Direct top inline Liquid Glass Tab Editor ("Tuỳ chọn"):
+     * - Top inline {@link EditText} for instant renaming (auto-saves on row switch, Done, or dismiss).
+     * - Scrollable tinted cards for all custom tabs with {@code ☰} vertical drag-to-reorder handles.
+     * - Tap any row to rename it immediately on top; tap its color pill to open the 8-color popover.
+     * - Long-press any row to enter multi-select delete mode (with "Chọn tất cả" + delete confirm).
+     */
+    public static void showInlineTabEditor(Context context, String initialTagId,
+            boolean dark, boolean vi, Runnable onChanged) {
         Activity activity = ZaloEnv.activityOf(context);
         if (activity == null || activity.isFinishing() || activity.isDestroyed()) return;
-        List<Tag> tags = new ArrayList<>(getTags(activity));
 
         Dialog dialog = new Dialog(activity);
         dialog.requestWindowFeature(Window.FEATURE_NO_TITLE);
         dialog.setCanceledOnTouchOutside(true);
 
-        LinearLayout box = buildGlassDialogShell(dialog, activity, dark,
-            vi ? "Qu\u1ea3n l\u00fd tem chat (Ph\u00e2n lo\u1ea1i)" : "Manage chat tags");
+        LinearLayout panel = new LinearLayout(activity);
+        panel.setOrientation(LinearLayout.VERTICAL);
+        GradientDrawable panelBg = new GradientDrawable();
+        panelBg.setColor(dark ? 0xFF20242E : Color.WHITE);
+        panelBg.setCornerRadius(ZaloUi.px(activity, 16));
+        panel.setBackground(panelBg);
+        if (Build.VERSION.SDK_INT >= 21) {
+            panel.setClipToOutline(true);
+        }
 
-        TextView hint = ZaloUi.text(activity,
-            vi ? "T\u1ea1o tem m\u00e0u \u0111\u1ec3 g\u1eafn v\u00e0o h\u1ed9i tho\u1ea1i (nh\u1ea5n gi\u1eef chat) v\u00e0 l\u1ecdc nhanh tr\u00ean thanh tab."
-               : "Create colored tags to assign on chat long-press and filter directly on the Messages tab bar.", dark);
-        hint.setTextSize(TypedValue.COMPLEX_UNIT_SP, 12);
-        hint.setTextColor(ZaloUi.secondaryText(dark));
+        // 1. Blue Accent Header Bar (Title + Contextual Trash / Select-All OR Quick '+' Add)
+        LinearLayout header = new LinearLayout(activity);
+        header.setOrientation(LinearLayout.HORIZONTAL);
+        header.setGravity(Gravity.CENTER_VERTICAL);
+        header.setBackgroundColor(dark ? 0xFF173D75 : 0xFF0068FF);
+        header.setPadding(ZaloUi.px(activity, 18), 0, ZaloUi.px(activity, 8), 0);
+
+        TextView headerTitle = ZaloUi.text(activity, vi ? "Tu\u1ef3 ch\u1ecdn" : "Tab options", true);
+        headerTitle.setTextColor(Color.WHITE);
+        headerTitle.setTextSize(TypedValue.COMPLEX_UNIT_SP, 16);
+        headerTitle.setTypeface(Typeface.DEFAULT_BOLD);
+        header.addView(headerTitle, new LinearLayout.LayoutParams(
+            0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+
+        TextView addHeaderBtn = new TextView(activity);
+        addHeaderBtn.setText("+");
+        addHeaderBtn.setTextColor(Color.WHITE);
+        addHeaderBtn.setTextSize(TypedValue.COMPLEX_UNIT_SP, 24);
+        addHeaderBtn.setTypeface(Typeface.create("sans-serif-light", Typeface.NORMAL));
+        addHeaderBtn.setGravity(Gravity.CENTER);
+        addHeaderBtn.setContentDescription(vi ? "Th\u00eam tab m\u1edbi" : "Add new tab");
+        header.addView(addHeaderBtn, new LinearLayout.LayoutParams(
+            ZaloUi.px(activity, 44), ViewGroup.LayoutParams.MATCH_PARENT));
+
+        TextView deleteBtn = new TextView(activity);
+        deleteBtn.setText(vi ? "X\u00f3a" : "Delete");
+        deleteBtn.setTextColor(0xFFFFD6DC);
+        deleteBtn.setTextSize(TypedValue.COMPLEX_UNIT_SP, 14);
+        deleteBtn.setTypeface(Typeface.DEFAULT_BOLD);
+        deleteBtn.setGravity(Gravity.CENTER);
+        deleteBtn.setPadding(ZaloUi.px(activity, 10), 0, ZaloUi.px(activity, 10), 0);
+        deleteBtn.setVisibility(View.GONE);
+        header.addView(deleteBtn, new LinearLayout.LayoutParams(
+            ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.MATCH_PARENT));
+
+        CheckBox selectAllCb = new CheckBox(activity);
+        selectAllCb.setContentDescription(vi ? "Ch\u1ecdn t\u1ea5t c\u1ea3" : "Select all");
+        selectAllCb.setVisibility(View.GONE);
+        header.addView(selectAllCb, new LinearLayout.LayoutParams(
+            ZaloUi.px(activity, 44), ViewGroup.LayoutParams.MATCH_PARENT));
+
+        panel.addView(header, new LinearLayout.LayoutParams(
+            ViewGroup.LayoutParams.MATCH_PARENT, ZaloUi.px(activity, 48)));
+
+        // 2. Body container inside ScrollView
+        LinearLayout body = new LinearLayout(activity);
+        body.setOrientation(LinearLayout.VERTICAL);
+        body.setPadding(ZaloUi.px(activity, 16), ZaloUi.px(activity, 14),
+            ZaloUi.px(activity, 16), ZaloUi.px(activity, 12));
+        body.setFocusableInTouchMode(true);
+
+        // Top direct inline EditText
+        EditText nameInput = new EditText(activity);
+        nameInput.setSingleLine(true);
+        nameInput.setSelectAllOnFocus(true);
+        nameInput.setImeOptions(EditorInfo.IME_ACTION_DONE);
+        nameInput.setFilters(new InputFilter[] { new InputFilter.LengthFilter(MAX_TAG_NAME_LENGTH) });
+        nameInput.setHint(vi ? "T\u00ean tab" : "Tab name");
+        nameInput.setTextColor(dark ? 0xFFE8EEFA : 0xFF14243C);
+        nameInput.setHintTextColor(dark ? 0xFFAAAEB8 : 0xFF526682);
+        nameInput.setTextSize(TypedValue.COMPLEX_UNIT_SP, 16);
+        nameInput.setMinHeight(ZaloUi.px(activity, 48));
+        nameInput.setPadding(ZaloUi.px(activity, 12), ZaloUi.px(activity, 8),
+            ZaloUi.px(activity, 12), ZaloUi.px(activity, 8));
+        GradientDrawable inputBg = new GradientDrawable();
+        inputBg.setColor(dark ? 0xFF273448 : 0xFFF1F5FA);
+        inputBg.setCornerRadius(ZaloUi.px(activity, 10));
+        inputBg.setStroke(Math.max(1, ZaloUi.px(activity, 1)), dark ? 0x38FFFFFF : 0x24000000);
+        nameInput.setBackground(inputBg);
+        body.addView(nameInput, new LinearLayout.LayoutParams(
+            ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+
+        TextView helperHint = ZaloUi.text(activity,
+            vi ? "Ch\u1ea1m t\u00ean \u0111\u1ec3 s\u1eeda tr\u1ef1c ti\u1ebfp \u00b7 K\u00e9o \u2630 \u0111\u1ec3 s\u1eafp x\u1ebfp \u00b7 Ch\u1ea1m thanh m\u00e0u \u0111\u1ec3 \u0111\u1ed5i m\u00e0u \u00b7 Nh\u1ea5n gi\u1eef \u0111\u1ec3 x\u00f3a"
+               : "Tap a tab to rename above \u00b7 Drag \u2630 to reorder \u00b7 Tap color bar to recolor \u00b7 Long-press to delete", dark);
+        helperHint.setTextSize(TypedValue.COMPLEX_UNIT_SP, 11.5f);
+        helperHint.setTextColor(ZaloUi.secondaryText(dark));
         LinearLayout.LayoutParams hintLp = new LinearLayout.LayoutParams(
             ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-        hintLp.bottomMargin = ZaloUi.px(activity, 10);
-        box.addView(hint, hintLp);
+        hintLp.topMargin = ZaloUi.px(activity, 6);
+        hintLp.bottomMargin = ZaloUi.px(activity, 8);
+        body.addView(helperHint, hintLp);
+
+        LinearLayout rowsContainer = new LinearLayout(activity);
+        rowsContainer.setOrientation(LinearLayout.VERTICAL);
+        body.addView(rowsContainer, new LinearLayout.LayoutParams(
+            ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
 
         ScrollView scroll = new ScrollView(activity);
         scroll.setVerticalScrollBarEnabled(false);
-        LinearLayout list = new LinearLayout(activity);
-        list.setOrientation(LinearLayout.VERTICAL);
-        scroll.addView(list, new FrameLayout.LayoutParams(
+        scroll.addView(body, new FrameLayout.LayoutParams(
             ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
-
-        for (int i = 0; i < tags.size(); i++) {
-            Tag tag = tags.get(i);
-            LinearLayout row = new LinearLayout(activity);
-            row.setOrientation(LinearLayout.HORIZONTAL);
-            row.setGravity(Gravity.CENTER_VERTICAL);
-            row.setPadding(ZaloUi.px(activity, 2), ZaloUi.px(activity, 6),
-                ZaloUi.px(activity, 2), ZaloUi.px(activity, 6));
-
-            TextView pill = buildTagPillView(activity, tag);
-            row.addView(pill, new LinearLayout.LayoutParams(
-                ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT));
-            row.addView(new View(activity), new LinearLayout.LayoutParams(0, 1, 1f));
-
-            TextView editBtn = ZaloUi.text(activity, vi ? "S\u1eeda" : "Edit", dark);
-            editBtn.setTextSize(TypedValue.COMPLEX_UNIT_SP, 13);
-            editBtn.setTextColor(ZaloUi.accentColor(dark));
-            editBtn.setPadding(ZaloUi.px(activity, 10), ZaloUi.px(activity, 6),
-                ZaloUi.px(activity, 10), ZaloUi.px(activity, 6));
-            editBtn.setOnClickListener(v -> {
-                dialog.dismiss();
-                showTagEditorDialog(activity, dark, vi, tag, () -> {
-                    if (onChanged != null) onChanged.run();
-                    showManagerDialog(activity, dark, vi, onChanged);
-                });
-            });
-            row.addView(editBtn);
-
-            TextView delBtn = ZaloUi.text(activity, vi ? "X\u00f3a" : "Delete", dark);
-            delBtn.setTextSize(TypedValue.COMPLEX_UNIT_SP, 13);
-            delBtn.setTextColor(0xFFFF4D67);
-            delBtn.setPadding(ZaloUi.px(activity, 8), ZaloUi.px(activity, 6),
-                ZaloUi.px(activity, 4), ZaloUi.px(activity, 6));
-            delBtn.setOnClickListener(v -> {
-                List<Tag> updated = new ArrayList<>();
-                for (Tag cur : getTags(activity)) {
-                    if (!cur.id.equals(tag.id)) updated.add(cur);
-                }
-                saveTags(activity, updated);
-                if (onChanged != null) onChanged.run();
-                dialog.dismiss();
-                showManagerDialog(activity, dark, vi, onChanged);
-            });
-            row.addView(delBtn);
-
-            list.addView(row);
-        }
-
         LinearLayout.LayoutParams scrollLp = new LinearLayout.LayoutParams(
-            ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-        scrollLp.bottomMargin = ZaloUi.px(activity, 12);
-        box.addView(scroll, scrollLp);
-        int maxListH = ZaloUi.px(activity, 290);
-        scroll.post(() -> {
-            if (scroll.getHeight() > maxListH) {
-                ViewGroup.LayoutParams lp = scroll.getLayoutParams();
-                lp.height = maxListH;
-                scroll.setLayoutParams(lp);
-            }
-        });
+            ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f);
+        panel.addView(scroll, scrollLp);
 
-        LinearLayout actions = new LinearLayout(activity);
-        actions.setOrientation(LinearLayout.HORIZONTAL);
-        actions.setGravity(Gravity.CENTER_VERTICAL);
+        // 3. Compact Footer (Reset defaults + Done)
+        LinearLayout footer = new LinearLayout(activity);
+        footer.setOrientation(LinearLayout.HORIZONTAL);
+        footer.setGravity(Gravity.CENTER_VERTICAL);
+        footer.setPadding(ZaloUi.px(activity, 16), ZaloUi.px(activity, 4),
+            ZaloUi.px(activity, 16), ZaloUi.px(activity, 12));
 
         TextView resetBtn = ZaloUi.text(activity, vi ? "M\u1eb7c \u0111\u1ecbnh" : "Defaults", dark);
         resetBtn.setTextSize(TypedValue.COMPLEX_UNIT_SP, 13);
         resetBtn.setTextColor(ZaloUi.secondaryText(dark));
         resetBtn.setPadding(ZaloUi.px(activity, 4), ZaloUi.px(activity, 8),
             ZaloUi.px(activity, 8), ZaloUi.px(activity, 8));
+        footer.addView(resetBtn);
+
+        footer.addView(new View(activity), new LinearLayout.LayoutParams(0, 1, 1f));
+
+        TextView doneBtn = ZaloUi.button(activity, vi ? "Xong" : "Done", true, dark);
+        footer.addView(doneBtn);
+
+        panel.addView(footer, new LinearLayout.LayoutParams(
+            ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+
+        // Mutable editor state
+        final String[] editingId = { initialTagId };
+        final Set<String> checkedIds = new LinkedHashSet<>();
+        final boolean[] skipDismissSave = { false };
+
+        Runnable commitInlineRename = () -> {
+            String id = editingId[0];
+            if (id == null || id.isEmpty()) return;
+            String typed = nameInput.getText() == null ? "" : nameInput.getText().toString().trim();
+            if (!typed.isEmpty() && renameTag(activity, id, typed)) {
+                if (onChanged != null) onChanged.run();
+            }
+        };
+
+        Runnable syncInputField = () -> {
+            List<Tag> current = getTags(activity);
+            Tag active = null;
+            if (editingId[0] != null) {
+                for (Tag t : current) {
+                    if (t.id.equals(editingId[0])) {
+                        active = t;
+                        break;
+                    }
+                }
+            }
+            if (active != null) {
+                nameInput.setEnabled(true);
+                nameInput.setAlpha(1f);
+                if (!active.name.equals(nameInput.getText().toString())) {
+                    nameInput.setText(active.name);
+                    nameInput.setSelection(active.name.length());
+                }
+            } else {
+                editingId[0] = null;
+                nameInput.setEnabled(false);
+                nameInput.setAlpha(0.65f);
+                nameInput.setText(InboxFilter.Mode.ALL.label(vi));
+            }
+        };
+
+        final Runnable[] rebuildRowsRef = new Runnable[1];
+        rebuildRowsRef[0] = () -> {
+            List<Tag> current = getTags(activity);
+            boolean selecting = !checkedIds.isEmpty();
+            // Prune stale checked ids
+            Set<String> validSet = new LinkedHashSet<>();
+            for (Tag t : current) validSet.add(t.id);
+            checkedIds.retainAll(validSet);
+            selecting = !checkedIds.isEmpty();
+
+            selectAllCb.setVisibility(selecting ? View.VISIBLE : View.GONE);
+            selectAllCb.setChecked(selecting && checkedIds.size() == current.size());
+            deleteBtn.setVisibility(selecting ? View.VISIBLE : View.GONE);
+            addHeaderBtn.setVisibility(!selecting && current.size() < MAX_TAGS ? View.VISIBLE : View.GONE);
+
+            rowsContainer.removeAllViews();
+            int baseSurface = dark ? 0xFF20242E : Color.WHITE;
+            int rowH = ZaloUi.px(activity, 48);
+            int rowRadius = ZaloUi.px(activity, 12);
+            int rowGap = ZaloUi.px(activity, 5);
+
+            if (current.isEmpty()) {
+                TextView empty = ZaloUi.text(activity,
+                    vi ? "Ch\u01b0a c\u00f3 tab t\u00f9y ch\u1ec9nh. B\u1ea5m + \u1edf g\u00f3c tr\u00ean \u0111\u1ec3 t\u1ea1o."
+                       : "No custom tabs yet. Tap + above to create one.", dark);
+                empty.setTextSize(TypedValue.COMPLEX_UNIT_SP, 13);
+                empty.setTextColor(ZaloUi.secondaryText(dark));
+                empty.setPadding(0, ZaloUi.px(activity, 10), 0, ZaloUi.px(activity, 10));
+                rowsContainer.addView(empty);
+                syncInputField.run();
+                return;
+            }
+
+            for (int index = 0; index < current.size(); index++) {
+                final int rowIndex = index;
+                final Tag tag = current.get(index);
+                boolean isEditingRow = tag.id.equals(editingId[0]);
+                boolean isChecked = checkedIds.contains(tag.id);
+
+                LinearLayout row = new LinearLayout(activity);
+                row.setOrientation(LinearLayout.HORIZONTAL);
+                row.setGravity(Gravity.CENTER_VERTICAL);
+                GradientDrawable rowBg = new GradientDrawable();
+                rowBg.setColor(blendRowCardColor(baseSurface, tag.color));
+                rowBg.setCornerRadius(rowRadius);
+                if (isChecked || isEditingRow) {
+                    rowBg.setStroke(Math.max(1, ZaloUi.px(activity, 1.5f)), tag.color);
+                }
+                row.setBackground(rowBg);
+
+                // Left '☰' drag handle for touch reordering
+                TextView handle = new TextView(activity);
+                handle.setText("\u2630");
+                handle.setTextColor(dark ? 0xFFDCE4F2 : 0xFF354557);
+                handle.setTextSize(TypedValue.COMPLEX_UNIT_SP, 19);
+                handle.setGravity(Gravity.CENTER);
+                handle.setContentDescription((vi ? "K\u00e9o \u0111\u1ec3 s\u1eafp x\u1ebfp " : "Drag to reorder ") + tag.name);
+                row.addView(handle, new LinearLayout.LayoutParams(
+                    ZaloUi.px(activity, 46), ViewGroup.LayoutParams.MATCH_PARENT));
+
+                // Center tab name (tap to edit inline above, long-press to multi-select delete)
+                TextView label = new TextView(activity);
+                label.setText(tag.name);
+                label.setTextSize(TypedValue.COMPLEX_UNIT_SP, 15);
+                label.setTypeface(isEditingRow ? Typeface.DEFAULT_BOLD : Typeface.DEFAULT);
+                label.setTextColor(dark ? 0xFFF2F6FC : 0xFF1F2B3D);
+                label.setSingleLine(true);
+                label.setEllipsize(TextUtils.TruncateAt.END);
+                label.setGravity(Gravity.CENTER_VERTICAL);
+                label.setPadding(ZaloUi.px(activity, 4), 0, ZaloUi.px(activity, 8), 0);
+                row.addView(label, new LinearLayout.LayoutParams(
+                    0, ViewGroup.LayoutParams.MATCH_PARENT, 1f));
+
+                if (selecting) {
+                    CheckBox rowCb = new CheckBox(activity);
+                    rowCb.setChecked(isChecked);
+                    rowCb.setContentDescription((vi ? "Ch\u1ecdn " : "Select ") + tag.name);
+                    rowCb.setOnClickListener(v -> {
+                        if (rowCb.isChecked()) checkedIds.add(tag.id);
+                        else checkedIds.remove(tag.id);
+                        rowsContainer.post(rebuildRowsRef[0]);
+                    });
+                    row.addView(rowCb, new LinearLayout.LayoutParams(
+                        ZaloUi.px(activity, 46), ViewGroup.LayoutParams.MATCH_PARENT));
+                    label.setOnClickListener(v -> {
+                        if (checkedIds.contains(tag.id)) checkedIds.remove(tag.id);
+                        else checkedIds.add(tag.id);
+                        rowsContainer.post(rebuildRowsRef[0]);
+                    });
+                } else {
+                    // Right quick color swatch pill -> opens anchored 8-color popover!
+                    FrameLayout swatchHost = new FrameLayout(activity);
+                    swatchHost.setContentDescription(vi ? "\u0110\u1ed5i m\u00e0u tab " + tag.name : "Recolor " + tag.name);
+                    View swatch = new View(activity);
+                    GradientDrawable swatchBg = new GradientDrawable();
+                    swatchBg.setColor(tag.color);
+                    swatchBg.setCornerRadius(ZaloUi.px(activity, 6));
+                    swatchBg.setStroke(Math.max(1, ZaloUi.px(activity, 1)), dark ? 0x66FFFFFF : 0x33000000);
+                    swatch.setBackground(swatchBg);
+                    swatchHost.addView(swatch, new FrameLayout.LayoutParams(
+                        ZaloUi.px(activity, 28), ZaloUi.px(activity, 14), Gravity.CENTER));
+                    swatchHost.setOnClickListener(v -> {
+                        commitInlineRename.run();
+                        showColorPopover(v, tag.id, dark, vi, () -> {
+                            if (onChanged != null) onChanged.run();
+                            rebuildRowsRef[0].run();
+                        });
+                    });
+                    row.addView(swatchHost, new LinearLayout.LayoutParams(
+                        ZaloUi.px(activity, 48), ViewGroup.LayoutParams.MATCH_PARENT));
+
+                    label.setOnClickListener(v -> {
+                        commitInlineRename.run();
+                        editingId[0] = tag.id;
+                        syncInputField.run();
+                        nameInput.requestFocus();
+                        nameInput.selectAll();
+                        rebuildRowsRef[0].run();
+                    });
+                    label.setOnLongClickListener(v -> {
+                        try { v.performHapticFeedback(HapticFeedbackConstants.LONG_PRESS); } catch (Throwable ignored) { }
+                        commitInlineRename.run();
+                        checkedIds.add(tag.id);
+                        rowsContainer.post(rebuildRowsRef[0]);
+                        return true;
+                    });
+                }
+
+                // Touch-drag reorder on '☰' handle
+                attachDragReorderHandle(handle, row, rowsContainer, scroll, rowIndex, current.size(),
+                    (from, to) -> {
+                        commitInlineRename.run();
+                        if (moveTag(activity, from, to)) {
+                            if (onChanged != null) onChanged.run();
+                        }
+                        rowsContainer.post(rebuildRowsRef[0]);
+                    });
+
+                LinearLayout.LayoutParams rlp = new LinearLayout.LayoutParams(
+                    ViewGroup.LayoutParams.MATCH_PARENT, rowH);
+                rlp.bottomMargin = rowGap;
+                rowsContainer.addView(row, rlp);
+            }
+
+            syncInputField.run();
+        };
+
+        addHeaderBtn.setOnClickListener(v -> {
+            commitInlineRename.run();
+            Tag created = createQuickTag(activity, vi);
+            if (created != null) {
+                editingId[0] = created.id;
+                if (onChanged != null) onChanged.run();
+                rebuildRowsRef[0].run();
+                nameInput.requestFocus();
+                nameInput.selectAll();
+            }
+        });
+
+        selectAllCb.setOnClickListener(v -> {
+            List<Tag> current = getTags(activity);
+            if (checkedIds.size() == current.size()) {
+                checkedIds.clear();
+            } else {
+                for (Tag t : current) checkedIds.add(t.id);
+            }
+            rebuildRowsRef[0].run();
+        });
+
+        deleteBtn.setOnClickListener(v -> {
+            if (checkedIds.isEmpty()) return;
+            new AlertDialog.Builder(activity)
+                .setTitle(vi ? "X\u00f3a c\u00e1c tab \u0111\u00e3 ch\u1ecdn?" : "Delete selected tabs?")
+                .setMessage(vi ? "H\u1ed9i tho\u1ea1i v\u1eabn hi\u1ec7n trong T\u1ea5t c\u1ea3."
+                               : "Conversations will still appear in All.")
+                .setNegativeButton(vi ? "H\u1ee7y" : "Cancel", null)
+                .setPositiveButton(vi ? "X\u00f3a" : "Delete", (d, which) -> {
+                    Set<String> toRemove = new LinkedHashSet<>(checkedIds);
+                    if (editingId[0] != null && toRemove.contains(editingId[0])) {
+                        editingId[0] = null;
+                    }
+                    checkedIds.clear();
+                    deleteTags(activity, toRemove);
+                    if (onChanged != null) onChanged.run();
+                    rebuildRowsRef[0].run();
+                })
+                .show();
+        });
+
         resetBtn.setOnClickListener(v -> {
+            checkedIds.clear();
+            editingId[0] = null;
             resetDefaultTags(activity);
             if (onChanged != null) onChanged.run();
-            dialog.dismiss();
-            showManagerDialog(activity, dark, vi, onChanged);
+            rebuildRowsRef[0].run();
         });
-        actions.addView(resetBtn);
 
-        actions.addView(new View(activity), new LinearLayout.LayoutParams(0, 1, 1f));
+        nameInput.setOnEditorActionListener((tv, actionId, event) -> {
+            if (actionId == EditorInfo.IME_ACTION_DONE) {
+                commitInlineRename.run();
+                rebuildRowsRef[0].run();
+                return true;
+            }
+            return false;
+        });
 
-        TextView closeBtn = ZaloUi.button(activity, vi ? "\u0110\u00f3ng" : "Close", false, dark);
-        closeBtn.setOnClickListener(v -> dialog.dismiss());
-        actions.addView(closeBtn);
+        doneBtn.setOnClickListener(v -> {
+            commitInlineRename.run();
+            skipDismissSave[0] = true;
+            dialog.dismiss();
+        });
 
-        if (tags.size() < MAX_TAGS) {
-            TextView addBtn = ZaloUi.button(activity, vi ? "+ T\u1ea1o tem" : "+ New tag", true, dark);
-            LinearLayout.LayoutParams addLp = new LinearLayout.LayoutParams(
-                ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-            addLp.setMarginStart(ZaloUi.px(activity, 8));
-            addBtn.setOnClickListener(v -> {
-                dialog.dismiss();
-                showTagEditorDialog(activity, dark, vi, null, () -> {
-                    if (onChanged != null) onChanged.run();
-                    showManagerDialog(activity, dark, vi, onChanged);
-                });
-            });
-            actions.addView(addBtn, addLp);
+        dialog.setOnDismissListener(d -> {
+            if (!skipDismissSave[0]) {
+                commitInlineRename.run();
+            }
+        });
+
+        rebuildRowsRef[0].run();
+
+        dialog.setContentView(panel);
+        Window window = dialog.getWindow();
+        if (window != null) {
+            window.setBackgroundDrawable(new ColorDrawable(Color.TRANSPARENT));
+            window.setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_ADJUST_RESIZE
+                | WindowManager.LayoutParams.SOFT_INPUT_STATE_HIDDEN);
+            WindowManager.LayoutParams wlp = window.getAttributes();
+            if (wlp != null) {
+                wlp.gravity = Gravity.TOP | Gravity.CENTER_HORIZONTAL;
+                wlp.y = ZaloUi.px(activity, 64);
+                window.setAttributes(wlp);
+            }
         }
+        ChatScreenGlass.applyDialogGlass(dialog, panel, activity, dark);
+        dialog.show();
+        if (window != null) {
+            int maxW = Math.min(
+                activity.getResources().getDisplayMetrics().widthPixels - ZaloUi.px(activity, 28),
+                ZaloUi.px(activity, 390));
+            window.setLayout(maxW, ViewGroup.LayoutParams.WRAP_CONTENT);
+        }
+        int maxScrollH = Math.round(activity.getResources().getDisplayMetrics().heightPixels * 0.54f);
+        scroll.post(() -> {
+            if (scroll.getHeight() > maxScrollH) {
+                ViewGroup.LayoutParams lp = scroll.getLayoutParams();
+                lp.height = maxScrollH;
+                scroll.setLayoutParams(lp);
+            }
+        });
+        animateDialogSpring(panel);
+        if (initialTagId != null && !initialTagId.isEmpty() && nameInput.isEnabled()) {
+            nameInput.post(() -> {
+                nameInput.requestFocus();
+                nameInput.selectAll();
+            });
+        } else {
+            body.requestFocus();
+        }
+    }
 
-        box.addView(actions, new LinearLayout.LayoutParams(
-            ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
-        showGlassDialog(dialog, box, activity, dark);
+    private interface ReorderCallback {
+        void onReordered(int fromIndex, int toIndex);
+    }
+
+    private static void attachDragReorderHandle(
+            View handle,
+            View row,
+            LinearLayout list,
+            ScrollView scroll,
+            int initialIndex,
+            int totalCount,
+            ReorderCallback onReordered
+    ) {
+        if (totalCount <= 1) return;
+        handle.setOnTouchListener(new View.OnTouchListener() {
+            private float downRawY;
+            private int targetIndex = initialIndex;
+            private boolean dragging;
+
+            @Override
+            public boolean onTouch(View v, MotionEvent event) {
+                int step = Math.max(1, row.getHeight() + ZaloUi.px(row.getContext(), 5));
+                switch (event.getActionMasked()) {
+                    case MotionEvent.ACTION_DOWN:
+                        downRawY = event.getRawY();
+                        targetIndex = initialIndex;
+                        dragging = true;
+                        scroll.requestDisallowInterceptTouchEvent(true);
+                        if (Build.VERSION.SDK_INT >= 21) {
+                            row.setTranslationZ(ZaloUi.px(row.getContext(), 6));
+                        }
+                        row.setScaleX(1.02f);
+                        row.setScaleY(1.02f);
+                        try { v.performHapticFeedback(HapticFeedbackConstants.CLOCK_TICK); } catch (Throwable ignored) { }
+                        return true;
+                    case MotionEvent.ACTION_MOVE:
+                        if (!dragging) return false;
+                        float dy = event.getRawY() - downRawY;
+                        row.setTranslationY(dy);
+                        int shift = Math.round(dy / (float) step);
+                        int clamped = Math.max(0, Math.min(totalCount - 1, initialIndex + shift));
+                        if (clamped != targetIndex) {
+                            targetIndex = clamped;
+                            try { v.performHapticFeedback(HapticFeedbackConstants.CLOCK_TICK); } catch (Throwable ignored) { }
+                            for (int i = 0; i < list.getChildCount(); i++) {
+                                View sibling = list.getChildAt(i);
+                                if (sibling == row) continue;
+                                float sibShift = 0f;
+                                if (initialIndex < targetIndex && i > initialIndex && i <= targetIndex) {
+                                    sibShift = -step;
+                                } else if (initialIndex > targetIndex && i >= targetIndex && i < initialIndex) {
+                                    sibShift = step;
+                                }
+                                sibling.animate().translationY(sibShift).setDuration(120L).start();
+                            }
+                        }
+                        return true;
+                    case MotionEvent.ACTION_UP:
+                    case MotionEvent.ACTION_CANCEL:
+                        if (!dragging) return false;
+                        dragging = false;
+                        scroll.requestDisallowInterceptTouchEvent(false);
+                        if (Build.VERSION.SDK_INT >= 21) row.setTranslationZ(0f);
+                        row.setScaleX(1f);
+                        row.setScaleY(1f);
+                        row.setTranslationY(0f);
+                        for (int i = 0; i < list.getChildCount(); i++) {
+                            list.getChildAt(i).setTranslationY(0f);
+                        }
+                        if (event.getActionMasked() == MotionEvent.ACTION_UP && targetIndex != initialIndex) {
+                            onReordered.onReordered(initialIndex, targetIndex);
+                        }
+                        return true;
+                    default:
+                        return false;
+                }
+            }
+        });
     }
 
     private static void showTagEditorDialog(Activity activity, boolean dark, boolean vi,
@@ -1088,5 +1747,26 @@ public final class ChatTags {
                 ZaloUi.px(context, 360));
             window.setLayout(width, ViewGroup.LayoutParams.WRAP_CONTENT);
         }
+        animateDialogSpring(box);
+    }
+
+    private static void animateDialogSpring(View view) {
+        if (view == null) return;
+        if (AuroraMotion.isReducedMotion(view.getContext(), null)) {
+            view.setAlpha(1f);
+            view.setScaleX(1f);
+            view.setScaleY(1f);
+            return;
+        }
+        view.setAlpha(0f);
+        view.setScaleX(0.94f);
+        view.setScaleY(0.94f);
+        view.animate()
+            .alpha(1f)
+            .scaleX(1f)
+            .scaleY(1f)
+            .setDuration(220L)
+            .setInterpolator(AuroraMotion.SPRING_EXPRESSIVE)
+            .start();
     }
 }
