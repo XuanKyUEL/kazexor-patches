@@ -74,7 +74,6 @@ public final class LocketPatchesSettings {
         appContext = application != null ? application : context;
         LocketRemoteConfigStore.init(appContext);
         LocketPatchesLogger.init(appContext);
-        LocketUnsentStore.init(appContext);
         LocketCustomFontManager.init(appContext);
         LocketScreenFlash.getCustomHex(appContext);
         LocketNowPlayingSync.init(appContext);
@@ -431,12 +430,6 @@ public final class LocketPatchesSettings {
             LocketGridDrawable.refreshAll();
         } else if (feature == LocketPatchFeature.AMOLED_BACKDROP_THEME) {
             LocketBackdropTheme.refreshAttachedViews();
-        } else if (feature == LocketPatchFeature.SCREENSHOT_PRIVACY) {
-            if (enabled) {
-                LocketPatchesEntry.enforceScreenshotPrivacy(LocketPatchesEntry.getCurrentActivity());
-            } else {
-                markPendingRestart();
-            }
         } else if (feature == LocketPatchFeature.FIX_WEATHER_LOCATION_OVERLAYS
                 || feature == LocketPatchFeature.STREAK_NUDGE_SILENCER
                 || feature == LocketPatchFeature.COPY_TEXT) {
@@ -658,18 +651,6 @@ public final class LocketPatchesSettings {
                 }
                 return val + " " + LocketI18n.tr("giây", "s");
             }
-            if (option == LocketPatchOption.ANTI_UNSEND_RETENTION_HOURS) {
-                if (val == 0) {
-                    return LocketI18n.tr("Vĩnh viễn", "Never");
-                }
-                if (val >= 24 && (val % 24) == 0) {
-                    int days = val / 24;
-                    return days == 1
-                            ? LocketI18n.tr("24 giờ", "24h")
-                            : (days + LocketI18n.tr(" ngày", "d"));
-                }
-                return val + " " + LocketI18n.tr("giờ", "h");
-            }
             if (option.unit.isEmpty()) {
                 return Integer.toString(val);
             }
@@ -720,9 +701,6 @@ public final class LocketPatchesSettings {
             }
         }
         LocketPatchesLogger.info("Settings", "Option " + option.id + " = " + clamped);
-        if (option == LocketPatchOption.ANTI_UNSEND_RETENTION_HOURS) {
-            LocketUnsentStore.pruneNow();
-        }
         notifyLiveOptionChanged(option);
     }
 
@@ -771,9 +749,6 @@ public final class LocketPatchesSettings {
             LocketPatchesLogger.warn("Settings", "Failed to persist " + option.prefKey);
         }
         LocketPatchesLogger.info("Settings", "Option " + option.id + " = " + normalized);
-        if (option == LocketPatchOption.ANTI_UNSEND_MODE) {
-            LocketUnsentStore.pruneNow();
-        }
         notifyLiveOptionChanged(option);
     }
 
@@ -957,8 +932,6 @@ public final class LocketPatchesSettings {
             case UNSEND_SKIP_CONFIRMATION:
                 return LocketI18n.tr("Bỏ hỏi lại: ", "Skip prompts: ")
                         + (getOptionBoolean(option) ? LocketI18n.tr("BẬT", "ON") : LocketI18n.tr("TẮT", "OFF"));
-            case VIDEO_MAX_SIZE_MIB:
-                return LocketI18n.tr("Tối đa ", "Max ") + formatOptionValue(option);
             case GRID_STYLE: {
                 String style = getOptionString(option);
                 if (LocketGridDrawable.STYLE_GRID4.equals(style)) {
@@ -990,10 +963,6 @@ public final class LocketPatchesSettings {
                         ? LocketI18n.tr("Chỉ thủ công", "Manual only")
                         : LocketI18n.tr("Mỗi " + min + " phút", "Every " + min + " min");
             }
-            case ANTI_UNSEND_SHOW_BADGE:
-                return getOptionBoolean(option)
-                        ? LocketI18n.tr("Nhãn [unsent] BẬT", "[unsent] badge ON")
-                        : LocketI18n.tr("Không gắn nhãn", "No badge");
             case VOLUME_KEY_ACTION: {
                 String mode = getOptionString(option);
                 if ("zoom_smooth".equals(mode)) {

@@ -24,24 +24,9 @@ import sys
 from typing import Dict, List, Tuple
 
 REQUIRED_APPS: Dict[str, Tuple[str, ...]] = {
-    "capcut": ("extensions/capcut/src/main/java/app/zaxor/extension/capcut/CapCutSettingsDialog.java",),
-    "chess": ("extensions/chess/src/main/java/app/zaxor/extension/chess/settings/ChessX0RSettingsActivity.java",),
-    "discord": ("extensions/discord/src/main/java/app/zaxor/extension/discord/DiscordSettingsDialog.java",),
-    "duolingo": ("extensions/duolingo/src/main/java/app/zaxor/extension/duolingo/DuolingoSettingsActivity.java",),
-    "facebook": ("extensions/facebook/src/main/java/app/zaxor/extension/facebook/FacebookSettingsDialog.java",),
-    "facebooklite": ("extensions/facebooklite/src/main/java/app/zaxor/extension/facebooklite/FacebookLiteSettingsActivity.java",),
-    "gmail": ("extensions/gmail/src/main/java/app/zaxor/extension/gmail/GmailSettingsDialog.java",),
-    "instagram": ("extensions/instagram/src/main/java/app/zaxor/extension/instagram/InstagramSettingsDialog.java",),
     "locket": ("extensions/locket/src/main/java/app/zaxor/extension/locket/LocketPatchesDialog.java",),
-    "maps": ("extensions/maps/src/main/java/org/ungoogled/ui/CustomizationActivity.java",),
-    "messenger": ("extensions/messenger/src/main/java/app/zaxor/extension/messenger/MessengerSettingsDialog.java",),
     "netflix": ("extensions/netflix/src/main/java/app/zaxor/extension/netflix/NetflixSettingsDialog.java",),
     "photos": ("extensions/photos/src/main/java/app/zaxor/extension/photos/PhotosSettingsDialog.java",),
-    "soundcloud": ("extensions/soundcloud/src/main/java/app/zaxor/extension/soundcloud/SoundCloudSettingsDialog.java",),
-    "spotify": ("extensions/spotify/src/main/java/app/zaxor/extension/spotify/SpotifySettingsDialog.java",),
-    "threads": ("extensions/threads/src/main/java/app/zaxor/extension/threads/settings/SettingsDialog.java",),
-    "tiktok": ("extensions/tiktok/src/main/java/app/zaxor/extension/tiktok/TikTokSettingsActivity.java",),
-    "tinder": ("extensions/tinder/src/main/java/app/zaxor/extension/tinder/TinderSettingsDialog.java",),
     "zalo": ("extensions/zalo/src/main/java/app/zaxor/extension/zalo/settings/ZaxorSettingsPage.java",),
 }
 

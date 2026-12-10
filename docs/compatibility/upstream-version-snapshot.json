@@ -3,86 +3,9 @@
   "source": "Per-channel public store or official app page",
   "entries": [
     {
-      "packageName": "com.chess",
-      "version": null,
-      "updatedMs": 1796760279000,
-      "available": true,
-      "sourceFingerprint": ""
-    },
-    {
-      "packageName": "com.discord",
-      "version": "357.13 - Stable",
-      "updatedMs": 1796507570000,
-      "available": true,
-      "sourceFingerprint": ""
-    },
-    {
-      "packageName": "com.duolingo",
-      "version": null,
-      "updatedMs": 1796668034000,
-      "available": true,
-      "sourceFingerprint": ""
-    },
-    {
-      "packageName": "com.facebook.katana",
-      "version": null,
-      "updatedMs": 1796817799000,
-      "available": true,
-      "sourceFingerprint": ""
-    },
-    {
-      "packageName": "com.facebook.lite",
-      "version": null,
-      "updatedMs": 1796725613000,
-      "available": true,
-      "sourceFingerprint": ""
-    },
-    {
-      "packageName": "com.facebook.orca",
-      "version": "589.0.0.118.98",
-      "updatedMs": 1796756501000,
-      "available": true,
-      "sourceFingerprint": ""
-    },
-    {
-      "packageName": "com.google.android.apps.maps",
-      "version": null,
-      "updatedMs": 1796724679000,
-      "available": true,
-      "sourceFingerprint": ""
-    },
-    {
       "packageName": "com.google.android.apps.photos",
       "version": null,
       "updatedMs": 1796766110000,
-      "available": true,
-      "sourceFingerprint": ""
-    },
-    {
-      "packageName": "com.google.android.gm",
-      "version": null,
-      "updatedMs": 1796809115000,
-      "available": true,
-      "sourceFingerprint": ""
-    },
-    {
-      "packageName": "com.instagram.android",
-      "version": null,
-      "updatedMs": 1796738477000,
-      "available": true,
-      "sourceFingerprint": ""
-    },
-    {
-      "packageName": "com.instagram.barcelona",
-      "version": "457.0.0.57.74",
-      "updatedMs": 1796674631000,
-      "available": true,
-      "sourceFingerprint": ""
-    },
-    {
-      "packageName": "com.lemon.lvoverseas",
-      "version": "20.5.0",
-      "updatedMs": 1796820584000,
       "available": true,
       "sourceFingerprint": ""
     },
@@ -97,34 +20,6 @@
       "packageName": "com.netflix.mediaclient",
       "version": null,
       "updatedMs": 1796695895000,
-      "available": true,
-      "sourceFingerprint": ""
-    },
-    {
-      "packageName": "com.soundcloud.android",
-      "version": null,
-      "updatedMs": 1796389852000,
-      "available": true,
-      "sourceFingerprint": ""
-    },
-    {
-      "packageName": "com.spotify.music",
-      "version": null,
-      "updatedMs": 1796722311000,
-      "available": true,
-      "sourceFingerprint": ""
-    },
-    {
-      "packageName": "com.tinder",
-      "version": "17.46.1",
-      "updatedMs": 1796667324000,
-      "available": true,
-      "sourceFingerprint": ""
-    },
-    {
-      "packageName": "com.zhiliaoapp.musically",
-      "version": null,
-      "updatedMs": 1796787758000,
       "available": true,
       "sourceFingerprint": ""
     },

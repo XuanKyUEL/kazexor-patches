@@ -191,7 +191,7 @@ async function main() {
   const previous = new Map((priorSnapshot.entries ?? []).map(entry => [entry.packageName, entry]));
   const sourceRecords = new Map((registry.packageChannels ?? []).map(entry => [entry.packageName, entry]));
   const entries = [];
-  const nextSnapshot = new Map(previous);
+  const nextSnapshot = new Map([...previous.entries()].filter(([pkg]) => supportedApps.has(pkg)));
 
   for (const packageName of [...supportedApps.keys()].sort()) {
     const source = sourceRecords.get(packageName);

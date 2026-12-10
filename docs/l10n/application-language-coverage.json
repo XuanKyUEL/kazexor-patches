@@ -6,110 +6,10 @@
   "regionalVariantsVerified": 26,
   "totalOfflineBundledLocales": 248,
   "requiredKeysPerLocale": 204,
-  "applicationsCount": 19,
+  "applicationsCount": 4,
   "applications": [
     {
-      "app": "capcut",
-      "distinctLanguages": 222,
-      "regionalVariants": 26,
-      "totalOfflineLocales": 248,
-      "keyCompleteness": 1.0,
-      "offlineBundled": true,
-      "patchSettingsOnlyIsolation": true,
-      "oneTapViEnQuickSwitch": true
-    },
-    {
-      "app": "chess",
-      "distinctLanguages": 222,
-      "regionalVariants": 26,
-      "totalOfflineLocales": 248,
-      "keyCompleteness": 1.0,
-      "offlineBundled": true,
-      "patchSettingsOnlyIsolation": true,
-      "oneTapViEnQuickSwitch": true
-    },
-    {
-      "app": "discord",
-      "distinctLanguages": 222,
-      "regionalVariants": 26,
-      "totalOfflineLocales": 248,
-      "keyCompleteness": 1.0,
-      "offlineBundled": true,
-      "patchSettingsOnlyIsolation": true,
-      "oneTapViEnQuickSwitch": true
-    },
-    {
-      "app": "duolingo",
-      "distinctLanguages": 222,
-      "regionalVariants": 26,
-      "totalOfflineLocales": 248,
-      "keyCompleteness": 1.0,
-      "offlineBundled": true,
-      "patchSettingsOnlyIsolation": true,
-      "oneTapViEnQuickSwitch": true
-    },
-    {
-      "app": "facebook",
-      "distinctLanguages": 222,
-      "regionalVariants": 26,
-      "totalOfflineLocales": 248,
-      "keyCompleteness": 1.0,
-      "offlineBundled": true,
-      "patchSettingsOnlyIsolation": true,
-      "oneTapViEnQuickSwitch": true
-    },
-    {
-      "app": "facebooklite",
-      "distinctLanguages": 222,
-      "regionalVariants": 26,
-      "totalOfflineLocales": 248,
-      "keyCompleteness": 1.0,
-      "offlineBundled": true,
-      "patchSettingsOnlyIsolation": true,
-      "oneTapViEnQuickSwitch": true
-    },
-    {
-      "app": "gmail",
-      "distinctLanguages": 222,
-      "regionalVariants": 26,
-      "totalOfflineLocales": 248,
-      "keyCompleteness": 1.0,
-      "offlineBundled": true,
-      "patchSettingsOnlyIsolation": true,
-      "oneTapViEnQuickSwitch": true
-    },
-    {
-      "app": "instagram",
-      "distinctLanguages": 222,
-      "regionalVariants": 26,
-      "totalOfflineLocales": 248,
-      "keyCompleteness": 1.0,
-      "offlineBundled": true,
-      "patchSettingsOnlyIsolation": true,
-      "oneTapViEnQuickSwitch": true
-    },
-    {
       "app": "locket",
-      "distinctLanguages": 222,
-      "regionalVariants": 26,
-      "totalOfflineLocales": 248,
-      "keyCompleteness": 1.0,
-      "offlineBundled": true,
-      "patchSettingsOnlyIsolation": true,
-      "oneTapViEnQuickSwitch": true
-    },
-    {
-      "app": "maps",
-      "distinctLanguages": 222,
-      "regionalVariants": 26,
-      "totalOfflineLocales": 248,
-      "keyCompleteness": 1.0,
-      "offlineBundled": true,
-      "patchSettingsOnlyIsolation": true,
-      "oneTapViEnQuickSwitch": true
-    },
-    {
-      "app": "messenger",
       "distinctLanguages": 222,
       "regionalVariants": 26,
       "totalOfflineLocales": 248,
@@ -130,56 +30,6 @@
     },
     {
       "app": "photos",
-      "distinctLanguages": 222,
-      "regionalVariants": 26,
-      "totalOfflineLocales": 248,
-      "keyCompleteness": 1.0,
-      "offlineBundled": true,
-      "patchSettingsOnlyIsolation": true,
-      "oneTapViEnQuickSwitch": true
-    },
-    {
-      "app": "soundcloud",
-      "distinctLanguages": 222,
-      "regionalVariants": 26,
-      "totalOfflineLocales": 248,
-      "keyCompleteness": 1.0,
-      "offlineBundled": true,
-      "patchSettingsOnlyIsolation": true,
-      "oneTapViEnQuickSwitch": true
-    },
-    {
-      "app": "spotify",
-      "distinctLanguages": 222,
-      "regionalVariants": 26,
-      "totalOfflineLocales": 248,
-      "keyCompleteness": 1.0,
-      "offlineBundled": true,
-      "patchSettingsOnlyIsolation": true,
-      "oneTapViEnQuickSwitch": true
-    },
-    {
-      "app": "threads",
-      "distinctLanguages": 222,
-      "regionalVariants": 26,
-      "totalOfflineLocales": 248,
-      "keyCompleteness": 1.0,
-      "offlineBundled": true,
-      "patchSettingsOnlyIsolation": true,
-      "oneTapViEnQuickSwitch": true
-    },
-    {
-      "app": "tiktok",
-      "distinctLanguages": 222,
-      "regionalVariants": 26,
-      "totalOfflineLocales": 248,
-      "keyCompleteness": 1.0,
-      "offlineBundled": true,
-      "patchSettingsOnlyIsolation": true,
-      "oneTapViEnQuickSwitch": true
-    },
-    {
-      "app": "tinder",
       "distinctLanguages": 222,
       "regionalVariants": 26,
       "totalOfflineLocales": 248,

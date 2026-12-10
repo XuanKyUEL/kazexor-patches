@@ -684,12 +684,6 @@ public final class ZaxorExtras {
         return unlocked ? Math.max(original, 10) : original;
     }
 
-    /** Keep self-destructing (TTL) messages locally by returning 0 TTL; opt-in default off. */
-    public static boolean isDisappearingMessagesKept() {
-        Context context = ZaloEnv.appContext(Patch.KEEP_DISAPPEARING_MESSAGES);
-        return context != null && ZaxorPrefs.bool(context, ZaxorPrefs.KEEP_DISAPPEARING_MESSAGES, false);
-    }
-
     /** Unlock End-to-End Encryption entry points for groups and stranger conversations; opt-in default off. */
     public static boolean isE2eeEverywhereEnabled() {
         Context context = ZaloEnv.appContext(Patch.ENABLE_E2EE_EVERYWHERE);

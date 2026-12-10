@@ -51,8 +51,6 @@ import app.zaxor.extension.zalo.chat.MessageInputLines;
 import app.zaxor.extension.zalo.chat.MuteMentionAll;
 import app.zaxor.extension.zalo.chat.OnlineStatus;
 import app.zaxor.extension.zalo.chat.ReactionControls;
-import app.zaxor.extension.zalo.chat.RecallHistory;
-import app.zaxor.extension.zalo.chat.RecallHistoryPage;
 import app.zaxor.extension.zalo.chat.StickerSendGuard;
 import app.zaxor.extension.zalo.extras.ZaxorExtras;
 import app.zaxor.extension.zalo.messages.ChatTags;
@@ -93,7 +91,6 @@ import app.zaxor.extension.zalo.vault.ZVaultSettings;
 public final class ZaxorSettingsPage {
     private ZaxorSettingsPage() { }
 
-    static final long FEATURE_REACTION = 1L;
 
     static final long FEATURE_TYPING = 1L << 1;
 
@@ -111,7 +108,6 @@ public final class ZaxorSettingsPage {
 
     static final long FEATURE_FEED_ADS = 1L << 11;
 
-    static final long FEATURE_RECALLED_MESSAGES = 1L << 8;
 
     static final long FEATURE_ONLINE_STATUS = 1L << 5;
 
@@ -123,7 +119,6 @@ public final class ZaxorSettingsPage {
 
     static final long FEATURE_CALL_RECORDING = 1L << 14;
 
-    static final long FEATURE_CONVERSATION_PROTECTION = 1L << 15;
 
     static final long FEATURE_BUG_LOG = 1L << 16;
 
@@ -256,7 +251,6 @@ public final class ZaxorSettingsPage {
 
     static final long FEATURE2_UNLOCK_MY_CLOUD_PINNING = 1L << 19;
 
-    static final long FEATURE2_KEEP_DISAPPEARING_MESSAGES = 1L << 20;
 
     static final long FEATURE2_ENABLE_E2EE_EVERYWHERE = 1L << 21;
 
@@ -435,9 +429,9 @@ public final class ZaxorSettingsPage {
         lastFeatures = features;
         lastFeatures2 = features2;
         lastFeatures3 = features3;
-        boolean hasChatFeatures = (features & (FEATURE_ONLINE_STATUS | FEATURE_REACTION |
+        boolean hasChatFeatures = (features & (FEATURE_ONLINE_STATUS |
             FEATURE_TYPING | FEATURE_READ_RECEIPTS | FEATURE_DELIVERY_RECEIPTS |
-            FEATURE_RECALLED_MESSAGES | FEATURE_CONVERSATION_PROTECTION | FEATURE_RICH_TEXT |
+            FEATURE_RICH_TEXT |
             FEATURE_MESSAGE_INPUT_LINES | FEATURE_HIGH_VIDEO_QUALITY | FEATURE_READ_ONLY_CHATS |
             FEATURE_CLEAN_TRACKING_URLS | FEATURE_MESSAGE_SHIELD | FEATURE_EXACT_TIMESTAMPS |
             FEATURE_KEEP_SCREEN_ON_IN_CHAT | FEATURE_CONFIRM_STICKER_SEND |
@@ -448,7 +442,7 @@ public final class ZaxorSettingsPage {
             | FEATURE_MINICHAT_BOUNDS_GUARD)) != 0
             || (features2 & (FEATURE2_DISABLE_CHAT_EFFECTS | FEATURE2_EXPAND_MULTI_SELECT_LIMIT
                 | FEATURE2_HIGH_QUALITY_VOICE | FEATURE2_ENABLE_GROUP_NICKNAMES
-                | FEATURE2_KEEP_DISAPPEARING_MESSAGES | FEATURE2_ENABLE_E2EE_EVERYWHERE
+                | FEATURE2_ENABLE_E2EE_EVERYWHERE
                 | FEATURE2_SHARE_HIDDEN_STICKER_PACKS | FEATURE2_ONE_TAP_GHOST_MODE
                 | FEATURE2_QUICK_RENAME_IN_CHAT_HEADER | FEATURE2_BIOMETRIC_APP_LOCK
                 | FEATURE2_INSTANT_DELETE_EFFECT | FEATURE2_REACTION_CONTROLS
@@ -464,20 +458,16 @@ public final class ZaxorSettingsPage {
                 | FEATURE2_COMPACT_STICKER_BAR | FEATURE2_CALL_NETWORK_HUD)) != 0
             || (features3 & (FEATURE3_PHISHING_LINK_GUARD | FEATURE3_CHAT_ENTITY_EXTRACTOR
                 | FEATURE3_IMAGE_OCR)) != 0;
-        String reactionLabel = vietnamese ? "Mở khóa biểu tượng cảm xúc" : "Unlock reaction icons";
         String typingLabel = vietnamese ? "Ẩn trạng thái đang nhập" : "Hide typing status";
         String readLabel = vietnamese ? "Ẩn trạng thái đã xem" : "Hide read receipts";
         String markAsReadLabel = vietnamese ? "Hiện nút Đánh dấu đã xem" : "Show Mark as read button";
         String deliveryLabel = vietnamese ? "Ẩn trạng thái đã nhận" : "Hide delivery receipts";
-        String protectionLabel = vietnamese ? "Gỡ giới hạn hội thoại được bảo vệ" : "Bypass conversation protection";
         String mediaBoxLabel = vietnamese ? "Ẩn hộp Phương tiện" : "Hide Media Box";
         String businessBoxLabel = vietnamese ? "Ẩn hộp Kinh doanh" : "Hide Business Box";
         String oaMessagesLabel = vietnamese ? "Ẩn tài khoản OA" : "Hide OA accounts";
         String oaMuteLabel = vietnamese ? "Tắt thông báo tài khoản OA" : "Mute OA accounts";
         String feedAdsLabel = vietnamese ? "Ẩn quảng cáo Bảng tin" : "Hide feed ads";
         String videoAdsLabel = vietnamese ? "Ẩn quảng cáo Zalo Video" : "Hide Zalo Video ads";
-        String recalledMessagesLabel = vietnamese ? "Giữ tin nhắn đã thu hồi" :
-            "Keep recalled messages";
         String onlineLabel = vietnamese ? "Ẩn trạng thái hoạt động" : "Hide activity status";
         String messageAdsLabel = vietnamese ? "Ẩn quảng cáo trong Tin nhắn" : "Hide ads in Messages";
         SharedPreferences prefs = ZaxorPrefs.of(context);
@@ -654,10 +644,6 @@ public final class ZaxorSettingsPage {
                 ZaxorLog.e(Patch.BIOMETRIC_APP_LOCK, "ZaxorSettingsPage", "biometric lock rows failed", failure);
             }
         }
-        if ((features & FEATURE_REACTION) != 0) {
-            ZaloUi.toggleRow(list, context, reactionLabel, "face_smile", prefs.getBoolean(ZaxorPrefs.REACTION, true), darkMode,
-                (button, checked) -> prefs.edit().putBoolean(ZaxorPrefs.REACTION, checked).apply());
-        }
         if ((features2 & FEATURE2_REACTION_CONTROLS) != 0) {
             try {
                 addReactionControlRows(list, context, prefs, darkMode, vietnamese);
@@ -716,46 +702,6 @@ public final class ZaxorSettingsPage {
                     if (!checked) notifyGhostChildToggled.run();
                 });
             stealthSwitches[1] = findSwitch(deliveryRow);
-        }
-        if ((features & FEATURE_CONVERSATION_PROTECTION) != 0) {
-            LinearLayout protectGroup = ZaloUi.linkedRows(list, context, darkMode);
-            ZaloUi.toggleRow(protectGroup, context, protectionLabel, "shield",
-                prefs.getBoolean(ZaxorPrefs.BYPASS_CONVERSATION_PROTECTION, true), darkMode,
-                (button, checked) -> prefs.edit().putBoolean(ZaxorPrefs.BYPASS_CONVERSATION_PROTECTION, checked).apply());
-            String globalSecureLabel = vietnamese ? "Gỡ chặn chụp màn hình toàn ứng dụng" : "Global screenshot & copy bypass";
-            String globalSecureNote = vietnamese
-                ? "Gỡ cờ bảo vệ màn hình (FLAG_SECURE) trên mọi khung chat, trình xem ảnh và cửa sổ nổi"
-                : "Strips FLAG_SECURE across protected screens, media viewers, and chat heads";
-            View globalSecureRow = ZaloUi.toggleRow(protectGroup, context, globalSecureLabel, "full_view",
-                prefs.getBoolean(ZaxorPrefs.BYPASS_GLOBAL_FLAG_SECURE, true), darkMode,
-                (button, checked) -> prefs.edit().putBoolean(ZaxorPrefs.BYPASS_GLOBAL_FLAG_SECURE, checked).apply());
-            ZaloUi.setRowNote(ZaloUi.rowTitle(globalSecureRow), globalSecureLabel, globalSecureNote, darkMode);
-        }
-        if ((features & FEATURE_RECALLED_MESSAGES) != 0) {
-            LinearLayout recallGroup = ZaloUi.linkedRows(list, context, darkMode);
-            ZaloUi.toggleRow(recallGroup, context, recalledMessagesLabel, "recall",
-                prefs.getBoolean(ZaxorPrefs.KEEP_RECALLED_MESSAGES, true), darkMode,
-                (button, checked) -> {
-                prefs.edit().putBoolean(ZaxorPrefs.KEEP_RECALLED_MESSAGES, checked).apply();
-                ZaxorLog.i(Patch.KEEP_RECALLED_MESSAGES, "ZaxorSettingsPage", "setting keep_recalled_messages=" + checked);
-            });
-            String historyTitle = vietnamese ? "Lịch sử tin đã thu hồi" : "Recalled message history";
-            View historyRow = ZaloUi.row(context, historyTitle, ZaloUi.zdsIcon(context, "my_documents", darkMode),
-                true, darkMode, null);
-            TextView historyLabel = ZaloUi.rowTitle(historyRow);
-            Runnable updateHistoryNote = () -> {
-                int saved = RecallHistory.count(context);
-                String note = saved > 0
-                    ? (vietnamese ? "Đã lưu " + saved + " tin nhắn cục bộ trên máy" : saved + " messages saved locally")
-                    : (vietnamese ? "Chưa có tin nhắn thu hồi nào được lưu" : "No recalled messages saved yet");
-                ZaloUi.setRowNote(historyLabel, historyTitle, note, ZaloUi.secondaryText(darkMode));
-            };
-            updateHistoryNote.run();
-            historyRow.setOnClickListener(view ->
-                app.zaxor.extension.zalo.passcode.BiometricLock.guardSensitiveAction(
-                    context, historyTitle,
-                    () -> RecallHistoryPage.show(context, darkMode, vietnamese, updateHistoryNote)));
-            recallGroup.addView(historyRow);
         }
         if ((features & FEATURE_CLEAN_TRACKING_URLS) != 0) {
             LinearLayout linkGroup = ZaloUi.linkedRows(list, context, darkMode);
@@ -1381,17 +1327,6 @@ public final class ZaxorSettingsPage {
                 (button, checked) -> prefs.edit().putBoolean(ZaxorPrefs.ENABLE_GROUP_NICKNAMES, checked).apply());
             ZaloUi.setRowNote(ZaloUi.rowTitle(nickRow), nickLabel, nickNote, darkMode);
             SettingsSearch.tagKeywords(nickRow, "group nickname alias member biet danh nhom thanh vien");
-        }
-        if ((features2 & FEATURE2_KEEP_DISAPPEARING_MESSAGES) != 0) {
-            String ttlLabel = vietnamese ? "Giữ tin nhắn tự xóa (không tự hủy)" : "Keep disappearing messages";
-            String ttlNote = vietnamese
-                ? "Chặn bộ xử lý tự hủy xóa tin nhắn tự xóa cục bộ trên máy (vẫn chỉnh bật/tắt tự xóa bình thường)"
-                : "Stops Zalo's local TTL expiry worker from deleting disappearing messages on your device";
-            View ttlRow = ZaloUi.toggleRow(list, context, ttlLabel, "recall",
-                prefs.getBoolean(ZaxorPrefs.KEEP_DISAPPEARING_MESSAGES, false), darkMode,
-                (button, checked) -> prefs.edit().putBoolean(ZaxorPrefs.KEEP_DISAPPEARING_MESSAGES, checked).apply());
-            ZaloUi.setRowNote(ZaloUi.rowTitle(ttlRow), ttlLabel, ttlNote, darkMode);
-            SettingsSearch.tagKeywords(ttlRow, "disappearing ttl self destruct expire keep tin nhan tu xoa tu huy");
         }
         if ((features2 & FEATURE2_CUSTOM_DISAPPEARING_TTL) != 0) {
             try {

@@ -1,6 +1,7 @@
 // patches/src/main/kotlin/app/zaxor/patches/netflix/appearance/HiddenCategoriesPatch.kt
 // Kotlin / Morphe Patcher 2.7 (JVM 11, Android API 26) / Hidden Genres Browser & Surprise Me
 // Portions derived from semicoloncolonel/mobile-morphe-patches (GPL-3.0).
+// Modified by https://github.com/k4z3x0r/kazexor-patches
 
 package app.zaxor.patches.netflix.appearance
 

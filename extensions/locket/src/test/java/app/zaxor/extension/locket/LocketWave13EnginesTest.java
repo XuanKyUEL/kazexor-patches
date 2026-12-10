@@ -254,7 +254,7 @@ public class LocketWave13EnginesTest {
     @Test
     public void zaxorArchiveAes256GcmRoundTripAndTamperRejection() throws Exception {
         byte[] zip = LocketZaxorArchive.packZipEntries(
-                "{\"schema\":1,\"features\":{\"unlock_gold\":true}}",
+                "{\"schema\":1,\"features\":{\"background_blur\":true}}",
                 "LUT_3D_SIZE 2\n0 0 0\n".getBytes(StandardCharsets.UTF_8),
                 new byte[]{0, 1, 0, 0, 1, 2, 3, 4}
         );
@@ -324,8 +324,8 @@ public class LocketWave13EnginesTest {
                 LocketPatchFeature.OFFLINE_CAPTION_MUSIC_HISTORY,
                 LocketPatchFeature.HIGH_CONTRAST_CAMERA_HUD,
         };
-        assertEquals(140, LocketPatchFeature.values().length);
-        assertEquals(165, LocketPatchOption.values().length);
+        assertEquals(131, LocketPatchFeature.values().length);
+        assertEquals(161, LocketPatchOption.values().length);
         java.util.Locale prevLocale = java.util.Locale.getDefault();
         java.util.Locale.setDefault(new java.util.Locale("vi", "VN"));
         try {

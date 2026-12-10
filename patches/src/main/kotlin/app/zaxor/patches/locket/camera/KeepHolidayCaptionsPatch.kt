@@ -1,6 +1,7 @@
 // patches/src/main/kotlin/app/zaxor/patches/locket/camera/KeepHolidayCaptionsPatch.kt
 // Kotlin / Morphe Patcher (JVM 11, Android API 26) / Keep seasonal & holiday caption cards available year-round
 // Clean-room dynamic overlay_items patch inspired by toidicakhia/morphe-app-patches (GPL-3.0) with zero hardcoded offsets.
+// Modified by https://github.com/k4z3x0r/kazexor-patches
 
 package app.zaxor.patches.locket.camera
 

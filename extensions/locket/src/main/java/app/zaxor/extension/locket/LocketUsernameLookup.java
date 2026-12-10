@@ -1,6 +1,7 @@
 // extensions/locket/src/main/java/app/zaxor/extension/locket/LocketUsernameLookup.java
 // Java / Android API 26+ / Non-root Play Integrity username search fallback via public locket.cam + fetchUserV2
 // Clean-room implementation inspired by toidicakhia/morphe-app-patches (GPL-3.0).
+// Modified by https://github.com/k4z3x0r/kazexor-patches
 
 package app.zaxor.extension.locket;
 

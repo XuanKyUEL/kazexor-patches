@@ -15,7 +15,7 @@ group = "app.zaxor.patches"
 patches {
     about {
         name = "KazeXor Patches"
-        description = "Multi-app Android patches compatible with Morphe (19 apps / 19 packages: Zalo, Locket Widget, Netflix, Google Maps, SoundCloud, Messenger, Chess.com, Threads, Instagram, Spotify, Tinder, Google Photos, Discord, Facebook, Facebook Lite, CapCut, TikTok, Duolingo, and Gmail)"
+        description = "Non-root Android patch bundle compatible with Morphe (4 apps: Zalo, Locket Widget, Netflix, and Google Photos)"
         source = "https://github.com/K4Z3X0R/kazexor-patches"
         author = "K4Z3X0R"
         contact = "https://github.com/K4Z3X0R/kazexor-patches/issues"

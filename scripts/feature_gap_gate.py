@@ -81,25 +81,10 @@ GPL3_COMPATIBLE_LICENSES: Set[str] = {
 }
 
 REQUIRED_PACKAGES: Set[str] = {
-    "com.facebook.orca",
     "com.locket.Locket",
     "com.zing.zalo",
-    "com.google.android.apps.maps",
-    "com.instagram.android",
-    "com.soundcloud.android",
-    "com.instagram.barcelona",
     "com.netflix.mediaclient",
-    "com.spotify.music",
-    "com.chess",
-    "com.discord",
-    "com.tinder",
     "com.google.android.apps.photos",
-    "com.facebook.katana",
-    "com.lemon.lvoverseas",
-    "com.zhiliaoapp.musically",
-    "com.facebook.lite",
-    "com.duolingo",
-    "com.google.android.gm",
 }
 
 

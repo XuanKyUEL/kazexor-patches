@@ -1,6 +1,7 @@
 // extensions/locket/src/main/java/app/zaxor/extension/locket/LocketAccentColorEngine.java
 // Java / Android API 26+ / Curated Gold theme & live native accent color palette engine
 // Clean-room palette inspired by toidicakhia/morphe-app-patches (GPL-3.0).
+// Modified by https://github.com/k4z3x0r/kazexor-patches
 
 package app.zaxor.extension.locket;
 

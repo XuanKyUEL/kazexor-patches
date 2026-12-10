@@ -3,97 +3,7 @@
   "generatedAt": "2026-12-09T10:18:08Z",
   "applications": [
     {
-      "app": "capcut",
-      "sharedUiIntegrated": true,
-      "verifiedLocales": 248,
-      "inheritedRegionalLocales": 279,
-      "discoveredRegistryLanguages": 8278,
-      "languageDiscoveryCoverage": 1.0,
-      "localeAccountability": 1.0
-    },
-    {
-      "app": "chess",
-      "sharedUiIntegrated": true,
-      "verifiedLocales": 248,
-      "inheritedRegionalLocales": 279,
-      "discoveredRegistryLanguages": 8278,
-      "languageDiscoveryCoverage": 1.0,
-      "localeAccountability": 1.0
-    },
-    {
-      "app": "discord",
-      "sharedUiIntegrated": true,
-      "verifiedLocales": 248,
-      "inheritedRegionalLocales": 279,
-      "discoveredRegistryLanguages": 8278,
-      "languageDiscoveryCoverage": 1.0,
-      "localeAccountability": 1.0
-    },
-    {
-      "app": "duolingo",
-      "sharedUiIntegrated": true,
-      "verifiedLocales": 248,
-      "inheritedRegionalLocales": 279,
-      "discoveredRegistryLanguages": 8278,
-      "languageDiscoveryCoverage": 1.0,
-      "localeAccountability": 1.0
-    },
-    {
-      "app": "facebook",
-      "sharedUiIntegrated": true,
-      "verifiedLocales": 248,
-      "inheritedRegionalLocales": 279,
-      "discoveredRegistryLanguages": 8278,
-      "languageDiscoveryCoverage": 1.0,
-      "localeAccountability": 1.0
-    },
-    {
-      "app": "facebooklite",
-      "sharedUiIntegrated": true,
-      "verifiedLocales": 248,
-      "inheritedRegionalLocales": 279,
-      "discoveredRegistryLanguages": 8278,
-      "languageDiscoveryCoverage": 1.0,
-      "localeAccountability": 1.0
-    },
-    {
-      "app": "gmail",
-      "sharedUiIntegrated": true,
-      "verifiedLocales": 248,
-      "inheritedRegionalLocales": 279,
-      "discoveredRegistryLanguages": 8278,
-      "languageDiscoveryCoverage": 1.0,
-      "localeAccountability": 1.0
-    },
-    {
-      "app": "instagram",
-      "sharedUiIntegrated": true,
-      "verifiedLocales": 248,
-      "inheritedRegionalLocales": 279,
-      "discoveredRegistryLanguages": 8278,
-      "languageDiscoveryCoverage": 1.0,
-      "localeAccountability": 1.0
-    },
-    {
       "app": "locket",
-      "sharedUiIntegrated": true,
-      "verifiedLocales": 248,
-      "inheritedRegionalLocales": 279,
-      "discoveredRegistryLanguages": 8278,
-      "languageDiscoveryCoverage": 1.0,
-      "localeAccountability": 1.0
-    },
-    {
-      "app": "maps",
-      "sharedUiIntegrated": true,
-      "verifiedLocales": 248,
-      "inheritedRegionalLocales": 279,
-      "discoveredRegistryLanguages": 8278,
-      "languageDiscoveryCoverage": 1.0,
-      "localeAccountability": 1.0
-    },
-    {
-      "app": "messenger",
       "sharedUiIntegrated": true,
       "verifiedLocales": 248,
       "inheritedRegionalLocales": 279,
@@ -112,51 +22,6 @@
     },
     {
       "app": "photos",
-      "sharedUiIntegrated": true,
-      "verifiedLocales": 248,
-      "inheritedRegionalLocales": 279,
-      "discoveredRegistryLanguages": 8278,
-      "languageDiscoveryCoverage": 1.0,
-      "localeAccountability": 1.0
-    },
-    {
-      "app": "soundcloud",
-      "sharedUiIntegrated": true,
-      "verifiedLocales": 248,
-      "inheritedRegionalLocales": 279,
-      "discoveredRegistryLanguages": 8278,
-      "languageDiscoveryCoverage": 1.0,
-      "localeAccountability": 1.0
-    },
-    {
-      "app": "spotify",
-      "sharedUiIntegrated": true,
-      "verifiedLocales": 248,
-      "inheritedRegionalLocales": 279,
-      "discoveredRegistryLanguages": 8278,
-      "languageDiscoveryCoverage": 1.0,
-      "localeAccountability": 1.0
-    },
-    {
-      "app": "threads",
-      "sharedUiIntegrated": true,
-      "verifiedLocales": 248,
-      "inheritedRegionalLocales": 279,
-      "discoveredRegistryLanguages": 8278,
-      "languageDiscoveryCoverage": 1.0,
-      "localeAccountability": 1.0
-    },
-    {
-      "app": "tiktok",
-      "sharedUiIntegrated": true,
-      "verifiedLocales": 248,
-      "inheritedRegionalLocales": 279,
-      "discoveredRegistryLanguages": 8278,
-      "languageDiscoveryCoverage": 1.0,
-      "localeAccountability": 1.0
-    },
-    {
-      "app": "tinder",
       "sharedUiIntegrated": true,
       "verifiedLocales": 248,
       "inheritedRegionalLocales": 279,

@@ -127,7 +127,6 @@ public final class LocketPatchesEntry {
                     + LocketPatchesSettings.getAppliedPatchCount()
                     + ", paused=" + LocketPatchesSettings.isPaused() + ")");
         }
-        enforceScreenshotPrivacy(activity);
         applyWindowPreferences(activity);
         if (!LocketPatchesSettings.isPaused() && LocketMusicSpoofer.isFeatureActive()) {
             LocketLiveMusicReader.ensureBroadcastReceiverRegistered(activity);
@@ -174,31 +173,6 @@ public final class LocketPatchesEntry {
                 LocketWaveVEngines.applyHighContrastCameraHud(activity);
             } catch (RuntimeException ex) {
                 LocketPatchesLogger.warn("Entry", "Failed to apply window preferences: " + ex.getMessage());
-            }
-        });
-    }
-
-    /** Strips {@code FLAG_SECURE} from the Activity window when Screenshot Privacy is active. */
-    static void enforceScreenshotPrivacy(Activity activity) {
-        if (activity == null || activity.isFinishing() || activity.isDestroyed()) {
-            return;
-        }
-        if (LocketAppLock.isLocked() || LocketPanicShield.isShieldActive()) {
-            return;
-        }
-        if (!LocketPatchesSettings.isApplied(LocketPatchFeature.SCREENSHOT_PRIVACY)
-                || !LocketPatchesSettings.isActive(LocketPatchFeature.SCREENSHOT_PRIVACY)) {
-            return;
-        }
-        activity.runOnUiThread(() -> {
-            try {
-                Window window = activity.getWindow();
-                if (window != null) {
-                    window.clearFlags(WindowManager.LayoutParams.FLAG_SECURE);
-                    LocketPatchesLogger.debug("Entry", "Cleared FLAG_SECURE on MainActivity window");
-                }
-            } catch (RuntimeException ex) {
-                LocketPatchesLogger.warn("Entry", "Failed to clear FLAG_SECURE: " + ex.getMessage());
             }
         });
     }

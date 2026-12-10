@@ -1391,26 +1391,6 @@ public final class NetflixRuntime {
         return NetflixPlayerGestures.onTouchEvent(activity, ev);
     }
 
-    public static void filterWindowAddFlags(Window window, int flags) {
-        if (window == null) {
-            return;
-        }
-        if (NetflixSettings.isActive(NetflixPatchFeature.ALLOW_SCREENSHOTS)) {
-            flags &= ~WindowManager.LayoutParams.FLAG_SECURE;
-        }
-        window.addFlags(flags);
-    }
-
-    public static void filterWindowSetFlags(Window window, int flags, int mask) {
-        if (window == null) {
-            return;
-        }
-        if (NetflixSettings.isActive(NetflixPatchFeature.ALLOW_SCREENSHOTS)) {
-            flags &= ~WindowManager.LayoutParams.FLAG_SECURE;
-        }
-        window.setFlags(flags, mask);
-    }
-
     /**
      * Injects a sleek native "Netflix X0R" entry card directly at the top of Netflix's App Settings screen
      * using pure Android SDK View APIs (100% immune to R8 renaming of androidx.preference methods).

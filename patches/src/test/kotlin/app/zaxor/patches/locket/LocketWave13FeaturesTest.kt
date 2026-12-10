@@ -41,9 +41,7 @@ class LocketWave13FeaturesTest {
             val compat = p.compatibility?.singleOrNull()
             assertEquals("com.locket.Locket", compat?.packageName)
             val versions = compat?.targets?.mapNotNull { it.version }.orEmpty().toSet()
-            assertTrue("1.247.3" in versions, "Missing 1.247.3 target on ${p.name}")
-            assertTrue("1.247.2" in versions, "Missing 1.247.2 target on ${p.name}")
-            assertTrue("1.247.1" in versions, "Missing 1.247.1 target on ${p.name}")
+            assertEquals(setOf("1.247.3"), versions, "Expected single latest stable 1.247.3 target on ${p.name}")
         }
     }
 

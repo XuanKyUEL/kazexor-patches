@@ -1,5 +1,6 @@
 // patches/src/main/kotlin/app/zaxor/patches/photos/media/PhotosMediaAndDcimPatches.kt
 // Kotlin / Morphe Patcher 2.7 (JVM 11, Android API 26) / 5 Camera, DCIM & Local Media patches (GPL-3.0 adapted from lokesh-sparrow, rushiforai, De-Vanced & hmy0901)
+// Modified by https://github.com/k4z3x0r/kazexor-patches
 
 package app.zaxor.patches.photos.media
 

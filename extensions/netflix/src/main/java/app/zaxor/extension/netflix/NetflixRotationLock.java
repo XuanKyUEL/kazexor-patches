@@ -10,6 +10,7 @@ import java.util.WeakHashMap;
  * Swaps sensor orientations to user orientations so Netflix respects Android's rotation lock,
  * while returning the original requested value on getRequestedOrientation() so the player keeps landscape.
  * Ported from semicoloncolonel/mobile-morphe-patches (GPL-3.0) with live toggle gating.
+ * Modified by https://github.com/k4z3x0r/kazexor-patches
  */
 @SuppressWarnings("unused")
 public final class NetflixRotationLock {

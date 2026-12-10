@@ -270,8 +270,7 @@ public final class LocketBackupManager {
 
     static boolean isSecurityExcludedFeature(LocketPatchFeature feature) {
         return feature == LocketPatchFeature.APP_CHAT_LOCK
-                || feature == LocketPatchFeature.PANIC_PRIVACY_SHIELD
-                || feature == LocketPatchFeature.BYPASS_SSL_PINNING;
+                || feature == LocketPatchFeature.PANIC_PRIVACY_SHIELD;
     }
 
     static boolean isSecurityExcludedOption(LocketPatchOption option) {
@@ -305,7 +304,7 @@ public final class LocketBackupManager {
             }
         }
         Map<String, String> rcOverrides = LocketRemoteConfigStore.exportOverridesMap();
-        String vaultJson = includeUnsentVault ? LocketUnsentStore.exportRawVaultJson() : null;
+        String vaultJson = null;
         LocketFriendMuteStore.init(context);
         String friendMutesJson = LocketFriendMuteStore.exportRawJson();
         LocketVipStore.init(context);
@@ -824,8 +823,6 @@ public final class LocketBackupManager {
             boolean preservedAppLock = prefs.getBoolean(LocketPatchFeature.APP_CHAT_LOCK.prefKey, false);
             boolean hadPanic = prefs.contains(LocketPatchFeature.PANIC_PRIVACY_SHIELD.prefKey);
             boolean preservedPanic = prefs.getBoolean(LocketPatchFeature.PANIC_PRIVACY_SHIELD.prefKey, false);
-            boolean hadSslBypass = prefs.contains(LocketPatchFeature.BYPASS_SSL_PINNING.prefKey);
-            boolean preservedSslBypass = prefs.getBoolean(LocketPatchFeature.BYPASS_SSL_PINNING.prefKey, false);
             Map<String, Object> preservedSecurityOptions = new LinkedHashMap<>();
             Map<String, ?> currentAll = prefs.getAll();
             for (LocketPatchOption opt : LocketPatchOption.values()) {
@@ -852,9 +849,6 @@ public final class LocketBackupManager {
             }
             if (hadPanic) {
                 editor.putBoolean(LocketPatchFeature.PANIC_PRIVACY_SHIELD.prefKey, preservedPanic);
-            }
-            if (hadSslBypass) {
-                editor.putBoolean(LocketPatchFeature.BYPASS_SSL_PINNING.prefKey, preservedSslBypass);
             }
             for (Map.Entry<String, Object> entry : preservedSecurityOptions.entrySet()) {
                 Object val = entry.getValue();
@@ -950,11 +944,6 @@ public final class LocketBackupManager {
             LocketRemoteConfigStore.replaceAllOverrides(plan.rcOverrides);
         }
 
-        // 3. Optional restore for Anti-unsend DM vault (immediately enforce retention limits).
-        if (plan.unsentVaultJson != null) {
-            LocketUnsentStore.importRawVaultJson(plan.unsentVaultJson);
-            LocketUnsentStore.pruneNow();
-        }
 
         // 4. Optional restore for per-friend feed & notification mutes and VIP auto-save list.
         if (plan.friendMutesJson != null) {

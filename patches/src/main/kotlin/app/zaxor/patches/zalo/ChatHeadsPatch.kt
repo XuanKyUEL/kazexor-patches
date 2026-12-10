@@ -195,12 +195,14 @@ internal fun hookMiniChatHostInput(hostMethods: Iterable<MutableMethod>): List<M
 
 /**
  * Lets the extension correct the soft keyboard height Zalo computes for the Mini Chat window. Zalo
- * measures the keyboard from the top of the navigation bar, where an activity's content ends, but
- * the Mini Chat window reaches the bottom of the screen. The hook goes right after the method stores
- * the height in its state object, the last int it stores there, and stores the corrected height.
- * A method that does not have that shape is left alone. Returns whether the method was hooked.
+ * takes the system bar insets out of the height, which fits an activity, whose content ends at the
+ * navigation bar, but the Mini Chat window covers the whole screen. The method's first instruction
+ * hands the view it measures for to the extension. The second hook goes right after the method
+ * stores the height in its state object, the last int it stores there, and stores the corrected
+ * height. A method that does not have that shape is left alone. Returns whether the method was hooked.
  */
 internal fun hookMiniChatKeyboardHeight(method: MutableMethod): Boolean {
+    if (method.accessFlags and AccessFlags.STATIC.value == 0) return false
     val impl = method.implementation ?: return false
     val stateType = method.parameterTypes.getOrNull(1)?.toString() ?: return false
     val insns = impl.instructions.toList()
@@ -230,6 +232,13 @@ internal fun hookMiniChatKeyboardHeight(method: MutableMethod): Boolean {
     val heightRegister = store.registerA
     val stateRegister = store.registerB
     if (rootRegister > 15 || heightRegister > 15) return false
+    // The first parameter (the view measured for) sits in the last registers, after the locals.
+    val parameterRegisters = method.parameterTypes.sumOf { type ->
+        val name = type.toString()
+        if (name == "J" || name == "D") 2 else 1
+    }
+    val viewRegister = impl.registerCount - parameterRegisters
+    if (viewRegister < 0) return false
     val field = (insns[heightStore] as ReferenceInstruction).reference as FieldReference
     method.addInstructions(
         heightStore + 1,
@@ -238,6 +247,10 @@ internal fun hookMiniChatKeyboardHeight(method: MutableMethod): Boolean {
             move-result v$heightRegister
             iput v$heightRegister, v$stateRegister, ${field.definingClass}->${field.name}:I
         """.trimIndent(),
+    )
+    method.addInstructions(
+        0,
+        "invoke-static/range {v$viewRegister .. v$viewRegister}, $CHAT_HEAD_ACTION->beginKeyboardHeight(Landroid/view/View;)V",
     )
     return true
 }

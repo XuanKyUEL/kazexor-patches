@@ -59,7 +59,6 @@ public class SettingsResetTest {
         all.put(ZaxorPrefs.DISABLE_TIMELINE_PRECACHE_RELOAD, Boolean.TRUE);
         all.put(ZaxorPrefs.ENHANCE_VIDEO_CALLS, Boolean.TRUE);
         all.put(ZaxorPrefs.UNLOCK_MY_CLOUD_PINNING, Boolean.TRUE);
-        all.put(ZaxorPrefs.KEEP_DISAPPEARING_MESSAGES, Boolean.TRUE);
         all.put(ZaxorPrefs.ENABLE_E2EE_EVERYWHERE, Boolean.TRUE);
         all.put(ZaxorPrefs.SHARE_HIDDEN_STICKER_PACKS, Boolean.TRUE);
         all.put(ZaxorPrefs.HIGH_REFRESH_RATE_MODE, 1);
@@ -120,7 +119,7 @@ public class SettingsResetTest {
         all.put("zvault_token", "secret");
 
         List<String> toRemove = SettingsReset.keysToReset(all);
-        assertEquals(73, toRemove.size());
+        assertEquals(72, toRemove.size());
         assertTrue(toRemove.contains(ZaxorPrefs.HIDE_TYPING));
         assertTrue(toRemove.contains(ZaxorPrefs.HIDE_VOICE_RECORDING));
         assertTrue(toRemove.contains(ZaxorPrefs.MESSAGE_SHIELD));
@@ -163,7 +162,6 @@ public class SettingsResetTest {
         assertTrue(toRemove.contains(ZaxorPrefs.DISABLE_TIMELINE_PRECACHE_RELOAD));
         assertTrue(toRemove.contains(ZaxorPrefs.ENHANCE_VIDEO_CALLS));
         assertTrue(toRemove.contains(ZaxorPrefs.UNLOCK_MY_CLOUD_PINNING));
-        assertTrue(toRemove.contains(ZaxorPrefs.KEEP_DISAPPEARING_MESSAGES));
         assertTrue(toRemove.contains(ZaxorPrefs.ENABLE_E2EE_EVERYWHERE));
         assertTrue(toRemove.contains(ZaxorPrefs.SHARE_HIDDEN_STICKER_PACKS));
         assertTrue(toRemove.contains(ZaxorPrefs.HIGH_REFRESH_RATE_MODE));

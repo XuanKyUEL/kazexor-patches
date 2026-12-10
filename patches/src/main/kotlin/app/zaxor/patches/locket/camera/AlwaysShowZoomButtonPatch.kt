@@ -1,6 +1,7 @@
 // patches/src/main/kotlin/app/zaxor/patches/locket/camera/AlwaysShowZoomButtonPatch.kt
 // Kotlin / Morphe Patcher (JVM 11, Android API 26) / Always show camera zoom overlay button on every device
 // Clean-room dynamic patch inspired by toidicakhia/morphe-app-patches PR #69 (GPL-3.0).
+// Modified by https://github.com/k4z3x0r/kazexor-patches
 
 package app.zaxor.patches.locket.camera
 
