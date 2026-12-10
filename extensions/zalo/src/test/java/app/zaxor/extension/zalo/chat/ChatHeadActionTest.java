@@ -253,7 +253,9 @@ public class ChatHeadActionTest {
         assertEquals(-140, rightEnd[0]);
         assertEquals(-80, rightEnd[1]);
 
-        // safeUpdateOverlayLayout registers detach cleanup listener once and clears saved state on detach
+        // safeUpdateOverlayLayout registers the detach cleanup listener once. A hidden window is sent
+        // passthrough flags, while Zalo's LayoutParams keep Zalo's own flags and size, so there is
+        // no saved state to restore or clear.
         FakeOverlayView view = new FakeOverlayView();
         view.vis = View.GONE;
         WindowManager.LayoutParams lp = new WindowManager.LayoutParams();
@@ -262,21 +264,77 @@ public class ChatHeadActionTest {
         lp.height = 800;
         view.setLayoutParams(lp);
 
-        ViewManager fakeVm = new ViewManager() {
-            @Override public void addView(View v, ViewGroup.LayoutParams p) { }
-            @Override public void updateViewLayout(View v, ViewGroup.LayoutParams p) { }
-            @Override public void removeView(View v) { }
-        };
+        RecordingViewManager fakeVm = new RecordingViewManager();
 
         ChatHeadAction.safeUpdateOverlayLayout(fakeVm, view, lp);
         assertEquals(1, view.attachListeners.size());
-        assertTrue(ChatHeadAction.hasSavedOverlayStateForTest(view));
+        assertTrue((fakeVm.sentFlags & ChatHeadAction.FLAG_NOT_TOUCHABLE) != 0);
+        assertEquals(0, lp.flags);
+        assertEquals(640, lp.width);
+        assertEquals(800, lp.height);
+        assertFalse(ChatHeadAction.hasSavedOverlayStateForTest(view));
 
         ChatHeadAction.safeUpdateOverlayLayout(fakeVm, view, lp);
         assertEquals("Detach listener must be registered at most once", 1, view.attachListeners.size());
 
         view.attachListeners.get(0).onViewDetachedFromWindow(view);
         assertFalse(ChatHeadAction.hasSavedOverlayStateForTest(view));
+    }
+
+    /** Records what each WindowManager call sends, before the hook hands Zalo its params back. */
+    private static final class RecordingViewManager implements ViewManager {
+        int calls;
+        int sentFlags;
+        int sentWidth;
+        int sentHeight;
+
+        private void record(ViewGroup.LayoutParams p) {
+            calls++;
+            WindowManager.LayoutParams lp = (WindowManager.LayoutParams) p;
+            sentFlags = lp.flags;
+            sentWidth = lp.width;
+            sentHeight = lp.height;
+        }
+
+        @Override public void addView(View v, ViewGroup.LayoutParams p) { record(p); }
+        @Override public void updateViewLayout(View v, ViewGroup.LayoutParams p) { record(p); }
+        @Override public void removeView(View v) { }
+    }
+
+    @Test
+    public void chatOpenedWhileTheWindowIsHiddenComesBackTouchable() {
+        // Mini Chat bubble host: Zalo's collapsed flags (NOT_FOCUSABLE | NOT_TOUCHABLE | LAYOUT_IN_SCREEN
+        // | LAYOUT_INSET_DECOR). The user opens the Zalo app, so Zalo hides the window, and opens the
+        // chat while it is hidden with bit operations on the same LayoutParams.
+        final int collapsed = 0x10118;
+        final int notTouchModal = 0x20;
+        FakeOverlayView host = new FakeOverlayView();
+        WindowManager.LayoutParams lp = new WindowManager.LayoutParams();
+        lp.type = ChatHeadAction.TYPE_APPLICATION_OVERLAY;
+        lp.width = ViewGroup.LayoutParams.MATCH_PARENT;
+        lp.height = ViewGroup.LayoutParams.MATCH_PARENT;
+        lp.flags = collapsed;
+        host.setLayoutParams(lp);
+        RecordingViewManager vm = new RecordingViewManager();
+
+        ChatHeadAction.safeUpdateOverlayLayout(vm, host, lp);
+        assertEquals(collapsed, vm.sentFlags);
+
+        host.vis = View.GONE;
+        ChatHeadAction.safeUpdateOverlayLayout(vm, host, lp);
+        assertTrue((vm.sentFlags & ChatHeadAction.FLAG_NOT_TOUCHABLE) != 0);
+        assertEquals("Zalo's params keep Zalo's flags while hidden", collapsed, lp.flags);
+
+        lp.flags &= ~(ChatHeadAction.FLAG_NOT_FOCUSABLE | ChatHeadAction.FLAG_NOT_TOUCHABLE);
+        lp.flags |= notTouchModal;
+        ChatHeadAction.safeUpdateOverlayLayout(vm, host, lp);
+        assertTrue("A hidden window stays passthrough", (vm.sentFlags & ChatHeadAction.FLAG_NOT_TOUCHABLE) != 0);
+        assertEquals("The opened chat survives in Zalo's params", 0x10120, lp.flags);
+
+        host.vis = View.VISIBLE;
+        ChatHeadAction.safeUpdateOverlayLayout(vm, host, lp);
+        assertEquals("The open chat is touchable and focusable again", 0x10120, vm.sentFlags);
+        assertEquals(0x10120, lp.flags);
     }
 
     @Test
@@ -362,6 +420,51 @@ public class ChatHeadActionTest {
         assertEquals(1080, vfwh[1]);
         assertEquals(2400, vfwh[2]);
         assertEquals(1.0f, valpha[0], 0.001f);
+    }
+
+    @Test
+    public void passthroughBudgetKeepsCombinedOpacityBelowTheSystemMaximum() {
+        // Android 12+ combines every passthrough window of one app above a touch as
+        // 1 - (1 - a1)(1 - a2)... and drops the touch when that exceeds the maximum (0.8 by default).
+        for (int windows = 1; windows <= 5; windows++) {
+            float alpha = ChatHeadAction.passthroughAlphaBudget(0.8f, windows);
+            double combined = 1.0 - Math.pow(1.0 - alpha, windows);
+            assertTrue("combined opacity " + combined + " for " + windows + " windows", combined <= 0.75 + 1e-6);
+            assertTrue(alpha > 0.0f);
+        }
+        // A single bubble window stays clearly visible.
+        assertEquals(0.75f, ChatHeadAction.passthroughAlphaBudget(0.8f, 1), 0.001f);
+        assertEquals(0.75f, ChatHeadAction.passthroughAlphaBudget(0.8f, 0), 0.001f);
+        // Two stacked windows (the case a per-window 0.8 cap still blocks: 1 - 0.2 * 0.2 = 0.96).
+        assertEquals(0.5f, ChatHeadAction.passthroughAlphaBudget(0.8f, 2), 0.001f);
+        // Stricter OEM maximum and invalid values.
+        assertEquals(0.55f, ChatHeadAction.passthroughAlphaBudget(0.6f, 1), 0.001f);
+        assertEquals(0.75f, ChatHeadAction.passthroughAlphaBudget(Float.NaN, 1), 0.001f);
+        assertEquals(0.75f, ChatHeadAction.passthroughAlphaBudget(1.5f, 1), 0.001f);
+    }
+
+    @Test
+    public void overlayWindowAlphaOnlyLimitsPassthroughWindowsThatDraw() {
+        float budget = ChatHeadAction.passthroughAlphaBudget(0.8f, 2);
+        // Touchable windows receive their own touches and keep Zalo's alpha.
+        assertEquals(1.0f, ChatHeadAction.resolveOverlayWindowAlpha(37, 1.0f, false, false, budget), 0.001f);
+        assertEquals(0.4f, ChatHeadAction.resolveOverlayWindowAlpha(37, 0.4f, false, false, budget), 0.001f);
+        // Passthrough window that draws: shares the budget, never exceeds Zalo's own alpha.
+        assertEquals(budget, ChatHeadAction.resolveOverlayWindowAlpha(37, 1.0f, true, false, budget), 0.001f);
+        assertEquals(0.3f, ChatHeadAction.resolveOverlayWindowAlpha(37, 0.3f, true, false, budget), 0.001f);
+        assertEquals(budget, ChatHeadAction.resolveOverlayWindowAlpha(37, Float.NaN, true, false, budget), 0.001f);
+        // Passthrough window that draws nothing: alpha 0 never counts as occluding.
+        assertEquals(0.0f, ChatHeadAction.resolveOverlayWindowAlpha(37, 1.0f, true, true, budget), 0.001f);
+        // Before Android 12 there is no occlusion rule.
+        assertEquals(1.0f, ChatHeadAction.resolveOverlayWindowAlpha(30, 1.0f, true, false, budget), 0.001f);
+    }
+
+    @Test
+    public void requestedAlphaIsClampedToValidRange() {
+        assertEquals(1.0f, ChatHeadAction.sanitizeRequestedAlpha(Float.NaN), 0.0f);
+        assertEquals(1.0f, ChatHeadAction.sanitizeRequestedAlpha(3.0f), 0.0f);
+        assertEquals(0.0f, ChatHeadAction.sanitizeRequestedAlpha(-1.0f), 0.0f);
+        assertEquals(0.6f, ChatHeadAction.sanitizeRequestedAlpha(0.6f), 0.0f);
     }
 
     @Test
