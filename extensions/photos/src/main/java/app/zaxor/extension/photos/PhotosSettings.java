@@ -35,6 +35,8 @@ public final class PhotosSettings {
     public static final String KEY_DIMMER_INTENSITY_PCT = "photos_dimmer_intensity_pct";
     public static final String KEY_DIMMER_WARM = "photos_dimmer_warm";
     public static final String KEY_DIMMER_AUTO_NIGHT = "photos_dimmer_auto_night";
+    public static final String KEY_DIMMER_VIEWER_ONLY = "photos_dimmer_viewer_only";
+    public static final String KEY_DOUBLE_BACK_VIEWER = "photos_double_back_viewer";
     public static final String KEY_PILL_X = "photos_pill_x";
     public static final String KEY_PILL_Y = "photos_pill_y";
     public static final String KEY_LOCK_TIMEOUT_SEC = "photos_lock_timeout_sec";
@@ -97,6 +99,8 @@ public final class PhotosSettings {
         Set<String> bools = new HashSet<>();
         bools.add(KEY_DIMMER_WARM);
         bools.add(KEY_DIMMER_AUTO_NIGHT);
+        bools.add(KEY_DIMMER_VIEWER_ONLY);
+        bools.add(KEY_DOUBLE_BACK_VIEWER);
         for (PhotosPatchFeature f : PhotosPatchFeature.values()) {
             String key = "feat_" + f.id;
             if (!NON_EXPORTABLE_KEYS.contains(key)) {
@@ -310,6 +314,30 @@ public final class PhotosSettings {
         SharedPreferences sp = prefs;
         if (sp != null) {
             sp.edit().putBoolean(KEY_DIMMER_AUTO_NIGHT, autoNight).apply();
+        }
+    }
+
+    public static boolean isDimmerViewerOnly() {
+        SharedPreferences sp = prefs;
+        return sp != null && sp.getBoolean(KEY_DIMMER_VIEWER_ONLY, false);
+    }
+
+    public static void setDimmerViewerOnly(boolean viewerOnly) {
+        SharedPreferences sp = prefs;
+        if (sp != null) {
+            sp.edit().putBoolean(KEY_DIMMER_VIEWER_ONLY, viewerOnly).apply();
+        }
+    }
+
+    public static boolean isDoubleBackViewerEnabled() {
+        SharedPreferences sp = prefs;
+        return sp == null || sp.getBoolean(KEY_DOUBLE_BACK_VIEWER, true);
+    }
+
+    public static void setDoubleBackViewerEnabled(boolean enabled) {
+        SharedPreferences sp = prefs;
+        if (sp != null) {
+            sp.edit().putBoolean(KEY_DOUBLE_BACK_VIEWER, enabled).apply();
         }
     }
 

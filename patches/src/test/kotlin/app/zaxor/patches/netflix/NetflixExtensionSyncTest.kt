@@ -28,10 +28,7 @@ import app.zaxor.patches.netflix.appearance.storageArtworkCleanerPatch
 import app.zaxor.patches.netflix.appearance.unlockCatalogLanguagesPatch
 import app.zaxor.patches.netflix.appearance.watchTimeGuardPatch
 import app.zaxor.patches.netflix.appearance.watchlistNotesPatch
-import app.zaxor.patches.netflix.appearance.bingeSessionBreakGuardPatch
 import app.zaxor.patches.netflix.appearance.thermalPlaybackGovernorPatch
-import app.zaxor.patches.netflix.appearance.localWatchNotesVaultPatch
-import app.zaxor.patches.netflix.playback.nightDialogueLevelerPatch
 import app.zaxor.patches.netflix.playback.highContrastSubtitleBoxPatch
 import app.zaxor.patches.netflix.playback.audioChannelBalancePatch
 import app.zaxor.patches.netflix.playback.audioVolumeBoostPatch
@@ -156,12 +153,9 @@ class NetflixExtensionSyncTest {
         grayscaleBrowseModePatch,
         customBrowseFontScalePatch,
         storageArtworkCleanerPatch,
-        // Wave V Original Non-Root Innovations (5)
-        nightDialogueLevelerPatch,
-        bingeSessionBreakGuardPatch,
+        // Wave V Original Non-Root Innovations (2 distinct; Night DRC, Binge Timer & Timecode Vault unified into canonical owners)
         highContrastSubtitleBoxPatch,
         thermalPlaybackGovernorPatch,
-        localWatchNotesVaultPatch,
     )
 
     private fun resolveRepoRoot(): File {
@@ -174,8 +168,8 @@ class NetflixExtensionSyncTest {
     }
 
     @Test
-    fun `all 74 Netflix patches have unique names and target com_netflix_mediaclient`() {
-        assertEquals(74, allPatches.size)
+    fun `all 71 Netflix patches have unique names and target com_netflix_mediaclient`() {
+        assertEquals(71, allPatches.size)
         val names = allPatches.mapNotNull { it.name }
         assertEquals(allPatches.size, names.size)
         assertEquals(allPatches.size, names.toSet().size)
@@ -257,13 +251,10 @@ class NetflixExtensionSyncTest {
             NetflixFeatureId.GRAYSCALE_BROWSE_MODE,
             NetflixFeatureId.CUSTOM_BROWSE_FONT_SCALE,
             NetflixFeatureId.STORAGE_ARTWORK_CLEANER,
-            NetflixFeatureId.NF_NIGHT_DIALOGUE_LEVELER,
-            NetflixFeatureId.NF_BINGE_SESSION_BREAK_GUARD,
             NetflixFeatureId.NF_HIGH_CONTRAST_SUBTITLE_BOX,
             NetflixFeatureId.NF_THERMAL_PLAYBACK_GOVERNOR,
-            NetflixFeatureId.NF_LOCAL_WATCH_NOTES_VAULT,
         )
-        assertEquals(73, kotlinIds.size)
+        assertEquals(70, kotlinIds.size)
 
         val root = resolveRepoRoot()
         val featureFile = File(root, "extensions/netflix/src/main/java/app/zaxor/extension/netflix/NetflixPatchFeature.java")
@@ -303,6 +294,7 @@ class NetflixExtensionSyncTest {
             "NetflixRuntime.java",
             "NetflixSettingsDialog.java",
             "NetflixSettingsActivity.java",
+            "NetflixGenreCatalog.java",
             "HiddenCategoriesActivity.java",
             "SurpriseMeActivity.java",
         )
@@ -424,8 +416,14 @@ class NetflixExtensionSyncTest {
             assertTrue(runtimeText.contains(methodName), "NetflixRuntime missing $methodName")
         }
 
-        assertNotNullResource("/netflix/hidden_genres.tsv")
+        assertNotNullResource("/netflix/kazexor_genre_catalog.json")
         assertNotNullResource("/netflix/native/arm64-v8a/libnfkill.so")
+
+        val catalogJson = NetflixExtensionSyncTest::class.java
+            .getResourceAsStream("/netflix/kazexor_genre_catalog.json")!!
+            .bufferedReader().use { it.readText() }
+        assertTrue(catalogJson.contains("\"kazexor-netflix-genres-v1\""), "Catalog schema missing")
+        assertTrue(Regex("\"id\":\\s*\"\\d+\"").findAll(catalogJson).count() >= 200, "Catalog should contain >=200 genres")
 
         val forbiddenPolicyTokens = listOf(
             "bypassSslPinningPatch",

@@ -77,8 +77,6 @@ public final class PhotosWindowController {
     private static final WeakHashMap<Activity, Object> API33_DOUBLE_BACK = new WeakHashMap<>();
     private static volatile long lastBackPressMs;
     private static volatile long lastViewerBackPressMs;
-    private static volatile long gallerySessionStartMs;
-    private static volatile boolean sessionTimerNotified;
     private static volatile boolean meteredReminderShown;
     private static volatile LoudnessEnhancer activeLoudnessEnhancer;
     private static volatile Paint monochromePaint;
@@ -108,14 +106,13 @@ public final class PhotosWindowController {
             applyFloatingPill(activity, isHome);
             applyFloatingTabBarStyle(activity, isHome);
             syncDoubleBackExit(activity, isHome, isViewer);
-            checkViewingSessionTimer(activity);
             PhotosSessionGuard.checkEyeRestReminder(activity);
             if (isHome) {
                 checkMeteredNetworkReminder(activity);
             }
             PhotosWaveVController.applyToActivity(activity, isHome, isViewer);
         }
-        applyNightDimmer(activity);
+        applyNightDimmer(activity, isViewer);
     }
 
     public static void onActivityPaused(Activity activity) {
@@ -422,8 +419,9 @@ public final class PhotosWindowController {
 
     // ---- OLED Night Comfort Dimmer (with Dusk-to-Dawn Schedule) ----
 
-    private static boolean shouldApplyDimmerNow() {
+    private static boolean shouldApplyDimmerNow(boolean isViewer) {
         if (!PhotosSettings.isFeatureActive(PhotosPatchFeature.OLED_NIGHT_DIMMER)) return false;
+        if (PhotosSettings.isDimmerViewerOnly() && !isViewer) return false;
         if (PhotosSettings.getDimmerIntensityPct() <= 0) return false;
         if (!PhotosSettings.isDimmerAutoNight()) return true;
         int hour = Calendar.getInstance().get(Calendar.HOUR_OF_DAY);
@@ -440,21 +438,26 @@ public final class PhotosWindowController {
 
     public static void applyNightDimmer(Activity activity) {
         if (activity == null) return;
+        applyNightDimmer(activity, isPhotoViewerActivity(activity));
+    }
+
+    private static void applyNightDimmer(Activity activity, boolean isViewer) {
+        if (activity == null) return;
         Window w = activity.getWindow();
-        if (w != null) applyNightDimmerToDecor(activity, w.getDecorView());
+        if (w != null) applyNightDimmerToDecor(activity, w.getDecorView(), isViewer);
     }
 
     public static void applyNightDimmerToDialog(Context ctx, Dialog dialog) {
         if (ctx == null || dialog == null) return;
         Window w = dialog.getWindow();
-        if (w != null) applyNightDimmerToDecor(ctx, w.getDecorView());
+        if (w != null) applyNightDimmerToDecor(ctx, w.getDecorView(), false);
     }
 
-    private static void applyNightDimmerToDecor(Context ctx, View decor) {
+    private static void applyNightDimmerToDecor(Context ctx, View decor, boolean isViewer) {
         if (!(decor instanceof ViewGroup)) return;
         ViewGroup vg = (ViewGroup) decor;
         View existing = vg.findViewWithTag(DIMMER_TAG);
-        if (!shouldApplyDimmerNow()) {
+        if (!shouldApplyDimmerNow(isViewer)) {
             if (existing != null) vg.removeView(existing);
             return;
         }
@@ -517,7 +520,8 @@ public final class PhotosWindowController {
         // Never register a blanket API 33+ PRIORITY_DEFAULT OnBackInvokedCallback on HomeActivity,
         // as it would shadow HomeActivity's Fragment/OnBackPressedDispatcher in-app navigation.
         if (isViewer && Build.VERSION.SDK_INT >= 33
-                && PhotosSettings.isFeatureActive(PhotosPatchFeature.VIEWER_DOUBLE_BACK_GUARD)) {
+                && PhotosSettings.isFeatureActive(PhotosPatchFeature.DOUBLE_BACK_EXIT)
+                && PhotosSettings.isDoubleBackViewerEnabled()) {
             registerApi33ViewerBackGuard(activity);
         } else {
             unregisterApi33DoubleBack(activity);
@@ -647,7 +651,7 @@ public final class PhotosWindowController {
                 ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT, Gravity.TOP | Gravity.START);
         lp.setMarginStart(Math.round(12f * dm.density));
         lp.topMargin = Math.round(44f * dm.density);
-        hud.setOnClickListener(v -> PhotosRuntime.openSettingsHub(activity));
+        hud.setOnClickListener(v -> PhotosWaveVController.openLatestExifPrivacyPreviewDialog(activity));
         vg.addView(hud, lp);
         PhotosHooks.recordHit("exif_hud_inspector");
     }
@@ -687,29 +691,7 @@ public final class PhotosWindowController {
     }
 
     public static boolean shouldTriggerViewingSessionBreak(long elapsedMs, int thresholdMinutes) {
-        int clamped = Math.max(15, Math.min(180, thresholdMinutes));
-        return elapsedMs >= clamped * 60_000L;
-    }
-
-    private static void checkViewingSessionTimer(Activity activity) {
-        long now = SystemClock.elapsedRealtime();
-        if (gallerySessionStartMs == 0L) {
-            gallerySessionStartMs = now;
-            sessionTimerNotified = false;
-            return;
-        }
-        if (!sessionTimerNotified && PhotosSettings.isFeatureActive(PhotosPatchFeature.VIEWING_SESSION_TIMER)) {
-            int mins = PhotosSettings.getSessionReminderMinutes();
-            if (shouldTriggerViewingSessionBreak(now - gallerySessionStartMs, mins)) {
-                sessionTimerNotified = true;
-                PhotosHooks.recordHit("viewing_session_timer");
-                Toast.makeText(activity,
-                        PhotosI18n.t(
-                                "You have been browsing Photos for " + mins + " min — take an eye break!",
-                                "Bạn đã xem thư viện ảnh " + mins + " phút — nghỉ mắt một chút nhé!"),
-                        Toast.LENGTH_LONG).show();
-            }
-        }
+        return PhotosSessionGuard.shouldTriggerEyeRestBreak(elapsedMs, thresholdMinutes);
     }
 
     private static void checkMeteredNetworkReminder(Activity activity) {

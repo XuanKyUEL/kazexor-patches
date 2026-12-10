@@ -73,6 +73,8 @@ val musicCaptionSpooferPatch = patch(
         val resolvedProvider = (musicSpoofProvider ?: "spotify")
             .takeIf { it in ALLOWED_MUSIC_PROVIDERS } ?: "spotify"
         applyPatchDefaultInMainApplication(PatchOptionId.MUSIC_SPOOF_PROVIDER, resolvedProvider)
+        applyPatchDefaultInMainApplication(PatchOptionId.NOW_PLAYING_AUTO_SYNC, "true")
+        applyPatchDefaultInMainApplication(PatchOptionId.NOW_PLAYING_SYNC_BADGE, "true")
 
         resourceXml("AndroidManifest.xml").use { manifest ->
             val application = manifest.elements("application").firstOrNull()

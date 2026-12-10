@@ -23,7 +23,7 @@ import app.zaxor.patches.netflix.shared.markNetflixFeatureApplied
 @Suppress("unused")
 val watchlistNotesPatch = bytecodePatch(
     name = "Local watchlist & episode notes",
-    description = "Stores up to 64 offline show/episode notes, 1-5 star ratings, and rewatch reminders locally in Netflix X0R Settings with instant search and 1-tap text export. [Toggle in Settings: Live]",
+    description = "Stores offline show/episode notes, 1-5 star ratings, rewatch reminders, and HH:MM:SS scene timecode JSON vaults locally in Netflix X0R Settings with instant search and 1-tap TXT/JSON export. [Toggle in Settings: Live]",
     default = false,
 ) {
     category(CATEGORY_APPEARANCE)

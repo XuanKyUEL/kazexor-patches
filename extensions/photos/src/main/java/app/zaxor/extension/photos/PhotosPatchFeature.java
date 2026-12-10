@@ -7,7 +7,7 @@
  * and visibly credit https://github.com/k4z3x0r/kazexor-patches.
  */
 // extensions/photos/src/main/java/app/zaxor/extension/photos/PhotosPatchFeature.java
-// Java / Android API 26+ / Canonical 39 Feature IDs for Photos X0R (1:1 synced with Kotlin PhotosFeatureId)
+// Java / Android API 26+ / Canonical 53 Feature IDs for Photos X0R (1:1 synced with Kotlin PhotosFeatureId)
 
 package app.zaxor.extension.photos;
 
@@ -207,8 +207,8 @@ public enum PhotosPatchFeature {
             "oled_night_dimmer",
             "OLED night comfort dimmer",
             "Bộ lọc dịu mắt ban đêm OLED",
-            "Applies an adjustable (0-65%) warm amber or pure dim touch-passthrough overlay across gallery screens.",
-            "Phủ lớp lọc ấm hoặc làm dịu màn hình (0-65%) không cản chạm khi xem ảnh ban đêm.",
+            "Applies an adjustable (0-65%) warm amber or pure dim touch-passthrough overlay across gallery or viewer-only screens.",
+            "Phủ lớp lọc ấm hoặc làm dịu màn hình (0-65%) không cản chạm cho toàn app hoặc riêng trình xem ban đêm.",
             false,
             Section.VIEWER_DISPLAY,
             true
@@ -253,16 +253,6 @@ public enum PhotosPatchFeature {
             Section.VIEWER_DISPLAY,
             true
     ),
-    VIEWER_DOUBLE_BACK_GUARD(
-            "viewer_double_back_guard",
-            "Viewer double-back exit guard",
-            "Nhấn Back 2 lần để thoát trình xem ảnh",
-            "Requires pressing Back twice within 2 seconds inside full-screen photo/video viewer to prevent accidental exits.",
-            "Yêu cầu bấm Back 2 lần trong 2 giây khi xem ảnh/video toàn màn hình để tránh thoát nhầm.",
-            false,
-            Section.VIEWER_DISPLAY,
-            true
-    ),
     MONOCHROME_VIEWING_MODE(
             "monochrome_viewing_mode",
             "Grayscale monochrome viewing mode",
@@ -286,9 +276,9 @@ public enum PhotosPatchFeature {
     EXIF_HUD_INSPECTOR(
             "exif_hud_inspector",
             "Viewer EXIF & display HUD badge",
-            "Huy hiệu EXIF & tần số quét trình xem",
-            "Shows a compact non-blocking corner HUD badge in full-screen viewer with display Hz, brightness, and 1-tap EXIF Lab.",
-            "Hiển thị huy hiệu góc gọn nhẹ trong trình xem với Hz, độ sáng và phím mở nhanh phòng EXIF.",
+            "Huy hiệu kiểm toán EXIF/GPS & Hz trình xem",
+            "Shows a compact non-blocking corner HUD badge in full-screen viewer with display Hz and 1-tap live JPEG GPS/EXIF/XMP privacy audit & scrubber.",
+            "Hiển thị huy hiệu góc gọn nhẹ trong trình xem với Hz và 1 chạm kiểm toán/xóa GPS, EXIF, XMP trực tiếp.",
             true,
             Section.VIEWER_DISPLAY,
             true
@@ -313,22 +303,12 @@ public enum PhotosPatchFeature {
             Section.VIEWER_DISPLAY,
             true
     ),
-    VIEWING_SESSION_TIMER(
-            "viewing_session_timer",
-            "Viewing session eye-rest timer",
-            "Hẹn giờ nghỉ mắt khi xem thư viện",
-            "Tracks active gallery viewing time locally and shows a gentle eye-rest reminder at your chosen interval.",
-            "Đo thời lượng xem ảnh cục bộ và nhắc nghỉ mắt nhẹ nhàng theo mốc phút đã chọn.",
-            false,
-            Section.VIEWER_DISPLAY,
-            true
-    ),
     VIEWER_SESSION_TIMER(
             "viewer_session_timer",
             "Gallery session timer & eye-rest guard",
             "Hẹn giờ xem ảnh & nhắc nghỉ mắt",
-            "Tracks offline daily gallery minutes and triggers gentle 20-second eye-rest reminders with zero telemetry.",
-            "Theo dõi thời lượng xem ảnh ngoại tuyến mỗi ngày và nhắc thư giãn mắt 20 giây hoàn toàn trên máy.",
+            "Tracks offline daily gallery minutes and triggers gentle 20-second eye-rest reminders at your chosen interval (5-180 min) with zero telemetry.",
+            "Theo dõi thời lượng xem ảnh ngoại tuyến mỗi ngày và nhắc thư giãn mắt 20 giây theo mốc phút tự chọn hoàn toàn trên máy.",
             false,
             Section.VIEWER_DISPLAY,
             true
@@ -379,8 +359,8 @@ public enum PhotosPatchFeature {
             "double_back_exit",
             "Double-back exit guard",
             "Nhấn Quay lại 2 lần để thoát",
-            "Requires pressing Back twice within 2 seconds on the Home gallery so accidental gestures never close Photos.",
-            "Yêu cầu bấm Quay lại 2 lần trong 2 giây tại màn hình chính để tránh thoát nhầm ứng dụng.",
+            "Requires pressing Back twice within 2 seconds on both the Home gallery and full-screen photo/video viewer so accidental gestures never close Photos.",
+            "Yêu cầu bấm Quay lại 2 lần trong 2 giây tại màn hình chính và trình xem toàn màn hình để tránh thoát nhầm.",
             true,
             Section.PRIVACY_SECURITY,
             true
@@ -399,8 +379,8 @@ public enum PhotosPatchFeature {
             "local_photo_notes_vault",
             "Offline photo & album notes vault",
             "Sổ ghi chú ảnh & album ngoại tuyến",
-            "Stores up to 100 private offline photo/trip notes locally inside Photos X0R with zero cloud upload.",
-            "Lưu tối đa 100 ghi chú ảnh/chuyến đi riêng tư hoàn toàn offline ngay trong Photos X0R.",
+            "Stores up to 100 private offline photo/trip notes & caption drafts locally with search, timestamps, JSON and plain-text export inside Photos X0R.",
+            "Lưu tối đa 100 ghi chú ảnh/chuyến đi riêng tư hoàn toàn offline kèm tìm kiếm và xuất văn bản/JSON ngay trong Photos X0R.",
             true,
             Section.PRIVACY_SECURITY,
             true
@@ -411,16 +391,6 @@ public enum PhotosPatchFeature {
             "Chống rác ảnh tạm vào Thư viện (.nomedia)",
             "Maintains .nomedia markers inside Photos X0R external cache directories so temp frames never pollute Gallery.",
             "Tạo tệp .nomedia trong thư mục cache tạm ngoài để ảnh tạm không bị lặp trong Thư viện.",
-            true,
-            Section.PRIVACY_SECURITY,
-            true
-    ),
-    PHOTO_JOURNAL_VAULT(
-            "photo_journal_vault",
-            "Offline photo journal & album notes",
-            "Sổ tay ghi chú ảnh ngoại tuyến",
-            "Stores up to 100 private local photo/trip notes & caption drafts inside Photos X0R with zero cloud upload.",
-            "Lưu trữ tối đa 100 ghi chú ảnh, chuyến đi và bản nháp chú thích riêng tư hoàn toàn ngoại tuyến.",
             true,
             Section.PRIVACY_SECURITY,
             true
@@ -558,7 +528,7 @@ public enum PhotosPatchFeature {
             true
     ),
 
-    // Wave V Original Non-Root Innovations (5)
+    // Wave V Original Non-Root Innovations (3)
     PHOTOS_DUPLICATE_HASH_SCANNER(
             "photos_duplicate_hash_scanner",
             "Local duplicate photo size/hash inspector",
@@ -567,26 +537,6 @@ public enum PhotosPatchFeature {
             "Quét chỉ đọc MediaStore theo dung lượng và mã băm SHA-256 để phát hiện ảnh trùng lặp hoàn toàn trên máy.",
             true,
             Section.MEDIA_DCIM,
-            true
-    ),
-    PHOTOS_EXIF_PRIVACY_PREVIEW(
-            "photos_exif_privacy_preview",
-            "Pre-share EXIF & GPS privacy audit badge",
-            "Huy hiệu kiểm toán quyền riêng tư EXIF & GPS",
-            "Displays a pre-share EXIF & GPS privacy audit badge in the photo viewer so sensitive metadata is caught early.",
-            "Hiển thị huy hiệu kiểm tra EXIF & tọa độ GPS trước khi chia sẻ ngay trong trình xem ảnh.",
-            true,
-            Section.PRIVACY_SECURITY,
-            true
-    ),
-    PHOTOS_OLED_VIEWER_DIMMER(
-            "photos_oled_viewer_dimmer",
-            "Night-safe OLED viewer comfort dimmer",
-            "Lớp làm dịu OLED chuyên biệt cho trình xem",
-            "Applies a viewer-only OLED night comfort dimmer veil when inspecting photos/videos and restores cleanly on exit.",
-            "Phủ lớp làm dịu màn hình OLED chỉ riêng khi mở trình xem ảnh/video ban đêm và tự gỡ sạch khi thoát.",
-            false,
-            Section.VIEWER_DISPLAY,
             true
     ),
     PHOTOS_HIGH_CONTRAST_DATES(

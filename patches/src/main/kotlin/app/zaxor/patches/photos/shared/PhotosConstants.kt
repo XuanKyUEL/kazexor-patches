@@ -7,7 +7,7 @@
  * and visibly credit https://github.com/k4z3x0r/kazexor-patches.
  */
 // patches/src/main/kotlin/app/zaxor/patches/photos/shared/PhotosConstants.kt
-// Kotlin / Morphe Patcher 2.7 (JVM 11, Android API 26) / Canonical Photos X0R constants & 39 Feature IDs
+// Kotlin / Morphe Patcher 2.7 (JVM 11, Android API 26) / Canonical Photos X0R constants & 53 Feature IDs
 
 package app.zaxor.patches.photos.shared
 
@@ -50,7 +50,7 @@ internal object PhotosConstants {
     val COMPATIBILITY_PHOTOS = Compatibility(
         name = "Google Photos",
         packageName = PACKAGE_NAME,
-        description = "Customize Google Photos with Photos X0R (59 non-root patches, Aurora X0R v4.0 · 222 languages + 26 variants, 17 RTL): Hide AI/Gemini/Ask Photos, Hide Google One/Storage/Memories/Print promos, Remove Telemetry, Only DCIM/Camera counts as Camera, DCIM Backup Control, Independent Media Scanner, Local Duplicate Hash Inspector, AMOLED Pure Black, Grayscale Monochrome Viewing, Custom UI Font Scale, Viewer Brightness Boost, Viewer Orientation Lock, Viewer Double-Back Guard, EXIF HUD, Pre-Share EXIF Privacy Audit Badge, Video Loudness Normalizer, Viewing Session Timer & Eye-Rest Guard, 120Hz with Thermal/Battery Governor, OLED Night & Viewer Comfort Dimmer, WCAG AA High-Contrast Date Headers, Low-Memory Thumbnail Trim Guard, Lossless EXIF/GPS Scrubber, Offline Photo Notes & Journal Vaults, .nomedia Cache Shield, Per-App Proxy Router, Headphone Auto-Pause, Metered Backup Reminder, Share Link Sanitizer, Biometric/PIN App Lock, Recents Shield, MicroG-RE Support, and Side-by-Side Clone.",
+        description = "Customize Google Photos with Photos X0R (54 non-root clean-room patches, Aurora X0R v4.0 · 222 languages + 26 variants, 17 RTL): Hide AI/Gemini/Ask Photos, Hide Google One/Storage/Memories/Print promos, Remove Telemetry, Only DCIM/Camera counts as Camera, DCIM Backup Control, Independent Media Scanner, Clean-Room SQLite Tokenizer Timeline Filter, Local Duplicate Hash Inspector, Dynamic AMOLED Pure Black, Grayscale Monochrome Viewing, Custom UI Font Scale, Viewer Brightness Boost, Viewer Orientation Lock, Unified EXIF/GPS Privacy & Display HUD, Video Loudness Normalizer, Gallery Session Timer & Eye-Rest Guard, 120Hz with Thermal/Battery Governor, OLED Night Comfort Dimmer (App & Viewer-Only), WCAG AA High-Contrast Date Headers, Low-Memory Thumbnail Trim Guard, Lossless EXIF/GPS Scrubber, Offline Photo & Album Notes Vault (Search + Export), .nomedia Cache Shield, Per-App Proxy Router, Headphone Auto-Pause, Metered Backup Reminder, Share Link Sanitizer, Biometric/PIN App Lock, Recents Shield, MicroG-RE Support, and Side-by-Side Clone.",
         apkFileType = ApkFileType.APK,
         appIconColor = 0x4285F4,
         formFactor = FormFactor.MOBILE,
@@ -74,7 +74,7 @@ internal object PhotosConstants {
 }
 
 internal object PhotosFeatureId {
-    // Clean, AI & Promos (5)
+    // Clean, AI & Promos (7)
     const val HIDE_AI_TOOLS = "hide_ai_tools"
     const val HIDE_STORAGE_PROMOS = "hide_storage_promos"
     const val HIDE_MEMORIES_NAGS = "hide_memories_nags"
@@ -92,7 +92,7 @@ internal object PhotosFeatureId {
     const val UPLOAD_PHOTOS_ONLY = "upload_photos_only"
     const val TIMELINE_FOLDER_FILTER = "timeline_folder_filter"
 
-    // Viewer & Display (17)
+    // Viewer & Display (15)
     const val AMOLED_DARK_THEME = "amoled_dark_theme"
     const val VIEWER_MAX_BRIGHTNESS = "viewer_max_brightness"
     const val KEEP_SCREEN_ON_VIEWER = "keep_screen_on_viewer"
@@ -102,16 +102,14 @@ internal object PhotosFeatureId {
     const val FLOATING_TAB_BAR = "floating_tab_bar"
     const val STORY_FONTS_MEMORY_CAROUSEL = "story_fonts_memory_carousel"
     const val EXYNOS_VIDEO_COMPAT = "exynos_video_compat"
-    const val VIEWER_DOUBLE_BACK_GUARD = "viewer_double_back_guard"
     const val MONOCHROME_VIEWING_MODE = "monochrome_viewing_mode"
     const val VIEWER_ORIENTATION_LOCK = "viewer_orientation_lock"
     const val EXIF_HUD_INSPECTOR = "exif_hud_inspector"
     const val VIDEO_LOUDNESS_NORMALIZER = "video_loudness_normalizer"
     const val CUSTOM_UI_FONT_SCALE = "custom_ui_font_scale"
-    const val VIEWING_SESSION_TIMER = "viewing_session_timer"
     const val VIEWER_SESSION_TIMER = "viewer_session_timer"
 
-    // Privacy & Security (9)
+    // Privacy & Security (8)
     const val BIOMETRIC_APP_LOCK = "biometric_app_lock"
     const val PRIVACY_RECENTS_SHIELD = "privacy_recents_shield"
     const val EXIF_PRIVACY_SCRUBBER = "exif_privacy_scrubber"
@@ -120,9 +118,8 @@ internal object PhotosFeatureId {
     const val CACHE_DIAGNOSTICS_CLEANER = "cache_diagnostics_cleaner"
     const val LOCAL_PHOTO_NOTES_VAULT = "local_photo_notes_vault"
     const val NOMEDIA_FOLDER_SHIELD = "nomedia_folder_shield"
-    const val PHOTO_JOURNAL_VAULT = "photo_journal_vault"
 
-    // MicroG & System (14)
+    // MicroG & System (13)
     const val FLOATING_SETTINGS_PILL = "floating_settings_pill"
     const val FIX_SELECTED_ACCOUNT = "fix_selected_account"
     const val GMSCORE_SUPPORT = "gmscore_support"
@@ -137,10 +134,8 @@ internal object PhotosFeatureId {
     const val THERMAL_BATTERY_GOVERNOR = "thermal_battery_governor"
     const val PER_APP_PROXY_ROUTER = "per_app_proxy_router"
 
-    // Wave V Original Non-Root Innovations (5)
+    // Wave V Original Non-Root Innovations (3)
     const val PHOTOS_DUPLICATE_HASH_SCANNER = "photos_duplicate_hash_scanner"
-    const val PHOTOS_EXIF_PRIVACY_PREVIEW = "photos_exif_privacy_preview"
-    const val PHOTOS_OLED_VIEWER_DIMMER = "photos_oled_viewer_dimmer"
     const val PHOTOS_HIGH_CONTRAST_DATES = "photos_high_contrast_dates"
     const val PHOTOS_THUMBNAIL_MEM_GUARD = "photos_thumbnail_mem_guard"
 }

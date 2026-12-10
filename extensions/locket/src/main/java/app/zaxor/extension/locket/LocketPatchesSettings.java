@@ -430,8 +430,7 @@ public final class LocketPatchesSettings {
                 || feature == LocketPatchFeature.CUSTOM_LUT_3D_STUDIO) {
             LocketPhotoProcessor.syncPreviewImplementationMode();
             LocketGridDrawable.refreshAll();
-        } else if (feature == LocketPatchFeature.LIVE_NOW_PLAYING_SYNC
-                || feature == LocketPatchFeature.MUSIC_CAPTION_SPOOFER) {
+        } else if (feature == LocketPatchFeature.MUSIC_CAPTION_SPOOFER) {
             LocketNowPlayingSync.pushEffectiveMusicToJs();
         } else if (feature == LocketPatchFeature.CUSTOM_GOLD_COLOR) {
             LocketCleanWidget.requestWidgetRefresh(appContext);
@@ -815,8 +814,7 @@ public final class LocketPatchesSettings {
                 || option.feature == LocketPatchFeature.CUSTOM_LUT_3D_STUDIO) {
             LocketPhotoProcessor.syncPreviewImplementationMode();
             LocketGridDrawable.refreshAll();
-        } else if (option.feature == LocketPatchFeature.LIVE_NOW_PLAYING_SYNC
-                || option.feature == LocketPatchFeature.MUSIC_CAPTION_SPOOFER) {
+        } else if (option.feature == LocketPatchFeature.MUSIC_CAPTION_SPOOFER) {
             LocketNowPlayingSync.pushEffectiveMusicToJs();
         } else if (option == LocketPatchOption.GOLD_ACCENT_COLOR) {
             LocketCleanWidget.requestWidgetRefresh(appContext);

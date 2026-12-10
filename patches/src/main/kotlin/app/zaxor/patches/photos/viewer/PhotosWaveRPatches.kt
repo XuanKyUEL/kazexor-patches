@@ -7,7 +7,7 @@
  * and visibly credit https://github.com/k4z3x0r/kazexor-patches.
  */
 // patches/src/main/kotlin/app/zaxor/patches/photos/viewer/PhotosWaveRPatches.kt
-// Kotlin / Morphe Patcher 2.7 (JVM 11, Android API 26) / 6 Wave R Original Innovations for Google Photos X0R
+// Kotlin / Morphe Patcher 2.7 (JVM 11, Android API 26) / 5 Wave R Original Innovations for Google Photos X0R
 
 package app.zaxor.patches.photos.viewer
 
@@ -98,26 +98,7 @@ val photosViewerSessionTimerPatch = patch(
 }
 
 // ---------------------------------------------------------------------------
-// 5. Offline Photo Journal & Album Notes Vault (100% Local)
-// ---------------------------------------------------------------------------
-@Suppress("unused")
-val photosJournalNotesVaultPatch = patch(
-    name = "Offline photo journal & album notes",
-    description = "Adds a private 100% offline photo journal & caption notes vault (up to 100 entries with search & plain-text export) inside Photos X0R with zero cloud upload.",
-    default = true,
-) {
-    compatibleWith(COMPATIBILITY_PHOTOS)
-    category(CATEGORY_PRIVACY)
-    dependsOn(photosSettingsMenuPatch)
-    extendWith(EXTENSION_FILE)
-
-    execute {
-        markPhotosFeatureApplied(PhotosFeatureId.PHOTO_JOURNAL_VAULT)
-    }
-}
-
-// ---------------------------------------------------------------------------
-// 6. Per-App HTTP & SOCKS5 Proxy Router (Non-Root ProxySelector)
+// 5. Per-App HTTP & SOCKS5 Proxy Router (Non-Root ProxySelector)
 // ---------------------------------------------------------------------------
 @Suppress("unused")
 val photosPerAppProxyRouterPatch = patch(

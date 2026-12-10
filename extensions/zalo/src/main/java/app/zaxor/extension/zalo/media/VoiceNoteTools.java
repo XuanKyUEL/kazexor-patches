@@ -53,6 +53,7 @@ public final class VoiceNoteTools {
     private static final long MAX_VOICE_BYTES = 50L * 1024L * 1024L;
 
     private static volatile String lastPlayedVoicePath;
+    private static volatile float lastNonDefaultVoiceSpeed = 1.0f;
 
     private static final ExecutorService IO_EXECUTOR = Executors.newSingleThreadExecutor(r -> {
         Thread t = new Thread(r, "zaxor-voice-save");
@@ -88,8 +89,50 @@ public final class VoiceNoteTools {
 
     public static void setPlaybackSpeed(Context context, float speed) {
         if (context == null) return;
-        int pct = Math.round(normalizeSpeed(speed) * 100f);
+        float norm = normalizeSpeed(speed);
+        if (norm > 1.05f) {
+            lastNonDefaultVoiceSpeed = norm;
+        }
+        int pct = Math.round(norm * 100f);
         ZaxorPrefs.of(context).edit().putInt(ZaxorPrefs.VOICE_PLAYBACK_SPEED_PCT, pct).apply();
+    }
+
+    public static boolean isVoiceSpeedMemoryEnabled(Context context) {
+        return context != null && ZaxorPrefs.bool(context, ZaxorPrefs.WAVE_V_VOICE_SPEED_MEMORY, true);
+    }
+
+    /**
+     * Remembers the last non-default voice speed (1.25x / 1.5x / 2.0x) across sessions and supplies
+     * it whenever the player resets back to 1.0x.
+     */
+    public static float resolveRememberedVoiceSpeed(Context context, float requestedSpeed) {
+        float norm = normalizeSpeed(requestedSpeed);
+        if (!isVoiceSpeedMemoryEnabled(context)) {
+            return norm;
+        }
+        if (norm > 1.05f) {
+            lastNonDefaultVoiceSpeed = norm;
+            setPlaybackSpeed(context, norm);
+            return norm;
+        }
+        float persisted = playbackSpeed(context);
+        if (persisted > 1.05f) {
+            lastNonDefaultVoiceSpeed = persisted;
+            return persisted;
+        }
+        return lastNonDefaultVoiceSpeed > 1.05f ? lastNonDefaultVoiceSpeed : 1.0f;
+    }
+
+    public static float resolveRememberedVoiceSpeedPure(
+            boolean featureEnabled,
+            float requestedSpeed,
+            float storedSpeed
+    ) {
+        float normReq = normalizeSpeed(requestedSpeed);
+        if (!featureEnabled) return normReq;
+        if (normReq > 1.05f) return normReq;
+        float normStored = normalizeSpeed(storedSpeed);
+        return normStored > 1.05f ? normStored : 1.0f;
     }
 
     public static String formatSpeed(float speed) {
@@ -115,8 +158,7 @@ public final class VoiceNoteTools {
             }
             if (player == null) return;
             Context context = ZaloEnv.appContext(Patch.VOICE_NOTE_TOOLS);
-            float speed = app.zaxor.extension.zalo.chat.WaveVZaloSuite.resolveRememberedVoiceSpeed(
-                context, playbackSpeed(context));
+            float speed = resolveRememberedVoiceSpeed(context, playbackSpeed(context));
             PlaybackParams params = player.getPlaybackParams();
             if (params == null) params = new PlaybackParams();
             float currentSpeed = params.getSpeed();

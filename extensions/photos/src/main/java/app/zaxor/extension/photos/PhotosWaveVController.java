@@ -428,7 +428,7 @@ public final class PhotosWaveVController {
     }
 
     public static PrivacyAuditSummary auditJpegPrivacy(byte[] jpegBytes) {
-        if (!PhotosSettings.isFeatureActive(PhotosPatchFeature.PHOTOS_EXIF_PRIVACY_PREVIEW)) {
+        if (!PhotosSettings.isFeatureActive(PhotosPatchFeature.EXIF_HUD_INSPECTOR)) {
             return new PrivacyAuditSummary(false, false, false, false, false, false, "", "");
         }
         if (jpegBytes == null || jpegBytes.length < 4) {
@@ -613,10 +613,10 @@ public final class PhotosWaveVController {
      */
     public static void openLatestExifPrivacyPreviewDialog(Activity activity) {
         if (activity == null || activity.isFinishing() || activity.isDestroyed()) return;
-        if (!PhotosSettings.isFeatureActive(PhotosPatchFeature.PHOTOS_EXIF_PRIVACY_PREVIEW)) {
+        if (!PhotosSettings.isFeatureActive(PhotosPatchFeature.EXIF_HUD_INSPECTOR)) {
             Toast.makeText(activity, PhotosI18n.t(
-                    "Enable 'Pre-share EXIF & GPS privacy audit badge' first",
-                    "Hãy bật 'Huy hiệu kiểm tra EXIF & GPS trước khi chia sẻ' trước"),
+                    "Enable 'Viewer EXIF & display HUD badge' first",
+                    "Hãy bật 'Huy hiệu kiểm toán EXIF/GPS & Hz trình xem' trước"),
                     Toast.LENGTH_SHORT).show();
             return;
         }
@@ -664,60 +664,10 @@ public final class PhotosWaveVController {
         worker.start();
     }
 
-    private static void applyExifPrivacyPreviewBadge(Activity activity, boolean isViewer) {
-        Window w = activity.getWindow();
-        if (w == null) return;
-        View decor = w.getDecorView();
-        if (!(decor instanceof ViewGroup)) return;
-        ViewGroup vg = (ViewGroup) decor;
-        View existing = vg.findViewWithTag(EXIF_PRIVACY_BADGE_TAG);
-        boolean want = isViewer && PhotosSettings.isFeatureActive(PhotosPatchFeature.PHOTOS_EXIF_PRIVACY_PREVIEW);
-        if (!want) {
-            if (existing != null) vg.removeView(existing);
-            return;
-        }
-        String label = PhotosI18n.t("EXIF Privacy Audit", "Kiểm tra EXIF/GPS");
-        if (existing instanceof TextView) {
-            ((TextView) existing).setText(label);
-            return;
-        }
-        DisplayMetrics dm = activity.getResources().getDisplayMetrics();
-        TextView badge = new TextView(activity);
-        badge.setTag(EXIF_PRIVACY_BADGE_TAG);
-        badge.setText(label);
-        badge.setTextColor(0xFFFFFFFF);
-        badge.setTextSize(TypedValue.COMPLEX_UNIT_SP, 11.5f);
-        badge.setTypeface(Typeface.DEFAULT_BOLD);
-        badge.setGravity(Gravity.CENTER);
-        badge.setMinHeight(Math.round(48f * dm.density));
-        badge.setClickable(true);
-        badge.setFocusable(true);
-        badge.setContentDescription(PhotosI18n.t(
-                "Pre-share EXIF and GPS privacy audit — open Photos X0R",
-                "Kiểm tra quyền riêng tư EXIF và GPS — mở Photos X0R"));
-        AuroraComponents.setButtonRole(badge);
-        int hp = Math.round(12f * dm.density);
-        int vp = Math.round(8f * dm.density);
-        badge.setPadding(hp, vp, hp, vp);
-        GradientDrawable bg = new GradientDrawable();
-        bg.setColor(0xCC111827);
-        bg.setCornerRadius(16f * dm.density);
-        bg.setStroke(Math.max(1, Math.round(dm.density)), 0xCC34D399);
-        badge.setBackground(bg);
-        badge.setElevation(8f * dm.density);
-        FrameLayout.LayoutParams lp = new FrameLayout.LayoutParams(
-                ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT, Gravity.TOP | Gravity.END);
-        lp.setMarginEnd(Math.round(12f * dm.density));
-        lp.topMargin = Math.round(44f * dm.density);
-        badge.setOnClickListener(v -> openLatestExifPrivacyPreviewDialog(activity));
-        vg.addView(badge, lp);
-        PhotosHooks.recordHit("photos_exif_privacy_preview");
-    }
-
-    // ---- 3. Night-Safe OLED Viewer Comfort Dimmer ----
+    // ---- 3. OLED Viewer Dimmer Helper (unified under OLED_NIGHT_DIMMER) ----
 
     public static int resolveViewerDimmerAlpha(int intensityPct, int hourOfDay, boolean nightOnly) {
-        if (!PhotosSettings.isFeatureActive(PhotosPatchFeature.PHOTOS_OLED_VIEWER_DIMMER)) {
+        if (!PhotosSettings.isFeatureActive(PhotosPatchFeature.OLED_NIGHT_DIMMER)) {
             return 0;
         }
         if (nightOnly && hourOfDay >= 6 && hourOfDay < 20) {
@@ -726,38 +676,6 @@ public final class PhotosWaveVController {
         int clamped = Math.max(0, Math.min(65, intensityPct));
         if (clamped <= 0) return 0;
         return Math.max(0, Math.min(180, (int) Math.round(clamped * 2.55)));
-    }
-
-    private static void applyOledViewerDimmer(Activity activity, boolean isViewer) {
-        Window w = activity.getWindow();
-        if (w == null) return;
-        View decor = w.getDecorView();
-        if (!(decor instanceof ViewGroup)) return;
-        ViewGroup vg = (ViewGroup) decor;
-        View existing = vg.findViewWithTag(VIEWER_DIMMER_TAG);
-        int hour = Calendar.getInstance().get(Calendar.HOUR_OF_DAY);
-        int alpha = isViewer
-                ? resolveViewerDimmerAlpha(PhotosSettings.getDimmerIntensityPct(), hour, PhotosSettings.isDimmerAutoNight())
-                : 0;
-        if (alpha <= 0) {
-            if (existing != null) vg.removeView(existing);
-            return;
-        }
-        if (existing == null) {
-            existing = new View(activity);
-            existing.setTag(VIEWER_DIMMER_TAG);
-            existing.setClickable(false);
-            existing.setFocusable(false);
-            existing.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
-            existing.setElevation(9400f);
-            vg.addView(existing, new ViewGroup.LayoutParams(
-                    ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
-        }
-        int argb = PhotosSettings.isDimmerWarm()
-                ? ((alpha << 24) | (255 << 16) | (130 << 8) | 38)
-                : (alpha << 24);
-        existing.setBackgroundColor(argb);
-        PhotosHooks.recordHit("photos_oled_viewer_dimmer");
     }
 
     // ---- 4. High-Contrast Timeline Date Headers (WCAG AA) ----
@@ -1041,8 +959,6 @@ public final class PhotosWaveVController {
 
     public static void applyToActivity(Activity activity, boolean isHome, boolean isViewer) {
         if (activity == null || activity.isFinishing() || activity.isDestroyed()) return;
-        applyExifPrivacyPreviewBadge(activity, isViewer);
-        applyOledViewerDimmer(activity, isViewer);
         applyHighContrastDateHeaders(activity, isHome);
     }
 

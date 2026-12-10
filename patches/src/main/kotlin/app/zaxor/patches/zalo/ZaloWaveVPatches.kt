@@ -64,22 +64,6 @@ val confirmUnfriendLeaveGroupPatch = patch(
 }
 
 @Suppress("unused")
-val voicePlaybackSpeedMemoryPatch = patch(
-    name = "Voice playback speed memory",
-    description = "Remembers your preferred voice message playback speed (1.25x / 1.5x / 2.0x) across sessions instead of resetting to 1.0x.",
-    default = true,
-) {
-    compatibleWith(ZALO_WAVE_V_COMPAT)
-    dependsOn(nativeSignaturePatch, voiceNoteToolsPatch)
-    extendWith("extensions/zalo.mpe")
-    execute {
-        registerApplied(PatchId.VOICE_PLAYBACK_SPEED_MEMORY, selfReportedHook = true)
-        installWaveVLifecycleHook(PatchId.VOICE_PLAYBACK_SPEED_MEMORY)
-        attachZaxorSettings("attachVoiceSpeedMemory")
-    }
-}
-
-@Suppress("unused")
 val autoSaveChatDraftsPatch = patch(
     name = "Auto save chat drafts",
     description = "Automatically caches unsent composer drafts locally when pausing a chat and restores them upon return (100% on-device).",

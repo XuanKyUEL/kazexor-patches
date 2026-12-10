@@ -35,7 +35,7 @@ public class PhotosExtensionLogicTest {
 
     @Test
     public void testFeatureCountAndUniqueIds() {
-        assertEquals(58, PhotosPatchFeature.values().length);
+        assertEquals(53, PhotosPatchFeature.values().length);
         Set<String> ids = new HashSet<>();
         for (PhotosPatchFeature f : PhotosPatchFeature.values()) {
             assertTrue("Duplicate id: " + f.id, ids.add(f.id));
@@ -393,17 +393,18 @@ public class PhotosExtensionLogicTest {
 
     @Test
     public void testWaveRJournalVaultProxyAndDisplaySettings() throws Exception {
-        // 1. Offline Photo Journal Vault
-        assertTrue(PhotosJournalVault.addNote("Kyoto Sunrise", "35mm f/1.8 golden hour"));
-        assertTrue(PhotosJournalVault.addNote("Da Lat Pine Forest", "50mm foggy morning"));
-        assertEquals(2, PhotosJournalVault.listNotes().size());
-        assertEquals(1, PhotosJournalVault.searchNotes("kyoto").size());
-        String exported = PhotosJournalVault.exportPlainText();
+        // 1. Unified Offline Photo & Album Notes Vault (search + plain-text export + delete)
+        PhotosNotesVault.clearAll();
+        assertTrue(PhotosNotesVault.addNote("Kyoto Sunrise", "35mm f/1.8 golden hour"));
+        assertTrue(PhotosNotesVault.addNote("Da Lat Pine Forest", "50mm foggy morning"));
+        assertEquals(2, PhotosNotesVault.listNotes().size());
+        assertEquals(1, PhotosNotesVault.searchNotes("kyoto").size());
+        String exported = PhotosNotesVault.exportPlainText();
         assertTrue(exported.contains("Kyoto Sunrise"));
         assertTrue(exported.contains("Da Lat Pine Forest"));
-        long firstId = PhotosJournalVault.listNotes().get(0).id;
-        assertTrue(PhotosJournalVault.deleteNote(firstId));
-        assertEquals(1, PhotosJournalVault.listNotes().size());
+        long firstId = PhotosNotesVault.listNotes().get(0).id;
+        assertTrue(PhotosNotesVault.deleteNote(firstId));
+        assertEquals(1, PhotosNotesVault.listNotes().size());
 
         // 2. Per-App Proxy Router (strict localhost bypass & valid endpoint routing)
         PhotosSettings.setFeatureToggledOn(PhotosPatchFeature.PER_APP_PROXY_ROUTER, true);
@@ -468,7 +469,7 @@ public class PhotosExtensionLogicTest {
         writeSegment(jpeg, 0xDA, new byte[]{0x01, 0x01, 0x00, 0x00, 0x3F, 0x00});
         jpeg.write(new byte[]{0x11, 0x22, (byte) 0xFF, (byte) 0xD9});
 
-        PhotosSettings.setFeatureToggledOn(PhotosPatchFeature.PHOTOS_EXIF_PRIVACY_PREVIEW, true);
+        PhotosSettings.setFeatureToggledOn(PhotosPatchFeature.EXIF_HUD_INSPECTOR, true);
         PhotosWaveVController.PrivacyAuditSummary auditOn = PhotosWaveVController.auditJpegPrivacy(jpeg.toByteArray());
         assertTrue(auditOn.featureActive);
         assertTrue(auditOn.hasRisk);
@@ -482,18 +483,18 @@ public class PhotosExtensionLogicTest {
         assertTrue(exifReport.contains("EXIF (APP1): PRESENT"));
         assertTrue(exifReport.contains("IPTC (APP13): Clean"));
 
-        PhotosSettings.setFeatureToggledOn(PhotosPatchFeature.PHOTOS_EXIF_PRIVACY_PREVIEW, false);
+        PhotosSettings.setFeatureToggledOn(PhotosPatchFeature.EXIF_HUD_INSPECTOR, false);
         PhotosWaveVController.PrivacyAuditSummary auditOff = PhotosWaveVController.auditJpegPrivacy(jpeg.toByteArray());
         assertFalse(auditOff.featureActive);
         assertFalse(auditOff.hasRisk);
 
-        // 3. PHOTOS_OLED_VIEWER_DIMMER (ON dims at night/always; OFF returns 0)
-        PhotosSettings.setFeatureToggledOn(PhotosPatchFeature.PHOTOS_OLED_VIEWER_DIMMER, true);
+        // 3. OLED_NIGHT_DIMMER viewer helper (ON dims at night/always; OFF returns 0)
+        PhotosSettings.setFeatureToggledOn(PhotosPatchFeature.OLED_NIGHT_DIMMER, true);
         assertTrue(PhotosWaveVController.resolveViewerDimmerAlpha(40, 22, true) > 80);
         assertEquals(0, PhotosWaveVController.resolveViewerDimmerAlpha(40, 14, true));
         assertTrue(PhotosWaveVController.resolveViewerDimmerAlpha(40, 14, false) > 80);
 
-        PhotosSettings.setFeatureToggledOn(PhotosPatchFeature.PHOTOS_OLED_VIEWER_DIMMER, false);
+        PhotosSettings.setFeatureToggledOn(PhotosPatchFeature.OLED_NIGHT_DIMMER, false);
         assertEquals(0, PhotosWaveVController.resolveViewerDimmerAlpha(40, 22, false));
 
         // 4. PHOTOS_HIGH_CONTRAST_DATES (WCAG AA >= 4.5:1 ratio, date matching, ON vs OFF)

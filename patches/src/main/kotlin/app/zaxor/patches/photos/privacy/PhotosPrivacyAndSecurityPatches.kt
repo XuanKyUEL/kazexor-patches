@@ -162,7 +162,7 @@ val photosSanitizeSharedLinksPatch = patch(
 @Suppress("unused")
 val photosDoubleBackExitPatch = patch(
     name = "Double-back exit guard",
-    description = "Requires pressing Back twice within 2 seconds on the Home gallery before exiting (supports Android 13+ Predictive Back).",
+    description = "Requires pressing Back twice within 2 seconds on both the Home gallery and full-screen photo/video viewer before exiting (supports Android 13+ Predictive Back).",
     default = true,
 ) {
     compatibleWith(COMPATIBILITY_PHOTOS)
@@ -228,7 +228,7 @@ val photosCacheDiagnosticsCleanerPatch = patch(
 @Suppress("unused")
 val photosLocalPhotoNotesVaultPatch = patch(
     name = "Offline photo & album notes vault",
-    description = "Adds a 100% offline, sanitized private caption & trip notes vault inside Photos X0R with zero cloud upload.",
+    description = "Adds a 100% offline, sanitized private photo journal & trip notes vault (up to 100 entries with search, timestamps, JSON & plain-text export) inside Photos X0R with zero cloud upload.",
     default = true,
 ) {
     compatibleWith(COMPATIBILITY_PHOTOS)

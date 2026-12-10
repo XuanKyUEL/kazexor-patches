@@ -1607,19 +1607,6 @@ public enum LocketPatchFeature {
             "Video Voice FX Pitch & Custom MP3/M4A BGM Mixer",
             "Live Media3 Chipmunk/Deep Bass/Helium/Nightcore voice pitch FX plus offline local MP3/M4A background music muxer"
     ),
-    LIVE_NOW_PLAYING_SYNC(
-            "live_now_playing_sync",
-            "live_now_playing_sync",
-            "lp_live_now_playing_sync",
-            null,
-            true,
-            Section.CAMERA_MEDIA,
-            ToggleMode.LIVE,
-            "ic_music_note",
-            true,
-            "Live Now-Playing Auto-Sync (YT Music / Spotify)",
-            "Reads real playing tracks from YouTube Music, ReVanced YT Music, Spotify & SoundCloud and pushes live to Now Playing (<1ms)"
-    ),
     SCHEDULED_LOCKET_QUEUE(
             "scheduled_locket_queue",
             "scheduled_locket_queue",

@@ -1,11 +1,11 @@
 {
   "schema_version": "1.0.0",
   "wave": "Wave W (Global Omni + Gmail X0R + 222 Distinct Languages)",
-  "generated_at": "2026-12-10T13:07:51Z",
+  "generated_at": "2026-12-10T14:26:38Z",
   "repositories_probed": 332,
   "active_external_providers": 16,
   "portfolio_apps_count": 4,
-  "total_live_kazexor_patches": 408,
+  "total_live_kazexor_patches": 398,
   "total_unique_external_candidates": 244,
   "global_status_counts": {
     "ALREADY_IMPLEMENTED": 218,
@@ -233,7 +233,7 @@
     "com.google.android.apps.photos": {
       "app_name": "Google Photos",
       "package_name": "com.google.android.apps.photos",
-      "our_patch_count": 59,
+      "our_patch_count": 54,
       "external_providers_count": 13,
       "external_providers": [
         {
@@ -832,7 +832,7 @@
     "com.locket.Locket": {
       "app_name": "Locket Widget",
       "package_name": "com.locket.Locket",
-      "our_patch_count": 133,
+      "our_patch_count": 132,
       "external_providers_count": 2,
       "external_providers": [
         {
@@ -858,9 +858,9 @@
       ],
       "unique_external_candidates": 105,
       "status_counts": {
-        "ALREADY_IMPLEMENTED": 103,
-        "VERIFIED": 1,
-        "INCOMPATIBLE": 1
+        "ALREADY_IMPLEMENTED": 91,
+        "EXCLUDED": 12,
+        "VERIFIED": 2
       },
       "candidates": [
         {
@@ -2094,7 +2094,6 @@
             "1.247.3"
           ],
           "kazexor_patch_names": [
-            "Live Now-Playing Auto-Sync (YT Music / Spotify)",
             "Now Playing Music spoofer"
           ],
           "rationale": "Equivalent Now Playing music caption already implemented"
@@ -2832,7 +2831,7 @@
     "com.netflix.mediaclient": {
       "app_name": "Netflix",
       "package_name": "com.netflix.mediaclient",
-      "our_patch_count": 74,
+      "our_patch_count": 71,
       "external_providers_count": 1,
       "external_providers": [
         {
@@ -3100,7 +3099,7 @@
     "com.zing.zalo": {
       "app_name": "Zalo",
       "package_name": "com.zing.zalo",
-      "our_patch_count": 142,
+      "our_patch_count": 141,
       "external_providers_count": 6,
       "external_providers": [
         {
@@ -3166,8 +3165,9 @@
       ],
       "unique_external_candidates": 105,
       "status_counts": {
-        "ALREADY_IMPLEMENTED": 102,
+        "ALREADY_IMPLEMENTED": 98,
         "DUPLICATE": 2,
+        "EXCLUDED": 4,
         "INCOMPATIBLE": 1
       },
       "candidates": [

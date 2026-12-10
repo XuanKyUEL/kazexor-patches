@@ -445,13 +445,6 @@ sealed interface HermesMutation {
             get() = "VideoPlaybackControl($configKey,$autoplayModeValueKey)"
     }
 
-    data class KeepDeletedMoments(
-        val configKey: String = "deletedMoments",
-    ) : HermesMutation {
-        override val label: String
-            get() = "KeepDeletedMoments($configKey)"
-    }
-
     data class ShowEmailLogin(
         val configKey: String = "android_auth_config",
     ) : HermesMutation {
@@ -773,7 +766,6 @@ object HermesPatcher {
                         add(stringIds.getValue(""))
                         add(stringIds.getValue("PagerPage"))
                     }
-                    is HermesMutation.KeepDeletedMoments -> add(stringIds.getValue(""))
                     is HermesMutation.ShowEmailLogin -> add(stringIds.getValue("androidAuthConfig"))
                     is HermesMutation.CustomGoldColor -> Unit
                     is HermesMutation.AlwaysShowZoomButton -> add(stringIds.getValue("Home"))
@@ -954,8 +946,6 @@ object HermesPatcher {
                         appliedSites.addAll(Wave5Stage2Rewriter.applyChatExport(doc, stringIds, m).sites)
                     is HermesMutation.VideoPlaybackControl ->
                         appliedSites.addAll(Wave5Stage2Rewriter.applyVideoPlaybackControl(doc, stringIds, m).sites)
-                    is HermesMutation.KeepDeletedMoments ->
-                        appliedSites.addAll(Wave9HermesRewriter.applyKeepDeletedMoments(doc, stringIds, m).sites)
                     is HermesMutation.ShowEmailLogin ->
                         appliedSites.addAll(Wave9HermesRewriter.applyShowEmailLogin(doc, stringIds, m).sites)
                     is HermesMutation.CustomGoldColor ->
@@ -1489,12 +1479,6 @@ object HermesPatcher {
                     add(m.startMutedValueKey); add(m.cellularValueKey)
                     add("__turboModuleProxy"); add("nativeModuleProxy"); add("RNFBConfigModule")
                     add("getConstants")
-                }
-                is HermesMutation.KeepDeletedMoments -> {
-                    add(""); add("deletedMoments"); add("moments"); add("splice")
-                    add("user"); add("authUserId"); add("deletedMessageUids")
-                    add("__turboModuleProxy"); add("nativeModuleProxy"); add("RNFBConfigModule")
-                    add("getConstants"); add(m.configKey)
                 }
                 is HermesMutation.ShowEmailLogin -> {
                     add("androidAuthConfig"); add("android_auth_config")

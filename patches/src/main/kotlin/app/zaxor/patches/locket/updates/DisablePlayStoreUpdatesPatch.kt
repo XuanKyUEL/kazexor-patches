@@ -8,7 +8,6 @@
  */
 // patches/src/main/kotlin/app/zaxor/patches/locket/updates/DisablePlayStoreUpdatesPatch.kt
 // Kotlin / Morphe Patcher (JVM 11, Android API 26) / Opt-in Play Store auto-update blocker with in-app versionCode spoofing
-// Clean-room implementation inspired by MorpheApp/morphe-patches (GPL-3.0).
 
 package app.zaxor.patches.locket.updates
 

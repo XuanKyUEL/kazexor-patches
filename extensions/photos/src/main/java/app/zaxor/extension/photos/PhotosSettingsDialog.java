@@ -84,9 +84,9 @@ public final class PhotosSettingsDialog extends Dialog {
                 ACCENT_AMBER,
                 "https://github.com/K4Z3X0R/kazexor-patches",
                 new String[]{
-                        "Aurora X0R v3.6 UI Engine (14 Themes, 0.25x AGSL, Bento Ring Gauge, 222 Languages + 26 Variants, 17 RTL & Adaptive 120Hz)",
-                        "50 non-root patches for Google Photos 8.3.0 with Viewer EXIF HUD, Orientation Lock, Video Loudness, Notes Vault, .nomedia Shield, Hide AI/Promos, DCIM, Phenotype, Toolkit & App Lock",
-                        "GPL-3.0 credits: bearinmindcat, lokesh-sparrow, rushiforai, RookieEnough/De-Vanced, hmy0901 & MorpheApp"
+                        "Aurora X0R v4.0 UI Engine (14 Themes, 0.25x AGSL, Bento Ring Gauge, 222 Languages + 26 Variants, 17 RTL & Adaptive 120Hz)",
+                        "54 clean-room non-root patches for Google Photos 8.3.0 with Viewer EXIF/GPS HUD, Orientation Lock, Video Loudness, Unified Notes Vault, .nomedia Shield, Hide AI/Promos, DCIM, SQLite Tokenizer Filter, Phenotype, Toolkit & App Lock",
+                        "Built on MorpheApp patcher framework · Clean-room KazeXor Patches (GPL-3.0)"
                 }
         );
     }
@@ -327,8 +327,6 @@ public final class PhotosSettingsDialog extends Dialog {
                         PhotosSettings.getFloatingTabBarStyle()},
                 {"notes", PhotosI18n.t("Photo Notes Vault", "Sổ ghi chú ảnh"),
                         PhotosNotesVault.listNotes().size() + PhotosI18n.t(" offline notes", " ghi chú offline")},
-                {"journal", PhotosI18n.t("Photo Journal Vault", "Sổ tay ghi chú ảnh"),
-                        PhotosJournalVault.listNotes().size() + " " + PhotosI18n.t("offline notes", "ghi chú nội bộ")},
                 {"proxy", PhotosI18n.t("Per-App Proxy Router", "Proxy riêng HTTP/SOCKS5"),
                         PhotosProxyRouter.getProxyHost().isEmpty()
                                 ? PhotosI18n.t("Not configured", "Chưa cấu hình")
@@ -676,8 +674,6 @@ public final class PhotosSettingsDialog extends Dialog {
             showFloatingTabBarDialog();
         } else if ("notes".equals(id)) {
             showPhotoNotesVaultDialog();
-        } else if ("journal".equals(id)) {
-            showJournalVaultDialog();
         } else if ("proxy".equals(id)) {
             showProxyRouterDialog();
         } else if ("about".equals(id)) {
@@ -770,6 +766,13 @@ public final class PhotosSettingsDialog extends Dialog {
             PhotosAppLock.secureDialog(addDlg);
             PhotosAppLock.trackOwnedDialog(addDlg);
             addDlg.show();
+        });
+        b.setNeutralButton(PhotosI18n.t("Copy Export", "Chép toàn bộ"), (d, w) -> {
+            String txt = PhotosNotesVault.exportPlainText();
+            if (!txt.isEmpty()) {
+                PhotosRuntime.copySensitiveToClipboard(host, "Photos X0R Notes", txt);
+                Toast.makeText(host, PhotosI18n.t("Exported to clipboard", "Đã chép vào bộ nhớ tạm"), Toast.LENGTH_SHORT).show();
+            }
         });
         b.setNegativeButton(PhotosI18n.t("Close", "Đóng"), null);
         AlertDialog dlg = b.create();
@@ -1231,63 +1234,6 @@ public final class PhotosSettingsDialog extends Dialog {
                     PhotosRuntime.refreshActiveWindow();
                 })
                 .setNegativeButton(PhotosI18n.t("Close", "Đóng"), null)
-                .create();
-        PhotosAppLock.secureDialog(dlg);
-        PhotosAppLock.trackOwnedDialog(dlg);
-        dlg.show();
-    }
-
-    private void showJournalVaultDialog() {
-        List<PhotosJournalVault.NoteEntry> notes = PhotosJournalVault.listNotes();
-        StringBuilder body = new StringBuilder();
-        if (notes.isEmpty()) {
-            body.append(PhotosI18n.t("No offline photo notes saved yet.", "Chưa có ghi chú ảnh ngoại tuyến nào."));
-        } else {
-            for (int i = 0; i < Math.min(notes.size(), 15); i++) {
-                PhotosJournalVault.NoteEntry e = notes.get(i);
-                body.append("• ").append(e.title);
-                if (!e.body.isEmpty()) body.append("\n  ").append(e.body);
-                body.append("\n\n");
-            }
-        }
-        AlertDialog dlg = new AlertDialog.Builder(host)
-                .setTitle(PhotosI18n.t("Offline Photo Journal (" + notes.size() + ")", "Sổ tay ảnh ngoại tuyến (" + notes.size() + ")"))
-                .setMessage(body.toString().trim())
-                .setPositiveButton(PhotosI18n.t("Add Note", "Thêm ghi chú"), (d, w) -> showAddJournalNoteDialog())
-                .setNeutralButton(PhotosI18n.t("Copy Export", "Chép toàn bộ"), (d, w) -> {
-                    String txt = PhotosJournalVault.exportPlainText();
-                    if (!txt.isEmpty()) {
-                        PhotosRuntime.copySensitiveToClipboard(host, "Photos X0R Journal", txt);
-                        Toast.makeText(host, PhotosI18n.t("Exported to clipboard", "Đã chép vào bộ nhớ tạm"), Toast.LENGTH_SHORT).show();
-                    }
-                })
-                .setNegativeButton(PhotosI18n.t("Close", "Đóng"), null)
-                .create();
-        PhotosAppLock.secureDialog(dlg);
-        PhotosAppLock.trackOwnedDialog(dlg);
-        dlg.show();
-    }
-
-    private void showAddJournalNoteDialog() {
-        LinearLayout box = new LinearLayout(host);
-        box.setOrientation(LinearLayout.VERTICAL);
-        box.setPadding(dp(18), dp(10), dp(18), dp(4));
-        EditText titleIn = new EditText(host);
-        titleIn.setHint(PhotosI18n.t("Title (e.g. Da Lat Trip)", "Tiêu đề (VD: Chuyến đi Đà Lạt)"));
-        box.addView(titleIn);
-        EditText bodyIn = new EditText(host);
-        bodyIn.setHint(PhotosI18n.t("Caption / lens / album note...", "Chú thích / ống kính / ghi chú album..."));
-        box.addView(bodyIn);
-        AlertDialog dlg = new AlertDialog.Builder(host)
-                .setTitle(PhotosI18n.t("New Offline Note", "Ghi chú ngoại tuyến mới"))
-                .setView(box)
-                .setPositiveButton(PhotosI18n.t("Save", "Lưu"), (d, w) -> {
-                    if (PhotosJournalVault.addNote(titleIn.getText().toString(), bodyIn.getText().toString())) {
-                        rebuildUi();
-                        Toast.makeText(host, PhotosI18n.t("Note saved locally", "Đã lưu ghi chú trên máy"), Toast.LENGTH_SHORT).show();
-                    }
-                })
-                .setNegativeButton(PhotosI18n.t("Cancel", "Hủy"), null)
                 .create();
         PhotosAppLock.secureDialog(dlg);
         PhotosAppLock.trackOwnedDialog(dlg);

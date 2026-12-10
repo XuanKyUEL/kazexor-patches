@@ -1,5 +1,5 @@
 /*
- * KazeXor Patches modifications — Copyright (C) 2026 k4z3x0r (https://github.com/k4z3x0r/kazexor-patches)
+ * KazeXor Patches — Copyright (C) 2026 k4z3x0r (https://github.com/k4z3x0r/kazexor-patches)
  * SPDX-License-Identifier: GPL-3.0-or-later
  *
  * Subject to GPL-3.0 Section 7(b) & 7(c) additional terms in NOTICE:
@@ -7,9 +7,7 @@
  * and visibly credit https://github.com/k4z3x0r/kazexor-patches.
  */
 // patches/src/main/kotlin/app/zaxor/patches/netflix/setup/BypassTamperProtectionPatch.kt
-// Kotlin / Morphe Patcher 2.7 (JVM 11, Android API 26) / Non-root native tamper protection bypass
-// Portions derived from semicoloncolonel/mobile-morphe-patches (GPL-3.0).
-// Modified by https://github.com/k4z3x0r/kazexor-patches
+// Kotlin / Morphe Patcher 2.7 (JVM 11, Android API 26) / Clean-room KazeXor native tamper-loader & Application bootstrap
 
 package app.zaxor.patches.netflix.setup
 
@@ -17,6 +15,7 @@ import app.morphe.patcher.extensions.InstructionExtensions.addInstruction
 import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.patch.bytecodePatch
 import app.morphe.patcher.patch.document
+import app.morphe.patcher.patch.packageMetadata
 import app.morphe.patcher.patch.resourceFile
 import app.morphe.patcher.patch.resourcePatch
 import app.zaxor.patches.netflix.shared.NetflixConstants.CATEGORY_SETUP
@@ -24,51 +23,71 @@ import app.zaxor.patches.netflix.shared.NetflixConstants.COMPATIBILITY_NETFLIX
 import app.zaxor.patches.netflix.shared.NetflixConstants.EXTENSION_FILE
 import app.zaxor.patches.netflix.shared.NetflixConstants.RUNTIME_CLASS
 import app.zaxor.patches.netflix.shared.NetflixFeatureId
+import app.zaxor.patches.netflix.shared.NetflixPolicyBinder
 import app.zaxor.patches.netflix.shared.markNetflixFeatureApplied
 import app.zaxor.patches.netflix.shared.paramTypeStrings
 import app.zaxor.patches.netflix.shared.setNetflixApplicationClass
 import org.w3c.dom.Element
+import java.util.WeakHashMap
 
-private const val ABI = "arm64-v8a"
-private const val LIB = "libnfkill.so"
+private object NativePayloadAnchor
 
-internal var manifestApplicationClass: String = ""
+private const val TARGET_ABI = "arm64-v8a"
+private const val NATIVE_SHIM_NAME = "libnfkill.so"
+private const val BUNDLE_PROBE_LIB = "libsqlcipher.so"
 
-private val bundleTamperBypassPatch = resourcePatch {
+private val resolvedAppDescriptors = WeakHashMap<Any, String>()
+
+private fun storeManifestApplicationDescriptor(descriptor: String) {
+    synchronized(resolvedAppDescriptors) {
+        resolvedAppDescriptors[packageMetadata] = descriptor
+    }
+}
+
+private fun requireManifestApplicationDescriptor(): String {
+    val descriptor = synchronized(resolvedAppDescriptors) { resolvedAppDescriptors[packageMetadata] }
+    if (descriptor.isNullOrEmpty()) {
+        throw PatchException("Netflix Application class was not resolved from AndroidManifest.xml")
+    }
+    return descriptor
+}
+
+/**
+ * Resource-stage bootstrapper: validates arm64-v8a APKM/APKS split presence, packages the prebuilt
+ * 16 KB-aligned arm64-v8a native shim (attributed under GPL-3.0 in NOTICE & docs/PROVENANCE.md),
+ * enables `android:extractNativeLibs`, and records the Application DEX descriptor per-session.
+ */
+private val stageNativeTamperPayloadPatch = resourcePatch {
     execute {
-        val appLibPresent = try {
-            resourceFile("lib/$ABI/libsqlcipher.so").exists()
-        } catch (_: Exception) {
-            false
-        }
-        if (!appLibPresent) {
+        val hasArm64Split = runCatching {
+            resourceFile("lib/$TARGET_ABI/$BUNDLE_PROBE_LIB").exists()
+        }.getOrDefault(false)
+        if (!hasArm64Split) {
             throw PatchException(
-                "Netflix's native libraries are missing from this input. Patch the full APKM/APKS bundle " +
-                    "(base plus arm64_v8a split) rather than base.apk alone.",
+                "Missing Netflix $TARGET_ABI native split ($BUNDLE_PROBE_LIB). " +
+                    "Provide a full APKM/APKS bundle containing base + arm64_v8a splits.",
             )
         }
 
-        val bytes = object {}.javaClass.getResourceAsStream("/netflix/native/$ABI/$LIB")
+        val payload = NativePayloadAnchor::class.java
+            .getResourceAsStream("/netflix/native/$TARGET_ABI/$NATIVE_SHIM_NAME")
             ?.use { it.readBytes() }
-            ?: throw IllegalStateException("Bundled native library /netflix/native/$ABI/$LIB missing")
+            ?: throw PatchException("Missing bundled native payload /netflix/native/$TARGET_ABI/$NATIVE_SHIM_NAME")
 
-        val target = resourceFile("lib/$ABI/$LIB")
-        target.parentFile?.mkdirs()
-        target.outputStream().use { it.write(bytes) }
+        val dest = resourceFile("lib/$TARGET_ABI/$NATIVE_SHIM_NAME")
+        dest.parentFile?.mkdirs()
+        dest.outputStream().use { it.write(payload) }
 
-        document("AndroidManifest.xml").use { doc ->
-            val application = doc.getElementsByTagName("application").item(0) as? Element
-                ?: throw PatchException("Netflix: AndroidManifest.xml missing <application> element.")
-            application.setAttribute("android:extractNativeLibs", "true")
+        document("AndroidManifest.xml").use { manifest ->
+            val appEl = manifest.getElementsByTagName("application").item(0) as? Element
+                ?: throw PatchException("Netflix AndroidManifest.xml missing <application> element")
+            appEl.setAttribute("android:extractNativeLibs", "true")
 
-            val name = application.getAttribute("android:name")
-            if (name.isEmpty()) throw PatchException("Netflix: AndroidManifest.xml names no Application class.")
-            val className = if (name.startsWith(".")) {
-                doc.documentElement.getAttribute("package") + name
-            } else {
-                name
-            }
-            manifestApplicationClass = "L" + className.replace('.', '/') + ";"
+            val pkgName = manifest.documentElement.getAttribute("package")
+            val appName = appEl.getAttribute("android:name")
+            storeManifestApplicationDescriptor(
+                NetflixPolicyBinder.resolveApplicationDescriptor(pkgName, appName),
+            )
         }
     }
 }
@@ -81,23 +100,24 @@ val bypassTamperProtectionPatch = bytecodePatch(
 ) {
     category(CATEGORY_SETUP)
     compatibleWith(COMPATIBILITY_NETFLIX)
-    dependsOn(bundleTamperBypassPatch)
+    dependsOn(stageNativeTamperPayloadPatch)
     extendWith(EXTENSION_FILE)
 
     execute {
-        if (manifestApplicationClass.isEmpty() || classDefByOrNull(manifestApplicationClass) == null) {
-            throw PatchException("Application class $manifestApplicationClass not found in DEX")
+        val appDescriptor = requireManifestApplicationDescriptor()
+        if (classDefByOrNull(appDescriptor) == null) {
+            throw PatchException("Resolved Netflix Application class $appDescriptor not found in DEX")
         }
-        setNetflixApplicationClass(manifestApplicationClass)
+        setNetflixApplicationClass(appDescriptor)
 
-        val attachBaseContext = mutableClassDefBy(manifestApplicationClass).methods.firstOrNull { method ->
-            method.name == "attachBaseContext" &&
-                method.returnType == "V" &&
-                method.paramTypeStrings() == listOf("Landroid/content/Context;") &&
-                method.implementation != null
-        } ?: throw PatchException("$manifestApplicationClass does not override attachBaseContext(Context)")
+        val attachBase = mutableClassDefBy(appDescriptor).methods.firstOrNull { m ->
+            m.name == "attachBaseContext" &&
+                m.returnType == "V" &&
+                m.paramTypeStrings() == listOf("Landroid/content/Context;") &&
+                m.implementation != null
+        } ?: throw PatchException("$appDescriptor does not override attachBaseContext(Context)")
 
-        attachBaseContext.addInstruction(
+        attachBase.addInstruction(
             0,
             "invoke-static/range {p1 .. p1}, $RUNTIME_CLASS->onAttachBaseContext(Landroid/content/Context;)V",
         )

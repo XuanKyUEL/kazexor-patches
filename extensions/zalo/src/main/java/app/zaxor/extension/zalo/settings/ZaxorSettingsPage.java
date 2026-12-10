@@ -332,8 +332,6 @@ public final class ZaxorSettingsPage {
 
     static final long FEATURE2_CONFIRM_UNFRIEND_LEAVE = 1L << 56;
 
-    static final long FEATURE2_VOICE_SPEED_MEMORY = 1L << 57;
-
     static final long FEATURE2_AUTO_SAVE_CHAT_DRAFTS = 1L << 58;
 
     static final long FEATURE2_CLEAN_TEXT_QUICK_COPY = 1L << 59;
@@ -461,7 +459,7 @@ public final class ZaxorSettingsPage {
                 | FEATURE2_CONFIRM_SEND_GUARD | FEATURE2_LOCAL_MESSAGE_REMINDERS
                 | FEATURE2_MEDIA_INFO | FEATURE2_CHAT_FOCUS_READER
                 | FEATURE2_WALL_COMMENT_GOOGLE_PHOTOS | FEATURE2_CONFIRM_UNFRIEND_LEAVE
-                | FEATURE2_VOICE_SPEED_MEMORY | FEATURE2_AUTO_SAVE_CHAT_DRAFTS
+                | FEATURE2_AUTO_SAVE_CHAT_DRAFTS
                 | FEATURE2_CLEAN_TEXT_QUICK_COPY | FEATURE2_QUICK_JUMP_PINNED
                 | FEATURE2_COMPACT_STICKER_BAR | FEATURE2_CALL_NETWORK_HUD)) != 0
             || (features3 & (FEATURE3_PHISHING_LINK_GUARD | FEATURE3_CHAT_ENTITY_EXTRACTOR
@@ -769,6 +767,15 @@ public final class ZaxorSettingsPage {
         }
         if ((features2 & FEATURE2_VOICE_NOTE_TOOLS) != 0) {
             addVoiceNoteToolsRow(list, context, darkMode, vietnamese);
+            String memLbl = vietnamese ? "Ghi nhớ tốc độ phát tin nhắn thoại" : "Remember voice message playback speed";
+            String memNote = vietnamese
+                ? "Tự động giữ nguyên tốc độ 1.25x / 1.5x / 2.0x giữa các tin nhắn thoại thay vì đặt lại về 1.0x"
+                : "Remembers your preferred 1.25x / 1.5x / 2.0x speed across voice messages instead of resetting to 1.0x";
+            View memRow = ZaloUi.toggleRow(list, context, memLbl, "sound",
+                prefs.getBoolean(ZaxorPrefs.WAVE_V_VOICE_SPEED_MEMORY, true), darkMode,
+                (b, checked) -> prefs.edit().putBoolean(ZaxorPrefs.WAVE_V_VOICE_SPEED_MEMORY, checked).apply());
+            ZaloUi.setRowNote(ZaloUi.rowTitle(memRow), memLbl, memNote, darkMode);
+            SettingsSearch.tagKeywords(memRow, "voice speed memory toc do tin nhan thoai");
         }
         if ((features2 & FEATURE2_INLINE_TRANSLATOR) != 0) {
             addInlineTranslatorRows(list, context, prefs, darkMode, vietnamese);
@@ -999,17 +1006,6 @@ public final class ZaxorSettingsPage {
                 (b, checked) -> prefs.edit().putBoolean(ZaxorPrefs.WAVE_V_CONFIRM_UNFRIEND_LEAVE, checked).apply());
             ZaloUi.setRowNote(ZaloUi.rowTitle(row), lbl, note, darkMode);
             SettingsSearch.tagKeywords(row, "confirm unfriend leave group xac nhan huy ket ban roi nhom");
-        }
-        if ((features2 & FEATURE2_VOICE_SPEED_MEMORY) != 0) {
-            String lbl = vietnamese ? "Ghi nhớ tốc độ phát tin nhắn thoại" : "Remember voice message playback speed";
-            String note = vietnamese
-                ? "Tự động giữ nguyên tốc độ 1.25x / 1.5x / 2.0x giữa các tin nhắn thoại thay vì đặt lại về 1.0x"
-                : "Remembers your preferred 1.25x / 1.5x / 2.0x speed across voice messages instead of resetting to 1.0x";
-            View row = ZaloUi.toggleRow(list, context, lbl, "sound",
-                prefs.getBoolean(ZaxorPrefs.WAVE_V_VOICE_SPEED_MEMORY, true), darkMode,
-                (b, checked) -> prefs.edit().putBoolean(ZaxorPrefs.WAVE_V_VOICE_SPEED_MEMORY, checked).apply());
-            ZaloUi.setRowNote(ZaloUi.rowTitle(row), lbl, note, darkMode);
-            SettingsSearch.tagKeywords(row, "voice speed memory toc do tin nhan thoai");
         }
         if ((features2 & FEATURE2_AUTO_SAVE_CHAT_DRAFTS) != 0) {
             String lbl = vietnamese ? "Tự lưu bản nháp khung soạn tin cục bộ" : "Auto-save chat drafts locally";

@@ -1,6 +1,6 @@
 # KazeXor Patches
 
-Non-root Android patch bundle compatible with [Morphe](https://morphe.software), focused on **4 Android applications** (**Zalo**, **Locket Widget**, **Netflix**, and **Google Photos** — `408` patches).
+Non-root Android patch bundle compatible with [Morphe](https://morphe.software), focused on **4 Android applications** (**Zalo**, **Locket Widget**, **Netflix**, and **Google Photos** — `398` clean-room, deduplicated patches).
 
 [Add to Morphe](https://morphe.software/add-source?github=k4z3x0r/kazexor-patches) · [Patch Guide](docs/PATCHES.md) · [Full Patch Catalog](PATCHES.md) · [Provenance & Originality](docs/PROVENANCE.md) · [Upstream Bundles](docs/UPSTREAM.md) · [Third-Party Notices](THIRD_PARTY_NOTICES.md)
 
@@ -18,10 +18,10 @@ For complete per-patch entries see [`PATCHES.md`](PATCHES.md); for code-level pr
 
 1. **Unified Shared Platform (`shared-ui/`, 20 Java modules / ~20.5k LOC):** All 4 apps share the independently developed **Aurora X0R v4.0** settings engine: quarter-resolution (`0.25x`) AGSL `RuntimeShader` chrome with zero-allocation fallback on Android 8–12 (`AuroraGraphics.java`), thermal/frame-budget throttling (`AuroraPerformanceGovernor.java`), `X0R1` CRC32 theme share codes, an offline **222-language (+26 regional variants = 248 locales, 17 RTL)** Patch Settings localization engine (`AuroraGlobalStrings.java`, `AuroraLocaleSearchEngine.java`), and an in-app **Smart Support & Diagnostics Center** with linear `O(N)` PII/token scrubbing (`AuroraRedactor.java`).
 2. **Original Per-App Capabilities:**
-   - **Zalo:** SSRF-hardened `HEAD`-only phishing/Punycode guard, offline bank/phone/tracking entity extractor, on-device OCR & VietQR decoder, zero-overlay-permission OLED Night Dimmer, floating Liquid Glass chat classifier, and pure-Java call audio capture (`#6`).
-   - **Locket Widget:** 22 original interactive studios including Camera Studio Pro (15 GPU filters, 3D LUT `.cube` loader, Burst Photobooth, RGB Ring Light, Dual-Cam PiP, 35mm Half-Frame, CineStill 800T), empirical HEVC-to-AVC upload transcoding, offline Wrapped/Memories Heatmap, 9:16 Story Card Studio, and single-pass offset-free HBC v96 engine.
-   - **Netflix:** Widevine-L1-safe MX-Player swipe gestures, A-B loop, WCAG custom subtitle backdrop, Cinema Audio DSP, Smart 120Hz Browse / 60Hz Playback thermal governor, per-app SOCKS5/HTTP proxy, and verified 16 KB ELF-aligned `libnfkill.so`.
-   - **Google Photos:** Policy-clean non-spoofing suite with lossless ITU-T T.81 JPEG EXIF/GPS scrubber, zero-scratch ART hooks, v8.3 `PhotosTimelineSqlRewriter` hardening, PBKDF2-100k App Lock, and MicroG-RE compatibility (all Pixel hardware/unlimited-storage spoofing removed).
+   - **Zalo:** SSRF-hardened `HEAD`-only phishing/Punycode guard, offline bank/phone/tracking entity extractor, on-device OCR & VietQR decoder, zero-overlay-permission OLED Night Dimmer, clean-room KazeXor PrismGlass AGSL navigation chrome (`PrismOpticsRenderer`), clean-room microG Drive/Maps bridges, and pure-Java call audio capture (`#6`).
+   - **Locket Widget:** 22 original interactive studios including Camera Studio Pro (15 GPU filters, 3D LUT `.cube` loader, Burst Photobooth, RGB Ring Light, Dual-Cam PiP, 35mm Half-Frame, CineStill 800T), unified single-service Now Playing (`LocketMediaListenerService`), WCAG-contrast Accent Engine, TTL-cached JSON-tree username resolver, empirical HEVC-to-AVC upload transcoding, offline Wrapped/Memories Heatmap, 9:16 Story Card Studio, and single-pass offset-free HBC v96 engine.
+   - **Netflix:** Widevine-L1-safe MX-Player swipe gestures, A-B loop, WCAG custom subtitle backdrop, Cinema Audio DSP (unified with Night DRC), clean-room `NetflixPolicyBinder` & 263-genre JSON catalog (`kazexor_genre_catalog.json`), cached-reflection `NetflixAutoSkipper`, Smart 120Hz Browse / 60Hz Playback thermal governor, per-app SOCKS5/HTTP proxy, and verified 16 KB ELF-aligned `libnfkill.so`.
+   - **Google Photos:** Policy-clean non-spoofing suite with clean-room `PhotosPatchKernel`, finite-state SQLite lexical `PhotosTimelineSqlRewriter`, lossless ITU-T T.81 JPEG EXIF/GPS scrubber, zero-scratch ART hooks, PBKDF2-100k App Lock, and MicroG-RE compatibility (all Pixel hardware/unlimited-storage spoofing removed).
 3. **Zero-R8 Structural Hardening & Bytecode Safety:** Shared `ReturnVoidSafety.kt` and `ReturnHookSafety.kt` guards prevent D8 register-clobber `VerifyError`s before `RETURN_VOID` hooks; `ExtensionBridgeVerificationTest` validates every Kotlin-to-`.mpe` DEX bridge call; and `AnimalSniffer` enforces Android API 26 compatibility across the compiled `.mpp` bundle.
 4. **Strict Non-Root & Policy Boundaries:** No root (`su`, Magisk, KernelSU, LSPosed/Xposed), no invasive permissions (`SYSTEM_ALERT_WINDOW`, `WRITE_SETTINGS`, `QUERY_ALL_PACKAGES`, `MANAGE_EXTERNAL_STORAGE`), no Widevine DRM or Play Billing bypasses, and no Google Photos Pixel entitlement spoofing.
 
@@ -40,14 +40,14 @@ For complete per-patch entries see [`PATCHES.md`](PATCHES.md); for code-level pr
 The table below reflects the **4 applications** currently distributed in `patches-list.json` and is automatically synced on release. Browse full patch descriptions and options in [`PATCHES.md`](PATCHES.md) or the categorized guide in [`docs/PATCHES.md`](docs/PATCHES.md).
 
 <!-- PATCHES_START -->
-> **[v1.96.0](https://github.com/k4z3x0r/kazexor-patches/releases/tag/v1.96.0)**&nbsp;&nbsp;&middot;&nbsp;&nbsp;`main`&nbsp;&nbsp;&middot;&nbsp;&nbsp;**408 patches** across **4 apps**&nbsp;&nbsp;&middot;&nbsp;&nbsp;[Full details](PATCHES.md)
+> **[v1.96.0](https://github.com/k4z3x0r/kazexor-patches/releases/tag/v1.96.0)**&nbsp;&nbsp;&middot;&nbsp;&nbsp;`dev`&nbsp;&nbsp;&middot;&nbsp;&nbsp;**398 patches** across **4 apps**&nbsp;&nbsp;&middot;&nbsp;&nbsp;[Full details](PATCHES.md)
 
 | # | App | Patches | Version | Package |
 |---|---|---|---|---|
-| 1 | <img src="https://publicmetadata.co.uk/com.google.android.apps.photos" width="24" height="24" align="absmiddle" alt=""> [**Google Photos**](PATCHES.md#google-photos-comgoogleandroidappsphotos) | 59 | `8.3.0.1035852144` | [`com.google.android.apps.photos`](https://play.google.com/store/apps/details?id=com.google.android.apps.photos) |
-| 2 | <img src="https://publicmetadata.co.uk/com.locket.Locket" width="24" height="24" align="absmiddle" alt=""> [**Locket Widget**](PATCHES.md#locket-widget-comlocketlocket) | 133 | `1.247.3` | [`com.locket.Locket`](https://play.google.com/store/apps/details?id=com.locket.Locket) |
-| 3 | <img src="https://publicmetadata.co.uk/com.netflix.mediaclient" width="24" height="24" align="absmiddle" alt=""> [**Netflix**](PATCHES.md#netflix-comnetflixmediaclient) | 74 | `9.95.0 build 3 74836` | [`com.netflix.mediaclient`](https://play.google.com/store/apps/details?id=com.netflix.mediaclient) |
-| 4 | <img src="https://publicmetadata.co.uk/com.zing.zalo" width="24" height="24" align="absmiddle" alt=""> [**Zalo**](PATCHES.md#zalo-comzingzalo) | 142 | `26.12.01` | [`com.zing.zalo`](https://play.google.com/store/apps/details?id=com.zing.zalo) |
+| 1 | <img src="https://publicmetadata.co.uk/com.google.android.apps.photos" width="24" height="24" align="absmiddle" alt=""> [**Google Photos**](PATCHES.md#google-photos-comgoogleandroidappsphotos) | 54 | `8.3.0.1035852144` | [`com.google.android.apps.photos`](https://play.google.com/store/apps/details?id=com.google.android.apps.photos) |
+| 2 | <img src="https://publicmetadata.co.uk/com.locket.Locket" width="24" height="24" align="absmiddle" alt=""> [**Locket Widget**](PATCHES.md#locket-widget-comlocketlocket) | 132 | `1.247.3` | [`com.locket.Locket`](https://play.google.com/store/apps/details?id=com.locket.Locket) |
+| 3 | <img src="https://publicmetadata.co.uk/com.netflix.mediaclient" width="24" height="24" align="absmiddle" alt=""> [**Netflix**](PATCHES.md#netflix-comnetflixmediaclient) | 71 | `9.95.0 build 3 74836` | [`com.netflix.mediaclient`](https://play.google.com/store/apps/details?id=com.netflix.mediaclient) |
+| 4 | <img src="https://publicmetadata.co.uk/com.zing.zalo" width="24" height="24" align="absmiddle" alt=""> [**Zalo**](PATCHES.md#zalo-comzingzalo) | 141 | `26.12.01` | [`com.zing.zalo`](https://play.google.com/store/apps/details?id=com.zing.zalo) |
 <!-- PATCHES_END -->
 
 ## Installation

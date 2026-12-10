@@ -2841,7 +2841,7 @@ public enum LocketPatchOption {
     ),
     NOW_PLAYING_AUTO_SYNC(
             "now_playing_auto_sync",
-            LocketPatchFeature.LIVE_NOW_PLAYING_SYNC,
+            LocketPatchFeature.MUSIC_CAPTION_SPOOFER,
             "lp_opt_now_playing_auto_sync",
             null,
             Type.BOOL,
@@ -2856,7 +2856,7 @@ public enum LocketPatchOption {
     ),
     NOW_PLAYING_SYNC_BADGE(
             "now_playing_sync_badge",
-            LocketPatchFeature.LIVE_NOW_PLAYING_SYNC,
+            LocketPatchFeature.MUSIC_CAPTION_SPOOFER,
             "lp_opt_now_playing_sync_badge",
             null,
             Type.BOOL,

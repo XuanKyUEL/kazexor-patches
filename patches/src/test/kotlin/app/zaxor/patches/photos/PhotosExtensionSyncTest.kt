@@ -1,5 +1,5 @@
 // patches/src/test/kotlin/app/zaxor/patches/photos/PhotosExtensionSyncTest.kt
-// Kotlin / kotlin.test + JUnit 5 (JVM 11) / Contract sync, version-resilience, non-root & zero-storage-spoofing policy test
+// Kotlin / kotlin.test + JUnit 5 (JVM 11) / Contract sync, clean-room kernel checks, version-resilience, non-root & zero-storage-spoofing policy test
 
 package app.zaxor.patches.photos
 
@@ -28,6 +28,7 @@ import app.zaxor.patches.photos.privacy.photosSanitizeSharedLinksPatch
 import app.zaxor.patches.photos.settings.photosSettingsMenuPatch
 import app.zaxor.patches.photos.shared.PhotosConstants
 import app.zaxor.patches.photos.shared.PhotosFeatureId
+import app.zaxor.patches.photos.shared.PhotosPatchKernel
 import app.zaxor.patches.photos.system.photosChangePackageNamePatch
 import app.zaxor.patches.photos.system.photosCrashHandlerLogsPatch
 import app.zaxor.patches.photos.system.photosCustomAppNamePatch
@@ -43,27 +44,22 @@ import app.zaxor.patches.photos.system.photosToolkitPatch
 import app.zaxor.patches.photos.viewer.photosAmoledDarkThemePatch
 import app.zaxor.patches.photos.viewer.photosCustomUiFontScalePatch
 import app.zaxor.patches.photos.viewer.photosDisableHapticsPatch
+import app.zaxor.patches.photos.viewer.photosDuplicateHashScannerPatch
 import app.zaxor.patches.photos.viewer.photosExifHudInspectorPatch
 import app.zaxor.patches.photos.viewer.photosExynosVideoCompatPatch
 import app.zaxor.patches.photos.viewer.photosFloatingTabBarPatch
+import app.zaxor.patches.photos.viewer.photosHighContrastDatesPatch
 import app.zaxor.patches.photos.viewer.photosHighRefreshRatePatch
-import app.zaxor.patches.photos.viewer.photosJournalNotesVaultPatch
 import app.zaxor.patches.photos.viewer.photosKeepScreenOnViewerPatch
 import app.zaxor.patches.photos.viewer.photosMonochromeViewingPatch
 import app.zaxor.patches.photos.viewer.photosOledNightDimmerPatch
 import app.zaxor.patches.photos.viewer.photosPerAppProxyRouterPatch
 import app.zaxor.patches.photos.viewer.photosStoryFontsCarouselPatch
+import app.zaxor.patches.photos.viewer.photosThumbnailMemGuardPatch
 import app.zaxor.patches.photos.viewer.photosVideoLoudnessNormalizerPatch
-import app.zaxor.patches.photos.viewer.photosViewerDoubleBackGuardPatch
 import app.zaxor.patches.photos.viewer.photosViewerMaxBrightnessPatch
 import app.zaxor.patches.photos.viewer.photosViewerOrientationLockPatch
-import app.zaxor.patches.photos.viewer.photosViewingSessionTimerPatch
 import app.zaxor.patches.photos.viewer.photosViewerSessionTimerPatch
-import app.zaxor.patches.photos.viewer.photosDuplicateHashScannerPatch
-import app.zaxor.patches.photos.viewer.photosExifPrivacyPreviewPatch
-import app.zaxor.patches.photos.viewer.photosOledViewerDimmerPatch
-import app.zaxor.patches.photos.viewer.photosHighContrastDatesPatch
-import app.zaxor.patches.photos.viewer.photosThumbnailMemGuardPatch
 import java.io.File
 import kotlin.test.Test
 import kotlin.test.assertEquals
@@ -92,7 +88,7 @@ class PhotosExtensionSyncTest {
         photosLift200MbMediaCapPatch,
         photosUploadPhotosOnlyPatch,
         photosTimelineFolderFilterPatch,
-        // Viewer & Display (14)
+        // Viewer & Display (15)
         photosAmoledDarkThemePatch,
         photosViewerMaxBrightnessPatch,
         photosKeepScreenOnViewerPatch,
@@ -102,15 +98,13 @@ class PhotosExtensionSyncTest {
         photosFloatingTabBarPatch,
         photosStoryFontsCarouselPatch,
         photosExynosVideoCompatPatch,
-        photosViewerDoubleBackGuardPatch,
         photosMonochromeViewingPatch,
         photosViewerOrientationLockPatch,
         photosExifHudInspectorPatch,
         photosVideoLoudnessNormalizerPatch,
         photosCustomUiFontScalePatch,
-        photosViewingSessionTimerPatch,
         photosViewerSessionTimerPatch,
-        // Privacy & Security (9)
+        // Privacy & Security (8)
         photosBiometricAppLockPatch,
         photosPrivacyRecentsShieldPatch,
         photosExifPrivacyScrubberPatch,
@@ -119,8 +113,7 @@ class PhotosExtensionSyncTest {
         photosCacheDiagnosticsCleanerPatch,
         photosLocalPhotoNotesVaultPatch,
         photosNomediaFolderShieldPatch,
-        photosJournalNotesVaultPatch,
-        // MicroG & System (14)
+        // MicroG & System (13)
         photosFloatingSettingsPillPatch,
         photosFixSelectedAccountPatch,
         photosGmsCoreSupportPatch,
@@ -134,10 +127,8 @@ class PhotosExtensionSyncTest {
         photosMeteredBackupReminderPatch,
         photosThermalBatteryGovernorPatch,
         photosPerAppProxyRouterPatch,
-        // Wave V Original Non-Root Innovations (5)
+        // Wave V Original Non-Root Innovations (3)
         photosDuplicateHashScannerPatch,
-        photosExifPrivacyPreviewPatch,
-        photosOledViewerDimmerPatch,
         photosHighContrastDatesPatch,
         photosThumbnailMemGuardPatch,
     )
@@ -154,10 +145,8 @@ class PhotosExtensionSyncTest {
         photosFloatingTabBarPatch,
         photosStoryFontsCarouselPatch,
         photosExynosVideoCompatPatch,
-        photosViewerDoubleBackGuardPatch,
         photosViewerOrientationLockPatch,
         photosVideoLoudnessNormalizerPatch,
-        photosViewingSessionTimerPatch,
         photosBiometricAppLockPatch,
         photosPrivacyRecentsShieldPatch,
         photosGmsCoreSupportPatch,
@@ -169,7 +158,6 @@ class PhotosExtensionSyncTest {
         photosCustomUiFontScalePatch,
         photosViewerSessionTimerPatch,
         photosPerAppProxyRouterPatch,
-        photosOledViewerDimmerPatch,
         photosHighContrastDatesPatch,
     )
 
@@ -194,8 +182,8 @@ class PhotosExtensionSyncTest {
             PhotosConstants.CATEGORY_PRIVACY,
             PhotosConstants.CATEGORY_SYSTEM,
         )
-        assertEquals(59, allPatches.size, "Expected 59 Google Photos patches (1 base + 58 features).")
-        assertEquals(59, allPatches.mapNotNull { it.name }.toSet().size, "All Photos patch names must be unique.")
+        assertEquals(54, allPatches.size, "Expected 54 Google Photos patches (1 base + 53 deduplicated features).")
+        assertEquals(54, allPatches.mapNotNull { it.name }.toSet().size, "All Photos patch names must be unique.")
 
         for (patch in allPatches) {
             assertFalse(patch.name.isNullOrBlank(), "Patch name must not be blank.")
@@ -231,7 +219,7 @@ class PhotosExtensionSyncTest {
             RegexOption.DOT_MATCHES_ALL,
         )
         val javaFeatureIds = enumEntryRegex.findAll(featureJava).map { it.groupValues[1] }.toSet()
-        assertEquals(58, javaFeatureIds.size, "Expected 58 enum entries in PhotosPatchFeature.java.")
+        assertEquals(53, javaFeatureIds.size, "Expected 53 enum entries in PhotosPatchFeature.java.")
 
         val kotlinFeatureIds = setOf(
             PhotosFeatureId.HIDE_AI_TOOLS,
@@ -257,13 +245,11 @@ class PhotosExtensionSyncTest {
             PhotosFeatureId.FLOATING_TAB_BAR,
             PhotosFeatureId.STORY_FONTS_MEMORY_CAROUSEL,
             PhotosFeatureId.EXYNOS_VIDEO_COMPAT,
-            PhotosFeatureId.VIEWER_DOUBLE_BACK_GUARD,
             PhotosFeatureId.MONOCHROME_VIEWING_MODE,
             PhotosFeatureId.VIEWER_ORIENTATION_LOCK,
             PhotosFeatureId.EXIF_HUD_INSPECTOR,
             PhotosFeatureId.VIDEO_LOUDNESS_NORMALIZER,
             PhotosFeatureId.CUSTOM_UI_FONT_SCALE,
-            PhotosFeatureId.VIEWING_SESSION_TIMER,
             PhotosFeatureId.VIEWER_SESSION_TIMER,
             PhotosFeatureId.BIOMETRIC_APP_LOCK,
             PhotosFeatureId.PRIVACY_RECENTS_SHIELD,
@@ -273,7 +259,6 @@ class PhotosExtensionSyncTest {
             PhotosFeatureId.CACHE_DIAGNOSTICS_CLEANER,
             PhotosFeatureId.LOCAL_PHOTO_NOTES_VAULT,
             PhotosFeatureId.NOMEDIA_FOLDER_SHIELD,
-            PhotosFeatureId.PHOTO_JOURNAL_VAULT,
             PhotosFeatureId.FLOATING_SETTINGS_PILL,
             PhotosFeatureId.FIX_SELECTED_ACCOUNT,
             PhotosFeatureId.GMSCORE_SUPPORT,
@@ -288,8 +273,6 @@ class PhotosExtensionSyncTest {
             PhotosFeatureId.THERMAL_BATTERY_GOVERNOR,
             PhotosFeatureId.PER_APP_PROXY_ROUTER,
             PhotosFeatureId.PHOTOS_DUPLICATE_HASH_SCANNER,
-            PhotosFeatureId.PHOTOS_EXIF_PRIVACY_PREVIEW,
-            PhotosFeatureId.PHOTOS_OLED_VIEWER_DIMMER,
             PhotosFeatureId.PHOTOS_HIGH_CONTRAST_DATES,
             PhotosFeatureId.PHOTOS_THUMBNAIL_MEM_GUARD,
         )
@@ -300,7 +283,26 @@ class PhotosExtensionSyncTest {
             .joinToString("\n") { it.readText() }
         val markRegex = Regex("""markPhotosFeatureApplied\(PhotosFeatureId\.([A-Z0-9_]+)\)""")
         val markedConsts = markRegex.findAll(combinedKotlin).map { it.groupValues[1] }.toSet()
-        assertEquals(58, markedConsts.size, "All 58 feature patches must call markPhotosFeatureApplied(...).")
+        assertEquals(53, markedConsts.size, "All 53 feature patches must call markPhotosFeatureApplied(...).")
+    }
+
+    @Test
+    fun `PhotosPatchKernel dynamic AMOLED classifier and MicroG router preserve light mode and accents`() {
+        assertTrue(PhotosPatchKernel.isAmoledEligibleSurfaceColor("gm3_sys_color_dark_surface_container", "#ff1e1f20", false))
+        assertTrue(PhotosPatchKernel.isAmoledEligibleSurfaceColor("photos_daynight_white", "#ff121212", true))
+        assertFalse(PhotosPatchKernel.isAmoledEligibleSurfaceColor("photos_daynight_white", "#ffffffff", false))
+        assertFalse(PhotosPatchKernel.isAmoledEligibleSurfaceColor("gm3_sys_color_dark_on_surface", "#ffe3e3e3", false))
+        assertFalse(PhotosPatchKernel.isAmoledEligibleSurfaceColor("gm3_sys_color_dark_primary", "#ffa8c7fa", false))
+
+        assertEquals(
+            "app.revanced.android.gms",
+            PhotosPatchKernel.MicroGRouteTable.mapDexString("com.google.android.gms"),
+        )
+        assertEquals(
+            "content://app.revanced.android.gms.phenotype/photos",
+            PhotosPatchKernel.MicroGRouteTable.mapDexString("content://com.google.android.gms.phenotype/photos"),
+        )
+        assertEquals(null, PhotosPatchKernel.MicroGRouteTable.mapDexString("https://photos.google.com"))
     }
 
     @Test

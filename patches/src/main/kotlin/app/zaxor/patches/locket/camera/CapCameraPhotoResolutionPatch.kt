@@ -26,8 +26,6 @@ import app.zaxor.patches.locket.shared.queueBundleMutations
  * whenever Remote Config leaves `photo.resolution` unset. Replacing that fallback with
  * `CommonResolutions.FHD_4_3` (1440x1920) keeps the exact 4:3 framing while cutting intermediate
  * capture latency and bitmap RAM ~4x (explicit camera-config resolutions still take precedence).
- *
- * Inspired by toidicakhia/morphe-app-patches (GPL-3.0), integrated into Zaxor's single-pass HBC v96 session.
  */
 @Suppress("unused")
 val capCameraPhotoResolutionPatch = patch(

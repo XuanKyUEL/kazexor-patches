@@ -134,7 +134,8 @@ class ZaloExtensionSyncTest {
         val repoRoot = checkNotNull(locateRepoRoot())
         val drivePatch = File(repoRoot, "patches/src/main/kotlin/app/zaxor/patches/zalo/DriveBackupMicroGPatch.kt").readText()
         assertTrue(
-            drivePatch.contains("GMS_TOKEN_API_MIN_VERSION") && drivePatch.contains("replaceBody(pathCheckMethod, 1, \"const/4 v0, 0x0\\nreturn v0\")"),
+            drivePatch.contains("GMS_TOKEN_API_MIN_VERSION") &&
+                drivePatch.contains("overwriteCleanMethodBody(pathCheckMethod, \"const/4 v0, 0x0\\nreturn v0\")"),
             "DriveBackupMicroGPatch must force GoogleAuthUtil GMS path check (17895000) to return false so getToken/clearToken always bind microG-RE",
         )
         assertTrue(

@@ -34,6 +34,11 @@ public final class PhotosSessionGuard {
     private PhotosSessionGuard() {
     }
 
+    public static boolean shouldTriggerEyeRestBreak(long elapsedMs, int thresholdMinutes) {
+        int clamped = Math.max(5, Math.min(180, thresholdMinutes));
+        return elapsedMs >= clamped * 60_000L;
+    }
+
     public static int getReminderMinutes() {
         SharedPreferences sp = PhotosSettings.rawPrefs();
         int raw = sp != null ? sp.getInt(KEY_REMINDER_MIN, 30) : 30;

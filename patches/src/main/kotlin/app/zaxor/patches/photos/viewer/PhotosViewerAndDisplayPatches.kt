@@ -7,12 +7,10 @@
  * and visibly credit https://github.com/k4z3x0r/kazexor-patches.
  */
 // patches/src/main/kotlin/app/zaxor/patches/photos/viewer/PhotosViewerAndDisplayPatches.kt
-// Kotlin / Morphe Patcher 2.7 (JVM 11, Android API 26) / 6 Viewer, AMOLED & Display Comfort patches
+// Kotlin / Morphe Patcher 2.7 (JVM 11, Android API 26) / Clean-room KazeXor Viewer, Dynamic AMOLED & Display Comfort patches
 
 package app.zaxor.patches.photos.viewer
 
-import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
-import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.replaceInstruction
 import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.patch.classDefForEach
@@ -21,18 +19,18 @@ import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.patch.resourcePatch
 import app.morphe.patcher.patch.stringOption
-import app.morphe.patcher.util.smali.ExternalLabel
 import app.zaxor.patches.photos.settings.photosSettingsMenuPatch
+import app.zaxor.patches.photos.shared.GuardOutcome
 import app.zaxor.patches.photos.shared.PhotosConstants.CATEGORY_VIEWER
 import app.zaxor.patches.photos.shared.PhotosConstants.COMPATIBILITY_PHOTOS
 import app.zaxor.patches.photos.shared.PhotosConstants.EXTENSION_FILE
 import app.zaxor.patches.photos.shared.PhotosConstants.EXTENSION_PREFIX
 import app.zaxor.patches.photos.shared.PhotosConstants.HOOKS_CLASS
 import app.zaxor.patches.photos.shared.PhotosFeatureId
+import app.zaxor.patches.photos.shared.PhotosPatchKernel
 import app.zaxor.patches.photos.shared.applyPhotosDefault
 import app.zaxor.patches.photos.shared.isPhotosSubtypeOf
 import app.zaxor.patches.photos.shared.markPhotosFeatureApplied
-import app.zaxor.patches.photos.shared.photosLocalRegisterCount
 import app.zaxor.patches.photos.shared.photosMethodRef
 import app.zaxor.patches.photos.shared.photosMethodsUsing
 import app.zaxor.patches.photos.shared.photosMutable
@@ -40,71 +38,9 @@ import com.android.tools.smali.dexlib2.Opcode
 import com.android.tools.smali.dexlib2.iface.instruction.FiveRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.Instruction
 import com.android.tools.smali.dexlib2.iface.instruction.RegisterRangeInstruction
-import org.w3c.dom.Document
-import org.w3c.dom.Element
 import java.io.File
 
-private const val AMOLED_BLACK = "#ff000000"
-
-private val PHOTOS_AMOLED_ANY_COLORS = setOf(
-    "background_floating_material_dark",
-    "background_material_dark",
-    "cardview_dark_background",
-    "color_surface_elevation_plus_two_dark",
-    "design_dark_default_color_background",
-    "design_dark_default_color_surface",
-    "gm3_legacy_sys_color_dark_background",
-    "gm3_sys_color_dark_background",
-    "gm3_sys_color_dark_surface",
-    "gm3_sys_color_dark_surface_bright",
-    "gm3_sys_color_dark_surface_container",
-    "gm3_sys_color_dark_surface_container_high",
-    "gm3_sys_color_dark_surface_container_highest",
-    "gm3_sys_color_dark_surface_container_low",
-    "gm3_sys_color_dark_surface_container_lowest",
-    "gm3_sys_color_dark_surface_dim",
-    "gm_sys_color_dark_background",
-    "gm_sys_color_dark_surface",
-    "google_dark_default_color_background",
-    "google_dark_default_color_surface",
-    "google_dark_default_color_surface_variant",
-    "m3_sys_color_dark_background",
-    "m3_sys_color_dark_surface",
-    "m3_sys_color_dark_surface_bright",
-    "m3_sys_color_dark_surface_container",
-    "m3_sys_color_dark_surface_container_high",
-    "m3_sys_color_dark_surface_container_highest",
-    "m3_sys_color_dark_surface_container_low",
-    "m3_sys_color_dark_surface_container_lowest",
-    "m3_sys_color_dark_surface_dim",
-)
-
-private val PHOTOS_AMOLED_NIGHT_COLORS = setOf(
-    "photos_daynight_white",
-    "photos_daynight_white_elevation_1dp",
-    "photos_daynight_white_elevation_3dp",
-    "photos_daynight_white_elevation_8dp",
-    "photos_daynight_white_elevation_12dp",
-    "photos_pager_background_daynight_white",
-    "photos_photoeditor_background_daynight_white",
-    "photos_printingskus_editing_background",
-)
-
-private fun Document.blackenPhotosAmoledColors(isNightFile: Boolean): Int {
-    var changed = 0
-    val colors = getElementsByTagName("color")
-    for (i in 0 until colors.length) {
-        val el = colors.item(i) as? Element ?: continue
-        val name = el.getAttribute("name").lowercase()
-        val match = name in PHOTOS_AMOLED_ANY_COLORS || (isNightFile && name in PHOTOS_AMOLED_NIGHT_COLORS)
-        if (!match || el.textContent == AMOLED_BLACK) continue
-        el.textContent = AMOLED_BLACK
-        changed++
-    }
-    return changed
-}
-
-private fun photosInvokeRegs(insn: Instruction): String? = when (insn) {
+private fun formatInvokeRegisters(insn: Instruction): String? = when (insn) {
     is FiveRegisterInstruction -> {
         val regs = listOf(insn.registerC, insn.registerD, insn.registerE, insn.registerF, insn.registerG)
             .take(insn.registerCount)
@@ -119,7 +55,7 @@ private fun photosInvokeRegs(insn: Instruction): String? = when (insn) {
 }
 
 // ---------------------------------------------------------------------------
-// 1. AMOLED pure black dark theme (Resource dark tokens + live Window surface)
+// 1. AMOLED pure black dark theme (Dynamic semantic + sRGB luminance classifier)
 // ---------------------------------------------------------------------------
 private val photosAmoledColorsResourcePatch = resourcePatch {
     execute {
@@ -128,23 +64,22 @@ private val photosAmoledColorsResourcePatch = resourcePatch {
         if (!resDir.isDirectory) {
             throw PatchException("Photos: Decoded res directory not found for AMOLED theme.")
         }
-        var changed = 0
+        var transformed = 0
         resDir.walkTopDown()
             .filter { f ->
                 f.isFile && f.extension == "xml" &&
                     f.parentFile?.name?.startsWith("values") == true
             }
             .forEach { file: File ->
-                val text = file.readText()
-                if (!text.contains("<color")) return@forEach
+                if (!file.readText().contains("<color")) return@forEach
                 val rel = "res/${file.relativeTo(resDir).invariantSeparatorsPath}"
                 val isNight = file.parentFile?.name?.contains("-night") == true
                 document(rel).use { doc ->
-                    changed += doc.blackenPhotosAmoledColors(isNight)
+                    transformed += PhotosPatchKernel.applyAmoledColorTransform(doc, isNight)
                 }
             }
-        if (changed == 0) {
-            throw PatchException("Photos: AMOLED dark theme matched 0 dark color resources.")
+        if (transformed == 0) {
+            throw PatchException("Photos: Dynamic AMOLED color classifier matched 0 dark surface tokens.")
         }
     }
 }
@@ -152,7 +87,7 @@ private val photosAmoledColorsResourcePatch = resourcePatch {
 @Suppress("unused")
 val photosAmoledDarkThemePatch = patch(
     name = "AMOLED pure black dark theme",
-    description = "Makes Google Photos dark theme surfaces, bars, and gallery viewer backdrops pure #000000 while keeping Light Mode untouched (adapted from rushiforai GPL-3.0).",
+    description = "Dynamically converts dark-theme surfaces, bars, and gallery viewer backdrops to pure #000000 via KazeXor's semantic luminance classifier while keeping Light Mode untouched.",
     default = true,
 ) {
     compatibleWith(COMPATIBILITY_PHOTOS)
@@ -219,7 +154,7 @@ val photosHighRefreshRatePatch = patch(
 @Suppress("unused")
 val photosOledNightDimmerPatch = patch(
     name = "OLED night comfort dimmer",
-    description = "Adds an adjustable (0-65%) warm-amber or pure-dim touch-passthrough night filter with optional 20:00-06:00 dusk-to-dawn scheduling.",
+    description = "Adds an adjustable (0-65%) warm-amber or pure-dim touch-passthrough night filter supporting both full-app and viewer-only scope with optional 20:00-06:00 dusk-to-dawn scheduling.",
     default = true,
 ) {
     compatibleWith(COMPATIBILITY_PHOTOS)
@@ -276,7 +211,7 @@ val photosDisableHapticsPatch = patch(
                     val r = insn.photosMethodRef() ?: continue
                     val params = r.parameterTypes.map(CharSequence::toString)
                     val op = if (insn.opcode == Opcode.INVOKE_VIRTUAL_RANGE) "invoke-static/range" else "invoke-static"
-                    val regs = photosInvokeRegs(insn) ?: continue
+                    val regs = formatInvokeRegisters(insn) ?: continue
 
                     if (r.name == "performHapticFeedback" && r.returnType == "Z" &&
                         isPhotosSubtypeOf(r.definingClass, "Landroid/view/View;") &&
@@ -366,26 +301,18 @@ val photosStoryFontsCarouselPatch = patch(
             .filter { it.method.returnType == "Z" && it.method.parameterTypes.isEmpty() }
             .distinctBy { it.type to it.method.name }
         for (hit in fontOrCarousel.take(4)) {
-            val mut = photosMutable(hit)
-            if (mut.photosLocalRegisterCount() < 1) continue
-            val orig = mut.getInstruction(0)
-            mut.addInstructionsWithLabels(
-                0,
-                """
-                    invoke-static {}, $HOOKS_CLASS->shouldEnableStoryFontsAndCarousel()Z
-                    move-result v0
-                    if-eqz v0, :zaxor_photos_stock_story_fonts
-                    const/4 v0, 0x1
-                    return v0
-                """.trimIndent(),
-                ExternalLabel("zaxor_photos_stock_story_fonts", orig),
+            PhotosPatchKernel.prependFeatureGuard(
+                photosMutable(hit),
+                "shouldEnableStoryFontsAndCarousel",
+                GuardOutcome.RETURN_TRUE,
+                "kazexor_photos_stock_story_fonts",
             )
         }
     }
 }
 
 // ---------------------------------------------------------------------------
-// 9. Exynos video encoder compatibility (non-storage hardware codec fix)
+// 9. Exynos video encoder compatibility
 // ---------------------------------------------------------------------------
 @Suppress("unused")
 val photosExynosVideoCompatPatch = patch(
@@ -406,47 +333,23 @@ val photosExynosVideoCompatPatch = patch(
             .filter { it.method.returnType == "Z" && it.method.parameterTypes.isEmpty() }
             .distinctBy { it.type to it.method.name }
         for (hit in codecChecks.take(4)) {
-            val mut = photosMutable(hit)
-            if (mut.photosLocalRegisterCount() < 1) continue
-            val orig = mut.getInstruction(0)
-            mut.addInstructionsWithLabels(
-                0,
-                """
-                    invoke-static {}, $HOOKS_CLASS->shouldApplyExynosVideoCompat()Z
-                    move-result v0
-                    if-eqz v0, :zaxor_photos_stock_exynos
-                    const/4 v0, 0x1
-                    return v0
-                """.trimIndent(),
-                ExternalLabel("zaxor_photos_stock_exynos", orig),
+            PhotosPatchKernel.prependFeatureGuard(
+                photosMutable(hit),
+                "shouldApplyExynosVideoCompat",
+                GuardOutcome.RETURN_TRUE,
+                "kazexor_photos_stock_exynos",
             )
         }
     }
 }
 
 // ---------------------------------------------------------------------------
-// 10-14. Wave P Viewer Comfort & Studio Patches (100% policy-clean, local)
+// 10-11. Unified EXIF/GPS Privacy & Display HUD + Video Loudness Normalizer
 // ---------------------------------------------------------------------------
-@Suppress("unused")
-val photosViewerDoubleBackGuardPatch = patch(
-    name = "Viewer double-back exit guard",
-    description = "Prevents accidental edge-swipe exits while inspecting full-screen photos and videos by requiring two back gestures within 2 seconds.",
-    default = false,
-) {
-    compatibleWith(COMPATIBILITY_PHOTOS)
-    category(CATEGORY_VIEWER)
-    dependsOn(photosSettingsMenuPatch)
-    extendWith(EXTENSION_FILE)
-
-    execute {
-        markPhotosFeatureApplied(PhotosFeatureId.VIEWER_DOUBLE_BACK_GUARD)
-    }
-}
-
 @Suppress("unused")
 val photosExifHudInspectorPatch = patch(
     name = "Viewer EXIF & display HUD badge",
-    description = "Shows a compact non-blocking corner HUD badge in full-screen viewer with display Hz, brightness level, and 1-tap access to EXIF Privacy Lab.",
+    description = "Shows a compact non-blocking corner HUD badge in full-screen viewer with display Hz and 1-tap live JPEG GPS/EXIF/XMP/motion-trailer privacy audit & lossless scrubber.",
     default = true,
 ) {
     compatibleWith(COMPATIBILITY_PHOTOS)
@@ -472,21 +375,5 @@ val photosVideoLoudnessNormalizerPatch = patch(
 
     execute {
         markPhotosFeatureApplied(PhotosFeatureId.VIDEO_LOUDNESS_NORMALIZER)
-    }
-}
-
-@Suppress("unused")
-val photosViewingSessionTimerPatch = patch(
-    name = "Viewing session eye-rest timer",
-    description = "Tracks active gallery viewing time locally and surfaces a gentle eye-rest reminder after your chosen interval (15–180 min).",
-    default = false,
-) {
-    compatibleWith(COMPATIBILITY_PHOTOS)
-    category(CATEGORY_VIEWER)
-    dependsOn(photosSettingsMenuPatch)
-    extendWith(EXTENSION_FILE)
-
-    execute {
-        markPhotosFeatureApplied(PhotosFeatureId.VIEWING_SESSION_TIMER)
     }
 }

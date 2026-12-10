@@ -37,7 +37,7 @@ internal object CommunityEnhancementsRewriter {
     private val USERNAME_GUARD = hexToBytes("11111403081711920711131714169209170b19180b1719922d17")
     private val OVERLAY_ITEMS_GETTER =
         hexToBytes("2900002e000002360100015c7600510201003701020288947300adcc53000102005c00")
-    // Timing config inside AnimatedEmojiV2.play() in Locket 1.247.3 (toidicakhia/morphe-app-patches@34a226fd, GPL-3.0).
+    // Timing config bytecode sequence inside AnimatedEmojiV2.play() in Locket 1.247.3.
     private val EMOJI_TIMING_CONFIG =
         hexToBytes("2e090a04370c0907b894370b0c08e15b37080907b8943708080923a753080b0c08400508be62")
 
@@ -134,7 +134,7 @@ internal object CommunityEnhancementsRewriter {
     /**
      * Keeps reaction emoji rain visible when Android's system animation scale is 0 (e.g. Samsung
      * "Remove animations") by rewriting `AnimatedEmojiV2.play()`'s timing config in-place to
-     * `{ easing: Easing.quad, reduceMotion: true }` (credit: toidicakhia/morphe-app-patches, GPL-3.0).
+     * `{ easing: Easing.quad, reduceMotion: true }`.
      */
     fun applyKeepReactionAnimations(
         doc: HbcDocument,

@@ -314,7 +314,7 @@ public class LocketWave13EnginesTest {
                 LocketPatchFeature.STICKER_OVERLAY_EDITOR,
                 LocketPatchFeature.BOOMERANG_SLIDESHOW,
                 LocketPatchFeature.VIDEO_BGM_VOICE_FX,
-                LocketPatchFeature.LIVE_NOW_PLAYING_SYNC,
+                LocketPatchFeature.MUSIC_CAPTION_SPOOFER,
                 LocketPatchFeature.SCHEDULED_LOCKET_QUEUE,
                 LocketPatchFeature.MOMENT_SEARCH_VAULT,
                 LocketPatchFeature.WIDGET_PRO_ENCRYPTED_BACKUP,
@@ -324,7 +324,7 @@ public class LocketWave13EnginesTest {
                 LocketPatchFeature.OFFLINE_CAPTION_MUSIC_HISTORY,
                 LocketPatchFeature.HIGH_CONTRAST_CAMERA_HUD,
         };
-        assertEquals(131, LocketPatchFeature.values().length);
+        assertEquals(130, LocketPatchFeature.values().length);
         assertEquals(161, LocketPatchOption.values().length);
         java.util.Locale prevLocale = java.util.Locale.getDefault();
         java.util.Locale.setDefault(new java.util.Locale("vi", "VN"));
