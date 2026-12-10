@@ -25,9 +25,7 @@ object DuolingoConstants {
         apkFileType = ApkFileType.APK,
         appIconColor = 0x58CC02,
         targets = listOf(
-            AppTarget(version = "6.107.4", minSdk = 26),
-            AppTarget(version = "6.106.7", minSdk = 26),
-            AppTarget(version = "6.106.6", minSdk = 26),
+            AppTarget(version = "6.108.3", minSdk = 26),
             AppTarget(version = null, isExperimental = true),
         ),
     )

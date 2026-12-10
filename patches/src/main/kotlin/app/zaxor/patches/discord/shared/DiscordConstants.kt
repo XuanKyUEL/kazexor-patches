@@ -57,9 +57,9 @@ internal object DiscordConstants {
         signatures = setOf(DISCORD_CERT_SHA256),
         targets = listOf(
             AppTarget(
-                version = "356.11 - Stable",
+                version = "357.13 - Stable",
                 versionCodes = mapOf(
-                    SupportedAbi.ARM64_V8A to 356011,
+                    SupportedAbi.ARM64_V8A to 357013,
                 ),
                 minSdk = 26,
             ),

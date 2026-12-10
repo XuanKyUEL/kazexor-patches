@@ -26,9 +26,6 @@ object TikTokConstants {
         appIconColor = 0xFE2C55,
         targets = listOf(
             AppTarget(version = "48.2.1", minSdk = 24),
-            AppTarget(version = "48.1.3", minSdk = 24),
-            AppTarget(version = "47.9.3", minSdk = 24),
-            AppTarget(version = "47.4.3", minSdk = 24),
             AppTarget(version = null, isExperimental = true),
         ),
     )

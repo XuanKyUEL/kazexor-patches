@@ -55,11 +55,6 @@ internal object TinderConstants {
                 minSdk = 32,
             ),
             AppTarget(
-                version = "17.45.0",
-                versionCodes = mapOf(SupportedAbi.ARM64_V8A to 17450019),
-                minSdk = 32,
-            ),
-            AppTarget(
                 version = null,
                 isExperimental = true,
                 minSdk = 32,

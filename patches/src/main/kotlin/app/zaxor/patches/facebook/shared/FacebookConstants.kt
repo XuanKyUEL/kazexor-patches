@@ -107,9 +107,9 @@ internal object FacebookConstants {
         signatures = setOf(FACEBOOK_CERT_V3_SHA256, FACEBOOK_CERT_LEGACY_SHA256),
         targets = listOf(
             AppTarget(
-                version = "589.0.0.103.55",
+                version = "589.0.0.100.55",
                 versionCodes = mapOf(
-                    SupportedAbi.ARM64_V8A to 707827228,
+                    SupportedAbi.ARM64_V8A to 707826666,
                 ),
                 minSdk = 30,
             ),

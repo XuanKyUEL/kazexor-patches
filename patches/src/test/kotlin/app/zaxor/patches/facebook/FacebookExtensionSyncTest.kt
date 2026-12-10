@@ -382,15 +382,15 @@ class FacebookExtensionSyncTest {
     }
 
     @Test
-    fun `Facebook X0R exposes exactly 169 unique zero-stub patches targeting 589_0_0_103_55`() {
+    fun `Facebook X0R exposes exactly 169 unique zero-stub patches targeting 589_0_0_100_55`() {
         assertEquals(169, allPatches.size, "Expected 169 Facebook X0R patches (1 base + 168 real zero-stub features)")
         val names = allPatches.map { p ->
             assertNotNull(p.name, "Every Facebook patch must have a non-null name")
             p.name!!
         }
         assertEquals(names.size, names.toSet().size, "Duplicate Facebook patch name detected")
-        val target = FacebookConstants.COMPATIBILITY_FACEBOOK.targets.firstOrNull { it.version == "589.0.0.103.55" }
-        assertNotNull(target, "Target 589.0.0.103.55 must be registered in COMPATIBILITY_FACEBOOK")
+        val target = FacebookConstants.COMPATIBILITY_FACEBOOK.targets.firstOrNull { it.version == "589.0.0.100.55" }
+        assertNotNull(target, "Target 589.0.0.100.55 must be registered in COMPATIBILITY_FACEBOOK")
     }
 
     @Test
