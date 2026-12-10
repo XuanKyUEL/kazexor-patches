@@ -1,3 +1,9 @@
+## [1.86.0](https://github.com/k4z3x0r/kazexor-patches/compare/v1.85.2...v1.86.0) (2026-12-10)
+
+### ✨ New Features
+
+* **zalo:** add phishing link guard, chat entity extractor, image OCR, and OLED night dimmer ([083bd91](https://github.com/k4z3x0r/kazexor-patches/commit/083bd914c8c07ac853c28fd79b3543f56173d2a1))
+
 ## [1.85.2](https://github.com/k4z3x0r/kazexor-patches/compare/v1.85.1...v1.85.2) (2026-12-10)
 
 ### 🐛 Bug Fixes
