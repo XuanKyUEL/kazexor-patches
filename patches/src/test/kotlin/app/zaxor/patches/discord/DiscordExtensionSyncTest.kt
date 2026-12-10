@@ -4,39 +4,17 @@
 package app.zaxor.patches.discord
 
 import app.zaxor.patches.discord.media.discordAnimationSpeedBoostPatch
-import app.zaxor.patches.discord.media.discordAudioToVoiceMessagePatch
 import app.zaxor.patches.discord.media.discordAutoMuteVoiceJoinPatch
 import app.zaxor.patches.discord.media.discordBackgroundMediaPipPatch
 import app.zaxor.patches.discord.media.discordBluetoothA2dpClarityPatch
-import app.zaxor.patches.discord.media.discordBringBackTenorGifsPatch
-import app.zaxor.patches.discord.media.discordBrowseSaveExpressionsPatch
-import app.zaxor.patches.discord.media.discordCallHapticVibrationPatch
-import app.zaxor.patches.discord.media.discordCompressLargeUploadsPatch
-import app.zaxor.patches.discord.media.discordCopySpotifyTrackArtPatch
-import app.zaxor.patches.discord.media.discordDownloadVoiceMessagesPatch
-import app.zaxor.patches.discord.media.discordFavouriteAnyMediaPatch
-import app.zaxor.patches.discord.media.discordForceKrispFullbandPatch
 import app.zaxor.patches.discord.media.discordFullResImagesPatch
 import app.zaxor.patches.discord.media.discordHighRefreshRatePatch
 import app.zaxor.patches.discord.media.discordKeepMediaPlayingPatch
 import app.zaxor.patches.discord.media.discordKeepScreenAwakePatch
-import app.zaxor.patches.discord.media.discordLiveVoiceCallTimerPatch
 import app.zaxor.patches.discord.media.discordPauseGifPickerPatch
-import app.zaxor.patches.discord.media.discordPickerFileSizesPatch
 import app.zaxor.patches.discord.media.discordPreventAfkDisconnectPatch
-import app.zaxor.patches.discord.media.discordPreventVoiceNoteCancelPatch
-import app.zaxor.patches.discord.media.discordReanimatedSmoothEnginePatch
-import app.zaxor.patches.discord.media.discordReverseImageSearchPatch
-import app.zaxor.patches.discord.media.discordSaveMessageAttachmentsPatch
-import app.zaxor.patches.discord.media.discordSaveProfileServerMediaPatch
 import app.zaxor.patches.discord.media.discordScreenshareFgsCompatFixPatch
 import app.zaxor.patches.discord.media.discordVoiceCallTimerAlertPatch
-import app.zaxor.patches.discord.media.discordVoiceCallWellnessPatch
-import app.zaxor.patches.discord.media.discordVoiceChannelOptionsPatch
-import app.zaxor.patches.discord.media.discordVoiceChannelStatusEditorPatch
-import app.zaxor.patches.discord.media.discordVoiceJoinLeaveAlertsPatch
-import app.zaxor.patches.discord.media.discordVoiceSleepTimerPatch
-import app.zaxor.patches.discord.media.discordVoiceVolumeBoostPatch
 import app.zaxor.patches.discord.privacy.discordAnonymousFileNamesPatch
 import app.zaxor.patches.discord.privacy.discordBlockAdsAttributionPatch
 import app.zaxor.patches.discord.privacy.discordBlockAnalyticsPatch
@@ -47,181 +25,44 @@ import app.zaxor.patches.discord.privacy.discordOpenLinksExternallyPatch
 import app.zaxor.patches.discord.privacy.discordRevealMaskedLinksPatch
 import app.zaxor.patches.discord.settings.discordSettingsMenuPatch
 import app.zaxor.patches.discord.system.discordAmoledDarkThemePatch
-import app.zaxor.patches.discord.system.discordBannersInDndPatch
-import app.zaxor.patches.discord.system.discordBetterFriendListCounterPatch
-import app.zaxor.patches.discord.system.discordBetterYouBarPatch
 import app.zaxor.patches.discord.system.discordBiometricAppLockPatch
 import app.zaxor.patches.discord.system.discordChangePackageNamePatch
-import app.zaxor.patches.discord.system.discordCleanComposerButtonsPatch
 import app.zaxor.patches.discord.system.discordCleanUsernameFlairPatch
 import app.zaxor.patches.discord.system.discordCrashGuardCleanerPatch
 import app.zaxor.patches.discord.system.discordCustomBrandingPatch
-import app.zaxor.patches.discord.system.discordCustomChatWallpapersPatch
 import app.zaxor.patches.discord.system.discordCustomFontOverridePatch
-import app.zaxor.patches.discord.system.discordCustomIconPacksPatch
-import app.zaxor.patches.discord.system.discordCustomIdleTimeoutPatch
-import app.zaxor.patches.discord.system.discordCustomJsonThemesPatch
-import app.zaxor.patches.discord.system.discordCustomStatusPresetsPatch
 import app.zaxor.patches.discord.system.discordDoubleBackExitPatch
 import app.zaxor.patches.discord.system.discordFloatingSettingsPillPatch
-import app.zaxor.patches.discord.system.discordHeaderServerClockPatch
-import app.zaxor.patches.discord.system.discordLandscapeFullscreenChatPatch
-import app.zaxor.patches.discord.system.discordMaterialYouColorsPatch
 import app.zaxor.patches.discord.system.discordMessageHighlightGutterPatch
 import app.zaxor.patches.discord.system.discordOledNightDimmerPatch
 import app.zaxor.patches.discord.system.discordPasskeyResignHintPatch
-import app.zaxor.patches.discord.system.discordPerformanceSpeedBoosterPatch
 import app.zaxor.patches.discord.system.discordPinBuiltinBundlePatch
 import app.zaxor.patches.discord.system.discordPrivacyRecentsShieldPatch
-import app.zaxor.patches.discord.system.discordQuickPrivacyPanelPatch
-import app.zaxor.patches.discord.system.discordRemoveAnythingEditorPatch
-import app.zaxor.patches.discord.system.discordScheduledQuietHoursPatch
-import app.zaxor.patches.discord.system.discordShowMeYourNamePatch
-import app.zaxor.patches.discord.system.discordStartupMemoryUploadProfilerPatch
 import app.zaxor.patches.discord.system.discordSystemEmojiOverridePatch
-import app.zaxor.patches.discord.ui.discordAccordionServerFoldersPatch
 import app.zaxor.patches.discord.ui.discordAlwaysExpandBiosPatch
-import app.zaxor.patches.discord.ui.discordAlwaysTrustLinksFilesPatch
 import app.zaxor.patches.discord.ui.discordAutoMuteNewServersPatch
-import app.zaxor.patches.discord.ui.discordAutoSpoilerUploadsPatch
-import app.zaxor.patches.discord.ui.discordCapitalizeFirstLetterPatch
-import app.zaxor.patches.discord.ui.discordCapsLockGuardPatch
-import app.zaxor.patches.discord.ui.discordChannelMuteTimerPresetsPatch
-import app.zaxor.patches.discord.ui.discordClampRepeatedCharsPatch
-import app.zaxor.patches.discord.ui.discordCleanChannelNamesPatch
 import app.zaxor.patches.discord.ui.discordCleanCopiedLinksPatch
-import app.zaxor.patches.discord.ui.discordClickableComposerMentionsPatch
-import app.zaxor.patches.discord.ui.discordClipboardSmartPastePatch
-import app.zaxor.patches.discord.ui.discordClipboardTokenLeakShieldPatch
 import app.zaxor.patches.discord.ui.discordCollapseFoldersOnLaunchPatch
-import app.zaxor.patches.discord.ui.discordComposerMarkdownPreviewPatch
-import app.zaxor.patches.discord.ui.discordConfirmCallsReactionsPatch
-import app.zaxor.patches.discord.ui.discordConfirmLeaveGroupDmPatch
-import app.zaxor.patches.discord.ui.discordCopyCodeBlocksPatch
-import app.zaxor.patches.discord.ui.discordCopyMessageEmbedsPatch
-import app.zaxor.patches.discord.ui.discordCopyProfileBiosPatch
-import app.zaxor.patches.discord.ui.discordCopyProfileDetailsPatch
-import app.zaxor.patches.discord.ui.discordCopyWithMetadataPatch
-import app.zaxor.patches.discord.ui.discordCustomTextMacrosPatch
-import app.zaxor.patches.discord.ui.discordCustomWaveMessagePatch
-import app.zaxor.patches.discord.ui.discordDiceAndCoinShortcutsPatch
-import app.zaxor.patches.discord.ui.discordDirectFriendInvitesPatch
-import app.zaxor.patches.discord.ui.discordDoubleTapGesturesPatch
-import app.zaxor.patches.discord.ui.discordDuplicateSendGuardPatch
-import app.zaxor.patches.discord.ui.discordDyslexiaReadingModePatch
-import app.zaxor.patches.discord.ui.discordEditMessageLocalPatch
-import app.zaxor.patches.discord.ui.discordEditServersLocallyPatch
-import app.zaxor.patches.discord.ui.discordEmoticonsToEmojiPatch
-import app.zaxor.patches.discord.ui.discordEnhancedDevModePatch
-import app.zaxor.patches.discord.ui.discordExactMessageTimestampsPatch
-import app.zaxor.patches.discord.ui.discordExpandMessageBarPatch
 import app.zaxor.patches.discord.ui.discordFixSocialEmbedsPatch
-import app.zaxor.patches.discord.ui.discordFixUnknownMentionsPatch
-import app.zaxor.patches.discord.ui.discordFocusWorkspaceModePatch
-import app.zaxor.patches.discord.ui.discordFreezeAnimatedStickersPatch
-import app.zaxor.patches.discord.ui.discordFullTypingUsernamesPatch
 import app.zaxor.patches.discord.ui.discordHardwareKeyVoiceMutePatch
 import app.zaxor.patches.discord.ui.discordHideBlockedMessagesPatch
 import app.zaxor.patches.discord.ui.discordHideCosmeticsFlairPatch
-import app.zaxor.patches.discord.ui.discordHideGiftButtonPatch
 import app.zaxor.patches.discord.ui.discordHideNitroUpsellsPatch
 import app.zaxor.patches.discord.ui.discordHideQuestBannerPatch
-import app.zaxor.patches.discord.ui.discordHideServerOnboardingPatch
-import app.zaxor.patches.discord.ui.discordHideSingleMessageLocalPatch
 import app.zaxor.patches.discord.ui.discordHideSystemMessagesPatch
-import app.zaxor.patches.discord.ui.discordHideTypingClutterPatch
 import app.zaxor.patches.discord.ui.discordInviteGuardPatch
-import app.zaxor.patches.discord.ui.discordInviteLinkInspectorPatch
-import app.zaxor.patches.discord.ui.discordJumpToFirstMessagePatch
-import app.zaxor.patches.discord.ui.discordKeywordHighlightAlertsPatch
 import app.zaxor.patches.discord.ui.discordLeaveEmptyVoicePatch
 import app.zaxor.patches.discord.ui.discordLeaveWhenDeafenedPatch
-import app.zaxor.patches.discord.ui.discordLiveCharCounterPatch
-import app.zaxor.patches.discord.ui.discordLocalActivityTrackersPatch
 import app.zaxor.patches.discord.ui.discordLocalBookmarksFilterPatch
-import app.zaxor.patches.discord.ui.discordLocalChannelDigestPatch
-import app.zaxor.patches.discord.ui.discordLocalEncryptedVaultPatch
-import app.zaxor.patches.discord.ui.discordLocalMilestonesSocialPatch
-import app.zaxor.patches.discord.ui.discordLocalUserNicknamesPatch
-import app.zaxor.patches.discord.ui.discordLongMessageGuardPatch
-import app.zaxor.patches.discord.ui.discordMarkdownTableCopyExportPatch
 import app.zaxor.patches.discord.ui.discordMentionGuardPatch
-import app.zaxor.patches.discord.ui.discordMessageLinksListPatch
-import app.zaxor.patches.discord.ui.discordMessageRemindersPatch
-import app.zaxor.patches.discord.ui.discordMeteredDataSaverPatch
-import app.zaxor.patches.discord.ui.discordMobileQuickSwitcherPatch
-import app.zaxor.patches.discord.ui.discordModPauseInvitesPatch
-import app.zaxor.patches.discord.ui.discordMuteKeywordsLongMessagesPatch
-import app.zaxor.patches.discord.ui.discordMutualGroupDmsPatch
-import app.zaxor.patches.discord.ui.discordOfflineChatExporterPatch
 import app.zaxor.patches.discord.ui.discordOledBurnInGuardPatch
-import app.zaxor.patches.discord.ui.discordOneHandedErgonomicsPatch
-import app.zaxor.patches.discord.ui.discordOpenSpotifyInAppPatch
-import app.zaxor.patches.discord.ui.discordPastelRoleColorsPatch
-import app.zaxor.patches.discord.ui.discordPerChannelDensityPatch
-import app.zaxor.patches.discord.ui.discordPermissionsViewerPatch
 import app.zaxor.patches.discord.ui.discordPersistentDraftsPatch
-import app.zaxor.patches.discord.ui.discordPersistentDraftsSafeIoPatch
-import app.zaxor.patches.discord.ui.discordPersonalNoteBadgesPatch
-import app.zaxor.patches.discord.ui.discordPiiSendGuardRailPatch
-import app.zaxor.patches.discord.ui.discordPinDmsToTopPatch
-import app.zaxor.patches.discord.ui.discordPinnedFavoriteChannelsPatch
-import app.zaxor.patches.discord.ui.discordPreviewMessageLinksPatch
 import app.zaxor.patches.discord.ui.discordQuickDeleteMessagesPatch
-import app.zaxor.patches.discord.ui.discordQuickReplySnippetsPatch
-import app.zaxor.patches.discord.ui.discordQuickTextTransformsPatch
 import app.zaxor.patches.discord.ui.discordQuietCallNotificationsPatch
 import app.zaxor.patches.discord.ui.discordQuietRepliesDefaultPatch
-import app.zaxor.patches.discord.ui.discordReadAllButtonPatch
-import app.zaxor.patches.discord.ui.discordRecentChannelsSwitcherPatch
-import app.zaxor.patches.discord.ui.discordReduceChatAnimationsPatch
-import app.zaxor.patches.discord.ui.discordRemovedConnectionAlertsPatch
-import app.zaxor.patches.discord.ui.discordRoleInfoMembersPatch
-import app.zaxor.patches.discord.ui.discordSafeScreenshotsRedactorPatch
-import app.zaxor.patches.discord.ui.discordScrollableExpandedBarPatch
-import app.zaxor.patches.discord.ui.discordSearchMessageWebPatch
-import app.zaxor.patches.discord.ui.discordSelectiveCopyQuotePatch
 import app.zaxor.patches.discord.ui.discordSendSafetyGuardPatch
-import app.zaxor.patches.discord.ui.discordServerInfoMemberCountPatch
-import app.zaxor.patches.discord.ui.discordShareMessageQuotePatch
-import app.zaxor.patches.discord.ui.discordShowDeviceIndicatorsPatch
-import app.zaxor.patches.discord.ui.discordShowStaffTagsPatch
-import app.zaxor.patches.discord.ui.discordShowTimeoutDurationPatch
-import app.zaxor.patches.discord.ui.discordShowUserPronounsPatch
-import app.zaxor.patches.discord.ui.discordSilentMessagesDefaultPatch
-import app.zaxor.patches.discord.ui.discordSkipBlockIgnoreConfirmPatch
-import app.zaxor.patches.discord.ui.discordSkipPinConfirmationPatch
 import app.zaxor.patches.discord.ui.discordSnowflakeCreationDatesPatch
 import app.zaxor.patches.discord.ui.discordSplitLongMessagesPatch
-import app.zaxor.patches.discord.ui.discordSpoilerWrapShortcutPatch
-import app.zaxor.patches.discord.ui.discordSuppressLinkEmbedsPatch
-import app.zaxor.patches.discord.ui.discordThermalBatteryGovernorPatch
-import app.zaxor.patches.discord.ui.discordTidyOutgoingTextPatch
-import app.zaxor.patches.discord.ui.discordTimestampBuilderSheetPatch
-import app.zaxor.patches.discord.ui.discordTimestampShortcutsPatch
-import app.zaxor.patches.discord.ui.discordTranslateIncomingMessagesPatch
-import app.zaxor.patches.discord.ui.discordTranslateOutgoingMessagesPatch
-import app.zaxor.patches.discord.ui.discordTypingAvatarsCldrCapPatch
-import app.zaxor.patches.discord.ui.discordTypingBarAvatarsPatch
-import app.zaxor.patches.discord.ui.discordUnfriendRequestGuardPatch
-import app.zaxor.patches.discord.ui.discordUnreadMentionsInboxPatch
-import app.zaxor.patches.discord.ui.discordUserActivityNotifsPatch
-import app.zaxor.patches.discord.ui.discordUserLocalTimezonesPatch
-import app.zaxor.patches.discord.ui.discordViewRawJsonDataPatch
-import app.zaxor.patches.discord.ui.discordVoiceAccessibilityAudioPatch
-import app.zaxor.patches.discord.ui.discordVoiceBitrateHealthHudPatch
-import app.zaxor.patches.discord.ui.discordCompactMemberSidebarPatch
-import app.zaxor.patches.discord.ui.discordCompactThreadForumCardsPatch
-import app.zaxor.patches.discord.ui.discordCumulativeVoiceTimeLedgerPatch
-import app.zaxor.patches.discord.ui.discordDetailedMessageReactorsPatch
-import app.zaxor.patches.discord.ui.discordMutedVoiceJoinReminderPatch
-import app.zaxor.patches.discord.ui.discordOfflineChannelNotesPatch
-import app.zaxor.patches.discord.ui.discordPerChannelQuietFilterPatch
-import app.zaxor.patches.discord.ui.discordPostCallVoiceSummaryPatch
-import app.zaxor.patches.discord.ui.discordQuickPinThreadJumpBarPatch
-import app.zaxor.patches.discord.ui.discordRoleOptionsQuickCopyPatch
-import app.zaxor.patches.discord.ui.discordVoiceAudioClippingGuardPatch
-import app.zaxor.patches.discord.ui.discordVoiceParticipantCountBadgePatch
 import app.zaxor.patches.discord.shared.DiscordConstants
 import app.zaxor.patches.discord.shared.DiscordFeatureId
 import java.io.File
@@ -237,156 +78,42 @@ class DiscordExtensionSyncTest {
         // Settings (1)
         discordSettingsMenuPatch,
         // Privacy & Telemetry (24)
-        discordAlwaysTrustLinksFilesPatch,
         discordAnonymousFileNamesPatch,
-        discordAutoSpoilerUploadsPatch,
         discordBlockAdsAttributionPatch,
         discordBlockAnalyticsPatch,
         discordBlockCrashReportingPatch,
         discordBlockJankTtiPatch,
-        discordCapsLockGuardPatch,
         discordCleanCopiedLinksPatch,
         discordCleanTrackingLinksPatch,
-        discordClipboardSmartPastePatch,
-        discordConfirmLeaveGroupDmPatch,
-        discordDuplicateSendGuardPatch,
         discordInviteGuardPatch,
-        discordInviteLinkInspectorPatch,
-        discordLongMessageGuardPatch,
         discordMentionGuardPatch,
         discordOpenLinksExternallyPatch,
-        discordPiiSendGuardRailPatch,
-        discordQuickPrivacyPanelPatch,
-        discordRemovedConnectionAlertsPatch,
         discordRevealMaskedLinksPatch,
-        discordSafeScreenshotsRedactorPatch,
-        discordUnfriendRequestGuardPatch,
         // Clean UI & Anti-Upsell (35)
-        discordAccordionServerFoldersPatch,
         discordAlwaysExpandBiosPatch,
-        discordBannersInDndPatch,
-        discordBetterFriendListCounterPatch,
-        discordBetterYouBarPatch,
-        discordCleanChannelNamesPatch,
-        discordCleanComposerButtonsPatch,
         discordCleanUsernameFlairPatch,
         discordCollapseFoldersOnLaunchPatch,
-        discordCustomChatWallpapersPatch,
-        discordCustomIconPacksPatch,
-        discordDyslexiaReadingModePatch,
-        discordEditServersLocallyPatch,
-        discordFocusWorkspaceModePatch,
-        discordFreezeAnimatedStickersPatch,
-        discordHeaderServerClockPatch,
         discordHideBlockedMessagesPatch,
         discordHideCosmeticsFlairPatch,
-        discordHideGiftButtonPatch,
         discordHideNitroUpsellsPatch,
         discordHideQuestBannerPatch,
-        discordHideServerOnboardingPatch,
-        discordHideSingleMessageLocalPatch,
         discordHideSystemMessagesPatch,
-        discordHideTypingClutterPatch,
-        discordLandscapeFullscreenChatPatch,
         discordMessageHighlightGutterPatch,
-        discordMuteKeywordsLongMessagesPatch,
-        discordPerChannelDensityPatch,
-        discordReduceChatAnimationsPatch,
-        discordRemoveAnythingEditorPatch,
-        discordShowMeYourNamePatch,
-        discordSkipBlockIgnoreConfirmPatch,
-        discordSkipPinConfirmationPatch,
-        discordSuppressLinkEmbedsPatch,
         // Chat & Productivity (74)
-        discordCapitalizeFirstLetterPatch,
-        discordClampRepeatedCharsPatch,
-        discordClickableComposerMentionsPatch,
-        discordComposerMarkdownPreviewPatch,
-        discordConfirmCallsReactionsPatch,
-        discordCopyCodeBlocksPatch,
-        discordCopyMessageEmbedsPatch,
-        discordCopyProfileBiosPatch,
-        discordCopyProfileDetailsPatch,
-        discordCopyWithMetadataPatch,
-        discordCustomStatusPresetsPatch,
-        discordCustomTextMacrosPatch,
-        discordCustomWaveMessagePatch,
-        discordDiceAndCoinShortcutsPatch,
-        discordDirectFriendInvitesPatch,
-        discordDoubleTapGesturesPatch,
-        discordEditMessageLocalPatch,
-        discordEmoticonsToEmojiPatch,
-        discordExactMessageTimestampsPatch,
-        discordExpandMessageBarPatch,
         discordFixSocialEmbedsPatch,
-        discordFixUnknownMentionsPatch,
-        discordFullTypingUsernamesPatch,
-        discordJumpToFirstMessagePatch,
-        discordKeywordHighlightAlertsPatch,
-        discordLiveCharCounterPatch,
-        discordLocalActivityTrackersPatch,
         discordLocalBookmarksFilterPatch,
-        discordLocalChannelDigestPatch,
-        discordLocalMilestonesSocialPatch,
-        discordLocalUserNicknamesPatch,
-        discordMessageLinksListPatch,
-        discordMessageRemindersPatch,
-        discordMobileQuickSwitcherPatch,
-        discordModPauseInvitesPatch,
-        discordMutualGroupDmsPatch,
-        discordOfflineChatExporterPatch,
-        discordOneHandedErgonomicsPatch,
-        discordPermissionsViewerPatch,
         discordPersistentDraftsPatch,
-        discordPersonalNoteBadgesPatch,
-        discordPinDmsToTopPatch,
-        discordPinnedFavoriteChannelsPatch,
-        discordPreviewMessageLinksPatch,
         discordQuickDeleteMessagesPatch,
-        discordQuickReplySnippetsPatch,
-        discordQuickTextTransformsPatch,
         discordQuietRepliesDefaultPatch,
-        discordReadAllButtonPatch,
-        discordRecentChannelsSwitcherPatch,
-        discordRoleInfoMembersPatch,
-        discordSearchMessageWebPatch,
-        discordSelectiveCopyQuotePatch,
         discordSendSafetyGuardPatch,
-        discordServerInfoMemberCountPatch,
-        discordShareMessageQuotePatch,
-        discordShowDeviceIndicatorsPatch,
-        discordShowStaffTagsPatch,
-        discordShowTimeoutDurationPatch,
-        discordShowUserPronounsPatch,
-        discordSilentMessagesDefaultPatch,
         discordSnowflakeCreationDatesPatch,
         discordSplitLongMessagesPatch,
-        discordSpoilerWrapShortcutPatch,
-        discordTidyOutgoingTextPatch,
-        discordTimestampBuilderSheetPatch,
-        discordTimestampShortcutsPatch,
-        discordTranslateIncomingMessagesPatch,
-        discordTranslateOutgoingMessagesPatch,
-        discordTypingBarAvatarsPatch,
-        discordUnreadMentionsInboxPatch,
-        discordUserActivityNotifsPatch,
-        discordUserLocalTimezonesPatch,
-        discordViewRawJsonDataPatch,
         // Voice, Media & Performance (45)
         discordAnimationSpeedBoostPatch,
-        discordAudioToVoiceMessagePatch,
         discordAutoMuteNewServersPatch,
         discordAutoMuteVoiceJoinPatch,
         discordBackgroundMediaPipPatch,
         discordBluetoothA2dpClarityPatch,
-        discordBringBackTenorGifsPatch,
-        discordBrowseSaveExpressionsPatch,
-        discordCallHapticVibrationPatch,
-        discordCompressLargeUploadsPatch,
-        discordCopySpotifyTrackArtPatch,
-        discordDownloadVoiceMessagesPatch,
-        discordFavouriteAnyMediaPatch,
-        discordForceKrispFullbandPatch,
         discordFullResImagesPatch,
         discordHardwareKeyVoiceMutePatch,
         discordHighRefreshRatePatch,
@@ -394,30 +121,11 @@ class DiscordExtensionSyncTest {
         discordKeepScreenAwakePatch,
         discordLeaveEmptyVoicePatch,
         discordLeaveWhenDeafenedPatch,
-        discordLiveVoiceCallTimerPatch,
-        discordMeteredDataSaverPatch,
-        discordOpenSpotifyInAppPatch,
-        discordPastelRoleColorsPatch,
         discordPauseGifPickerPatch,
-        discordPerformanceSpeedBoosterPatch,
-        discordPickerFileSizesPatch,
         discordPreventAfkDisconnectPatch,
-        discordPreventVoiceNoteCancelPatch,
         discordQuietCallNotificationsPatch,
-        discordReanimatedSmoothEnginePatch,
-        discordReverseImageSearchPatch,
-        discordSaveMessageAttachmentsPatch,
-        discordSaveProfileServerMediaPatch,
         discordScreenshareFgsCompatFixPatch,
-        discordThermalBatteryGovernorPatch,
-        discordVoiceAccessibilityAudioPatch,
         discordVoiceCallTimerAlertPatch,
-        discordVoiceCallWellnessPatch,
-        discordVoiceChannelOptionsPatch,
-        discordVoiceChannelStatusEditorPatch,
-        discordVoiceJoinLeaveAlertsPatch,
-        discordVoiceSleepTimerPatch,
-        discordVoiceVolumeBoostPatch,
         // Display, Security & System (21)
         discordAmoledDarkThemePatch,
         discordBiometricAppLockPatch,
@@ -425,151 +133,44 @@ class DiscordExtensionSyncTest {
         discordCrashGuardCleanerPatch,
         discordCustomBrandingPatch,
         discordCustomFontOverridePatch,
-        discordCustomIdleTimeoutPatch,
-        discordCustomJsonThemesPatch,
         discordDoubleBackExitPatch,
-        discordEnhancedDevModePatch,
         discordFloatingSettingsPillPatch,
-        discordLocalEncryptedVaultPatch,
-        discordMaterialYouColorsPatch,
         discordOledBurnInGuardPatch,
         discordOledNightDimmerPatch,
         discordPasskeyResignHintPatch,
         discordPinBuiltinBundlePatch,
         discordPrivacyRecentsShieldPatch,
-        discordScheduledQuietHoursPatch,
-        discordStartupMemoryUploadProfilerPatch,
         discordSystemEmojiOverridePatch,
         // Wave P Fresh fifix 0.1.17 Upstream Sync & Innovations (7)
-        discordScrollableExpandedBarPatch,
-        discordTypingAvatarsCldrCapPatch,
-        discordPersistentDraftsSafeIoPatch,
-        discordChannelMuteTimerPresetsPatch,
-        discordVoiceBitrateHealthHudPatch,
-        discordMarkdownTableCopyExportPatch,
-        discordClipboardTokenLeakShieldPatch,
         // Wave V Bettercord/Fifix/JaPatch Parity & Original Innovations (12)
-        discordDetailedMessageReactorsPatch,
-        discordMutedVoiceJoinReminderPatch,
-        discordVoiceParticipantCountBadgePatch,
-        discordCumulativeVoiceTimeLedgerPatch,
-        discordPostCallVoiceSummaryPatch,
-        discordRoleOptionsQuickCopyPatch,
-        discordPerChannelQuietFilterPatch,
-        discordCompactThreadForumCardsPatch,
-        discordQuickPinThreadJumpBarPatch,
-        discordVoiceAudioClippingGuardPatch,
-        discordOfflineChannelNotesPatch,
-        discordCompactMemberSidebarPatch,
     )
 
     private val optInPatches = setOf(
-        discordAccordionServerFoldersPatch,
-        discordAlwaysTrustLinksFilesPatch,
         discordAnimationSpeedBoostPatch,
         discordAnonymousFileNamesPatch,
-        discordAudioToVoiceMessagePatch,
         discordAutoMuteNewServersPatch,
         discordAutoMuteVoiceJoinPatch,
-        discordAutoSpoilerUploadsPatch,
-        discordBannersInDndPatch,
-        discordBetterYouBarPatch,
         discordBiometricAppLockPatch,
-        discordBringBackTenorGifsPatch,
-        discordCallHapticVibrationPatch,
-        discordCapitalizeFirstLetterPatch,
-        discordCapsLockGuardPatch,
         discordChangePackageNamePatch,
-        discordClampRepeatedCharsPatch,
-        discordCleanChannelNamesPatch,
         discordCleanUsernameFlairPatch,
         discordCollapseFoldersOnLaunchPatch,
-        discordCopyWithMetadataPatch,
         discordCustomBrandingPatch,
-        discordCustomChatWallpapersPatch,
         discordCustomFontOverridePatch,
-        discordCustomIconPacksPatch,
-        discordCustomIdleTimeoutPatch,
-        discordCustomJsonThemesPatch,
-        discordCustomStatusPresetsPatch,
-        discordCustomTextMacrosPatch,
-        discordCustomWaveMessagePatch,
-        discordDirectFriendInvitesPatch,
-        discordDoubleTapGesturesPatch,
-        discordDyslexiaReadingModePatch,
-        discordEditMessageLocalPatch,
-        discordEditServersLocallyPatch,
-        discordEmoticonsToEmojiPatch,
-        discordEnhancedDevModePatch,
-        discordExactMessageTimestampsPatch,
         discordFixSocialEmbedsPatch,
-        discordFocusWorkspaceModePatch,
-        discordForceKrispFullbandPatch,
-        discordFreezeAnimatedStickersPatch,
         discordHardwareKeyVoiceMutePatch,
-        discordHeaderServerClockPatch,
         discordHideCosmeticsFlairPatch,
-        discordHideSingleMessageLocalPatch,
         discordHideSystemMessagesPatch,
-        discordHideTypingClutterPatch,
         discordLeaveEmptyVoicePatch,
         discordLeaveWhenDeafenedPatch,
-        discordLocalActivityTrackersPatch,
-        discordLocalEncryptedVaultPatch,
-        discordLocalMilestonesSocialPatch,
-        discordLocalUserNicknamesPatch,
-        discordLongMessageGuardPatch,
-        discordMaterialYouColorsPatch,
         discordMessageHighlightGutterPatch,
-        discordModPauseInvitesPatch,
-        discordMuteKeywordsLongMessagesPatch,
         discordOledBurnInGuardPatch,
-        discordOneHandedErgonomicsPatch,
         discordOpenLinksExternallyPatch,
-        discordPastelRoleColorsPatch,
-        discordPerChannelDensityPatch,
         discordPreventAfkDisconnectPatch,
         discordPrivacyRecentsShieldPatch,
         discordQuickDeleteMessagesPatch,
-        discordQuickPrivacyPanelPatch,
-        discordQuickReplySnippetsPatch,
-        discordQuickTextTransformsPatch,
         discordQuietCallNotificationsPatch,
-        discordReanimatedSmoothEnginePatch,
-        discordReduceChatAnimationsPatch,
-        discordRemoveAnythingEditorPatch,
-        discordRemovedConnectionAlertsPatch,
-        discordReverseImageSearchPatch,
-        discordSafeScreenshotsRedactorPatch,
-        discordScheduledQuietHoursPatch,
-        discordSearchMessageWebPatch,
-        discordShowDeviceIndicatorsPatch,
-        discordShowMeYourNamePatch,
-        discordSilentMessagesDefaultPatch,
-        discordSkipBlockIgnoreConfirmPatch,
-        discordSkipPinConfirmationPatch,
-        discordSuppressLinkEmbedsPatch,
         discordSystemEmojiOverridePatch,
-        discordTranslateIncomingMessagesPatch,
-        discordTranslateOutgoingMessagesPatch,
-        discordTypingBarAvatarsPatch,
-        discordUserActivityNotifsPatch,
-        discordUserLocalTimezonesPatch,
-        discordViewRawJsonDataPatch,
-        discordVoiceAccessibilityAudioPatch,
-        discordVoiceCallWellnessPatch,
-        discordVoiceChannelOptionsPatch,
-        discordVoiceChannelStatusEditorPatch,
-        discordVoiceJoinLeaveAlertsPatch,
-        discordVoiceSleepTimerPatch,
-        discordTypingAvatarsCldrCapPatch,
-        discordChannelMuteTimerPresetsPatch,
-        discordVoiceBitrateHealthHudPatch,
         // Wave V opt-in patches (4)
-        discordPerChannelQuietFilterPatch,
-        discordCompactThreadForumCardsPatch,
-        discordVoiceAudioClippingGuardPatch,
-        discordCompactMemberSidebarPatch,
     )
 
     private fun locateRepoRoot(): File? {
@@ -593,8 +194,8 @@ class DiscordExtensionSyncTest {
             DiscordConstants.CATEGORY_VOICE_MEDIA,
             DiscordConstants.CATEGORY_SYSTEM,
         )
-        assertEquals(219, allPatches.size, "Expected 219 Discord patches (1 base + 218 features).")
-        assertEquals(219, allPatches.mapNotNull { it.name }.toSet().size, "All Discord patch names must be unique.")
+        assertEquals(60, allPatches.size, "Expected 60 verified Discord patches (1 base + 59 features).")
+        assertEquals(60, allPatches.mapNotNull { it.name }.toSet().size, "All Discord patch names must be unique.")
 
         for (patch in allPatches) {
             assertFalse(patch.name.isNullOrBlank(), "Patch name must not be blank.")
@@ -859,7 +460,7 @@ class DiscordExtensionSyncTest {
             .joinToString("\n") { it.readText() }
         val markRegex = Regex("""markDiscordFeatureApplied\(DiscordFeatureId\.([A-Z0-9_]+)""")
         val markedConsts = markRegex.findAll(combinedKotlin).map { it.groupValues[1] }.toSet()
-        assertEquals(218, markedConsts.size, "All 218 feature patches must call markDiscordFeatureApplied(...).")
+        assertEquals(59, markedConsts.size, "All 59 verified Discord feature patches must call markDiscordFeatureApplied(...).")
 
         // Anti-fake-switch CI gate: every non-build-time Discord feature key MUST be wired in bootstrap.js or runtime Java.
         val bootstrapSrc = File(repoRoot, "patches/src/main/resources/zaxor/discord/bootstrap.js").readText(Charsets.UTF_8)

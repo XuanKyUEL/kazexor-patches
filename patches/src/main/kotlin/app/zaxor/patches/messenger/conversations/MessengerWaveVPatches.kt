@@ -315,39 +315,7 @@ val meteredMediaPreloadGuardPatch = bytecodePatch(
 
 // ── 5. Compact Quoted Reply Previews ────────────────────────────────────────
 
-@Suppress("unused")
-val compactReplyQuotePreviewPatch = bytecodePatch(
-    name = "Compact quoted reply previews",
-    description = "Clamps oversized quoted-reply snippet previews cleanly to 2 lines with ellipsis so more conversation stays visible on screen (instantly reversible). [Toggle in Settings: Live]",
-    default = false,
-) {
-    compatibleWith(COMPATIBILITY_MESSENGER)
-    category(CATEGORY_CONVERSATIONS)
-    dependsOn(messengerSettingsMenuPatch)
-    extendWith(EXTENSION_FILE)
-
-    execute {
-        markMessengerFeatureApplied(MessengerFeatureId.COMPACT_REPLY_QUOTE_PREVIEW)
-    }
-}
-
 // ── 6. High-Contrast Chat Timestamps ────────────────────────────────────────
-
-@Suppress("unused")
-val highContrastChatTimestampsPatch = bytecodePatch(
-    name = "High-contrast chat timestamps",
-    description = "Boosts chat timestamp and date divider legibility to WCAG AA contrast in both AMOLED dark and light themes (instantly reversible). [Toggle in Settings: Live]",
-    default = false,
-) {
-    compatibleWith(COMPATIBILITY_MESSENGER)
-    category(CATEGORY_APPEARANCE)
-    dependsOn(messengerSettingsMenuPatch)
-    extendWith(EXTENSION_FILE)
-
-    execute {
-        markMessengerFeatureApplied(MessengerFeatureId.HIGH_CONTRAST_CHAT_TIMESTAMPS)
-    }
-}
 
 // ── 7. Double-Back Exit Guard ───────────────────────────────────────────────
 

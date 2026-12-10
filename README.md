@@ -9,7 +9,7 @@
     <img src="https://img.shields.io/github/v/release/k4z3x0r/kazexor-patches?style=for-the-badge&logo=github&color=6366F1&label=Release" alt="Latest Release">
   </a>
   <a href="https://github.com/k4z3x0r/kazexor-patches/actions/workflows/ci.yml">
-    <img src="https://img.shields.io/github/actions/workflow/status/k4z3x0r/kazexor-patches/ci.yml?branch=main&style=for-the-badge&logo=githubactions&label=CI%20%E2%80%A2%209%20Gates" alt="CI Status">
+    <img src="https://img.shields.io/github/actions/workflow/status/k4z3x0r/kazexor-patches/ci.yml?branch=main&style=for-the-badge&logo=githubactions&label=CI%20%E2%80%A2%2014%20Gates" alt="CI Status">
   </a>
   <a href="LICENSE">
     <img src="https://img.shields.io/github/license/k4z3x0r/kazexor-patches?style=for-the-badge&color=10B981&label=License" alt="GPL-3.0 License">
@@ -18,14 +18,14 @@
     <img src="https://img.shields.io/badge/Apps-49%20(%2052%20Packages%20)-06B6D4?style=for-the-badge&logo=android" alt="49 Apps">
   </a>
   <a href="PATCHES.md">
-    <img src="https://img.shields.io/badge/Patches-2%2C099%20Unique-8B5CF6?style=for-the-badge" alt="2,099 Unique Patches">
+    <img src="https://img.shields.io/badge/Patches-1%2C936%20Unique-8B5CF6?style=for-the-badge" alt="1,936 Unique Patches">
   </a>
 </p>
 
 <p>
   <img src="https://img.shields.io/badge/Production-100%25%20Non--Root-10B981?style=flat-square" alt="100% Non-Root">
   <img src="https://img.shields.io/badge/UI-Aurora%20X0R%20v4.0%20Adaptive-6366F1?style=flat-square" alt="Aurora X0R v4.0">
-  <img src="https://img.shields.io/badge/Localization-214%20Languages%20(%2B10%20Variants)%20%E2%80%A2%2012%20RTL-06B6D4?style=flat-square" alt="214 Distinct Languages">
+  <img src="https://img.shields.io/badge/Localization-222%20Languages%20(%2B26%20Variants)%20%E2%80%A2%2017%20RTL-06B6D4?style=flat-square" alt="222 Distinct Languages">
   <img src="https://img.shields.io/badge/Android-API%2026%2B%20(7%E2%80%9318)-3B82F6?style=flat-square" alt="Android API 26+">
   <img src="https://img.shields.io/badge/Provenance-SLSA%20Attested-0F172A?style=flat-square&logo=github" alt="Attested Build Provenance">
 </p>
@@ -64,11 +64,11 @@
 
 | Pillar | Live Verified Specification |
 | :--- | :--- |
-| **Portfolio Scale** | **49 Android Apps** (`52` package channels) &middot; **2,099 unique non-root patches** (**2,167** catalog entries) |
+| **Portfolio Scale** | **49 Android Apps** (`52` package channels) &middot; **1,936 unique non-root patches** (**2,004** catalog entries) |
 | **Adaptive UI Engine** | **Aurora X0R v4.0** across all 49 apps &middot; `0.25×` AGSL GPU shader &middot; **14 Themes** &middot; **WCAG 2.2 AA** &middot; `AuroraPerformanceGovernor` &middot; `X0R1` CRC32 share codes |
-| **Global Localization** | **214 Genuinely Distinct Languages** (+ **10 regional/script variants** = **224 locales**) including **12 full RTL locales** (`ar`, `ar-EG`, `bal`, `ckb`, `dv`, `fa`, `he`, `ps`, `sd`, `ug`, `ur`, `yi`) &middot; **43,904** validated strings &middot; Pinned 1-tap `Tiếng Việt`/`English` &middot; Offline ranked search |
+| **Global Localization** | **222 Genuinely Distinct Languages** (+ **26 regional/script variants** = **248 locales**) including **17 full RTL locales** &middot; **50,592** validated strings (`248 × 204`) &middot; Pinned 1-tap `Tiếng Việt`/`English` &middot; Offline ranked search |
 | **Privacy & Diagnostics** | Zero telemetry &middot; In-app **Smart Support Center** &middot; Linear $O(N)$ **`AuroraRedactor`** PII scrubber &middot; TXT/JSON/ZIP exports &middot; Safe Recovery |
-| **Verification & Trust** | **9 automated CI gates** &middot; `AnimalSniffer` API 26 (`0` violations) &middot; D8 `RETURN_VOID` safety &middot; Dual-device ART (`0` `VerifyError`) &middot; **GitHub Build Attestation** |
+| **Verification & Trust** | **Parallel automated CI gates** (static, compatibility, localization, security & performance) &middot; `AnimalSniffer` API 26 (`0` violations) &middot; D8 `RETURN_VOID` safety &middot; Dual-device ART (`0` `VerifyError`) &middot; **GitHub Build Attestation** |
 
 > [!IMPORTANT]
 > **100% Non-Root & Policy-Compliant by Design:** Every stable patch runs natively on ordinary non-root Android devices (`su = NO_SU`, zero Magisk/KernelSU/LSPosed/Xposed). KazeXor strictly preserves paid subscriptions, Widevine DRM, Play Billing, Play Integrity, licensed watermarks, View-Once privacy boundaries, and Chess.com live-match fair play.
@@ -112,7 +112,7 @@ gh attestation verify patches-<version>.mpp --repo k4z3x0r/kazexor-patches
 <summary><strong>Click to expand / collapse the live 52-package index (auto-synced from <code>patches-list.json</code> on every release)</strong></summary>
 
 <!-- PATCHES_START -->
-> **[v1.85.0](https://github.com/k4z3x0r/kazexor-patches/releases/tag/v1.85.0)**&nbsp;&nbsp;&middot;&nbsp;&nbsp;`main`&nbsp;&nbsp;&middot;&nbsp;&nbsp;**2167 patches** across **52 apps**&nbsp;&nbsp;&middot;&nbsp;&nbsp;[Full details](PATCHES.md)
+> **[v1.85.0](https://github.com/k4z3x0r/kazexor-patches/releases/tag/v1.85.0)**&nbsp;&nbsp;&middot;&nbsp;&nbsp;`main`&nbsp;&nbsp;&middot;&nbsp;&nbsp;**2004 patches** across **52 apps**&nbsp;&nbsp;&middot;&nbsp;&nbsp;[Full details](PATCHES.md)
 
 | # | App | Patches | Version | Package |
 |---|---|---|---|---|
@@ -126,7 +126,7 @@ gh attestation verify patches-<version>.mpp --repo k4z3x0r/kazexor-patches
 | 8 | <img src="https://publicmetadata.co.uk/com.lemon.lvoverseas" width="24" height="24" align="absmiddle" alt=""> [**CapCut**](PATCHES.md#capcut-comlemonlvoverseas) | 90 | `20.5.0`, `20.3.0`, `20.0.0` | [`com.lemon.lvoverseas`](https://play.google.com/store/apps/details?id=com.lemon.lvoverseas) |
 | 9 | <img src="https://publicmetadata.co.uk/com.chess" width="24" height="24" align="absmiddle" alt=""> [**Chess.com**](PATCHES.md#chesscom-comchess) | 61 | `4.10.33-googleplay` | [`com.chess`](https://play.google.com/store/apps/details?id=com.chess) |
 | 10 | <img src="https://publicmetadata.co.uk/deezer.android.app" width="24" height="24" align="absmiddle" alt=""> [**Deezer**](PATCHES.md#deezer-deezerandroidapp) | 9 | `9.0.27.3`, `9.0.26.3`, `1.0.1.1` | [`deezer.android.app`](https://play.google.com/store/apps/details?id=deezer.android.app) |
-| 11 | <img src="https://publicmetadata.co.uk/com.discord" width="24" height="24" align="absmiddle" alt=""> [**Discord**](PATCHES.md#discord-comdiscord) | 219 | `356.11 - Stable` | [`com.discord`](https://play.google.com/store/apps/details?id=com.discord) |
+| 11 | <img src="https://publicmetadata.co.uk/com.discord" width="24" height="24" align="absmiddle" alt=""> [**Discord**](PATCHES.md#discord-comdiscord) | 60 | `356.11 - Stable` | [`com.discord`](https://play.google.com/store/apps/details?id=com.discord) |
 | 12 | <img src="https://publicmetadata.co.uk/com.duolingo" width="24" height="24" align="absmiddle" alt=""> [**Duolingo**](PATCHES.md#duolingo-comduolingo) | 11 | `6.107.4`, `6.106.7`, `6.106.6` | [`com.duolingo`](https://play.google.com/store/apps/details?id=com.duolingo) |
 | 13 | <img src="https://publicmetadata.co.uk/com.facebook.katana" width="24" height="24" align="absmiddle" alt=""> [**Facebook**](PATCHES.md#facebook-comfacebookkatana) | 171 | `589.0.0.103.55` | [`com.facebook.katana`](https://play.google.com/store/apps/details?id=com.facebook.katana) |
 | 14 | <img src="https://publicmetadata.co.uk/com.facebook.lite" width="24" height="24" align="absmiddle" alt=""> [**Facebook Lite**](PATCHES.md#facebook-lite-comfacebooklite) | 9 | `536.0.0.11.107` | [`com.facebook.lite`](https://play.google.com/store/apps/details?id=com.facebook.lite) |
@@ -140,7 +140,7 @@ gh attestation verify patches-<version>.mpp --repo k4z3x0r/kazexor-patches
 | 22 | <img src="https://publicmetadata.co.uk/com.adobe.lrmobile" width="24" height="24" align="absmiddle" alt=""> [**Lightroom Mobile**](PATCHES.md#lightroom-mobile-comadobelrmobile) | 10 | `12.0.02`, `11.5.31`, `6.2.1` | [`com.adobe.lrmobile`](https://play.google.com/store/apps/details?id=com.adobe.lrmobile) |
 | 23 | <img src="https://publicmetadata.co.uk/jp.naver.line.android" width="24" height="24" align="absmiddle" alt=""> [**LINE**](PATCHES.md#line-jpnaverlineandroid) | 9 | `26.19.2`, `26.19.0`, `26.18.2` | [`jp.naver.line.android`](https://play.google.com/store/apps/details?id=jp.naver.line.android) |
 | 24 | <img src="https://publicmetadata.co.uk/com.locket.Locket" width="24" height="24" align="absmiddle" alt=""> [**Locket Widget**](PATCHES.md#locket-widget-comlocketlocket) | 141 | `1.247.3`, `1.247.2`, `1.247.1` | [`com.locket.Locket`](https://play.google.com/store/apps/details?id=com.locket.Locket) |
-| 25 | <img src="https://publicmetadata.co.uk/com.facebook.orca" width="24" height="24" align="absmiddle" alt=""> [**Messenger**](PATCHES.md#messenger-comfacebookorca) | 175 | `589.0.0.118.98`, `588.1.0.66.98` | [`com.facebook.orca`](https://play.google.com/store/apps/details?id=com.facebook.orca) |
+| 25 | <img src="https://publicmetadata.co.uk/com.facebook.orca" width="24" height="24" align="absmiddle" alt=""> [**Messenger**](PATCHES.md#messenger-comfacebookorca) | 171 | `589.0.0.118.98`, `588.1.0.66.98` | [`com.facebook.orca`](https://play.google.com/store/apps/details?id=com.facebook.orca) |
 | 26 | <img src="https://publicmetadata.co.uk/com.netflix.mediaclient" width="24" height="24" align="absmiddle" alt=""> [**Netflix**](PATCHES.md#netflix-comnetflixmediaclient) | 76 | `experimental 9.96.0 build 10 74962`, `experimental 9.96.0 build 7 74946`, `9.95.0 build 3 74918`, `9.95.0 build 3 74917`, `9.95.0 build 3 74836`, `9.94.0 build 2 74898`, `9.94.0 build 2 74816`, `9.93.0 build 8 74889`, `9.93.0 build 8 74808`, `experimental 9.93.0 build 7 74878`, `9.92.0 build 9 74772`, `9.91.0 build 10 74833`, `9.91.0 build 10 74752`, `9.90.1 build 12 74736`, `9.90.0 build 10 74793`, `9.90.0 build 10 74712`, `9.89.0 build 14 74684`, `9.88.0 build 7 74729` | [`com.netflix.mediaclient`](https://play.google.com/store/apps/details?id=com.netflix.mediaclient) |
 | 27 | <img src="https://publicmetadata.co.uk/com.netflix.ninja" width="24" height="24" align="absmiddle" alt=""> [**Netflix (Android TV)**](PATCHES.md#netflix-android-tv-comnetflixninja) | 7 | `13.2.2 build 27250`, `13.0.1 build 25028` | [`com.netflix.ninja`](https://play.google.com/store/apps/details?id=com.netflix.ninja) |
 | 28 | <img src="https://publicmetadata.co.uk/com.picsart.studio" width="24" height="24" align="absmiddle" alt=""> [**PicsArt**](PATCHES.md#picsart-compicsartstudio) | 8 | `30.9.5`, `30.7.8` | [`com.picsart.studio`](https://play.google.com/store/apps/details?id=com.picsart.studio) |
@@ -182,7 +182,7 @@ gh attestation verify patches-<version>.mpp --repo k4z3x0r/kazexor-patches
 flowchart LR
     A["Official Stock APK<br/>(Play / APKMirror)"] --> B["Morphe Patcher 2.7<br/>Structural Fingerprints<br/>(Zero R8 / Hex IDs)"]
     B --> C["R8 Java Extensions<br/>API 26+ Outlined<br/>+ Aurora X0R v4.0"]
-    C --> D["9 Automated CI Gates<br/>AnimalSniffer & D8 Safety<br/>214+ Languages • 0 Secrets"]
+    C --> D["Parallel CI Gates<br/>AnimalSniffer & D8 Safety<br/>222+ Languages • 0 Secrets"]
     D --> E["Semantic Release<br/>Signed .mpp Bundle<br/>+ SLSA Attestation"]
     E --> F["Real-Device Acceptance<br/>ART dex2oat 0 VerifyError<br/>100% Non-Root Verified"]
 ```
@@ -192,7 +192,7 @@ flowchart LR
 | Module | Specification & Documentation |
 | :--- | :--- |
 | **Aurora X0R v4.0 Design System** | Quarter-resolution `0.25×` **AGSL `RuntimeShader`** (`16×` lower fragment cost on Android 13–18; zero-allocation `RadialGradient` fallback on Android 8–12), **Bento Ring Gauge**, **14 WCAG 2.2 AA Themes** (Follow System / Aurora Frost / Midnight Aurora / Obsidian AMOLED `#000000` / Personal Studio), **5 Adaptive Rendering Profiles** (*Ultra / Balanced / Performance / Minimal / Custom*), **`AuroraPerformanceGovernor`** thermal-aware throttle, and **`X0R1` CRC32** compact theme share codes. &rarr; [`docs/AURORA_DESIGN_SYSTEM.md`](docs/AURORA_DESIGN_SYSTEM.md) |
-| **Universal 214-Language Engine** | **214 genuinely distinct languages + 10 regional/script variants = 224 verified locales** including **12 full RTL locales** (`ar`, `ar-EG`, `bal`, `ckb`, `dv`, `fa`, `he`, `ps`, `sd`, `ug`, `ur`, `yi`), **43,904** CI-validated Patch Settings strings (`224 × 196`), pinned 1-tap `Tiếng Việt`/`English` quick switches on every homepage, collapsed-by-default expandable selector, diacritic-free multi-script offline ranked search, BiDi isolation (`\u2066...\u2069`), and strict host-app locale isolation. &rarr; [`docs/LOCALIZATION_GUIDE.md`](docs/LOCALIZATION_GUIDE.md) |
+| **Universal 222-Language Engine** | **222 genuinely distinct languages + 26 regional/script variants = 248 verified locales** including **17 full RTL locales** (`ar`, `ar-EG`, `ar-MA`, `ar-SA`, `bal`, `bm-Nkoo`, `ckb`, `dv`, `fa`, `he`, `ms-Arab`, `pa-Arab`, `ps`, `sd`, `ug`, `ur`, `yi`), **50,592** CI-validated Patch Settings strings (`248 × 204`), pinned 1-tap `Tiếng Việt`/`English` quick switches on every homepage, collapsed-by-default expandable selector, diacritic-free multi-script offline ranked search, BiDi isolation (`\u2066...\u2069`), and strict host-app locale isolation. &rarr; [`docs/LOCALIZATION_GUIDE.md`](docs/LOCALIZATION_GUIDE.md) |
 | **Smart Support & Diagnostics Center** | Built directly into 49/49 apps: `ApplicationExitInfo` API 30+ crash history, Safe Recovery Mode, exportable **TXT / JSON / ZIP** diagnostics scrubbed through linear $O(N)$ **`AuroraRedactor`** (strips Bearer/JWT/Cookies/Auth/PII), one-tap GitHub Issue forms, and explicit user-initiated `ACTION_SENDTO` email drafts (`nguyenngocanhtuwork@gmail.com`). Zero background telemetry. &rarr; [`docs/SUPPORT_CENTER.md`](docs/SUPPORT_CENTER.md) &middot; [`docs/PRIVACY_AND_DIAGNOSTICS.md`](docs/PRIVACY_AND_DIAGNOSTICS.md) |
 | **Security & Bytecode Hardening** | `FLAG_SECURE` dialog propagation, fail-closed **PBKDF2-HMAC-SHA256 (`100k` iter) + `BIOMETRIC_STRONG`** App Lock across security-locked apps, automated **D8 `RETURN_VOID` register-clobber auditing** (`ReturnVoidSafety` / `ReturnHookSafety`), `AnimalSniffer` API 26 enforcement, and pure 7-bit ASCII ES5 Hermes `HBC98` JS bridge for Discord. &rarr; [`docs/ANDROID_COMPATIBILITY_MATRIX.md`](docs/ANDROID_COMPATIBILITY_MATRIX.md) |
 
@@ -200,16 +200,16 @@ flowchart LR
 
 <a id="vi"></a>
 
-## Tiếng Việt — Tổng Quan Hệ Sinh Thái (49 Ứng Dụng · 2.337 Bản Vá)
+## Tiếng Việt — Tổng Quan Hệ Sinh Thái (49 Ứng Dụng · 1.936 Bản Vá)
 
-**KazeXor Patches** mang lại trải nghiệm sạch quảng cáo, bảo vệ quyền riêng tư tuyệt đối, tối ưu hiệu năng **120–144Hz** và tùy biến sâu **100% không cần Root** cho **49 ứng dụng Android (`2.337` bản vá duy nhất / `2.405` lượt gán trên `52` gói ứng dụng)**. Mọi tính năng tùy chọn đều có công tắc **Bật/Tắt sống** trong hệ giao diện **Aurora X0R v4.0** (hỗ trợ **214 ngôn ngữ riêng biệt + 10 biến thể vùng = 224 locale / 12 RTL**, chuyển nhanh 1 chạm **Tiếng Việt / English**, tạm dừng tổng `Master Pause`, sao lưu/khôi phục JSON đã lọc bí mật, và Trung tâm Hỗ trợ & Chẩn đoán Thông minh).
+**KazeXor Patches** mang lại trải nghiệm sạch quảng cáo, bảo vệ quyền riêng tư tuyệt đối, tối ưu hiệu năng **120–144Hz** và tùy biến sâu **100% không cần Root** cho **49 ứng dụng Android (`1.936` bản vá duy nhất / `2.004` lượt gán trên `52` gói ứng dụng)**. Mọi tính năng tùy chọn đều có công tắc **Bật/Tắt sống** trong hệ giao diện **Aurora X0R v4.0** (hỗ trợ **222 ngôn ngữ riêng biệt + 26 biến thể vùng = 248 locale / 17 RTL**, chuyển nhanh 1 chạm **Tiếng Việt / English**, tạm dừng tổng `Master Pause`, sao lưu/khôi phục JSON đã lọc bí mật, và Trung tâm Hỗ trợ & Chẩn đoán Thông minh).
 
 <details>
-<summary><strong>Mạng Xã Hội & Nhắn Tin</strong> — Instagram (64) · Discord (219) · Messenger (175) · Facebook (171) · Zalo (142) · Locket (141) · Threads (74) · Tinder (57) · WhatsApp (36) · Reddit (31) · Telegram (16×2) · X/Twitter (15) · Snapchat (10) · Facebook Lite (9) · LINE (9)</summary>
+<summary><strong>Mạng Xã Hội & Nhắn Tin</strong> — Messenger (171) · Facebook (171) · Zalo (142) · Locket (141) · Threads (74) · Instagram (64) · Discord (60) · Tinder (57) · WhatsApp (36) · Reddit (31) · Telegram (16×2) · X/Twitter (15) · Snapchat (10) · Facebook Lite (9) · LINE (9)</summary>
 
-- **Instagram (`64` bản vá · `457.0.0.55.73` — [`Catalog`](docs/instagram/PATCH_CATALOG.md) · [`Hướng dẫn VI`](docs/instagram/HUONG_DAN_VI.md) · [`Test`](docs/instagram/TEST_RESULTS.md)):** Trung tâm `Instagram X0R` Obsidian Aurora, Ghost Mode DM/Story/Live, giữ tin đã thu hồi (`KeepInChat` an toàn bộ nhớ), xóa EXIF/GPS không mất chất lượng khi đăng tải, khóa PBKDF2-100k + `BIOMETRIC_STRONG`, chặn toàn bộ quảng cáo Feed/Reels/Stories/Explore/Bình luận & bề mặt Meta AI, tải ảnh/video/carousel/voice note HD, chế độ `Following-only`, Conscious Gate, `TextMark`, AMOLED/120Hz, chặn nhảy cuộn Home, chạy trên x86 và nhân bản song song (`com.instagram.x0r`).
-- **Discord (`219` bản vá · `356.11 - Stable` — [`Catalog`](docs/discord/PATCH_CATALOG.md) · [`Test`](docs/discord/TEST_RESULTS.md)):** Cầu nối JS **Hermes `HBC98` ES5 7-bit ASCII** động không hardcode ID, sửa triệt để lỗi crash sau đăng nhập Issue #26 (`AdCreativeType.NO_FILL`), dọn sạch upsell Nitro/Shop/Quests, ẩn đang nhập, lọc từ khóa chống ReDoS, thống kê thoại cục bộ, bộ công cụ soạn thảo/markdown/role/thread, làm sạch link theo dõi, AMOLED/120Hz, khóa sinh trắc học/PIN và nhân bản song song (`com.discord.x0r`). *(Tuyệt đối không giả mạo Nitro trả phí hay công cụ vi phạm ToS.)*
-- **Messenger (`175` bản vá · `589.0.0.118.98` — [`Catalog`](docs/messenger/PATCH_CATALOG.md) · [`Hướng dẫn VI`](docs/messenger/HUONG_DAN_VI.md) · [`Test`](docs/messenger/TEST_RESULTS.md)):** Studio `Messenger X0R`, Ghost Mode toàn diện (ẩn Đã xem chuẩn & E2EE MSYS, đánh dấu đã đọc cục bộ không gửi Seen, ẩn Đã nhận & đang gõ, Appear Offline 4 kênh), giữ tin đã thu hồi + nhật ký tin nhắn cục bộ, **đã sửa dứt điểm lỗi cảm ứng Mini Chat / Bong bóng chat**, chặn quảng cáo Inbox `589+` & Meta AI, lưu media/Story/voice note, ảnh/video chất lượng gốc, sửa âm thanh `xHE-AAC`, khóa sinh trắc học/PIN và đồng tồn tại với Facebook/Instagram.
+- **Instagram (`64` bản vá tinh gọn · `458.0.0.58.163` / `457.0.0.55.73` — [`Catalog`](docs/instagram/PATCH_CATALOG.md) · [`Hướng dẫn VI`](docs/instagram/HUONG_DAN_VI.md) · [`Test`](docs/instagram/TEST_RESULTS.md)):** Trung tâm `Instagram X0R` tinh lọc đúng 64 tính năng thực dụng cao nhất — Ghost Mode DM/Story/Live/Instants, giữ tin đã thu hồi (`KeepInChat` an toàn bộ nhớ), xem lại View Once không giới hạn, xóa EXIF/GPS không mất chất lượng khi đăng tải, chặn quảng cáo Feed/Reels/Stories/Explore & Meta AI, tải ảnh/video/carousel/voice note HD, chạy nền & PiP, tùy biến thanh điều hướng đáy, AMOLED, chạy trên x86 và nhân bản song song (`com.instagram.x0r`).
+- **Discord (`60` bản vá chạy thật 100% · `356.11 - Stable` — [`Catalog`](docs/discord/PATCH_CATALOG.md) · [`Test`](docs/discord/TEST_RESULTS.md)):** Cầu nối JS **Hermes `HBC98` ES5 7-bit ASCII** động không hardcode ID — đã loại bỏ toàn bộ hook đoán tên thừa để giữ đúng 60 bản vá xác thực chạy thật: chặn telemetry/Sentry/Ad ID, làm sạch link theo dõi, dọn Nitro/Shop/Quests/Cosmetics 355–356, lọc tin nhắn bị chặn/từ khóa, tách tin dài & chống lộ bí mật/invite/mass-mention, tự động tắt thông báo server mới & tự rời phòng thoại trống, Bluetooth A2DP/PiP/Screenshare FGS/nút âm lượng tắt mic, phông chữ & emoji tùy chỉnh, AMOLED/120Hz, khóa sinh trắc học/PIN và nhân bản song song (`com.discord.x0r`). *(Tuyệt đối không giả mạo Nitro trả phí hay công cụ vi phạm ToS.)*
+- **Messenger (`171` bản vá · `589.0.0.118.98` — [`Catalog`](docs/messenger/PATCH_CATALOG.md) · [`Hướng dẫn VI`](docs/messenger/HUONG_DAN_VI.md) · [`Test`](docs/messenger/TEST_RESULTS.md)):** Studio `Messenger X0R` tối ưu chỉ giữ bộ móc bytecode/KillSwitch/MSYS chắc chắn (đã dọn các patch quét cây View hên xui) — Ghost Mode toàn diện (ẩn Đã xem chuẩn & E2EE MSYS, đánh dấu đã đọc cục bộ không gửi Seen, ẩn Đã nhận & đang gõ, Appear Offline 4 kênh), giữ tin đã thu hồi + nhật ký tin nhắn cục bộ, **đã sửa dứt điểm lỗi cảm ứng Mini Chat / Bong bóng chat**, chặn quảng cáo Inbox `589+` & Meta AI, lưu media/Story/voice note, ảnh/video chất lượng gốc, sửa âm thanh `xHE-AAC`, khóa sinh trắc học/PIN và đồng tồn tại với Facebook/Instagram.
 - **Facebook (`171` bản vá · `589.0.0.103.55` — [`Catalog`](docs/facebook/PATCH_CATALOG.md) · [`Test`](docs/facebook/TEST_RESULTS.md)):** `Facebook X0R` không hardcode Redex `LX/*`, lọc quảng cáo/tài trợ/gợi ý & Meta AI, chế độ `Following`, mở liên kết bằng trình duyệt ngoài (`BrowserLite`), sửa liên kết nội bộ sau ký lại (`TrustedApp` own-UID), đồng tồn tại ứng dụng Meta + nhân bản `com.facebook.katana.x0r`, thanh điều hướng đáy tùy biến, tắt tăng sáng HDR, khóa sinh trắc học/PIN và 120Hz AMOLED.
 - **Zalo (`142` bản vá · `26.12.01` — [`Docs`](docs/zalo/)):** Thông báo nhanh chống trễ Doze (`Fast notifications`), **đã sửa lỗi đơ vùng chạm xung quanh Mini Chat**, Khóa sinh trắc học/PIN cho App & từng đoạn chat, xóa EXIF/GPS/Motion Photo trước khi gửi, Ghost Mode 1 chạm, giữ tin thu hồi & tự hủy, **Khiên tin nhắn làm mờ 3 mức**, dịch tin nhắn trực tiếp, ghi âm cuộc gọi + thư viện, sao lưu Google Drive qua microG, chặn quảng cáo/OA/zStyle, ảnh gốc / HD, 120–144Hz AMOLED, 9 bộ icon ứng dụng và nhân bản `Zalo X0R`.
 - **Locket Widget (`141` bản vá · `1.247.3` — [`Báo cáo kỹ thuật`](docs/LOCKET_ENGINEERING_REPORT.md)):** 22 Studio tương tác 100% Tiếng Việt — **Camera Studio Pro** (15 bộ lọc GPU, **3D LUT `.cube`**, Media3 Video tốc độ `0.5×–2.0×`, Burst Photobooth, Ring Light RGB, Dual-Cam PiP, Half-Frame 35mm, CineStill 800T), Locket Wrapped & Lịch Ký Ức Heatmap ngoại tuyến, vượt lỗi Play Integrity khi tìm `@username`, giữ Locket đã xóa, xóa EXIF/GPS, kho 35 icon, phông chữ `.ttf`/`.otf`, tăng tốc lịch sử 5.000 ảnh 120Hz và khóa sinh trắc học/PIN.
@@ -243,7 +243,7 @@ flowchart LR
 <details>
 <summary><strong>Email, Bản Đồ, Trình Duyệt & Tiện Ích Hệ Thống</strong> — Google Maps (107) · Gboard (48) · Brave Browser (26×3 kênh) · Gmail (20) · Truecaller (14) · Duolingo (11) · CamScanner (10) · 1.1.1.1 (8)</summary>
 
-- **Gmail (`20` bản vá · `2026.11.09` / `2026.11.02`):** Trung tâm `Gmail X0R` Aurora v4.0 (214+ ngôn ngữ, `zaxor-gmail://settings`, giữ lâu ảnh đại diện hoặc menu Cài đặt), chặn quảng cáo hộp thư, dọn Gemini AI & upsell, gỡ tracking pixel & liên kết theo dõi, tắt Smart Compose, nền đen AMOLED & danh sách siêu gọn, nút Đánh dấu đã đọc trên thông báo, kiểm soát hiển thị chuyển đổi tài khoản (không hardcode R8), hỗ trợ MicroG-RE cài song song (bảo toàn kiểm tra Play Protect), khóa sinh trắc học/PIN, khiên Recents, ẩn tab Meet/Chat và xác nhận trước khi Gửi/Xóa.
+- **Gmail (`20` bản vá · `2026.11.09` / `2026.11.02`):** Trung tâm `Gmail X0R` Aurora v4.0 (222+ ngôn ngữ, `zaxor-gmail://settings`, giữ lâu ảnh đại diện hoặc menu Cài đặt), chặn quảng cáo hộp thư, dọn Gemini AI & upsell, gỡ tracking pixel & liên kết theo dõi, tắt Smart Compose, nền đen AMOLED & danh sách siêu gọn, nút Đánh dấu đã đọc trên thông báo, kiểm soát hiển thị chuyển đổi tài khoản (không hardcode R8), hỗ trợ MicroG-RE cài song song (bảo toàn kiểm tra Play Protect), khóa sinh trắc học/PIN, khiên Recents, ẩn tab Meet/Chat và xác nhận trước khi Gửi/Xóa.
 
 - **Google Maps (`107` bản vá · `26.49.00` — [`Catalog`](docs/maps/PATCH_CATALOG.md) · [`Test`](docs/maps/TEST_RESULTS.md)):** Đã sửa lỗi bản `26.49` (Issue #28), 4 hồ sơ lái xe nhanh, HUD tốc độ & la bàn GPS nổi, cảnh báo giới hạn tốc độ & nhắc nghỉ mệt mỏi 100% ngoại tuyến, **Khiên chống quá nhiệt & trần độ sáng 65%**, thẻ tọa độ khẩn cấp SOS, lưu vị trí đỗ xe & radar tìm xe, đồng hồ hành trình + xuất `.gpx` SAF, dẫn đường giọng nói **ElevenLabs AI / System TTS**, camera OSM/Blitzer.de/Flock ALPR/VIETMAP LIVE, Virtual GPS không cần Mock Location, Android Auto gốc an toàn, microG-RE, BYD EV, AMOLED 120Hz và khóa sinh trắc học/PIN.
 - **Gboard (`48` bản vá · `18.8.3` — [`Docs`](docs/gboard/README.md)):** Tùy biến thanh công cụ, bố cục phím, ẩn quảng bá/telemetry, tinh chỉnh phản hồi xúc giác & hiệu năng gõ mượt 120Hz.
@@ -256,16 +256,16 @@ flowchart LR
 
 <a id="en"></a>
 
-## English — Ecosystem Highlights (49 Apps · 2,099 Unique Patches)
+## English — Ecosystem Highlights (49 Apps · 1,936 Unique Patches)
 
-**KazeXor Patches** delivers a clean, privacy-first, **120–144Hz** optimized, **100% Non-Root** Android patching suite for **Morphe** across **49 applications (`2,099` unique patches / `2,167` catalog entries on `52` package channels)**. Every optional capability exposes an independent live **ON/OFF** switch inside **Aurora X0R v4.0** (**214 distinct languages + 10 regional variants = 224 locales / 12 RTL**, pinned 1-tap `Tiếng Việt` / `English`, `Master Pause`, secret-redacted JSON backup/restore, and an offline-capable Smart Support & Diagnostics Center).
+**KazeXor Patches** delivers a clean, privacy-first, **120–144Hz** optimized, **100% Non-Root** Android patching suite for **Morphe** across **49 applications (`1,936` unique patches / `2,004` catalog entries on `52` package channels)**. Every optional capability exposes an independent live **ON/OFF** switch inside **Aurora X0R v4.0** (**222 distinct languages + 26 regional variants = 248 locales / 17 RTL**, pinned 1-tap `Tiếng Việt` / `English`, `Master Pause`, secret-redacted JSON backup/restore, and an offline-capable Smart Support & Diagnostics Center).
 
 <details>
-<summary><strong>Social & Messaging</strong> — Instagram (64) · Discord (219) · Messenger (175) · Facebook (171) · Zalo (142) · Locket (141) · Threads (74) · Tinder (57) · WhatsApp (36) · Reddit (31) · Telegram (16×2) · X/Twitter (15) · Snapchat (10) · Facebook Lite (9) · LINE (9)</summary>
+<summary><strong>Social & Messaging</strong> — Messenger (171) · Facebook (171) · Zalo (142) · Locket (141) · Threads (74) · Instagram (64) · Discord (60) · Tinder (57) · WhatsApp (36) · Reddit (31) · Telegram (16×2) · X/Twitter (15) · Snapchat (10) · Facebook Lite (9) · LINE (9)</summary>
 
-- **Instagram (`64` patches · `457.0.0.55.73` — [`Catalog`](docs/instagram/PATCH_CATALOG.md) · [`Tests`](docs/instagram/TEST_RESULTS.md)):** Obsidian Aurora Hub, Ghost Mode (DM/Stories/Live), leak-free `KeepInChat` unsent archive, lossless upload EXIF/GPS stripper, PBKDF2-100k + `BIOMETRIC_STRONG` App Lock, comprehensive Feed/Reels/Stories/Explore/Comment ad & Meta AI removal, HD media/carousel/voice saver, Following-only Home, Conscious Gate, x86 `TranslatedStart`, AMOLED 120Hz, and side-by-side Clone (`com.instagram.x0r`).
-- **Discord (`219` patches · `356.11 - Stable` — [`Catalog`](docs/discord/PATCH_CATALOG.md) · [`Tests`](docs/discord/TEST_RESULTS.md)):** Zero-ID dynamic 7-bit ASCII ES5 **Hermes `HBC98`** JS bridge, Issue #26 post-login crash fix (`AdCreativeType.NO_FILL`), Nitro/Shop/Quests declutter, hide typing, ReDoS-safe keyword/long-message mute, local voice stats & ergonomics, link sanitizer, AMOLED 120Hz, Biometric/PIN App Lock, and side-by-side Clone. *(Zero paid-Nitro or ToS-abusive exploits.)*
-- **Messenger (`175` patches · `589.0.0.118.98` — [`Catalog`](docs/messenger/PATCH_CATALOG.md) · [`Tests`](docs/messenger/TEST_RESULTS.md)):** Full Ghost Mode (standard + E2EE MSYS read receipts, local-only unread clear, delivery/typing suppression, 4-channel Appear Offline), anti-unsend + local Message Log, **Mini Chat / Chat Heads touch-bounds fix**, `589+` inbox ad & Meta AI removal, HD media/Story/voice saver, `xHE-AAC` fix, Biometric/PIN Lock, and Meta app coexistence.
+- **Instagram (`64` focused patches · `458.0.0.58.163` / `457.0.0.55.73` — [`Catalog`](docs/instagram/PATCH_CATALOG.md) · [`Tests`](docs/instagram/TEST_RESULTS.md)):** Curated 64-patch Obsidian Aurora suite — Ghost Mode (DM/Stories/Live/Instants), leak-free `KeepInChat` unsent archive, unlimited View Once replay, lossless upload EXIF/GPS stripper, Feed/Reels/Stories/Explore ad & Meta AI removal, HD media/carousel/voice saver, background audio & PiP, customizable bottom tabs, x86 `TranslatedStart`, AMOLED, and side-by-side Clone (`com.instagram.x0r`).
+- **Discord (`60` verified patches · `356.11 - Stable` — [`Catalog`](docs/discord/PATCH_CATALOG.md) · [`Tests`](docs/discord/TEST_RESULTS.md)):** Zero-ID dynamic 7-bit ASCII ES5 **Hermes `HBC98`** JS bridge curated strictly to 60 real verified hooks (zero speculative export names) — telemetry/Sentry/Ad ID blocking, link sanitizer, Nitro/Shop/Quests/355–356 cosmetics declutter, blocked/system/keyword message filters, long-message splitter & secret/invite/mass-mention send guards, auto-mute new servers & empty-voice auto-leave, Bluetooth A2DP/PiP/Screenshare FGS/volume-key mute, custom fonts & emoji, AMOLED 120Hz, Biometric/PIN Lock, and side-by-side Clone. *(Zero paid-Nitro or ToS-abusive exploits.)*
+- **Messenger (`171` patches · `589.0.0.118.98` — [`Catalog`](docs/messenger/PATCH_CATALOG.md) · [`Tests`](docs/messenger/TEST_RESULTS.md)):** Deterministic DEX/KillSwitch/MSYS suite (fragile View-tree heuristics removed) — Full Ghost Mode (standard + E2EE MSYS read receipts, local-only unread clear, delivery/typing suppression, 4-channel Appear Offline), anti-unsend + local Message Log, **Mini Chat / Chat Heads touch-bounds fix**, `589+` inbox ad & Meta AI removal, HD media/Story/voice saver, `xHE-AAC` fix, Biometric/PIN Lock, and Meta app coexistence.
 - **Facebook (`171` patches · `589.0.0.103.55` — [`Catalog`](docs/facebook/PATCH_CATALOG.md) · [`Tests`](docs/facebook/TEST_RESULTS.md)):** Zero-Redex `LX/*` ad/suggested/Meta AI filtering, Following feed, external browser (`BrowserLite`), re-signed internal link fix (`TrustedApp` own-UID), bottom navigation customization, HDR clamp, Biometric/PIN Lock, 120Hz AMOLED, and Meta coexistence / Clone.
 - **Zalo (`142` patches · `26.12.01` — [`Docs`](docs/zalo/)):** Anti-Doze `Fast notifications`, **Mini Chat surrounding-touch fix**, App & per-chat Biometric/PIN Lock, lossless EXIF/GPS/Motion Photo stripping, 1-tap Ghost Mode, anti-recall & self-destruct guard, 3-level Message Shield blur, inline translator, call recording + library, Google Drive backup via microG, ad/OA/zStyle removal, 120–144Hz AMOLED, 9 adaptive icon packs, and `Zalo X0R` coexistence.
 - **Locket Widget (`141` patches · `1.247.3` — [`Engineering Report`](docs/LOCKET_ENGINEERING_REPORT.md)):** 22 interactive studios — Camera Studio Pro (15 GPU filters, **3D LUT `.cube`**, Media3 `0.5×–2.0×` video speed, Burst Photobooth, RGB Ring Light, Dual-Cam PiP, 35mm Half-Frame, CineStill 800T), offline Wrapped & Memories Heatmap, Play Integrity `@username` fallback, anti-delete Lockets, lossless EXIF/GPS scrub, 35 icons, SAF `.ttf`/`.otf` fonts, 120Hz history acceleration, and Biometric/PIN Lock.
@@ -313,16 +313,22 @@ Requires **JDK 21**, **Python 3.10+**, and **Node.js 20+**:
 # 1. Compile all 49 app suites, run unit tests, verify Android API 26+ & generate patches-list.json
 ./gradlew test :patches:buildAndroid :patches:checkAndroidApi :patches:generatePatchesList --no-daemon
 
-# 2. Run all 9 automated CI quality, security, bytecode & localization gates
+# 2. Run all automated CI quality, security, compatibility, bytecode & localization gates
 python3 scripts/portfolio_quality_gate.py --root . --strict-warnings
 python3 scripts/feature_gap_gate.py --root . --strict
 python3 scripts/localization_quality_gate.py --root . --strict
+python3 scripts/translation_review_gate.py --root .
+python3 scripts/portfolio_compatibility_report.py --root .
+python3 scripts/patch_health_report.py --root . --out build/patch-health-report.json
+python3 scripts/aurora_performance_gate.py --root .
 python3 scripts/support_center_gate.py --root . --strict
 python3 scripts/verify_return_hooks_audit.py --root . --strict
 node scripts/test_discord_bootstrap.mjs
 python3 scripts/test_device_coordinator.py
 python3 scripts/test_crash_triage_engine.py
 python3 scripts/test_diagnostic_processor.py
+python3 scripts/test_apk_device_smoke.py
+python3 scripts/test_workflow_dispatch_security.py
 ```
 
 The compiled Morphe bundle is emitted to `patches/build/libs/patches-*.mpp`.

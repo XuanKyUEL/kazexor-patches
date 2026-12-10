@@ -5,14 +5,14 @@
   "repositories_probed": 332,
   "active_external_providers": 263,
   "portfolio_apps_count": 49,
-  "total_live_kazexor_patches": 2151,
+  "total_live_kazexor_patches": 1988,
   "total_unique_external_candidates": 2883,
   "global_status_counts": {
-    "ALREADY_IMPLEMENTED": 870,
-    "EXCLUDED": 408,
+    "ALREADY_IMPLEMENTED": 860,
+    "EXCLUDED": 535,
     "DUPLICATE": 121,
     "INCOMPATIBLE": 449,
-    "VERIFIED": 511,
+    "VERIFIED": 394,
     "LICENSE_RESTRICTED": 248,
     "INTEGRATED": 276
   },
@@ -911,7 +911,7 @@
     "com.discord": {
       "app_name": "Discord",
       "package_name": "com.discord",
-      "our_patch_count": 219,
+      "our_patch_count": 60,
       "external_providers_count": 10,
       "external_providers": [
         {
@@ -1253,7 +1253,7 @@
         },
         {
           "external_patch_name": "Auto-spoiler media uploads",
-          "status": "VERIFIED",
+          "status": "EXCLUDED",
           "primary_provider": "Kevz-ozz/Bettercord-Patches",
           "primary_provider_url": "https://github.com/Kevz-ozz/Bettercord-Patches",
           "primary_commit_sha": "fd11e62745ad",
@@ -1266,14 +1266,12 @@
           "target_versions": [
             "355.10 - Stable"
           ],
-          "kazexor_patch_names": [
-            "Auto-spoiler media uploads"
-          ],
-          "rationale": "Wave O: Cleanly implemented and verified on live APK as 'Auto-spoiler media uploads' (zero Redex hardcodes, 100% policy-clean)."
+          "kazexor_patch_names": [],
+          "rationale": "Pruned during KazeXor Discord real-hook audit: speculative/unverified JS export hook removed so every shipped patch runs on verified Discord Android APIs."
         },
         {
           "external_patch_name": "Avatars in the typing bar",
-          "status": "VERIFIED",
+          "status": "EXCLUDED",
           "primary_provider": "fyfixCOM/fifix",
           "primary_provider_url": "https://github.com/fyfixCOM/fifix",
           "primary_commit_sha": "97c44098c9d9",
@@ -1284,14 +1282,12 @@
           "target_versions": [
             "355.10 - Stable"
           ],
-          "kazexor_patch_names": [
-            "Avatars in typing bar"
-          ],
-          "rationale": "Wave O: Cleanly implemented and verified on live APK as 'Avatars in typing bar' (zero Redex hardcodes, 100% policy-clean)."
+          "kazexor_patch_names": [],
+          "rationale": "Pruned during KazeXor Discord real-hook audit: speculative/unverified JS export hook removed so every shipped patch runs on verified Discord Android APIs."
         },
         {
           "external_patch_name": "Banners in Do Not Disturb",
-          "status": "VERIFIED",
+          "status": "EXCLUDED",
           "primary_provider": "VenusIsJaded/Venus-Patches",
           "primary_provider_url": "https://github.com/VenusIsJaded/Venus-Patches",
           "primary_commit_sha": "987b7a22d96d",
@@ -1308,10 +1304,8 @@
             "351.11 - Stable",
             "355.10 - Stable"
           ],
-          "kazexor_patch_names": [
-            "Banners in Do Not Disturb"
-          ],
-          "rationale": "Wave O: Cleanly implemented and verified on live APK as 'Banners in Do Not Disturb' (zero Redex hardcodes, 100% policy-clean)."
+          "kazexor_patch_names": [],
+          "rationale": "Pruned during KazeXor Discord real-hook audit: speculative/unverified JS export hook removed so every shipped patch runs on verified Discord Android APIs."
         },
         {
           "external_patch_name": "Better folder",
@@ -1333,7 +1327,7 @@
         },
         {
           "external_patch_name": "Better friend list",
-          "status": "VERIFIED",
+          "status": "EXCLUDED",
           "primary_provider": "JAPofc/JaPatch",
           "primary_provider_url": "https://github.com/JAPofc/japatch",
           "primary_commit_sha": "365f29c1246b",
@@ -1344,14 +1338,12 @@
           "target_versions": [
             "351.11 - Stable"
           ],
-          "kazexor_patch_names": [
-            "Better friend list online counter"
-          ],
-          "rationale": "Wave O: Cleanly implemented and verified on live APK as 'Better friend list online counter' (zero Redex hardcodes, 100% policy-clean)."
+          "kazexor_patch_names": [],
+          "rationale": "Pruned during KazeXor Discord real-hook audit: speculative/unverified JS export hook removed so every shipped patch runs on verified Discord Android APIs."
         },
         {
           "external_patch_name": "Better You bar",
-          "status": "VERIFIED",
+          "status": "EXCLUDED",
           "primary_provider": "JAPofc/JaPatch",
           "primary_provider_url": "https://github.com/JAPofc/japatch",
           "primary_commit_sha": "365f29c1246b",
@@ -1362,10 +1354,8 @@
           "target_versions": [
             "351.11 - Stable"
           ],
-          "kazexor_patch_names": [
-            "Better You bar shortcuts"
-          ],
-          "rationale": "Wave O: Cleanly implemented and verified on live APK as 'Better You bar shortcuts' (zero Redex hardcodes, 100% policy-clean)."
+          "kazexor_patch_names": [],
+          "rationale": "Pruned during KazeXor Discord real-hook audit: speculative/unverified JS export hook removed so every shipped patch runs on verified Discord Android APIs."
         },
         {
           "external_patch_name": "Bettercord button on profile bar",
@@ -1421,7 +1411,7 @@
         },
         {
           "external_patch_name": "Bring back Tenor GIFs",
-          "status": "VERIFIED",
+          "status": "EXCLUDED",
           "primary_provider": "VenusIsJaded/Venus-Patches",
           "primary_provider_url": "https://github.com/VenusIsJaded/Venus-Patches",
           "primary_commit_sha": "987b7a22d96d",
@@ -1438,14 +1428,12 @@
             "351.11 - Stable",
             "355.10 - Stable"
           ],
-          "kazexor_patch_names": [
-            "Bring back Tenor GIFs"
-          ],
-          "rationale": "Wave O: Cleanly implemented and verified on live APK as 'Bring back Tenor GIFs' (zero Redex hardcodes, 100% policy-clean)."
+          "kazexor_patch_names": [],
+          "rationale": "Pruned during KazeXor Discord real-hook audit: speculative/unverified JS export hook removed so every shipped patch runs on verified Discord Android APIs."
         },
         {
           "external_patch_name": "Browse & save server emojis",
-          "status": "VERIFIED",
+          "status": "EXCLUDED",
           "primary_provider": "Kevz-ozz/Bettercord-Patches",
           "primary_provider_url": "https://github.com/Kevz-ozz/Bettercord-Patches",
           "primary_commit_sha": "fd11e62745ad",
@@ -1458,10 +1446,8 @@
           "target_versions": [
             "355.10 - Stable"
           ],
-          "kazexor_patch_names": [
-            "Browse & save server emojis & stickers"
-          ],
-          "rationale": "Wave O: Cleanly implemented and verified on live APK as 'Browse & save server emojis & stickers' (zero Redex hardcodes, 100% policy-clean)."
+          "kazexor_patch_names": [],
+          "rationale": "Pruned during KazeXor Discord real-hook audit: speculative/unverified JS export hook removed so every shipped patch runs on verified Discord Android APIs."
         },
         {
           "external_patch_name": "Bulk delete messages",
@@ -1573,7 +1559,7 @@
         },
         {
           "external_patch_name": "Call connect & join vibration",
-          "status": "VERIFIED",
+          "status": "EXCLUDED",
           "primary_provider": "Kevz-ozz/Bettercord-Patches",
           "primary_provider_url": "https://github.com/Kevz-ozz/Bettercord-Patches",
           "primary_commit_sha": "fd11e62745ad",
@@ -1586,14 +1572,12 @@
           "target_versions": [
             "355.10 - Stable"
           ],
-          "kazexor_patch_names": [
-            "Call connect & join haptic vibration"
-          ],
-          "rationale": "Wave O: Cleanly implemented and verified on live APK as 'Call connect & join haptic vibration' (zero Redex hardcodes, 100% policy-clean)."
+          "kazexor_patch_names": [],
+          "rationale": "Pruned during KazeXor Discord real-hook audit: speculative/unverified JS export hook removed so every shipped patch runs on verified Discord Android APIs."
         },
         {
           "external_patch_name": "Capitalize first letter",
-          "status": "VERIFIED",
+          "status": "EXCLUDED",
           "primary_provider": "fyfixCOM/fifix",
           "primary_provider_url": "https://github.com/fyfixCOM/fifix",
           "primary_commit_sha": "97c44098c9d9",
@@ -1604,14 +1588,12 @@
           "target_versions": [
             "355.10 - Stable"
           ],
-          "kazexor_patch_names": [
-            "Capitalize sentence start on send"
-          ],
-          "rationale": "Integrated in Wave M (DiscordSupersetPatches.kt + bootstrap.js) and verified on real Discord 356.11 APK."
+          "kazexor_patch_names": [],
+          "rationale": "Pruned during KazeXor Discord real-hook audit: speculative/unverified JS export hook removed so every shipped patch runs on verified Discord Android APIs."
         },
         {
           "external_patch_name": "Caps lock guard",
-          "status": "VERIFIED",
+          "status": "EXCLUDED",
           "primary_provider": "fyfixCOM/fifix",
           "primary_provider_url": "https://github.com/fyfixCOM/fifix",
           "primary_commit_sha": "97c44098c9d9",
@@ -1622,14 +1604,12 @@
           "target_versions": [
             "355.10 - Stable"
           ],
-          "kazexor_patch_names": [
-            "Accidental ALL-CAPS normalizer"
-          ],
-          "rationale": "Integrated in Wave M (DiscordSupersetPatches.kt + bootstrap.js) and verified on real Discord 356.11 APK."
+          "kazexor_patch_names": [],
+          "rationale": "Pruned during KazeXor Discord real-hook audit: speculative/unverified JS export hook removed so every shipped patch runs on verified Discord Android APIs."
         },
         {
           "external_patch_name": "Chat & channel exporter",
-          "status": "VERIFIED",
+          "status": "EXCLUDED",
           "primary_provider": "Kevz-ozz/Bettercord-Patches",
           "primary_provider_url": "https://github.com/Kevz-ozz/Bettercord-Patches",
           "primary_commit_sha": "fd11e62745ad",
@@ -1641,10 +1621,8 @@
           "target_versions": [
             "355.10 - Stable"
           ],
-          "kazexor_patch_names": [
-            "Offline cached chat exporter"
-          ],
-          "rationale": "Reclaimed via non-scraping offline cached Flux MessageStore exporter in Discord X0R (zero REST pagination risk)."
+          "kazexor_patch_names": [],
+          "rationale": "Pruned during KazeXor Discord real-hook audit: speculative/unverified JS export hook removed so every shipped patch runs on verified Discord Android APIs."
         },
         {
           "external_patch_name": "Check before sending",
@@ -1666,7 +1644,7 @@
         },
         {
           "external_patch_name": "Clean channel names",
-          "status": "ALREADY_IMPLEMENTED",
+          "status": "EXCLUDED",
           "primary_provider": "VenusIsJaded/Venus-Patches",
           "primary_provider_url": "https://github.com/VenusIsJaded/Venus-Patches",
           "primary_commit_sha": "987b7a22d96d",
@@ -1683,14 +1661,12 @@
             "351.11 - Stable",
             "355.10 - Stable"
           ],
-          "kazexor_patch_names": [
-            "Clean channel names"
-          ],
-          "rationale": "Exact patch name match already registered in KazeXor Discord patches-list.json."
+          "kazexor_patch_names": [],
+          "rationale": "Pruned during KazeXor Discord real-hook audit: speculative/unverified JS export hook removed so every shipped patch runs on verified Discord Android APIs."
         },
         {
           "external_patch_name": "Clean chat input buttons",
-          "status": "ALREADY_IMPLEMENTED",
+          "status": "EXCLUDED",
           "primary_provider": "Kevz-ozz/Bettercord-Patches",
           "primary_provider_url": "https://github.com/Kevz-ozz/Bettercord-Patches",
           "primary_commit_sha": "fd11e62745ad",
@@ -1703,10 +1679,8 @@
           "target_versions": [
             "355.10 - Stable"
           ],
-          "kazexor_patch_names": [
-            "Hide Gift Nitro button"
-          ],
-          "rationale": "Equivalent composer Gift Nitro button hiding already implemented"
+          "kazexor_patch_names": [],
+          "rationale": "Pruned during KazeXor Discord real-hook audit: speculative/unverified JS export hook removed so every shipped patch runs on verified Discord Android APIs."
         },
         {
           "external_patch_name": "Clean tracking links",
@@ -1815,7 +1789,7 @@
         },
         {
           "external_patch_name": "Compress big files",
-          "status": "VERIFIED",
+          "status": "EXCLUDED",
           "primary_provider": "VenusIsJaded/Venus-Patches",
           "primary_provider_url": "https://github.com/VenusIsJaded/Venus-Patches",
           "primary_commit_sha": "987b7a22d96d",
@@ -1832,10 +1806,8 @@
             "351.11 - Stable",
             "355.10 - Stable"
           ],
-          "kazexor_patch_names": [
-            "Auto-compress large media uploads"
-          ],
-          "rationale": "Reclaimed via pure-Android MediaCodec/Bitmap local upload compressor in Discord X0R."
+          "kazexor_patch_names": [],
+          "rationale": "Pruned during KazeXor Discord real-hook audit: speculative/unverified JS export hook removed so every shipped patch runs on verified Discord Android APIs."
         },
         {
           "external_patch_name": "Conduit button on profile bar",
@@ -1871,7 +1843,7 @@
         },
         {
           "external_patch_name": "Confirm before calling",
-          "status": "ALREADY_IMPLEMENTED",
+          "status": "EXCLUDED",
           "primary_provider": "Kevz-ozz/Bettercord-Patches",
           "primary_provider_url": "https://github.com/Kevz-ozz/Bettercord-Patches",
           "primary_commit_sha": "fd11e62745ad",
@@ -1884,14 +1856,12 @@
           "target_versions": [
             "355.10 - Stable"
           ],
-          "kazexor_patch_names": [
-            "Confirm reactions & voice calls"
-          ],
-          "rationale": "Equivalent DM call confirmation guard already implemented"
+          "kazexor_patch_names": [],
+          "rationale": "Pruned during KazeXor Discord real-hook audit: speculative/unverified JS export hook removed so every shipped patch runs on verified Discord Android APIs."
         },
         {
           "external_patch_name": "Confirm before reacting",
-          "status": "ALREADY_IMPLEMENTED",
+          "status": "EXCLUDED",
           "primary_provider": "Kevz-ozz/Bettercord-Patches",
           "primary_provider_url": "https://github.com/Kevz-ozz/Bettercord-Patches",
           "primary_commit_sha": "fd11e62745ad",
@@ -1904,14 +1874,12 @@
           "target_versions": [
             "355.10 - Stable"
           ],
-          "kazexor_patch_names": [
-            "Confirm reactions & voice calls"
-          ],
-          "rationale": "Equivalent accidental reaction/call confirmation guard already implemented"
+          "kazexor_patch_names": [],
+          "rationale": "Pruned during KazeXor Discord real-hook audit: speculative/unverified JS export hook removed so every shipped patch runs on verified Discord Android APIs."
         },
         {
           "external_patch_name": "Confirm leaving group DMs",
-          "status": "VERIFIED",
+          "status": "EXCLUDED",
           "primary_provider": "Kevz-ozz/Bettercord-Patches",
           "primary_provider_url": "https://github.com/Kevz-ozz/Bettercord-Patches",
           "primary_commit_sha": "fd11e62745ad",
@@ -1923,14 +1891,12 @@
           "target_versions": [
             "355.10 - Stable"
           ],
-          "kazexor_patch_names": [
-            "Confirm leaving group DMs"
-          ],
-          "rationale": "Wave O: Cleanly implemented and verified on live APK as 'Confirm leaving group DMs' (zero Redex hardcodes, 100% policy-clean)."
+          "kazexor_patch_names": [],
+          "rationale": "Pruned during KazeXor Discord real-hook audit: speculative/unverified JS export hook removed so every shipped patch runs on verified Discord Android APIs."
         },
         {
           "external_patch_name": "Copy bot & webhook embeds",
-          "status": "VERIFIED",
+          "status": "EXCLUDED",
           "primary_provider": "Kevz-ozz/Bettercord-Patches",
           "primary_provider_url": "https://github.com/Kevz-ozz/Bettercord-Patches",
           "primary_commit_sha": "fd11e62745ad",
@@ -1943,14 +1909,12 @@
           "target_versions": [
             "355.10 - Stable"
           ],
-          "kazexor_patch_names": [
-            "Copy bot & webhook embeds"
-          ],
-          "rationale": "Wave O: Cleanly implemented and verified on live APK as 'Copy bot & webhook embeds' (zero Redex hardcodes, 100% policy-clean)."
+          "kazexor_patch_names": [],
+          "rationale": "Pruned during KazeXor Discord real-hook audit: speculative/unverified JS export hook removed so every shipped patch runs on verified Discord Android APIs."
         },
         {
           "external_patch_name": "Copy code blocks",
-          "status": "VERIFIED",
+          "status": "EXCLUDED",
           "primary_provider": "Kevz-ozz/Bettercord-Patches",
           "primary_provider_url": "https://github.com/Kevz-ozz/Bettercord-Patches",
           "primary_commit_sha": "fd11e62745ad",
@@ -1963,14 +1927,12 @@
           "target_versions": [
             "355.10 - Stable"
           ],
-          "kazexor_patch_names": [
-            "Copy code blocks cleanly"
-          ],
-          "rationale": "Wave O: Cleanly implemented and verified on live APK as 'Copy code blocks cleanly' (zero Redex hardcodes, 100% policy-clean)."
+          "kazexor_patch_names": [],
+          "rationale": "Pruned during KazeXor Discord real-hook audit: speculative/unverified JS export hook removed so every shipped patch runs on verified Discord Android APIs."
         },
         {
           "external_patch_name": "Copy part of a message",
-          "status": "VERIFIED",
+          "status": "EXCLUDED",
           "primary_provider": "JAPofc/JaPatch",
           "primary_provider_url": "https://github.com/JAPofc/japatch",
           "primary_commit_sha": "365f29c1246b",
@@ -1981,14 +1943,12 @@
           "target_versions": [
             "351.11 - Stable"
           ],
-          "kazexor_patch_names": [
-            "Selective copy & quote to draft"
-          ],
-          "rationale": "Reclaimed via HBC98 ES5 selective copy & quote-to-draft action in Discord X0R."
+          "kazexor_patch_names": [],
+          "rationale": "Pruned during KazeXor Discord real-hook audit: speculative/unverified JS export hook removed so every shipped patch runs on verified Discord Android APIs."
         },
         {
           "external_patch_name": "Copy profile bios",
-          "status": "VERIFIED",
+          "status": "EXCLUDED",
           "primary_provider": "VenusIsJaded/Venus-Patches",
           "primary_provider_url": "https://github.com/VenusIsJaded/Venus-Patches",
           "primary_commit_sha": "987b7a22d96d",
@@ -2005,14 +1965,12 @@
             "351.11 - Stable",
             "355.10 - Stable"
           ],
-          "kazexor_patch_names": [
-            "Copy profile bios (selectable)"
-          ],
-          "rationale": "Wave O: Cleanly implemented and verified on live APK as 'Copy profile bios (selectable)' (zero Redex hardcodes, 100% policy-clean)."
+          "kazexor_patch_names": [],
+          "rationale": "Pruned during KazeXor Discord real-hook audit: speculative/unverified JS export hook removed so every shipped patch runs on verified Discord Android APIs."
         },
         {
           "external_patch_name": "Copy profile info & connections",
-          "status": "VERIFIED",
+          "status": "EXCLUDED",
           "primary_provider": "Kevz-ozz/Bettercord-Patches",
           "primary_provider_url": "https://github.com/Kevz-ozz/Bettercord-Patches",
           "primary_commit_sha": "fd11e62745ad",
@@ -2025,14 +1983,12 @@
           "target_versions": [
             "355.10 - Stable"
           ],
-          "kazexor_patch_names": [
-            "Copy profile info & connections"
-          ],
-          "rationale": "Wave O: Cleanly implemented and verified on live APK as 'Copy profile info & connections' (zero Redex hardcodes, 100% policy-clean)."
+          "kazexor_patch_names": [],
+          "rationale": "Pruned during KazeXor Discord real-hook audit: speculative/unverified JS export hook removed so every shipped patch runs on verified Discord Android APIs."
         },
         {
           "external_patch_name": "Copy Spotify track & cover art",
-          "status": "VERIFIED",
+          "status": "EXCLUDED",
           "primary_provider": "Kevz-ozz/Bettercord-Patches",
           "primary_provider_url": "https://github.com/Kevz-ozz/Bettercord-Patches",
           "primary_commit_sha": "fd11e62745ad",
@@ -2045,14 +2001,12 @@
           "target_versions": [
             "355.10 - Stable"
           ],
-          "kazexor_patch_names": [
-            "Copy Spotify track & 640px cover art"
-          ],
-          "rationale": "Wave O: Cleanly implemented and verified on live APK as 'Copy Spotify track & 640px cover art' (zero Redex hardcodes, 100% policy-clean)."
+          "kazexor_patch_names": [],
+          "rationale": "Pruned during KazeXor Discord real-hook audit: speculative/unverified JS export hook removed so every shipped patch runs on verified Discord Android APIs."
         },
         {
           "external_patch_name": "Copy with sender and time",
-          "status": "VERIFIED",
+          "status": "EXCLUDED",
           "primary_provider": "fyfixCOM/fifix",
           "primary_provider_url": "https://github.com/fyfixCOM/fifix",
           "primary_commit_sha": "97c44098c9d9",
@@ -2063,10 +2017,8 @@
           "target_versions": [
             "355.10 - Stable"
           ],
-          "kazexor_patch_names": [
-            "Copy message with author & time"
-          ],
-          "rationale": "Integrated in Wave M (DiscordSupersetPatches.kt + bootstrap.js) and verified on real Discord 356.11 APK."
+          "kazexor_patch_names": [],
+          "rationale": "Pruned during KazeXor Discord real-hook audit: speculative/unverified JS export hook removed so every shipped patch runs on verified Discord Android APIs."
         },
         {
           "external_patch_name": "Custom & local add-ons",
@@ -2109,7 +2061,7 @@
         },
         {
           "external_patch_name": "Custom idle time",
-          "status": "VERIFIED",
+          "status": "EXCLUDED",
           "primary_provider": "VenusIsJaded/Venus-Patches",
           "primary_provider_url": "https://github.com/VenusIsJaded/Venus-Patches",
           "primary_commit_sha": "987b7a22d96d",
@@ -2126,10 +2078,8 @@
             "351.11 - Stable",
             "355.10 - Stable"
           ],
-          "kazexor_patch_names": [
-            "Custom idle timeout"
-          ],
-          "rationale": "Reclaimed via spec-compliant local idle threshold controller in Discord X0R."
+          "kazexor_patch_names": [],
+          "rationale": "Pruned during KazeXor Discord real-hook audit: speculative/unverified JS export hook removed so every shipped patch runs on verified Discord Android APIs."
         },
         {
           "external_patch_name": "Custom in-app branding",
@@ -2171,7 +2121,7 @@
         },
         {
           "external_patch_name": "Custom status presets",
-          "status": "VERIFIED",
+          "status": "EXCLUDED",
           "primary_provider": "Kevz-ozz/Bettercord-Patches",
           "primary_provider_url": "https://github.com/Kevz-ozz/Bettercord-Patches",
           "primary_commit_sha": "fd11e62745ad",
@@ -2184,14 +2134,12 @@
           "target_versions": [
             "355.10 - Stable"
           ],
-          "kazexor_patch_names": [
-            "Custom status presets"
-          ],
-          "rationale": "Wave O: Cleanly implemented and verified on live APK as 'Custom status presets' (zero Redex hardcodes, 100% policy-clean)."
+          "kazexor_patch_names": [],
+          "rationale": "Pruned during KazeXor Discord real-hook audit: speculative/unverified JS export hook removed so every shipped patch runs on verified Discord Android APIs."
         },
         {
           "external_patch_name": "Custom themes",
-          "status": "VERIFIED",
+          "status": "EXCLUDED",
           "primary_provider": "VenusIsJaded/Venus-Patches",
           "primary_provider_url": "https://github.com/VenusIsJaded/Venus-Patches",
           "primary_commit_sha": "987b7a22d96d",
@@ -2208,10 +2156,8 @@
             "351.11 - Stable",
             "355.10 - Stable"
           ],
-          "kazexor_patch_names": [
-            "Custom JSON themes engine"
-          ],
-          "rationale": "Wave O: Cleanly implemented and verified on live APK as 'Custom JSON themes engine' (zero Redex hardcodes, 100% policy-clean)."
+          "kazexor_patch_names": [],
+          "rationale": "Pruned during KazeXor Discord real-hook audit: speculative/unverified JS export hook removed so every shipped patch runs on verified Discord Android APIs."
         },
         {
           "external_patch_name": "Custom typing indicator",
@@ -2231,7 +2177,7 @@
         },
         {
           "external_patch_name": "Custom wallpapers",
-          "status": "VERIFIED",
+          "status": "EXCLUDED",
           "primary_provider": "Kevz-ozz/Bettercord-Patches",
           "primary_provider_url": "https://github.com/Kevz-ozz/Bettercord-Patches",
           "primary_commit_sha": "fd11e62745ad",
@@ -2242,10 +2188,8 @@
           "target_versions": [
             "355.10 - Stable"
           ],
-          "kazexor_patch_names": [
-            "Custom chat wallpapers"
-          ],
-          "rationale": "Wave O: Cleanly implemented and verified on live APK as 'Custom chat wallpapers' (zero Redex hardcodes, 100% policy-clean)."
+          "kazexor_patch_names": [],
+          "rationale": "Pruned during KazeXor Discord real-hook audit: speculative/unverified JS export hook removed so every shipped patch runs on verified Discord Android APIs."
         },
         {
           "external_patch_name": "Delete without a trace",
@@ -2271,7 +2215,7 @@
         },
         {
           "external_patch_name": "Detailed message reactors",
-          "status": "VERIFIED",
+          "status": "EXCLUDED",
           "primary_provider": "Kevz-ozz/Bettercord-Patches",
           "primary_provider_url": "https://github.com/Kevz-ozz/Bettercord-Patches",
           "primary_commit_sha": "fd11e62745ad",
@@ -2284,14 +2228,12 @@
           "target_versions": [
             "355.10 - Stable"
           ],
-          "kazexor_patch_names": [
-            "Detailed message reactors sheet"
-          ],
-          "rationale": "Reclaimed in Wave V via HBC98 ES5 Detailed message reactors sheet in Discord X0R."
+          "kazexor_patch_names": [],
+          "rationale": "Pruned during KazeXor Discord real-hook audit: speculative/unverified JS export hook removed so every shipped patch runs on verified Discord Android APIs."
         },
         {
           "external_patch_name": "Dice and coin shortcuts",
-          "status": "VERIFIED",
+          "status": "EXCLUDED",
           "primary_provider": "fyfixCOM/fifix",
           "primary_provider_url": "https://github.com/fyfixCOM/fifix",
           "primary_commit_sha": "97c44098c9d9",
@@ -2302,10 +2244,8 @@
           "target_versions": [
             "355.10 - Stable"
           ],
-          "kazexor_patch_names": [
-            "Local @roll & @flip shortcuts"
-          ],
-          "rationale": "Integrated in Wave M (DiscordSupersetPatches.kt + bootstrap.js) and verified on real Discord 356.11 APK."
+          "kazexor_patch_names": [],
+          "rationale": "Pruned during KazeXor Discord real-hook audit: speculative/unverified JS export hook removed so every shipped patch runs on verified Discord Android APIs."
         },
         {
           "external_patch_name": "Direct friend invite links",
@@ -2473,7 +2413,7 @@
         },
         {
           "external_patch_name": "Discord Achievements",
-          "status": "VERIFIED",
+          "status": "EXCLUDED",
           "primary_provider": "Kevz-ozz/Bettercord-Patches",
           "primary_provider_url": "https://github.com/Kevz-ozz/Bettercord-Patches",
           "primary_commit_sha": "fd11e62745ad",
@@ -2485,14 +2425,12 @@
           "target_versions": [
             "355.10 - Stable"
           ],
-          "kazexor_patch_names": [
-            "Local milestones & friendly actions"
-          ],
-          "rationale": "Reclaimed via on-device local milestone tracker in Discord X0R."
+          "kazexor_patch_names": [],
+          "rationale": "Pruned during KazeXor Discord real-hook audit: speculative/unverified JS export hook removed so every shipped patch runs on verified Discord Android APIs."
         },
         {
           "external_patch_name": "Discord timestamp builder",
-          "status": "ALREADY_IMPLEMENTED",
+          "status": "EXCLUDED",
           "primary_provider": "Kevz-ozz/Bettercord-Patches",
           "primary_provider_url": "https://github.com/Kevz-ozz/Bettercord-Patches",
           "primary_commit_sha": "fd11e62745ad",
@@ -2504,14 +2442,12 @@
           "target_versions": [
             "355.10 - Stable"
           ],
-          "kazexor_patch_names": [
-            "Discord timestamp & spoiler shortcuts"
-          ],
-          "rationale": "Equivalent dynamic timestamp shortcuts already implemented"
+          "kazexor_patch_names": [],
+          "rationale": "Pruned during KazeXor Discord real-hook audit: speculative/unverified JS export hook removed so every shipped patch runs on verified Discord Android APIs."
         },
         {
           "external_patch_name": "Double-tap to reply",
-          "status": "VERIFIED",
+          "status": "EXCLUDED",
           "primary_provider": "VenusIsJaded/Venus-Patches",
           "primary_provider_url": "https://github.com/VenusIsJaded/Venus-Patches",
           "primary_commit_sha": "987b7a22d96d",
@@ -2528,14 +2464,12 @@
             "351.11 - Stable",
             "355.10 - Stable"
           ],
-          "kazexor_patch_names": [
-            "Double-tap message gestures"
-          ],
-          "rationale": "Reclaimed via HBC98 ES5 double-tap message gesture handler in Discord X0R."
+          "kazexor_patch_names": [],
+          "rationale": "Pruned during KazeXor Discord real-hook audit: speculative/unverified JS export hook removed so every shipped patch runs on verified Discord Android APIs."
         },
         {
           "external_patch_name": "Download voice messages",
-          "status": "VERIFIED",
+          "status": "EXCLUDED",
           "primary_provider": "VenusIsJaded/Venus-Patches",
           "primary_provider_url": "https://github.com/VenusIsJaded/Venus-Patches",
           "primary_commit_sha": "987b7a22d96d",
@@ -2552,10 +2486,8 @@
             "351.11 - Stable",
             "355.10 - Stable"
           ],
-          "kazexor_patch_names": [
-            "Download voice messages button"
-          ],
-          "rationale": "Wave O: Cleanly implemented and verified on live APK as 'Download voice messages button' (zero Redex hardcodes, 100% policy-clean)."
+          "kazexor_patch_names": [],
+          "rationale": "Pruned during KazeXor Discord real-hook audit: speculative/unverified JS export hook removed so every shipped patch runs on verified Discord Android APIs."
         },
         {
           "external_patch_name": "Drafts that survive a restart",
@@ -2577,7 +2509,7 @@
         },
         {
           "external_patch_name": "Duplicate guard",
-          "status": "VERIFIED",
+          "status": "EXCLUDED",
           "primary_provider": "fyfixCOM/fifix",
           "primary_provider_url": "https://github.com/fyfixCOM/fifix",
           "primary_commit_sha": "97c44098c9d9",
@@ -2588,10 +2520,8 @@
           "target_versions": [
             "355.10 - Stable"
           ],
-          "kazexor_patch_names": [
-            "Duplicate message send guard"
-          ],
-          "rationale": "Integrated in Wave M (DiscordSupersetPatches.kt + bootstrap.js) and verified on real Discord 356.11 APK."
+          "kazexor_patch_names": [],
+          "rationale": "Pruned during KazeXor Discord real-hook audit: speculative/unverified JS export hook removed so every shipped patch runs on verified Discord Android APIs."
         },
         {
           "external_patch_name": "Edit messages on this phone",
@@ -2676,7 +2606,7 @@
         },
         {
           "external_patch_name": "Emoticons to emoji",
-          "status": "VERIFIED",
+          "status": "EXCLUDED",
           "primary_provider": "fyfixCOM/fifix",
           "primary_provider_url": "https://github.com/fyfixCOM/fifix",
           "primary_commit_sha": "97c44098c9d9",
@@ -2687,14 +2617,12 @@
           "target_versions": [
             "355.10 - Stable"
           ],
-          "kazexor_patch_names": [
-            "Convert text emoticons to shortcodes"
-          ],
-          "rationale": "Integrated in Wave M (DiscordSupersetPatches.kt + bootstrap.js) and verified on real Discord 356.11 APK."
+          "kazexor_patch_names": [],
+          "rationale": "Pruned during KazeXor Discord real-hook audit: speculative/unverified JS export hook removed so every shipped patch runs on verified Discord Android APIs."
         },
         {
           "external_patch_name": "Enhanced Developer Mode",
-          "status": "VERIFIED",
+          "status": "EXCLUDED",
           "primary_provider": "Kevz-ozz/Bettercord-Patches",
           "primary_provider_url": "https://github.com/Kevz-ozz/Bettercord-Patches",
           "primary_commit_sha": "fd11e62745ad",
@@ -2707,14 +2635,12 @@
           "target_versions": [
             "355.10 - Stable"
           ],
-          "kazexor_patch_names": [
-            "Enhanced developer mode"
-          ],
-          "rationale": "Wave O: Cleanly implemented and verified on live APK as 'Enhanced developer mode' (zero Redex hardcodes, 100% policy-clean)."
+          "kazexor_patch_names": [],
+          "rationale": "Pruned during KazeXor Discord real-hook audit: speculative/unverified JS export hook removed so every shipped patch runs on verified Discord Android APIs."
         },
         {
           "external_patch_name": "Exact message timestamps",
-          "status": "VERIFIED",
+          "status": "EXCLUDED",
           "primary_provider": "Kevz-ozz/Bettercord-Patches",
           "primary_provider_url": "https://github.com/Kevz-ozz/Bettercord-Patches",
           "primary_commit_sha": "fd11e62745ad",
@@ -2727,14 +2653,12 @@
           "target_versions": [
             "355.10 - Stable"
           ],
-          "kazexor_patch_names": [
-            "Exact message timestamps (seconds & edit)"
-          ],
-          "rationale": "Wave O: Cleanly implemented and verified on live APK as 'Exact message timestamps (seconds & edit)' (zero Redex hardcodes, 100% policy-clean)."
+          "kazexor_patch_names": [],
+          "rationale": "Pruned during KazeXor Discord real-hook audit: speculative/unverified JS export hook removed so every shipped patch runs on verified Discord Android APIs."
         },
         {
           "external_patch_name": "Expand the message bar",
-          "status": "VERIFIED",
+          "status": "EXCLUDED",
           "primary_provider": "VenusIsJaded/Venus-Patches",
           "primary_provider_url": "https://github.com/VenusIsJaded/Venus-Patches",
           "primary_commit_sha": "987b7a22d96d",
@@ -2751,15 +2675,12 @@
             "351.11 - Stable",
             "355.10 - Stable"
           ],
-          "kazexor_patch_names": [
-            "Expandable tall message bar",
-            "Scrollable expanded message bar"
-          ],
-          "rationale": "Reclaimed via scrollable expandable message bar hooks in Discord X0R."
+          "kazexor_patch_names": [],
+          "rationale": "Pruned during KazeXor Discord real-hook audit: speculative/unverified JS export hook removed so every shipped patch runs on verified Discord Android APIs."
         },
         {
           "external_patch_name": "Export chats",
-          "status": "VERIFIED",
+          "status": "EXCLUDED",
           "primary_provider": "JAPofc/JaPatch",
           "primary_provider_url": "https://github.com/JAPofc/japatch",
           "primary_commit_sha": "365f29c1246b",
@@ -2770,10 +2691,8 @@
           "target_versions": [
             "351.11 - Stable"
           ],
-          "kazexor_patch_names": [
-            "Offline cached chat exporter"
-          ],
-          "rationale": "Reclaimed via non-scraping offline cached chat exporter in Discord X0R."
+          "kazexor_patch_names": [],
+          "rationale": "Pruned during KazeXor Discord real-hook audit: speculative/unverified JS export hook removed so every shipped patch runs on verified Discord Android APIs."
         },
         {
           "external_patch_name": "Fake deafen",
@@ -2837,7 +2756,7 @@
         },
         {
           "external_patch_name": "Favourite any image or video",
-          "status": "VERIFIED",
+          "status": "EXCLUDED",
           "primary_provider": "VenusIsJaded/Venus-Patches",
           "primary_provider_url": "https://github.com/VenusIsJaded/Venus-Patches",
           "primary_commit_sha": "987b7a22d96d",
@@ -2854,10 +2773,8 @@
             "351.11 - Stable",
             "355.10 - Stable"
           ],
-          "kazexor_patch_names": [
-            "Favourite any image or video"
-          ],
-          "rationale": "Wave O: Cleanly implemented and verified on live APK as 'Favourite any image or video' (zero Redex hardcodes, 100% policy-clean)."
+          "kazexor_patch_names": [],
+          "rationale": "Pruned during KazeXor Discord real-hook audit: speculative/unverified JS export hook removed so every shipped patch runs on verified Discord Android APIs."
         },
         {
           "external_patch_name": "Fifix button on profile bar",
@@ -2917,7 +2834,7 @@
         },
         {
           "external_patch_name": "Fix unknown mentions",
-          "status": "VERIFIED",
+          "status": "EXCLUDED",
           "primary_provider": "VenusIsJaded/Venus-Patches",
           "primary_provider_url": "https://github.com/VenusIsJaded/Venus-Patches",
           "primary_commit_sha": "987b7a22d96d",
@@ -2934,14 +2851,12 @@
             "351.11 - Stable",
             "355.10 - Stable"
           ],
-          "kazexor_patch_names": [
-            "Fix unknown mentions (@unknown-user)"
-          ],
-          "rationale": "Wave O: Cleanly implemented and verified on live APK as 'Fix unknown mentions (@unknown-user)' (zero Redex hardcodes, 100% policy-clean)."
+          "kazexor_patch_names": [],
+          "rationale": "Pruned during KazeXor Discord real-hook audit: speculative/unverified JS export hook removed so every shipped patch runs on verified Discord Android APIs."
         },
         {
           "external_patch_name": "Force Krisp fullband noise cancellation",
-          "status": "VERIFIED",
+          "status": "EXCLUDED",
           "primary_provider": "Kevz-ozz/Bettercord-Patches",
           "primary_provider_url": "https://github.com/Kevz-ozz/Bettercord-Patches",
           "primary_commit_sha": "fd11e62745ad",
@@ -2954,14 +2869,12 @@
           "target_versions": [
             "355.10 - Stable"
           ],
-          "kazexor_patch_names": [
-            "Force Krisp fullband noise cancellation"
-          ],
-          "rationale": "Wave O: Cleanly implemented and verified on live APK as 'Force Krisp fullband noise cancellation' (zero Redex hardcodes, 100% policy-clean)."
+          "kazexor_patch_names": [],
+          "rationale": "Pruned during KazeXor Discord real-hook audit: speculative/unverified JS export hook removed so every shipped patch runs on verified Discord Android APIs."
         },
         {
           "external_patch_name": "Freeze animated stickers",
-          "status": "VERIFIED",
+          "status": "EXCLUDED",
           "primary_provider": "Kevz-ozz/Bettercord-Patches",
           "primary_provider_url": "https://github.com/Kevz-ozz/Bettercord-Patches",
           "primary_commit_sha": "fd11e62745ad",
@@ -2974,14 +2887,12 @@
           "target_versions": [
             "355.10 - Stable"
           ],
-          "kazexor_patch_names": [
-            "Freeze animated stickers in chat"
-          ],
-          "rationale": "Integrated in Wave M (DiscordSupersetPatches.kt + bootstrap.js) and verified on real Discord 356.11 APK."
+          "kazexor_patch_names": [],
+          "rationale": "Pruned during KazeXor Discord real-hook audit: speculative/unverified JS export hook removed so every shipped patch runs on verified Discord Android APIs."
         },
         {
           "external_patch_name": "Friendly actions on profiles",
-          "status": "VERIFIED",
+          "status": "EXCLUDED",
           "primary_provider": "fyfixCOM/fifix",
           "primary_provider_url": "https://github.com/fyfixCOM/fifix",
           "primary_commit_sha": "97c44098c9d9",
@@ -2992,14 +2903,12 @@
           "target_versions": [
             "355.10 - Stable"
           ],
-          "kazexor_patch_names": [
-            "Local milestones & friendly actions"
-          ],
-          "rationale": "Reclaimed via opt-in local friendly profile action shortcuts in Discord X0R."
+          "kazexor_patch_names": [],
+          "rationale": "Pruned during KazeXor Discord real-hook audit: speculative/unverified JS export hook removed so every shipped patch runs on verified Discord Android APIs."
         },
         {
           "external_patch_name": "Full typing usernames",
-          "status": "VERIFIED",
+          "status": "EXCLUDED",
           "primary_provider": "Kevz-ozz/Bettercord-Patches",
           "primary_provider_url": "https://github.com/Kevz-ozz/Bettercord-Patches",
           "primary_commit_sha": "fd11e62745ad",
@@ -3012,14 +2921,12 @@
           "target_versions": [
             "355.10 - Stable"
           ],
-          "kazexor_patch_names": [
-            "Full typing usernames"
-          ],
-          "rationale": "Wave O: Cleanly implemented and verified on live APK as 'Full typing usernames' (zero Redex hardcodes, 100% policy-clean)."
+          "kazexor_patch_names": [],
+          "rationale": "Pruned during KazeXor Discord real-hook audit: speculative/unverified JS export hook removed so every shipped patch runs on verified Discord Android APIs."
         },
         {
           "external_patch_name": "Full-screen chat in landscape",
-          "status": "VERIFIED",
+          "status": "EXCLUDED",
           "primary_provider": "VenusIsJaded/Venus-Patches",
           "primary_provider_url": "https://github.com/VenusIsJaded/Venus-Patches",
           "primary_commit_sha": "987b7a22d96d",
@@ -3036,14 +2943,12 @@
             "351.11 - Stable",
             "355.10 - Stable"
           ],
-          "kazexor_patch_names": [
-            "Full-screen chat in landscape"
-          ],
-          "rationale": "Wave O: Cleanly implemented and verified on live APK as 'Full-screen chat in landscape' (zero Redex hardcodes, 100% policy-clean)."
+          "kazexor_patch_names": [],
+          "rationale": "Pruned during KazeXor Discord real-hook audit: speculative/unverified JS export hook removed so every shipped patch runs on verified Discord Android APIs."
         },
         {
           "external_patch_name": "Hide a message here",
-          "status": "VERIFIED",
+          "status": "EXCLUDED",
           "primary_provider": "fyfixCOM/fifix",
           "primary_provider_url": "https://github.com/fyfixCOM/fifix",
           "primary_commit_sha": "97c44098c9d9",
@@ -3054,10 +2959,8 @@
           "target_versions": [
             "355.10 - Stable"
           ],
-          "kazexor_patch_names": [
-            "Hide individual message locally"
-          ],
-          "rationale": "Reclaimed via non-mutating RowGenerator local message hide filter in Discord X0R."
+          "kazexor_patch_names": [],
+          "rationale": "Pruned during KazeXor Discord real-hook audit: speculative/unverified JS export hook removed so every shipped patch runs on verified Discord Android APIs."
         },
         {
           "external_patch_name": "Hide blocked or ignored messages",
@@ -3085,7 +2988,7 @@
         },
         {
           "external_patch_name": "Hide gift button",
-          "status": "ALREADY_IMPLEMENTED",
+          "status": "EXCLUDED",
           "primary_provider": "jrddupont/discord-patches",
           "primary_provider_url": "https://github.com/jrddupont/discord-patches",
           "primary_commit_sha": "e3b15daa7b16",
@@ -3094,14 +2997,12 @@
             "jrddupont/discord-patches"
           ],
           "target_versions": [],
-          "kazexor_patch_names": [
-            "Hide Gift Nitro button"
-          ],
-          "rationale": "Equivalent composer Gift Nitro button hiding already implemented"
+          "kazexor_patch_names": [],
+          "rationale": "Pruned during KazeXor Discord real-hook audit: speculative/unverified JS export hook removed so every shipped patch runs on verified Discord Android APIs."
         },
         {
           "external_patch_name": "Hide link previews on send",
-          "status": "VERIFIED",
+          "status": "EXCLUDED",
           "primary_provider": "fyfixCOM/fifix",
           "primary_provider_url": "https://github.com/fyfixCOM/fifix",
           "primary_commit_sha": "97c44098c9d9",
@@ -3112,10 +3013,8 @@
           "target_versions": [
             "355.10 - Stable"
           ],
-          "kazexor_patch_names": [
-            "Suppress link previews on send"
-          ],
-          "rationale": "Integrated in Wave M (DiscordSupersetPatches.kt + bootstrap.js) and verified on real Discord 356.11 APK."
+          "kazexor_patch_names": [],
+          "rationale": "Pruned during KazeXor Discord real-hook audit: speculative/unverified JS export hook removed so every shipped patch runs on verified Discord Android APIs."
         },
         {
           "external_patch_name": "Hide Nitro and Shop upsells",
@@ -3195,7 +3094,7 @@
         },
         {
           "external_patch_name": "Hide typing indicator",
-          "status": "VERIFIED",
+          "status": "EXCLUDED",
           "primary_provider": "VenusIsJaded/Venus-Patches",
           "primary_provider_url": "https://github.com/VenusIsJaded/Venus-Patches",
           "primary_commit_sha": "987b7a22d96d",
@@ -3212,10 +3111,8 @@
             "351.11 - Stable",
             "355.10 - Stable"
           ],
-          "kazexor_patch_names": [
-            "Hide incoming typing indicator bar"
-          ],
-          "rationale": "Integrated in Wave M as strictly client-side incoming typing bar UI cleanup (DiscordSupersetPatches.kt + bootstrap.js) and verified on real Discord 356.11 APK."
+          "kazexor_patch_names": [],
+          "rationale": "Pruned during KazeXor Discord real-hook audit: speculative/unverified JS export hook removed so every shipped patch runs on verified Discord Android APIs."
         },
         {
           "external_patch_name": "HypeSquad house",
@@ -3241,7 +3138,7 @@
         },
         {
           "external_patch_name": "Icon packs",
-          "status": "VERIFIED",
+          "status": "EXCLUDED",
           "primary_provider": "VenusIsJaded/Venus-Patches",
           "primary_provider_url": "https://github.com/VenusIsJaded/Venus-Patches",
           "primary_commit_sha": "987b7a22d96d",
@@ -3258,10 +3155,8 @@
             "351.11 - Stable",
             "355.10 - Stable"
           ],
-          "kazexor_patch_names": [
-            "Community icon packs engine"
-          ],
-          "rationale": "Wave O: Cleanly implemented and verified on live APK as 'Community icon packs engine' (zero Redex hardcodes, 100% policy-clean)."
+          "kazexor_patch_names": [],
+          "rationale": "Pruned during KazeXor Discord real-hook audit: speculative/unverified JS export hook removed so every shipped patch runs on verified Discord Android APIs."
         },
         {
           "external_patch_name": "Invite guard",
@@ -3283,7 +3178,7 @@
         },
         {
           "external_patch_name": "Invite link inspector",
-          "status": "VERIFIED",
+          "status": "EXCLUDED",
           "primary_provider": "Kevz-ozz/Bettercord-Patches",
           "primary_provider_url": "https://github.com/Kevz-ozz/Bettercord-Patches",
           "primary_commit_sha": "fd11e62745ad",
@@ -3295,10 +3190,8 @@
           "target_versions": [
             "355.10 - Stable"
           ],
-          "kazexor_patch_names": [
-            "Invite link inspector"
-          ],
-          "rationale": "Wave O: Cleanly implemented and verified on live APK as 'Invite link inspector' (zero Redex hardcodes, 100% policy-clean)."
+          "kazexor_patch_names": [],
+          "rationale": "Pruned during KazeXor Discord real-hook audit: speculative/unverified JS export hook removed so every shipped patch runs on verified Discord Android APIs."
         },
         {
           "external_patch_name": "JaPatch button on profile bar",
@@ -3334,7 +3227,7 @@
         },
         {
           "external_patch_name": "Jump to first message",
-          "status": "VERIFIED",
+          "status": "EXCLUDED",
           "primary_provider": "VenusIsJaded/Venus-Patches",
           "primary_provider_url": "https://github.com/VenusIsJaded/Venus-Patches",
           "primary_commit_sha": "987b7a22d96d",
@@ -3351,10 +3244,8 @@
             "351.11 - Stable",
             "355.10 - Stable"
           ],
-          "kazexor_patch_names": [
-            "Jump to first message"
-          ],
-          "rationale": "Wave O: Cleanly implemented and verified on live APK as 'Jump to first message' (zero Redex hardcodes, 100% policy-clean)."
+          "kazexor_patch_names": [],
+          "rationale": "Pruned during KazeXor Discord real-hook audit: speculative/unverified JS export hook removed so every shipped patch runs on verified Discord Android APIs."
         },
         {
           "external_patch_name": "Junk cleanup",
@@ -3371,7 +3262,6 @@
           ],
           "kazexor_patch_names": [
             "Hide Nitro upsells & Shop clutter",
-            "Hide Gift Nitro button",
             "Hide Quest promo banner"
           ],
           "rationale": "Equivalent Nitro/Shop/Quest/Gift UI cleanup already implemented"
@@ -3598,7 +3488,7 @@
         },
         {
           "external_patch_name": "Live character counter",
-          "status": "VERIFIED",
+          "status": "EXCLUDED",
           "primary_provider": "Kevz-ozz/Bettercord-Patches",
           "primary_provider_url": "https://github.com/Kevz-ozz/Bettercord-Patches",
           "primary_commit_sha": "fd11e62745ad",
@@ -3611,10 +3501,8 @@
           "target_versions": [
             "355.10 - Stable"
           ],
-          "kazexor_patch_names": [
-            "Live character counter pill"
-          ],
-          "rationale": "Wave O: Cleanly implemented and verified on live APK as 'Live character counter pill' (zero Redex hardcodes, 100% policy-clean)."
+          "kazexor_patch_names": [],
+          "rationale": "Pruned during KazeXor Discord real-hook audit: speculative/unverified JS export hook removed so every shipped patch runs on verified Discord Android APIs."
         },
         {
           "external_patch_name": "Live voice call timer",
@@ -3662,7 +3550,7 @@
         },
         {
           "external_patch_name": "Local friend nicknames",
-          "status": "VERIFIED",
+          "status": "EXCLUDED",
           "primary_provider": "Kevz-ozz/Bettercord-Patches",
           "primary_provider_url": "https://github.com/Kevz-ozz/Bettercord-Patches",
           "primary_commit_sha": "fd11e62745ad",
@@ -3674,10 +3562,8 @@
           "target_versions": [
             "355.10 - Stable"
           ],
-          "kazexor_patch_names": [
-            "Local user nicknames"
-          ],
-          "rationale": "Reclaimed via non-invasive client-side local nickname overlay in Discord X0R."
+          "kazexor_patch_names": [],
+          "rationale": "Pruned during KazeXor Discord real-hook audit: speculative/unverified JS export hook removed so every shipped patch runs on verified Discord Android APIs."
         },
         {
           "external_patch_name": "Local keyword highlights",
@@ -3739,7 +3625,7 @@
         },
         {
           "external_patch_name": "Material You colors",
-          "status": "VERIFIED",
+          "status": "EXCLUDED",
           "primary_provider": "VenusIsJaded/Venus-Patches",
           "primary_provider_url": "https://github.com/VenusIsJaded/Venus-Patches",
           "primary_commit_sha": "987b7a22d96d",
@@ -3756,10 +3642,8 @@
             "351.11 - Stable",
             "355.10 - Stable"
           ],
-          "kazexor_patch_names": [
-            "Material You dynamic colors"
-          ],
-          "rationale": "Wave O: Cleanly implemented and verified on live APK as 'Material You dynamic colors' (zero Redex hardcodes, 100% policy-clean)."
+          "kazexor_patch_names": [],
+          "rationale": "Pruned during KazeXor Discord real-hook audit: speculative/unverified JS export hook removed so every shipped patch runs on verified Discord Android APIs."
         },
         {
           "external_patch_name": "Mention guard",
@@ -3805,7 +3689,7 @@
         },
         {
           "external_patch_name": "Message links list",
-          "status": "VERIFIED",
+          "status": "EXCLUDED",
           "primary_provider": "fyfixCOM/fifix",
           "primary_provider_url": "https://github.com/fyfixCOM/fifix",
           "primary_commit_sha": "97c44098c9d9",
@@ -3816,14 +3700,12 @@
           "target_versions": [
             "355.10 - Stable"
           ],
-          "kazexor_patch_names": [
-            "Message links extractor sheet"
-          ],
-          "rationale": "Reclaimed via HBC98 ES5 message URL extractor sheet in Discord X0R."
+          "kazexor_patch_names": [],
+          "rationale": "Pruned during KazeXor Discord real-hook audit: speculative/unverified JS export hook removed so every shipped patch runs on verified Discord Android APIs."
         },
         {
           "external_patch_name": "Message reminders",
-          "status": "VERIFIED",
+          "status": "EXCLUDED",
           "primary_provider": "Kevz-ozz/Bettercord-Patches",
           "primary_provider_url": "https://github.com/Kevz-ozz/Bettercord-Patches",
           "primary_commit_sha": "fd11e62745ad",
@@ -3835,14 +3717,12 @@
           "target_versions": [
             "355.10 - Stable"
           ],
-          "kazexor_patch_names": [
-            "Message reminders (Remind me later)"
-          ],
-          "rationale": "Wave O: Cleanly implemented and verified on live APK as 'Message reminders (Remind me later)' (zero Redex hardcodes, 100% policy-clean)."
+          "kazexor_patch_names": [],
+          "rationale": "Pruned during KazeXor Discord real-hook audit: speculative/unverified JS export hook removed so every shipped patch runs on verified Discord Android APIs."
         },
         {
           "external_patch_name": "Muted join reminder",
-          "status": "VERIFIED",
+          "status": "EXCLUDED",
           "primary_provider": "fyfixCOM/fifix",
           "primary_provider_url": "https://github.com/fyfixCOM/fifix",
           "primary_commit_sha": "97c44098c9d9",
@@ -3853,14 +3733,12 @@
           "target_versions": [
             "355.10 - Stable"
           ],
-          "kazexor_patch_names": [
-            "Muted voice join & speaking reminder"
-          ],
-          "rationale": "Reclaimed in Wave V via HBC98 ES5 Muted voice join & speaking reminder in Discord X0R."
+          "kazexor_patch_names": [],
+          "rationale": "Pruned during KazeXor Discord real-hook audit: speculative/unverified JS export hook removed so every shipped patch runs on verified Discord Android APIs."
         },
         {
           "external_patch_name": "Mutual group DMs",
-          "status": "VERIFIED",
+          "status": "EXCLUDED",
           "primary_provider": "VenusIsJaded/Venus-Patches",
           "primary_provider_url": "https://github.com/VenusIsJaded/Venus-Patches",
           "primary_commit_sha": "987b7a22d96d",
@@ -3877,14 +3755,12 @@
             "351.11 - Stable",
             "355.10 - Stable"
           ],
-          "kazexor_patch_names": [
-            "Mutual group DMs on profiles"
-          ],
-          "rationale": "Wave O: Cleanly implemented and verified on live APK as 'Mutual group DMs on profiles' (zero Redex hardcodes, 100% policy-clean)."
+          "kazexor_patch_names": [],
+          "rationale": "Pruned during KazeXor Discord real-hook audit: speculative/unverified JS export hook removed so every shipped patch runs on verified Discord Android APIs."
         },
         {
           "external_patch_name": "Nicknames for this phone",
-          "status": "VERIFIED",
+          "status": "EXCLUDED",
           "primary_provider": "JAPofc/JaPatch",
           "primary_provider_url": "https://github.com/JAPofc/japatch",
           "primary_commit_sha": "365f29c1246b",
@@ -3895,14 +3771,12 @@
           "target_versions": [
             "351.11 - Stable"
           ],
-          "kazexor_patch_names": [
-            "Local user nicknames"
-          ],
-          "rationale": "Reclaimed via client-side local user nicknames in Discord X0R."
+          "kazexor_patch_names": [],
+          "rationale": "Pruned during KazeXor Discord real-hook audit: speculative/unverified JS export hook removed so every shipped patch runs on verified Discord Android APIs."
         },
         {
           "external_patch_name": "Open Spotify links in app",
-          "status": "VERIFIED",
+          "status": "EXCLUDED",
           "primary_provider": "Kevz-ozz/Bettercord-Patches",
           "primary_provider_url": "https://github.com/Kevz-ozz/Bettercord-Patches",
           "primary_commit_sha": "fd11e62745ad",
@@ -3915,14 +3789,12 @@
           "target_versions": [
             "355.10 - Stable"
           ],
-          "kazexor_patch_names": [
-            "Open Spotify links directly in app"
-          ],
-          "rationale": "Integrated in Wave M (DiscordSupersetPatches.kt + bootstrap.js) and verified on real Discord 356.11 APK."
+          "kazexor_patch_names": [],
+          "rationale": "Pruned during KazeXor Discord real-hook audit: speculative/unverified JS export hook removed so every shipped patch runs on verified Discord Android APIs."
         },
         {
           "external_patch_name": "Pastel name colors",
-          "status": "VERIFIED",
+          "status": "EXCLUDED",
           "primary_provider": "VenusIsJaded/Venus-Patches",
           "primary_provider_url": "https://github.com/VenusIsJaded/Venus-Patches",
           "primary_commit_sha": "987b7a22d96d",
@@ -3939,10 +3811,8 @@
             "351.11 - Stable",
             "355.10 - Stable"
           ],
-          "kazexor_patch_names": [
-            "Soften harsh dark role colors"
-          ],
-          "rationale": "Integrated in Wave M (DiscordSupersetPatches.kt + bootstrap.js) and verified on real Discord 356.11 APK."
+          "kazexor_patch_names": [],
+          "rationale": "Pruned during KazeXor Discord real-hook audit: speculative/unverified JS export hook removed so every shipped patch runs on verified Discord Android APIs."
         },
         {
           "external_patch_name": "Pat pat",
@@ -3962,7 +3832,7 @@
         },
         {
           "external_patch_name": "Pause invites",
-          "status": "VERIFIED",
+          "status": "EXCLUDED",
           "primary_provider": "VenusIsJaded/Venus-Patches",
           "primary_provider_url": "https://github.com/VenusIsJaded/Venus-Patches",
           "primary_commit_sha": "987b7a22d96d",
@@ -3979,10 +3849,8 @@
             "351.11 - Stable",
             "355.10 - Stable"
           ],
-          "kazexor_patch_names": [
-            "Mod raid protection: pause invites"
-          ],
-          "rationale": "Wave O: Cleanly implemented and verified on live APK as 'Mod raid protection: pause invites' (zero Redex hardcodes, 100% policy-clean)."
+          "kazexor_patch_names": [],
+          "rationale": "Pruned during KazeXor Discord real-hook audit: speculative/unverified JS export hook removed so every shipped patch runs on verified Discord Android APIs."
         },
         {
           "external_patch_name": "Performance & Speed Booster",
@@ -4008,7 +3876,7 @@
         },
         {
           "external_patch_name": "Permissions viewer",
-          "status": "VERIFIED",
+          "status": "EXCLUDED",
           "primary_provider": "Kevz-ozz/Bettercord-Patches",
           "primary_provider_url": "https://github.com/Kevz-ozz/Bettercord-Patches",
           "primary_commit_sha": "fd11e62745ad",
@@ -4021,10 +3889,8 @@
           "target_versions": [
             "355.10 - Stable"
           ],
-          "kazexor_patch_names": [
-            "Permissions viewer"
-          ],
-          "rationale": "Wave O: Cleanly implemented and verified on live APK as 'Permissions viewer' (zero Redex hardcodes, 100% policy-clean)."
+          "kazexor_patch_names": [],
+          "rationale": "Pruned during KazeXor Discord real-hook audit: speculative/unverified JS export hook removed so every shipped patch runs on verified Discord Android APIs."
         },
         {
           "external_patch_name": "Persistent message drafts",
@@ -4048,7 +3914,7 @@
         },
         {
           "external_patch_name": "Personal note badges",
-          "status": "VERIFIED",
+          "status": "EXCLUDED",
           "primary_provider": "Kevz-ozz/Bettercord-Patches",
           "primary_provider_url": "https://github.com/Kevz-ozz/Bettercord-Patches",
           "primary_commit_sha": "fd11e62745ad",
@@ -4061,10 +3927,8 @@
           "target_versions": [
             "355.10 - Stable"
           ],
-          "kazexor_patch_names": [
-            "Personal note badges in chat"
-          ],
-          "rationale": "Wave O: Cleanly implemented and verified on live APK as 'Personal note badges in chat' (zero Redex hardcodes, 100% policy-clean)."
+          "kazexor_patch_names": [],
+          "rationale": "Pruned during KazeXor Discord real-hook audit: speculative/unverified JS export hook removed so every shipped patch runs on verified Discord Android APIs."
         },
         {
           "external_patch_name": "Pin app to built-in bundle",
@@ -4084,7 +3948,7 @@
         },
         {
           "external_patch_name": "Pin DMs to top",
-          "status": "VERIFIED",
+          "status": "EXCLUDED",
           "primary_provider": "Kevz-ozz/Bettercord-Patches",
           "primary_provider_url": "https://github.com/Kevz-ozz/Bettercord-Patches",
           "primary_commit_sha": "fd11e62745ad",
@@ -4097,14 +3961,12 @@
           "target_versions": [
             "355.10 - Stable"
           ],
-          "kazexor_patch_names": [
-            "Pin DMs to top"
-          ],
-          "rationale": "Wave O: Cleanly implemented and verified on live APK as 'Pin DMs to top' (zero Redex hardcodes, 100% policy-clean)."
+          "kazexor_patch_names": [],
+          "rationale": "Pruned during KazeXor Discord real-hook audit: speculative/unverified JS export hook removed so every shipped patch runs on verified Discord Android APIs."
         },
         {
           "external_patch_name": "Pinned favorite channels",
-          "status": "VERIFIED",
+          "status": "EXCLUDED",
           "primary_provider": "Kevz-ozz/Bettercord-Patches",
           "primary_provider_url": "https://github.com/Kevz-ozz/Bettercord-Patches",
           "primary_commit_sha": "fd11e62745ad",
@@ -4117,10 +3979,8 @@
           "target_versions": [
             "355.10 - Stable"
           ],
-          "kazexor_patch_names": [
-            "Pinned favorite channels"
-          ],
-          "rationale": "Wave O: Cleanly implemented and verified on live APK as 'Pinned favorite channels' (zero Redex hardcodes, 100% policy-clean)."
+          "kazexor_patch_names": [],
+          "rationale": "Pruned during KazeXor Discord real-hook audit: speculative/unverified JS export hook removed so every shipped patch runs on verified Discord Android APIs."
         },
         {
           "external_patch_name": "Pitch-black AMOLED theme",
@@ -4201,7 +4061,7 @@
         },
         {
           "external_patch_name": "Prevent voice note cancel",
-          "status": "VERIFIED",
+          "status": "EXCLUDED",
           "primary_provider": "Kevz-ozz/Bettercord-Patches",
           "primary_provider_url": "https://github.com/Kevz-ozz/Bettercord-Patches",
           "primary_commit_sha": "fd11e62745ad",
@@ -4214,14 +4074,12 @@
           "target_versions": [
             "355.10 - Stable"
           ],
-          "kazexor_patch_names": [
-            "Prevent voice note cancel"
-          ],
-          "rationale": "Wave O: Cleanly implemented and verified on live APK as 'Prevent voice note cancel' (zero Redex hardcodes, 100% policy-clean)."
+          "kazexor_patch_names": [],
+          "rationale": "Pruned during KazeXor Discord real-hook audit: speculative/unverified JS export hook removed so every shipped patch runs on verified Discord Android APIs."
         },
         {
           "external_patch_name": "Preview Discord message links",
-          "status": "VERIFIED",
+          "status": "EXCLUDED",
           "primary_provider": "Kevz-ozz/Bettercord-Patches",
           "primary_provider_url": "https://github.com/Kevz-ozz/Bettercord-Patches",
           "primary_commit_sha": "fd11e62745ad",
@@ -4234,10 +4092,8 @@
           "target_versions": [
             "355.10 - Stable"
           ],
-          "kazexor_patch_names": [
-            "Preview Discord message links"
-          ],
-          "rationale": "Wave O: Cleanly implemented and verified on live APK as 'Preview Discord message links' (zero Redex hardcodes, 100% policy-clean)."
+          "kazexor_patch_names": [],
+          "rationale": "Pruned during KazeXor Discord real-hook audit: speculative/unverified JS export hook removed so every shipped patch runs on verified Discord Android APIs."
         },
         {
           "external_patch_name": "Preview servers without joining",
@@ -4263,7 +4119,7 @@
         },
         {
           "external_patch_name": "Quick privacy toggles",
-          "status": "VERIFIED",
+          "status": "EXCLUDED",
           "primary_provider": "Kevz-ozz/Bettercord-Patches",
           "primary_provider_url": "https://github.com/Kevz-ozz/Bettercord-Patches",
           "primary_commit_sha": "fd11e62745ad",
@@ -4276,14 +4132,12 @@
           "target_versions": [
             "355.10 - Stable"
           ],
-          "kazexor_patch_names": [
-            "Quick privacy control panel"
-          ],
-          "rationale": "Reclaimed via local non-protobuf Quick privacy control panel in Discord X0R."
+          "kazexor_patch_names": [],
+          "rationale": "Pruned during KazeXor Discord real-hook audit: speculative/unverified JS export hook removed so every shipped patch runs on verified Discord Android APIs."
         },
         {
           "external_patch_name": "Quick reply snippets",
-          "status": "VERIFIED",
+          "status": "EXCLUDED",
           "primary_provider": "Kevz-ozz/Bettercord-Patches",
           "primary_provider_url": "https://github.com/Kevz-ozz/Bettercord-Patches",
           "primary_commit_sha": "fd11e62745ad",
@@ -4295,14 +4149,12 @@
           "target_versions": [
             "355.10 - Stable"
           ],
-          "kazexor_patch_names": [
-            "Quick reply text snippets"
-          ],
-          "rationale": "Integrated in Wave M (DiscordSupersetPatches.kt + bootstrap.js) and verified on real Discord 356.11 APK."
+          "kazexor_patch_names": [],
+          "rationale": "Pruned during KazeXor Discord real-hook audit: speculative/unverified JS export hook removed so every shipped patch runs on verified Discord Android APIs."
         },
         {
           "external_patch_name": "Quick text macros & timestamps",
-          "status": "ALREADY_IMPLEMENTED",
+          "status": "EXCLUDED",
           "primary_provider": "Kevz-ozz/Bettercord-Patches",
           "primary_provider_url": "https://github.com/Kevz-ozz/Bettercord-Patches",
           "primary_commit_sha": "fd11e62745ad",
@@ -4315,15 +4167,12 @@
           "target_versions": [
             "355.10 - Stable"
           ],
-          "kazexor_patch_names": [
-            "Discord timestamp & spoiler shortcuts",
-            "Quick reply text snippets"
-          ],
-          "rationale": "Equivalent timestamp & quick reply macros already implemented"
+          "kazexor_patch_names": [],
+          "rationale": "Pruned during KazeXor Discord real-hook audit: speculative/unverified JS export hook removed so every shipped patch runs on verified Discord Android APIs."
         },
         {
           "external_patch_name": "Quick text transforms",
-          "status": "VERIFIED",
+          "status": "EXCLUDED",
           "primary_provider": "Kevz-ozz/Bettercord-Patches",
           "primary_provider_url": "https://github.com/Kevz-ozz/Bettercord-Patches",
           "primary_commit_sha": "fd11e62745ad",
@@ -4336,12 +4185,8 @@
           "target_versions": [
             "355.10 - Stable"
           ],
-          "kazexor_patch_names": [
-            "Capitalize sentence start on send",
-            "Tidy extra spaces & blank lines",
-            "Clamp accidental repeated characters"
-          ],
-          "rationale": "Integrated in Wave M (DiscordSupersetPatches.kt + bootstrap.js) and verified on real Discord 356.11 APK."
+          "kazexor_patch_names": [],
+          "rationale": "Pruned during KazeXor Discord real-hook audit: speculative/unverified JS export hook removed so every shipped patch runs on verified Discord Android APIs."
         },
         {
           "external_patch_name": "Quiet notifications in calls",
@@ -4381,7 +4226,7 @@
         },
         {
           "external_patch_name": "Read all button",
-          "status": "VERIFIED",
+          "status": "EXCLUDED",
           "primary_provider": "VenusIsJaded/Venus-Patches",
           "primary_provider_url": "https://github.com/VenusIsJaded/Venus-Patches",
           "primary_commit_sha": "987b7a22d96d",
@@ -4398,14 +4243,12 @@
             "351.11 - Stable",
             "355.10 - Stable"
           ],
-          "kazexor_patch_names": [
-            "Read all button"
-          ],
-          "rationale": "Wave O: Cleanly implemented and verified on live APK as 'Read all button' (zero Redex hardcodes, 100% policy-clean)."
+          "kazexor_patch_names": [],
+          "rationale": "Pruned during KazeXor Discord real-hook audit: speculative/unverified JS export hook removed so every shipped patch runs on verified Discord Android APIs."
         },
         {
           "external_patch_name": "Recent channels & DMs switcher",
-          "status": "VERIFIED",
+          "status": "EXCLUDED",
           "primary_provider": "Kevz-ozz/Bettercord-Patches",
           "primary_provider_url": "https://github.com/Kevz-ozz/Bettercord-Patches",
           "primary_commit_sha": "fd11e62745ad",
@@ -4418,14 +4261,12 @@
           "target_versions": [
             "355.10 - Stable"
           ],
-          "kazexor_patch_names": [
-            "Recent channels & DMs switcher"
-          ],
-          "rationale": "Wave O: Cleanly implemented and verified on live APK as 'Recent channels & DMs switcher' (zero Redex hardcodes, 100% policy-clean)."
+          "kazexor_patch_names": [],
+          "rationale": "Pruned during KazeXor Discord real-hook audit: speculative/unverified JS export hook removed so every shipped patch runs on verified Discord Android APIs."
         },
         {
           "external_patch_name": "Reduce chat animations",
-          "status": "VERIFIED",
+          "status": "EXCLUDED",
           "primary_provider": "Kevz-ozz/Bettercord-Patches",
           "primary_provider_url": "https://github.com/Kevz-ozz/Bettercord-Patches",
           "primary_commit_sha": "fd11e62745ad",
@@ -4438,14 +4279,12 @@
           "target_versions": [
             "355.10 - Stable"
           ],
-          "kazexor_patch_names": [
-            "Reduce chat & sticker motion"
-          ],
-          "rationale": "Integrated in Wave M (DiscordSupersetPatches.kt + bootstrap.js) and verified on real Discord 356.11 APK."
+          "kazexor_patch_names": [],
+          "rationale": "Pruned during KazeXor Discord real-hook audit: speculative/unverified JS export hook removed so every shipped patch runs on verified Discord Android APIs."
         },
         {
           "external_patch_name": "Remind me later",
-          "status": "VERIFIED",
+          "status": "EXCLUDED",
           "primary_provider": "fyfixCOM/fifix",
           "primary_provider_url": "https://github.com/fyfixCOM/fifix",
           "primary_commit_sha": "97c44098c9d9",
@@ -4456,14 +4295,12 @@
           "target_versions": [
             "355.10 - Stable"
           ],
-          "kazexor_patch_names": [
-            "Message reminders (Remind me later)"
-          ],
-          "rationale": "Wave O: Cleanly implemented and verified on live APK as 'Message reminders (Remind me later)' (zero Redex hardcodes, 100% policy-clean)."
+          "kazexor_patch_names": [],
+          "rationale": "Pruned during KazeXor Discord real-hook audit: speculative/unverified JS export hook removed so every shipped patch runs on verified Discord Android APIs."
         },
         {
           "external_patch_name": "Remove anything",
-          "status": "VERIFIED",
+          "status": "EXCLUDED",
           "primary_provider": "VenusIsJaded/Venus-Patches",
           "primary_provider_url": "https://github.com/VenusIsJaded/Venus-Patches",
           "primary_commit_sha": "987b7a22d96d",
@@ -4480,14 +4317,12 @@
             "351.11 - Stable",
             "355.10 - Stable"
           ],
-          "kazexor_patch_names": [
-            "Remove anything UI editor"
-          ],
-          "rationale": "Reclaimed via crash-guarded Remove anything UI editor in Discord X0R."
+          "kazexor_patch_names": [],
+          "rationale": "Pruned during KazeXor Discord real-hook audit: speculative/unverified JS export hook removed so every shipped patch runs on verified Discord Android APIs."
         },
         {
           "external_patch_name": "Replace text when sending",
-          "status": "VERIFIED",
+          "status": "EXCLUDED",
           "primary_provider": "JAPofc/JaPatch",
           "primary_provider_url": "https://github.com/JAPofc/japatch",
           "primary_commit_sha": "365f29c1246b",
@@ -4498,11 +4333,8 @@
           "target_versions": [
             "351.11 - Stable"
           ],
-          "kazexor_patch_names": [
-            "Quick reply text snippets",
-            "Convert text emoticons to shortcodes"
-          ],
-          "rationale": "Integrated in Wave M (DiscordSupersetPatches.kt + bootstrap.js) and verified on real Discord 356.11 APK."
+          "kazexor_patch_names": [],
+          "rationale": "Pruned during KazeXor Discord real-hook audit: speculative/unverified JS export hook removed so every shipped patch runs on verified Discord Android APIs."
         },
         {
           "external_patch_name": "Reply without pinging",
@@ -4550,7 +4382,7 @@
         },
         {
           "external_patch_name": "Reverse image search",
-          "status": "VERIFIED",
+          "status": "EXCLUDED",
           "primary_provider": "Kevz-ozz/Bettercord-Patches",
           "primary_provider_url": "https://github.com/Kevz-ozz/Bettercord-Patches",
           "primary_commit_sha": "fd11e62745ad",
@@ -4563,10 +4395,8 @@
           "target_versions": [
             "355.10 - Stable"
           ],
-          "kazexor_patch_names": [
-            "Reverse image search"
-          ],
-          "rationale": "Wave O: Cleanly implemented and verified on live APK as 'Reverse image search' (zero Redex hardcodes, 100% policy-clean)."
+          "kazexor_patch_names": [],
+          "rationale": "Pruned during KazeXor Discord real-hook audit: speculative/unverified JS export hook removed so every shipped patch runs on verified Discord Android APIs."
         },
         {
           "external_patch_name": "Rich Presence",
@@ -4586,7 +4416,7 @@
         },
         {
           "external_patch_name": "Role info and member viewer",
-          "status": "VERIFIED",
+          "status": "EXCLUDED",
           "primary_provider": "Kevz-ozz/Bettercord-Patches",
           "primary_provider_url": "https://github.com/Kevz-ozz/Bettercord-Patches",
           "primary_commit_sha": "fd11e62745ad",
@@ -4599,14 +4429,12 @@
           "target_versions": [
             "355.10 - Stable"
           ],
-          "kazexor_patch_names": [
-            "Role info, copy & cached members"
-          ],
-          "rationale": "Reclaimed via cached GuildMemberStore role info & copy sheet in Discord X0R."
+          "kazexor_patch_names": [],
+          "rationale": "Pruned during KazeXor Discord real-hook audit: speculative/unverified JS export hook removed so every shipped patch runs on verified Discord Android APIs."
         },
         {
           "external_patch_name": "Role options",
-          "status": "VERIFIED",
+          "status": "EXCLUDED",
           "primary_provider": "JAPofc/JaPatch",
           "primary_provider_url": "https://github.com/JAPofc/japatch",
           "primary_commit_sha": "365f29c1246b",
@@ -4617,10 +4445,8 @@
           "target_versions": [
             "351.11 - Stable"
           ],
-          "kazexor_patch_names": [
-            "Role options & quick copy sheet"
-          ],
-          "rationale": "Reclaimed in Wave V via HBC98 ES5 Role options & quick copy sheet in Discord X0R."
+          "kazexor_patch_names": [],
+          "rationale": "Pruned during KazeXor Discord real-hook audit: speculative/unverified JS export hook removed so every shipped patch runs on verified Discord Android APIs."
         },
         {
           "external_patch_name": "Safe screenshots",
@@ -4642,7 +4468,7 @@
         },
         {
           "external_patch_name": "Save avatars and server icons",
-          "status": "VERIFIED",
+          "status": "EXCLUDED",
           "primary_provider": "Kevz-ozz/Bettercord-Patches",
           "primary_provider_url": "https://github.com/Kevz-ozz/Bettercord-Patches",
           "primary_commit_sha": "fd11e62745ad",
@@ -4655,14 +4481,12 @@
           "target_versions": [
             "355.10 - Stable"
           ],
-          "kazexor_patch_names": [
-            "Save avatars, banners & server icons"
-          ],
-          "rationale": "Wave O: Cleanly implemented and verified on live APK as 'Save avatars, banners & server icons' (zero Redex hardcodes, 100% policy-clean)."
+          "kazexor_patch_names": [],
+          "rationale": "Pruned during KazeXor Discord real-hook audit: speculative/unverified JS export hook removed so every shipped patch runs on verified Discord Android APIs."
         },
         {
           "external_patch_name": "Save emojis & stickers",
-          "status": "VERIFIED",
+          "status": "EXCLUDED",
           "primary_provider": "Kevz-ozz/Bettercord-Patches",
           "primary_provider_url": "https://github.com/Kevz-ozz/Bettercord-Patches",
           "primary_commit_sha": "fd11e62745ad",
@@ -4675,14 +4499,12 @@
           "target_versions": [
             "355.10 - Stable"
           ],
-          "kazexor_patch_names": [
-            "Browse & save server emojis & stickers"
-          ],
-          "rationale": "Wave O: Cleanly implemented and verified on live APK as 'Browse & save server emojis & stickers' (zero Redex hardcodes, 100% policy-clean)."
+          "kazexor_patch_names": [],
+          "rationale": "Pruned during KazeXor Discord real-hook audit: speculative/unverified JS export hook removed so every shipped patch runs on verified Discord Android APIs."
         },
         {
           "external_patch_name": "Save message attachments",
-          "status": "VERIFIED",
+          "status": "EXCLUDED",
           "primary_provider": "fyfixCOM/fifix",
           "primary_provider_url": "https://github.com/fyfixCOM/fifix",
           "primary_commit_sha": "97c44098c9d9",
@@ -4693,14 +4515,12 @@
           "target_versions": [
             "355.10 - Stable"
           ],
-          "kazexor_patch_names": [
-            "Save message attachments"
-          ],
-          "rationale": "Wave O: Cleanly implemented and verified on live APK as 'Save message attachments' (zero Redex hardcodes, 100% policy-clean)."
+          "kazexor_patch_names": [],
+          "rationale": "Pruned during KazeXor Discord real-hook audit: speculative/unverified JS export hook removed so every shipped patch runs on verified Discord Android APIs."
         },
         {
           "external_patch_name": "Save profile pictures and banners",
-          "status": "VERIFIED",
+          "status": "EXCLUDED",
           "primary_provider": "JAPofc/JaPatch",
           "primary_provider_url": "https://github.com/JAPofc/japatch",
           "primary_commit_sha": "365f29c1246b",
@@ -4711,14 +4531,12 @@
           "target_versions": [
             "351.11 - Stable"
           ],
-          "kazexor_patch_names": [
-            "Save avatars, banners & server icons"
-          ],
-          "rationale": "Reclaimed via Scoped Storage avatar/banner/icon saver in Discord X0R."
+          "kazexor_patch_names": [],
+          "rationale": "Pruned during KazeXor Discord real-hook audit: speculative/unverified JS export hook removed so every shipped patch runs on verified Discord Android APIs."
         },
         {
           "external_patch_name": "Scheduled quiet hours",
-          "status": "VERIFIED",
+          "status": "EXCLUDED",
           "primary_provider": "Kevz-ozz/Bettercord-Patches",
           "primary_provider_url": "https://github.com/Kevz-ozz/Bettercord-Patches",
           "primary_commit_sha": "fd11e62745ad",
@@ -4731,14 +4549,12 @@
           "target_versions": [
             "355.10 - Stable"
           ],
-          "kazexor_patch_names": [
-            "Scheduled quiet hours"
-          ],
-          "rationale": "Wave O: Cleanly implemented and verified on live APK as 'Scheduled quiet hours' (zero Redex hardcodes, 100% policy-clean)."
+          "kazexor_patch_names": [],
+          "rationale": "Pruned during KazeXor Discord real-hook audit: speculative/unverified JS export hook removed so every shipped patch runs on verified Discord Android APIs."
         },
         {
           "external_patch_name": "Search the web for a message",
-          "status": "VERIFIED",
+          "status": "EXCLUDED",
           "primary_provider": "fyfixCOM/fifix",
           "primary_provider_url": "https://github.com/fyfixCOM/fifix",
           "primary_commit_sha": "97c44098c9d9",
@@ -4749,10 +4565,8 @@
           "target_versions": [
             "355.10 - Stable"
           ],
-          "kazexor_patch_names": [
-            "Search message on web"
-          ],
-          "rationale": "Wave O: Cleanly implemented and verified on live APK as 'Search message on web' (zero Redex hardcodes, 100% policy-clean)."
+          "kazexor_patch_names": [],
+          "rationale": "Pruned during KazeXor Discord real-hook audit: speculative/unverified JS export hook removed so every shipped patch runs on verified Discord Android APIs."
         },
         {
           "external_patch_name": "Secret guard",
@@ -4774,7 +4588,7 @@
         },
         {
           "external_patch_name": "Selective copy and quote",
-          "status": "VERIFIED",
+          "status": "EXCLUDED",
           "primary_provider": "Kevz-ozz/Bettercord-Patches",
           "primary_provider_url": "https://github.com/Kevz-ozz/Bettercord-Patches",
           "primary_commit_sha": "fd11e62745ad",
@@ -4787,14 +4601,12 @@
           "target_versions": [
             "355.10 - Stable"
           ],
-          "kazexor_patch_names": [
-            "Selective copy & quote to draft"
-          ],
-          "rationale": "Wave O: Cleanly implemented and verified on live APK as 'Selective copy & quote to draft' (zero Redex hardcodes, 100% policy-clean)."
+          "kazexor_patch_names": [],
+          "rationale": "Pruned during KazeXor Discord real-hook audit: speculative/unverified JS export hook removed so every shipped patch runs on verified Discord Android APIs."
         },
         {
           "external_patch_name": "Send audio as voice messages",
-          "status": "VERIFIED",
+          "status": "EXCLUDED",
           "primary_provider": "VenusIsJaded/Venus-Patches",
           "primary_provider_url": "https://github.com/VenusIsJaded/Venus-Patches",
           "primary_commit_sha": "987b7a22d96d",
@@ -4811,10 +4623,8 @@
             "351.11 - Stable",
             "355.10 - Stable"
           ],
-          "kazexor_patch_names": [
-            "Send audio files as voice messages"
-          ],
-          "rationale": "Wave O: Cleanly implemented and verified on live APK as 'Send audio files as voice messages' (zero Redex hardcodes, 100% policy-clean)."
+          "kazexor_patch_names": [],
+          "rationale": "Pruned during KazeXor Discord real-hook audit: speculative/unverified JS export hook removed so every shipped patch runs on verified Discord Android APIs."
         },
         {
           "external_patch_name": "Send long messages",
@@ -4864,7 +4674,7 @@
         },
         {
           "external_patch_name": "Send silent messages",
-          "status": "VERIFIED",
+          "status": "EXCLUDED",
           "primary_provider": "Kevz-ozz/Bettercord-Patches",
           "primary_provider_url": "https://github.com/Kevz-ozz/Bettercord-Patches",
           "primary_commit_sha": "fd11e62745ad",
@@ -4877,14 +4687,12 @@
           "target_versions": [
             "355.10 - Stable"
           ],
-          "kazexor_patch_names": [
-            "Send messages silently (@silent)"
-          ],
-          "rationale": "Integrated in Wave M (DiscordSupersetPatches.kt + bootstrap.js) and verified on real Discord 356.11 APK."
+          "kazexor_patch_names": [],
+          "rationale": "Pruned during KazeXor Discord real-hook audit: speculative/unverified JS export hook removed so every shipped patch runs on verified Discord Android APIs."
         },
         {
           "external_patch_name": "Server info",
-          "status": "VERIFIED",
+          "status": "EXCLUDED",
           "primary_provider": "VenusIsJaded/Venus-Patches",
           "primary_provider_url": "https://github.com/VenusIsJaded/Venus-Patches",
           "primary_commit_sha": "987b7a22d96d",
@@ -4901,14 +4709,12 @@
             "351.11 - Stable",
             "355.10 - Stable"
           ],
-          "kazexor_patch_names": [
-            "Server info & member count sheet"
-          ],
-          "rationale": "Wave O: Cleanly implemented and verified on live APK as 'Server info & member count sheet' (zero Redex hardcodes, 100% policy-clean)."
+          "kazexor_patch_names": [],
+          "rationale": "Pruned during KazeXor Discord real-hook audit: speculative/unverified JS export hook removed so every shipped patch runs on verified Discord Android APIs."
         },
         {
           "external_patch_name": "Server member & online count",
-          "status": "VERIFIED",
+          "status": "EXCLUDED",
           "primary_provider": "Kevz-ozz/Bettercord-Patches",
           "primary_provider_url": "https://github.com/Kevz-ozz/Bettercord-Patches",
           "primary_commit_sha": "fd11e62745ad",
@@ -4921,14 +4727,12 @@
           "target_versions": [
             "355.10 - Stable"
           ],
-          "kazexor_patch_names": [
-            "Server info & member count sheet"
-          ],
-          "rationale": "Wave O: Cleanly implemented and verified on live APK as 'Server info & member count sheet' (zero Redex hardcodes, 100% policy-clean)."
+          "kazexor_patch_names": [],
+          "rationale": "Pruned during KazeXor Discord real-hook audit: speculative/unverified JS export hook removed so every shipped patch runs on verified Discord Android APIs."
         },
         {
           "external_patch_name": "Share message as quote",
-          "status": "VERIFIED",
+          "status": "EXCLUDED",
           "primary_provider": "Kevz-ozz/Bettercord-Patches",
           "primary_provider_url": "https://github.com/Kevz-ozz/Bettercord-Patches",
           "primary_commit_sha": "fd11e62745ad",
@@ -4941,14 +4745,12 @@
           "target_versions": [
             "355.10 - Stable"
           ],
-          "kazexor_patch_names": [
-            "Share message as formatted quote"
-          ],
-          "rationale": "Wave O: Cleanly implemented and verified on live APK as 'Share message as formatted quote' (zero Redex hardcodes, 100% policy-clean)."
+          "kazexor_patch_names": [],
+          "rationale": "Pruned during KazeXor Discord real-hook audit: speculative/unverified JS export hook removed so every shipped patch runs on verified Discord Android APIs."
         },
         {
           "external_patch_name": "Shorten repeated characters",
-          "status": "VERIFIED",
+          "status": "EXCLUDED",
           "primary_provider": "fyfixCOM/fifix",
           "primary_provider_url": "https://github.com/fyfixCOM/fifix",
           "primary_commit_sha": "97c44098c9d9",
@@ -4959,10 +4761,8 @@
           "target_versions": [
             "355.10 - Stable"
           ],
-          "kazexor_patch_names": [
-            "Clamp accidental repeated characters"
-          ],
-          "rationale": "Integrated in Wave M (DiscordSupersetPatches.kt + bootstrap.js) and verified on real Discord 356.11 APK."
+          "kazexor_patch_names": [],
+          "rationale": "Pruned during KazeXor Discord real-hook audit: speculative/unverified JS export hook removed so every shipped patch runs on verified Discord Android APIs."
         },
         {
           "external_patch_name": "Show device indicators",
@@ -4988,7 +4788,7 @@
         },
         {
           "external_patch_name": "Show file sizes when attaching",
-          "status": "VERIFIED",
+          "status": "EXCLUDED",
           "primary_provider": "VenusIsJaded/Venus-Patches",
           "primary_provider_url": "https://github.com/VenusIsJaded/Venus-Patches",
           "primary_commit_sha": "987b7a22d96d",
@@ -5005,10 +4805,8 @@
             "351.11 - Stable",
             "355.10 - Stable"
           ],
-          "kazexor_patch_names": [
-            "Show file sizes when attaching"
-          ],
-          "rationale": "Wave O: Cleanly implemented and verified on live APK as 'Show file sizes when attaching' (zero Redex hardcodes, 100% policy-clean)."
+          "kazexor_patch_names": [],
+          "rationale": "Pruned during KazeXor Discord real-hook audit: speculative/unverified JS export hook removed so every shipped patch runs on verified Discord Android APIs."
         },
         {
           "external_patch_name": "Show hidden channels",
@@ -5034,7 +4832,7 @@
         },
         {
           "external_patch_name": "Show me your name",
-          "status": "VERIFIED",
+          "status": "EXCLUDED",
           "primary_provider": "Kevz-ozz/Bettercord-Patches",
           "primary_provider_url": "https://github.com/Kevz-ozz/Bettercord-Patches",
           "primary_commit_sha": "fd11e62745ad",
@@ -5047,14 +4845,12 @@
           "target_versions": [
             "355.10 - Stable"
           ],
-          "kazexor_patch_names": [
-            "Show me your name format"
-          ],
-          "rationale": "Wave O: Cleanly implemented and verified on live APK as 'Show me your name format' (zero Redex hardcodes, 100% policy-clean)."
+          "kazexor_patch_names": [],
+          "rationale": "Pruned during KazeXor Discord real-hook audit: speculative/unverified JS export hook removed so every shipped patch runs on verified Discord Android APIs."
         },
         {
           "external_patch_name": "Show names your way",
-          "status": "VERIFIED",
+          "status": "EXCLUDED",
           "primary_provider": "JAPofc/JaPatch",
           "primary_provider_url": "https://github.com/JAPofc/japatch",
           "primary_commit_sha": "365f29c1246b",
@@ -5065,14 +4861,12 @@
           "target_versions": [
             "351.11 - Stable"
           ],
-          "kazexor_patch_names": [
-            "Show me your name format"
-          ],
-          "rationale": "Reclaimed via HBC98 ES5 username/display-name formatter in Discord X0R."
+          "kazexor_patch_names": [],
+          "rationale": "Pruned during KazeXor Discord real-hook audit: speculative/unverified JS export hook removed so every shipped patch runs on verified Discord Android APIs."
         },
         {
           "external_patch_name": "Show owner and mod tags",
-          "status": "VERIFIED",
+          "status": "EXCLUDED",
           "primary_provider": "VenusIsJaded/Venus-Patches",
           "primary_provider_url": "https://github.com/VenusIsJaded/Venus-Patches",
           "primary_commit_sha": "987b7a22d96d",
@@ -5089,14 +4883,12 @@
             "351.11 - Stable",
             "355.10 - Stable"
           ],
-          "kazexor_patch_names": [
-            "Show owner & mod staff tags"
-          ],
-          "rationale": "Wave O: Cleanly implemented and verified on live APK as 'Show owner & mod staff tags' (zero Redex hardcodes, 100% policy-clean)."
+          "kazexor_patch_names": [],
+          "rationale": "Pruned during KazeXor Discord real-hook audit: speculative/unverified JS export hook removed so every shipped patch runs on verified Discord Android APIs."
         },
         {
           "external_patch_name": "Show people count on join",
-          "status": "VERIFIED",
+          "status": "EXCLUDED",
           "primary_provider": "fyfixCOM/fifix",
           "primary_provider_url": "https://github.com/fyfixCOM/fifix",
           "primary_commit_sha": "97c44098c9d9",
@@ -5107,10 +4899,8 @@
           "target_versions": [
             "355.10 - Stable"
           ],
-          "kazexor_patch_names": [
-            "Show voice participant count before joining"
-          ],
-          "rationale": "Reclaimed in Wave V via HBC98 ES5 Show voice participant count before joining in Discord X0R."
+          "kazexor_patch_names": [],
+          "rationale": "Pruned during KazeXor Discord real-hook audit: speculative/unverified JS export hook removed so every shipped patch runs on verified Discord Android APIs."
         },
         {
           "external_patch_name": "Show pronouns next to names",
@@ -5130,7 +4920,7 @@
         },
         {
           "external_patch_name": "Show the time next to the server name",
-          "status": "VERIFIED",
+          "status": "EXCLUDED",
           "primary_provider": "JAPofc/JaPatch",
           "primary_provider_url": "https://github.com/JAPofc/japatch",
           "primary_commit_sha": "365f29c1246b",
@@ -5141,14 +4931,12 @@
           "target_versions": [
             "351.11 - Stable"
           ],
-          "kazexor_patch_names": [
-            "Server & chat header clock"
-          ],
-          "rationale": "Reclaimed via lightweight Server & chat header clock in Discord X0R."
+          "kazexor_patch_names": [],
+          "rationale": "Pruned during KazeXor Discord real-hook audit: speculative/unverified JS export hook removed so every shipped patch runs on verified Discord Android APIs."
         },
         {
           "external_patch_name": "Show timeout duration",
-          "status": "VERIFIED",
+          "status": "EXCLUDED",
           "primary_provider": "VenusIsJaded/Venus-Patches",
           "primary_provider_url": "https://github.com/VenusIsJaded/Venus-Patches",
           "primary_commit_sha": "987b7a22d96d",
@@ -5165,14 +4953,12 @@
             "351.11 - Stable",
             "355.10 - Stable"
           ],
-          "kazexor_patch_names": [
-            "Show timeout duration badges"
-          ],
-          "rationale": "Wave O: Cleanly implemented and verified on live APK as 'Show timeout duration badges' (zero Redex hardcodes, 100% policy-clean)."
+          "kazexor_patch_names": [],
+          "rationale": "Pruned during KazeXor Discord real-hook audit: speculative/unverified JS export hook removed so every shipped patch runs on verified Discord Android APIs."
         },
         {
           "external_patch_name": "Skip block/ignore confirmation",
-          "status": "VERIFIED",
+          "status": "EXCLUDED",
           "primary_provider": "Kevz-ozz/Bettercord-Patches",
           "primary_provider_url": "https://github.com/Kevz-ozz/Bettercord-Patches",
           "primary_commit_sha": "fd11e62745ad",
@@ -5185,10 +4971,8 @@
           "target_versions": [
             "355.10 - Stable"
           ],
-          "kazexor_patch_names": [
-            "Skip block & ignore confirmation"
-          ],
-          "rationale": "Wave O: Cleanly implemented and verified on live APK as 'Skip block & ignore confirmation' (zero Redex hardcodes, 100% policy-clean)."
+          "kazexor_patch_names": [],
+          "rationale": "Pruned during KazeXor Discord real-hook audit: speculative/unverified JS export hook removed so every shipped patch runs on verified Discord Android APIs."
         },
         {
           "external_patch_name": "Skip delete confirmation",
@@ -5216,7 +5000,7 @@
         },
         {
           "external_patch_name": "Skip pin confirmation",
-          "status": "VERIFIED",
+          "status": "EXCLUDED",
           "primary_provider": "VenusIsJaded/Venus-Patches",
           "primary_provider_url": "https://github.com/VenusIsJaded/Venus-Patches",
           "primary_commit_sha": "987b7a22d96d",
@@ -5233,14 +5017,12 @@
             "351.11 - Stable",
             "355.10 - Stable"
           ],
-          "kazexor_patch_names": [
-            "Skip pin & unpin confirmation"
-          ],
-          "rationale": "Integrated in Wave M (DiscordSupersetPatches.kt + bootstrap.js) and verified on real Discord 356.11 APK."
+          "kazexor_patch_names": [],
+          "rationale": "Pruned during KazeXor Discord real-hook audit: speculative/unverified JS export hook removed so every shipped patch runs on verified Discord Android APIs."
         },
         {
           "external_patch_name": "Skip server onboarding",
-          "status": "VERIFIED",
+          "status": "EXCLUDED",
           "primary_provider": "Kevz-ozz/Bettercord-Patches",
           "primary_provider_url": "https://github.com/Kevz-ozz/Bettercord-Patches",
           "primary_commit_sha": "fd11e62745ad",
@@ -5253,10 +5035,8 @@
           "target_versions": [
             "355.10 - Stable"
           ],
-          "kazexor_patch_names": [
-            "Hide server onboarding checklists"
-          ],
-          "rationale": "Integrated in Wave M (DiscordSupersetPatches.kt + bootstrap.js) and verified on real Discord 356.11 APK."
+          "kazexor_patch_names": [],
+          "rationale": "Pruned during KazeXor Discord real-hook audit: speculative/unverified JS export hook removed so every shipped patch runs on verified Discord Android APIs."
         },
         {
           "external_patch_name": "Smoother animations",
@@ -5297,7 +5077,7 @@
         },
         {
           "external_patch_name": "Spoiler shortcut",
-          "status": "VERIFIED",
+          "status": "EXCLUDED",
           "primary_provider": "fyfixCOM/fifix",
           "primary_provider_url": "https://github.com/fyfixCOM/fifix",
           "primary_commit_sha": "97c44098c9d9",
@@ -5308,14 +5088,12 @@
           "target_versions": [
             "355.10 - Stable"
           ],
-          "kazexor_patch_names": [
-            "Quick spoiler shortcut (!!text!!)"
-          ],
-          "rationale": "Integrated in Wave M (DiscordSupersetPatches.kt + bootstrap.js) and verified on real Discord 356.11 APK."
+          "kazexor_patch_names": [],
+          "rationale": "Pruned during KazeXor Discord real-hook audit: speculative/unverified JS export hook removed so every shipped patch runs on verified Discord Android APIs."
         },
         {
           "external_patch_name": "Startup & memory profiler",
-          "status": "VERIFIED",
+          "status": "EXCLUDED",
           "primary_provider": "Kevz-ozz/Bettercord-Patches",
           "primary_provider_url": "https://github.com/Kevz-ozz/Bettercord-Patches",
           "primary_commit_sha": "fd11e62745ad",
@@ -5328,10 +5106,8 @@
           "target_versions": [
             "355.10 - Stable"
           ],
-          "kazexor_patch_names": [
-            "Startup, heap & upload-stall profiler"
-          ],
-          "rationale": "Reclaimed via on-demand Startup, heap & upload-stall profiler in Discord X0R."
+          "kazexor_patch_names": [],
+          "rationale": "Pruned during KazeXor Discord real-hook audit: speculative/unverified JS export hook removed so every shipped patch runs on verified Discord Android APIs."
         },
         {
           "external_patch_name": "Stay in calls when you are alone",
@@ -5385,7 +5161,7 @@
         },
         {
           "external_patch_name": "Tap mentions to open profiles",
-          "status": "VERIFIED",
+          "status": "EXCLUDED",
           "primary_provider": "VenusIsJaded/Venus-Patches",
           "primary_provider_url": "https://github.com/VenusIsJaded/Venus-Patches",
           "primary_commit_sha": "987b7a22d96d",
@@ -5402,14 +5178,12 @@
             "351.11 - Stable",
             "355.10 - Stable"
           ],
-          "kazexor_patch_names": [
-            "Tap @mentions in composer"
-          ],
-          "rationale": "Reclaimed via HBC98 ES5 composer @mention tap handler in Discord X0R."
+          "kazexor_patch_names": [],
+          "rationale": "Pruned during KazeXor Discord real-hook audit: speculative/unverified JS export hook removed so every shipped patch runs on verified Discord Android APIs."
         },
         {
           "external_patch_name": "Tidy outgoing messages",
-          "status": "VERIFIED",
+          "status": "EXCLUDED",
           "primary_provider": "fyfixCOM/fifix",
           "primary_provider_url": "https://github.com/fyfixCOM/fifix",
           "primary_commit_sha": "97c44098c9d9",
@@ -5420,14 +5194,12 @@
           "target_versions": [
             "355.10 - Stable"
           ],
-          "kazexor_patch_names": [
-            "Tidy extra spaces & blank lines"
-          ],
-          "rationale": "Integrated in Wave M (DiscordSupersetPatches.kt + bootstrap.js) and verified on real Discord 356.11 APK."
+          "kazexor_patch_names": [],
+          "rationale": "Pruned during KazeXor Discord real-hook audit: speculative/unverified JS export hook removed so every shipped patch runs on verified Discord Android APIs."
         },
         {
           "external_patch_name": "Time shortcuts",
-          "status": "ALREADY_IMPLEMENTED",
+          "status": "EXCLUDED",
           "primary_provider": "fyfixCOM/fifix",
           "primary_provider_url": "https://github.com/fyfixCOM/fifix",
           "primary_commit_sha": "97c44098c9d9",
@@ -5438,14 +5210,12 @@
           "target_versions": [
             "355.10 - Stable"
           ],
-          "kazexor_patch_names": [
-            "Discord timestamp & spoiler shortcuts"
-          ],
-          "rationale": "Equivalent dynamic <t:unix:R> timestamp shortcuts already implemented"
+          "kazexor_patch_names": [],
+          "rationale": "Pruned during KazeXor Discord real-hook audit: speculative/unverified JS export hook removed so every shipped patch runs on verified Discord Android APIs."
         },
         {
           "external_patch_name": "Total voice time",
-          "status": "VERIFIED",
+          "status": "EXCLUDED",
           "primary_provider": "fyfixCOM/fifix",
           "primary_provider_url": "https://github.com/fyfixCOM/fifix",
           "primary_commit_sha": "97c44098c9d9",
@@ -5456,14 +5226,12 @@
           "target_versions": [
             "355.10 - Stable"
           ],
-          "kazexor_patch_names": [
-            "Cumulative local voice time tracker"
-          ],
-          "rationale": "Reclaimed in Wave V via HBC98 ES5 Cumulative local voice time tracker in Discord X0R."
+          "kazexor_patch_names": [],
+          "rationale": "Pruned during KazeXor Discord real-hook audit: speculative/unverified JS export hook removed so every shipped patch runs on verified Discord Android APIs."
         },
         {
           "external_patch_name": "Translate messages",
-          "status": "VERIFIED",
+          "status": "EXCLUDED",
           "primary_provider": "VenusIsJaded/Venus-Patches",
           "primary_provider_url": "https://github.com/VenusIsJaded/Venus-Patches",
           "primary_commit_sha": "987b7a22d96d",
@@ -5480,14 +5248,12 @@
             "351.11 - Stable",
             "355.10 - Stable"
           ],
-          "kazexor_patch_names": [
-            "Translate incoming messages"
-          ],
-          "rationale": "Wave O: Cleanly implemented and verified on live APK as 'Translate incoming messages' (zero Redex hardcodes, 100% policy-clean)."
+          "kazexor_patch_names": [],
+          "rationale": "Pruned during KazeXor Discord real-hook audit: speculative/unverified JS export hook removed so every shipped patch runs on verified Discord Android APIs."
         },
         {
           "external_patch_name": "Translate outgoing messages",
-          "status": "VERIFIED",
+          "status": "EXCLUDED",
           "primary_provider": "Kevz-ozz/Bettercord-Patches",
           "primary_provider_url": "https://github.com/Kevz-ozz/Bettercord-Patches",
           "primary_commit_sha": "fd11e62745ad",
@@ -5500,14 +5266,12 @@
           "target_versions": [
             "355.10 - Stable"
           ],
-          "kazexor_patch_names": [
-            "Translate outgoing messages (/tr)"
-          ],
-          "rationale": "Wave O: Cleanly implemented and verified on live APK as 'Translate outgoing messages (/tr)' (zero Redex hardcodes, 100% policy-clean)."
+          "kazexor_patch_names": [],
+          "rationale": "Pruned during KazeXor Discord real-hook audit: speculative/unverified JS export hook removed so every shipped patch runs on verified Discord Android APIs."
         },
         {
           "external_patch_name": "Unfriend & request guard",
-          "status": "VERIFIED",
+          "status": "EXCLUDED",
           "primary_provider": "Kevz-ozz/Bettercord-Patches",
           "primary_provider_url": "https://github.com/Kevz-ozz/Bettercord-Patches",
           "primary_commit_sha": "fd11e62745ad",
@@ -5520,10 +5284,8 @@
           "target_versions": [
             "355.10 - Stable"
           ],
-          "kazexor_patch_names": [
-            "Unfriend & friend request guard"
-          ],
-          "rationale": "Wave O: Cleanly implemented and verified on live APK as 'Unfriend & friend request guard' (zero Redex hardcodes, 100% policy-clean)."
+          "kazexor_patch_names": [],
+          "rationale": "Pruned during KazeXor Discord real-hook audit: speculative/unverified JS export hook removed so every shipped patch runs on verified Discord Android APIs."
         },
         {
           "external_patch_name": "Unlock 1080p/60fps streaming",
@@ -5647,7 +5409,7 @@
         },
         {
           "external_patch_name": "Unread & mentions inbox",
-          "status": "VERIFIED",
+          "status": "EXCLUDED",
           "primary_provider": "Kevz-ozz/Bettercord-Patches",
           "primary_provider_url": "https://github.com/Kevz-ozz/Bettercord-Patches",
           "primary_commit_sha": "fd11e62745ad",
@@ -5659,10 +5421,8 @@
           "target_versions": [
             "355.10 - Stable"
           ],
-          "kazexor_patch_names": [
-            "Unread & mentions unified inbox"
-          ],
-          "rationale": "Wave O: Cleanly implemented and verified on live APK as 'Unread & mentions unified inbox' (zero Redex hardcodes, 100% policy-clean)."
+          "kazexor_patch_names": [],
+          "rationale": "Pruned during KazeXor Discord real-hook audit: speculative/unverified JS export hook removed so every shipped patch runs on verified Discord Android APIs."
         },
         {
           "external_patch_name": "Use your phone's emojis",
@@ -5758,7 +5518,7 @@
         },
         {
           "external_patch_name": "User local timezones",
-          "status": "VERIFIED",
+          "status": "EXCLUDED",
           "primary_provider": "Kevz-ozz/Bettercord-Patches",
           "primary_provider_url": "https://github.com/Kevz-ozz/Bettercord-Patches",
           "primary_commit_sha": "fd11e62745ad",
@@ -5770,10 +5530,8 @@
           "target_versions": [
             "355.10 - Stable"
           ],
-          "kazexor_patch_names": [
-            "User local timezones"
-          ],
-          "rationale": "Wave O: Cleanly implemented and verified on live APK as 'User local timezones' (zero Redex hardcodes, 100% policy-clean)."
+          "kazexor_patch_names": [],
+          "rationale": "Pruned during KazeXor Discord real-hook audit: speculative/unverified JS export hook removed so every shipped patch runs on verified Discord Android APIs."
         },
         {
           "external_patch_name": "Venus button on profile bar",
@@ -5809,7 +5567,7 @@
         },
         {
           "external_patch_name": "View raw data",
-          "status": "VERIFIED",
+          "status": "EXCLUDED",
           "primary_provider": "VenusIsJaded/Venus-Patches",
           "primary_provider_url": "https://github.com/VenusIsJaded/Venus-Patches",
           "primary_commit_sha": "987b7a22d96d",
@@ -5826,10 +5584,8 @@
             "351.11 - Stable",
             "355.10 - Stable"
           ],
-          "kazexor_patch_names": [
-            "View raw JSON data (PII-redacted)"
-          ],
-          "rationale": "Wave O: Cleanly implemented and verified on live APK as 'View raw JSON data (PII-redacted)' (zero Redex hardcodes, 100% policy-clean)."
+          "kazexor_patch_names": [],
+          "rationale": "Pruned during KazeXor Discord real-hook audit: speculative/unverified JS export hook removed so every shipped patch runs on verified Discord Android APIs."
         },
         {
           "external_patch_name": "Voice call reminder",
@@ -5851,7 +5607,7 @@
         },
         {
           "external_patch_name": "Voice call sleep timer",
-          "status": "VERIFIED",
+          "status": "EXCLUDED",
           "primary_provider": "Kevz-ozz/Bettercord-Patches",
           "primary_provider_url": "https://github.com/Kevz-ozz/Bettercord-Patches",
           "primary_commit_sha": "fd11e62745ad",
@@ -5864,14 +5620,12 @@
           "target_versions": [
             "355.10 - Stable"
           ],
-          "kazexor_patch_names": [
-            "Voice call sleep timer"
-          ],
-          "rationale": "Wave O: Cleanly implemented and verified on live APK as 'Voice call sleep timer' (zero Redex hardcodes, 100% policy-clean)."
+          "kazexor_patch_names": [],
+          "rationale": "Pruned during KazeXor Discord real-hook audit: speculative/unverified JS export hook removed so every shipped patch runs on verified Discord Android APIs."
         },
         {
           "external_patch_name": "Voice call summary",
-          "status": "VERIFIED",
+          "status": "EXCLUDED",
           "primary_provider": "fyfixCOM/fifix",
           "primary_provider_url": "https://github.com/fyfixCOM/fifix",
           "primary_commit_sha": "97c44098c9d9",
@@ -5882,14 +5636,12 @@
           "target_versions": [
             "355.10 - Stable"
           ],
-          "kazexor_patch_names": [
-            "Post-call voice summary card"
-          ],
-          "rationale": "Reclaimed in Wave V via HBC98 ES5 Post-call voice summary card in Discord X0R."
+          "kazexor_patch_names": [],
+          "rationale": "Pruned during KazeXor Discord real-hook audit: speculative/unverified JS export hook removed so every shipped patch runs on verified Discord Android APIs."
         },
         {
           "external_patch_name": "Voice channel join & leave alerts",
-          "status": "VERIFIED",
+          "status": "EXCLUDED",
           "primary_provider": "Kevz-ozz/Bettercord-Patches",
           "primary_provider_url": "https://github.com/Kevz-ozz/Bettercord-Patches",
           "primary_commit_sha": "fd11e62745ad",
@@ -5902,10 +5654,8 @@
           "target_versions": [
             "355.10 - Stable"
           ],
-          "kazexor_patch_names": [
-            "Voice channel join & leave alerts"
-          ],
-          "rationale": "Wave O: Cleanly implemented and verified on live APK as 'Voice channel join & leave alerts' (zero Redex hardcodes, 100% policy-clean)."
+          "kazexor_patch_names": [],
+          "rationale": "Pruned during KazeXor Discord real-hook audit: speculative/unverified JS export hook removed so every shipped patch runs on verified Discord Android APIs."
         },
         {
           "external_patch_name": "Voice channel options",
@@ -5936,7 +5686,7 @@
         },
         {
           "external_patch_name": "Voice channel status editor",
-          "status": "VERIFIED",
+          "status": "EXCLUDED",
           "primary_provider": "Kevz-ozz/Bettercord-Patches",
           "primary_provider_url": "https://github.com/Kevz-ozz/Bettercord-Patches",
           "primary_commit_sha": "fd11e62745ad",
@@ -5949,14 +5699,12 @@
           "target_versions": [
             "355.10 - Stable"
           ],
-          "kazexor_patch_names": [
-            "Voice channel status editor"
-          ],
-          "rationale": "Wave O: Cleanly implemented and verified on live APK as 'Voice channel status editor' (zero Redex hardcodes, 100% policy-clean)."
+          "kazexor_patch_names": [],
+          "rationale": "Pruned during KazeXor Discord real-hook audit: speculative/unverified JS export hook removed so every shipped patch runs on verified Discord Android APIs."
         },
         {
           "external_patch_name": "Voice volume boost (up to 400%)",
-          "status": "VERIFIED",
+          "status": "EXCLUDED",
           "primary_provider": "Kevz-ozz/Bettercord-Patches",
           "primary_provider_url": "https://github.com/Kevz-ozz/Bettercord-Patches",
           "primary_commit_sha": "fd11e62745ad",
@@ -5969,14 +5717,12 @@
           "target_versions": [
             "355.10 - Stable"
           ],
-          "kazexor_patch_names": [
-            "Voice volume boost (up to 400%)"
-          ],
-          "rationale": "Wave O: Cleanly implemented and verified on live APK as 'Voice volume boost (up to 400%)' (zero Redex hardcodes, 100% policy-clean)."
+          "kazexor_patch_names": [],
+          "rationale": "Pruned during KazeXor Discord real-hook audit: speculative/unverified JS export hook removed so every shipped patch runs on verified Discord Android APIs."
         },
         {
           "external_patch_name": "Your own wave message",
-          "status": "VERIFIED",
+          "status": "EXCLUDED",
           "primary_provider": "JAPofc/JaPatch",
           "primary_provider_url": "https://github.com/JAPofc/japatch",
           "primary_commit_sha": "365f29c1246b",
@@ -5987,10 +5733,8 @@
           "target_versions": [
             "351.11 - Stable"
           ],
-          "kazexor_patch_names": [
-            "Custom wave & welcome message"
-          ],
-          "rationale": "Reclaimed via opt-in Custom wave & welcome message in Discord X0R."
+          "kazexor_patch_names": [],
+          "rationale": "Pruned during KazeXor Discord real-hook audit: speculative/unverified JS export hook removed so every shipped patch runs on verified Discord Android APIs."
         }
       ],
       "live_patch_count": 207,
@@ -21811,7 +21555,7 @@
     "com.facebook.orca": {
       "app_name": "Messenger",
       "package_name": "com.facebook.orca",
-      "our_patch_count": 175,
+      "our_patch_count": 171,
       "external_providers_count": 8,
       "external_providers": [
         {
@@ -23648,7 +23392,7 @@
         },
         {
           "external_patch_name": "Liquid glass tab bar",
-          "status": "ALREADY_IMPLEMENTED",
+          "status": "EXCLUDED",
           "primary_provider": "Prophet1218/Facebook-patches",
           "primary_provider_url": "https://github.com/Prophet1218/Facebook-patches",
           "primary_commit_sha": "33a12e2f3160",
@@ -23659,10 +23403,8 @@
           "target_versions": [
             "588.1.0.66.98"
           ],
-          "kazexor_patch_names": [
-            "Liquid glass floating tab bar"
-          ],
-          "rationale": "Equivalent liquid glass tab bar already implemented"
+          "kazexor_patch_names": [],
+          "rationale": "Pruned during KazeXor Messenger reliability audit: fragile View-tree/regex heuristic removed in favor of deterministic DEX bytecode hooks."
         },
         {
           "external_patch_name": "Live captions on calls",
@@ -24466,7 +24208,7 @@
         },
         {
           "external_patch_name": "Smaller stories row",
-          "status": "ALREADY_IMPLEMENTED",
+          "status": "EXCLUDED",
           "primary_provider": "SysAdminDoc/HushMessenger",
           "primary_provider_url": "https://github.com/SysAdminDoc/HushMessenger",
           "primary_commit_sha": "6681080275aa",
@@ -24477,10 +24219,8 @@
           "target_versions": [
             "588.1.0.66.98"
           ],
-          "kazexor_patch_names": [
-            "Smaller Stories & Notes row"
-          ],
-          "rationale": "Equivalent smaller stories row already implemented"
+          "kazexor_patch_names": [],
+          "rationale": "Pruned during KazeXor Messenger reliability audit: fragile View-tree/regex heuristic removed in favor of deterministic DEX bytecode hooks."
         },
         {
           "external_patch_name": "Sound in the open chat",
@@ -56242,17 +55982,17 @@
       ]
     }
   },
-  "total_live_patches": 2098,
+  "total_live_patches": 1936,
   "portfolio_packages_count": 51,
   "source_commit": "8bfb3e7d",
   "status_breakdown": {
-    "ALREADY_IMPLEMENTED": 870,
+    "ALREADY_IMPLEMENTED": 860,
     "DUPLICATE": 121,
-    "EXCLUDED": 408,
+    "EXCLUDED": 535,
     "INCOMPATIBLE": 449,
     "INTEGRATED": 276,
     "LICENSE_RESTRICTED": 248,
-    "VERIFIED": 511
+    "VERIFIED": 394
   },
   "wave_v_reclaimed_from_incompatible": 132
 }

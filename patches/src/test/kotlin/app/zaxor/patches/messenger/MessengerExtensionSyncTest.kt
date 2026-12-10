@@ -31,7 +31,6 @@ import app.zaxor.patches.messenger.appearance.hideTabBarWhileScrollingPatch
 import app.zaxor.patches.messenger.appearance.hideTabLabelsPatch
 import app.zaxor.patches.messenger.appearance.invisibleButtonsPatch
 import app.zaxor.patches.messenger.appearance.keepScreenAwakePatch
-import app.zaxor.patches.messenger.appearance.liquidGlassTabBarPatch
 import app.zaxor.patches.messenger.appearance.materialYouThemePatch
 import app.zaxor.patches.messenger.appearance.screenRefreshRatePatch
 import app.zaxor.patches.messenger.appearance.seeThroughTabBarPatch
@@ -40,7 +39,6 @@ import app.zaxor.patches.messenger.appearance.showMenuTabPatch
 import app.zaxor.patches.messenger.appearance.showPeopleTabPatch
 import app.zaxor.patches.messenger.appearance.showSettingsTabPatch
 import app.zaxor.patches.messenger.appearance.slideChatTransitionsPatch
-import app.zaxor.patches.messenger.appearance.smallerStoriesRowPatch
 import app.zaxor.patches.messenger.appearance.squareProfilePicturesPatch
 import app.zaxor.patches.messenger.appearance.swipeBetweenTabsPatch
 import app.zaxor.patches.messenger.appearance.thinStoryRingsPatch
@@ -52,14 +50,12 @@ import app.zaxor.patches.messenger.conversations.biggerChatPreviewPatch
 import app.zaxor.patches.messenger.conversations.boldItalicTextPatch
 import app.zaxor.patches.messenger.conversations.chatFocusTimerPatch
 import app.zaxor.patches.messenger.conversations.chatPreviewLongPressPatch
-import app.zaxor.patches.messenger.conversations.compactReplyQuotePreviewPatch
 import app.zaxor.patches.messenger.conversations.customizeMessageActionsPatch
 import app.zaxor.patches.messenger.conversations.disableDisappearingSwipePatch
 import app.zaxor.patches.messenger.conversations.doubleBackExitGuardPatch
 import app.zaxor.patches.messenger.conversations.hideChatMenuItemsPatch
 import app.zaxor.patches.messenger.conversations.hideProfileMenuItemsPatch
 import app.zaxor.patches.messenger.conversations.hideYourStoryOnSharePatch
-import app.zaxor.patches.messenger.conversations.highContrastChatTimestampsPatch
 import app.zaxor.patches.messenger.conversations.holdStoryAtEndPatch
 import app.zaxor.patches.messenger.conversations.jumpToFirstOrDatePatch
 import app.zaxor.patches.messenger.conversations.keepTapsInChatPreviewPatch
@@ -326,7 +322,6 @@ class MessengerExtensionSyncTest {
         // Appearance, Navigation & Themes (31)
         amoledDarkThemePatch,
         materialYouThemePatch,
-        liquidGlassTabBarPatch,
         floatingTabBarPatch,
         seeThroughTabBarPatch,
         hideTabBarWhileScrollingPatch,
@@ -351,7 +346,6 @@ class MessengerExtensionSyncTest {
         slideChatTransitionsPatch,
         thinStoryRingsPatch,
         squareProfilePicturesPatch,
-        smallerStoriesRowPatch,
         invisibleButtonsPatch,
         customHomeHeaderPatch,
         customLauncherIconPatch,
@@ -371,8 +365,6 @@ class MessengerExtensionSyncTest {
         preSendExifScrubberPatch,
         voiceSpeedMemoryPatch,
         meteredMediaPreloadGuardPatch,
-        compactReplyQuotePreviewPatch,
-        highContrastChatTimestampsPatch,
         doubleBackExitGuardPatch,
         thermalScrollGovernorPatch,
     )
@@ -387,8 +379,8 @@ class MessengerExtensionSyncTest {
     }
 
     @Test
-    fun `all 175 Messenger patches have unique names and target com_facebook_orca`() {
-        assertEquals(175, allPatches.size)
+    fun `all 171 Messenger patches have unique names and target com_facebook_orca`() {
+        assertEquals(171, allPatches.size)
         val names = allPatches.mapNotNull { it.name }
         assertEquals(allPatches.size, names.size)
         assertEquals(allPatches.size, names.toSet().size)

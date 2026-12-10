@@ -1,6 +1,6 @@
 # Patches
 
-> Generated from `patches-list.json` — **v1.85.0** (`main`) · **2167 patches** across **52 apps** · back to [README](README.md)
+> Generated from `patches-list.json` — **v1.85.0** (`main`) · **2004 patches** across **52 apps** · back to [README](README.md)
 
 ---
 
@@ -401,223 +401,64 @@
 |---|---|
 | **120Hz high refresh rate** | Requests the highest supported display refresh mode on Discord activities for smooth chat scrolling. |
 | **AMOLED pure black dark theme** | Rewrites dark-mode native surface &amp; background colors in res/values*/colors.xml to pure #000000 OLED black while preserving Light Mode intact. |
-| **Accidental ALL-CAPS normalizer** | Normalizes accidental ALL-CAPS paragraphs (&gt;=12 letters, &gt;=85% uppercase) outside code blocks and URLs into sentence case before send. |
 | **Account &amp; server creation dates** | Decodes Discord Snowflake IDs locally on-device to show exact account and server creation timestamps. |
 | **Adaptive OLED burn-in micro-shift** | Applies subtle periodic 1px window micro-shifting during long sessions to reduce static OLED chrome burn-in. |
-| **Alert when removed (friend/server)** | Passively diffs local RelationshipStore and GuildStore snapshots (ignoring self-initiated removals) to alert when removed. |
 | **Always expand profile bios** | Removes About Me line clamping on profile sheets so full bios are immediately readable. |
 | **Always open links externally** | Routes external HTTP(S) links directly to Android's default browser instead of Discord's built-in Custom Tabs. |
-| **Always trust links &amp; files (opt-in)** | Power-user opt-in wrapping MaskedLinkStore.isTrustedDomain and SuspiciousDownloadUtils while keeping Discord's malicious-domain blocklist. |
 | **Android 14-17 screenshare FGS fix** | Fixes Android 14-17 ForegroundService permission crashes during standard screensharing by removing the redundant RECORD_AUDIO pre-gate next to FOREGROUND_SERVICE_MEDIA_PROJECTION. |
 | **Anonymous upload file names** | Randomizes outgoing attachment filenames locally while preserving extensions so device model and capture timestamps are not leaked. |
-| **Auto-close server folders (Accordion)** | Automatically collapses previously expanded server folders whenever you open another folder. |
 | **Auto-collapse server folders on launch** | Starts with all guild rail folders collapsed on launch so server navigation stays uncluttered. |
-| **Auto-compress large media uploads** | Compresses oversized photos natively with EXIF upright correction and binary-search JPEG/WebP quality to fit cleanly under your real Discord upload limit. |
 | **Auto-leave empty voice calls** | Automatically disconnects from a voice channel after a 90-second grace window when everyone else leaves. |
 | **Auto-leave voice after long deafen** | Automatically disconnects from voice if you remain self-deafened for 15 continuous minutes to save battery. |
 | **Auto-mute / deafen on voice join** | Automatically mutes your microphone when joining a voice channel to prevent accidental hot-mic noise. |
 | **Auto-mute newly joined servers** | Automatically mutes notifications and suppresses @everyone on newly joined servers after startup. |
-| **Auto-spoiler media uploads** | Wraps UploadUtils.getAttachmentPayload and CloudUploaderUtils.getUploadPayload to set is_spoiler=true and SPOILER_ prefix. |
-| **Avatars in typing bar** | Prepends compact overlapping circular user avatars (up to 6 + '+N' badge) to the incoming typing bar. |
-| **Banners in Do Not Disturb** | Shows silent top in-app message banners while in Do Not Disturb mode without playing notification sounds. |
-| **Better You bar shortcuts** | Appends quick-access shortcuts (X0R Hub, Bookmarks, Friends) directly inside Discord's native You bar row. |
-| **Better friend list online counter** | Computes live online friend counts locally from RelationshipStore and PresenceStore and renders a counter badge. |
 | **Biometric &amp; PIN app lock** | Protects Discord with Android BiometricPrompt (BIOMETRIC_STRONG) and PBKDF2-100k custom PIN with reboot-resilient brute-force lockout. |
 | **Block Discord analytics &amp; tracking** | Blocks native TouchEventAnalyticsModule and MetricMonitorModule listeners and suppresses Flux TRACK / /science analytics events in Hermes JS (live-toggleable). |
 | **Block JankStats &amp; TTI telemetry** | Disables background JankStatsModule, JankSessionModule, TelemetryRingModule, TTIModule, and TTIManagerModule profiling to reduce battery and memory overhead. |
 | **Block crash reporting &amp; Sentry** | Neutralizes native CrashReportingModule, CrashReporting, WebrtcCrashReporting, SentryInitProvider, and RNSentryModule so stack traces and view hierarchies are not uploaded. |
 | **Bluetooth A2DP call clarity** | Preserves stereo A2DP Bluetooth music quality during voice calls by guarding AudioManager SCO/communication-mode switches while using your phone's mic. |
-| **Bring back Tenor GIFs** | Restores Tenor GIF search and trending results using tinywebp tiles with a 10-minute cache and 6-second timeout. |
-| **Browse &amp; save server emojis &amp; stickers** | Adds a searchable server emoji and sticker browser with CDN link copy and local gallery saving (zero Nitro bypass). |
-| **Call connect &amp; join haptic vibration** | Triggers crisp haptic feedback on default-context voice connect, disconnect, and first participant joining an empty call. |
-| **Capitalize sentence start on send** | Auto-capitalizes the leading letter of outgoing prose messages (skips slash commands, URLs, mentions, and code). |
-| **Clamp accidental repeated characters** | Clamps accidental runs of more than 5 identical ASCII letters outside URLs and code blocks down to 5. |
-| **Clean channel names** | Strips decorative leading emoji/symbols and replaces dashes with readable spaces in channel titles. |
-| **Clean chat input buttons** | Independently hides App Launcher, Gift Nitro, or Voice Note buttons in the composer while keeping Send and Threads intact (frozen-props safe). |
 | **Clean tracking links** | Strips utm_*, fbclid, gclid, igsh, si, and ref_src tracking parameters when sending or opening links in Discord. |
 | **Clean username flair &amp; clan tags** | Independently strips [TAG] clan badges and decorative gradient/font username styles in chat and profiles. |
-| **Clipboard &amp; composer Discord token leak shield** | Detects accidental paste or send of Discord auth tokens and webhook URLs in chat composer and warns before transmission. |
-| **Community icon packs engine** | Substitutes Discord UI icons from local/Themes+ JSON icon packs while preserving static component metadata via copyStatics. |
-| **Compact thread &amp; forum preview cards** | Collapses verbose thread and forum post preview bodies to single-line summaries for denser channel scanning. |
-| **Composer Markdown &amp; timestamp preview** | Locally previews headings, masked links, spoilers, fenced code blocks, and resolved &lt;t:...&gt; timestamps before sending. |
-| **Confirm leaving group DMs** | Intercepts ChannelActionCreators.closePrivateChannel on Group DMs (type 3) to confirm with group name and member count. |
-| **Confirm reactions &amp; voice calls** | Adds a safety confirmation guard against accidental DM voice/video calls. |
-| **Convert text emoticons to shortcodes** | Converts standalone ASCII emoticons such as :), :(, :D, ;), :P, and &lt;3 outside code and URLs into Discord emoji shortcodes. |
-| **Copy Spotify track &amp; 640px cover art** | Reads PresenceStore Spotify listening activity to copy song/artist/URL, open in Spotify, or download 640px cover art. |
-| **Copy bot &amp; webhook embeds** | Extracts embed author, title, description, fields, and URLs cleanly to clipboard from message hold menus. |
-| **Copy code blocks cleanly** | Linearly extracts fenced code blocks from messages for clean 1-tap clipboard copying without surrounding prose. |
-| **Copy message with author &amp; time** | Formats copied message payloads as [YYYY-MM-DD HH:mm] Author: content for clean notes and quotes. |
-| **Copy profile bios (selectable)** | Sets selectable=true on UserProfileBio text elements so users can highlight and copy any portion of a bio. |
-| **Copy profile info &amp; connections** | Formats username, display name, bio, pronouns, banner URL, status, connections, user ID, and creation date for 1-tap copy. |
-| **Crash-safe persistent drafts &amp; timeout guard** | Guards fileExists() before readFile() on persistent drafts and suppresses unhandled AbortError rejections on losing fetch race timeouts (fifix 0.1.17 hardening). |
 | **CrashGuard &amp; storage cache cleaner** | Enables CrashGuard Safe Mode protection, token-redacted diagnostic logs, and symlink-safe NIO storage cache cleaning. |
-| **Cumulative local voice time tracker** | Persists cumulative on-device personal voice session seconds and hours across disconnects locally with zero tracking of other users. |
-| **Custom JSON themes engine** | Loads Revenge/Vendetta-compatible JSON color themes with built-in Pitch-Black AMOLED React Native tokens and live native surface color sync. |
 | **Custom app name &amp; notification accent** | Customizes Discord's launcher display label (default Discord X0R) and notification accent color.<br><sub>Options: Custom app name, Notification accent color</sub> |
-| **Custom chat wallpapers** | Applies local device image wallpapers globally or per server/channel with blur, dim alpha, tint, and transparent CHAT_BACKGROUND token. |
-| **Custom idle timeout** | Overrides Discord's default 10-minute IDLE_DURATION dynamically (1-720 minutes or never idle) without restarting. |
-| **Custom status presets** | Stores up to 20 reusable custom status presets (emoji, text, expiry, Online/Idle/DND) and applies them in 1 tap. |
-| **Custom text macros &amp; replacements** | Expands /shrug, /tableflip, /unflip, /lenny and user-defined literal word macros (&lt;=100 rules, zero ReDoS) outside code blocks. |
-| **Custom wave &amp; welcome message** | Wraps sendGreetMessage to send a customizable welcome template ({name}, {mention}, {server}, {channel}) instead of the default Wave sticker. |
-| **Detailed message reactors sheet** | Enriches message reaction metadata with local count breakdowns, super-vs-standard tallies, and sortable reactor summaries. |
-| **Direct friend invite links manager** | Wraps Discord's official /users/@me/invites and revokeAllFriendInvites endpoints for 1-tap friend invite link management. |
 | **Disable Advertising ID &amp; AppsFlyer** | Returns Limit-Ad-Tracking on AdsModule, resolves InstallReferrerModule to null, and dynamically neutralizes AppsFlyerLib implementation subclasses without hardcoded R8 names. |
-| **Discord timestamp &amp; spoiler shortcuts** | Expands @now and @+Nm/@+Nh/@+Nd shorthand into dynamic Discord &lt;t:unix:R&gt; timestamps automatically. |
-| **Discord timestamp builder sheet** | Formats and inserts Discord &lt;t:unix:style&gt; (t/T/d/D/f/F/R) timestamps with live preview directly into active drafts. |
 | **Double-back exit guard** | Requires pressing Back twice on MainActivity to prevent accidental app exits. |
-| **Double-tap message gestures** | Configures double-tap message gestures (Reply, Edit own, Copy, Quote, Bookmark) while preserving TalkBack accessibility. |
-| **Download voice messages button** | Adds a download CTA button under voice messages (flags &amp; 8192) to save the original lossless .ogg Opus file. |
-| **Duplicate message send guard** | Prevents accidental double-tap re-sends of identical message text to the same channel within 4 seconds. |
-| **Dyslexia &amp; Bionic reading mode** | Applies Bionic Reading prefix emphasis to chat text outside code/URLs/mentions, boosts contrast, and calms distracting motion and flair. |
-| **Edit message text locally** | Supports strictly on-device in-memory message annotations and overrides (never transmitted to Discord; reversible anytime). |
-| **Edit servers locally** | Applies local-only custom server names and icons via non-mutating WeakMap facades while keeping server settings untouched. |
-| **Encrypted local X0R metadata vault** | Encrypts local X0R metadata stores and portable backups at rest using PBKDF2-100k and AES-256-GCM via the native bridge. |
-| **Enhanced developer mode** | Keeps native UserSettings.DeveloperMode active and adds quick Copy Mention (&lt;@id&gt;) and Copy Link + ID utilities. |
-| **Exact message timestamps (seconds &amp; edit)** | Appends exact HH:MM:SS timestamps and precise editedTimestamp formatting on chat rows. |
-| **Expandable tall message bar** | Lifts composer max height cleanly with an expand/collapse toggle while keeping native EditText scrolling responsive. |
-| **Favourite any image or video** | Enables starring static images and videos in the media viewer into your GIF favourites grid with clean JPEG thumbnails. |
 | **Fix social media embeds (3rd-party vx/fx/dd)** | Opt-in rewrite of outgoing X/Twitter, Instagram, TikTok, and Reddit URLs to third-party fxtwitter, ddinstagram, vxtiktok, and rxddit embed mirrors (skips fenced code blocks). |
-| **Fix unknown mentions (@unknown-user)** | Detects uncached &lt;@id&gt; mentions with fast indexOf pre-checks and rate-paces single user lookups (400ms, capped cache) to resolve names. |
 | **Floating X0R quick-access pill** | Shows a draggable frosted 'X0R' pill inside Discord to open the Aurora X0R v2 Hub anytime (zero overlay permission). |
-| **Focus &amp; deep-work workspaces** | Locally filters non-allowlisted servers from the guild rail and silences out-of-workspace banners during focus sessions without leaving servers. |
-| **Force Krisp fullband noise cancellation** | Enables on-device Krisp fullband voice noise cancellation locally on Android devices (standard local DSP feature). |
-| **Freeze animated stickers in chat** | Renders animated stickers as static first frames inside chat timelines to reduce visual clutter and GPU usage. |
-| **Full typing usernames** | Wraps useTypingText to display exact full usernames and counts instead of 'Several people are typing...'. |
 | **Full-resolution image loading** | Strips lossy CDN ?width=&amp;height=&amp;format=webp downscaling query parameters from Discord image URLs. |
-| **Full-screen chat in landscape** | Expands chat full-screen when rotating phones into landscape while preserving split-view on tablets. |
-| **Hide Gift Nitro button** | Hides the Nitro gift box button beside the chat composer input via dynamic Hermes runtime hook. |
 | **Hide Nitro upsells &amp; Shop clutter** | Hides Nitro upsell banners, Shop nags, and decorative purchase prompts (pure UI cleanup; zero paid entitlement spoofing). |
 | **Hide Quest promo banner** | Hides the QUEST_BAR_MOBILE promotional banner at the top of server channel lists. |
 | **Hide blocked &amp; ignored messages** | Removes 'N blocked messages' divider bars completely from chat timelines. |
 | **Hide decorative cosmetics &amp; clan flair** | Hides animated avatar decorations, profile effects, and noisy clan/guild tags in chat. |
-| **Hide incoming typing indicator bar** | Hides the incoming 'is typing...' bar at the bottom of busy channels (pure client-side UI cleanup; does not alter outgoing events). |
-| **Hide individual message locally** | Filters locally hidden message IDs out of createChannelStream without deleting anything on Discord (with 1-tap unhide). |
-| **Hide server onboarding checklists** | Hides repetitive server onboarding checklist prompts at the top of guild channel lists. |
 | **Hide system join &amp; boost notices** | Filters noisy member-join and server-boost system notices in busy server channels. |
 | **Install beside stock Discord (Clone)** | Renames package ID (default com.discord.x0r), custom permissions, all com.discord.* ContentProvider authorities, taskAffinities, and metadata so Discord X0R installs side-by-side alongside Play Store Discord.<br><sub>Options: Clone package name</sub> |
-| **Invite link inspector** | Inspects discord.gg invite codes via Discord's standard read-only invite metadata endpoint before joining a server. |
 | **Invite link send guard** | Guards accidental sends containing discord.gg or discord.com/invite links outside code blocks (confirm on second tap within 4s). |
-| **Jump to first message** | Adds a 1-tap action in channel, thread, and DM headers/menus to jump straight to message ID 0. |
 | **Keep media &amp; voice playing in background** | Prevents AudioPlayerModule.pauseCurrentPlayer(remember=true) from stopping voice messages and audio files when Discord goes to the background. |
 | **Keep screen awake in calls &amp; viewer** | Maintains an extension-owned FLAG_KEEP_SCREEN_ON during active media viewing and voice sessions. |
-| **Live character counter pill** | Tracks live draft length against 2000/4000 limits and exposes a color-coded non-interactive counter state. |
-| **Live voice call timer badge** | Displays a live tabular-nums MM:SS / H:MM:SS elapsed call duration badge directly in voice headers. |
-| **Local @roll &amp; @flip shortcuts** | Expands @flip and @roll / @roll NdM locally on-device into formatted dice and coin toss results. |
-| **Local keyword highlights &amp; alerts** | Escaped literal word-boundary keyword matcher (&lt;=40 keywords, zero ReDoS) highlighting rows and firing local toast alerts. |
 | **Local message bookmarks &amp; word filter** | Supports local on-device message bookmarking and automatic client-side spoiler wrapping for custom keywords. |
-| **Local milestones &amp; friendly actions** | Tracks client-side personal milestone trophies (messages, reactions, call hours) and provides pure-text friendly quick templates. |
-| **Local user nicknames** | Stores offline custom nicknames per user (bounded &lt;=1000 entries) rendered locally in chat without sending anything to Discord. |
-| **Local voice audio-level &amp; clipping indicator** | Monitors local microphone speaking/clipping bursts in calls and surfaces a non-intrusive warning before audio distortion. |
-| **Long message wall guard** | Guards accidental walls of text over 1200 characters before sending (confirm on second tap within 4s). |
 | **Mass mention &amp; role ping guard** | Guards accidental @everyone, @here, or role pings outside code blocks (confirm on second tap within 4s). |
-| **Material You dynamic colors** | Resolves Android 12+ Material You wallpaper palettes natively and remaps both React Native semantic tokens and native chat surfaces. |
 | **Message highlight gutter styling** | Customizes left highlight bar thickness (1x-8x) and accent colors on replies, mentions, and local keyword alerts via structural HighlightedMessageDrawer discovery. |
-| **Message links extractor sheet** | Extracts every URL from message text, embeds, and attachments into a deduplicated 1-tap open/copy list. |
-| **Message reminders (Remind me later)** | Schedules local persistent message reminders (1h / 8h / Tomorrow / 1 week / custom) with due alerts and jump-back links. |
-| **Metered-network data saver guard** | Reads Android ConnectivityManager.isActiveNetworkMetered() natively to conserve bandwidth on cellular networks and restore full quality on Wi-Fi. |
-| **Mobile Ctrl+K fuzzy omni-switcher** | Instant on-device fuzzy search across cached servers, channels, threads, DMs, favorites, recent chats, bookmarks, and X0R settings. |
-| **Mod raid protection: pause invites** | Shown only when PermissionStore grants MANAGE_GUILD: toggles server invite pause via Discord's standard incident API. |
-| **Mute keywords &amp; long messages** | Hides or collapses incoming messages matching ReDoS-safe keyword rules or exceeding character/line caps without mutating raw MessageRecords, with 1-tap reveal (GPL-3.0 upstream credit: fyfixCOM/fifix). |
-| **Muted voice join &amp; speaking reminder** | Tracks local self-mute state on VOICE_STATE_UPDATES and surfaces a non-intrusive reminder pill when joining muted or speaking while muted. |
-| **Mutual group DMs on profiles** | Filters local ChannelStore private channels (type 3) to list shared Group DMs on user profiles. |
 | **Native animation speed &amp; smoothness** | Scales Reanimated 4 CSS transitions, Reduced Motion instant toggle, and Android Fragment/Screen animations live (clamped &gt;= 1ms to prevent view leaks). |
 | **OLED night comfort dimmer** | Adds an in-window warm/dim OLED comfort filter with intensity slider and dusk-to-dawn schedule (zero overlay permission needed). |
-| **Offline cached chat exporter** | Exports already-loaded MessageStore messages offline to HTML, TXT, or JSON (strictly cached-only; zero REST history scraping). |
-| **Offline channel &amp; server directory notes** | Stores private local annotations keyed by guild or channel ID in bounded on-device LRU storage with zero network traffic. |
-| **Offline channel catch-up digest** | Builds a 100% on-device extractive catch-up digest over already-loaded MessageStore messages (top reactions, links, code blocks, questions, mentions). |
-| **One-handed bottom-edge gestures** | Maps configurable bottom-edge actions for Search, Pinned Messages, Jump-to-First, or Expand Bar without thumb stretching. |
-| **One-tap Markdown &amp; CSV table exporter** | Detects pipe-delimited Markdown tables in chat messages and formats clean CSV/TSV exports for clipboard copy. |
-| **Open Spotify links directly in app** | Converts tapped open.spotify.com track, album, playlist, and artist links into native spotify: URIs. |
-| **PII &amp; payment check before sending** | Checks outgoing messages for Luhn-validated payment cards, emails, and phone numbers before submission and preserves draft on guard. |
-| **Passive local last-seen &amp; Go-Live** | 100% passive local memory of contact activity observed in live Flux events plus local Go-Live session duration tracking. |
 | **Passkey re-sign compatibility hint** | Replaces Google Play Services 50152 'RP ID cannot be validated' errors on re-signed builds with clear TOTP/SMS/backup-code login instructions. |
 | **Pause GIFs in the GIF picker** | Pauses GIF animations in picker grids (search, categories, favorites) to save battery and keep scrolling silky smooth while allowing long-press previews to animate. |
-| **Per-channel chat density &amp; scale** | Configures local compact (85%) or cozy (120%) typography and spacing overrides per server or channel. |
-| **Per-channel quiet notification filter** | Local per-channel allow/quiet notification filter via /x0r-quiet or API without mutating Discord server notification settings. |
-| **Performance &amp; speed booster** | Neutralizes scroll-time ImpressionStore trackers, suppresses SurveyStore nags, calms idle animated media, and trims image cache via native bridge. |
-| **Permissions viewer** | Decodes Discord PermissionStore bitmasks into readable Granted and Denied permission lists with 1-tap copy. |
 | **Persistent unsent drafts** | Preserves per-channel composer drafts locally across app restarts. |
-| **Personal note badges in chat** | Reads your own private Discord notes from NoteStore and shows a compact badge/snippet next to noted users. |
-| **Pin DMs to top** | Wraps PrivateChannelSortStore to float locally pinned Direct Messages and Group DMs to the top of your Messages list. |
 | **Pin built-in Hermes bundle (disable OTA)** | Forces ReactInstance.loadJSBundle to always load the patched APK assets://index.android.bundle and suppresses background OTA bundle update checks that would silently overwrite patches. |
-| **Pinned favorite channels** | Stars favorite text or voice channels into a searchable 1-tap Favorites drawer via NavigationUtils.transitionTo. |
-| **Post-call voice summary card** | Computes a local duration, channel, and peak-participant summary card when disconnecting from a voice call. |
 | **Prevent AFK voice disconnect** | Suppresses the local 3-minute solo voice channel auto-disconnect idle timer. |
-| **Prevent voice note cancel** | Guards VoiceMessagesUIStore and VoiceMessageUtils.endAudioRecording against accidental gesture slips discarding recordings. |
-| **Preview Discord message links** | Parses discord.com/channels/&lt;g&gt;/&lt;c&gt;/&lt;m&gt; links to preview cached message content or jump straight to the target message. |
 | **Privacy recents shield** | Applies an extension-owned FLAG_SECURE window shield to black out Discord chat previews in Android Recents. |
 | **Quick delete without confirmation** | Skips the repetitive delete confirmation prompt when deleting your own chat messages. |
-| **Quick pin &amp; active thread jump helper** | Tracks the latest pinned message ID and active thread ID per channel locally for instant 1-tap navigation. |
-| **Quick privacy control panel** | One-tap controls for Online/Idle/DND/Invisible presence status and Activity Sharing visibility. |
-| **Quick reply text snippets** | Expands standalone ;brb, ;omw, ;ty, ;afk, ;gtg, and ;lgtm macros outside code blocks into full replies before send. |
-| **Quick spoiler shortcut (!!text!!)** | Converts quick !!secret!! shorthand outside code blocks into native Discord \|\|secret\|\| spoiler tags. |
-| **Quick text transforms** | Supports composer transforms (/mock, /spoilchars, /code) safely outside mentions, URLs, and code blocks. |
 | **Quiet notification banners in calls** | Suppresses distracting in-app notification popups while you are actively connected to a voice channel. |
 | **Quiet replies (default ping OFF)** | Defaults reply @Mention notifications to OFF so replies stay courteous unless explicitly pinged. |
-| **Read all button** | Adds a Fabric-safe Read all pill under Direct Messages to acknowledge servers, DMs, or both via ReadStateActionCreators. |
-| **Reanimated 4 &amp; navigation animation engine** | Dynamically scales Reanimated timing/spring presets, BaseAnimationBuilder, bottom sheets, and React Navigation transitions. |
-| **Recent channels &amp; DMs switcher** | Maintains a local 20-item MRU ring buffer of visited channels and DMs with 1-tap Jump to Previous Chat. |
-| **Reduce chat &amp; sticker motion** | Enables reduced-motion hints in Discord UI stores to calm heavy chat shimmer animations and save battery. |
-| **Remove anything UI editor** | Interactive removal mode for hiding unused UI slots (Shop/Nitro/Quests/Orbs, composer extras, DM call buttons, quick reactions) with 1-tap restore. |
 | **Reveal masked &amp; suspicious links** | Annotates Markdown [label](url) links with their true destination host domain to guard against phishing links. |
-| **Reverse image search** | Launches Google Lens, SauceNAO, TinEye, IQDB, or Yandex reverse search from message images, stickers, avatars, and server icons. |
-| **Role info, copy &amp; cached members** | Inspects role hex colors, IDs, mentions, and locally cached members in GuildMemberStore plus 1-tap Copy Roles. |
-| **Role options &amp; quick copy sheet** | Adds quick role hex color, ID, position, and human-readable permission summary copy helpers on member and role inspection sheets. |
-| **Safe screenshots redactor** | Anonymizes visible usernames (User 1, User 2), strips avatars, and redacts tokens, payment cards, emails, phones, and IPs locally. |
-| **Save avatars, banners &amp; server icons** | Provides 1-tap full-resolution download and CDN link copying for user avatars, server avatars, banners, and guild icons. |
-| **Save message attachments** | Adds sequential 1-tap attachment saving to Downloads via Discord's NativeMediaManagerModule. |
-| **Scheduled quiet hours** | Silences in-app notification sounds and banners during a daily local time window without modifying your online presence. |
-| **Scrollable expanded message bar** | Clamps expanded chat composer height to visible viewport with scrollEnabled and nestedScrollEnabled and resets cleanly on channel switch (fifix 0.1.17 #12 upstream sync). |
-| **Search message on web** | Builds safe encoded search URLs for Google, DuckDuckGo, Wikipedia, or YouTube directly from message hold menus. |
-| **Selective copy &amp; quote to draft** | Supports selecting partial text from a message to copy or quote ('&gt; ...') straight into the active channel draft. |
-| **Send audio files as voice messages** | Converts local audio files on Android 10+ into OGG/Opus with a 256-bin waveform via the native bridge so they send cleanly as voice messages. |
-| **Send messages silently (@silent)** | Prepends Discord's official @silent prefix to outgoing messages so recipients are not pinged with notification sounds. |
 | **Send safety &amp; secret guard** | Blocks accidental outgoing leaks of Discord auth tokens, private keys, or payment card numbers before submission. |
-| **Server &amp; chat header clock** | Displays a subtle live 12h/24h local or chosen-zone clock next to channel titles inside the chat header. |
-| **Server info &amp; member count sheet** | Reads GuildMemberCountStore and GuildStore locally to display online/total counts, creation date, boosts, features, and cached friends. |
 | **Settings menu** | Adds the bilingual (Vietnamese/English) 'Discord X0R' Aurora X0R v2 control hub (accessible via floating X0R pill, launcher shortcut, and zaxor-discord://settings) and injects the zero-hardcoded-Metro-ID Hermes HBC98 runtime with native FileModule live bridge.<br><sub>Options: Default settings language</sub> |
-| **Share message as formatted quote** | Formats messages with author and timestamp and invokes Android's native Share sheet cleanly. |
-| **Show device indicators** | Reads PresenceStore.getClientStatus to display status-colored desktop, mobile, and web indicators beside usernames. |
-| **Show file sizes when attaching** | Overlays formatted file sizes on media picker tiles before attaching photos or videos. |
-| **Show me your name format** | Displays @username next to display names and server nicknames in chat rows using prototype-preserving author clones. |
-| **Show owner &amp; mod staff tags** | Resolves Owner, Admin, Manager, and Mod labels locally from GuildStore/GuildRoleStore permissions and renders compact pills. |
-| **Show pronouns next to names** | Displays Discord's native profile pronouns field beside usernames directly inside chat rows (100% local by default). |
-| **Show timeout duration badges** | Reads communicationDisabledUntil locally from GuildMemberStore and shows remaining timeout duration next to timed-out users. |
-| **Show voice participant count before joining** | Computes active voice-channel participant counts locally from VoiceStateStore and surfaces count badges before join confirmation. |
-| **Skip block &amp; ignore confirmation** | Streamlines BlockConfirmationActionSheet and IgnoreConfirmationActionSheet for rapid anti-spam/harassment blocking. |
-| **Skip pin &amp; unpin confirmation** | Skips the repetitive confirmation popup when pinning or unpinning chat messages. |
-| **Smart clipboard paste inspector** | Inspects pasted clipboard text to strip tracking parameters, warn on secrets/PII, and detect raw multi-line code blocks before send. |
-| **Soften harsh dark role colors** | Gently lifts low-contrast dark role colors toward legible pastel tones on OLED dark backgrounds. |
 | **Split long messages automatically** | Automatically splits outgoing messages over 2000 characters on clean newline/word boundaries into sequential messages. |
-| **Startup, heap &amp; upload-stall profiler** | Captures AppStartPerformance timings, live Java/Native/PSS memory stats, Android 11+ ApplicationExitInfo reports, and a 60s stalled-upload watchdog. |
 | **Strip trackers from copied links** | Removes utm_*, fbclid, gclid, si, and igsh tracking parameters whenever copying links to the clipboard. |
-| **Suppress link previews on send** | Wraps bare outgoing URLs outside code blocks in &lt;url&gt; so Discord omits large link preview cards. |
 | **System &amp; custom emoji pack** | Renders Unicode emojis using your phone's emoji font or an imported OpenType color-emoji font (CBDT/COLR/sbix/SVG) via structural asset:///emoji- discovery while keeping custom server emojis untouched. |
 | **System &amp; custom font override** | Replaces Discord's bundled gg sans family with your system font or a validated .ttf/.otf file via structural ReactFontManager discovery (preserves weights, italics, and monospace code blocks). |
-| **Tap @mentions in composer** | Opens the user profile sheet when tapping an @mention or &lt;@id&gt; inside the chat input bar. |
-| **Temporary quick-mute channel presets** | Adds local 15m / 1h / 8h / until-tomorrow silence presets for noisy channels without altering server notification state. |
-| **Thermal &amp; low-battery governor** | Observes native PowerManager thermal status and BatteryManager level to step down 120Hz and calm heavy animations during low battery or heat. |
-| **Tidy extra spaces &amp; blank lines** | Trims trailing whitespace per line and collapses 3+ consecutive blank lines outside fenced code blocks before send. |
-| **Translate incoming messages** | Masks mentions, emojis, links, code, and timestamps before keyless on-demand translation with 8s timeout and bounded local cache. |
-| **Translate outgoing messages (/tr)** | Translates messages prefixed with /tr &lt;lang&gt; before sending while preserving mentions, emojis, links, timestamps, and code. |
-| **Typing bar avatars cap &amp; unlimited mode** | Upgrades typing avatars with 0=unlimited (Infinity) and 1-6 avatar cap plus singular/plural grammar formatting (fifix 0.1.17 upstream sync). |
-| **Unfriend &amp; friend request guard** | Wraps UserProfileAlertUtils.confirmRemoveFriend and confirmCancelFriendRequest for strict confirmation safety. |
-| **Unread &amp; mentions unified inbox** | Aggregates all channels and DMs with unread messages or mentions locally from ReadStateStore into a unified jump sheet. |
-| **User activity watchlist alerts** | 100% passive local Flux subscriber firing toasts when watched friends come online, start typing, or post (zero extra API calls). |
-| **User local timezones** | Stores per-user UTC/IANA timezones locally with minute-bucketed formatting and shows their current local time beside usernames. |
 | **Video PiP &amp; media playback controls** | Adds Android Picture-in-Picture support on MainActivity, preserves MediaView configuration across PiP transitions, and declares FOREGROUND_SERVICE_MEDIA_PLAYBACK. |
-| **View raw JSON data (PII-redacted)** | Inspects raw message, channel, server, profile, and role JSON locally with email, phone, and token fields redacted by default. |
-| **Voice RTT ping &amp; packet-loss HUD badge** | Displays a compact non-interactive latency and packet-loss telemetry badge during active voice calls. |
-| **Voice call sleep timer** | Local 15-120 minute countdown timer displaying a 1-minute warning before cleanly disconnecting from voice. |
 | **Voice call timer &amp; alone alert** | Tracks active voice session duration and alerts when everyone else leaves the voice channel. |
-| **Voice call wellness suite** | Unified voice companion with post-call duration summary, alone alert, muted-join reminder, join count, late-night notice, and session total. |
-| **Voice channel join &amp; leave alerts** | Displays subtle join and leave toasts for your active voice channel and maintains a local chronological session log. |
-| **Voice channel options (volume/output/sounds)** | Applies preferred call volume, preferred audio output device, and muted join/leave sound cues on voice connect (zero paid soundboard bypass). |
-| **Voice channel status editor** | Adds voice channel status editing to voice channel hold menus (enforced by Discord server permissions). |
-| **Voice mono downmix &amp; spike limiter** | Accessibility voice suite providing mono downmix hints, sudden volume spike ceiling protection, and live active Bluetooth audio telemetry. |
-| **Voice volume boost (up to 400%)** | Raises local WebRTC per-user and stream volume slider ceilings above 200% up to 400% for quiet microphones. |
 | **Volume-key push-to-mute in calls** | Active only during active voice calls: double-pressing Volume Down toggles microphone mute immediately with haptic feedback. |
-| **Zero-clutter compact member sidebar** | Strips decorative activity subtext, custom status clutter, and flair from member sidebar rows for denser, smoother scrolling. |
 
 ---
 
@@ -1460,7 +1301,6 @@
 | **Chat focus timer &amp; break reminder** | Tracks active foreground Messenger session duration 100% locally (zero background battery drain) and displays a gentle break reminder after your chosen focus limit (15-60 min). [Toggle in Settings: Live] |
 | **Clean tracking URLs** | Unwraps l.facebook.com / l.messenger.com link shims and strips fbclid, utm_*, igsh, si, and referral tracking parameters before opening clicked links. [Toggle in Settings: Live] |
 | **Clone install** | Renames Messenger's package name, providers, permissions, shortcuts, and self-targeted intents so a second independent Messenger copy installs cleanly beside stock Messenger. [Opt-in]<br><sub>Options: Cloned package name, Cloned app label</sub> |
-| **Compact quoted reply previews** | Clamps oversized quoted-reply snippet previews cleanly to 2 lines with ellipsis so more conversation stays visible on screen (instantly reversible). [Toggle in Settings: Live] |
 | **Confirm double-back to exit** | Requires pressing Back twice within 2 seconds on Messenger's home screen to prevent accidental exits with Android gesture navigation. [Toggle in Settings: Live] |
 | **Custom &amp; outlined tab icons** | Hooks TabBarPresenter.createRenderInfo so each bottom navigation tab can display custom PNG or outlined icons without touching any extra local registers. [Toggle in Settings: Restart] |
 | **Custom app name** | Changes Messenger's launcher display label in AndroidManifest.xml.<br><sub>Options: Custom app name</sub> |
@@ -1523,7 +1363,6 @@
 | **Hide tab bar while scrolling** | Enables Messenger's native scroll-away behavior so the bottom navigation bar smoothly hides as you scroll down your chat list (0 hardcoded MobileConfig IDs). [Toggle in Settings: Restart] |
 | **Hide tab labels** | Removes text labels beneath bottom navigation icons while keeping accessibility descriptions intact. [Toggle in Settings: Restart] |
 | **Hide typing indicator** | Prevents others from seeing 'Typing...' in both regular and E2EE MSYS conversations. [Toggle in Settings: Live] |
-| **High-contrast chat timestamps** | Boosts chat timestamp and date divider legibility to WCAG AA contrast in both AMOLED dark and light themes (instantly reversible). [Toggle in Settings: Live] |
 | **Hold stories at the end** | Prevents stories from automatically advancing after the timer or video finishes so you can read at your own pace. [Toggle in Settings: Live] |
 | **Install beside Meta apps** | Namespaces shared Meta signature permissions in AndroidManifest and DEX so patched Messenger installs cleanly beside Facebook and other Meta apps without breaking component security. |
 | **Invisible / dimmed buttons** | Dims or makes chosen toolbar and composer buttons visually transparent (0%-75%) while keeping their full tap areas responsive. [Toggle in Settings: Live] |
@@ -1536,7 +1375,6 @@
 | **Keep taps in chat preview** | Prevents accidental taps on the long-press chat preview from opening the chat and sending Seen so you can safely scroll and interact inside the preview. [Toggle in Settings: Live] |
 | **Keep the search bar** | Keeps the full search bar at the top of your chat list instead of collapsing it into a toolbar icon (0 hardcoded MobileConfig IDs). [Toggle in Settings: Restart] |
 | **Keep unsent messages** | Intercepts ACTION_REVOKE_MESSAGE intents to prevent message removal and flags recalled message IDs in the Messenger X0R Message Log. [Toggle in Settings: Live] |
-| **Liquid glass floating tab bar** | Styles Messenger's bottom navigation bar as a floating translucent rounded capsule with adaptive dark/light contrast and automatic clean stock restoration. [Toggle in Settings: Live] |
 | **Live captions on calls** | Pipes far-end call audio into Android 13+ on-device SpeechRecognizer to render live real-time captions during voice and video calls without root. [Toggle in Settings: Restart] |
 | **Mark as read button in chat** | Adds a floating blue checkmark button in chat: tap to mark the conversation read locally without sending Seen, or long-press to confirm sending a remote Seen receipt while Hide read receipts is active. [Toggle in Settings: Live] |
 | **Mark as read stays on this phone** | Clears bold unread indicators and unread badge counts locally on your phone when tapping Mark as read without notifying the sender, persisting across restarts and resetting on new messages or Mark as unread. [Toggle in Settings: Live] |
@@ -1591,7 +1429,6 @@
 | **Show pinned messages bar** | Shows a clickable pinned-messages button inside MSYS and E2EE conversations that directly opens Messenger's native MsysPinnedMessagesListBottomSheet. [Toggle in Settings: Live] |
 | **Skip passkey sign-in** | Skips passkey prompts during sign-in so re-signed builds avoid attestation loops and fall back to password or device approval. [Toggle in Settings: Live] |
 | **Slide chats in and out** | Applies smooth iOS-style horizontal slide animations when opening and closing conversations without breaking chat heads or bubbles. [Toggle in Settings: Live] |
-| **Smaller Stories &amp; Notes row** | Scales down Messenger's horizontal Stories and Notes tray at the top of your inbox (75%-95%) with width-compensated padding so more conversations fit on screen. [Toggle in Settings: Live] |
 | **Special contacts tracker** | Passively tracks online/offline status and typing events for your chosen VIP contacts (0 extra network requests) and lets them break through Quiet Mode. [Toggle in Settings: Live] |
 | **Spoof install source** | Reports Google Play Store (com.android.vending) as Messenger's installer package across PackageManager, InstallSourceInfo, and PackageInstaller checks. [Opt-in]<br><sub>Options: Installer package name</sub> |
 | **Spoof package version** | Raises android:versionCode in AndroidManifest.xml (default 2147483647) to stop Play Store auto-updates while preserving Messenger's real versionCode for its own internal self-reads (AppComponentManager/JobScheduler/ACRA).<br><sub>Options: Spoofed versionCode</sub> |
