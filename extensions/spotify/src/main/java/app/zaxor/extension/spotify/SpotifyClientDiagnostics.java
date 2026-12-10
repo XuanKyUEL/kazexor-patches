@@ -156,20 +156,27 @@ public final class SpotifyClientDiagnostics {
             if (url != null) {
                 URI uri = URI.create(url);
                 String hostname = uri.getHost();
-                if ("clienttoken.spotify.com".equals(hostname)) host = "clienttoken";
-                else if ("api.spotify.com".equals(hostname)) host = "api";
-                else if ("login5.spotify.com".equals(hostname)) host = "login5";
-                else if ("spclient.wg.spotify.com".equals(hostname)
-                        || (hostname != null && hostname.endsWith("-spclient.spotify.com"))) host = "spclient";
+                if (hostname != null) {
+                    hostname = hostname.toLowerCase(Locale.ROOT);
+                    if ("clienttoken.spotify.com".equals(hostname)) host = "clienttoken";
+                    else if ("api.spotify.com".equals(hostname)) host = "api";
+                    else if ("login5.spotify.com".equals(hostname)) host = "login5";
+                    else if ("spclient.wg.spotify.com".equals(hostname)
+                            || hostname.endsWith("-spclient.spotify.com")) host = "spclient";
+                }
                 String rawPath = uri.getPath();
-                if (rawPath != null) {
+                if (!"other".equals(host) && rawPath != null) {
                     String[] path = rawPath.split("/");
-                    if (path.length > 1 && Arrays.asList(
-                            "home", "homeview-service", "metadata", "extended-metadata",
-                            "playlist", "playlist-read", "playlist4", "storage-resolve",
-                            "track-playback", "connect-state", "clienttoken", "v1", "v2"
-                    ).contains(path[1])) {
-                        service = path[1];
+                    if (path.length > 1) {
+                        int serviceIndex = path.length > 2
+                                && ("v1".equals(path[1]) || "v2".equals(path[1])) ? 2 : 1;
+                        if (serviceIndex < path.length && Arrays.asList(
+                                "home", "homeview-service", "metadata", "extended-metadata",
+                                "playlist", "playlist-read", "playlist4", "storage-resolve",
+                                "track-playback", "connect-state", "clienttoken"
+                        ).contains(path[serviceIndex])) {
+                            service = path[serviceIndex];
+                        }
                     }
                 }
             }
