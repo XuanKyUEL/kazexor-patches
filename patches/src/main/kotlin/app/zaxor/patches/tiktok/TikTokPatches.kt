@@ -161,6 +161,7 @@ internal object TtVideoLoopingFingerprint : Fingerprint(
 )
 
 internal object TtExactCountsFingerprint : Fingerprint(
+    accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.STATIC),
     returnType = "Ljava/lang/String;",
     parameters = listOf("J"),
     strings = listOf("1.0M", "1.0B"),
@@ -618,7 +619,9 @@ val tiktokExactCountsPatch = patch(
 
     execute {
         markTikTokFeatureApplied(TikTokFeatureId.EXACT_COUNTS)
-        TtExactCountsFingerprint.methodOrNull?.let { m ->
+        val matches = TtExactCountsFingerprint.matchAll()
+        for (match in matches) {
+            val m = match.method
             if (AccessFlags.STATIC.isSet(m.accessFlags) && ttLocalRegs(m) >= 1) {
                 val orig = m.getInstruction(0)
                 m.addInstructionsWithLabels(
