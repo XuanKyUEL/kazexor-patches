@@ -1,3 +1,9 @@
+## [1.99.1-dev.1](https://github.com/k4z3x0r/kazexor-patches/compare/v1.99.0...v1.99.1-dev.1) (2026-12-10)
+
+### 🐛 Bug Fixes
+
+* **photos:** auto-bootstrap MicroG-RE Phenotype flag sync and clarify runtime boundaries ([#66](https://github.com/k4z3x0r/kazexor-patches/issues/66)) ([1411440](https://github.com/k4z3x0r/kazexor-patches/commit/1411440c700e04e2f88a76727508a554f64f9f73))
+
 ## [1.99.0](https://github.com/k4z3x0r/kazexor-patches/compare/v1.98.0...v1.99.0) (2026-12-10)
 
 ### ✨ New Features
