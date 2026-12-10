@@ -1,3 +1,9 @@
+## [1.100.0-dev.1](https://github.com/k4z3x0r/kazexor-patches/compare/v1.99.1...v1.100.0-dev.1) (2026-12-10)
+
+### ✨ New Features
+
+* **zalo:** add Zalo Blue Liquid Glass accents, align dock notification badges, and redesign Focus Reader capsule with vector icons ([d0a1d67](https://github.com/k4z3x0r/kazexor-patches/commit/d0a1d67abdfdeb18307850f913f646434783f9d3))
+
 ## [1.99.1](https://github.com/k4z3x0r/kazexor-patches/compare/v1.99.0...v1.99.1) (2026-12-10)
 
 ### 🐛 Bug Fixes
