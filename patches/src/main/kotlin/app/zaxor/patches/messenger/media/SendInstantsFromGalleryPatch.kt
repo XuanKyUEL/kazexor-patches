@@ -58,7 +58,7 @@ val sendInstantsFromGalleryPatch = patch(
                 if (hasBitmap) {
                     bitmapMethods.add(cls.type to m.hookId())
                 } else {
-                    // 589+: photo_copy wrapper delegates Bitmap extraction into a direct static callee
+                    // 589+/590+: photo_copy wrapper delegates Bitmap extraction into a direct static callee
                     for (ins in code) {
                         if (ins.opcode != Opcode.INVOKE_STATIC && ins.opcode != Opcode.INVOKE_STATIC_RANGE) continue
                         val ref = (ins as ReferenceInstruction).reference as? MethodReference ?: continue
@@ -69,8 +69,13 @@ val sendInstantsFromGalleryPatch = patch(
                                 it.implementation != null
                         } ?: continue
                         val calleeHasBitmap = callee.implementation!!.instructions.any { ci ->
-                            ci.opcode == Opcode.CHECK_CAST &&
-                                ((ci as ReferenceInstruction).reference as? TypeReference)?.type == "Landroid/graphics/Bitmap;"
+                            (ci.opcode == Opcode.CHECK_CAST &&
+                                ((ci as ReferenceInstruction).reference as? TypeReference)?.type == "Landroid/graphics/Bitmap;") ||
+                                ((ci.opcode == Opcode.INVOKE_STATIC || ci.opcode == Opcode.INVOKE_STATIC_RANGE) &&
+                                    ((ci as ReferenceInstruction).reference as? MethodReference)?.let { mr ->
+                                        mr.returnType == "Landroid/graphics/Bitmap;" &&
+                                            mr.definingClass != "Landroid/graphics/Bitmap;"
+                                    } == true)
                         }
                         if (calleeHasBitmap) {
                             bitmapMethods.add(calleeCls.type to callee.hookId())
@@ -96,6 +101,21 @@ val sendInstantsFromGalleryPatch = patch(
                 ) {
                     val reg = (ins as OneRegisterInstruction).registerA
                     sites.add((i + 1) to reg)
+                }
+            }
+            // 590+: static Bitmap extractor helper returning Landroid/graphics/Bitmap; followed by move-result-object
+            if (sites.isEmpty()) {
+                for (i in 0 until (code.size - 1)) {
+                    val ins = code[i]
+                    if ((ins.opcode == Opcode.INVOKE_STATIC || ins.opcode == Opcode.INVOKE_STATIC_RANGE) &&
+                        code[i + 1].opcode == Opcode.MOVE_RESULT_OBJECT
+                    ) {
+                        val mr = (ins as ReferenceInstruction).reference as? MethodReference ?: continue
+                        if (mr.returnType == "Landroid/graphics/Bitmap;" && mr.definingClass != "Landroid/graphics/Bitmap;") {
+                            val reg = (code[i + 1] as OneRegisterInstruction).registerA
+                            sites.add((i + 2) to reg)
+                        }
+                    }
                 }
             }
             for ((at, reg) in sites.sortedByDescending { it.first }) {

@@ -343,7 +343,6 @@ public final class TinderSettings {
         SharedPreferences.Editor ed = p.edit();
         ed.putString(KEY_UNDO_SNAPSHOT, snapshot);
         if ("stealth".equals(profileId)) {
-            ed.putBoolean(TinderPatchFeature.BLOCK_SCREENSHOT_DETECTION.prefKey, true);
             ed.putBoolean(TinderPatchFeature.GHOST_TYPING_INDICATOR.prefKey, true);
             ed.putBoolean(TinderPatchFeature.BLOCK_TRACKERS.prefKey, true);
             ed.putBoolean(TinderPatchFeature.SANITIZE_SHARING_LINKS.prefKey, true);
@@ -356,7 +355,6 @@ public final class TinderSettings {
             ed.putBoolean(TinderPatchFeature.REMOVE_UPSELL_DIALOGS.prefKey, true);
             ed.putBoolean(TinderPatchFeature.DISABLE_LIKES_YOU_UPSELL.prefKey, true);
             ed.putBoolean(TinderPatchFeature.DISABLE_REWARDED_VIDEO_SHEETS.prefKey, true);
-            ed.putBoolean(TinderPatchFeature.UNLIMITED_REWIND.prefKey, true);
             ed.putBoolean(TinderPatchFeature.DISTANCE_FIRST.prefKey, true);
             ed.putBoolean(TinderPatchFeature.BLOCK_USER_BUTTON.prefKey, true);
         } else if ("night_oled".equals(profileId)) {

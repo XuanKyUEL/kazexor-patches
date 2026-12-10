@@ -122,9 +122,7 @@ import app.zaxor.patches.facebook.nav.facebookSearchSavedButtonPatch
 import app.zaxor.patches.facebook.nav.facebookShareSheetCustomizerPatch
 import app.zaxor.patches.facebook.nav.facebookShareToFacebookChatsPatch
 import app.zaxor.patches.facebook.nav.facebookTabBarLayoutControlPatch
-import app.zaxor.patches.facebook.privacy.facebookAllowScreenshotsPatch
 import app.zaxor.patches.facebook.privacy.facebookBlockAdTelemetryPatch
-import app.zaxor.patches.facebook.privacy.facebookBlockScreenshotDetectionPatch
 import app.zaxor.patches.facebook.privacy.facebookDontSaveSearchHistoryPatch
 import app.zaxor.patches.facebook.privacy.facebookDontSendReelWatchHistoryPatch
 import app.zaxor.patches.facebook.privacy.facebookHideChatReadReceiptsPatch
@@ -297,12 +295,10 @@ class FacebookExtensionSyncTest {
         facebookUseSystemFontPatch,
         facebookHomeHeaderTextPatch,
         facebookCustomLauncherIconPatch,
-        // 9. Privacy & Anti-Tracking (13)
+        // 9. Privacy & Anti-Tracking (11)
         facebookBlockAdTelemetryPatch,
-        facebookBlockScreenshotDetectionPatch,
         facebookSanitizeSharingLinksPatch,
         facebookOpenLinksExternallyPatch,
-        facebookAllowScreenshotsPatch,
         facebookHideChatReadReceiptsPatch,
         facebookHideTypingIndicatorPatch,
         facebookDontSaveSearchHistoryPatch,
@@ -386,8 +382,8 @@ class FacebookExtensionSyncTest {
     }
 
     @Test
-    fun `Facebook X0R exposes exactly 171 unique zero-stub patches targeting 589_0_0_103_55`() {
-        assertEquals(171, allPatches.size, "Expected 171 Facebook X0R patches (1 base + 170 real zero-stub features)")
+    fun `Facebook X0R exposes exactly 169 unique zero-stub patches targeting 589_0_0_103_55`() {
+        assertEquals(169, allPatches.size, "Expected 169 Facebook X0R patches (1 base + 168 real zero-stub features)")
         val names = allPatches.map { p ->
             assertNotNull(p.name, "Every Facebook patch must have a non-null name")
             p.name!!
@@ -405,7 +401,7 @@ class FacebookExtensionSyncTest {
         val content = javaEnumFile.readText()
         val regex = Regex("""[A-Z0-9_]+\("([a-z0-9_]+)",\s*Section\.""")
         val javaIds = regex.findAll(content).map { it.groupValues[1] }.toList()
-        assertEquals(170, javaIds.size, "Expected 170 enum entries in FacebookPatchFeature.java")
+        assertEquals(168, javaIds.size, "Expected 168 enum entries in FacebookPatchFeature.java")
         assertEquals(FacebookFeatureId.ALL.toSet(), javaIds.toSet(), "Kotlin FacebookFeatureId and Java FacebookPatchFeature out of sync")
     }
 
@@ -423,6 +419,11 @@ class FacebookExtensionSyncTest {
             "QUERY_ALL_PACKAGES",
             "WRITE_SETTINGS",
             "LX/",
+            "facebookAllowScreenshotsPatch",
+            "facebookBlockScreenshotDetectionPatch",
+            "ALLOW_SCREENSHOTS",
+            "BLOCK_SCREENSHOT_DETECTION",
+            "hookWaveVByStrings",
         )
         val dirs = listOf(
             File(root, "extensions/facebook/src/main"),
@@ -459,5 +460,32 @@ class FacebookExtensionSyncTest {
                 !settingsRuntimeSection.contains("FacebookPatchFeature.$enumName")
         }
         assertTrue(unwired.isEmpty(), "Unwired Facebook runtime feature switches detected: $unwired")
+    }
+
+    @Test
+    fun `Wave O string scanners and object return hooks guard against Meta Redex global string tables`() {
+        val root = locateRepoRoot()
+        val engine = File(root, "patches/src/main/kotlin/app/zaxor/patches/facebook/shared/FacebookWaveOHookEngine.kt").readText()
+        assertTrue(engine.contains("internal fun fbIsRedexStringTable("), "FacebookWaveOHookEngine must define fbIsRedexStringTable")
+        assertTrue(
+            engine.substringAfter("internal fun fbHookObjectReturns(").substringBefore("internal fun fbPrependVoidGate(")
+                .contains("if (fbIsRedexStringTable(method)) return 0"),
+            "fbHookObjectReturns must refuse Redex string tables",
+        )
+        assertTrue(
+            engine.substringAfter("internal fun fbPrependNullGate(").substringBefore("internal fun fbFindModelAccessor(")
+                .contains("fbIsRedexStringTable(method)"),
+            "fbPrependNullGate must refuse String and Redex string tables",
+        )
+        val scannerFiles = listOf(
+            "patches/src/main/kotlin/app/zaxor/patches/facebook/ads/FacebookWaveOAdsAndFeedPatches.kt",
+            "patches/src/main/kotlin/app/zaxor/patches/facebook/reels/FacebookWaveOReelsStoriesPatches.kt",
+            "patches/src/main/kotlin/app/zaxor/patches/facebook/media/FacebookWaveOMediaDownloadsPatches.kt",
+            "patches/src/main/kotlin/app/zaxor/patches/facebook/nav/FacebookWaveOCommentsSearchNavPatches.kt",
+        )
+        for (rel in scannerFiles) {
+            val content = File(root, rel).readText()
+            assertTrue(content.contains("if (fbIsRedexStringTable(m)) continue"), "$rel must skip Redex string tables")
+        }
     }
 }

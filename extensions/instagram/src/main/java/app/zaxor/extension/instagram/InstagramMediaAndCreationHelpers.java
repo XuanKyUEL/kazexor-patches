@@ -352,7 +352,7 @@ public final class InstagramMediaAndCreationHelpers {
         }
         boolean dlEnabled = isDownloadFeatureEnabled();
         boolean keepSaveInMenu = InstagramWaveTSupersetHelpers.shouldShowSaveInPostMenu();
-        boolean customizeMenu = InstagramSettings.isActive(InstagramPatchFeature.CUSTOMIZE_THREE_DOT_MENU);
+        boolean customizeMenu = false;
         if (!dlEnabled && !keepSaveInMenu && !customizeMenu) {
             return original;
         }
@@ -489,18 +489,18 @@ public final class InstagramMediaAndCreationHelpers {
             return true;
         }
         boolean dlVoiceAndMedia = InstagramSettings.isActive(InstagramPatchFeature.DOWNLOAD_DM_VOICE_AND_MEDIA);
-        boolean saveChatMediaGuard = InstagramSettings.isActive(InstagramPatchFeature.SAVE_DM_CHAT_MEDIA_GUARD);
+        boolean saveChatMediaGuard = false;
         if (message == null || (!dlVoiceAndMedia && !saveChatMediaGuard)) {
             return false;
         }
         try {
             Object visual = extractDirectVisualMedia(message);
-            if (visual != null && InstagramPrivacyAndDmHelpers.isVisualMediaKept(visual)) {
+            if (visual != null) {
                 return false;
             }
             if (hasPlainDirectMedia(message) && visual == null) {
                 String activeTid = InstagramWaveODmProfileHelpers.getActiveThreadKey();
-                if (activeTid != null && InstagramSettings.isActive(InstagramPatchFeature.CHAT_MEDIA_WALK)) {
+                if (activeTid != null && false) {
                     Object itemMediaObj = InstagramPrivacyAndDmHelpers.itemMedia(message);
                     String cdnUrl = itemMediaObj != null ? extractCdnMediaUrl(itemMediaObj) : null;
                     if (cdnUrl != null) {
@@ -542,7 +542,7 @@ public final class InstagramMediaAndCreationHelpers {
                 toast(ctx, InstagramI18n.t("Từ chối tải âm thanh từ nguồn không hợp lệ.", "Blocked untrusted audio host."));
                 return true;
             }
-            if (InstagramSettings.isActive(InstagramPatchFeature.EXTERNAL_DOWNLOADER_HANDOFF)) {
+            if (false) {
                 sendToExternalDownloader(ctx, audioUrl);
                 return true;
             }
@@ -569,7 +569,7 @@ public final class InstagramMediaAndCreationHelpers {
             toast(ctx, InstagramI18n.t("Không tìm thấy liên kết tải phương tiện.", "No downloadable media URL found."));
             return;
         }
-        if (InstagramSettings.isActive(InstagramPatchFeature.EXTERNAL_DOWNLOADER_HANDOFF)) {
+        if (false) {
             sendToExternalDownloader(ctx, url);
             return;
         }
@@ -649,7 +649,7 @@ public final class InstagramMediaAndCreationHelpers {
         }
         String url = extractCdnMediaUrl(media);
         if (ctx != null && url != null) {
-            if (InstagramSettings.isActive(InstagramPatchFeature.EXTERNAL_DOWNLOADER_HANDOFF)) {
+            if (false) {
                 sendToExternalDownloader(ctx, url);
                 return true;
             }
@@ -668,7 +668,7 @@ public final class InstagramMediaAndCreationHelpers {
         }
         String url = extractCdnMediaUrl(media);
         if (url != null) {
-            if (InstagramSettings.isActive(InstagramPatchFeature.EXTERNAL_DOWNLOADER_HANDOFF)) {
+            if (false) {
                 sendToExternalDownloader(ctx, url);
                 return true;
             }
@@ -895,36 +895,8 @@ public final class InstagramMediaAndCreationHelpers {
         }
     }
 
-    // ── 4. Instants Vault & Media Preservation ─────────────────────────────────
-
-    public static void noteInstantMedia(Object media) {
-        if (media == null || !InstagramSettings.isActive(InstagramPatchFeature.SAVE_INSTANTS_MEDIA)) {
-            return;
-        }
-        if (media instanceof List) {
-            List<?> items = (List<?>) media;
-            int limit = Math.min(items.size(), 15);
-            for (int i = 0; i < limit; i++) {
-                noteInstantMedia(items.get(i));
-            }
-            return;
-        }
-        String url = extractCdnMediaUrl(media);
-        if (url == null) {
-            return;
-        }
-        synchronized (INSTANTS_VAULT) {
-            for (String existing : INSTANTS_VAULT) {
-                if (existing.endsWith(" | " + url)) {
-                    return;
-                }
-            }
-            INSTANTS_VAULT.addFirst(timestampName() + " | " + url);
-            while (INSTANTS_VAULT.size() > 60) {
-                INSTANTS_VAULT.removeLast();
-            }
-        }
-    }
+    // ── 4. Ephemeral Instants Privacy Boundary Preserved ──────────────────────
+    // Policy: QuickSnap / ephemeral media capture removed.
 
     public static List<String> getInstantsVaultSnapshot() {
         synchronized (INSTANTS_VAULT) {
@@ -1385,7 +1357,7 @@ public final class InstagramMediaAndCreationHelpers {
     }
 
     public static void onFollowRowBound(Object rowState) {
-        if (rowState == null || !InstagramSettings.isActive(InstagramPatchFeature.PASSIVE_FOLLOWER_TRACKER)) {
+        if (rowState == null || !false) {
             return;
         }
         hydrateFollowersIfNeeded();
@@ -1668,7 +1640,7 @@ public final class InstagramMediaAndCreationHelpers {
     // ── 10. Async Symlink-Safe Media Cache Cleaner ─────────────────────────────
 
     public static void clearMediaCachesAsync(final Context ctx, final Runnable onDoneUi) {
-        if (ctx == null || !InstagramSettings.isActive(InstagramPatchFeature.CLEAR_MEDIA_CACHE_TOOL)) {
+        if (ctx == null || !false) {
             return;
         }
         final Context appCtx = ctx.getApplicationContext() != null ? ctx.getApplicationContext() : ctx;
@@ -2443,7 +2415,7 @@ public final class InstagramMediaAndCreationHelpers {
      */
     public static Object filterHardwareAv1Support(Object reported) {
         try {
-            if (!InstagramSettings.isActive(InstagramPatchFeature.PREFER_VP9_OVER_AV1)) {
+            if (!false) {
                 return reported;
             }
             if (reported instanceof Boolean) {

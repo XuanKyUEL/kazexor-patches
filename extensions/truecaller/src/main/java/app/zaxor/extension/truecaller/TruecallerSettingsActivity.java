@@ -80,7 +80,7 @@ public final class TruecallerSettingsActivity extends Activity {
                     Color.parseColor("#40C4FF"),
                     "https://github.com/k4z3x0r/kazexor-patches",
                     new String[]{
-                            "Aurora X0R v4.0 Engine (5-Mode Theme Studio, 96 Global Languages, 9 RTL & Support Center)",
+                            "Aurora X0R v4.0 Engine (5-Mode Theme Studio, 222 Languages + 26 Variants, 17 RTL & Support Center)",
                             "14 non-root policy-clean patches for Truecaller 26.46+: 6-Layer Ads, 8-Layer Telemetry, Contact Upload Block & Nag Removal",
                             "GPL-3.0 credits: heval99/Heval-Morphe-Patches & MorpheApp"
                     }

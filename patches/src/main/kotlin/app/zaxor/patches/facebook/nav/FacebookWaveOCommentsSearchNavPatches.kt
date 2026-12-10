@@ -38,6 +38,7 @@ import app.zaxor.patches.facebook.shared.facebookEl
 import app.zaxor.patches.facebook.shared.fbExtendsOrImplements
 import app.zaxor.patches.facebook.shared.fbHookBooleanReturns
 import app.zaxor.patches.facebook.shared.fbHookObjectReturns
+import app.zaxor.patches.facebook.shared.fbIsRedexStringTable
 import app.zaxor.patches.facebook.shared.fbLocalRegisterCount
 import app.zaxor.patches.facebook.shared.fbParamRegisterName
 import app.zaxor.patches.facebook.shared.fbPrependNullGate
@@ -65,6 +66,7 @@ private fun hookNavByStrings(
         if (isClassDefFromZaxor(cd)) return@classDefForEach
         for (m in cd.methods) {
             if (m.name == "<init>" || m.name == "<clinit>" || m.implementation == null) continue
+            if (fbIsRedexStringTable(m)) continue
             if (needles.any { methodContainsString(m, it) }) matched += m
         }
     }

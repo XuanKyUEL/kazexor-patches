@@ -175,12 +175,17 @@ class CapCutExtensionSyncTest {
             "resolveEffectDeviceId",
             "restore_signing_certificate",
             "fix_effects_filters_loading",
+            "CapcutUnlockPremium",
+            "CapcutRemoveWatermark",
+            "CapcutNeutralizePlayBilling",
+            "CapcutBypassGeoBlock",
+            "CapcutBypassEffects",
+            "CapcutBypassUnsafeModal",
         )
         for (dir in dirs) {
             for (f in dir.walkTopDown().filter {
                 it.isFile &&
-                    (it.extension == "kt" || it.extension == "java" || it.extension == "xml") &&
-                    !it.invariantSeparatorsPath.contains("/capcut/pro/")
+                    (it.extension == "kt" || it.extension == "java" || it.extension == "xml")
             }) {
                 val txt = f.readText()
                 for (tok in forbidden) {

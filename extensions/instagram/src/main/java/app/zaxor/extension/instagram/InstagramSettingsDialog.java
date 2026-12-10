@@ -673,38 +673,6 @@ public final class InstagramSettingsDialog {
             sw.setContentDescription(feature.localizedTitle());
             sw.setOnCheckedChangeListener((swView, isChecked) -> {
                 AuroraConfig.recordRecent(activity, feature.id);
-                if (feature == InstagramPatchFeature.APP_BIOMETRIC_LOCK && isChecked && !InstagramSettings.hasPinConfigured()) {
-                    sw.setCheckedImmediate(false);
-                    showSecurityAndProxyModal(activity, root, dialog, state);
-                    return;
-                }
-                if (feature == InstagramPatchFeature.APP_BIOMETRIC_LOCK && !isChecked && InstagramSettings.hasPinConfigured()) {
-                    sw.setCheckedImmediate(true);
-                    EditText curPinIn = new EditText(activity);
-                    curPinIn.setInputType(InputType.TYPE_CLASS_NUMBER | InputType.TYPE_NUMBER_VARIATION_PASSWORD);
-                    curPinIn.setHint(InstagramI18n.t("Nhập mã PIN hiện tại", "Enter current PIN"));
-                    showChildDialog(activity, new AlertDialog.Builder(activity,
-                            p.dark ? android.R.style.Theme_DeviceDefault_Dialog_Alert : android.R.style.Theme_DeviceDefault_Light_Dialog_Alert)
-                            .setTitle(InstagramI18n.t("Xác nhận tắt Khóa PIN", "Confirm Disabling PIN Lock"))
-                            .setView(curPinIn)
-                            .setPositiveButton(InstagramI18n.t("Xác nhận", "Confirm"), (d, which) -> {
-                                if (InstagramSettings.verifyPin(curPinIn.getText().toString().trim())) {
-                                    InstagramSettings.setFeatureEnabled(feature, false);
-                                    sw.setChecked(false);
-                                    updateHeaderCounter(subtitle);
-                                    updateSectionCounter(sectionBadge, sectionItems);
-                                    InstagramRuntime.refreshLocalizedUi(false);
-                                    if (dialog.getWindow() != null) {
-                                        InstagramRuntime.applySecureFlagPolicy(dialog.getWindow());
-                                    }
-                                } else {
-                                    toast(activity, InstagramI18n.t("Mã PIN không đúng.", "Incorrect PIN."));
-                                }
-                            })
-                            .setNegativeButton(InstagramI18n.t("Hủy", "Cancel"), null)
-                            .create());
-                    return;
-                }
                 boolean ok = InstagramSettings.setFeatureEnabled(feature, isChecked);
                 if (!ok) {
                     sw.setCheckedImmediate(!isChecked);
@@ -716,15 +684,9 @@ public final class InstagramSettingsDialog {
                 }
                 updateHeaderCounter(subtitle);
                 updateSectionCounter(sectionBadge, sectionItems);
-                if (feature == InstagramPatchFeature.ACCENT_COLOR_STUDIO
-                        || feature == InstagramPatchFeature.CLEAR_MEDIA_CACHE_TOOL) {
-                    InstagramRuntime.refreshLocalizedUi(false);
-                    renderHub(activity, root, dialog, state);
-                } else {
-                    InstagramRuntime.refreshLocalizedUi(false);
-                    if (dialog.getWindow() != null) {
-                        InstagramRuntime.applySecureFlagPolicy(dialog.getWindow());
-                    }
+                InstagramRuntime.refreshLocalizedUi(false);
+                if (dialog.getWindow() != null) {
+                    InstagramRuntime.applySecureFlagPolicy(dialog.getWindow());
                 }
             });
             row.setOnClickListener(v -> sw.toggle());
@@ -796,16 +758,6 @@ public final class InstagramSettingsDialog {
                 InstagramI18n.t("Ghi đè cờ MobileConfig (JSON)", "MobileConfig Overrides (JSON)"),
                 InstagramI18n.t("Chỉnh sửa bảng ghi đè tham số boolean/long/double/string cục bộ", "Edit portable local boolean/long/double/string override table"),
                 () -> showMobileConfigModal(activity));
-
-        if (InstagramSettings.isActive(InstagramPatchFeature.CLEAR_MEDIA_CACHE_TOOL)) {
-            addToolAction(activity, p, dp, card,
-                    InstagramI18n.t("Dọn bộ nhớ đệm ảnh và video", "Clear Media & ExoPlayer Cache"),
-                    InstagramI18n.t("Chạy trên luồng nền, không mất phiên đăng nhập", "Runs asynchronously without touching login data"),
-                    () -> {
-                        toast(activity, InstagramI18n.t("Đang dọn bộ nhớ đệm...", "Cleaning media caches..."));
-                        InstagramMediaAndCreationHelpers.clearMediaCachesAsync(activity, null);
-                    });
-        }
 
         addToolAction(activity, p, dp, card,
                 InstagramI18n.t("Sao lưu / Khôi phục cấu hình (JSON)", "Backup / Restore Settings (JSON)"),
@@ -922,7 +874,6 @@ public final class InstagramSettingsDialog {
                                 toast(activity, InstagramI18n.t("Mã PIN phải dài 4–16 chữ số.", "PIN must be 4–16 digits."));
                                 return;
                             }
-                            InstagramSettings.setFeatureEnabled(InstagramPatchFeature.APP_BIOMETRIC_LOCK, true);
                         }
                         InstagramSettings.setAppLockGraceSeconds(nextGrace);
                         InstagramSettings.setAppLockSecureShieldEnabled(shieldSw.isChecked());

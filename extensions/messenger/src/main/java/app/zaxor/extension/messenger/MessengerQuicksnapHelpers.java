@@ -182,67 +182,20 @@ public final class MessengerQuicksnapHelpers {
     private MessengerQuicksnapHelpers() {}
 
     // ── Live Feature Gates (Lock-Free O(1)) ─────────────────────────────────
-
-    public static boolean shouldKeepQuicksnapAndViewOnce() {
-        return MessengerSettings.isActive(MessengerPatchFeature.QUICKSNAP_VIEWONCE_REPLAY);
-    }
-
-    /**
-     * Guards ExecuteEphemeralMediaAction (action_type = "SEEN" | "REPLAY" | "SCREENSHOT"):
-     * - "SCREENSHOT" is blocked whenever either Allow Screenshots OR Keep Quicksnap/ViewOnce is ON.
-     * - "SEEN" / "REPLAY" are blocked whenever Keep Quicksnap/ViewOnce is ON.
-     */
-    public static boolean shouldBlockEphemeralAction(String actionType) {
-        if ("SCREENSHOT".equalsIgnoreCase(actionType)) {
-            return MessengerRuntime.shouldBlockScreenshotDetection() || shouldKeepQuicksnapAndViewOnce();
-        }
-        return shouldKeepQuicksnapAndViewOnce();
-    }
-
-    public static boolean shouldSaveQuicksnapAndViewOnce() {
-        return MessengerSettings.isActive(MessengerPatchFeature.SAVE_QUICKSNAP_VIEWONCE);
-    }
+    // Policy: View-Once / Quicksnap replay, save, and screenshot bypasses removed.
 
     public static boolean shouldShowQuicksnapSelectAll() {
         return MessengerSettings.isActive(MessengerPatchFeature.QUICKSNAP_SELECT_ALL);
     }
 
-    // ── E2EE MediaViewFragment View Once Unlock & Screenshot Bypass ─────────
+    // ── Floating Overlay Helpers ────────────────────────────────────────────
 
-    public static void onMediaViewFragmentCreated(Object fragment) {
-        if (fragment == null) return;
-        try {
-            Method getArgs = fragment.getClass().getMethod("getArguments");
-            Object argsObj = getArgs.invoke(fragment);
-            if (!(argsObj instanceof Bundle)) return;
-            sanitizeMediaViewerBundle((Bundle) argsObj);
-        } catch (Throwable t) {
-            MessengerLogger.w("onMediaViewFragmentCreated skipped: " + t.getMessage());
-        }
+    private static boolean isEphemeralOverlayAllowed() {
+        return false;
     }
-
-    public static void sanitizeMediaViewerBundle(Bundle args) {
-        if (args == null) return;
-        try {
-            if (MessengerRuntime.shouldAllowScreenshots()
-                    && args.getBoolean("should_block_screenshots", false)) {
-                args.putBoolean("should_block_screenshots", false);
-            }
-            if (shouldSaveQuicksnapAndViewOnce()
-                    && args.getBoolean("is_view_once_message", false)) {
-                args.putBoolean("should_make_media_viewer_read_only", false);
-                args.putBoolean("should_hide_forward_button", false);
-                args.putBoolean("is_view_once_message", false);
-            }
-        } catch (Throwable t) {
-            MessengerLogger.w("sanitizeMediaViewerBundle skipped: " + t.getMessage());
-        }
-    }
-
-    // ── Floating Save Pill: Quicksnap Viewer & Legacy View Once Viewer ──────
 
     public static void attachQuicksnapSaveOverlay(final Object fragment, final View rootView) {
-        if (fragment == null || rootView == null || !shouldSaveQuicksnapAndViewOnce()) return;
+        if (!isEphemeralOverlayAllowed()) return;
         final WeakReference<Object> fragRef = new WeakReference<>(fragment);
         final Runnable[] autoSavePollRef = new Runnable[1];
         rootView.post(() -> {
@@ -278,7 +231,7 @@ public final class MessengerQuicksnapHelpers {
                         if (!rootView.isAttachedToWindow()) return;
                         Object cur = fragRef.get();
                         if (cur == null) return;
-                        if (shouldSaveQuicksnapAndViewOnce() && MessengerSettings.isQuicksnapAutoSaveEnabled()) {
+                        if (isEphemeralOverlayAllowed() && MessengerSettings.isQuicksnapAutoSaveEnabled()) {
                             ResolvedMedia media = extractQuicksnapMedia(cur);
                             if (media != null && media.uriOrUrl != null && !media.uriOrUrl.isEmpty()
                                     && !media.uriOrUrl.equals(lastAutoUrl[0])) {
@@ -305,7 +258,7 @@ public final class MessengerQuicksnapHelpers {
     }
 
     public static void attachEphemeralSaveOverlay(final Object fragment, final View rootView) {
-        if (fragment == null || rootView == null || !shouldSaveQuicksnapAndViewOnce()) return;
+        if (!isEphemeralOverlayAllowed()) return;
         final WeakReference<Object> fragRef = new WeakReference<>(fragment);
         rootView.post(() -> {
             try {

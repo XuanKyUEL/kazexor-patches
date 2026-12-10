@@ -25,14 +25,14 @@ private val braveDefaultLanguageOption = stringOption(
         "English" to "en",
     ),
     title = "Default settings language",
-    description = "Initial language for the Brave X0R Aurora v4.0 control hub (96 global languages + 9 RTL switchable live anytime).",
+    description = "Initial language for the Brave X0R Aurora v4.0 control hub (222 languages + 26 variants, 17 RTL switchable live anytime).",
     required = true,
 ) { it in setOf("auto", "vi", "en") }
 
 @Suppress("unused")
 val braveSettingsMenuPatch = patch(
     name = "Settings menu",
-    description = "Adds the Aurora X0R v4.0 'Brave X0R' control hub (96 global languages + 9 RTL + Support Center + Quick Profiles + JSON Backup) accessible via Floating X0R Pill, dynamic launcher shortcut, and zaxor-brave://settings deep link.",
+    description = "Adds the Aurora X0R v4.0 'Brave X0R' control hub (222 languages + 26 variants, 17 RTL + Support Center + Quick Profiles + JSON Backup) accessible via Floating X0R Pill, dynamic launcher shortcut, and zaxor-brave://settings deep link.",
     default = true,
 ) {
     compatibleWith(*COMPATIBILITY_BRAVE_ALL)

@@ -21,10 +21,6 @@ public final class SnapchatHooks {
         return SnapchatSettings.isFeatureActive(SnapchatPatchFeature.DISABLE_LOCATION);
     }
 
-    public static boolean isDisableScreenshotDetectionActive() {
-        return SnapchatSettings.isFeatureActive(SnapchatPatchFeature.DISABLE_SCREENSHOT_DETECTION);
-    }
-
     public static boolean isHideMyAiOrTeamSnapActive() {
         return SnapchatSettings.isFeatureActive(SnapchatPatchFeature.HIDE_MY_AI_TEAM_SNAP);
     }

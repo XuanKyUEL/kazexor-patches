@@ -25,7 +25,7 @@ public final class LightroomHooks {
         return LightroomSettings.isFeatureActive(LightroomPatchFeature.DISABLE_ADOBE_ANALYTICS);
     }
 
-    private static final String[] PROMO_KEYWORDS = new String[]{"discover more", "try premium", "free trial", "upgrade now"};
+    private static final String[] PROMO_KEYWORDS = new String[]{"try premium", "free trial", "upgrade now", "special offer"};
 
     public static boolean isCleanPromoClutterActive() {
         return LightroomSettings.isFeatureActive(LightroomPatchFeature.CLEAN_PROMO_CLUTTER);

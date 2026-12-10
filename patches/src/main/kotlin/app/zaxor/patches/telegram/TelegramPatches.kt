@@ -196,7 +196,7 @@ internal object TgFormatShortNumberFingerprint : Fingerprint(
 @Suppress("unused")
 val telegramSettingsMenuPatch = patch(
     name = "Telegram X0R Settings Hub",
-    description = "Embeds the Aurora X0R v4.0 Control Hub (96 global languages, 9 RTL, 5-mode Theme Studio, Support Center, live toggles & hook diagnostics), universal zero-R8 MTProto request gate, floating X0R pill, and zaxor-telegram://settings deep link.",
+    description = "Embeds the Aurora X0R v4.0 Control Hub (222 languages + 26 variants, 17 RTL, 5-mode Theme Studio, Support Center, live toggles & hook diagnostics), universal zero-R8 MTProto request gate, floating X0R pill, and zaxor-telegram://settings deep link.",
     default = true,
 ) {
     compatibleWith(COMPATIBILITY_TELEGRAM, COMPATIBILITY_TELEGRAM_WEB)

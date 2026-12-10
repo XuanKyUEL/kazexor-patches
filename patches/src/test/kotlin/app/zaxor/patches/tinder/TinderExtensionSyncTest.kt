@@ -4,9 +4,7 @@
 package app.zaxor.patches.tinder
 
 import app.zaxor.patches.tinder.ads.disableConsentPromptPatch
-import app.zaxor.patches.tinder.ads.disableDynamicPaywallPatch
 import app.zaxor.patches.tinder.ads.disableLikesYouUpsellPatch
-import app.zaxor.patches.tinder.ads.disablePaywallFlowPatch
 import app.zaxor.patches.tinder.ads.disableRewardedVideoSheetsPatch
 import app.zaxor.patches.tinder.ads.removeOfferPillPatch
 import app.zaxor.patches.tinder.ads.removePlanBannersPatch
@@ -14,7 +12,6 @@ import app.zaxor.patches.tinder.ads.removeSponsoredMessagesPatch
 import app.zaxor.patches.tinder.ads.removeSwipeAdsPatch
 import app.zaxor.patches.tinder.ads.removeUpsellDialogsPatch
 import app.zaxor.patches.tinder.privacy.biometricAppLockPatch
-import app.zaxor.patches.tinder.privacy.blockScreenshotDetectionPatch
 import app.zaxor.patches.tinder.privacy.blockTrackersPatch
 import app.zaxor.patches.tinder.privacy.doubleBackExitPatch
 import app.zaxor.patches.tinder.privacy.ghostTypingIndicatorPatch
@@ -43,7 +40,6 @@ import app.zaxor.patches.tinder.swipe.tinderPerAppProxyRouterPatch
 import app.zaxor.patches.tinder.swipe.tinderPreUploadExifStripPatch
 import app.zaxor.patches.tinder.swipe.tinderSessionSwipeBudgetPatch
 import app.zaxor.patches.tinder.swipe.tinderStorageCacheCleanerPatch
-import app.zaxor.patches.tinder.swipe.unlimitedRewindPatch
 import app.zaxor.patches.tinder.swipe.versionWatermarkPatch
 import app.zaxor.patches.tinder.system.amoledThemePatch
 import app.zaxor.patches.tinder.system.crashHandlerLogsPatch
@@ -74,8 +70,7 @@ class TinderExtensionSyncTest {
     private val allPatches = listOf(
         // Settings (1)
         tinderSettingsMenuPatch,
-        // Swipe & Discovery (9)
-        unlimitedRewindPatch,
+        // Swipe & Discovery
         distanceFirstPatch,
         blockUserButtonPatch,
         swipeStatsPatch,
@@ -95,11 +90,8 @@ class TinderExtensionSyncTest {
         removeUpsellDialogsPatch,
         disableLikesYouUpsellPatch,
         disableRewardedVideoSheetsPatch,
-        disablePaywallFlowPatch,
-        disableDynamicPaywallPatch,
         disableConsentPromptPatch,
         // Privacy & Stealth (7)
-        blockScreenshotDetectionPatch,
         ghostTypingIndicatorPatch,
         blockTrackersPatch,
         sanitizeSharingLinksPatch,
@@ -142,8 +134,6 @@ class TinderExtensionSyncTest {
         dailySwipeGuardPatch,
         passUnmatchConfirmGuardPatch,
         swipeSessionBreakTimerPatch,
-        disablePaywallFlowPatch,
-        disableDynamicPaywallPatch,
         disableConsentPromptPatch,
         biometricAppLockPatch,
         privacyRecentsShieldPatch,
@@ -183,8 +173,8 @@ class TinderExtensionSyncTest {
             TinderConstants.CATEGORY_PRIVACY,
             TinderConstants.CATEGORY_SYSTEM,
         )
-        assertEquals(57, allPatches.size, "Expected 57 Tinder patches (1 base + 56 features).")
-        assertEquals(57, allPatches.mapNotNull { it.name }.toSet().size, "All Tinder patch names must be unique.")
+        assertEquals(53, allPatches.size, "Expected 53 Tinder patches (1 base + 52 features).")
+        assertEquals(53, allPatches.mapNotNull { it.name }.toSet().size, "All Tinder patch names must be unique.")
 
         for (patch in allPatches) {
             assertFalse(patch.name.isNullOrBlank(), "Patch name must not be blank.")
@@ -220,10 +210,9 @@ class TinderExtensionSyncTest {
             RegexOption.DOT_MATCHES_ALL,
         )
         val javaFeatureIds = enumEntryRegex.findAll(featureJava).map { it.groupValues[1] }.toSet()
-        assertEquals(56, javaFeatureIds.size, "Expected 56 enum entries in TinderPatchFeature.java.")
+        assertEquals(52, javaFeatureIds.size, "Expected 52 enum entries in TinderPatchFeature.java.")
 
         val kotlinFeatureIds = setOf(
-            TinderFeatureId.UNLIMITED_REWIND,
             TinderFeatureId.DISTANCE_FIRST,
             TinderFeatureId.BLOCK_USER_BUTTON,
             TinderFeatureId.SWIPE_STATS,
@@ -242,10 +231,7 @@ class TinderExtensionSyncTest {
             TinderFeatureId.REMOVE_UPSELL_DIALOGS,
             TinderFeatureId.DISABLE_LIKES_YOU_UPSELL,
             TinderFeatureId.DISABLE_REWARDED_VIDEO_SHEETS,
-            TinderFeatureId.DISABLE_PAYWALL_FLOW,
-            TinderFeatureId.DISABLE_DYNAMIC_PAYWALL,
             TinderFeatureId.DISABLE_CONSENT_PROMPT,
-            TinderFeatureId.BLOCK_SCREENSHOT_DETECTION,
             TinderFeatureId.GHOST_TYPING_INDICATOR,
             TinderFeatureId.BLOCK_TRACKERS,
             TinderFeatureId.SANITIZE_SHARING_LINKS,
@@ -287,7 +273,7 @@ class TinderExtensionSyncTest {
             .joinToString("\n") { it.readText() }
         val markRegex = Regex("""markTinderFeatureApplied\(TinderFeatureId\.([A-Z0-9_]+)\)""")
         val markedConsts = markRegex.findAll(combinedKotlin).map { it.groupValues[1] }.toSet()
-        assertEquals(56, markedConsts.size, "All 56 feature patches must call markTinderFeatureApplied(...).")
+        assertEquals(52, markedConsts.size, "All 52 feature patches must call markTinderFeatureApplied(...).")
     }
 
     @Test
@@ -307,6 +293,13 @@ class TinderExtensionSyncTest {
             "QUERY_ALL_PACKAGES",
             "MANAGE_EXTERNAL_STORAGE",
             "de.robv.android.xposed",
+            "shouldForceUnlimitedRewind",
+            "shouldBlockPaywallFlow",
+            "shouldBlockDynamicPaywall",
+            "unlimitedRewindPatch",
+            "blockScreenshotDetectionPatch",
+            "BLOCK_SCREENSHOT_DETECTION",
+            "shouldBlockScreenshotDetection",
         )
         // Forbid hardcoded defpackage R8 descriptors like "Lkh30;" or "Lpyl;" or "Lbk60;"
         val r8DescriptorRe = Regex("""["']L[a-z][a-z0-9]{1,4};["']""")

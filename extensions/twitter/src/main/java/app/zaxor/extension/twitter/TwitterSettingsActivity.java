@@ -80,8 +80,8 @@ public final class TwitterSettingsActivity extends Activity {
                     Color.parseColor("#00BA7C"),
                     "https://github.com/k4z3x0r/kazexor-patches",
                     new String[]{
-                            "Aurora X0R v4.0 Engine (5-Mode Theme Studio, 96 Global Languages, 9 RTL & Support Center)",
-                            "15 non-root policy-clean patches for X / Twitter Classic 12.19 & NewX 12.48: Ads, Upsells, Tracking Cleaner & Timeline Control",
+                            "Aurora X0R v4.0 Engine (5-Mode Theme Studio, 222 Languages + 26 Variants, 17 RTL & Support Center)",
+                            "16 non-root policy-clean patches for X / Twitter Classic 12.19 & NewX 12.48: Ads, Promoted Model Filter, Fullscreen Status Bar, Tracking Cleaner & Timeline Control",
                             "GPL-3.0 credits (incl. §7(b)): crimera/piko & MorpheApp"
                     }
             );

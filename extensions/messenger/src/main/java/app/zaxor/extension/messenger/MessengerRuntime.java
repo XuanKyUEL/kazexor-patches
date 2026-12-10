@@ -259,15 +259,14 @@ public final class MessengerRuntime {
                 window.clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
             }
 
-            // Secure chat vs Allow screenshots (never clears FLAG_SECURE while MessengerAppLock holds a lock)
+            // Secure chat (never clears FLAG_SECURE while MessengerAppLock holds a lock)
             if (MessengerSettings.isActive(MessengerPatchFeature.SECURE_CHAT)
                     || MessengerAppLock.requiresWindowSecure(window)) {
                 window.addFlags(FLAG_SECURE);
                 if (MessengerSettings.isActive(MessengerPatchFeature.SECURE_CHAT)) {
                     APPLIED_SECURE_FLAG.put(activity, Boolean.TRUE);
                 }
-            } else if (MessengerSettings.isActive(MessengerPatchFeature.ALLOW_SCREENSHOTS)
-                    || Boolean.TRUE.equals(APPLIED_SECURE_FLAG.remove(activity))) {
+            } else if (Boolean.TRUE.equals(APPLIED_SECURE_FLAG.remove(activity))) {
                 window.clearFlags(FLAG_SECURE);
             }
 
@@ -555,86 +554,7 @@ public final class MessengerRuntime {
                 || MessengerSettings.isActive(MessengerPatchFeature.AUTO_REPLY);
     }
 
-    public static boolean shouldAllowScreenshots() {
-        return MessengerSettings.isActive(MessengerPatchFeature.ALLOW_SCREENSHOTS)
-                && !MessengerSettings.isActive(MessengerPatchFeature.SECURE_CHAT);
-    }
-
-    public static boolean shouldBlockScreenshotDetection() {
-        return MessengerSettings.isActive(MessengerPatchFeature.BLOCK_SCREENSHOT_DETECTION)
-                || shouldAllowScreenshots();
-    }
-
-    public static int filterWindowFlags(int flags) {
-        if (MessengerAppLock.isLocked()) {
-            return flags;
-        }
-        if (shouldAllowScreenshots()) {
-            return flags & ~FLAG_SECURE;
-        }
-        return flags;
-    }
-
-    /** 1-for-1 register-safe wrapper for Window.addFlags(I)V (preserves branch targets & flag registers). */
-    public static void addWindowFlags(Window window, int flags) {
-        if (window == null) return;
-        int effective = filterWindowFlags(flags);
-        if (effective != 0) {
-            window.addFlags(effective);
-        }
-    }
-
-    /** 1-for-1 register-safe wrapper for Window.setFlags(II)V (preserves mask even when flagsReg == maskReg). */
-    public static void setWindowFlags(Window window, int flags, int mask) {
-        if (window == null) return;
-        window.setFlags(filterWindowFlags(flags), mask);
-    }
-
-    /** 1-for-1 wrapper for Activity.registerScreenCaptureCallback (Android 14+). */
-    public static void registerScreenCaptureCallback(
-            Activity activity,
-            java.util.concurrent.Executor executor,
-            Object callback
-    ) {
-        if (activity == null || executor == null || callback == null) return;
-        if (shouldBlockScreenshotDetection()) return;
-        if (Build.VERSION.SDK_INT >= 34) {
-            try {
-                Method m = Activity.class.getMethod(
-                        "registerScreenCaptureCallback",
-                        java.util.concurrent.Executor.class,
-                        Class.forName("android.app.Activity$ScreenCaptureCallback")
-                );
-                m.invoke(activity, executor, callback);
-            } catch (Throwable t) {
-                MessengerLogger.w("registerScreenCaptureCallback passthrough skipped: " + t.getMessage());
-            }
-        }
-    }
-
-    /** 1-for-1 wrapper for WindowManager.addScreenRecordingCallback (Android 15+). */
-    public static int addScreenRecordingCallback(
-            WindowManager wm,
-            java.util.concurrent.Executor executor,
-            Object listener
-    ) {
-        if (wm == null || executor == null || listener == null) return 0;
-        if (shouldBlockScreenshotDetection()) return 0;
-        if (Build.VERSION.SDK_INT >= 35) {
-            try {
-                Method m = WindowManager.class.getMethod(
-                        "addScreenRecordingCallback",
-                        java.util.concurrent.Executor.class,
-                        Class.forName("java.util.function.Consumer")
-                );
-                Object res = m.invoke(wm, executor, listener);
-                if (res instanceof Integer) return (Integer) res;
-            } catch (Throwable t) {
-                MessengerLogger.w("addScreenRecordingCallback passthrough skipped: " + t.getMessage());
-            }
-        }
-        return 0;
-    }
+    // Policy: View-Once / disappearing-media FLAG_SECURE & screenshot-detection bypasses removed.
 
     // ── Ads & Meta AI Bridges ───────────────────────────────────────────────
 

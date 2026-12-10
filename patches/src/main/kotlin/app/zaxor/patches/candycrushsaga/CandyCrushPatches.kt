@@ -201,7 +201,7 @@ internal object CcScheduleLocalNotificationFingerprint : Fingerprint(
 @Suppress("unused")
 val candyCrushSettingsMenuPatch = patch(
     name = "Candy Crush X0R Settings Hub",
-    description = "Embeds the Aurora X0R v4.0 Control Hub (96 global languages, 9 RTL, 5-mode Theme Studio, Support Center, live toggles, OLED Night Dimmer & hook diagnostics) plus clean King RPC response interception.",
+    description = "Embeds the Aurora X0R v4.0 Control Hub (222 languages + 26 variants, 17 RTL, 5-mode Theme Studio, Support Center, live toggles, OLED Night Dimmer & hook diagnostics) plus clean King RPC response interception.",
     default = true,
 ) {
     compatibleWith(COMPATIBILITY_CANDY_CRUSH)

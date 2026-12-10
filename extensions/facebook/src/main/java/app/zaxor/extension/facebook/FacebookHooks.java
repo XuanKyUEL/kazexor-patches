@@ -344,12 +344,6 @@ public final class FacebookHooks {
         return on;
     }
 
-    public static boolean blockScreenshotDetection() {
-        boolean on = FacebookSettings.isFeatureActive(FacebookPatchFeature.BLOCK_SCREENSHOT_DETECTION);
-        if (on) FacebookLogger.recordHit("screenshot_detect_blocked");
-        return on;
-    }
-
     public static boolean blockReturnRefresh() {
         boolean on = FacebookSettings.isFeatureActive(FacebookPatchFeature.BLOCK_RETURN_REFRESH);
         if (on) FacebookLogger.recordHit("return_refresh_blocked");
@@ -526,87 +520,6 @@ public final class FacebookHooks {
             if (found != null) return found;
         }
         return null;
-    }
-
-    // ---- Android 14/15 Screenshot & Screen-Recording Detection Blockers (API 26-safe signatures) ----
-
-    /** API-26-safe reflective bridge blocking Android 14+ Activity.registerScreenCaptureCallback. */
-    public static void registerScreenCaptureCallback(Activity activity, Executor executor, Object callback) {
-        if (blockScreenshotDetection()) return;
-        if (activity != null && callback != null && Build.VERSION.SDK_INT >= 34) {
-            try {
-                Class<?> cbClass = Class.forName("android.app.Activity$ScreenCaptureCallback");
-                Method m = Activity.class.getMethod("registerScreenCaptureCallback", Executor.class, cbClass);
-                m.invoke(activity, executor, callback);
-            } catch (Throwable ignored) {}
-        }
-    }
-
-    /** API-26-safe reflective bridge blocking Android 15+ WindowManager.addScreenRecordingCallback. */
-    public static int addScreenRecordingCallback(WindowManager wm, Executor executor, Consumer<Integer> listener) {
-        if (blockScreenshotDetection()) return 0;
-        if (wm != null && Build.VERSION.SDK_INT >= 35) {
-            try {
-                Method m = WindowManager.class.getMethod("addScreenRecordingCallback", Executor.class, Consumer.class);
-                Object r = m.invoke(wm, executor, listener);
-                if (r instanceof Integer) return (Integer) r;
-            } catch (Throwable ignored) {}
-        }
-        return 0;
-    }
-
-    public static void removeScreenRecordingCallback(WindowManager wm, Consumer<Integer> listener) {
-        if (blockScreenshotDetection()) return;
-        if (wm != null && Build.VERSION.SDK_INT >= 35) {
-            try {
-                Method m = WindowManager.class.getMethod("removeScreenRecordingCallback", Consumer.class);
-                m.invoke(wm, listener);
-            } catch (Throwable ignored) {}
-        }
-    }
-
-    // ---- Conflict-Safe AllowScreenshots (Strictly Yields to X0R Recents Shield!) ----
-
-    public static void addWindowFlags(Window window, int flags) {
-        if (window == null) return;
-        window.addFlags(filterSecureFlagsForWindow(window, flags));
-    }
-
-    public static void setWindowFlags(Window window, int flags, int mask) {
-        if (window == null) return;
-        if (FacebookAppLock.isRecentsShieldRequired() || FacebookWindowController.isSecureOwned(window)) {
-            // Never let Facebook clear an X0R-owned FLAG_SECURE bit!
-            int safeMask = mask & ~WindowManager.LayoutParams.FLAG_SECURE;
-            int safeFlags = flags & ~WindowManager.LayoutParams.FLAG_SECURE;
-            if (safeMask != 0) window.setFlags(safeFlags, safeMask);
-            return;
-        }
-        int filtered = filterSecureFlags(flags);
-        window.setFlags(filtered, mask);
-    }
-
-    /** 1-for-1 IPUT replacement for WindowManager.LayoutParams.flags (zero register type narrowing / VerifyError risk). */
-    public static void setLayoutParamsFlags(WindowManager.LayoutParams lp, int flags) {
-        if (lp == null) return;
-        lp.flags = filterSecureFlags(flags);
-    }
-
-    private static int filterSecureFlagsForWindow(Window window, int flags) {
-        if (FacebookAppLock.isRecentsShieldRequired() || FacebookWindowController.isSecureOwned(window)) {
-            return flags;
-        }
-        return filterSecureFlags(flags);
-    }
-
-    public static int filterSecureFlags(int flags) {
-        if (FacebookAppLock.isRecentsShieldRequired()) return flags;
-        if (FacebookSettings.isFeatureActive(FacebookPatchFeature.ALLOW_SCREENSHOTS)) {
-            if ((flags & WindowManager.LayoutParams.FLAG_SECURE) != 0) {
-                FacebookLogger.recordHit("flag_secure_stripped");
-                return flags & ~WindowManager.LayoutParams.FLAG_SECURE;
-            }
-        }
-        return flags;
     }
 
     // ---- HDR Brightness Clamping (API 26-safe) ----

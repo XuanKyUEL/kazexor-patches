@@ -250,10 +250,25 @@ public final class DiscordNativeWaveO {
 
     // ==================== 2. System & Custom Font Override ====================
 
+    private static final Object IMPORT_LOCK = new Object();
+
+    public static final class FontImportResult {
+        public final boolean ok;
+        public final String errorCode;
+        public final String displayName;
+        public final long sizeBytes;
+
+        FontImportResult(boolean ok, String errorCode, String displayName, long sizeBytes) {
+            this.ok = ok;
+            this.errorCode = errorCode;
+            this.displayName = displayName;
+            this.sizeBytes = sizeBytes;
+        }
+    }
+
     public static boolean isCustomFontActive() {
-        return Build.VERSION.SDK_INT >= 28 && (
-                DiscordSettings.isFeatureActive(DiscordPatchFeature.CUSTOM_FONT_OVERRIDE)
-                        || DiscordSettings.isFeatureActive(DiscordPatchFeature.DYSLEXIA_READING_MODE));
+        return Build.VERSION.SDK_INT >= 28
+                && DiscordSettings.isFeatureActive(DiscordPatchFeature.CUSTOM_FONT_OVERRIDE);
     }
 
     /**
@@ -370,6 +385,198 @@ public final class DiscordNativeWaveO {
         } catch (Throwable ignored) {
         }
         return false;
+    }
+
+    static String sanitizeImportedFontName(String raw, String fallback) {
+        if (raw == null) return fallback;
+        StringBuilder sb = new StringBuilder();
+        for (int i = 0; i < raw.length() && sb.length() < 120; i++) {
+            char c = raw.charAt(i);
+            if (c >= 0x20 && c != 0x7F && c != '/' && c != '\\') {
+                sb.append(c);
+            }
+        }
+        String cleaned = sb.toString().trim();
+        return cleaned.isEmpty() ? fallback : cleaned;
+    }
+
+    private static void clearEmojiDiskCache() {
+        File cache = emojiCacheFolder;
+        if (cache == null || !cache.isDirectory()) return;
+        File[] files = cache.listFiles();
+        if (files == null) return;
+        for (File f : files) {
+            if (f != null && f.isFile()) {
+                try {
+                    f.delete();
+                } catch (Throwable ignored) {
+                }
+            }
+        }
+    }
+
+    /**
+     * Serialized, size-bounded SAF/stream importer for custom UI fonts (.ttf/.otf/.ttc).
+     * Validates SFNT header magic, writes to a unique temp file, and atomically swaps on success.
+     */
+    public static FontImportResult importCustomFontFromStream(Context ctx, InputStream in, String displayName) {
+        Context targetCtx = ctx != null ? ctx.getApplicationContext() : appContext;
+        if (targetCtx == null || in == null) {
+            return new FontImportResult(false, "no_context", "", 0L);
+        }
+        appContext = targetCtx;
+        File dir = new File(targetCtx.getFilesDir(), FILES_DIR);
+        return importFontStreamToDir(dir, in, displayName, false, true);
+    }
+
+    /**
+     * Serialized, size-bounded SAF/stream importer for color-emoji fonts (CBDT/COLR/sbix/SVG).
+     */
+    public static FontImportResult importCustomEmojiFromStream(Context ctx, InputStream in, String displayName) {
+        Context targetCtx = ctx != null ? ctx.getApplicationContext() : appContext;
+        if (targetCtx == null || in == null) {
+            return new FontImportResult(false, "no_context", "", 0L);
+        }
+        appContext = targetCtx;
+        File dir = new File(targetCtx.getFilesDir(), FILES_DIR);
+        return importFontStreamToDir(dir, in, displayName, true, true);
+    }
+
+    /** Package-private pure-JVM testable implementation used by both Android SAF and JUnit tests. */
+    static FontImportResult importFontStreamToDir(
+            File dir, InputStream in, String displayName, boolean requireColorEmoji, boolean loadTypeface) {
+        if (dir == null || in == null) {
+            return new FontImportResult(false, "invalid_input", "", 0L);
+        }
+        long maxBytes = requireColorEmoji ? MAX_EMOJI_FONT_BYTES : MAX_FONT_BYTES;
+        String targetFileName = requireColorEmoji ? EMOJI_FONT_FILE : FONT_FILE;
+        String targetNameFile = requireColorEmoji ? EMOJI_NAME_FILE : FONT_NAME_FILE;
+        String safeName = sanitizeImportedFontName(displayName, requireColorEmoji ? "Custom Emoji Pack" : "Custom Font");
+
+        synchronized (IMPORT_LOCK) {
+            if (!dir.isDirectory() && !dir.mkdirs()) {
+                return new FontImportResult(false, "mkdir_failed", "", 0L);
+            }
+            File tmp = new File(dir, targetFileName + "." + Thread.currentThread().getId() + "." + System.nanoTime() + ".tmp");
+            long total = 0L;
+            try {
+                try (FileOutputStream fos = new FileOutputStream(tmp)) {
+                    byte[] buf = new byte[16384];
+                    int n;
+                    while ((n = in.read(buf)) != -1) {
+                        total += n;
+                        if (total > maxBytes) {
+                            return new FontImportResult(false, "too_large", "", total);
+                        }
+                        fos.write(buf, 0, n);
+                    }
+                    fos.flush();
+                }
+                if (!hasValidFontMagic(tmp)) {
+                    return new FontImportResult(false, "not_a_font", "", total);
+                }
+                if (requireColorEmoji && !hasColorEmojiTable(tmp)) {
+                    return new FontImportResult(false, "no_color_emoji_table", "", total);
+                }
+                Typeface loaded = null;
+                if (loadTypeface) {
+                    loaded = loadValidTypeface(tmp, maxBytes);
+                    if (loaded == null) {
+                        return new FontImportResult(false, "typeface_load_failed", "", total);
+                    }
+                }
+                File dst = new File(dir, targetFileName);
+                try {
+                    Files.move(tmp.toPath(), dst.toPath(), StandardCopyOption.REPLACE_EXISTING);
+                } catch (Throwable moveEx) {
+                    if (!tmp.renameTo(dst)) {
+                        return new FontImportResult(false, "rename_failed", "", total);
+                    }
+                }
+                Files.write(new File(dir, targetNameFile).toPath(), safeName.getBytes(StandardCharsets.UTF_8));
+                if (requireColorEmoji) {
+                    if (loadTypeface) importedEmojiFont = loaded;
+                    EMOJI_URL_CACHE.clear();
+                    EMOJI_UNSUPPORTED.clear();
+                    clearEmojiDiskCache();
+                    DiscordLogger.recordHit("custom_emoji_imported");
+                } else {
+                    if (loadTypeface) importedFont = loaded;
+                    FONT_CACHE.clear();
+                    DiscordLogger.recordHit("custom_font_imported");
+                }
+                return new FontImportResult(true, "", safeName, total);
+            } catch (Throwable e) {
+                return new FontImportResult(false, "io_error", "", total);
+            } finally {
+                if (tmp.exists()) {
+                    try {
+                        tmp.delete();
+                    } catch (Throwable ignored) {
+                    }
+                }
+            }
+        }
+    }
+
+    public static String getImportedFontDisplayName(Context ctx) {
+        Context c = ctx != null ? ctx.getApplicationContext() : appContext;
+        if (c == null) return "";
+        return readImportedNameFromDir(new File(c.getFilesDir(), FILES_DIR), FONT_FILE, FONT_NAME_FILE, "Custom Font");
+    }
+
+    public static String getImportedEmojiDisplayName(Context ctx) {
+        Context c = ctx != null ? ctx.getApplicationContext() : appContext;
+        if (c == null) return "";
+        return readImportedNameFromDir(new File(c.getFilesDir(), FILES_DIR), EMOJI_FONT_FILE, EMOJI_NAME_FILE, "Custom Emoji Pack");
+    }
+
+    static String readImportedNameFromDir(File dir, String fontFileName, String nameFileName, String fallback) {
+        synchronized (IMPORT_LOCK) {
+            File font = new File(dir, fontFileName);
+            if (!font.isFile()) return "";
+            File nf = new File(dir, nameFileName);
+            if (nf.isFile() && nf.length() > 0L && nf.length() < 1024L) {
+                try {
+                    String s = new String(Files.readAllBytes(nf.toPath()), StandardCharsets.UTF_8).trim();
+                    if (!s.isEmpty()) return s;
+                } catch (Throwable ignored) {
+                }
+            }
+            return fallback;
+        }
+    }
+
+    public static boolean removeImportedFont(Context ctx) {
+        Context c = ctx != null ? ctx.getApplicationContext() : appContext;
+        if (c == null) return false;
+        return removeImportedFromDir(new File(c.getFilesDir(), FILES_DIR), false);
+    }
+
+    public static boolean removeImportedEmoji(Context ctx) {
+        Context c = ctx != null ? ctx.getApplicationContext() : appContext;
+        if (c == null) return false;
+        return removeImportedFromDir(new File(c.getFilesDir(), FILES_DIR), true);
+    }
+
+    static boolean removeImportedFromDir(File dir, boolean isEmoji) {
+        synchronized (IMPORT_LOCK) {
+            File font = new File(dir, isEmoji ? EMOJI_FONT_FILE : FONT_FILE);
+            File nameFile = new File(dir, isEmoji ? EMOJI_NAME_FILE : FONT_NAME_FILE);
+            boolean existed = font.exists() || nameFile.exists();
+            font.delete();
+            nameFile.delete();
+            if (isEmoji) {
+                importedEmojiFont = null;
+                EMOJI_URL_CACHE.clear();
+                EMOJI_UNSUPPORTED.clear();
+                clearEmojiDiskCache();
+            } else {
+                importedFont = null;
+                FONT_CACHE.clear();
+            }
+            return existed;
+        }
     }
 
     public static String handleFontBridge(String action, String payload) {
@@ -540,12 +747,11 @@ public final class DiscordNativeWaveO {
         return "{\"ok\":false}";
     }
 
-    // ==================== 4. Material You Dynamic Colors & JSON Themes ====================
+    // ==================== 4. AMOLED Native Color Table Remap ====================
 
     public static boolean isNativeColorRemapActive() {
-        return colorTable.keys.length > 0 && (
-                DiscordSettings.isFeatureActive(DiscordPatchFeature.MATERIAL_YOU_COLORS)
-                        || DiscordSettings.isFeatureActive(DiscordPatchFeature.CUSTOM_JSON_THEMES));
+        return colorTable.keys.length > 0
+                && DiscordSettings.isFeatureActive(DiscordPatchFeature.AMOLED_DARK_THEME);
     }
 
     public static int remapNativeThemeColor(int color) {
@@ -1391,7 +1597,7 @@ public final class DiscordNativeWaveO {
     }
 
     public static String handleVaultBridge(String action, String payload) {
-        if (!DiscordSettings.isFeatureActive(DiscordPatchFeature.LOCAL_ENCRYPTED_VAULT)) {
+        if (DiscordSettings.isMasterPaused() || DiscordLogger.isSafeModeActive()) {
             return "{\"ok\":false,\"error\":\"disabled\"}";
         }
         try {
@@ -1423,7 +1629,7 @@ public final class DiscordNativeWaveO {
     }
 
     public static boolean shouldThrottleForThermalOrBattery(Context ctx) {
-        if (!DiscordSettings.isFeatureActive(DiscordPatchFeature.THERMAL_BATTERY_GOVERNOR)) return false;
+        if (DiscordSettings.isMasterPaused() || DiscordLogger.isSafeModeActive()) return false;
         return getBatteryPercent(ctx) <= 15 || getThermalStatus(ctx) >= 2 || isPowerSaveMode(ctx);
     }
 

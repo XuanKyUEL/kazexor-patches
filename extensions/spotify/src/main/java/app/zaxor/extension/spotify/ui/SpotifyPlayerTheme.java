@@ -347,7 +347,8 @@ public final class SpotifyPlayerTheme {
                     kept.add(item);
                 }
             }
-            if (changed) {
+            // Fail-safe guard (Issue #38): never blank an entire non-empty Home feed response.
+            if (changed && !kept.isEmpty()) {
                 try {
                     // Preserve Protobuf Internal$ProtobufList concrete subtype so check-cast on obfuscated interface passes 100%.
                     // ProtobufArrayList.mutableCopyWithCapacity(int) requires capacity >= current size, so pass max(size, kept).

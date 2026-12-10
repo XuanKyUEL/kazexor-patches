@@ -23,6 +23,8 @@ import android.view.Gravity;
 import android.view.View;
 import android.view.ViewGroup;
 import android.view.Window;
+import android.view.WindowInsets;
+import android.view.WindowInsetsController;
 import android.view.WindowManager;
 import android.widget.FrameLayout;
 import android.widget.TextView;
@@ -30,14 +32,19 @@ import android.widget.TextView;
 import org.json.JSONObject;
 
 import java.lang.ref.WeakReference;
+import java.lang.reflect.Field;
+import java.lang.reflect.Modifier;
+import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.Iterator;
+import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 import java.util.Set;
+import java.util.WeakHashMap;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.concurrent.atomic.AtomicInteger;
@@ -80,6 +87,10 @@ public final class TwitterCore {
                 "Disable Immersive Video Scroll", "Tắt trình phát video cuộn dọc toàn màn hình",
                 "Keeps classic non-vertical video playback without forced swipe-to-next-video scrolling.",
                 "Giữ trình phát video truyền thống, không bị ép cuộn dọc sang video khác."),
+        HIDE_FULLSCREEN_STATUS_BAR("hide_fullscreen_status_bar", "tw_hide_fullscreen_status_bar", true, false,
+                "Hide Status Bar in Fullscreen Video", "Ẩn thanh trạng thái khi xem video toàn màn hình",
+                "Hides the Android status bar (with cutout support) during fullscreen video and media playback.",
+                "Ẩn thanh trạng thái hệ thống khi xem video/ảnh toàn màn hình và khôi phục sạch khi thoát hoặc tắt."),
         BLOCK_XLITE_REDIRECT("block_xlite_redirect", "tw_block_xlite_redirect", true, false,
                 "Block X Lite Redirect", "Chặn tự động chuyển hướng sang X Lite",
                 "Prevents forced redirection prompts pushing users away to X Lite.",
@@ -141,6 +152,9 @@ public final class TwitterCore {
     private static final Set<String> APPLIED = Collections.newSetFromMap(new ConcurrentHashMap<>());
     private static final Map<String, String> DEFAULTS = new ConcurrentHashMap<>();
     private static final Map<String, AtomicInteger> HITS = new ConcurrentHashMap<>();
+    private static final ConcurrentHashMap<Class<?>, Field[]> PROMOTED_FIELD_CACHE = new ConcurrentHashMap<>();
+    private static final Set<Window> OWNED_HIDDEN_STATUS_BAR_WINDOWS =
+            Collections.synchronizedSet(Collections.newSetFromMap(new WeakHashMap<>()));
     private static final AtomicBoolean INIT = new AtomicBoolean(false);
     private static volatile SharedPreferences prefs;
     private static volatile WeakReference<Activity> topAct = new WeakReference<>(null);
@@ -164,7 +178,14 @@ public final class TwitterCore {
         } catch (Throwable ignored) {}
     }
 
-    static void clearForTests() { APPLIED.clear(); DEFAULTS.clear(); HITS.clear(); prefs = null; }
+    static void clearForTests() {
+        APPLIED.clear();
+        DEFAULTS.clear();
+        HITS.clear();
+        PROMOTED_FIELD_CACHE.clear();
+        OWNED_HIDDEN_STATUS_BAR_WINDOWS.clear();
+        prefs = null;
+    }
 
     public static void onApplicationCreate(Application app) {
         if (app == null || !INIT.compareAndSet(false, true)) return;
@@ -253,9 +274,111 @@ public final class TwitterCore {
 
     // ---- Runtime Feature Switch & Link Bridge Hooks ----
 
+    private static boolean isAdFeatureSwitchKey(String key) {
+        if ("ssp_ads_dsp_client_context_enabled".equals(key)
+                || "ads_companion_enabled".equals(key)
+                || "promoted_content_enabled".equals(key)) {
+            return true;
+        }
+        return key.startsWith("home_timeline_ad_")
+                || key.startsWith("timeline_ad_")
+                || key.startsWith("timeline_promoted_")
+                || key.startsWith("android_ad_formats_")
+                || key.startsWith("ad_formats_")
+                || key.startsWith("ads_companion_")
+                || key.startsWith("ads_prefetch_")
+                || key.startsWith("ads_video_")
+                || key.startsWith("ads_promoted_")
+                || key.startsWith("immersive_video_ads_")
+                || key.startsWith("video_ads_")
+                || key.startsWith("preroll_ads_")
+                || key.startsWith("profile_ads_")
+                || key.startsWith("conversation_ads_")
+                || key.startsWith("search_ads_")
+                || key.startsWith("google_ima_")
+                || key.startsWith("promoted_trend_")
+                || key.startsWith("promoted_tweet_")
+                || key.startsWith("explore_promoted_");
+    }
+
+    public static boolean isRemoveAdsActive() {
+        return isActive(Feature.REMOVE_ADS);
+    }
+
+    public static boolean shouldDropPromotedJsonModel(Object model) {
+        if (model == null || !isActive(Feature.REMOVE_ADS)) return false;
+        try {
+            Field[] fields = getPromotedMetadataFields(model.getClass());
+            for (Field f : fields) {
+                Object val = f.get(model);
+                if (val == null) continue;
+                if (val instanceof Boolean) {
+                    if ((Boolean) val) {
+                        hit(Feature.REMOVE_ADS.featureId);
+                        return true;
+                    }
+                    continue;
+                }
+                if (val instanceof CharSequence) {
+                    if (((CharSequence) val).length() > 0) {
+                        hit(Feature.REMOVE_ADS.featureId);
+                        return true;
+                    }
+                    continue;
+                }
+                hit(Feature.REMOVE_ADS.featureId);
+                return true;
+            }
+        } catch (Throwable ignored) {}
+        return false;
+    }
+
+    private static Field[] getPromotedMetadataFields(Class<?> cls) {
+        Field[] cached = PROMOTED_FIELD_CACHE.get(cls);
+        if (cached != null) return cached;
+        List<Field> matched = new ArrayList<>();
+        for (Class<?> cur = cls; cur != null && cur != Object.class; cur = cur.getSuperclass()) {
+            for (Field f : cur.getDeclaredFields()) {
+                if (Modifier.isStatic(f.getModifiers())) continue;
+                String fn = f.getName().toLowerCase(Locale.ROOT);
+                String ft = f.getType().getName().toLowerCase(Locale.ROOT);
+                if (fn.contains("promoted") || fn.contains("admetadata") || fn.contains("ad_metadata")
+                        || ft.contains("promotedcontent") || ft.contains("promotedmetadata")
+                        || ft.contains("admetadatacontainer")) {
+                    try {
+                        f.setAccessible(true);
+                        matched.add(f);
+                    } catch (Throwable ignored) {}
+                }
+            }
+        }
+        Field[] out = matched.toArray(new Field[0]);
+        PROMOTED_FIELD_CACHE.put(cls, out);
+        return out;
+    }
+
+    static boolean isFullscreenMediaActivityName(String className) {
+        if (className == null || className.isEmpty()) return false;
+        String lower = className.toLowerCase(Locale.ROOT);
+        if (lower.endsWith("mainactivity") || lower.contains("twittersettingsactivity")
+                || lower.contains("composer") || lower.contains("settings")) {
+            return false;
+        }
+        return lower.contains("videoactivity")
+                || lower.contains("avplayer")
+                || lower.contains("fullscreen")
+                || lower.contains("mediaviewer")
+                || lower.contains("mediaactivity")
+                || lower.contains("galleryactivity")
+                || lower.contains("slideshowactivity")
+                || lower.contains("broadcastactivity")
+                || lower.contains("livevideo")
+                || lower.contains("immersivemedia");
+    }
+
     public static boolean overrideFeatureSwitch(String key, boolean stockVal) {
         if (key == null || isMasterPaused()) return stockVal;
-        if ("ssp_ads_dsp_client_context_enabled".equals(key) && isActive(Feature.REMOVE_ADS)) {
+        if (isAdFeatureSwitchKey(key) && isActive(Feature.REMOVE_ADS)) {
             hit(Feature.REMOVE_ADS.featureId);
             return false;
         }
@@ -397,6 +520,7 @@ public final class TwitterCore {
         if (isActive(Feature.AMOLED_NIGHT_COMFORT) && !(a instanceof TwitterSettingsActivity)) {
             try { if (Build.VERSION.SDK_INT < 35) w.setNavigationBarColor(Color.BLACK); } catch (Throwable ignored) {}
         }
+        applyFullscreenStatusBar(a, w);
         if (isActive(Feature.HIGH_REFRESH_RATE)) {
             try {
                 Display d = Build.VERSION.SDK_INT >= 30 ? a.getDisplay() : w.getWindowManager().getDefaultDisplay();
@@ -459,6 +583,88 @@ public final class TwitterCore {
                 lp.rightMargin = dp(a, 56);
                 pill.setOnClickListener(v -> openSettingsHub(a));
                 decor.addView(pill, lp);
+            }
+        }
+    }
+
+    private static void applyFullscreenStatusBar(Activity a, Window w) {
+        if (a instanceof TwitterSettingsActivity) return;
+        boolean wantHide = isActive(Feature.HIDE_FULLSCREEN_STATUS_BAR)
+                && isFullscreenMediaActivityName(a.getClass().getName());
+        if (wantHide) {
+            try {
+                if (Build.VERSION.SDK_INT >= 30) {
+                    Api30Insets.enableAlwaysCutout(w);
+                    Api30Insets.hideStatusBar(w);
+                } else {
+                    if (Build.VERSION.SDK_INT >= 28) {
+                        Api28Cutout.enableShortEdges(w);
+                    }
+                    View decor = w.getDecorView();
+                    if (decor != null) {
+                        @SuppressWarnings("deprecation")
+                        int flags = decor.getSystemUiVisibility()
+                                | View.SYSTEM_UI_FLAG_FULLSCREEN
+                                | View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN
+                                | View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY;
+                        @SuppressWarnings("deprecation")
+                        Runnable apply = () -> decor.setSystemUiVisibility(flags);
+                        apply.run();
+                    }
+                }
+                OWNED_HIDDEN_STATUS_BAR_WINDOWS.add(w);
+                hit(Feature.HIDE_FULLSCREEN_STATUS_BAR.featureId);
+            } catch (Throwable ignored) {}
+        } else if (OWNED_HIDDEN_STATUS_BAR_WINDOWS.remove(w)) {
+            try {
+                if (Build.VERSION.SDK_INT >= 30) {
+                    Api30Insets.showStatusBar(w);
+                } else {
+                    View decor = w.getDecorView();
+                    if (decor != null) {
+                        @SuppressWarnings("deprecation")
+                        int cleared = decor.getSystemUiVisibility()
+                                & ~(View.SYSTEM_UI_FLAG_FULLSCREEN | View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY);
+                        @SuppressWarnings("deprecation")
+                        Runnable restore = () -> decor.setSystemUiVisibility(cleared);
+                        restore.run();
+                    }
+                }
+            } catch (Throwable ignored) {}
+        }
+    }
+
+    private static final class Api28Cutout {
+        static void enableShortEdges(Window w) {
+            WindowManager.LayoutParams lp = w.getAttributes();
+            if (lp != null && lp.layoutInDisplayCutoutMode != WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_SHORT_EDGES) {
+                lp.layoutInDisplayCutoutMode = WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_SHORT_EDGES;
+                w.setAttributes(lp);
+            }
+        }
+    }
+
+    private static final class Api30Insets {
+        static void enableAlwaysCutout(Window w) {
+            WindowManager.LayoutParams lp = w.getAttributes();
+            if (lp != null && lp.layoutInDisplayCutoutMode != WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_ALWAYS) {
+                lp.layoutInDisplayCutoutMode = WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_ALWAYS;
+                w.setAttributes(lp);
+            }
+        }
+
+        static void hideStatusBar(Window w) {
+            WindowInsetsController ctrl = w.getInsetsController();
+            if (ctrl != null) {
+                ctrl.setSystemBarsBehavior(WindowInsetsController.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE);
+                ctrl.hide(WindowInsets.Type.statusBars());
+            }
+        }
+
+        static void showStatusBar(Window w) {
+            WindowInsetsController ctrl = w.getInsetsController();
+            if (ctrl != null) {
+                ctrl.show(WindowInsets.Type.statusBars());
             }
         }
     }

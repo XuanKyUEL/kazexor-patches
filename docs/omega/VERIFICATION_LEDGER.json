@@ -1,0 +1,148 @@
+{
+  "schemaVersion": "1.0.0",
+  "mission": "KAZEXOR_OMEGA_MAIN_UPDATE",
+  "generatedAt": "2026-12-10T10:15:00Z",
+  "gradleVerification": {
+    "command": "./gradlew test :patches:buildAndroid :patches:checkAndroidApi :patches:generatePatchesList --no-daemon --console=plain",
+    "status": "PASS",
+    "extensionModulesBuiltAndTested": 50,
+    "sharedUiTested": true,
+    "patchesUnitTestsPass": true,
+    "animalSnifferApi26Violations": 0,
+    "mppArtifact": {
+      "path": "patches/build/libs/patches-1.91.0.mpp",
+      "sizeBytes": 69579472,
+      "sha256": "c80b9b32fc52b53ede0f28a7adb276ee1e7d1de2a390be5db5ce57fdaf08ea94"
+    }
+  },
+  "morpheCliDistributionSweepInScope": {
+    "morpheCliJar": "morphe-desktop-2.6.3-all.jar",
+    "baselinesAttempted": 12,
+    "baselinesPassed": 12,
+    "totalPatchApplications": 592,
+    "totalFailedPatches": 0,
+    "totalDexFilesVerifiedByDexdump": 270,
+    "baselines": [
+      {
+        "id": "candycrush_1342",
+        "package": "com.king.candycrushsaga",
+        "stockVersion": "1.342.1.1",
+        "appliedCount": 9,
+        "failedCount": 0,
+        "dexCount": 7,
+        "dexdumpPass": true,
+        "apksignerPass": true
+      },
+      {
+        "id": "subwaysurf_372",
+        "package": "com.kiloo.subwaysurf",
+        "stockVersion": "3.72.10",
+        "appliedCount": 7,
+        "failedCount": 0,
+        "dexCount": 12,
+        "dexdumpPass": true,
+        "apksignerPass": true
+      },
+      {
+        "id": "gmail_2026",
+        "package": "com.google.android.gm",
+        "stockVersion": "2026.11.09.1019722178.Release",
+        "appliedCount": 12,
+        "failedCount": 0,
+        "dexCount": 12,
+        "dexdumpPass": true,
+        "apksignerPass": true
+      },
+      {
+        "id": "photos_821",
+        "package": "com.google.android.apps.photos",
+        "stockVersion": "8.2.1.1030128190",
+        "appliedCount": 32,
+        "failedCount": 0,
+        "dexCount": 11,
+        "dexdumpPass": true,
+        "apksignerPass": true
+      },
+      {
+        "id": "capcut_2050",
+        "package": "com.lemon.lvoverseas",
+        "stockVersion": "20.5.0",
+        "appliedCount": 40,
+        "failedCount": 0,
+        "dexCount": 41,
+        "dexdumpPass": true,
+        "apksignerPass": true
+      },
+      {
+        "id": "gboard_1883",
+        "package": "com.google.android.inputmethod.latin",
+        "stockVersion": "18.8.3.1022711984-beta-arm64-v8a",
+        "appliedCount": 41,
+        "failedCount": 0,
+        "dexCount": 6,
+        "dexdumpPass": true,
+        "apksignerPass": true
+      },
+      {
+        "id": "soundcloud_2026",
+        "package": "com.soundcloud.android",
+        "stockVersion": "2026.12.03-release",
+        "appliedCount": 61,
+        "failedCount": 0,
+        "dexCount": 10,
+        "dexdumpPass": true,
+        "apksignerPass": true
+      },
+      {
+        "id": "messenger_589",
+        "package": "com.facebook.orca",
+        "stockVersion": "589.0.0.118.98",
+        "appliedCount": 129,
+        "failedCount": 0,
+        "dexCount": 21,
+        "dexdumpPass": true,
+        "apksignerPass": true
+      },
+      {
+        "id": "messenger_590",
+        "package": "com.facebook.orca",
+        "stockVersion": "590.0.0.12.199",
+        "appliedCount": 129,
+        "failedCount": 0,
+        "dexCount": 20,
+        "dexdumpPass": true,
+        "apksignerPass": true
+      },
+      {
+        "id": "instagram_458",
+        "package": "com.instagram.android",
+        "stockVersion": "458.0.0.58.163",
+        "appliedCount": 48,
+        "failedCount": 0,
+        "dexCount": 33,
+        "dexdumpPass": true,
+        "apksignerPass": true
+      },
+      {
+        "id": "facebook_589",
+        "package": "com.facebook.katana",
+        "stockVersion": "589.0.0.100.55",
+        "appliedCount": 69,
+        "failedCount": 0,
+        "dexCount": 36,
+        "dexdumpPass": true,
+        "apksignerPass": true
+      },
+      {
+        "id": "tiktok_4821",
+        "package": "com.zhiliaoapp.musically",
+        "stockVersion": "48.2.1",
+        "appliedCount": 15,
+        "failedCount": 0,
+        "dexCount": 61,
+        "dexdumpPass": true,
+        "apksignerPass": true
+      }
+    ]
+  }
+}

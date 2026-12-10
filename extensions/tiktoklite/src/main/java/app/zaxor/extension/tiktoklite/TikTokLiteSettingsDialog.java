@@ -56,7 +56,7 @@ public final class TikTokLiteSettingsDialog extends Dialog {
                 ACCENT_PINK, ACCENT_CYAN, ACCENT_ROSE,
                 "https://github.com/k4z3x0r/kazexor-patches",
                 new String[]{
-                        "Aurora X0R v4.0 UI Engine (5-Mode Theme Studio, Follow System, 96 Global Languages, 9 RTL & Support Center)",
+                        "Aurora X0R v4.0 UI Engine (5-Mode Theme Studio, Follow System, 222 Languages + 26 Variants, 17 RTL & Support Center)",
                         "14 verified zero-R8 non-root patches for TikTok Lite 48.1+: Ad Filter, Clean Share Links, Stop Looping, Exact Counts, Seekbar, Clean Download & Side-by-Side Clone",
                         "GPL-3.0 credits: KyVexo/tiktok-lite-patches & SysAdminDoc/HushFeed"
                 }

@@ -80,7 +80,7 @@ public final class DuolingoSettingsActivity extends Activity {
                     Color.parseColor("#89E219"),
                     "https://github.com/k4z3x0r/kazexor-patches",
                     new String[]{
-                            "Aurora X0R v4.0 Engine (5-Mode Theme Studio, 96 Global Languages, 9 RTL & Support Center)",
+                            "Aurora X0R v4.0 Engine (5-Mode Theme Studio, 222 Languages + 26 Variants, 17 RTL & Support Center)",
                             "11 non-root policy-clean patches for Duolingo 6.106+: Privacy, AMOLED Dark Theme & Focus Pomodoro",
                             "GPL-3.0 credits (incl. §7(b)): hyzor/hyzor-morphe-patches, hxreborn/morphe-patches & MorpheApp"
                     }

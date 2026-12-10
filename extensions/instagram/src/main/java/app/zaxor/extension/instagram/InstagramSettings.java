@@ -123,8 +123,7 @@ public final class InstagramSettings {
 
         ALLOWED_IMPORT_BOOLS.add(KEY_SHOW_FLOATING_PILL);
         for (InstagramPatchFeature f : InstagramPatchFeature.values()) {
-            // Security-critical APP_BIOMETRIC_LOCK is excluded from silent JSON import
-            if (f.prefKey != null && f != InstagramPatchFeature.APP_BIOMETRIC_LOCK) {
+            if (f.prefKey != null) {
                 ALLOWED_IMPORT_BOOLS.add(f.prefKey);
             }
         }
@@ -277,22 +276,12 @@ public final class InstagramSettings {
         if (getAppliedCount() > 0 && !isApplied(feature)) {
             return false;
         }
-        // Security-critical App Lock remains enforced even in Safe Mode / Master Pause
-        if (feature == InstagramPatchFeature.APP_BIOMETRIC_LOCK && hasPinConfigured()) {
-            return isFeatureEnabled(feature);
-        }
         // Safe Mode pauses non-security features
         if (InstagramLogger.isSafeMode()) {
             return false;
         }
         boolean exemptFromPause = isFocusLockActive() && isDistractionGuard(feature);
         if (!exemptFromPause && getBool(KEY_MASTER_PAUSE, false)) {
-            return false;
-        }
-        // Bidirectional FLAG_SECURE conflict guard: App Lock Shield ALWAYS wins over Allow Screenshots
-        if (feature == InstagramPatchFeature.ALLOW_SCREENSHOTS
-                && isFeatureEnabled(InstagramPatchFeature.APP_BIOMETRIC_LOCK)
-                && isAppLockSecureShieldEnabled()) {
             return false;
         }
         return isFeatureEnabled(feature);
@@ -313,27 +302,11 @@ public final class InstagramSettings {
             return false;
         }
         putBool(feature.prefKey, enabled);
-
-        if (feature == InstagramPatchFeature.APP_BIOMETRIC_LOCK && enabled && isAppLockSecureShieldEnabled()) {
-            putBool(InstagramPatchFeature.ALLOW_SCREENSHOTS.prefKey, false);
-        } else if (feature == InstagramPatchFeature.ALLOW_SCREENSHOTS && enabled
-                && !hasPinConfigured()
-                && isFeatureEnabled(InstagramPatchFeature.APP_BIOMETRIC_LOCK)
-                && isAppLockSecureShieldEnabled()) {
-            putBool(KEY_APP_LOCK_SECURE_SHIELD, false);
-        }
         return true;
     }
 
     private static boolean isDistractionGuard(InstagramPatchFeature f) {
-        return f == InstagramPatchFeature.DISABLE_REELS_COMPLETELY
-                || f == InstagramPatchFeature.DISABLE_ENDLESS_REELS_SCROLL
-                || f == InstagramPatchFeature.HIDE_HOME_FEED
-                || f == InstagramPatchFeature.HIDE_REELS_IN_FEED
-                || f == InstagramPatchFeature.HIDE_EXPLORE_GRID
-                || f == InstagramPatchFeature.CHAT_ONLY_MODE
-                || f == InstagramPatchFeature.CONSCIOUS_SCROLL_GATE
-                || f == InstagramPatchFeature.DAILY_REELS_TIME_BUDGET;
+        return f == InstagramPatchFeature.DISABLE_REELS_COMPLETELY;
     }
 
     // ── Focus Lock (24-Hour Cooldown) ──────────────────────────────────────────
@@ -363,9 +336,7 @@ public final class InstagramSettings {
     }
 
     public static boolean isAppLockEnforced() {
-        // Security invariant: App PIN Lock remains enforced even in CrashGuard Safe Mode
-        return isFeatureEnabled(InstagramPatchFeature.APP_BIOMETRIC_LOCK)
-                && hasPinConfigured();
+        return false;
     }
 
     private static volatile long backgroundedAtElapsedMs = -1L;
@@ -458,7 +429,7 @@ public final class InstagramSettings {
     public static void clearPin() {
         putString(KEY_PIN_SALT_B64, "");
         putString(KEY_PIN_DERIVED_B64, "");
-        putBool(InstagramPatchFeature.APP_BIOMETRIC_LOCK.prefKey, false);
+        putBool("ig_app_biometric_lock", false);
         putBool(KEY_APP_LOCK_ALLOW_BIOMETRICS, false);
         lastUnlockedElapsedMs = -1L;
         failedPinAttempts = 0;
@@ -647,51 +618,36 @@ public final class InstagramSettings {
                 setFeatureEnabled(InstagramPatchFeature.GHOST_DM_SEEN, true);
                 setFeatureEnabled(InstagramPatchFeature.GHOST_TYPING, true);
                 setFeatureEnabled(InstagramPatchFeature.GHOST_ONLINE_STATUS, true);
-                setFeatureEnabled(InstagramPatchFeature.GHOST_INSTANTS, true);
-                setFeatureEnabled(InstagramPatchFeature.GHOST_DM_VISUAL_MEDIA, true);
                 setFeatureEnabled(InstagramPatchFeature.GHOST_FEED_HISTORY, true);
-                setFeatureEnabled(InstagramPatchFeature.BLOCK_SCREENSHOT_DETECTION, true);
                 setFeatureEnabled(InstagramPatchFeature.SANITIZE_SHARE_LINKS, true);
-                setFeatureEnabled(InstagramPatchFeature.DONT_SAVE_RECENT_SEARCHES, true);
                 setFeatureEnabled(InstagramPatchFeature.HIDE_GALLERY_LOCATIONS, true);
-                setFeatureEnabled(InstagramPatchFeature.GHOST_BLEND_VISITS, true);
                 break;
             case "clean":
                 setFeatureEnabled(InstagramPatchFeature.HIDE_FEED_ADS, true);
                 setFeatureEnabled(InstagramPatchFeature.HIDE_REELS_STORIES_ADS, true);
                 setFeatureEnabled(InstagramPatchFeature.HIDE_SUGGESTED_POSTS, true);
                 setFeatureEnabled(InstagramPatchFeature.HIDE_META_AI, true);
-                setFeatureEnabled(InstagramPatchFeature.HIDE_MADE_WITH_EDITS, true);
-                setFeatureEnabled(InstagramPatchFeature.HIDE_AD_DATA_REMINDERS, true);
-                setFeatureEnabled(InstagramPatchFeature.HIDE_NOTIFICATION_PROMPTS, true);
-                setFeatureEnabled(InstagramPatchFeature.HIDE_SUGGESTED_STORIES, true);
-                setFeatureEnabled(InstagramPatchFeature.HIDE_DM_SUGGESTED_ACCOUNTS, true);
+                setFeatureEnabled(InstagramPatchFeature.HIDE_SHOPPING_AND_PROMOS, true);
+                setFeatureEnabled(InstagramPatchFeature.HIDE_THREADS_CROSSPOSTS, true);
+                setFeatureEnabled(InstagramPatchFeature.HIDE_BOOST_PROMOTE_UPSELLS, true);
                 setFeatureEnabled(InstagramPatchFeature.BLOCK_TELEMETRY_TRACKERS, true);
-                setFeatureEnabled(InstagramPatchFeature.BLOCK_CRASH_DIAGNOSTICS, true);
-                setFeatureEnabled(InstagramPatchFeature.SKIP_COLLECTIONS_TRAY, true);
-                setFeatureEnabled(InstagramPatchFeature.KEEP_HOME_SCROLL_PLACE, true);
                 break;
             case "creator":
                 setFeatureEnabled(InstagramPatchFeature.DOWNLOAD_MEDIA_HD, true);
                 setFeatureEnabled(InstagramPatchFeature.SAVE_PROFILE_PICTURE, true);
-                setFeatureEnabled(InstagramPatchFeature.SAVE_INSTANTS_MEDIA, true);
                 setFeatureEnabled(InstagramPatchFeature.FULL_RESOLUTION_UPLOADS, true);
+                setFeatureEnabled(InstagramPatchFeature.UPLOAD_FULL_QUALITY_VIDEO, true);
                 setFeatureEnabled(InstagramPatchFeature.PRESERVE_POST_CAPTION, true);
-                setFeatureEnabled(InstagramPatchFeature.KEEP_SCREEN_ON_VIDEO, true);
                 setFeatureEnabled(InstagramPatchFeature.DOWNLOAD_DM_VOICE_AND_MEDIA, true);
                 setFeatureEnabled(InstagramPatchFeature.STRIP_UPLOAD_EXIF_GPS, true);
                 break;
             case "focus":
-                setFeatureEnabled(InstagramPatchFeature.LIMIT_FEED_TO_FOLLOWING, true);
-                setFeatureEnabled(InstagramPatchFeature.DISABLE_ENDLESS_REELS_SCROLL, true);
-                setFeatureEnabled(InstagramPatchFeature.HIDE_EXPLORE_GRID, true);
-                setFeatureEnabled(InstagramPatchFeature.HIDE_REELS_IN_FEED, true);
+                setFeatureEnabled(InstagramPatchFeature.DISABLE_REELS_COMPLETELY, true);
                 setFeatureEnabled(InstagramPatchFeature.HIDE_SUGGESTED_POSTS, true);
-                setFeatureEnabled(InstagramPatchFeature.HIDE_LIKE_COUNTS, true);
-                setFeatureEnabled(InstagramPatchFeature.CONSCIOUS_SCROLL_GATE, true);
+                setFeatureEnabled(InstagramPatchFeature.HIDE_NOTES_TRAY, true);
                 setFeatureEnabled(InstagramPatchFeature.STOP_VIDEO_LOOPING, true);
+                setFeatureEnabled(InstagramPatchFeature.DISABLE_VIDEO_AUTOPLAY, true);
                 setFeatureEnabled(InstagramPatchFeature.STOP_STORY_AUTO_ADVANCE, true);
-                setFeatureEnabled(InstagramPatchFeature.STOP_SWIPE_TO_CREATE, true);
                 break;
             default:
                 break;
@@ -776,22 +732,7 @@ public final class InstagramSettings {
     }
 
     public static int getAccentColorInt() {
-        if (!isActive(InstagramPatchFeature.ACCENT_COLOR_STUDIO)) {
-            return 0xFFE1306C;
-        }
-        String hex = getAccentHex();
-        if (hex != null && hex.matches("^#[0-9A-Fa-f]{6}$")) {
-            try {
-                return 0xFF000000 | Integer.parseInt(hex.substring(1), 16);
-            } catch (Throwable ignored) {
-            }
-        }
-        try {
-            int parsed = Color.parseColor(hex);
-            return parsed != 0 ? parsed : 0xFFE1306C;
-        } catch (Throwable ignored) {
-            return 0xFFE1306C;
-        }
+        return 0xFFE1306C;
     }
 
     public static boolean setAccentHex(String hex) {
@@ -886,9 +827,6 @@ public final class InstagramSettings {
 
     public static void setAppLockSecureShieldEnabled(boolean enabled) {
         putBool(KEY_APP_LOCK_SECURE_SHIELD, enabled);
-        if (enabled && isFeatureEnabled(InstagramPatchFeature.APP_BIOMETRIC_LOCK)) {
-            putBool(InstagramPatchFeature.ALLOW_SCREENSHOTS.prefKey, false);
-        }
     }
 
     // ── Sensitive Proxy Settings (NEVER exported/imported via JSON) ────────────
@@ -982,7 +920,7 @@ public final class InstagramSettings {
             settings.put(KEY_NOTIF_GROUP_MODE, getNotificationGroupMode());
 
             for (InstagramPatchFeature f : InstagramPatchFeature.values()) {
-                if (f.prefKey != null && f != InstagramPatchFeature.APP_BIOMETRIC_LOCK) {
+                if (f.prefKey != null) {
                     settings.put(f.prefKey, isFeatureEnabled(f));
                 }
             }
@@ -1033,7 +971,7 @@ public final class InstagramSettings {
                         || KEY_MC_OVERRIDES_JSON.equals(k)
                         || KEY_APP_LOCK_SECURE_SHIELD.equals(k)
                         || KEY_APP_LOCK_ALLOW_BIOMETRICS.equals(k)
-                        || InstagramPatchFeature.APP_BIOMETRIC_LOCK.prefKey.equals(k)) {
+                        || "ig_app_biometric_lock".equals(k)) {
                     continue;
                 }
                 Object val = settings.opt(k);
@@ -1148,7 +1086,7 @@ public final class InstagramSettings {
             return false;
         }
         for (InstagramPatchFeature f : InstagramPatchFeature.values()) {
-            if (f.prefKey != null && f != InstagramPatchFeature.APP_BIOMETRIC_LOCK) {
+            if (f.prefKey != null) {
                 putBool(f.prefKey, f.defaultEnabled);
             }
         }

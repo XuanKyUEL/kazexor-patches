@@ -80,7 +80,7 @@ public final class CandyCrushSettingsActivity extends Activity {
                     Color.parseColor("#FFD740"),
                     "https://github.com/k4z3x0r/kazexor-patches",
                     new String[]{
-                            "Aurora X0R v4.0 Engine (5-Mode Theme Studio, 96 Global Languages, 9 RTL & Support Center)",
+                            "Aurora X0R v4.0 Engine (5-Mode Theme Studio, 222 Languages + 26 Variants, 17 RTL & Support Center)",
                             "12 non-root policy-clean patches for Candy Crush Saga 1.341–1.342: Ad Blocker, Tracking Shield, Offer/Pop-Up Cleaner & Android Auto",
                             "GPL-3.0 credits (incl. §7(b)): hxreborn/morphe-patches & MorpheApp"
                     }

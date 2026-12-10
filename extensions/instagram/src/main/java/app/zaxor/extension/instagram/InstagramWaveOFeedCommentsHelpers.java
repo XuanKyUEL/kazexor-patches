@@ -406,7 +406,7 @@ public final class InstagramWaveOFeedCommentsHelpers {
 
     public static boolean shouldLockNonPersonalizedExplore() {
         return isWaveOActive("explore_and_search_tools")
-                || InstagramSettings.isActive(InstagramPatchFeature.EXPLORE_NO_PERSONALIZATION);
+                || false;
     }
 
     public static boolean shouldHideExploreNullSuggestions() {

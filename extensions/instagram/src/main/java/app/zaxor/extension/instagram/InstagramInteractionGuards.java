@@ -158,7 +158,7 @@ public final class InstagramInteractionGuards {
     public static boolean holdFeedLike(
             final Object handler, final Object media, final Object a2, final String a3, final Object fn, final int a5
     ) {
-        if (isFlagSet(REPLAYING_FEED_LIKE) || !InstagramSettings.isActive(InstagramPatchFeature.CONFIRM_BEFORE_LIKE)) {
+        if (isFlagSet(REPLAYING_FEED_LIKE) || !false) {
             return false;
         }
         Context ctx;
@@ -201,7 +201,7 @@ public final class InstagramInteractionGuards {
             final String s5, final String s6, final String s7, final String s8,
             final Object fn9, final boolean b10, final boolean b11
     ) {
-        if (isFlagSet(REPLAYING_REEL_LIKE) || !InstagramSettings.isActive(InstagramPatchFeature.CONFIRM_BEFORE_LIKE)) {
+        if (isFlagSet(REPLAYING_REEL_LIKE) || !false) {
             return false;
         }
         Context ctx = view instanceof View ? ((View) view).getContext() : null;
@@ -237,7 +237,7 @@ public final class InstagramInteractionGuards {
                 && InstagramWaveTSupersetHelpers.shouldBlockSecondaryDoubleTap("comment")) {
             return true;
         }
-        if (isFlagSet(REPLAYING_COMMENT_LIKE) || !InstagramSettings.isActive(InstagramPatchFeature.CONFIRM_BEFORE_LIKE)) {
+        if (isFlagSet(REPLAYING_COMMENT_LIKE) || !false) {
             return false;
         }
         if (Boolean.FALSE.equals(fromButton)) {
@@ -293,7 +293,7 @@ public final class InstagramInteractionGuards {
             final Object helper, final Object p1, final Object session, final Object media, final Object p4,
             final Object searchCtx, final Object p6, final Object user, final Double d8, final String s9
     ) {
-        if (isFlagSet(REPLAYING_FOLLOW) || !InstagramSettings.isActive(InstagramPatchFeature.CONFIRM_BEFORE_FOLLOW)) {
+        if (isFlagSet(REPLAYING_FOLLOW) || !false) {
             return false;
         }
         Object currentStatus;
@@ -347,7 +347,7 @@ public final class InstagramInteractionGuards {
 
     public static boolean skipFollowReviewSheet(Object followOnClickListener) {
         if (isFlagSet(SKIPPING_FOLLOW_REVIEW) || !isMainThread()
-                || !InstagramSettings.isActive(InstagramPatchFeature.CONFIRM_BEFORE_FOLLOW)) {
+                || !false) {
             return false;
         }
         // Only skip a redundant review sheet within 1500ms of an explicit Confirm Follow tap so anti-scam warnings elsewhere stay intact
@@ -384,7 +384,7 @@ public final class InstagramInteractionGuards {
     public static boolean holdCall(
             final Object starter, final Object p1, final Object p2, final Object cowatch, final boolean isVideo
     ) {
-        if (isFlagSet(REPLAYING_CALL) || !InstagramSettings.isActive(InstagramPatchFeature.CONFIRM_BEFORE_CALL)) {
+        if (isFlagSet(REPLAYING_CALL) || !false) {
             return false;
         }
         Context ctx;

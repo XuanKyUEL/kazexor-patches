@@ -113,7 +113,7 @@ private fun markCfFeatureApplied(featureId: String) {
 @Suppress("unused")
 val cloudflare1111SettingsMenuPatch = patch(
     name = "1.1.1.1 X0R Settings Hub",
-    description = "Embeds the Aurora X0R v4.0 Control Hub (96 global languages, 9 RTL, 5-mode Theme Studio, Support Center, Recents Privacy Curtain & OLED Night Dimmer) with zaxor-1111://settings deep link.",
+    description = "Embeds the Aurora X0R v4.0 Control Hub (222 languages + 26 variants, 17 RTL, 5-mode Theme Studio, Support Center, Recents Privacy Curtain & OLED Night Dimmer) with zaxor-1111://settings deep link.",
     default = true,
 ) {
     compatibleWith(COMPATIBILITY_CLOUDFLARE_1111)

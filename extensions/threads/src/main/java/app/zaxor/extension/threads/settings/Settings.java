@@ -86,7 +86,6 @@ public class Settings extends BaseSettings {
     public static final BooleanSetting CUSTOM_ACCENT_COLOR = new BooleanSetting("zaxor_threads_custom_accent_color", FALSE);
     public static final BooleanSetting APP_LOCK = new BooleanSetting("zaxor_threads_app_lock", FALSE);
     public static final BooleanSetting RECENTS_PRIVACY_SHIELD = new BooleanSetting("zaxor_threads_recents_privacy_shield", FALSE);
-    public static final BooleanSetting ALLOW_SCREENSHOTS = new BooleanSetting("zaxor_threads_allow_screenshots", FALSE);
     public static final BooleanSetting PER_APP_PROXY = new BooleanSetting("zaxor_threads_per_app_proxy", FALSE, true);
 
     // Threads X0R Display, Ergonomics & System

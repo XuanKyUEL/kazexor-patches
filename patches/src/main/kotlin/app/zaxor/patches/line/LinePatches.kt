@@ -136,7 +136,7 @@ internal object LnSettingSwitchNewBadgeFingerprint : Fingerprint(
 @Suppress("unused")
 val lineSettingsMenuPatch = patch(
     name = "LINE X0R Settings Hub",
-    description = "Embeds the Aurora X0R v4.0 Control Hub (96 global languages, 9 RTL, 5-mode Theme Studio, Support Center, live toggles & hook diagnostics) with floating X0R pill and zaxor-line://settings deep link.",
+    description = "Embeds the Aurora X0R v4.0 Control Hub (222 languages + 26 variants, 17 RTL, 5-mode Theme Studio, Support Center, live toggles & hook diagnostics) with floating X0R pill and zaxor-line://settings deep link.",
     default = true,
 ) {
     compatibleWith(COMPATIBILITY_LINE)

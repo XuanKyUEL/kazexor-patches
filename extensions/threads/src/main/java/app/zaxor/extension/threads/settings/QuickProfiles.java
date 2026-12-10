@@ -20,7 +20,7 @@ import app.zaxor.extension.threads.shared.settings.StringSetting;
  * One-tap Threads X0R preset profiles with atomic undo snapshot restoration.
  *
  * <p>Security boundaries ({@code APP_LOCK}, {@code RECENTS_PRIVACY_SHIELD},
- * {@code ALLOW_SCREENSHOTS}, {@code PER_APP_PROXY}) are intentionally excluded from every profile
+ * {@code PER_APP_PROXY}) are intentionally excluded from every profile
  * so quick presets can never weaken authentication or proxy controls.
  */
 public final class QuickProfiles {

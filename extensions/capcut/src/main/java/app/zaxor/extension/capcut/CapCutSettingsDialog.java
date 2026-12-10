@@ -1,5 +1,5 @@
 // extensions/capcut/src/main/java/app/zaxor/extension/capcut/CapCutSettingsDialog.java
-// Java / Android API 26+ / Aurora X0R v3.5 Cyan-Obsidian Studio Control Hub for CapCut X0R (96 languages + 9 RTL)
+// Java / Android API 26+ / Aurora X0R v3.5 Cyan-Obsidian Studio Control Hub for CapCut X0R (222 languages + 26 variants, 17 RTL)
 
 package app.zaxor.extension.capcut;
 
@@ -88,7 +88,7 @@ public final class CapCutSettingsDialog extends Dialog {
                 ACCENT_AMBER,
                 "https://github.com/k4z3x0r/kazexor-patches",
                 new String[] {
-                        "Aurora X0R v4.0 Engine (Follow System, 96 Languages, 9 RTL, Support Center Export & Crash Recovery)",
+                        "Aurora X0R v4.0 Engine (Follow System, 222 Languages + 26 Variants, 17 RTL, Support Center Export & Crash Recovery)",
                         "81 policy-clean non-root patches for CapCut 20.5.0: Signing Fix (#23/#25), Filters/Effects WAF Fix (#24), Clone Deeplink Scope, Wave V Editor Studio (Precision Scrub, Compact Density, Speed Presets, A-B Loop, Colorblind Palette, WCAG AAA Timeline, Keyboard/Stylus Bridge, Duplicate Detector, Bitrate Calculator, OOM Shield & Checkpoints), Draft Health, Safe Cleaner, Audio Guard & Privacy",
                         "Honest Licensing Boundary: paid Pro/Ultra tiers, paid templates/4K exports, watermarks, and Play Billing remain intact",
                         "GPL-3.0 credits: kveld9/kveld-extra-morphe-patches & durgesh0505/chiggi_morphe_patches"

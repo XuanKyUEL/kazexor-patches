@@ -80,7 +80,7 @@ public final class CamScannerSettingsActivity extends Activity {
                     Color.parseColor("#4DD0E1"),
                     "https://github.com/k4z3x0r/kazexor-patches",
                     new String[]{
-                            "Aurora X0R v4.0 Engine (5-Mode Theme Studio, 96 Global Languages, 9 RTL & Support Center)",
+                            "Aurora X0R v4.0 Engine (5-Mode Theme Studio, 222 Languages + 26 Variants, 17 RTL & Support Center)",
                             "10 non-root policy-clean patches for CamScanner 7.24–7.29: Ad Interceptors, Crash-Safe LogAgent & Privacy Curtain",
                             "GPL-3.0 credits: heval99/Heval-Morphe-Patches, rushiforai/morphe-patches & MorpheApp"
                     }

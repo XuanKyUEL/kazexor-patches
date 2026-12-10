@@ -1,5 +1,5 @@
 // patches/src/main/kotlin/app/zaxor/patches/tinder/privacy/TinderPrivacyPatches.kt
-// Kotlin / Morphe Patcher 2.7 (JVM 11, Android API 26) / 7 Original Privacy & Stealth patches (Zero scratch-register clobbering)
+// Kotlin / Morphe Patcher 2.7 (JVM 11, Android API 26) / 6 Original Privacy & Stealth patches (Zero scratch-register clobbering)
 
 package app.zaxor.patches.tinder.privacy
 
@@ -23,7 +23,6 @@ import app.zaxor.patches.tinder.shared.TinderConstants.PRIVACY_BRIDGE_CLASS
 import app.zaxor.patches.tinder.shared.TinderConstants.WINDOW_CONTROLLER_CLASS
 import app.zaxor.patches.tinder.shared.TinderFeatureId
 import app.zaxor.patches.tinder.shared.hookTinderEarlyReturnVoid
-import app.zaxor.patches.tinder.shared.isTinderSubtypeOf
 import app.zaxor.patches.tinder.shared.markTinderFeatureApplied
 import app.zaxor.patches.tinder.shared.tinderLocalRegisterCount
 import app.zaxor.patches.tinder.shared.tinderMethodRef
@@ -61,95 +60,7 @@ private fun isStaticCall(op: Opcode): Boolean =
     op == Opcode.INVOKE_STATIC || op == Opcode.INVOKE_STATIC_RANGE
 
 // ---------------------------------------------------------------------------
-// 1. Block Screenshot & Screen-Recording Detection (Android 14+ & 15+ zero-scratch call-site wrappers)
-// ---------------------------------------------------------------------------
-@Suppress("unused")
-val blockScreenshotDetectionPatch = patch(
-    name = "Block screenshot & screen-recording detection",
-    description = "Prevents Tinder from registering Android 14+ ScreenCaptureCallback and Android 15+ ScreenRecordingCallback while keeping live ON/OFF toggling crash-free.",
-    default = true,
-) {
-    compatibleWith(COMPATIBILITY_TINDER)
-    category(CATEGORY_PRIVACY)
-    dependsOn(tinderSettingsMenuPatch)
-    extendWith(EXTENSION_FILE)
-
-    execute {
-        markTinderFeatureApplied(TinderFeatureId.BLOCK_SCREENSHOT_DETECTION)
-
-        val targetClasses = mutableListOf<String>()
-        classDefForEach { cls ->
-            if (cls.type.startsWith(EXTENSION_PREFIX)) return@classDefForEach
-            val hit = cls.methods.any { m ->
-                m.implementation?.instructions?.any { insn ->
-                    val r = insn.tinderMethodRef() ?: return@any false
-                    (isVirtualCall(insn.opcode) &&
-                        (r.name == "registerScreenCaptureCallback" || r.name == "unregisterScreenCaptureCallback") &&
-                        isTinderSubtypeOf(r.definingClass, "Landroid/app/Activity;")) ||
-                        (isVirtualOrInterfaceCall(insn.opcode) &&
-                            r.definingClass == "Landroid/view/WindowManager;" &&
-                            (r.name == "addScreenRecordingCallback" || r.name == "removeScreenRecordingCallback"))
-                } == true
-            }
-            if (hit) targetClasses += cls.type
-        }
-
-        var replaced = 0
-        for (clsType in targetClasses) {
-            val mutCls = mutableClassDefBy(clsType)
-            for (m in mutCls.methods) {
-                val insns = m.implementation?.instructions?.toList() ?: continue
-                for (i in insns.indices.reversed()) {
-                    val insn = insns[i]
-                    val r = insn.tinderMethodRef() ?: continue
-                    val args = invokeArgsFor(insn) ?: continue
-                    val isRange = insn is RegisterRangeInstruction
-                    val replacement = when {
-                        isVirtualCall(insn.opcode) && isTinderSubtypeOf(r.definingClass, "Landroid/app/Activity;") &&
-                            r.name == "registerScreenCaptureCallback" && r.parameterTypes.size == 2 && r.returnType == "V" ->
-                            if (isRange) {
-                                "invoke-static/range $args, $PRIVACY_BRIDGE_CLASS->registerScreenCaptureCallback(Landroid/app/Activity;Ljava/util/concurrent/Executor;Ljava/lang/Object;)V"
-                            } else {
-                                "invoke-static $args, $PRIVACY_BRIDGE_CLASS->registerScreenCaptureCallback(Landroid/app/Activity;Ljava/util/concurrent/Executor;Ljava/lang/Object;)V"
-                            }
-                        isVirtualCall(insn.opcode) && isTinderSubtypeOf(r.definingClass, "Landroid/app/Activity;") &&
-                            r.name == "unregisterScreenCaptureCallback" && r.parameterTypes.size == 1 && r.returnType == "V" ->
-                            if (isRange) {
-                                "invoke-static/range $args, $PRIVACY_BRIDGE_CLASS->unregisterScreenCaptureCallback(Landroid/app/Activity;Ljava/lang/Object;)V"
-                            } else {
-                                "invoke-static $args, $PRIVACY_BRIDGE_CLASS->unregisterScreenCaptureCallback(Landroid/app/Activity;Ljava/lang/Object;)V"
-                            }
-                        isVirtualOrInterfaceCall(insn.opcode) && r.definingClass == "Landroid/view/WindowManager;" &&
-                            r.name == "addScreenRecordingCallback" && r.parameterTypes.size == 2 && r.returnType == "I" ->
-                            if (isRange) {
-                                "invoke-static/range $args, $PRIVACY_BRIDGE_CLASS->addScreenRecordingCallback(Landroid/view/WindowManager;Ljava/util/concurrent/Executor;Ljava/lang/Object;)I"
-                            } else {
-                                "invoke-static $args, $PRIVACY_BRIDGE_CLASS->addScreenRecordingCallback(Landroid/view/WindowManager;Ljava/util/concurrent/Executor;Ljava/lang/Object;)I"
-                            }
-                        isVirtualOrInterfaceCall(insn.opcode) && r.definingClass == "Landroid/view/WindowManager;" &&
-                            r.name == "removeScreenRecordingCallback" && r.parameterTypes.size == 1 && r.returnType == "V" ->
-                            if (isRange) {
-                                "invoke-static/range $args, $PRIVACY_BRIDGE_CLASS->removeScreenRecordingCallback(Landroid/view/WindowManager;Ljava/lang/Object;)V"
-                            } else {
-                                "invoke-static $args, $PRIVACY_BRIDGE_CLASS->removeScreenRecordingCallback(Landroid/view/WindowManager;Ljava/lang/Object;)V"
-                            }
-                        else -> null
-                    }
-                    if (replacement != null) {
-                        m.replaceInstruction(i, replacement)
-                        replaced++
-                    }
-                }
-            }
-        }
-        if (replaced == 0) {
-            throw PatchException("Tinder: No ScreenCaptureCallback or ScreenRecordingCallback call sites found.")
-        }
-    }
-}
-
-// ---------------------------------------------------------------------------
-// 2. Ghost Typing Indicator (Scarlet WebSocket sendTypingIndicator & sendRoomTypingIndicator)
+// 1. Ghost Typing Indicator (Scarlet WebSocket sendTypingIndicator & sendRoomTypingIndicator)
 // ---------------------------------------------------------------------------
 @Suppress("unused")
 val ghostTypingIndicatorPatch = patch(

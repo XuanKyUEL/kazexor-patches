@@ -51,10 +51,11 @@ public class AlightMotionExtensionLogicTest {
 
     @Test
     public void promoFilterRespectsToggle() {
-        assertTrue(AlightMotionHooks.isPromoBannerText("tutorial now"));
+        assertTrue(AlightMotionHooks.isPromoBannerText("Special Offer 50% off"));
+        assertFalse(AlightMotionHooks.isPromoBannerText("Animation tutorial"));
         assertFalse(AlightMotionHooks.isPromoBannerText("Export 1080p MP4"));
         AlightMotionSettings.setFeatureEnabled(AlightMotionPatchFeature.CLEAN_PROMO_CLUTTER, false);
-        assertFalse(AlightMotionHooks.isPromoBannerText("tutorial now"));
+        assertFalse(AlightMotionHooks.isPromoBannerText("Special Offer 50% off"));
     }
 
     private static final class InMemoryPrefs implements SharedPreferences {

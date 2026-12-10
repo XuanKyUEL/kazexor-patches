@@ -121,28 +121,64 @@ val keepChatPopupsPatch = bytecodePatch(
                 } ?: -1
             } else -1
             if (getImpIdx > 2) {
-                val ifLtIdx = (getImpIdx - 1 downTo maxOf(1, getImpIdx - 120)).firstOrNull { idx ->
+                val chanRegRaise = code[getImpIdx].invokeRegisters().firstOrNull()
+                // Pattern A (588/589): const/4 vB, 3 immediately before if-lt vA, vB
+                var ifLtIdx = (getImpIdx - 1 downTo maxOf(1, getImpIdx - 120)).firstOrNull { idx ->
                     code[idx].opcode == Opcode.IF_LT &&
                         code[idx - 1].opcode == Opcode.CONST_4 &&
                         (code[idx - 1] as NarrowLiteralInstruction).narrowLiteral == 3 &&
                         (code[idx] as TwoRegisterInstruction).registerB == (code[idx - 1] as OneRegisterInstruction).registerA
                 }
-                val chanRegRaise = code[getImpIdx].invokeRegisters().firstOrNull()
-                if (ifLtIdx != null && chanRegRaise != null) {
-                    // The register loaded with const/4 3 immediately before if-lt is dead right after if-lt
-                    val deadScratch = (code[ifLtIdx - 1] as OneRegisterInstruction).registerA
-                    if (deadScratch != chanRegRaise && deadScratch < 16) {
-                        m.addInstructionsWithLabels(
-                            ifLtIdx + 1,
-                            """
-                                invoke-static/range {v$chanRegRaise .. v$chanRegRaise}, $PRIVACY_SAFETY_CLASS->shouldRaiseChatsChannel(Landroid/app/NotificationChannel;)Z
-                                move-result v$deadScratch
-                                if-nez v$deadScratch, :raise_chat_channel
-                            """.trimIndent(),
-                            ExternalLabel("raise_chat_channel", m.getInstruction(getImpIdx)),
-                        )
-                        raiseHooked = true
+                var deadScratch = if (ifLtIdx != null) {
+                    (code[ifLtIdx - 1] as OneRegisterInstruction).registerA
+                } else -1
+
+                // Pattern B (590+): const/4 vB, 3 hoisted earlier; getImportance() -> move-result vA -> if-lt vA, vB
+                if (ifLtIdx == null && chanRegRaise != null) {
+                    val hoistedIdx = (getImpIdx - 1 downTo maxOf(2, getImpIdx - 160)).firstOrNull { idx ->
+                        if (code[idx].opcode != Opcode.IF_LT) return@firstOrNull false
+                        if (code[idx - 1].opcode != Opcode.MOVE_RESULT) return@firstOrNull false
+                        val prevCall = (code[idx - 2] as? ReferenceInstruction)?.reference as? MethodReference
+                            ?: return@firstOrNull false
+                        if (prevCall.toString() != "$NOTIF_CHANNEL_TYPE->getImportance()I") return@firstOrNull false
+                        val ifIns = code[idx] as TwoRegisterInstruction
+                        val mvReg = (code[idx - 1] as OneRegisterInstruction).registerA
+                        if (ifIns.registerA != mvReg) return@firstOrNull false
+                        // Confirm registerB was defined as const/4 ..., #3 earlier without overwrite
+                        val regB = ifIns.registerB
+                        val defB = (idx - 3 downTo maxOf(0, idx - 80)).firstOrNull { j ->
+                            code[j].opcode.setsRegister() && (code[j] as? OneRegisterInstruction)?.registerA == regB
+                        } ?: return@firstOrNull false
+                        code[defB].opcode == Opcode.CONST_4 &&
+                            (code[defB] as NarrowLiteralInstruction).narrowLiteral == 3
                     }
+                    if (hoistedIdx != null) {
+                        val candScratch = (code[hoistedIdx] as TwoRegisterInstruction).registerA
+                        val nextIns = code.getOrNull(hoistedIdx + 1)
+                        val overwrittenImmediately = nextIns != null &&
+                            nextIns.opcode.setsRegister() &&
+                            (nextIns as? OneRegisterInstruction)?.registerA == candScratch &&
+                            (nextIns !is TwoRegisterInstruction || nextIns.registerB != candScratch)
+                        if (overwrittenImmediately && candScratch != chanRegRaise && candScratch < 16) {
+                            ifLtIdx = hoistedIdx
+                            deadScratch = candScratch
+                        }
+                    }
+                }
+
+                if (ifLtIdx != null && chanRegRaise != null && deadScratch >= 0 &&
+                    deadScratch != chanRegRaise && deadScratch < 16
+                ) {
+                    m.addInstructionsWithLabels(
+                        ifLtIdx + 1,
+                        """
+                            invoke-static/range {v$chanRegRaise .. v$chanRegRaise}, $PRIVACY_SAFETY_CLASS->shouldRaiseChatsChannel(Landroid/app/NotificationChannel;)Z
+                            move-result v$deadScratch
+                            if-nez v$deadScratch, :raise_chat_channel
+                        """.trimIndent(),
+                        ExternalLabel("raise_chat_channel", m.getInstruction(getImpIdx)),
+                    )
+                    raiseHooked = true
                 }
             }
         }

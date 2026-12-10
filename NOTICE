@@ -112,8 +112,14 @@ projects under GPL-3.0:
   Move speech TTS, Arcade animations, Time controls under a minute, AMOLED/Accent/Board
   colors, Home & Bottom bar customization, Global Crash Handler, App Logs, EMUI adaptive
   launcher icon fix, opt-in Discord Rich Presence, and strict online-game fair-play gate)
-- Official Stockfish 19 (GPL-3.0, https://github.com/official-stockfish/Stockfish) and
-  Lichess CC0 Puzzle Database (https://database.lichess.org/)
+- Official Stockfish 19 (GPL-3.0, https://github.com/official-stockfish/Stockfish),
+  Lichess CC0 Puzzle Database (https://database.lichess.org/), and
+  lichess-org/chess-openings (CC0-1.0, https://github.com/lichess-org/chess-openings,
+  ECO opening book metadata bundled for Chess.com offline study)
+- ClearURLs/Rules (LGPL-3.0, https://github.com/ClearURLs/Rules: tracking-parameter
+  reference taxonomy used across clean-room URL sanitizers)
+- assc0d3r/GLYPHCHEMY & BiliRoamingX/BiliRoamingX (open-source community UI/Android
+  compatibility references audited in KazeXor research)
 - SysAdminDoc/HushThreads, SysAdminDoc/Hushfacebook, and SysAdminDoc/HushGram (GPL-3.0:
   Threads 457.0.0.57.74 core patch suite, WCAG 2.2 AA settings framework, Master Pause &
   CrashGuard safe mode, JSON settings backup/restore, feed/comment filtering, analytics
@@ -149,13 +155,14 @@ projects under GPL-3.0:
   pattern refactored into opt-in live AudioOnlyModePatch and BlockCoverImagesPatch)
 - miercolesv/miercolesv-patches (GPL-3.0: Spotify android-zephyr RemoteConfig speed menu
   flag discovery; pure DEX only, no native binary shims)
-- WaggBR/Wagg13Patch_Morphe (GPL-3.0: Tinder Unlimited Rewind, Distance First on swipe
-  cards, Block User Button, Google Ads/AdRec/Nimbus removal, Sponsored chat messages,
+- WaggBR/Wagg13Patch_Morphe (GPL-3.0: Tinder Distance First on swipe cards,
+  Block User Button, Google Ads/AdRec/Nimbus removal, Sponsored chat messages,
   Offer Pill, Plan Banners, Upsell Dialogs, Google Ads WebView Profile.preconnect crash
-  fix, Version Badge, and official certificate signature spoofing for FCM push)
+  fix, Version Badge, and official certificate signature spoofing for FCM push; paid
+  Unlimited Rewind unlock removed for policy compliance)
 - Kirby1997/morphe-patches (GPL-3.0: Tinder 17.41.0 Likes You Gold upsell modal,
-  Watch-an-Ad Bouncer/Rewind rewarded-video sheets, LaunchPaywallFlow & PaywallDialogFragment
-  opt-in paywall suppression, and manual-safe CMP/TCF consent prompt suppression)
+  Watch-an-Ad Bouncer/Rewind rewarded-video sheets, and manual-safe CMP/TCF consent
+  prompt suppression; paywall-flow bypasses removed for policy compliance)
 - AWTMODS/AWT-Patches (GPL-3.0: early community Tinder ad, banner, and paywall surface
   discovery references)
 - Wave J multi-app upstream GPL-3.0 parity & synchronization attributions (v1.61.0):
@@ -237,14 +244,10 @@ projects under GPL-3.0:
     secret-redacted Diagnose Spotify client diagnostic observer).
 
 - Wave O Ultimate Ecosystem Expansion & First-Class CapCut X0R (GPL-3.0 attributions):
-  - kveld9/kveld-extra-morphe-patches (Codeberg @bab4d317, GPL-3.0: CapCut X0R eligible
-    telemetry neutralization, locale assets slimmer, unused ad native library slimmer,
-    v2-boot official API endpoint redirect, and VPN/proxy compatibility research; plus
-    Instagram review prompt & permission stripper research).
-  - durgesh0505/chiggi_morphe_patches (GitHub @15ee9222, GPL-3.0: CapCut X0R refined
-    telemetry boundaries preserving TicketGuardProvider/BDInstallProvider, Helios
-    ValidDomainManager functional host allowlist, login nag suppression preserving auth,
-    forced update suppression, and side-by-side package coexistence).
+  - CapCut X0R (clean-room KazeXor policy-compliant creator ergonomics, telemetry &
+    workspace suite; previously copied CapCut pro/ implementation derived from
+    durgesh0505/chiggi_morphe_patches and kveld9/kveld-extra-morphe-patches has been
+    completely deleted during the KazeXor Omega provenance and policy audit).
   - SysAdminDoc/HushGram (@39ec39c), crimera/piko (@969c49f), Sayan201/jellyfinsta-morphe
     (@c63d25a), southstar21dev/southstar21-patches (@b5de90d), and aic0d3r/oxbow (@af5f94b)
     (GPL-3.0: Instagram X0R Wave O superset expansion — zero-Redex playback, DM, feed,
@@ -482,7 +485,7 @@ projects under GPL-3.0:
     KineMaster dual-device verified, Lightroom MuMuPlayer verified, Remini MuMuPlayer verified;
     PairIP and StubApp integrity boundaries transparently documented without bypass).
   - Aurora X0R v4.0 Performance Governor (`AuroraPerformanceGovernor.java`) + CRC32 `X0R1`
-    compact cross-app theme share codes (preserving all 96 global locales & 9 RTL layouts),
+    compact cross-app theme share codes (preserving all 222 languages + 26 variants & 17 RTL layouts),
     shared `ReturnHookSafety.isParamIntact()` D8 register-clobber guard, and Google Maps
     26.49 Issue #28 fix (dynamic `HIDDEN` enum resolution in `HideExploreFeedPatch` +
     Placemark `hasAd()Z` reflection in `SearchAds` / `HideAdsPatch`).

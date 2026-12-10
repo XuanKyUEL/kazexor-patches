@@ -58,10 +58,11 @@ public class LightroomExtensionLogicTest {
 
     @Test
     public void promoFilterRespectsToggle() {
-        assertTrue(LightroomHooks.isPromoBannerText("discover more now"));
+        assertTrue(LightroomHooks.isPromoBannerText("Try Premium free trial"));
+        assertFalse(LightroomHooks.isPromoBannerText("Discover more presets"));
         assertFalse(LightroomHooks.isPromoBannerText("Export 1080p MP4"));
         LightroomSettings.setFeatureEnabled(LightroomPatchFeature.CLEAN_PROMO_CLUTTER, false);
-        assertFalse(LightroomHooks.isPromoBannerText("discover more now"));
+        assertFalse(LightroomHooks.isPromoBannerText("Try Premium free trial"));
     }
 
     private static final class InMemoryPrefs implements SharedPreferences {

@@ -713,23 +713,60 @@ public final class MessengerMediaHelpers {
         return MessengerSettings.isActive(MessengerPatchFeature.FIX_CHAT_HEAD_VIDEO);
     }
 
-    // ── Longer Notes Character Limit ────────────────────────────────────────
+    // ── Longer Notes Character Limit (Public-API Dynamic InputFilter, Issue #59) ─
+
+    /**
+     * Wraps Messenger's stock 60-character {@link InputFilter} with a public-API dynamic length
+     * filter (zero hidden-API reflection on {@code LengthFilter.mMax}) so raising the Notes limit
+     * up to 500 characters works reliably across Android 8–18 / ColorOS / HyperOS and responds live.
+     */
+    public static InputFilter wrapNoteInputFilter(final InputFilter stockFilter, final int stockLimit) {
+        return new InputFilter() {
+            @Override
+            public CharSequence filter(
+                    CharSequence source,
+                    int start,
+                    int end,
+                    android.text.Spanned dest,
+                    int dstart,
+                    int dend
+            ) {
+                if (!MessengerSettings.isActive(MessengerPatchFeature.WRITE_LONGER_NOTES)) {
+                    return stockFilter != null
+                            ? stockFilter.filter(source, start, end, dest, dstart, dend)
+                            : null;
+                }
+                int target = MessengerSettings.getNoteCharLimit();
+                if (target <= stockLimit) {
+                    return stockFilter != null
+                            ? stockFilter.filter(source, start, end, dest, dstart, dend)
+                            : null;
+                }
+                int destLen = dest != null ? dest.length() : 0;
+                int keep = target - (destLen - (dend - dstart));
+                if (keep <= 0) {
+                    return "";
+                } else if (keep >= end - start) {
+                    return null; // keep original
+                } else {
+                    keep += start;
+                    if (Character.isHighSurrogate(source.charAt(keep - 1))) {
+                        --keep;
+                        if (keep == start) {
+                            return "";
+                        }
+                    }
+                    return source.subSequence(start, keep);
+                }
+            }
+        };
+    }
 
     public static int raiseNoteLimit(InputFilter filter, int stockLimit) {
         if (!MessengerSettings.isActive(MessengerPatchFeature.WRITE_LONGER_NOTES)) {
             return stockLimit;
         }
         int target = MessengerSettings.getNoteCharLimit();
-        if (target <= stockLimit) return stockLimit;
-        if (filter instanceof InputFilter.LengthFilter) {
-            try {
-                Field maxField = InputFilter.LengthFilter.class.getDeclaredField("mMax");
-                maxField.setAccessible(true);
-                maxField.setInt(filter, target);
-            } catch (Throwable t) {
-                MessengerLogger.w("LengthFilter.mMax update skipped: " + t.getMessage());
-            }
-        }
-        return target;
+        return Math.max(stockLimit, target);
     }
 }

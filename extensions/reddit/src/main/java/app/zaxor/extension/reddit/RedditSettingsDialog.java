@@ -1,5 +1,5 @@
 // extensions/reddit/src/main/java/app/zaxor/extension/reddit/RedditSettingsDialog.java
-// Java / Android API 26+ / Aurora X0R v4.0 Control Hub for Reddit X0R (96 Global Languages + 9 RTL + Support Center)
+// Java / Android API 26+ / Aurora X0R v4.0 Control Hub for Reddit X0R (222 Languages + 26 Variants, 17 RTL + Support Center)
 
 package app.zaxor.extension.reddit;
 
@@ -73,7 +73,7 @@ public final class RedditSettingsDialog extends Dialog {
                 ACCENT_CORAL,
                 "https://github.com/k4z3x0r/kazexor-patches",
                 new String[]{
-                        "Aurora X0R v4.0 UI Engine (5-Mode Theme Studio, Follow System, 96 Global Languages, 9 RTL & Support Center)",
+                        "Aurora X0R v4.0 UI Engine (5-Mode Theme Studio, Follow System, 222 Languages + 26 Variants, 17 RTL & Support Center)",
                         "31 verified non-root patches for Reddit 2026.49+: GraphQL Ad/Telemetry Interceptor, Outbound Link & Share Sanitizer, AutoMod & Keyword Filters, Clean UI & Side-by-Side Clone",
                         "Strict Ethics: Paid Reddit Premium / Account Entitlements remain strictly untouched",
                         "GPL-3.0 credits: jkennethcarino/adobo, bin0culars/bin0culars-patches, bryceaspringfield/morphe, warleysr/reddit-nsfw-blocker, ineednotitle/Proteus-Patches, henr1klmb/henr1k-patches, Santodan/santodan-patches & TahmidSummy/proxy-patches"

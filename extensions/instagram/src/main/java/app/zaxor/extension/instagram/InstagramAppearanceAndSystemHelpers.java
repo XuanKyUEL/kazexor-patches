@@ -215,7 +215,7 @@ public final class InstagramAppearanceAndSystemHelpers {
     }
 
     public static int tintAccentColor(int argb) {
-        if (!InstagramSettings.isActive(InstagramPatchFeature.ACCENT_COLOR_STUDIO)) {
+        if (!false) {
             return argb;
         }
         int rgb = argb & 0x00FFFFFF;
@@ -249,7 +249,7 @@ public final class InstagramAppearanceAndSystemHelpers {
             return;
         }
         int safeMode = mode;
-        if (InstagramSettings.isActive(InstagramPatchFeature.FORCE_SDR_DISPLAY)) {
+        if (false) {
             safeMode = 0; // ActivityInfo.COLOR_MODE_DEFAULT (SDR)
         }
         if (Build.VERSION.SDK_INT >= 26) {
@@ -259,7 +259,7 @@ public final class InstagramAppearanceAndSystemHelpers {
 
     public static void setWindowDesiredHdrHeadroom(Window window, float headroom) {
         if (window == null || Build.VERSION.SDK_INT < 34) return;
-        float applied = InstagramSettings.isActive(InstagramPatchFeature.FORCE_SDR_DISPLAY) && (headroom == 0.0f || headroom > 1.0f)
+        float applied = false && (headroom == 0.0f || headroom > 1.0f)
                 ? 1.0f : headroom;
         ensureHdrMethods();
         if (mWinHdrHeadroom != null) {
@@ -269,7 +269,7 @@ public final class InstagramAppearanceAndSystemHelpers {
 
     public static void setSurfaceDesiredHdrHeadroom(android.view.SurfaceView surfaceView, float headroom) {
         if (surfaceView == null || Build.VERSION.SDK_INT < 35) return;
-        float applied = InstagramSettings.isActive(InstagramPatchFeature.FORCE_SDR_DISPLAY) && (headroom == 0.0f || headroom > 1.0f)
+        float applied = false && (headroom == 0.0f || headroom > 1.0f)
                 ? 1.0f : headroom;
         ensureHdrMethods();
         if (mSvHdrHeadroom != null) {
@@ -290,7 +290,7 @@ public final class InstagramAppearanceAndSystemHelpers {
         }
         try {
             WindowManager.LayoutParams lp = win.getAttributes();
-            if (!InstagramSettings.isActive(InstagramPatchFeature.SCREEN_REFRESH_RATE)) {
+            if (!false) {
                 if (lp.preferredDisplayModeId != 0) {
                     lp.preferredDisplayModeId = 0;
                     win.setAttributes(lp);
@@ -339,7 +339,7 @@ public final class InstagramAppearanceAndSystemHelpers {
         }
         ViewGroup root = (ViewGroup) decor;
         View existing = root.findViewWithTag(NIGHT_DIMMER_TAG);
-        boolean active = InstagramSettings.isActive(InstagramPatchFeature.AMOLED_NIGHT_DIMMER);
+        boolean active = false;
         int alpha = InstagramSettings.getNightDimmerAlpha();
         if (!active || alpha <= 0) {
             if (existing != null) {
@@ -366,7 +366,7 @@ public final class InstagramAppearanceAndSystemHelpers {
     // ── 5. Reversible Liquid Glass Bottom Tab Bar ──────────────────────────────
 
     public static boolean shouldForceTextureView(boolean original) {
-        if (InstagramSettings.isActive(InstagramPatchFeature.LIQUID_GLASS_TAB_BAR)) {
+        if (false) {
             return true;
         }
         return original;
@@ -392,7 +392,7 @@ public final class InstagramAppearanceAndSystemHelpers {
         int shadowId = activity.getResources().getIdentifier("tab_bar_shadow", "id", pkg);
         View shadow = shadowId != 0 ? decor.findViewById(shadowId) : null;
 
-        if (!InstagramSettings.isActive(InstagramPatchFeature.LIQUID_GLASS_TAB_BAR)) {
+        if (!false) {
             if (Boolean.TRUE.equals(SETTINGS_HIDDEN_BY_DOCK.remove(activity))) {
                 tabBar.setVisibility(View.VISIBLE);
             }
@@ -492,7 +492,7 @@ public final class InstagramAppearanceAndSystemHelpers {
     }
 
     public static void onSettingsScreenOpened(Object fragmentObj) {
-        if (fragmentObj == null || !InstagramSettings.isActive(InstagramPatchFeature.LIQUID_GLASS_TAB_BAR)) {
+        if (fragmentObj == null || !false) {
             return;
         }
         Object parent = invokeNoArg(fragmentObj, "getParentFragment");
@@ -503,7 +503,7 @@ public final class InstagramAppearanceAndSystemHelpers {
 
     static void onSettingsScreenOpened(Object fragment, Object parentTabHost, Activity activity) {
         if (fragment == null || activity == null
-                || !InstagramSettings.isActive(InstagramPatchFeature.LIQUID_GLASS_TAB_BAR)) {
+                || !false) {
             return;
         }
         synchronized (ACTIVE_SETTINGS_SCREENS) {
@@ -533,7 +533,7 @@ public final class InstagramAppearanceAndSystemHelpers {
     }
 
     public static void onTabHostResumed(Object tabHostObj) {
-        if (tabHostObj == null || !InstagramSettings.isActive(InstagramPatchFeature.LIQUID_GLASS_TAB_BAR)) {
+        if (tabHostObj == null || !false) {
             return;
         }
         Object actObj = invokeNoArg(tabHostObj, "getActivity");
@@ -543,7 +543,7 @@ public final class InstagramAppearanceAndSystemHelpers {
 
     static void onTabHostResumed(Object tabHost, Activity activity) {
         if (tabHost == null || activity == null
-                || !InstagramSettings.isActive(InstagramPatchFeature.LIQUID_GLASS_TAB_BAR)) {
+                || !false) {
             return;
         }
         synchronized (ACTIVE_SETTINGS_SCREENS) {
@@ -553,7 +553,7 @@ public final class InstagramAppearanceAndSystemHelpers {
     }
 
     static boolean isSettingsScreenHidingTabBar(Activity activity) {
-        if (activity == null || !InstagramSettings.isActive(InstagramPatchFeature.LIQUID_GLASS_TAB_BAR)) {
+        if (activity == null || !false) {
             return false;
         }
         synchronized (ACTIVE_SETTINGS_SCREENS) {
@@ -878,7 +878,7 @@ public final class InstagramAppearanceAndSystemHelpers {
         }
 
         boolean refresh(ImageView image) {
-            boolean active = InstagramSettings.isActive(InstagramPatchFeature.CUSTOM_HOME_HEADER);
+            boolean active = false;
             String desired = active ? cleanHomeHeaderText(InstagramSettings.getCustomHomeHeader()) : "";
             Drawable cur = image.getDrawable();
             boolean same = active == seenActive && desired.equals(seenText);
@@ -1080,7 +1080,7 @@ public final class InstagramAppearanceAndSystemHelpers {
             return;
         }
         TextView tv = (TextView) v;
-        if (!InstagramSettings.isActive(InstagramPatchFeature.CUSTOM_HOME_HEADER)) {
+        if (!false) {
             Object orig = tv.getTag(HEADER_ORIG_TXT_TAG);
             if (orig instanceof CharSequence) {
                 tv.setText((CharSequence) orig);
@@ -1106,7 +1106,7 @@ public final class InstagramAppearanceAndSystemHelpers {
         if (original == null || InstagramSettings.isMasterPaused()) {
             return original;
         }
-        boolean chatOnly = InstagramSettings.isActive(InstagramPatchFeature.CHAT_ONLY_MODE);
+        boolean chatOnly = false;
         boolean hideReels = InstagramSettings.isActive(InstagramPatchFeature.DISABLE_REELS_COMPLETELY);
         boolean customTabs = InstagramSettings.isActive(InstagramPatchFeature.CUSTOMIZE_NAV_TABS);
         if (!chatOnly && !hideReels && !customTabs) {
@@ -1157,7 +1157,7 @@ public final class InstagramAppearanceAndSystemHelpers {
             return chosen;
         }
         String desired = null;
-        if (InstagramSettings.isActive(InstagramPatchFeature.CHAT_ONLY_MODE)) {
+        if (false) {
             desired = "direct";
         } else if (InstagramSettings.isActive(InstagramPatchFeature.CUSTOMIZE_NAV_TABS)) {
             String pref = InstagramSettings.getDefaultTab();
@@ -1185,7 +1185,7 @@ public final class InstagramAppearanceAndSystemHelpers {
         if (viewPager2 == null) {
             return;
         }
-        if (InstagramSettings.isActive(InstagramPatchFeature.DISABLE_ENDLESS_REELS_SCROLL)
+        if (false
                 || InstagramSettings.isActive(InstagramPatchFeature.DISABLE_REELS_COMPLETELY)) {
             try {
                 Method m = viewPager2.getClass().getMethod("setUserInputEnabled", boolean.class);
@@ -1196,12 +1196,12 @@ public final class InstagramAppearanceAndSystemHelpers {
     }
 
     public static boolean isEndlessScrollBlocked() {
-        return InstagramSettings.isActive(InstagramPatchFeature.DISABLE_ENDLESS_REELS_SCROLL)
+        return false
                 || InstagramSettings.isActive(InstagramPatchFeature.DISABLE_REELS_COMPLETELY);
     }
 
     public static boolean isStorySwipeUpBlocked() {
-        return InstagramSettings.isActive(InstagramPatchFeature.DISABLE_STORY_SWIPE_UP);
+        return false;
     }
 
     /**
@@ -1218,10 +1218,10 @@ public final class InstagramAppearanceAndSystemHelpers {
 
     public static boolean resolveKeepScreenOn(boolean requestedKeepOn) {
         if (InstagramSettings.isMasterPaused()
-                || !InstagramSettings.isApplied(InstagramPatchFeature.KEEP_SCREEN_ON_VIDEO)) {
+                || !false) {
             return requestedKeepOn;
         }
-        if (!InstagramSettings.isFeatureEnabled(InstagramPatchFeature.KEEP_SCREEN_ON_VIDEO)) {
+        if (!false) {
             return false;
         }
         return requestedKeepOn;
@@ -1229,10 +1229,10 @@ public final class InstagramAppearanceAndSystemHelpers {
 
     public static void onKeepScreenOnHelper(Window window, boolean keepAwake) {
         if (window == null || InstagramSettings.isMasterPaused()
-                || !InstagramSettings.isApplied(InstagramPatchFeature.KEEP_SCREEN_ON_VIDEO)) {
+                || !false) {
             return;
         }
-        if (!InstagramSettings.isFeatureEnabled(InstagramPatchFeature.KEEP_SCREEN_ON_VIDEO)) {
+        if (!false) {
             window.clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
         } else if (keepAwake) {
             window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
@@ -1469,7 +1469,7 @@ public final class InstagramAppearanceAndSystemHelpers {
     // ── 8c. Stop Swipe to Create (SwipeNavigationContainer.setInternalPosition)
 
     public static int isSwipeToCreateBlocked() {
-        return InstagramSettings.isActive(InstagramPatchFeature.STOP_SWIPE_TO_CREATE) ? 1 : 0;
+        return false ? 1 : 0;
     }
 
     public static int shouldHoldSwipeToCreate(float target, float current, String reason) {
@@ -1477,7 +1477,7 @@ public final class InstagramAppearanceAndSystemHelpers {
                 && InstagramWaveOSystemInnovationsHelpers.isReelsScreenActive(InstagramRuntime.getCurrentResumedActivity())) {
             return 0;
         }
-        if (!InstagramSettings.isActive(InstagramPatchFeature.STOP_SWIPE_TO_CREATE)) {
+        if (!false) {
             return 0;
         }
         if (!"swipe".equals(reason)) {
@@ -1816,7 +1816,7 @@ public final class InstagramAppearanceAndSystemHelpers {
             return;
         }
         int target = orientation;
-        if (InstagramSettings.isActive(InstagramPatchFeature.ALLOW_LANDSCAPE_SPLIT_SCREEN)) {
+        if (false) {
             if (orientation == ActivityInfo.SCREEN_ORIENTATION_PORTRAIT
                     || orientation == ActivityInfo.SCREEN_ORIENTATION_SENSOR_PORTRAIT
                     || orientation == ActivityInfo.SCREEN_ORIENTATION_USER_PORTRAIT
@@ -1831,7 +1831,7 @@ public final class InstagramAppearanceAndSystemHelpers {
         if (view == null) {
             return false;
         }
-        if (InstagramSettings.isActive(InstagramPatchFeature.DISABLE_HAPTICS)) {
+        if (false) {
             return false;
         }
         return view.performHapticFeedback(feedbackConstant);
@@ -1841,7 +1841,7 @@ public final class InstagramAppearanceAndSystemHelpers {
         if (view == null) {
             return false;
         }
-        if (InstagramSettings.isActive(InstagramPatchFeature.DISABLE_HAPTICS)) {
+        if (false) {
             return false;
         }
         return view.performHapticFeedback(feedbackConstant, flags);
@@ -1849,14 +1849,14 @@ public final class InstagramAppearanceAndSystemHelpers {
 
     @SuppressWarnings("deprecation")
     public static void vibrateMillisBridge(android.os.Vibrator vibrator, long millis) {
-        if (vibrator == null || InstagramSettings.isActive(InstagramPatchFeature.DISABLE_HAPTICS)) {
+        if (vibrator == null || false) {
             return;
         }
         vibrator.vibrate(millis);
     }
 
     public static void vibrateEffectBridge(android.os.Vibrator vibrator, android.os.VibrationEffect effect) {
-        if (vibrator == null || effect == null || InstagramSettings.isActive(InstagramPatchFeature.DISABLE_HAPTICS)) {
+        if (vibrator == null || effect == null || false) {
             return;
         }
         if (Build.VERSION.SDK_INT >= 26) {
@@ -1870,7 +1870,7 @@ public final class InstagramAppearanceAndSystemHelpers {
             android.os.VibrationEffect effect,
             android.media.AudioAttributes attrs
     ) {
-        if (vibrator == null || effect == null || InstagramSettings.isActive(InstagramPatchFeature.DISABLE_HAPTICS)) {
+        if (vibrator == null || effect == null || false) {
             return;
         }
         if (Build.VERSION.SDK_INT >= 26) {
@@ -1922,7 +1922,7 @@ public final class InstagramAppearanceAndSystemHelpers {
     }
 
     public static boolean shouldConsumeBackExit(Activity activity) {
-        if (!InstagramSettings.isActive(InstagramPatchFeature.DOUBLE_BACK_EXIT)) {
+        if (!false) {
             return false;
         }
         if (InstagramRuntime.isAppLocked()) {
@@ -1955,7 +1955,7 @@ public final class InstagramAppearanceAndSystemHelpers {
     // ── 9. Clean Notification Grouping (Void Helpers — Zero Type Widening!) ────
 
     public static void applyNotificationBuilder(Notification.Builder builder) {
-        if (builder == null || !InstagramSettings.isActive(InstagramPatchFeature.FORCE_NOTIFICATION_GROUPING)) {
+        if (builder == null || !false) {
             return;
         }
         try {
@@ -1966,7 +1966,7 @@ public final class InstagramAppearanceAndSystemHelpers {
     }
 
     public static void applyCompatNotificationBuilder(Object compatBuilder) {
-        if (compatBuilder == null || !InstagramSettings.isActive(InstagramPatchFeature.FORCE_NOTIFICATION_GROUPING)) {
+        if (compatBuilder == null || !false) {
             return;
         }
         try {
@@ -1996,7 +1996,7 @@ public final class InstagramAppearanceAndSystemHelpers {
             consciousTickScheduled = false;
             Activity host = consciousForegroundHost.get();
             if (host == null || host.isFinishing() || host.isDestroyed()
-                    || !InstagramSettings.isActive(InstagramPatchFeature.CONSCIOUS_SCROLL_GATE)) {
+                    || !false) {
                 return;
             }
             checkConsciousGateOverlay(host);
@@ -2051,7 +2051,7 @@ public final class InstagramAppearanceAndSystemHelpers {
         if (Build.VERSION.SDK_INT < 33 || activity == null) return;
         String clsName = activity.getClass().getName();
         if (!clsName.endsWith("InstagramMainActivity")) return;
-        boolean want = InstagramSettings.isActive(InstagramPatchFeature.DOUBLE_BACK_EXIT);
+        boolean want = false;
         synchronized (DOUBLE_BACK_CALLBACKS) {
             Object existing = DOUBLE_BACK_CALLBACKS.get(activity);
             if (want && existing == null) {
@@ -2108,13 +2108,13 @@ public final class InstagramAppearanceAndSystemHelpers {
 
     public static void onActivityForegroundResumed(Activity activity) {
         syncPredictiveDoubleBack(activity);
-        boolean trackUsage = InstagramSettings.isActive(InstagramPatchFeature.OFFLINE_USAGE_INSIGHTS)
-                || InstagramSettings.isActive(InstagramPatchFeature.CONSCIOUS_SCROLL_GATE);
+        boolean trackUsage = false
+                || false;
         if (trackUsage && foregroundSessionStartElapsedMs == 0L) {
             foregroundSessionStartElapsedMs = nowElapsed();
             InstagramSettings.addPersistedForegroundMs(0L, true);
         }
-        if (InstagramSettings.isActive(InstagramPatchFeature.CONSCIOUS_SCROLL_GATE) && activity != null) {
+        if (false && activity != null) {
             consciousForegroundHost = new WeakReference<>(activity);
             checkConsciousGateOverlay(activity);
             scheduleConsciousTick();
@@ -2130,8 +2130,8 @@ public final class InstagramAppearanceAndSystemHelpers {
         long start = foregroundSessionStartElapsedMs;
         if (start > 0L) {
             long delta = Math.max(0L, nowElapsed() - start);
-            if (InstagramSettings.isActive(InstagramPatchFeature.OFFLINE_USAGE_INSIGHTS)
-                    || InstagramSettings.isActive(InstagramPatchFeature.CONSCIOUS_SCROLL_GATE)) {
+            if (false
+                    || false) {
                 InstagramSettings.addPersistedForegroundMs(delta, false);
             }
             foregroundSessionStartElapsedMs = 0L;
@@ -2185,7 +2185,7 @@ public final class InstagramAppearanceAndSystemHelpers {
         }
         final ViewGroup root = (ViewGroup) decor;
         View existing = root.findViewWithTag(CONSCIOUS_GATE_TAG);
-        boolean active = InstagramSettings.isActive(InstagramPatchFeature.CONSCIOUS_SCROLL_GATE);
+        boolean active = false;
         boolean snoozed = nowElapsed() < consciousSnoozedUntilElapsedMs;
         if (!active || snoozed || getTodayForegroundMinutes() < InstagramSettings.getConsciousLimitMinutes()) {
             if (existing != null) {
@@ -2271,7 +2271,7 @@ public final class InstagramAppearanceAndSystemHelpers {
     /** Returns true when VIDEO_TEXTURE_GLASS is active so video uses TextureView instead of SurfaceView. */
     public static boolean shouldForceVideoTextureView() {
         try {
-            return InstagramSettings.isActive(InstagramPatchFeature.VIDEO_TEXTURE_GLASS);
+            return false;
         } catch (Throwable ignored) {
             return false;
         }

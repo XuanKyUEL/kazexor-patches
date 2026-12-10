@@ -1,0 +1,82 @@
+{
+  "schemaVersion": "1.0.0",
+  "mission": "KAZEXOR_OMEGA_MAIN_UPDATE",
+  "generatedAt": "2026-12-10T10:15:00Z",
+  "license": "GPL-3.0-only",
+  "noticeFile": "NOTICE",
+  "excludedByUserDirective": {
+    "packages": [
+      "com.locket.Locket",
+      "com.netflix.mediaclient",
+      "com.netflix.ninja",
+      "com.zing.zalo"
+    ],
+    "filesModified": 0,
+    "directive": "User explicitly ordered: update all apps except Locket, Zalo, and Netflix."
+  },
+  "copiedImplementationRemovals": [
+    {
+      "target": "patches/src/main/kotlin/app/zaxor/patches/capcut/pro/*",
+      "filesDeleted": 12,
+      "formerSource": "chiggi_morphe_patches / kveld9",
+      "disposition": "DELETED_AND_GUARDED_BY_CAPCUT_SYNC_TEST",
+      "noticeUpdated": true
+    }
+  ],
+  "originalImplementationsAddedOrHardened": [
+    {
+      "app": "Facebook",
+      "item": "fbIsRedexStringTable() Redex global string-table guard + CharSequence guard in filterAffiliateObject (Issue #36 live cold-start crash fix)"
+    },
+    {
+      "app": "X (Twitter)",
+      "item": "Original twitterHideFullscreenStatusBarPatch (API 30+ CUTOUT_ALWAYS + WindowInsetsController; Issue #55)"
+    },
+    {
+      "app": "X (Twitter)",
+      "item": "Upgraded twitterRemoveAdsPatch with zero-R8 JSON timeline model converter filters + FeatureSwitches (Issue #56)"
+    },
+    {
+      "app": "Discord",
+      "item": "Original SAF Font & Color-Emoji Import Studio in DiscordNativeWaveO + 159 orphan enum cleanup (Issue #48)"
+    },
+    {
+      "app": "Messenger",
+      "item": "Messenger 590.0.0.12.199 structural fingerprint update + wrapNoteInputFilter fix (Issue #59)"
+    },
+    {
+      "app": "Spotify",
+      "item": "Non-empty Home feed fail-safe guard in SpotifyPlayerTheme.filterHomeSections (Issue #38)"
+    },
+    {
+      "app": "Chess.com",
+      "item": "Permanent ArrowsBar.readState()/bindState() compiled-MPE regression guard (Issues #45/#18/#8/#7)"
+    },
+    {
+      "app": "TikTok",
+      "item": "Added 48.2.1 target compatibility verified on Android 15"
+    },
+    {
+      "app": "Alight Motion & Lightroom",
+      "item": "Tightened promo keyword filters to prevent false positives on benign UI text"
+    }
+  ],
+  "verifiedThirdPartyAttributionsAddedToNotice": [
+    {
+      "name": "lichess-org/chess-openings",
+      "license": "CC0-1.0"
+    },
+    {
+      "name": "ClearURLs/Rules",
+      "license": "LGPL-3.0"
+    },
+    {
+      "name": "assc0d3r/GLYPHCHEMY",
+      "license": "GPL-3.0"
+    },
+    {
+      "name": "BiliRoamingX/BiliRoamingX",
+      "license": "GPL-3.0"
+    }
+  ]
+}

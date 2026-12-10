@@ -65,7 +65,7 @@ private fun markVscoApplied(id: String) {
 @Suppress("unused")
 val vscoSettingsMenuPatch = patch(
     name = "Settings menu",
-    description = "Integrates the Aurora X0R v4.0 Control Hub (96 global languages + 9 RTL, Theme Studio, Support Center & CrashGuard) into VSCO via zaxor-vsco://settings and floating X0R pill.",
+    description = "Integrates the Aurora X0R v4.0 Control Hub (222 languages + 26 variants, 17 RTL, Theme Studio, Support Center & CrashGuard) into VSCO via zaxor-vsco://settings and floating X0R pill.",
     default = true,
 ) {
     compatibleWith(COMPATIBILITY_VSCO)

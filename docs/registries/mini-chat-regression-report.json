@@ -1,6 +1,6 @@
 {
   "schema": "kazexor-mini-chat-regression-report-v2",
-  "generated_at": "2026-12-09T11:11:04Z",
+  "generated_at": "2026-12-10T10:17:52Z",
   "status": "PASS",
   "mini_chat": {
     "zalo": {
@@ -589,7 +589,12 @@
         "system_overlay_files": [
           "extensions/zalo/src/main/java/app/zaxor/extension/zalo/chat/ChatHeadAction.java"
         ],
-        "fullscreen_dimmer_or_hud_files": [],
+        "fullscreen_dimmer_or_hud_files": [
+          {
+            "file": "extensions/zalo/src/main/java/app/zaxor/extension/zalo/ui/OledNightDimmer.java",
+            "non_blocking_verified": true
+          }
+        ],
         "risky_findings": [],
         "status": "PASS"
       }

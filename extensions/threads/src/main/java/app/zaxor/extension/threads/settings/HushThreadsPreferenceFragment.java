@@ -299,11 +299,6 @@ public final class HushThreadsPreferenceFragment extends AbstractPreferenceFragm
     protected void updatePreferenceAvailability(Preference pref, Setting<?> setting) {
         super.updatePreferenceAvailability(pref, setting);
         if (ways != null && ways.has(pref)) ways.refresh();
-        if (setting == Settings.ALLOW_SCREENSHOTS && pref != null) {
-            boolean blockedBySecurity = (SettingsStatus.recentsPrivacyShield() && Settings.RECENTS_PRIVACY_SHIELD.savedValue())
-                    || (SettingsStatus.appLock() && Settings.APP_LOCK.savedValue());
-            pref.setEnabled(!blockedBySecurity);
-        }
     }
 
     @Override
@@ -561,7 +556,7 @@ public final class HushThreadsPreferenceFragment extends AbstractPreferenceFragm
         }
 
         if (build.contains(PatchFamily.APP_LOCK) || build.contains(PatchFamily.RECENTS_PRIVACY_SHIELD)
-                || build.contains(PatchFamily.ALLOW_SCREENSHOTS) || build.contains(PatchFamily.PER_APP_PROXY)) {
+                || build.contains(PatchFamily.PER_APP_PROXY)) {
             PreferenceCategory security = category(screen, L10n.t("Security"));
             if (build.contains(PatchFamily.APP_LOCK)) {
                 SwitchPreference appLockToggle = toggle(context, Settings.APP_LOCK,
@@ -600,11 +595,6 @@ public final class HushThreadsPreferenceFragment extends AbstractPreferenceFragm
                 security.addPreference(toggle(context, Settings.RECENTS_PRIVACY_SHIELD,
                         L10n.t("Recents & screenshot privacy shield"),
                         L10n.t("Applies FLAG_SECURE and disables Recents thumbnails so your Threads screens stay hidden in app switcher.")));
-            }
-            if (build.contains(PatchFamily.ALLOW_SCREENSHOTS)) {
-                security.addPreference(toggle(context, Settings.ALLOW_SCREENSHOTS,
-                        L10n.t("Allow screenshots everywhere"),
-                        L10n.t("Strips FLAG_SECURE on protected Threads screens. Automatically yields when App Lock or Privacy Shield is active.")));
             }
             if (build.contains(PatchFamily.PER_APP_PROXY)) {
                 security.addPreference(toggle(context, Settings.PER_APP_PROXY,
@@ -1623,7 +1613,6 @@ public final class HushThreadsPreferenceFragment extends AbstractPreferenceFragm
         else if (setting == Settings.HIDE_VERIFIED_BADGES || setting == Settings.CUSTOM_ACCENT_COLOR
                 || setting == Settings.CUSTOM_UI_FONT_SCALE) icon = SettingsIcons.APPEARANCE;
         else if (setting == Settings.APP_LOCK || setting == Settings.RECENTS_PRIVACY_SHIELD) icon = SettingsIcons.PATCHED;
-        else if (setting == Settings.ALLOW_SCREENSHOTS) icon = SettingsIcons.SCREENSHOT;
         else if (setting == Settings.DISABLE_HDR_BOOST || setting == Settings.OLED_NIGHT_DIMMER) icon = SettingsIcons.MOON;
         else if (setting == Settings.KEEP_SCREEN_AWAKE) icon = SettingsIcons.CLOCK;
         else if (setting == Settings.DISABLE_HAPTIC_FEEDBACK) icon = SettingsIcons.PAUSE;

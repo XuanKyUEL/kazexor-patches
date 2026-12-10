@@ -30,6 +30,7 @@ import app.zaxor.patches.facebook.shared.fbBranchTargets
 import app.zaxor.patches.facebook.shared.fbHookBooleanReturns
 import app.zaxor.patches.facebook.shared.fbHookFloatReturns
 import app.zaxor.patches.facebook.shared.fbHookIntReturns
+import app.zaxor.patches.facebook.shared.fbIsRedexStringTable
 import app.zaxor.patches.facebook.shared.fbLocalRegisterCount
 import app.zaxor.patches.facebook.shared.fbParamRegisterName
 import app.zaxor.patches.facebook.shared.fbPrependBooleanFalseGate
@@ -62,6 +63,7 @@ private fun hookReelsStoriesStrings(
         if (isClassDefFromZaxor(cd)) return@classDefForEach
         for (m in cd.methods) {
             if (m.name == "<init>" || m.name == "<clinit>" || m.implementation == null) continue
+            if (fbIsRedexStringTable(m)) continue
             if (needles.any { methodContainsString(m, it) }) found += m
         }
     }

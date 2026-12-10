@@ -435,7 +435,7 @@ public final class MessengerAppearanceWave3Helpers {
     public static void applySmallerStoriesRowOnActivity(Activity activity) {
         if (activity == null || activity.isFinishing() || activity.isDestroyed()) return;
         if (!"com.facebook.messenger.neue.MainActivity".equals(activity.getClass().getName())) return;
-        boolean enabled = MessengerSettings.isActive(MessengerPatchFeature.SMALLER_STORIES_ROW);
+        boolean enabled = false;
         if (!enabled && SAVED_STORY_SCALES.isEmpty()) return;
         try {
             View decor = activity.getWindow() != null ? activity.getWindow().getDecorView() : null;

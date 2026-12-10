@@ -127,9 +127,9 @@ public class TinderExtensionLogicTest {
     }
 
     @Test
-    public void patchFeatureEnumHas56UniqueIdsAndPrefKeys() {
+    public void patchFeatureEnumHas52UniqueIdsAndPrefKeys() {
         TinderPatchFeature[] all = TinderPatchFeature.values();
-        assertEquals(56, all.length);
+        assertEquals(52, all.length);
         Set<String> ids = new HashSet<>();
         Set<String> keys = new HashSet<>();
         for (TinderPatchFeature f : all) {
@@ -142,7 +142,7 @@ public class TinderExtensionLogicTest {
         }
         assertTrue(TinderPatchFeature.BIOMETRIC_APP_LOCK.isSecurityCritical());
         assertTrue(TinderPatchFeature.PRIVACY_RECENTS_SHIELD.isSecurityCritical());
-        assertFalse(TinderPatchFeature.UNLIMITED_REWIND.isSecurityCritical());
+        assertFalse(TinderPatchFeature.DISTANCE_FIRST.isSecurityCritical());
     }
 
     @Test
@@ -241,7 +241,7 @@ public class TinderExtensionLogicTest {
         TinderSettings.initForTests(prefs);
         TinderSettings.setFeatureEnabled(TinderPatchFeature.BIOMETRIC_APP_LOCK, true);
         TinderSettings.setFeatureEnabled(TinderPatchFeature.PRIVACY_RECENTS_SHIELD, true);
-        TinderSettings.setFeatureEnabled(TinderPatchFeature.UNLIMITED_REWIND, false);
+        TinderSettings.setFeatureEnabled(TinderPatchFeature.DISTANCE_FIRST, false);
 
         String exported = TinderSettings.exportJson();
         JSONObject root = new JSONObject(exported);
@@ -251,16 +251,16 @@ public class TinderExtensionLogicTest {
         assertFalse(features.has(TinderPatchFeature.PRIVACY_RECENTS_SHIELD.prefKey));
         assertFalse(exported.contains(TinderSettings.KEY_PIN_HASH));
         assertFalse(exported.contains(TinderSettings.KEY_PIN_SALT));
-        assertTrue(features.has(TinderPatchFeature.UNLIMITED_REWIND.prefKey));
+        assertTrue(features.has(TinderPatchFeature.DISTANCE_FIRST.prefKey));
 
         // Importing tampered payload trying to disable security features must NOT touch security keys
         String attackPayload = "{\"schema\":\"zaxor-tinder-settings-v1\",\"tinder_dimmer_level\":25,"
                 + "\"features\":{\"tinder_biometric_app_lock\":false,\"tinder_privacy_recents_shield\":false,"
-                + "\"tinder_unlimited_rewind\":true}}";
+                + "\"tinder_distance_first\":true}}";
         assertTrue(TinderSettings.importJson(attackPayload));
         assertTrue(TinderSettings.isFeatureToggledOn(TinderPatchFeature.BIOMETRIC_APP_LOCK));
         assertTrue(TinderSettings.isFeatureToggledOn(TinderPatchFeature.PRIVACY_RECENTS_SHIELD));
-        assertTrue(TinderSettings.isFeatureToggledOn(TinderPatchFeature.UNLIMITED_REWIND));
+        assertTrue(TinderSettings.isFeatureToggledOn(TinderPatchFeature.DISTANCE_FIRST));
         assertEquals(25, TinderSettings.getDimmerLevel());
 
         // Reject invalid schemas, non-object features, oversized payloads (>64KB), and float dimmers
@@ -283,18 +283,18 @@ public class TinderExtensionLogicTest {
     public void masterPauseDisablesNormalFeaturesButPreservesSecurityFeatures() {
         FakeSharedPreferences prefs = new FakeSharedPreferences();
         TinderSettings.initForTests(prefs);
-        TinderSettings.markApplied(TinderPatchFeature.UNLIMITED_REWIND.featureId);
+        TinderSettings.markApplied(TinderPatchFeature.DISTANCE_FIRST.featureId);
         TinderSettings.markApplied(TinderPatchFeature.BIOMETRIC_APP_LOCK.featureId);
         TinderSettings.markApplied(TinderPatchFeature.PRIVACY_RECENTS_SHIELD.featureId);
-        TinderSettings.setFeatureEnabled(TinderPatchFeature.UNLIMITED_REWIND, true);
+        TinderSettings.setFeatureEnabled(TinderPatchFeature.DISTANCE_FIRST, true);
         TinderSettings.setFeatureEnabled(TinderPatchFeature.BIOMETRIC_APP_LOCK, true);
         TinderSettings.setFeatureEnabled(TinderPatchFeature.PRIVACY_RECENTS_SHIELD, true);
 
         assertEquals(3, TinderSettings.getActiveFeatureCount());
-        assertTrue(TinderSettings.isFeatureActive(TinderPatchFeature.UNLIMITED_REWIND));
+        assertTrue(TinderSettings.isFeatureActive(TinderPatchFeature.DISTANCE_FIRST));
 
         TinderSettings.setMasterPaused(true);
-        assertFalse(TinderSettings.isFeatureActive(TinderPatchFeature.UNLIMITED_REWIND));
+        assertFalse(TinderSettings.isFeatureActive(TinderPatchFeature.DISTANCE_FIRST));
         // Security-critical features remain active under Master Pause
         assertTrue(TinderSettings.isFeatureActive(TinderPatchFeature.BIOMETRIC_APP_LOCK));
         assertTrue(TinderSettings.isFeatureActive(TinderPatchFeature.PRIVACY_RECENTS_SHIELD));

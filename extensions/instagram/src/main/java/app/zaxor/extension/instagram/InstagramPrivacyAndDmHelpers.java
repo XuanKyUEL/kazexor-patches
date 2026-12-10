@@ -224,24 +224,8 @@ public final class InstagramPrivacyAndDmHelpers {
         return true;
     }
 
-    public static boolean isVisualSeenHidden() {
-        if (InstagramSettings.isActive(InstagramPatchFeature.GHOST_DM_VISUAL_MEDIA)) {
-            InstagramSettings.recordGhostBlocked();
-            return true;
-        }
-        return false;
-    }
-
     public static boolean isTypingHidden() {
         return InstagramSettings.isActive(InstagramPatchFeature.GHOST_TYPING);
-    }
-
-    public static boolean isInstantsSeenHidden() {
-        return InstagramSettings.isActive(InstagramPatchFeature.GHOST_INSTANTS);
-    }
-
-    public static boolean isScreenshotHidden() {
-        return InstagramSettings.isActive(InstagramPatchFeature.BLOCK_SCREENSHOT_DETECTION);
     }
 
     public static boolean isDisappearingSwipeBlocked() {
@@ -291,50 +275,9 @@ public final class InstagramPrivacyAndDmHelpers {
         return false;
     }
 
-    // ── 1b. KeepInChat (View Once / Disappearing Visual Media Unlimited Replay) ─
+    // ── 1b. Direct Message Non-Ephemeral Anti-Revoke Bridge ───────────────────
+    // Policy: View-Once / disappearing media replay bypasses are strictly removed.
 
-    public static String rewriteVisualMediaViewMode(String viewMode, Object visualMedia) {
-        if (viewMode == null || visualMedia == null) {
-            return viewMode;
-        }
-        boolean keep = InstagramSettings.isActive(InstagramPatchFeature.MAKE_EPHEMERAL_PERMANENT);
-        if (!keep) {
-            return viewMode;
-        }
-        if ("once".equals(viewMode) || "replayable".equals(viewMode)) {
-            synchronized (KEPT_VISUAL_MODES) {
-                expungeKeptVisualModesLocked();
-                KEPT_VISUAL_MODES.put(new WeakIdentityKey(visualMedia, KEPT_VISUAL_QUEUE), viewMode);
-            }
-            InstagramSettings.recordGhostBlocked();
-            return "permanent";
-        }
-        return viewMode;
-    }
-
-    public static String restoreStoredViewMode(String currentMode, Object visualMedia) {
-        if (visualMedia == null) {
-            return currentMode;
-        }
-        String orig;
-        synchronized (KEPT_VISUAL_MODES) {
-            expungeKeptVisualModesLocked();
-            orig = KEPT_VISUAL_MODES.get(new WeakIdentityKey(visualMedia, null));
-        }
-        return orig != null ? orig : currentMode;
-    }
-
-    public static boolean isVisualMediaKept(Object visualMedia) {
-        if (visualMedia == null) {
-            return false;
-        }
-        synchronized (KEPT_VISUAL_MODES) {
-            expungeKeptVisualModesLocked();
-            return KEPT_VISUAL_MODES.containsKey(new WeakIdentityKey(visualMedia, null));
-        }
-    }
-
-    // Patch-filled static bridges for Direct message ownership check (KeepInChat)
     public static boolean sentByYou(Object message) {
         return false;
     }
@@ -353,9 +296,6 @@ public final class InstagramPrivacyAndDmHelpers {
 
     public static Object itemMedia(Object message) {
         return null;
-    }
-
-    public static void setViewMode(Object media, String mode) {
     }
 
     public static void onDirectMessageParsed(Object message, Object reader) {
@@ -397,25 +337,8 @@ public final class InstagramPrivacyAndDmHelpers {
                                 ephemeral);
                     }
                 }
-                return;
             }
-            restoreIfKept(visualMedia(message));
-            restoreIfKept(itemMedia(message));
         } catch (Throwable ignored) {
-        }
-    }
-
-    private static void restoreIfKept(Object media) {
-        if (media == null) {
-            return;
-        }
-        String orig;
-        synchronized (KEPT_VISUAL_MODES) {
-            expungeKeptVisualModesLocked();
-            orig = KEPT_VISUAL_MODES.remove(new WeakIdentityKey(media, null));
-        }
-        if (orig != null) {
-            setViewMode(media, orig);
         }
     }
 
@@ -456,134 +379,17 @@ public final class InstagramPrivacyAndDmHelpers {
         return Boolean.TRUE.equals(LOCAL_SEEN_ITEMS.get(itemId));
     }
 
-    // ── 2. Bidirectional FLAG_SECURE Arbitration ───────────────────────────────
+    // ── 2. View-Once / Disappearing Media Screenshot Protections Preserved ────
+    // Policy: FLAG_SECURE stripping and screenshot/screen-recording detector bypasses removed.
 
-    public static boolean shouldLiftScreenshotBlock() {
-        if (InstagramSettings.isActive(InstagramPatchFeature.APP_BIOMETRIC_LOCK)
-                && InstagramSettings.isAppLockSecureShieldEnabled()) {
-            return false;
-        }
-        return InstagramSettings.isActive(InstagramPatchFeature.ALLOW_SCREENSHOTS);
-    }
-
-    public static void setWindowFlags(Window window, int flags, int mask) {
-        if (window == null) {
-            return;
-        }
-        int safeFlags = flags;
-        int safeMask = mask;
-        if (shouldLiftScreenshotBlock()) {
-            safeFlags &= ~WindowManager.LayoutParams.FLAG_SECURE;
-            safeMask &= ~WindowManager.LayoutParams.FLAG_SECURE;
-        }
-        window.setFlags(safeFlags, safeMask);
-    }
-
-    public static void addWindowFlags(Window window, int flags) {
-        if (window == null) {
-            return;
-        }
-        int safeFlags = flags;
-        if (shouldLiftScreenshotBlock()) {
-            safeFlags &= ~WindowManager.LayoutParams.FLAG_SECURE;
-        }
-        if (safeFlags != 0) {
-            window.addFlags(safeFlags);
-        }
-    }
-
-    public static void setSurfaceSecure(android.view.SurfaceView surfaceView, boolean isSecure) {
-        if (surfaceView == null) {
-            return;
-        }
-        if (isSecure && shouldLiftScreenshotBlock()) {
-            surfaceView.setSecure(false);
-            return;
-        }
-        surfaceView.setSecure(isSecure);
-    }
-
-    private static volatile boolean screenCbMethodsResolved;
-    private static volatile java.lang.reflect.Method cachedRegScreenCaptureMethod;
-    private static volatile java.lang.reflect.Method cachedAddScreenRecMethod;
-
-    private static void ensureScreenCbMethods() {
-        if (screenCbMethodsResolved) return;
-        synchronized (InstagramPrivacyAndDmHelpers.class) {
-            if (screenCbMethodsResolved) return;
-            if (Build.VERSION.SDK_INT >= 34) {
-                try {
-                    Class<?> cbType = Class.forName("android.app.Activity$ScreenCaptureCallback");
-                    cachedRegScreenCaptureMethod = android.app.Activity.class.getMethod(
-                            "registerScreenCaptureCallback", java.util.concurrent.Executor.class, cbType);
-                } catch (Throwable ignored) {}
-            }
-            if (Build.VERSION.SDK_INT >= 35) {
-                try {
-                    cachedAddScreenRecMethod = WindowManager.class.getMethod(
-                            "addScreenRecordingCallback", java.util.concurrent.Executor.class, java.util.function.Consumer.class);
-                } catch (Throwable ignored) {}
-            }
-            screenCbMethodsResolved = true;
-        }
-    }
-
-    /** Intercepts Android 14+ Activity.registerScreenCaptureCallback via cached reflection (API 26 safe). */
-    public static void registerScreenCaptureCallback(
-            android.app.Activity activity,
-            java.util.concurrent.Executor executor,
-            Object callback
-    ) {
-        if (activity == null || executor == null || callback == null) {
-            return;
-        }
-        if (isScreenshotHidden()) {
-            InstagramSettings.recordGhostBlocked();
-            return;
-        }
-        if (Build.VERSION.SDK_INT >= 34) {
-            ensureScreenCbMethods();
-            if (cachedRegScreenCaptureMethod != null) {
-                try {
-                    cachedRegScreenCaptureMethod.invoke(activity, executor, callback);
-                } catch (Throwable ignored) {}
-            }
-        }
-    }
-
-    /** Intercepts Android 15+ WindowManager.addScreenRecordingCallback via cached reflection (API 26 safe). */
-    public static int addScreenRecordingCallback(
-            WindowManager wm,
-            java.util.concurrent.Executor executor,
-            java.util.function.Consumer<Integer> listener
-    ) {
-        if (wm == null || executor == null || listener == null) {
-            return 0;
-        }
-        if (isScreenshotHidden()) {
-            InstagramSettings.recordGhostBlocked();
-            return 0;
-        }
-        if (Build.VERSION.SDK_INT >= 35) {
-            ensureScreenCbMethods();
-            if (cachedAddScreenRecMethod != null) {
-                try {
-                    Object res = cachedAddScreenRecMethod.invoke(wm, executor, listener);
-                    return res instanceof Integer ? (Integer) res : 0;
-                } catch (Throwable ignored) {}
-            }
-        }
-        return 0;
-    }
-
-    // ── 3. Share-Link Sanitizer & Custom Domain Rewriter ───────────────────────
+    // ── 3. Share-Link Sanitizer ────────────────────────────────────────────────
 
     public static String cleanLinkText(String input) {
         if (input == null || input.isEmpty() || InstagramSettings.isMasterPaused()) {
             return input;
         }
         boolean strip = InstagramSettings.isActive(InstagramPatchFeature.SANITIZE_SHARE_LINKS);
-        boolean rewriteDomain = InstagramSettings.isActive(InstagramPatchFeature.CUSTOM_SHARING_DOMAIN);
+        boolean rewriteDomain = false;
         if (!strip && !rewriteDomain) {
             return input;
         }
@@ -767,7 +573,7 @@ public final class InstagramPrivacyAndDmHelpers {
         ClipData safe = clip;
         if (clip != null && clip.getItemCount() > 0 && !InstagramSettings.isMasterPaused()
                 && (InstagramSettings.isActive(InstagramPatchFeature.SANITIZE_SHARE_LINKS)
-                || InstagramSettings.isActive(InstagramPatchFeature.CUSTOM_SHARING_DOMAIN))) {
+                || false)) {
             try {
                 ClipData.Item first = clip.getItemAt(0);
                 CharSequence txt = first != null ? first.getText() : null;
@@ -1195,7 +1001,7 @@ public final class InstagramPrivacyAndDmHelpers {
     @SuppressWarnings("unchecked")
     public static List filterInboxSuggestedUnits(List units) {
         if (units == null || units.isEmpty()
-                || !InstagramSettings.isActive(InstagramPatchFeature.HIDE_DM_SUGGESTED_ACCOUNTS)) {
+                || !false) {
             return units;
         }
         InstagramSettings.recordAdBlocked();
@@ -1205,7 +1011,7 @@ public final class InstagramPrivacyAndDmHelpers {
     @SuppressWarnings("unchecked")
     public static List filterDmSearchSuggestions(List accounts) {
         if (accounts == null || accounts.isEmpty()
-                || !InstagramSettings.isActive(InstagramPatchFeature.HIDE_DM_SUGGESTED_ACCOUNTS)) {
+                || !false) {
             return accounts;
         }
         InstagramSettings.recordAdBlocked();
@@ -1214,7 +1020,7 @@ public final class InstagramPrivacyAndDmHelpers {
 
     public static void filterDmSearchSections(List<?> sections) {
         if (sections == null || sections.isEmpty()
-                || !InstagramSettings.isActive(InstagramPatchFeature.HIDE_DM_SUGGESTED_ACCOUNTS)) {
+                || !false) {
             return;
         }
         try {
@@ -1265,10 +1071,10 @@ public final class InstagramPrivacyAndDmHelpers {
             return sections;
         }
         boolean hideNotes = InstagramSettings.isActive(InstagramPatchFeature.HIDE_NOTES_TRAY);
-        boolean hideSearch = InstagramSettings.isActive(InstagramPatchFeature.HIDE_INBOX_SEARCH_AND_COMPOSE);
+        boolean hideSearch = false;
         boolean hideHiddenReq = InstagramWaveTSupersetHelpers.shouldHideHiddenRequestsRow();
-        boolean hideFriendMap = InstagramSettings.isActive(InstagramPatchFeature.HIDE_FRIEND_MAP);
-        boolean hideAiAgents = InstagramSettings.isActive(InstagramPatchFeature.BLOCK_AI_STUDIO_CHARACTERS);
+        boolean hideFriendMap = false;
+        boolean hideAiAgents = false;
         if (!hideNotes && !hideSearch && !hideHiddenReq && !hideFriendMap && !hideAiAgents) {
             return sections;
         }
@@ -1365,7 +1171,7 @@ public final class InstagramPrivacyAndDmHelpers {
         boolean orig = originalFlag != 0;
         boolean hide = false;
         try {
-            hide = InstagramSettings.isActive(InstagramPatchFeature.GHOST_BLEND_VISITS);
+            hide = false;
         } catch (Throwable ignored) {
         }
         if (hide) {
@@ -1381,7 +1187,7 @@ public final class InstagramPrivacyAndDmHelpers {
     public static boolean shouldSkipBlendVisitTime() {
         boolean hide = false;
         try {
-            hide = InstagramSettings.isActive(InstagramPatchFeature.GHOST_BLEND_VISITS);
+            hide = false;
         } catch (Throwable ignored) {
         }
         if (hide) {

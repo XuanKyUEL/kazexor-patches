@@ -54,7 +54,7 @@ public final class KineMasterSettingsDialog extends Dialog {
                 ACCENT_1, ACCENT_2, ACCENT_3,
                 "https://github.com/k4z3x0r/kazexor-patches",
                 new String[]{
-                        "Aurora X0R v4.0 UI Engine (5-Mode Theme Studio, Follow System, 96 Global Languages, 9 RTL & Support Center)",
+                        "Aurora X0R v4.0 UI Engine (5-Mode Theme Studio, Follow System, 222 Languages + 26 Variants, 17 RTL & Support Center)",
                         "9 strictly non-entitlement zero-R8 patches for KineMaster 8.2.20+: AdMob/AppLovin guard, Firebase/Crashlytics opt-out, Editor promo filter, Keep Awake during video export, 120Hz+ & Clone",
                         "Strict Policy: KineMaster Premium unlock, watermark removal, and Asset Store license bypasses are strictly EXCLUDED"
                 }

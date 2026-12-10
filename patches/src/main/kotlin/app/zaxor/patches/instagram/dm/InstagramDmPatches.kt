@@ -20,7 +20,6 @@ import app.zaxor.patches.instagram.shared.InstagramConstants.PRIVACY_DM_CLASS
 import app.zaxor.patches.instagram.shared.InstagramConstants.USER_SESSION
 import app.zaxor.patches.instagram.shared.InstagramFeatureId
 import app.zaxor.patches.instagram.shared.ensureInboxSectionsFilterHooked
-import app.zaxor.patches.instagram.shared.ensureKeepInChatHook
 import app.zaxor.patches.instagram.shared.ensureTabListHook
 import app.zaxor.patches.instagram.shared.ensureTigonNetworkBlockedHook
 import app.zaxor.patches.instagram.shared.igAddInstructionsAtControlFlowLabel
@@ -282,25 +281,8 @@ val disableDisappearingSwipePatch = bytecodePatch(
     }
 }
 
-// ── 72. Unlimited Replay for View Once / Ephemeral Media ─────────────────────
-
-@Suppress("unused")
-val makeEphemeralPermanentPatch = bytecodePatch(
-    name = "Unlimited replay for View Once media",
-    description = "Allows replaying View Once / disappearing DM photos and videos locally. [Toggle in Settings: Live]",
-    default = true,
-) {
-    compatibleWith(COMPATIBILITY_INSTAGRAM)
-    category(CATEGORY_DM)
-    dependsOn(instagramSettingsMenuPatch)
-    extendWith(EXTENSION_FILE)
-
-    execute {
-        markInstagramFeatureApplied(InstagramFeatureId.MAKE_EPHEMERAL_PERMANENT)
-        ensureTigonNetworkBlockedHook()
-        ensureKeepInChatHook()
-    }
-}
+// ── 72. View-Once / Disappearing Media Privacy Boundary Preserved ────────────
+// Policy: Unlimited View-Once replay removed to strictly preserve View-Once privacy boundaries.
 
 // ── 64. Hide Suggested Accounts & Channels in DMs ────────────────────────────
 

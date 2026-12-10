@@ -54,7 +54,7 @@ public final class DeezerSettingsDialog extends Dialog {
                 ACCENT_1, ACCENT_2, ACCENT_3,
                 "https://github.com/k4z3x0r/kazexor-patches",
                 new String[]{
-                        "Aurora X0R v4.0 UI Engine (5-Mode Theme Studio, Follow System, 96 Global Languages, 9 RTL & Support Center)",
+                        "Aurora X0R v4.0 UI Engine (5-Mode Theme Studio, Follow System, 222 Languages + 26 Variants, 17 RTL & Support Center)",
                         "9 strictly non-entitlement non-root patches for Deezer: Adjust/Braze/Firebase/AdMob/AdServices/Facebook AutoLog tracking block, opt-in Unison session bridge, Screenshot flag strip, Display Comfort & Clone",
                         "Strict Policy: Paid streaming, paywall removal, and offline download entitlement bypasses are strictly EXCLUDED",
                         "GPL-3.0 credits: johninnld/nl-morphe-patches & LuckyTheCookie/unison-morphe-patches"

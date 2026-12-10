@@ -90,4 +90,23 @@ class ChessExtensionSyncTest {
             }
         }
     }
+
+    @Test
+    fun `ArrowsBar state bridge methods are declared and preserved by ProGuard rules`() {
+        val root = repoRoot()
+        val arrowsBar = File(root, "extensions/chess/src/main/java/app/zaxor/extension/chess/arrows/ArrowsBar.java")
+        assertTrue(arrowsBar.isFile, "Missing ArrowsBar.java")
+        val barSrc = arrowsBar.readText()
+        assertTrue(barSrc.contains("public static Object readState()"), "ArrowsBar.readState() missing (Issue #45/#18/#8/#7)")
+        assertTrue(barSrc.contains("public static void bindState(Object"), "ArrowsBar.bindState(Object) missing")
+        assertTrue(barSrc.contains("public static boolean needsState()"), "ArrowsBar.needsState() missing")
+
+        val proguard = File(root, "extensions/proguard-rules.pro")
+        assertTrue(proguard.isFile, "Missing shared extensions/proguard-rules.pro")
+        val pgText = proguard.readText().replace(Regex("\\s+"), " ")
+        assertTrue(
+            pgText.contains("-keep class !kotlin.**,!kotlinx.**,** { *; }") || pgText.contains("ArrowsBar"),
+            "extensions/proguard-rules.pro must preserve ArrowsBar static bridge methods from R8 stripping",
+        )
+    }
 }

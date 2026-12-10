@@ -21,7 +21,7 @@ public final class AlightMotionHooks {
         return AlightMotionSettings.isFeatureActive(AlightMotionPatchFeature.DISABLE_SCREENSHOT_DETECTION);
     }
 
-    private static final String[] PROMO_KEYWORDS = new String[]{"tutorial", "learn more", "special offer", "try pro"};
+    private static final String[] PROMO_KEYWORDS = new String[]{"special offer", "limited offer", "try pro", "upgrade to pro"};
 
     public static boolean isCleanPromoClutterActive() {
         return AlightMotionSettings.isFeatureActive(AlightMotionPatchFeature.CLEAN_PROMO_CLUTTER);

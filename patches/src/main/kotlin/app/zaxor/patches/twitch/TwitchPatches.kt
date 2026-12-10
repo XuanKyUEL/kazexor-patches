@@ -134,7 +134,7 @@ internal object TwcForcedUpdatePromptFingerprint : Fingerprint(
 @Suppress("unused")
 val twitchSettingsMenuPatch = patch(
     name = "Twitch X0R Settings Hub",
-    description = "Embeds the Aurora X0R v4.0 Control Hub (96 global languages, 9 RTL, 5-mode Theme Studio, Support Center, live toggles, Sleep Timer & OLED Dimmer) with floating X0R pill and zaxor-twitch://settings deep link.",
+    description = "Embeds the Aurora X0R v4.0 Control Hub (222 languages + 26 variants, 17 RTL, 5-mode Theme Studio, Support Center, live toggles, Sleep Timer & OLED Dimmer) with floating X0R pill and zaxor-twitch://settings deep link.",
     default = true,
 ) {
     compatibleWith(COMPATIBILITY_TWITCH)

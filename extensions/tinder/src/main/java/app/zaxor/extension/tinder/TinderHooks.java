@@ -46,18 +46,6 @@ public final class TinderHooks {
 
     // ---- Swipe & Discovery ----
 
-    public static boolean shouldForceUnlimitedRewind(boolean originalEligible) {
-        if (TinderSettings.isFeatureActive(TinderPatchFeature.UNLIMITED_REWIND)) {
-            recordHit(TinderPatchFeature.UNLIMITED_REWIND.featureId);
-            TinderSwipeStats.recordRewind();
-            return true;
-        }
-        if (originalEligible) {
-            TinderSwipeStats.recordRewind();
-        }
-        return originalEligible;
-    }
-
     public static void recordSwipeType(Object swipeTypeObj) {
         if (swipeTypeObj == null) return;
         boolean statsActive = TinderSettings.isFeatureActive(TinderPatchFeature.SWIPE_STATS);
@@ -206,24 +194,6 @@ public final class TinderHooks {
         return false;
     }
 
-    public static boolean shouldBlockPaywallFlow() {
-        if (TinderSettings.isFeatureActive(TinderPatchFeature.DISABLE_PAYWALL_FLOW)) {
-            recordHit(TinderPatchFeature.DISABLE_PAYWALL_FLOW.featureId);
-            TinderSwipeStats.recordUpsellBlocked();
-            return true;
-        }
-        return false;
-    }
-
-    public static boolean shouldBlockDynamicPaywall() {
-        if (TinderSettings.isFeatureActive(TinderPatchFeature.DISABLE_DYNAMIC_PAYWALL)) {
-            recordHit(TinderPatchFeature.DISABLE_DYNAMIC_PAYWALL.featureId);
-            TinderSwipeStats.recordUpsellBlocked();
-            return true;
-        }
-        return false;
-    }
-
     /**
      * Suppresses automatic CMP consent nags (isFromSettings == false) while preserving manual Privacy Preferences opening.
      */
@@ -239,14 +209,6 @@ public final class TinderHooks {
     }
 
     // ---- Privacy & Stealth ----
-
-    public static boolean shouldBlockScreenshotDetection() {
-        if (TinderSettings.isFeatureActive(TinderPatchFeature.BLOCK_SCREENSHOT_DETECTION)) {
-            recordHit(TinderPatchFeature.BLOCK_SCREENSHOT_DETECTION.featureId);
-            return true;
-        }
-        return false;
-    }
 
     public static boolean shouldBlockTypingIndicator() {
         if (TinderSettings.isFeatureActive(TinderPatchFeature.GHOST_TYPING_INDICATOR)) {

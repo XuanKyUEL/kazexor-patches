@@ -68,7 +68,7 @@ public final class InstagramWaveTInnovationsHelpers {
         Collections.addAll(SHORTENER_HOSTS,
                 "bit.ly", "tinyurl.com", "t.co", "rb.gy", "is.gd", "cutt.ly",
                 "shorturl.at", "ow.ly", "buff.ly", "rebrand.ly", "tiny.cc");
-        // Strictly excludes security controls (APP_BIOMETRIC_LOCK, ALLOW_SCREENSHOTS)
+        // Strictly limits Quick Profiles to curated toggleable UX/privacy features
         Collections.addAll(PROFILE_MANAGED_IDS,
                 "hide_feed_ads", "hide_reels_stories_ads", "hide_suggested_posts", "hide_explore_grid",
                 "hide_reels_in_feed", "hide_like_buttons", "grayscale_bedtime_filter",
@@ -929,9 +929,7 @@ public final class InstagramWaveTInnovationsHelpers {
                 previousX0rProfile = activeX0rProfile;
                 for (String id : PROFILE_MANAGED_IDS) {
                     InstagramPatchFeature f = InstagramPatchFeature.byId(id);
-                    if (f != null && f.isToggleable()
-                            && f != InstagramPatchFeature.APP_BIOMETRIC_LOCK
-                            && f != InstagramPatchFeature.ALLOW_SCREENSHOTS) {
+                    if (f != null && f.isToggleable()) {
                         PROFILE_ROLLBACK_SNAPSHOT.put(id, InstagramSettings.isFeatureEnabled(f));
                     }
                 }
@@ -953,9 +951,9 @@ public final class InstagramWaveTInnovationsHelpers {
                 setProfileSafeFeature("ghost_dm_seen", true);
                 setProfileSafeFeature("ghost_typing", true);
                 setProfileSafeFeature("ghost_online_status", true);
-                setProfileSafeFeature("block_screenshot_detection", true);
-                setProfileSafeFeature("dm_phishing_link_shield", true);
-                setProfileSafeFeature("dm_secret_leak_guard", true);
+                setProfileSafeFeature("ghost_feed_history", true);
+                setProfileSafeFeature("sanitize_share_links", true);
+                setProfileSafeFeature("hide_gallery_locations", true);
             } else if ("creator_hd".equals(norm)) {
                 setProfileSafeFeature("full_resolution_uploads", true);
                 setProfileSafeFeature("upload_video_60fps_bitrate", true);
@@ -998,10 +996,6 @@ public final class InstagramWaveTInnovationsHelpers {
     private static void setProfileSafeFeature(String featureId, boolean enabled) {
         InstagramPatchFeature f = InstagramPatchFeature.byId(featureId);
         if (f == null || !f.isToggleable()) {
-            return;
-        }
-        // Hard security invariant: Quick Profiles NEVER alter App PIN Lock or screenshot security shield
-        if (f == InstagramPatchFeature.APP_BIOMETRIC_LOCK || f == InstagramPatchFeature.ALLOW_SCREENSHOTS) {
             return;
         }
         InstagramSettings.setFeatureEnabled(f, enabled);

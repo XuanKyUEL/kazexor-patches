@@ -97,7 +97,7 @@ private fun isProtectedLoaderClass(desc: String): Boolean =
 @Suppress("unused")
 val kinemasterSettingsMenuPatch = patch(
     name = "Settings menu",
-    description = "Integrates the Aurora X0R v4.0 Control Hub (96 global languages + 9 RTL, Theme Studio, Support Center & CrashGuard) into KineMaster via zaxor-kinemaster://settings and floating X0R pill.",
+    description = "Integrates the Aurora X0R v4.0 Control Hub (222 languages + 26 variants, 17 RTL, Theme Studio, Support Center & CrashGuard) into KineMaster via zaxor-kinemaster://settings and floating X0R pill.",
     default = true,
 ) {
     compatibleWith(COMPATIBILITY)

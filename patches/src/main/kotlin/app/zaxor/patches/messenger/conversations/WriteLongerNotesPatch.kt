@@ -98,13 +98,16 @@ val writeLongerNotesPatch = bytecodePatch(
                     (load as NarrowLiteralInstruction).narrowLiteral != STOCK_NOTE_LIMIT
                 ) continue
                 if ((loadAt + 1..storeAt).any { it in targets || code[it] is OffsetInstruction }) continue
+                if (filterReg == limitReg || filterReg > 15 || limitReg > 15) continue
 
                 method.addInstructions(
                     at,
                     """
-                        invoke-static {v$filterReg, v$limitReg}, $MEDIA_CLASS->raiseNoteLimit($INPUT_FILTER I)I
+                        invoke-static {v$filterReg, v$limitReg}, $MEDIA_CLASS->wrapNoteInputFilter(${INPUT_FILTER}I)$INPUT_FILTER
+                        move-result-object v$filterReg
+                        invoke-static {v$filterReg, v$limitReg}, $MEDIA_CLASS->raiseNoteLimit(${INPUT_FILTER}I)I
                         move-result v$limitReg
-                    """.trimIndent().replace("$INPUT_FILTER I", "${INPUT_FILTER}I"),
+                    """.trimIndent(),
                 )
                 hooked++
                 break

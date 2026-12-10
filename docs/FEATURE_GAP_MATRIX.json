@@ -5,16 +5,16 @@
   "repositories_probed": 332,
   "active_external_providers": 263,
   "portfolio_apps_count": 49,
-  "total_live_kazexor_patches": 1988,
+  "total_live_kazexor_patches": 1963,
   "total_unique_external_candidates": 2883,
   "global_status_counts": {
-    "ALREADY_IMPLEMENTED": 860,
-    "EXCLUDED": 535,
+    "ALREADY_IMPLEMENTED": 842,
     "DUPLICATE": 121,
+    "EXCLUDED": 555,
     "INCOMPATIBLE": 449,
-    "VERIFIED": 394,
+    "INTEGRATED": 276,
     "LICENSE_RESTRICTED": 248,
-    "INTEGRATED": 276
+    "VERIFIED": 392
   },
   "owner_removed_apps": [
     {
@@ -1017,10 +1017,10 @@
       ],
       "unique_external_candidates": 247,
       "status_counts": {
-        "ALREADY_IMPLEMENTED": 62,
-        "INCOMPATIBLE": 33,
-        "EXCLUDED": 47,
-        "VERIFIED": 95,
+        "ALREADY_IMPLEMENTED": 54,
+        "INCOMPATIBLE": 2,
+        "EXCLUDED": 172,
+        "VERIFIED": 9,
         "DUPLICATE": 10
       },
       "candidates": [
@@ -5749,7 +5749,7 @@
     "com.facebook.katana": {
       "app_name": "Facebook",
       "package_name": "com.facebook.katana",
-      "our_patch_count": 171,
+      "our_patch_count": 169,
       "external_providers_count": 9,
       "external_providers": [
         {
@@ -5845,10 +5845,11 @@
       ],
       "unique_external_candidates": 176,
       "status_counts": {
-        "ALREADY_IMPLEMENTED": 43,
-        "VERIFIED": 103,
-        "INCOMPATIBLE": 26,
-        "DUPLICATE": 4
+        "ALREADY_IMPLEMENTED": 46,
+        "VERIFIED": 120,
+        "DUPLICATE": 4,
+        "EXCLUDED": 2,
+        "INCOMPATIBLE": 4
       },
       "candidates": [
         {
@@ -6230,7 +6231,7 @@
         },
         {
           "external_patch_name": "Allow screenshots",
-          "status": "VERIFIED",
+          "status": "EXCLUDED",
           "primary_provider": "SysAdminDoc/HushFacebook",
           "primary_provider_url": "https://github.com/SysAdminDoc/HushFacebook",
           "primary_commit_sha": "d512a10c493b",
@@ -6241,10 +6242,7 @@
           "target_versions": [
             "589.0.0.103.55"
           ],
-          "kazexor_patch_names": [
-            "Allow screenshots on restricted screens"
-          ],
-          "rationale": "Integrated in Wave M (FacebookPrivacySupersetPatches.kt) and verified on real Facebook 589.0.0.103.55 APK."
+          "rationale": "Purged in KAZEXOR OMEGA policy compliance & provenance audit (prohibited paid-tier/watermark/billing/Pixel-spoof/reCAPTCHA/View-Once/FLAG_SECURE/screenshot-detection bypass or unjustified copied code)."
         },
         {
           "external_patch_name": "AMOLED black theme",
@@ -6486,7 +6484,7 @@
         },
         {
           "external_patch_name": "Block screenshot detection",
-          "status": "VERIFIED",
+          "status": "EXCLUDED",
           "primary_provider": "SysAdminDoc/HushFacebook",
           "primary_provider_url": "https://github.com/SysAdminDoc/HushFacebook",
           "primary_commit_sha": "d512a10c493b",
@@ -6497,10 +6495,7 @@
           "target_versions": [
             "589.0.0.103.55"
           ],
-          "kazexor_patch_names": [
-            "Block screenshot & recording detection"
-          ],
-          "rationale": "Integrated in Wave M (FacebookPrivacySupersetPatches.kt) and verified on real Facebook 589.0.0.103.55 APK."
+          "rationale": "Purged in KAZEXOR OMEGA policy compliance & provenance audit (prohibited paid-tier/watermark/billing/Pixel-spoof/reCAPTCHA/View-Once/FLAG_SECURE/screenshot-detection bypass or unjustified copied code)."
         },
         {
           "external_patch_name": "Chat background",
@@ -10912,7 +10907,7 @@
     "com.google.android.apps.photos": {
       "app_name": "Google Photos",
       "package_name": "com.google.android.apps.photos",
-      "our_patch_count": 60,
+      "our_patch_count": 59,
       "external_providers_count": 13,
       "external_providers": [
         {
@@ -11511,7 +11506,7 @@
     "com.instagram.android": {
       "app_name": "Instagram",
       "package_name": "com.instagram.android",
-      "our_patch_count": 64,
+      "our_patch_count": 58,
       "external_providers_count": 27,
       "external_providers": [
         {
@@ -11787,12 +11782,12 @@
       ],
       "unique_external_candidates": 425,
       "status_counts": {
-        "VERIFIED": 105,
+        "EXCLUDED": 254,
         "DUPLICATE": 9,
-        "ALREADY_IMPLEMENTED": 221,
-        "EXCLUDED": 7,
-        "INCOMPATIBLE": 78,
-        "LICENSE_RESTRICTED": 5
+        "ALREADY_IMPLEMENTED": 130,
+        "INCOMPATIBLE": 20,
+        "LICENSE_RESTRICTED": 5,
+        "VERIFIED": 7
       },
       "candidates": [
         {
@@ -11863,7 +11858,7 @@
         },
         {
           "external_patch_name": "Allow screenshots",
-          "status": "ALREADY_IMPLEMENTED",
+          "status": "EXCLUDED",
           "primary_provider": "SysAdminDoc/HushGram",
           "primary_provider_url": "https://github.com/SysAdminDoc/HushGram",
           "primary_commit_sha": "39ec39ccfdfe",
@@ -11877,10 +11872,7 @@
             "450.0.0.50.77",
             "457.0.0.55.73"
           ],
-          "kazexor_patch_names": [
-            "Allow screenshots everywhere"
-          ],
-          "rationale": "Equivalent allow screenshots everywhere already implemented"
+          "rationale": "Purged in KAZEXOR OMEGA policy compliance & provenance audit (prohibited paid-tier/watermark/billing/Pixel-spoof/reCAPTCHA/View-Once/FLAG_SECURE/screenshot-detection bypass or unjustified copied code)."
         },
         {
           "external_patch_name": "Allow user network certificate",
@@ -13406,7 +13398,7 @@
         },
         {
           "external_patch_name": "Disable screenshot detection",
-          "status": "ALREADY_IMPLEMENTED",
+          "status": "EXCLUDED",
           "primary_provider": "crimera/piko",
           "primary_provider_url": "https://github.com/crimera/piko",
           "primary_commit_sha": "969c49f4e2b5",
@@ -13424,14 +13416,11 @@
             "456.0.0.53.78",
             "457.0.0.55.73"
           ],
-          "kazexor_patch_names": [
-            "Block screenshot and recording detection"
-          ],
-          "rationale": "Equivalent screenshot detection blocker already implemented"
+          "rationale": "Purged in KAZEXOR OMEGA policy compliance & provenance audit (prohibited paid-tier/watermark/billing/Pixel-spoof/reCAPTCHA/View-Once/FLAG_SECURE/screenshot-detection bypass or unjustified copied code)."
         },
         {
           "external_patch_name": "Disable Screenshot Detection & Vanish Alert - Instagram (Experimental)",
-          "status": "ALREADY_IMPLEMENTED",
+          "status": "EXCLUDED",
           "primary_provider": "SatanMerde/D-moniakPatches",
           "primary_provider_url": "https://github.com/SatanMerde/D-moniakPatches",
           "primary_commit_sha": "cbb9fb6a4727",
@@ -13440,14 +13429,11 @@
             "SatanMerde/D-moniakPatches"
           ],
           "target_versions": [],
-          "kazexor_patch_names": [
-            "Block screenshot and recording detection"
-          ],
-          "rationale": "Equivalent screenshot detection blocker already implemented"
+          "rationale": "Purged in KAZEXOR OMEGA policy compliance & provenance audit (prohibited paid-tier/watermark/billing/Pixel-spoof/reCAPTCHA/View-Once/FLAG_SECURE/screenshot-detection bypass or unjustified copied code)."
         },
         {
           "external_patch_name": "Disable screenshot detection - Instagram (Experimental)",
-          "status": "ALREADY_IMPLEMENTED",
+          "status": "EXCLUDED",
           "primary_provider": "SatanMerde/D-moniakPatches",
           "primary_provider_url": "https://github.com/SatanMerde/D-moniakPatches",
           "primary_commit_sha": "cbb9fb6a4727",
@@ -13456,10 +13442,7 @@
             "SatanMerde/D-moniakPatches"
           ],
           "target_versions": [],
-          "kazexor_patch_names": [
-            "Block screenshot and recording detection"
-          ],
-          "rationale": "Equivalent screenshot detection blocker already implemented"
+          "rationale": "Purged in KAZEXOR OMEGA policy compliance & provenance audit (prohibited paid-tier/watermark/billing/Pixel-spoof/reCAPTCHA/View-Once/FLAG_SECURE/screenshot-detection bypass or unjustified copied code)."
         },
         {
           "external_patch_name": "Disable stories",
@@ -13721,7 +13704,7 @@
         },
         {
           "external_patch_name": "Don't report screenshots",
-          "status": "ALREADY_IMPLEMENTED",
+          "status": "EXCLUDED",
           "primary_provider": "SysAdminDoc/HushGram",
           "primary_provider_url": "https://github.com/SysAdminDoc/HushGram",
           "primary_commit_sha": "39ec39ccfdfe",
@@ -13735,10 +13718,7 @@
             "450.0.0.50.77",
             "457.0.0.55.73"
           ],
-          "kazexor_patch_names": [
-            "Block screenshot and recording detection"
-          ],
-          "rationale": "Equivalent screenshot detection blocker already implemented"
+          "rationale": "Purged in KAZEXOR OMEGA policy compliance & provenance audit (prohibited paid-tier/watermark/billing/Pixel-spoof/reCAPTCHA/View-Once/FLAG_SECURE/screenshot-detection bypass or unjustified copied code)."
         },
         {
           "external_patch_name": "Don't save recent searches",
@@ -14322,8 +14302,7 @@
           "target_versions": [],
           "kazexor_patch_names": [
             "View stories anonymously",
-            "Hide DM read receipts",
-            "View disappearing DM media anonymously"
+            "Hide DM read receipts"
           ],
           "rationale": "Equivalent comprehensive Ghost Mode already implemented"
         },
@@ -16149,7 +16128,7 @@
         },
         {
           "external_patch_name": "Keep in chat",
-          "status": "ALREADY_IMPLEMENTED",
+          "status": "EXCLUDED",
           "primary_provider": "SysAdminDoc/HushGram",
           "primary_provider_url": "https://github.com/SysAdminDoc/HushGram",
           "primary_commit_sha": "39ec39ccfdfe",
@@ -16163,10 +16142,7 @@
             "450.0.0.50.77",
             "457.0.0.55.73"
           ],
-          "kazexor_patch_names": [
-            "Unlimited replay for View Once media"
-          ],
-          "rationale": "Equivalent View Once retention already implemented"
+          "rationale": "Purged in KAZEXOR OMEGA policy compliance & provenance audit (prohibited paid-tier/watermark/billing/Pixel-spoof/reCAPTCHA/View-Once/FLAG_SECURE/screenshot-detection bypass or unjustified copied code)."
         },
         {
           "external_patch_name": "Keep online history",
@@ -16594,7 +16570,7 @@
         },
         {
           "external_patch_name": "Make ephemeral media permanent",
-          "status": "ALREADY_IMPLEMENTED",
+          "status": "EXCLUDED",
           "primary_provider": "crimera/piko",
           "primary_provider_url": "https://github.com/crimera/piko",
           "primary_commit_sha": "969c49f4e2b5",
@@ -16612,14 +16588,11 @@
             "456.0.0.53.78",
             "457.0.0.55.73"
           ],
-          "kazexor_patch_names": [
-            "Unlimited replay for View Once media"
-          ],
-          "rationale": "Equivalent View Once permanent replay already implemented"
+          "rationale": "Purged in KAZEXOR OMEGA policy compliance & provenance audit (prohibited paid-tier/watermark/billing/Pixel-spoof/reCAPTCHA/View-Once/FLAG_SECURE/screenshot-detection bypass or unjustified copied code)."
         },
         {
           "external_patch_name": "Make ephemeral media permanent - Instagram (Experimental)",
-          "status": "ALREADY_IMPLEMENTED",
+          "status": "EXCLUDED",
           "primary_provider": "SatanMerde/D-moniakPatches",
           "primary_provider_url": "https://github.com/SatanMerde/D-moniakPatches",
           "primary_commit_sha": "cbb9fb6a4727",
@@ -16628,10 +16601,7 @@
             "SatanMerde/D-moniakPatches"
           ],
           "target_versions": [],
-          "kazexor_patch_names": [
-            "Unlimited replay for View Once media"
-          ],
-          "rationale": "Equivalent View Once permanent replay already implemented"
+          "rationale": "Purged in KAZEXOR OMEGA policy compliance & provenance audit (prohibited paid-tier/watermark/billing/Pixel-spoof/reCAPTCHA/View-Once/FLAG_SECURE/screenshot-detection bypass or unjustified copied code)."
         },
         {
           "external_patch_name": "Map button on Search",
@@ -17853,7 +17823,7 @@
         },
         {
           "external_patch_name": "Save Instants",
-          "status": "ALREADY_IMPLEMENTED",
+          "status": "EXCLUDED",
           "primary_provider": "crimera/piko",
           "primary_provider_url": "https://github.com/crimera/piko",
           "primary_commit_sha": "969c49f4e2b5",
@@ -17868,14 +17838,11 @@
             "456.0.0.53.78",
             "457.0.0.55.73"
           ],
-          "kazexor_patch_names": [
-            "Save Instants to gallery and vault"
-          ],
-          "rationale": "Equivalent Instants gallery & vault saver already implemented"
+          "rationale": "Purged in KAZEXOR OMEGA policy compliance & provenance audit (prohibited paid-tier/watermark/billing/Pixel-spoof/reCAPTCHA/View-Once/FLAG_SECURE/screenshot-detection bypass or unjustified copied code)."
         },
         {
           "external_patch_name": "Save Instants to gallery",
-          "status": "ALREADY_IMPLEMENTED",
+          "status": "EXCLUDED",
           "primary_provider": "WaggBR/Wagg13Patch_Morphe",
           "primary_provider_url": "https://github.com/WaggBR/Wagg13Patch_Morphe",
           "primary_commit_sha": "e5dd64e6e795",
@@ -17886,10 +17853,7 @@
           "target_versions": [
             "452.1.0.53.64"
           ],
-          "kazexor_patch_names": [
-            "Save Instants to gallery and vault"
-          ],
-          "rationale": "Equivalent Instants gallery & vault saver already implemented"
+          "rationale": "Purged in KAZEXOR OMEGA policy compliance & provenance audit (prohibited paid-tier/watermark/billing/Pixel-spoof/reCAPTCHA/View-Once/FLAG_SECURE/screenshot-detection bypass or unjustified copied code)."
         },
         {
           "external_patch_name": "Save media comment",
@@ -19275,7 +19239,7 @@
         },
         {
           "external_patch_name": "View DM photos and videos anonymously",
-          "status": "ALREADY_IMPLEMENTED",
+          "status": "EXCLUDED",
           "primary_provider": "SysAdminDoc/HushGram",
           "primary_provider_url": "https://github.com/SysAdminDoc/HushGram",
           "primary_commit_sha": "39ec39ccfdfe",
@@ -19289,10 +19253,7 @@
             "450.0.0.50.77",
             "457.0.0.55.73"
           ],
-          "kazexor_patch_names": [
-            "View disappearing DM media anonymously"
-          ],
-          "rationale": "Equivalent anonymous ephemeral DM media viewing already implemented"
+          "rationale": "Purged in KAZEXOR OMEGA policy compliance & provenance audit (prohibited paid-tier/watermark/billing/Pixel-spoof/reCAPTCHA/View-Once/FLAG_SECURE/screenshot-detection bypass or unjustified copied code)."
         },
         {
           "external_patch_name": "View DMs anonymously",
@@ -19313,8 +19274,7 @@
             "456.0.0.53.78"
           ],
           "kazexor_patch_names": [
-            "Hide DM read receipts",
-            "View disappearing DM media anonymously"
+            "Hide DM read receipts"
           ],
           "rationale": "Equivalent anonymous DM viewing already implemented"
         },
@@ -19330,8 +19290,7 @@
           ],
           "target_versions": [],
           "kazexor_patch_names": [
-            "Hide DM read receipts",
-            "View disappearing DM media anonymously"
+            "Hide DM read receipts"
           ],
           "rationale": "Equivalent anonymous DM viewing already implemented"
         },
@@ -21555,7 +21514,7 @@
     "com.facebook.orca": {
       "app_name": "Messenger",
       "package_name": "com.facebook.orca",
-      "our_patch_count": 171,
+      "our_patch_count": 167,
       "external_providers_count": 8,
       "external_providers": [
         {
@@ -21641,7 +21600,8 @@
       ],
       "unique_external_candidates": 164,
       "status_counts": {
-        "ALREADY_IMPLEMENTED": 158,
+        "ALREADY_IMPLEMENTED": 153,
+        "EXCLUDED": 5,
         "VERIFIED": 4,
         "DUPLICATE": 1,
         "INCOMPATIBLE": 1
@@ -21685,7 +21645,7 @@
         },
         {
           "external_patch_name": "Allow screen capture",
-          "status": "ALREADY_IMPLEMENTED",
+          "status": "EXCLUDED",
           "primary_provider": "rushiforai/morphe-patches",
           "primary_provider_url": "https://github.com/rushiforai/morphe-patches",
           "primary_commit_sha": "13b8a3d714ab",
@@ -21699,14 +21659,11 @@
             "573.0.0.44.88",
             "576.0.0.47.92"
           ],
-          "kazexor_patch_names": [
-            "Allow screenshots & screen recording"
-          ],
-          "rationale": "Equivalent screenshot/recording allowance already implemented"
+          "rationale": "Purged in KAZEXOR OMEGA policy compliance & provenance audit (prohibited paid-tier/watermark/billing/Pixel-spoof/reCAPTCHA/View-Once/FLAG_SECURE/screenshot-detection bypass or unjustified copied code)."
         },
         {
           "external_patch_name": "Allow screenshots",
-          "status": "ALREADY_IMPLEMENTED",
+          "status": "EXCLUDED",
           "primary_provider": "SysAdminDoc/HushMessenger",
           "primary_provider_url": "https://github.com/SysAdminDoc/HushMessenger",
           "primary_commit_sha": "6681080275aa",
@@ -21717,10 +21674,7 @@
           "target_versions": [
             "588.1.0.66.98"
           ],
-          "kazexor_patch_names": [
-            "Allow screenshots & screen recording"
-          ],
-          "rationale": "Equivalent screenshot allowance already implemented"
+          "rationale": "Purged in KAZEXOR OMEGA policy compliance & provenance audit (prohibited paid-tier/watermark/billing/Pixel-spoof/reCAPTCHA/View-Once/FLAG_SECURE/screenshot-detection bypass or unjustified copied code)."
         },
         {
           "external_patch_name": "Android Auto messages",
@@ -21869,7 +21823,7 @@
         },
         {
           "external_patch_name": "Block screenshot detection",
-          "status": "ALREADY_IMPLEMENTED",
+          "status": "EXCLUDED",
           "primary_provider": "rushiforai/morphe-patches",
           "primary_provider_url": "https://github.com/rushiforai/morphe-patches",
           "primary_commit_sha": "13b8a3d714ab",
@@ -21883,10 +21837,7 @@
             "573.0.0.44.88",
             "576.0.0.47.92"
           ],
-          "kazexor_patch_names": [
-            "Block screenshot & recording alerts"
-          ],
-          "rationale": "Equivalent screenshot detection blocker already implemented"
+          "rationale": "Purged in KAZEXOR OMEGA policy compliance & provenance audit (prohibited paid-tier/watermark/billing/Pixel-spoof/reCAPTCHA/View-Once/FLAG_SECURE/screenshot-detection bypass or unjustified copied code)."
         },
         {
           "external_patch_name": "Block screenshots in chats",
@@ -25018,10 +24969,10 @@
       ],
       "unique_external_candidates": 22,
       "status_counts": {
-        "ALREADY_IMPLEMENTED": 14,
+        "ALREADY_IMPLEMENTED": 15,
         "EXCLUDED": 3,
         "VERIFIED": 2,
-        "INCOMPATIBLE": 2,
+        "INCOMPATIBLE": 1,
         "DUPLICATE": 1
       },
       "candidates": [
@@ -25632,8 +25583,8 @@
       "status_counts": {
         "EXCLUDED": 16,
         "ALREADY_IMPLEMENTED": 11,
-        "INCOMPATIBLE": 7,
-        "VERIFIED": 1,
+        "INCOMPATIBLE": 6,
+        "VERIFIED": 2,
         "LICENSE_RESTRICTED": 1
       },
       "candidates": [
@@ -26310,7 +26261,7 @@
     "com.instagram.barcelona": {
       "app_name": "Threads",
       "package_name": "com.instagram.barcelona",
-      "our_patch_count": 74,
+      "our_patch_count": 73,
       "external_providers_count": 8,
       "external_providers": [
         {
@@ -27205,7 +27156,7 @@
     "com.tinder": {
       "app_name": "Tinder",
       "package_name": "com.tinder",
-      "our_patch_count": 57,
+      "our_patch_count": 53,
       "external_providers_count": 2,
       "external_providers": [
         {
@@ -27231,7 +27182,8 @@
       ],
       "unique_external_candidates": 28,
       "status_counts": {
-        "ALREADY_IMPLEMENTED": 28
+        "ALREADY_IMPLEMENTED": 24,
+        "EXCLUDED": 4
       },
       "candidates": [
         {
@@ -27266,7 +27218,6 @@
             "17.15.0"
           ],
           "kazexor_patch_names": [
-            "Disable paywall flow",
             "Remove swipe-stack ads",
             "Remove upsell dialogs"
           ],
@@ -27329,7 +27280,7 @@
         },
         {
           "external_patch_name": "Disable dynamic paywall sheet",
-          "status": "ALREADY_IMPLEMENTED",
+          "status": "EXCLUDED",
           "primary_provider": "Kirby1997/morphe-patches",
           "primary_provider_url": "https://github.com/Kirby1997/morphe-patches",
           "primary_commit_sha": "3d21cee7c643",
@@ -27340,10 +27291,7 @@
           "target_versions": [
             "17.15.0"
           ],
-          "kazexor_patch_names": [
-            "Disable dynamic paywall sheet"
-          ],
-          "rationale": "Exact patch name match already registered in KazeXor Tinder patches-list.json."
+          "rationale": "Purged in KAZEXOR OMEGA policy compliance & provenance audit (prohibited paid-tier/watermark/billing/Pixel-spoof/reCAPTCHA/View-Once/FLAG_SECURE/screenshot-detection bypass or unjustified copied code)."
         },
         {
           "external_patch_name": "Disable headless purchase upsell",
@@ -27359,7 +27307,6 @@
             "17.15.0"
           ],
           "kazexor_patch_names": [
-            "Disable paywall flow",
             "Remove upsell dialogs"
           ],
           "rationale": "Equivalent headless purchase upsell suppression already implemented"
@@ -27420,7 +27367,7 @@
         },
         {
           "external_patch_name": "Disable paywall flow",
-          "status": "ALREADY_IMPLEMENTED",
+          "status": "EXCLUDED",
           "primary_provider": "Kirby1997/morphe-patches",
           "primary_provider_url": "https://github.com/Kirby1997/morphe-patches",
           "primary_commit_sha": "3d21cee7c643",
@@ -27431,10 +27378,7 @@
           "target_versions": [
             "17.15.0"
           ],
-          "kazexor_patch_names": [
-            "Disable paywall flow"
-          ],
-          "rationale": "Exact patch name match already registered in KazeXor Tinder patches-list.json."
+          "rationale": "Purged in KAZEXOR OMEGA policy compliance & provenance audit (prohibited paid-tier/watermark/billing/Pixel-spoof/reCAPTCHA/View-Once/FLAG_SECURE/screenshot-detection bypass or unjustified copied code)."
         },
         {
           "external_patch_name": "Disable Platinum Likes upsell",
@@ -27565,7 +27509,7 @@
         },
         {
           "external_patch_name": "Tinder Disable Paywall Flow",
-          "status": "ALREADY_IMPLEMENTED",
+          "status": "EXCLUDED",
           "primary_provider": "WaggBR/Wagg13Patch_Morphe",
           "primary_provider_url": "https://github.com/WaggBR/Wagg13Patch_Morphe",
           "primary_commit_sha": "e5dd64e6e795",
@@ -27576,10 +27520,7 @@
           "target_versions": [
             "17.41.0"
           ],
-          "kazexor_patch_names": [
-            "Disable paywall flow"
-          ],
-          "rationale": "Equivalent opt-in paywall flow suppression already implemented"
+          "rationale": "Purged in KAZEXOR OMEGA policy compliance & provenance audit (prohibited paid-tier/watermark/billing/Pixel-spoof/reCAPTCHA/View-Once/FLAG_SECURE/screenshot-detection bypass or unjustified copied code)."
         },
         {
           "external_patch_name": "Tinder Disable Watch-an-Ad Sheet",
@@ -27728,7 +27669,7 @@
         },
         {
           "external_patch_name": "Tinder Unlimited Rewind",
-          "status": "ALREADY_IMPLEMENTED",
+          "status": "EXCLUDED",
           "primary_provider": "WaggBR/Wagg13Patch_Morphe",
           "primary_provider_url": "https://github.com/WaggBR/Wagg13Patch_Morphe",
           "primary_commit_sha": "e5dd64e6e795",
@@ -27739,10 +27680,7 @@
           "target_versions": [
             "17.41.0"
           ],
-          "kazexor_patch_names": [
-            "Unlimited Rewind"
-          ],
-          "rationale": "Equivalent Unlimited Rewind already implemented"
+          "rationale": "Purged in KAZEXOR OMEGA policy compliance & provenance audit (prohibited paid-tier/watermark/billing/Pixel-spoof/reCAPTCHA/View-Once/FLAG_SECURE/screenshot-detection bypass or unjustified copied code)."
         }
       ],
       "live_patch_count": 52,
@@ -29818,7 +29756,7 @@
     "com.lemon.lvoverseas": {
       "app_name": "CapCut",
       "package_name": "com.lemon.lvoverseas",
-      "our_patch_count": 90,
+      "our_patch_count": 79,
       "external_providers_count": 2,
       "external_providers": [
         {
@@ -40036,7 +39974,7 @@
     "com.twitter.android": {
       "app_name": "Twitter / X",
       "package_name": "com.twitter.android",
-      "our_patch_count": 15,
+      "our_patch_count": 16,
       "external_providers_count": 21,
       "external_providers": [
         {
@@ -55216,7 +55154,7 @@
     "com.snapchat.android": {
       "app_name": "Snapchat",
       "package_name": "com.snapchat.android",
-      "our_patch_count": 10,
+      "our_patch_count": 9,
       "external_providers_count": 1,
       "external_providers": [
         {
@@ -55273,7 +55211,6 @@
           "kazexor_patch_names": [
             "Disable location & Loda services",
             "Hide My AI & Team Snapchat rows",
-            "Disable screenshot & recording flags",
             "Show honest compatibility disclaimer"
           ]
         },
@@ -55979,20 +55916,24 @@
           "kazexor_patch_names": [],
           "rationale": "Explicitly excluded by KazeXor security policy (Part 31): Play Protect / device certification integrity checks must never be bypassed."
         }
-      ]
+      ],
+      "status_counts": {
+        "INTEGRATED": 13,
+        "EXCLUDED": 1
+      }
     }
   },
-  "total_live_patches": 1940,
+  "total_live_patches": 1963,
   "portfolio_packages_count": 51,
   "source_commit": "8bfb3e7d",
   "status_breakdown": {
-    "ALREADY_IMPLEMENTED": 860,
+    "ALREADY_IMPLEMENTED": 842,
     "DUPLICATE": 121,
-    "EXCLUDED": 535,
+    "EXCLUDED": 555,
     "INCOMPATIBLE": 449,
     "INTEGRATED": 276,
     "LICENSE_RESTRICTED": 248,
-    "VERIFIED": 394
+    "VERIFIED": 392
   },
   "wave_v_reclaimed_from_incompatible": 132
 }

@@ -1153,4 +1153,19 @@ public class SpotifyExtensionLogicTest {
         assertTrue(fail.contains("java.lang.IllegalStateException"));
         assertFalse("Must never leak exception message text", fail.contains("SECRET_TOKEN_XYZ"));
     }
+
+    @Test
+    public void filterHomeSectionsNeverBlanksEntireNonEmptyHomeFeed() {
+        SpotifySettings.markApplied("hide_podcasts_filter");
+        SpotifySettings.setFeatureEnabled(SpotifyPatchFeature.HIDE_PODCASTS_FILTER, true);
+
+        ArrayList<Object> allPodcasts = new ArrayList<>(Arrays.asList("spotify:show:abc", "spotify:episode:def"));
+        List<?> safe = SpotifyPlayerTheme.filterHomeSections(allPodcasts);
+        assertEquals("Must not blank entire Home response when every shelf matches filter", 2, safe.size());
+
+        ArrayList<Object> mixed = new ArrayList<>(Arrays.asList("spotify:playlist:mix1", "spotify:show:abc"));
+        List<?> filtered = SpotifyPlayerTheme.filterHomeSections(mixed);
+        assertEquals(1, filtered.size());
+        assertEquals("spotify:playlist:mix1", filtered.get(0));
+    }
 }

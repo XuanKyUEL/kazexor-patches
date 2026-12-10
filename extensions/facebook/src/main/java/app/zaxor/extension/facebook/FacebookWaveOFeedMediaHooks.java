@@ -405,7 +405,7 @@ public final class FacebookWaveOFeedMediaHooks {
     }
 
     public static Object filterAffiliateObject(Object obj) {
-        if (obj == null) return null;
+        if (obj == null || obj instanceof CharSequence) return obj;
         if (isWaveOActive("hide_affiliate_links")) {
             FacebookLogger.recordHit("affiliate_obj_hidden");
             return null;

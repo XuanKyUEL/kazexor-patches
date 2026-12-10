@@ -62,7 +62,6 @@ public final class SettingsStatus {
     public static boolean customAccentColor() { return false; }
     public static boolean appLock() { return false; }
     public static boolean recentsPrivacyShield() { return false; }
-    public static boolean allowScreenshots() { return false; }
     public static boolean perAppProxy() { return false; }
     public static boolean highRefreshRate() { return false; }
     public static boolean disableHdrBoost() { return false; }

@@ -1,5 +1,5 @@
 // extensions/brave/src/main/java/app/zaxor/extension/brave/BraveSettingsDialog.java
-// Java / Android API 26+ / Aurora X0R v4.0 Control Hub for Brave X0R (96 Global Languages + 9 RTL + Support Center)
+// Java / Android API 26+ / Aurora X0R v4.0 Control Hub for Brave X0R (222 Languages + 26 Variants, 17 RTL + Support Center)
 
 package app.zaxor.extension.brave;
 
@@ -73,7 +73,7 @@ public final class BraveSettingsDialog extends Dialog {
                 ACCENT_CORAL,
                 "https://github.com/k4z3x0r/kazexor-patches",
                 new String[]{
-                        "Aurora X0R v4.0 UI Engine (5-Mode Theme Studio, Follow System, 96 Global Languages, 9 RTL & Support Center)",
+                        "Aurora X0R v4.0 UI Engine (5-Mode Theme Studio, Follow System, 222 Languages + 26 Variants, 17 RTL & Support Center)",
                         "26 verified non-root patches for Brave Stable, Beta & Nightly: Zero-I/O Startup, AMOLED Black, 120Hz+, Clean NTP, Bloat Stripper, Tracking Sanitizer & Sensor Privacy",
                         "Strict Ethics: Paid Brave Origin / VPN / Leo subscription entitlements remain untouched",
                         "GPL-3.0 credits: heval99/Heval-Morphe-Patches, kveld9/kveld-morphe-patches, dh6k/morphe-patches, zimza1abim/kanye-morphe-patches & beepboopmachine/brave-patches"

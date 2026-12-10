@@ -75,12 +75,13 @@ object MessengerConstants {
     val COMPATIBILITY_MESSENGER = Compatibility(
         name = "Messenger",
         packageName = PACKAGE_NAME,
-        description = "Meta Messenger with Zaxor X0R 163-patch non-root privacy, biometric lock, URL cleaner, ad/Meta AI removal, media quality, power tools, Material You, and Studio v5 bilingual control hub.",
+        description = "Meta Messenger with Zaxor X0R 167-patch non-root privacy, biometric lock, URL cleaner, ad/Meta AI removal, media quality, power tools, Material You, and Aurora X0R v4.0 control hub.",
         apkFileType = ApkFileType.APK,
         appIconColor = 0x0A66FF,
         formFactor = FormFactor.MOBILE,
         signatures = setOf(META_CERT_SHA256_API33, META_CERT_SHA256_LEGACY),
         targets = listOf(
+            AppTarget(version = "590.0.0.12.199", minSdk = 28),
             AppTarget(version = "589.0.0.118.98", minSdk = 28),
             AppTarget(version = "588.1.0.66.98", minSdk = 28),
             AppTarget(version = null, isExperimental = true, minSdk = 28),
@@ -111,11 +112,8 @@ internal object MessengerFeatureId {
     const val HIDE_TYPING_INDICATOR = "hide_typing_indicator"
     const val APPEAR_OFFLINE = "appear_offline"
     const val ANONYMOUS_STORIES = "anonymous_stories"
-    const val QUICKSNAP_VIEWONCE_REPLAY = "quicksnap_viewonce_replay"
     const val KEEP_UNSENT_MESSAGES = "keep_unsent_messages"
     const val MESSAGE_LOG = "message_log"
-    const val ALLOW_SCREENSHOTS = "allow_screenshots"
-    const val BLOCK_SCREENSHOT_DETECTION = "block_screenshot_detection"
     const val SECURE_CHAT = "secure_chat"
     const val BLOCK_META_AI_CHATS = "block_meta_ai_chats"
     const val STOP_NEARBY_SCANS = "stop_nearby_scans"
@@ -190,7 +188,6 @@ internal object MessengerFeatureId {
     const val FIX_CHAT_HEAD_VIDEO = "fix_chat_head_video"
     const val CHANGE_PHOTOS_PICKER_PACKAGE = "change_photos_picker_package"
     const val FIX_PHOTOS_PICKER = "fix_photos_picker"
-    const val SAVE_QUICKSNAP_VIEWONCE = "save_quicksnap_viewonce"
     const val SAVE_ANY_STORY = "save_any_story"
     const val SAVE_VOICE_MESSAGES = "save_voice_messages"
     const val SAVE_VOICE_BUTTON = "save_voice_button"
@@ -261,7 +258,6 @@ internal object MessengerFeatureId {
     const val SLIDE_CHAT_TRANSITIONS = "slide_chat_transitions"
     const val THIN_STORY_RINGS = "thin_story_rings"
     const val SQUARE_PROFILE_PICTURES = "square_profile_pictures"
-    const val SMALLER_STORIES_ROW = "smaller_stories_row"
     const val INVISIBLE_BUTTONS = "invisible_buttons"
     const val CUSTOM_HOME_HEADER = "custom_home_header"
     const val CUSTOM_LAUNCHER_ICON = "custom_launcher_icon"
@@ -280,8 +276,6 @@ internal object MessengerFeatureId {
     const val PRE_SEND_EXIF_SCRUBBER = "pre_send_exif_scrubber"
     const val VOICE_SPEED_MEMORY = "voice_speed_memory"
     const val METERED_MEDIA_PRELOAD_GUARD = "metered_media_preload_guard"
-    const val COMPACT_REPLY_QUOTE_PREVIEW = "compact_reply_quote_preview"
-    const val HIGH_CONTRAST_CHAT_TIMESTAMPS = "high_contrast_chat_timestamps"
     const val DOUBLE_BACK_EXIT_GUARD = "double_back_exit_guard"
     const val THERMAL_SCROLL_GOVERNOR = "thermal_scroll_governor"
 }

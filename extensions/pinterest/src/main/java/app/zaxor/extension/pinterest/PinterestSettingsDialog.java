@@ -54,7 +54,7 @@ public final class PinterestSettingsDialog extends Dialog {
                 ACCENT_RED, ACCENT_CORAL, ACCENT_GOLD,
                 "https://github.com/k4z3x0r/kazexor-patches",
                 new String[]{
-                        "Aurora X0R v4.0 UI Engine (5-Mode Theme Studio, Follow System, 96 Global Languages, 9 RTL & Support Center)",
+                        "Aurora X0R v4.0 UI Engine (5-Mode Theme Studio, Follow System, 222 Languages + 26 Variants, 17 RTL & Support Center)",
                         "16 zero-R8 non-root patches for Pinterest 14.20–14.46+: Promoted Pins & Ad Views neutralizer, Shopping Pin filter, AppsFlyer/Bugsnag/Firebase/Engage/AdMob deactivation, Clean Share/Copy Links & Side-by-Side Clone",
                         "GPL-3.0 credits: SouBryan/pinterest-morphed, SysAdminDoc/HushPinterest, browzomje/browzomje-patches, archivesteak/Quest, ineednotitle/Proteus-Patches, binarymend/morphe-patches & Mubelotix/my-morphe-patches"
                 }

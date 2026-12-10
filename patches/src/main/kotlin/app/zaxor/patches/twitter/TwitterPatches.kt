@@ -1,5 +1,5 @@
 // patches/src/main/kotlin/app/zaxor/patches/twitter/TwitterPatches.kt
-// Kotlin / Morphe Patcher 2.7 (JVM 11, Android API 26) / 15 Non-Root Policy-Clean Patches for X / Twitter X0R
+// Kotlin / Morphe Patcher 2.7 (JVM 11, Android API 26) / 16 Non-Root Policy-Clean Patches for X / Twitter X0R
 // GPL-3.0 credits (incl. §7(b)): crimera/piko (969c49f), MorpheApp
 
 package app.zaxor.patches.twitter
@@ -146,7 +146,7 @@ internal object TwShareSheetUrlFingerprint : Fingerprint(
 @Suppress("unused")
 val twitterSettingsMenuPatch = patch(
     name = "X / Twitter X0R Settings Hub",
-    description = "Embeds the Aurora X0R v4.0 Control Hub (96 global languages, 9 RTL, 5-mode Theme Studio, Support Center, live toggles & hook diagnostics) plus unified Feature Switch engine across Classic X & NewX.",
+    description = "Embeds the Aurora X0R v4.0 Control Hub (222 languages + 26 variants, 17 RTL, 5-mode Theme Studio, Support Center, live toggles & hook diagnostics) plus unified Feature Switch engine across Classic X & NewX.",
     default = true,
 ) {
     compatibleWith(COMPATIBILITY_TWITTER)
@@ -201,17 +201,76 @@ val twitterSettingsMenuPatch = patch(
 }
 
 // 2–4. Ads, Recommendations, Premium/Grok Upsells
+private val TW_TIMELINE_JSON_MODEL_MARKERS = setOf(
+    "JsonTimelineTweet;",
+    "JsonTimelineTrend;",
+    "JsonTimelineItem;",
+    "JsonTimelineModuleItem;",
+    "JsonTimelineCard;",
+    "JsonTimelineEntry;",
+)
+
+private val TW_SKIP_MODEL_METHODS = setOf("<init>", "<clinit>", "toString", "hashCode", "clone", "getClass")
+
 @Suppress("unused")
 val twitterRemoveAdsPatch = patch(
     name = "Remove ads & promoted posts",
-    description = "Disables SSP ad client context and suppresses promoted timeline entries. Toggleable live in the X0R Hub.",
+    description = "Suppresses ad FeatureSwitches and drops promoted timeline tweets, trends, and cards in Classic X & NewX JSON model converters. Toggleable live in the X0R Hub.",
     default = true,
 ) {
     compatibleWith(COMPATIBILITY_TWITTER)
     category(CATEGORY_ADS)
     dependsOn(twitterSettingsMenuPatch)
     extendWith(EXTENSION_FILE)
-    execute { markTwitterFeatureApplied(TwitterFeatureId.REMOVE_ADS) }
+    execute {
+        markTwitterFeatureApplied(TwitterFeatureId.REMOVE_ADS)
+
+        // Structural zero-R8 promoted timeline entry filter across LoganSquare/URT JSON model converters.
+        val candidateTypes = linkedSetOf<String>()
+        classDefForEach { cls ->
+            val t = cls.type
+            if (t.startsWith("Lapp/zaxor/")) return@classDefForEach
+            val isKnownTimelineJson = TW_TIMELINE_JSON_MODEL_MARKERS.any { t.endsWith(it) }
+            val hasPromotedField = cls.instanceFields.any { f ->
+                val fn = f.name.lowercase()
+                val ft = f.type.lowercase()
+                fn.contains("promoted") || fn.contains("admetadata") ||
+                    ft.contains("promoted") || ft.contains("admetadata")
+            }
+            if (isKnownTimelineJson || (t.contains("/json/timeline/") && hasPromotedField)) {
+                candidateTypes += t
+            }
+        }
+        for (clsType in candidateTypes) {
+            val mutCls = mutableClassDefBy(clsType)
+            for (m in mutCls.methods) {
+                if (AccessFlags.STATIC.isSet(m.accessFlags) ||
+                    AccessFlags.ABSTRACT.isSet(m.accessFlags) ||
+                    AccessFlags.SYNTHETIC.isSet(m.accessFlags) ||
+                    m.name in TW_SKIP_MODEL_METHODS ||
+                    m.parameterTypes.isNotEmpty() ||
+                    !m.returnType.startsWith("L") ||
+                    m.returnType == "Ljava/lang/String;" ||
+                    m.implementation == null ||
+                    twLocalRegs(m) < 1
+                ) {
+                    continue
+                }
+                val orig = m.getInstruction(0)
+                m.addInstructionsWithLabels(
+                    0,
+                    """
+                        invoke-static/range { p0 .. p0 }, $CORE_CLASS->shouldDropPromotedJsonModel(Ljava/lang/Object;)Z
+                        move-result v0
+                        if-eqz v0, :tw_keep_timeline_model
+                        const/4 v0, 0x0
+                        return-object v0
+                    """.trimIndent(),
+                    ExternalLabel("tw_keep_timeline_model", orig),
+                )
+            }
+        }
+    }
 }
 
 @Suppress("unused")
@@ -367,6 +426,19 @@ val twitterDisableImmersivePlayerPatch = patch(
     dependsOn(twitterSettingsMenuPatch)
     extendWith(EXTENSION_FILE)
     execute { markTwitterFeatureApplied(TwitterFeatureId.DISABLE_IMMERSIVE_PLAYER) }
+}
+
+@Suppress("unused")
+val twitterHideFullscreenStatusBarPatch = patch(
+    name = "Hide status bar in fullscreen video",
+    description = "Hides the Android status bar with display-cutout support during fullscreen video and media playback, restoring it cleanly when disabled or exited.",
+    default = true,
+) {
+    compatibleWith(COMPATIBILITY_TWITTER)
+    category(CATEGORY_TIMELINE)
+    dependsOn(twitterSettingsMenuPatch)
+    extendWith(EXTENSION_FILE)
+    execute { markTwitterFeatureApplied(TwitterFeatureId.HIDE_FULLSCREEN_STATUS_BAR) }
 }
 
 // 11–12. Block X Lite Redirect, Disable Auto Refresh

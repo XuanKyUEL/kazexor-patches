@@ -509,16 +509,6 @@ public enum PhotosPatchFeature {
             Section.SYSTEM_COEXIST,
             true
     ),
-    SPOOF_FEATURES(
-            "spoof_features",
-            "Spoof features",
-            "Giả lập Pixel (Sao lưu không giới hạn)",
-            "Spoofs a Pixel XL / Pixel 5 / Auto device identity and system features for unlimited Google Photos backup.",
-            "Giả lập danh tính thiết bị Pixel XL / Pixel 5 / Tự động và tính năng hệ thống để sao lưu không giới hạn.",
-            false,
-            Section.SYSTEM_COEXIST,
-            true
-    ),
     HEADPHONE_AUTOPAUSE(
             "headphone_autopause",
             "Headphone disconnect auto-pause",

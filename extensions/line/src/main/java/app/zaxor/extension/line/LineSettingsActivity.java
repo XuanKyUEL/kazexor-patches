@@ -80,7 +80,7 @@ public final class LineSettingsActivity extends Activity {
                     Color.parseColor("#4CE68A"),
                     "https://github.com/k4z3x0r/kazexor-patches",
                     new String[]{
-                            "Aurora X0R v4.0 Engine (5-Mode Theme Studio, 96 Global Languages, 9 RTL & Support Center)",
+                            "Aurora X0R v4.0 Engine (5-Mode Theme Studio, 222 Languages + 26 Variants, 17 RTL & Support Center)",
                             "9 non-root policy-clean patches for LINE 26.18–26.19: Ad View Hider, Telemetry Shield, New Badges & Recents Privacy",
                             "GPL-3.0 credits: andrewliang25/morphe-patches, uta-a/linimal & MorpheApp"
                     }

@@ -1,5 +1,5 @@
 // patches/src/main/kotlin/app/zaxor/patches/facebook/shared/FacebookConstants.kt
-// Kotlin / Morphe Patcher 2.7 (JVM 11, Android API 26) / Canonical Facebook X0R Wave V constants & 170 Zero-Stub Feature IDs
+// Kotlin / Morphe Patcher 2.7 (JVM 11, Android API 26) / Canonical Facebook X0R Wave V constants & 168 Zero-Stub Feature IDs
 
 package app.zaxor.patches.facebook.shared
 
@@ -64,7 +64,6 @@ internal object FacebookConstants {
     const val BROWSER_LITE_DI_DESC = "Lcom/facebook/browser/litev2/lite/BrowserLiteDIActivity;"
     const val BROWSER_LITE_ORIG_DESC = "Lcom/facebook/browser/lite/BrowserLiteActivity;"
     const val ATTRIBUTION_PROVIDER_DESC = "Lcom/facebook/katana/provider/AttributionIdProvider\$Impl;"
-    const val SCREENSHOT_OBSERVER_DESC = "Lcom/facebook/screenshot/ScreenshotContentObserver;"
     const val LIVE_SHARE_DIALOG_MODEL_DESC =
         "Lcom/facebook/facecast/display/sharedialog/utils/LiveStreamingShareDialogModel;"
 
@@ -91,7 +90,7 @@ internal object FacebookConstants {
     val COMPATIBILITY_FACEBOOK = Compatibility(
         name = "Facebook",
         packageName = PACKAGE_NAME,
-        description = "Customize Facebook with Facebook X0R (Aurora X0R Wave P+S+V Superset, 171 zero-stub verified patches): " +
+        description = "Customize Facebook with Facebook X0R (Aurora X0R Wave P+S+V Superset, 169 zero-stub verified patches): " +
             "Ads & Commercial (Sponsored Feed, Stories, Reels, Marketplace, Search, Profile, Affiliate Links, Ad Prefetch, Audience Network, Instant Games, Promo Notifications, Marketplace & Watch Promo Banners), " +
             "Feed & AI Clean-Up (Suggested/PYMK, PYMK in Groups & Search, Inline Reels, Create Story & Reel Cards, Meta AI Feed/Questions/Search/Comment Summaries, AI-Detected Posts, Advanced Content/Source/Language Filters, Post Prompts, Full Text, Fold Long Text, Auto-Translation Off, See Who Shared, Photo Carousel, Action Row & Menu Customizer, Confirm Like/Follow, Profile Pictures), " +
             "Native Downloads (Photo, Video, Reel, Story), " +
@@ -241,12 +240,10 @@ internal object FacebookFeatureId {
     const val HOME_HEADER_TEXT = "home_header_text"
     const val CUSTOM_LAUNCHER_ICON = "custom_launcher_icon"
 
-    // 9. Privacy & Anti-Tracking (13)
+    // 9. Privacy & Anti-Tracking (11)
     const val BLOCK_AD_TELEMETRY = "block_ad_telemetry"
-    const val BLOCK_SCREENSHOT_DETECTION = "block_screenshot_detection"
     const val SANITIZE_SHARING_LINKS = "sanitize_sharing_links"
     const val OPEN_LINKS_EXTERNALLY = "open_links_externally"
-    const val ALLOW_SCREENSHOTS = "allow_screenshots"
     const val HIDE_CHAT_READ_RECEIPTS = "hide_chat_read_receipts"
     const val HIDE_TYPING_INDICATOR = "hide_typing_indicator"
     const val DONT_SAVE_SEARCH_HISTORY = "dont_save_search_history"
@@ -432,12 +429,10 @@ internal object FacebookFeatureId {
         USE_SYSTEM_FONT,
         HOME_HEADER_TEXT,
         CUSTOM_LAUNCHER_ICON,
-        // 9. Privacy (13)
+        // 9. Privacy (11)
         BLOCK_AD_TELEMETRY,
-        BLOCK_SCREENSHOT_DETECTION,
         SANITIZE_SHARING_LINKS,
         OPEN_LINKS_EXTERNALLY,
-        ALLOW_SCREENSHOTS,
         HIDE_CHAT_READ_RECEIPTS,
         HIDE_TYPING_INDICATOR,
         DONT_SAVE_SEARCH_HISTORY,

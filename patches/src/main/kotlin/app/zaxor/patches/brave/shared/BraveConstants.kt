@@ -38,7 +38,7 @@ internal object BraveConstants {
 
     private const val BRAVE_DESCRIPTION =
         "Customize Brave Browser (Stable, Beta & Nightly) with Brave X0R: Aurora X0R v4.0 Control Hub " +
-            "(96 languages + 9 RTL + Support Center), Zero-I/O Startup Optimization, AMOLED Black Theme, " +
+            "(222 languages + 26 variants, 17 RTL + Support Center), Zero-I/O Startup Optimization, AMOLED Black Theme, " +
             "120Hz+ Max Refresh Rate, Clean New Tab Page, 4-Column NTP Grid, Turn Off Brave News, " +
             "Strip Wallet/Leo/News/VPN Menu & Settings Bloat, Block Telemetry/Crashpad/P3A, Tracking URL Sanitizer, " +
             "Block Motion Sensors, Stop ContentCapture & Background Wakeups, Keep All Tabs Loaded, " +

@@ -23,77 +23,8 @@ import java.util.concurrent.Executor;
 public final class TinderPrivacyBridge {
 
     private static final Handler MAIN_HANDLER = new Handler(Looper.getMainLooper());
-    private static volatile Method mRegisterScreenCapture;
-    private static volatile Method mUnregisterScreenCapture;
-    private static volatile Method mAddScreenRecording;
-    private static volatile Method mRemoveScreenRecording;
 
     private TinderPrivacyBridge() {
-    }
-
-    // ---- Anti-Screenshot & Screen-Recording Detection (API 34/35 reflection — 100% API 26 safe!) ----
-
-    public static void registerScreenCaptureCallback(Activity activity, Executor executor, Object callback) {
-        if (activity == null || executor == null || callback == null) return;
-        if (TinderHooks.shouldBlockScreenshotDetection()) return;
-        if (Build.VERSION.SDK_INT < 34) return;
-        try {
-            Method m = mRegisterScreenCapture;
-            if (m == null) {
-                Class<?> cbCls = Class.forName("android.app.Activity$ScreenCaptureCallback");
-                m = Activity.class.getMethod("registerScreenCaptureCallback", Executor.class, cbCls);
-                mRegisterScreenCapture = m;
-            }
-            m.invoke(activity, executor, callback);
-        } catch (Throwable ignored) {
-        }
-    }
-
-    public static void unregisterScreenCaptureCallback(Activity activity, Object callback) {
-        if (activity == null || callback == null || Build.VERSION.SDK_INT < 34) return;
-        try {
-            Method m = mUnregisterScreenCapture;
-            if (m == null) {
-                Class<?> cbCls = Class.forName("android.app.Activity$ScreenCaptureCallback");
-                m = Activity.class.getMethod("unregisterScreenCaptureCallback", cbCls);
-                mUnregisterScreenCapture = m;
-            }
-            m.invoke(activity, callback);
-        } catch (Throwable ignored) {
-            // Safe if callback was never registered because blocking was active.
-        }
-    }
-
-    public static int addScreenRecordingCallback(WindowManager wm, Executor executor, Object consumer) {
-        if (wm == null || executor == null || consumer == null) return 0;
-        if (TinderHooks.shouldBlockScreenshotDetection()) return 0;
-        if (Build.VERSION.SDK_INT < 35) return 0;
-        try {
-            Method m = mAddScreenRecording;
-            if (m == null) {
-                Class<?> consCls = Class.forName("java.util.function.Consumer");
-                m = WindowManager.class.getMethod("addScreenRecordingCallback", Executor.class, consCls);
-                mAddScreenRecording = m;
-            }
-            Object r = m.invoke(wm, executor, consumer);
-            return (r instanceof Integer) ? (Integer) r : 0;
-        } catch (Throwable ignored) {
-            return 0;
-        }
-    }
-
-    public static void removeScreenRecordingCallback(WindowManager wm, Object consumer) {
-        if (wm == null || consumer == null || Build.VERSION.SDK_INT < 35) return;
-        try {
-            Method m = mRemoveScreenRecording;
-            if (m == null) {
-                Class<?> consCls = Class.forName("java.util.function.Consumer");
-                m = WindowManager.class.getMethod("removeScreenRecordingCallback", consCls);
-                mRemoveScreenRecording = m;
-            }
-            m.invoke(wm, consumer);
-        } catch (Throwable ignored) {
-        }
     }
 
     // ---- Ghost Typing Indicator (Scarlet WebSocket interface) ----
@@ -194,12 +125,6 @@ public final class TinderPrivacyBridge {
 
     public static void dismissRewardedVideoIfBlocked(Object dialogFragment) {
         if (dialogFragment != null && TinderHooks.shouldBlockRewardedVideo()) {
-            dismissDialogQuietly(dialogFragment);
-        }
-    }
-
-    public static void dismissDynamicPaywallIfBlocked(Object dialogFragment) {
-        if (dialogFragment != null && TinderHooks.shouldBlockDynamicPaywall()) {
             dismissDialogQuietly(dialogFragment);
         }
     }

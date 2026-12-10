@@ -47,7 +47,7 @@ val hideKeywordMessagesPatch = bytecodePatch(
         markMessengerFeatureApplied(MessengerFeatureId.HIDE_KEYWORD_MESSAGES)
         var hooked = 0
 
-        // 1) Discover BOTH row text interface (0-arg getter before "text=") and list wrapper interface
+        // 1) Discover BOTH row text interface (0-arg getter before "text="/"text") and list wrapper interface
         var rowIfaceType: String? = null
         var listIfaceType: String? = null
         var textGetterName: String? = null
@@ -56,14 +56,20 @@ val hideKeywordMessagesPatch = bytecodePatch(
             for (m in cls.methods) {
                 val code = m.implementation?.instructions?.toList() ?: continue
                 val strs = m.stringConstants()
-                if ("text=" !in strs || "message_id=" !in strs || "is_unsent=" !in strs) continue
+                val textKey = when {
+                    "text=" in strs && "message_id=" in strs && "is_unsent=" in strs -> "text="
+                    "text" in strs && "message_id" in strs && "is_unsent" in strs && "translated_text" in strs -> "text"
+                    else -> continue
+                }
                 val textStrIdx = code.indexOfFirst { ins ->
-                    ((ins as? ReferenceInstruction)?.reference as? StringReference)?.string == "text="
+                    ((ins as? ReferenceInstruction)?.reference as? StringReference)?.string == textKey
                 }
                 if (textStrIdx <= 0) continue
-                // Find the 0-arg INVOKE_INTERFACE returning String right before "text="
-                val getterRef = (textStrIdx - 1 downTo maxOf(0, textStrIdx - 8)).mapNotNull { j ->
-                    if (code[j].opcode != Opcode.INVOKE_INTERFACE) return@mapNotNull null
+                // Find the 0-arg INVOKE_INTERFACE(/RANGE) returning String right before textKey
+                val getterRef = (textStrIdx - 1 downTo maxOf(0, textStrIdx - 16)).mapNotNull { j ->
+                    if (code[j].opcode != Opcode.INVOKE_INTERFACE &&
+                        code[j].opcode != Opcode.INVOKE_INTERFACE_RANGE
+                    ) return@mapNotNull null
                     val ref = (code[j] as? ReferenceInstruction)?.reference as? MethodReference ?: return@mapNotNull null
                     if (ref.returnType == "Ljava/lang/String;" && ref.parameterTypes.isEmpty()) ref else null
                 }.firstOrNull()
@@ -76,7 +82,7 @@ val hideKeywordMessagesPatch = bytecodePatch(
             }
         }
 
-        // Hook all concrete implementors of rowIfaceType (0-arg text getter) AND listIfaceType ((I)String delegators)
+        // Hook all concrete implementors of rowIfaceType (0-arg text getter) AND (I)String delegators calling rIface->gName
         val rIface = rowIfaceType
         val lIface = listIfaceType
         val gName = textGetterName
@@ -87,12 +93,11 @@ val hideKeywordMessagesPatch = bytecodePatch(
                 if (cls.type.startsWith(EXTENSION_PREFIX)) return@classDefForEach
                 val implsRow = rIface in cls.interfaces
                 val implsList = lIface != null && lIface in cls.interfaces
-                if (!implsRow && !implsList) return@classDefForEach
                 for (m in cls.methods) {
                     if (AccessFlags.STATIC.isSet(m.accessFlags) || m.implementation == null) continue
                     if (m.returnType != "Ljava/lang/String;") continue
                     val isDirectMatch = implsRow && m.name == gName && m.parameterTypes.isEmpty()
-                    val delegatesToGetter = implsList &&
+                    val delegatesToGetter = (implsList || cls.interfaces.isNotEmpty()) &&
                         m.parameterTypes.map { it.toString() } == listOf("I") &&
                         m.implementation!!.instructions.any { ins ->
                             val ref = (ins as? ReferenceInstruction)?.reference as? MethodReference

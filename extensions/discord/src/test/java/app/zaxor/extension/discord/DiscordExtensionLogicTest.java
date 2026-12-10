@@ -30,7 +30,7 @@ public class DiscordExtensionLogicTest {
 
     @Test
     public void testFeatureCountAndUniqueIds() {
-        assertEquals(218, DiscordPatchFeature.values().length);
+        assertEquals(59, DiscordPatchFeature.values().length);
         Set<String> ids = new HashSet<>();
         for (DiscordPatchFeature f : DiscordPatchFeature.values()) {
             assertTrue("Duplicate id: " + f.id, ids.add(f.id));
@@ -165,6 +165,83 @@ public class DiscordExtensionLogicTest {
         assertEquals("", DiscordHooks.handleWaveVKvGet("discord_pin_hash"));
         assertEquals("saved", DiscordHooks.handleWaveVKvSet("voice_ledger", ""));
         assertEquals("", DiscordHooks.handleWaveVKvGet("voice_ledger"));
+    }
+
+    @Test
+    public void testSafFontAndColorEmojiImportValidationAndSerialization() throws Exception {
+        java.io.File tmpDir = java.nio.file.Files.createTempDirectory("discord_font_import_test").toFile();
+        try {
+            // 1. Valid SFNT TrueType header accepted for custom UI font
+            byte[] validTtf = new byte[28];
+            validTtf[0] = 0x00; validTtf[1] = 0x01; validTtf[2] = 0x00; validTtf[3] = 0x00; // SFNT 1.0
+            validTtf[4] = 0x00; validTtf[5] = 0x01; // numTables = 1
+            validTtf[12] = 'n'; validTtf[13] = 'a'; validTtf[14] = 'm'; validTtf[15] = 'e';
+            DiscordNativeWaveO.FontImportResult fontRes = DiscordNativeWaveO.importFontStreamToDir(
+                    tmpDir, new java.io.ByteArrayInputStream(validTtf), "../Inter\\Bold.ttf", false, false);
+            assertTrue(fontRes.ok);
+            assertEquals("..InterBold.ttf", fontRes.displayName);
+            assertEquals("..InterBold.ttf", DiscordNativeWaveO.readImportedNameFromDir(
+                    tmpDir, "custom_font.ttf", "custom_font.name", "Custom Font"));
+
+            // 2. Non-font bytes rejected cleanly without leaving temp files behind
+            DiscordNativeWaveO.FontImportResult badMagic = DiscordNativeWaveO.importFontStreamToDir(
+                    tmpDir, new java.io.ByteArrayInputStream("NOT_A_FONT_HEADER_1234".getBytes(java.nio.charset.StandardCharsets.UTF_8)),
+                    "evil.bin", false, false);
+            assertFalse(badMagic.ok);
+            assertEquals("not_a_font", badMagic.errorCode);
+
+            // 3. Plain TTF without CBDT/COLR/sbix/SVG rejected for Color-Emoji pack
+            DiscordNativeWaveO.FontImportResult plainAsEmoji = DiscordNativeWaveO.importFontStreamToDir(
+                    tmpDir, new java.io.ByteArrayInputStream(validTtf), "plain.ttf", true, false);
+            assertFalse(plainAsEmoji.ok);
+            assertEquals("no_color_emoji_table", plainAsEmoji.errorCode);
+
+            // 4. Valid SFNT with COLR table accepted for Color-Emoji pack
+            byte[] validEmoji = new byte[28];
+            validEmoji[0] = 0x00; validEmoji[1] = 0x01; validEmoji[2] = 0x00; validEmoji[3] = 0x00;
+            validEmoji[4] = 0x00; validEmoji[5] = 0x01;
+            validEmoji[12] = 'C'; validEmoji[13] = 'O'; validEmoji[14] = 'L'; validEmoji[15] = 'R';
+            DiscordNativeWaveO.FontImportResult emojiRes = DiscordNativeWaveO.importFontStreamToDir(
+                    tmpDir, new java.io.ByteArrayInputStream(validEmoji), "NotoColorEmoji.ttf", true, false);
+            assertTrue(emojiRes.ok);
+            assertEquals("NotoColorEmoji.ttf", emojiRes.displayName);
+            assertEquals("NotoColorEmoji.ttf", DiscordNativeWaveO.readImportedNameFromDir(
+                    tmpDir, "custom_emoji.ttf", "custom_emoji.name", "Custom Emoji Pack"));
+
+            // 5. Concurrent serialized imports leave zero stale temp files and succeed cleanly
+            final java.util.concurrent.atomic.AtomicInteger successes = new java.util.concurrent.atomic.AtomicInteger(0);
+            Thread t1 = new Thread(() -> {
+                for (int i = 0; i < 8; i++) {
+                    if (DiscordNativeWaveO.importFontStreamToDir(
+                            tmpDir, new java.io.ByteArrayInputStream(validTtf), "FontA_" + i + ".ttf", false, false).ok) {
+                        successes.incrementAndGet();
+                    }
+                }
+            });
+            Thread t2 = new Thread(() -> {
+                for (int i = 0; i < 8; i++) {
+                    if (DiscordNativeWaveO.importFontStreamToDir(
+                            tmpDir, new java.io.ByteArrayInputStream(validEmoji), "EmojiB_" + i + ".ttf", true, false).ok) {
+                        successes.incrementAndGet();
+                    }
+                }
+            });
+            t1.start(); t2.start();
+            t1.join(5000L); t2.join(5000L);
+            assertEquals(16, successes.get());
+
+            // 6. Clean removal
+            assertTrue(DiscordNativeWaveO.removeImportedFromDir(tmpDir, false));
+            assertTrue(DiscordNativeWaveO.removeImportedFromDir(tmpDir, true));
+            assertEquals("", DiscordNativeWaveO.readImportedNameFromDir(tmpDir, "custom_font.ttf", "custom_font.name", ""));
+            assertEquals("", DiscordNativeWaveO.readImportedNameFromDir(tmpDir, "custom_emoji.ttf", "custom_emoji.name", ""));
+        } finally {
+            java.io.File[] leftover = tmpDir.listFiles();
+            if (leftover != null) {
+                for (java.io.File f : leftover) f.delete();
+            }
+            tmpDir.delete();
+        }
     }
 
     private static final class InMemoryPrefs implements SharedPreferences {

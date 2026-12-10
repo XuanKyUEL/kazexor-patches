@@ -274,8 +274,8 @@ public final class InstagramWaveOSystemInnovationsHelpers {
     public static int adjustHiddenHomeBackDepth(List<?> history, int depth) {
         if (!isWaveOActive("hidden_home_back_exit")) return depth;
         if (depth <= 1) return depth;
-        boolean homeHidden = InstagramSettings.isActive(InstagramPatchFeature.HIDE_HOME_FEED)
-                || InstagramSettings.isActive(InstagramPatchFeature.CHAT_ONLY_MODE);
+        boolean homeHidden = false
+                || false;
         if (homeHidden && depth == 2) {
             return 1; // Leave cleanly instead of bouncing back onto hidden Home
         }

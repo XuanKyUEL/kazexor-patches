@@ -50,33 +50,27 @@ class InstagramExtensionSyncTest {
         hideShoppingAndPromosPatch,
         hideThreadsCrosspostsPatch,
         hideBoostPromoteUpsellsPatch,
-        // 4. Privacy & Ghost Mode (14)
+        // 4. Privacy & Ghost Mode (10)
         ghostStoriesPatch,
         ghostLivePatch,
         ghostDmSeenPatch,
         markReadAfterReplyPatch,
         ghostTypingPatch,
         ghostOnlineStatusPatch,
-        ghostInstantsPatch,
-        ghostDmVisualMediaPatch,
         ghostFeedHistoryPatch,
-        blockScreenshotDetectionPatch,
-        allowScreenshotsPatch,
         sanitizeShareLinksPatch,
         openLinksExternallyPatch,
         hideGalleryLocationsPatch,
-        // 5. Media Download & HD Quality (9)
+        // 5. Media Download & HD Quality (8)
         downloadMediaHdPatch,
         saveProfilePicturePatch,
-        saveInstantsMediaPatch,
         downloadDmVoiceAndMediaPatch,
         fullResolutionUploadsPatch,
         uploadFullQualityVideoPatch,
         stripUploadExifGpsPatch,
         preservePostCaptionPatch,
         backgroundPlayAndPipPatch,
-        // 6. DM, Feed, Reels & Stories UX Essentials (14)
-        makeEphemeralPermanentPatch,
+        // 6. DM, Feed, Reels & Stories UX Essentials (13)
         saveDeletedDmMessagesPatch,
         keepDmScrollPositionPatch,
         disableDisappearingSwipePatch,
@@ -111,8 +105,8 @@ class InstagramExtensionSyncTest {
     }
 
     @Test
-    fun `patch catalog has exactly 64 unique valid Instagram patches with verified Meta certs`() {
-        assertEquals(64, allInstagramPatches.size)
+    fun `patch catalog has exactly 58 unique valid Instagram patches with verified Meta certs`() {
+        assertEquals(58, allInstagramPatches.size)
         val names = LinkedHashSet<String>()
         for (p in allInstagramPatches) {
             val name = p.name
@@ -144,7 +138,7 @@ class InstagramExtensionSyncTest {
                 it.get(null) as String
             }
             .toSet()
-        assertEquals(301, kotlinIds.size)
+        assertEquals(57, kotlinIds.size)
 
         val javaEnumFile = File(
             repoRoot(),
@@ -220,6 +214,24 @@ class InstagramExtensionSyncTest {
             "QUERY_ALL_PACKAGES",
             "MANAGE_EXTERNAL_STORAGE",
         )
+        val forbiddenPolicyTokens = listOf(
+            "makeEphemeralPermanentPatch",
+            "ghostDmVisualMediaPatch",
+            "allowScreenshotsPatch",
+            "blockScreenshotDetectionPatch",
+            "saveInstantsMediaPatch",
+            "ghostInstantsPatch",
+            "MAKE_EPHEMERAL_PERMANENT",
+            "GHOST_DM_VISUAL_MEDIA",
+            "ALLOW_SCREENSHOTS",
+            "BLOCK_SCREENSHOT_DETECTION",
+            "SAVE_INSTANTS_MEDIA",
+            "GHOST_INSTANTS",
+            "ensureKeepInChatHook",
+            "rewriteVisualMediaViewMode",
+            "shouldLiftScreenshotBlock",
+            "noteInstantMedia",
+        )
         val hardcodedLxRegex = Regex("""LX/[A-Za-z0-9_]+;""")
         val hardcodedResHexRegex = Regex("""0x7f[0-9a-fA-F]{6}""")
 
@@ -236,6 +248,12 @@ class InstagramExtensionSyncTest {
                     assertFalse(
                         tok.lowercase() in lower,
                         "Forbidden root/hooking token '$tok' found in ${f.name}",
+                    )
+                }
+                for (tok in forbiddenPolicyTokens) {
+                    assertFalse(
+                        tok in text,
+                        "Forbidden View-Once / disappearing-media bypass token '$tok' found in ${f.name}",
                     )
                 }
                 assertFalse(

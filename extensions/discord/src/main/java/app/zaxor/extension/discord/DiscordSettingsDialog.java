@@ -76,7 +76,7 @@ public final class DiscordSettingsDialog extends Dialog {
                 "https://github.com/K4Z3X0R/kazexor-patches",
                 new String[]{
                         "Aurora X0R v2 UI Engine (14 Themes, 0.25x AGSL, Bento Ring Gauge & 120Hz)",
-                        (DiscordPatchFeature.values().length + 1) + " non-root patches for Discord 356.11 - Stable with dynamic HBC98 Prelude + Native Privacy Shield",
+                        DiscordPatchFeature.values().length + " curated non-root feature patches (+1 Settings Hub = " + (DiscordPatchFeature.values().length + 1) + " total) with dynamic HBC98 Prelude + Native Privacy Shield",
                         "Honest Policy Boundary: zero paid Nitro paywall bypasses or account-risk ToS exploits",
                         "GPL-3.0 credits: fyfixCOM/fifix, Bettercord, jrddupont, Axandel, JAPofc & MorpheApp"
                 }
@@ -278,13 +278,15 @@ public final class DiscordSettingsDialog extends Dialog {
 
         String[][] rows = {
                 {"profiles", DiscordI18n.t("Hồ sơ nhanh", "Quick Profiles"), DiscordI18n.t("1 chạm + Hoàn tác", "1-tap + Undo"),
-                        "display", DiscordI18n.t("Dịu mắt & Hoạt ảnh", "Dimmer & Speed"), DiscordSettings.getDimmerIntensityPct() + "% · " + DiscordSettings.getAnimSpeedPct() + "%"},
-                {"applock", DiscordI18n.t("Khóa & Mã PIN", "App Lock & PIN"), DiscordI18n.t("Vân tay / PBKDF2", "Biometric / PBKDF2"),
-                        "keywords", DiscordI18n.t("Lọc từ khóa", "Keyword Filter"), DiscordI18n.t("Che spoiler cục bộ", "Client-side spoiler")},
-                {"cache", DiscordI18n.t("Dọn bộ nhớ đệm", "Safe Cache Cleaner"), DiscordI18n.t("An toàn NIO", "Symlink-safe NIO"),
-                        "diag", DiscordI18n.t("Chẩn đoán", "Diagnostics"), DiscordI18n.t("Hook Native + JS", "Native + JS hits")},
-                {"backup", DiscordI18n.t("Sao lưu JSON", "JSON Backup"), DiscordI18n.t("Xuất / Nhập SAF", "SAF Export / Import"),
-                        "reset", DiscordI18n.t("Đặt lại mặc định", "Reset Defaults"), DiscordI18n.t("Giữ khóa bảo mật", "Keeps AppLock")}
+                        "appearance", DiscordI18n.t("Phông, Emoji & Giao diện", "Font, Emoji & Theme"), DiscordI18n.t("Nhập SAF .ttf/.otf & AMOLED", "SAF .ttf/.otf & AMOLED")},
+                {"display", DiscordI18n.t("Dịu mắt & Hoạt ảnh", "Dimmer & Speed"), DiscordSettings.getDimmerIntensityPct() + "% · " + DiscordSettings.getAnimSpeedPct() + "%",
+                        "applock", DiscordI18n.t("Khóa & Mã PIN", "App Lock & PIN"), DiscordI18n.t("Vân tay / PBKDF2", "Biometric / PBKDF2")},
+                {"keywords", DiscordI18n.t("Lọc từ khóa", "Keyword Filter"), DiscordI18n.t("Che spoiler cục bộ", "Client-side spoiler"),
+                        "cache", DiscordI18n.t("Dọn bộ nhớ đệm", "Safe Cache Cleaner"), DiscordI18n.t("An toàn NIO", "Symlink-safe NIO")},
+                {"diag", DiscordI18n.t("Chẩn đoán", "Diagnostics"), DiscordI18n.t("Hook Native + JS", "Native + JS hits"),
+                        "backup", DiscordI18n.t("Sao lưu JSON", "JSON Backup"), DiscordI18n.t("Xuất / Nhập SAF", "SAF Export / Import")},
+                {"reset", DiscordI18n.t("Đặt lại mặc định", "Reset Defaults"), DiscordI18n.t("Giữ khóa bảo mật", "Keeps AppLock"),
+                        "appearance", DiscordI18n.t("Hướng dẫn Giao diện", "Theme & Font Help"), DiscordI18n.t("AMOLED + Aurora Themes", "AMOLED + Aurora Themes")}
         };
 
         for (String[] r : rows) {
@@ -527,6 +529,8 @@ public final class DiscordSettingsDialog extends Dialog {
             DiscordAppLock.secureDialog(dlg);
             DiscordAppLock.trackOwnedDialog(dlg);
             dlg.show();
+        } else if ("appearance".equals(id)) {
+            showAppearanceStudio();
         } else if ("display".equals(id)) {
             showDisplayStudio();
         } else if ("applock".equals(id)) {
@@ -624,6 +628,65 @@ public final class DiscordSettingsDialog extends Dialog {
             DiscordAppLock.trackOwnedDialog(dlg);
             dlg.show();
         }
+    }
+
+    private void showAppearanceStudio() {
+        String fontName = DiscordNativeWaveO.getImportedFontDisplayName(host);
+        String emojiName = DiscordNativeWaveO.getImportedEmojiDisplayName(host);
+        String fontStatus = fontName.isEmpty()
+                ? DiscordI18n.t("Phông chữ hiện tại: Mặc định hệ thống", "Current font: System default")
+                : DiscordI18n.t("Phông chữ hiện tại: ", "Current font: ") + fontName;
+        String emojiStatus = emojiName.isEmpty()
+                ? DiscordI18n.t("Gói Emoji hiện tại: Mặc định hệ thống", "Current emoji pack: System default")
+                : DiscordI18n.t("Gói Emoji hiện tại: ", "Current emoji pack: ") + emojiName;
+        String themeNote = DiscordI18n.t(
+                "Giao diện Discord hỗ trợ chế độ AMOLED Đen Tuyền (#000000) & Lọc dịu mắt OLED (bật trong danh sách tính năng). Giao diện X0R Hub đổi bằng nút bảng màu ở đầu trang. (Không hỗ trợ nạp file chủ đề JSON của bên thứ 3.)",
+                "Discord app theming uses native AMOLED Pure Black (#000000) + OLED Night Dimmer (toggle in the feature list). Customize the X0R Hub palette via the Theme button in the header. (Third-party JSON theme packs are not included in this build.)");
+
+        String[] actions = {
+                DiscordI18n.t("Nhập phông chữ .ttf/.otf (SAF)", "Import custom .ttf/.otf font (SAF)"),
+                DiscordI18n.t("Gỡ phông chữ đã nhập (về hệ thống)", "Remove imported custom font"),
+                DiscordI18n.t("Nhập gói Emoji màu .ttf/.otf (SAF)", "Import color-emoji .ttf/.otf pack (SAF)"),
+                DiscordI18n.t("Gỡ gói Emoji đã nhập (về hệ thống)", "Remove imported emoji pack"),
+                DiscordI18n.t("Thông tin & hướng dẫn giao diện", "About AMOLED & Hub themes")
+        };
+        AlertDialog dlg = new AlertDialog.Builder(host)
+                .setTitle(DiscordI18n.t("Phông chữ, Emoji & Giao diện", "Font, Emoji & Theme Studio"))
+                .setItems(actions, (d, which) -> {
+                    if (which == 0 && host instanceof DiscordSettingsActivity) {
+                        ((DiscordSettingsActivity) host).launchSafImportFont();
+                    } else if (which == 1) {
+                        boolean removed = DiscordNativeWaveO.removeImportedFont(host);
+                        Toast.makeText(host,
+                                removed ? DiscordI18n.t("Đã gỡ phông tùy chỉnh (khởi động lại app)", "Custom font removed (restart app)")
+                                        : DiscordI18n.t("Chưa có phông tùy chỉnh nào", "No custom font imported"),
+                                Toast.LENGTH_SHORT).show();
+                        rebuildUi();
+                    } else if (which == 2 && host instanceof DiscordSettingsActivity) {
+                        ((DiscordSettingsActivity) host).launchSafImportEmoji();
+                    } else if (which == 3) {
+                        boolean removed = DiscordNativeWaveO.removeImportedEmoji(host);
+                        Toast.makeText(host,
+                                removed ? DiscordI18n.t("Đã gỡ gói Emoji tùy chỉnh (khởi động lại app)", "Custom emoji pack removed (restart app)")
+                                        : DiscordI18n.t("Chưa có gói Emoji nào", "No custom emoji pack imported"),
+                                Toast.LENGTH_SHORT).show();
+                        rebuildUi();
+                    } else if (which == 4) {
+                        AlertDialog info = new AlertDialog.Builder(host)
+                                .setTitle(DiscordI18n.t("Trạng thái Phông, Emoji & Giao diện", "Font, Emoji & Theme Status"))
+                                .setMessage(fontStatus + "\n" + emojiStatus + "\n\n" + themeNote)
+                                .setPositiveButton(DiscordI18n.t("Đóng", "Close"), null)
+                                .create();
+                        DiscordAppLock.secureDialog(info);
+                        DiscordAppLock.trackOwnedDialog(info);
+                        info.show();
+                    }
+                })
+                .setNegativeButton(DiscordI18n.t("Đóng", "Close"), null)
+                .create();
+        DiscordAppLock.secureDialog(dlg);
+        DiscordAppLock.trackOwnedDialog(dlg);
+        dlg.show();
     }
 
     private void showDisplayStudio() {

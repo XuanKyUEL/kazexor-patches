@@ -54,7 +54,7 @@ public final class AlightMotionSettingsDialog extends Dialog {
                 ACCENT_1, ACCENT_2, ACCENT_3,
                 "https://github.com/k4z3x0r/kazexor-patches",
                 new String[]{
-                        "Aurora X0R v4.0 UI Engine (5-Mode Theme Studio, Follow System, 96 Global Languages, 9 RTL & Support Center)",
+                        "Aurora X0R v4.0 UI Engine (5-Mode Theme Studio, Follow System, 222 Languages + 26 Variants, 17 RTL & Support Center)",
                         "9 strictly non-entitlement zero-R8 patches for Alight Motion 5.0.270–5.0.273+: Ads/AppLovin/IronSource guard, Firebase/Crashlytics opt-out, Clean Home UI, Keep Awake during renders, 120Hz+ & Clone",
                         "Strict Policy: Pro unlock, Watermark removal, License bypass, and com.pairip.* modification are strictly EXCLUDED"
                 }

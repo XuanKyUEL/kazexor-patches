@@ -19,7 +19,7 @@ import org.w3c.dom.Element
 @Suppress("unused")
 val redditSettingsMenuPatch = patch(
     name = "Settings menu",
-    description = "Integrates the Aurora X0R v4.0 Control Hub (96 global languages + 9 RTL, Theme Studio, Support Center, Quick Profiles & CrashGuard) into Reddit via zaxor-reddit://settings, launcher shortcut, and floating X0R pill.",
+    description = "Integrates the Aurora X0R v4.0 Control Hub (222 languages + 26 variants, 17 RTL, Theme Studio, Support Center, Quick Profiles & CrashGuard) into Reddit via zaxor-reddit://settings, launcher shortcut, and floating X0R pill.",
     default = true,
 ) {
     compatibleWith(COMPATIBILITY_REDDIT)

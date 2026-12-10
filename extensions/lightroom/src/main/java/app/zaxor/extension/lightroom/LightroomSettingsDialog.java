@@ -54,7 +54,7 @@ public final class LightroomSettingsDialog extends Dialog {
                 ACCENT_1, ACCENT_2, ACCENT_3,
                 "https://github.com/k4z3x0r/kazexor-patches",
                 new String[]{
-                        "Aurora X0R v4.0 UI Engine (5-Mode Theme Studio, Follow System, 96 Global Languages, 9 RTL & Support Center)",
+                        "Aurora X0R v4.0 UI Engine (5-Mode Theme Studio, Follow System, 222 Languages + 26 Variants, 17 RTL & Support Center)",
                         "10 strictly non-entitlement zero-R8 patches for Lightroom Mobile 6.2–12.0+: Adobe Experience Analytics guard, Firebase/Crashlytics opt-out, AD_ID strip, Privacy Recents Shield, Neutral OLED/Keep Awake & Clone",
                         "Strict Policy: Lightroom Premium unlock and Adobe Creative Cloud entitlement bypasses are strictly EXCLUDED"
                 }

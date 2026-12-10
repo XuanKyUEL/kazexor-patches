@@ -120,16 +120,13 @@ import app.zaxor.patches.messenger.media.playVideoLinksInChatPatch
 import app.zaxor.patches.messenger.media.putGalleryPicksInChatPatch
 import app.zaxor.patches.messenger.media.putWordsAbovePhotoPatch
 import app.zaxor.patches.messenger.media.saveAnyStoryPatch
-import app.zaxor.patches.messenger.media.saveQuicksnapViewOncePatch
 import app.zaxor.patches.messenger.media.saveVoiceButtonPatch
 import app.zaxor.patches.messenger.media.saveVoiceMessagesPatch
 import app.zaxor.patches.messenger.media.sendInstantsFromGalleryPatch
 import app.zaxor.patches.messenger.media.usePhoneCameraAppPatch
-import app.zaxor.patches.messenger.privacy.allowScreenshotsPatch
 import app.zaxor.patches.messenger.privacy.anonymousStoriesPatch
 import app.zaxor.patches.messenger.privacy.appearOfflinePatch
 import app.zaxor.patches.messenger.privacy.blockMetaAiChatsPatch
-import app.zaxor.patches.messenger.privacy.blockScreenshotDetectionPatch
 import app.zaxor.patches.messenger.privacy.cleanTrackingUrlsPatch
 import app.zaxor.patches.messenger.privacy.confirmBeforeCallPatch
 import app.zaxor.patches.messenger.privacy.confirmBeforeStrangersPatch
@@ -147,7 +144,6 @@ import app.zaxor.patches.messenger.privacy.markReadButtonPatch
 import app.zaxor.patches.messenger.privacy.messageLogPatch
 import app.zaxor.patches.messenger.privacy.messengerAppLockPatch
 import app.zaxor.patches.messenger.privacy.notifyRestrictedChatsPatch
-import app.zaxor.patches.messenger.privacy.quicksnapViewOnceReplayPatch
 import app.zaxor.patches.messenger.privacy.quietIncomingCallsPatch
 import app.zaxor.patches.messenger.privacy.quietModePatch
 import app.zaxor.patches.messenger.privacy.recordCallsPatch
@@ -204,11 +200,8 @@ class MessengerExtensionSyncTest {
         hideTypingIndicatorPatch,
         appearOfflinePatch,
         anonymousStoriesPatch,
-        quicksnapViewOnceReplayPatch,
         keepUnsentMessagesPatch,
         messageLogPatch,
-        allowScreenshotsPatch,
-        blockScreenshotDetectionPatch,
         secureChatPatch,
         blockMetaAiChatsPatch,
         stopNearbyScansPatch,
@@ -278,7 +271,6 @@ class MessengerExtensionSyncTest {
         fixChatHeadVideoPatch,
         changePhotosPickerPackagePatch,
         fixPhotosPickerPatch,
-        saveQuicksnapViewOncePatch,
         saveAnyStoryPatch,
         saveVoiceMessagesPatch,
         saveVoiceButtonPatch,
@@ -379,8 +371,8 @@ class MessengerExtensionSyncTest {
     }
 
     @Test
-    fun `all 171 Messenger patches have unique names and target com_facebook_orca`() {
-        assertEquals(171, allPatches.size)
+    fun `all 167 Messenger patches have unique names and target com_facebook_orca`() {
+        assertEquals(167, allPatches.size)
         val names = allPatches.mapNotNull { it.name }
         assertEquals(allPatches.size, names.size)
         assertEquals(allPatches.size, names.toSet().size)
@@ -417,11 +409,8 @@ class MessengerExtensionSyncTest {
             MessengerFeatureId.HIDE_TYPING_INDICATOR,
             MessengerFeatureId.APPEAR_OFFLINE,
             MessengerFeatureId.ANONYMOUS_STORIES,
-            MessengerFeatureId.QUICKSNAP_VIEWONCE_REPLAY,
             MessengerFeatureId.KEEP_UNSENT_MESSAGES,
             MessengerFeatureId.MESSAGE_LOG,
-            MessengerFeatureId.ALLOW_SCREENSHOTS,
-            MessengerFeatureId.BLOCK_SCREENSHOT_DETECTION,
             MessengerFeatureId.SECURE_CHAT,
             MessengerFeatureId.BLOCK_META_AI_CHATS,
             MessengerFeatureId.STOP_NEARBY_SCANS,
@@ -491,7 +480,6 @@ class MessengerExtensionSyncTest {
             MessengerFeatureId.FIX_CHAT_HEAD_VIDEO,
             MessengerFeatureId.CHANGE_PHOTOS_PICKER_PACKAGE,
             MessengerFeatureId.FIX_PHOTOS_PICKER,
-            MessengerFeatureId.SAVE_QUICKSNAP_VIEWONCE,
             MessengerFeatureId.SAVE_ANY_STORY,
             MessengerFeatureId.SAVE_VOICE_MESSAGES,
             MessengerFeatureId.SAVE_VOICE_BUTTON,
@@ -560,7 +548,6 @@ class MessengerExtensionSyncTest {
             MessengerFeatureId.SLIDE_CHAT_TRANSITIONS,
             MessengerFeatureId.THIN_STORY_RINGS,
             MessengerFeatureId.SQUARE_PROFILE_PICTURES,
-            MessengerFeatureId.SMALLER_STORIES_ROW,
             MessengerFeatureId.INVISIBLE_BUTTONS,
             MessengerFeatureId.CUSTOM_HOME_HEADER,
             MessengerFeatureId.CUSTOM_LAUNCHER_ICON,
@@ -579,12 +566,10 @@ class MessengerExtensionSyncTest {
             MessengerFeatureId.PRE_SEND_EXIF_SCRUBBER,
             MessengerFeatureId.VOICE_SPEED_MEMORY,
             MessengerFeatureId.METERED_MEDIA_PRELOAD_GUARD,
-            MessengerFeatureId.COMPACT_REPLY_QUOTE_PREVIEW,
-            MessengerFeatureId.HIGH_CONTRAST_CHAT_TIMESTAMPS,
             MessengerFeatureId.DOUBLE_BACK_EXIT_GUARD,
             MessengerFeatureId.THERMAL_SCROLL_GOVERNOR,
         )
-        assertEquals(174, kotlinIds.size)
+        assertEquals(167, kotlinIds.size)
 
         val root = resolveRepoRoot()
         val featureFile = File(root, "extensions/messenger/src/main/java/app/zaxor/extension/messenger/MessengerPatchFeature.java")
@@ -752,14 +737,33 @@ class MessengerExtensionSyncTest {
             "magisk",
             "kernelsu",
         )
+        val forbiddenPolicyTokens = listOf(
+            "quicksnapViewOnceReplayPatch",
+            "saveQuicksnapViewOncePatch",
+            "allowScreenshotsPatch",
+            "blockScreenshotDetectionPatch",
+            "QUICKSNAP_VIEWONCE_REPLAY",
+            "SAVE_QUICKSNAP_VIEWONCE",
+            "ALLOW_SCREENSHOTS",
+            "BLOCK_SCREENSHOT_DETECTION",
+            "ensureMediaViewFragmentHooked",
+            "ensureEphemeralMediaActionHooked",
+            "shouldBlockEphemeralAction",
+            "shouldAllowScreenshots",
+            "shouldBlockScreenshotDetection",
+        )
         val ktDir = File(root, "patches/src/main/kotlin/app/zaxor/patches/messenger")
         val allSources = javaDir.walkTopDown().filter { it.extension == "java" }.toList() +
             ktDir.walkTopDown().filter { it.extension == "kt" }.toList()
-        assertTrue(allSources.size >= 145, "Expected >= 145 Messenger source files, found ${allSources.size}")
+        assertTrue(allSources.size >= 142, "Expected >= 142 Messenger source files, found ${allSources.size}")
         for (file in allSources) {
-            val contentLower = file.readText().lowercase()
+            val raw = file.readText()
+            val contentLower = raw.lowercase()
             for (token in forbiddenTokens) {
                 assertFalse(contentLower.contains(token.lowercase()), "Forbidden root/hook token '$token' found in ${file.name}")
+            }
+            for (token in forbiddenPolicyTokens) {
+                assertFalse(raw.contains(token), "Forbidden View-Once / screenshot-bypass token '$token' found in ${file.name}")
             }
         }
     }

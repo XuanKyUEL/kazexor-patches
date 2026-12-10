@@ -134,44 +134,106 @@ val showRecoveryCodePatch = patch(
             if (recoveryCodeId !in recoveryCodeIds) continue
             val thenLabelCall = code[i + 2]
             val thenLabelMv = code[i + 3]
-            val thenRowConst = code[i + 4]
-            val thenAddCall = code[i + 5]
-            val elseRowConst = code.getOrNull(elseIdx + 3) ?: continue
-            if (thenLabelCall.opcode != Opcode.INVOKE_STATIC || thenLabelMv.opcode != Opcode.MOVE_RESULT_OBJECT ||
-                thenAddCall.opcode != Opcode.INVOKE_STATIC
-            ) continue
+            if (thenLabelCall.opcode != Opcode.INVOKE_STATIC || thenLabelMv.opcode != Opcode.MOVE_RESULT_OBJECT) continue
             val labelRef = (thenLabelCall as ReferenceInstruction).reference as MethodReference
-            val addRef = (thenAddCall as ReferenceInstruction).reference as MethodReference
             val labelRegs = thenLabelCall.invokeRegisters()
-            val addRegs = thenAddCall.invokeRegisters()
-            if (labelRegs.size != 2 || addRegs.size != 4) continue
+            if (labelRegs.size != 2 || labelRegs.any { it >= 16 }) continue
             val idReg = (thenConst as OneRegisterInstruction).registerA
             val strReg = (thenLabelMv as OneRegisterInstruction).registerA
-            val codeReg = (thenRowConst as OneRegisterInstruction).registerA
-            val elseCodeLit = (elseRowConst as? NarrowLiteralInstruction)?.narrowLiteral ?: continue
             val flagReg = (code[i] as OneRegisterInstruction).registerA
-            if (idReg >= 16 || strReg >= 16 || codeReg >= 16 || flagReg >= 16) continue
-            if (labelRegs.any { it >= 16 } || addRegs.any { it >= 16 }) continue
+            if (idReg >= 16 || strReg >= 16 || flagReg >= 16) continue
 
             val origThen = m.getInstruction(i + 1)
             val recoveryHex = "0x" + Integer.toHexString(recoveryCodeId)
-            val rowCodeHex = "0x" + Integer.toHexString(elseCodeLit)
-            m.addInstructionsWithLabels(
-                i + 1,
-                """
-                    invoke-static {}, $PRIVACY_SAFETY_CLASS->shouldShowRecoveryCodeRow()Z
-                    move-result v$flagReg
-                    if-eqz v$flagReg, :skip_recovery_row
-                    const v$idReg, $recoveryHex
-                    invoke-static {v${labelRegs[0]}, v$idReg}, $labelRef
-                    move-result-object v$strReg
-                    const v$codeReg, $rowCodeHex
-                    invoke-static {v${addRegs[0]}, v${addRegs[1]}, v$strReg, v$codeReg}, $addRef
-                """.trimIndent(),
-                ExternalLabel("skip_recovery_row", origThen),
-            )
-            hooked = true
-            break
+
+            // Pattern A (588/589): const rowCode + invoke-static 4-arg addRef
+            val thenRowConst = code[i + 4]
+            val thenAddCall = code[i + 5]
+            val elseRowConst = code.getOrNull(elseIdx + 3)
+            if (thenAddCall.opcode == Opcode.INVOKE_STATIC && elseRowConst is NarrowLiteralInstruction) {
+                val addRef = (thenAddCall as ReferenceInstruction).reference as MethodReference
+                val addRegs = thenAddCall.invokeRegisters()
+                val codeReg = (thenRowConst as OneRegisterInstruction).registerA
+                if (addRegs.size == 4 && codeReg < 16 && addRegs.all { it < 16 }) {
+                    val rowCodeHex = "0x" + Integer.toHexString(elseRowConst.narrowLiteral)
+                    m.addInstructionsWithLabels(
+                        i + 1,
+                        """
+                            invoke-static {}, $PRIVACY_SAFETY_CLASS->shouldShowRecoveryCodeRow()Z
+                            move-result v$flagReg
+                            if-eqz v$flagReg, :skip_recovery_row
+                            const v$idReg, $recoveryHex
+                            invoke-static {v${labelRegs[0]}, v$idReg}, $labelRef
+                            move-result-object v$strReg
+                            const v$codeReg, $rowCodeHex
+                            invoke-static {v${addRegs[0]}, v${addRegs[1]}, v$strReg, v$codeReg}, $addRef
+                        """.trimIndent(),
+                        ExternalLabel("skip_recovery_row", origThen),
+                    )
+                    hooked = true
+                    break
+                }
+            }
+
+            // Pattern B (590+): const lambdaCase + new-instance lambda + invoke-direct(this, case) -> shared const/4 null + buildRow + list.add(row)
+            val elseCaseConst = code.getOrNull(elseIdx + 3)
+            val elseNewInst = code.getOrNull(elseIdx + 4)
+            val elseInitCall = code.getOrNull(elseIdx + 5)
+            val thenNewInst = code.getOrNull(i + 5)
+            val thenInitCall = code.getOrNull(i + 6)
+            val thenNullConst = code.getOrNull(i + 7)
+            val thenBuildCall = code.getOrNull(i + 8)
+            val thenBuildMv = code.getOrNull(i + 9)
+            val thenAppendCall = code.getOrNull(i + 10)
+            if (elseCaseConst is NarrowLiteralInstruction &&
+                elseNewInst?.opcode == Opcode.NEW_INSTANCE &&
+                elseInitCall?.opcode == Opcode.INVOKE_DIRECT &&
+                thenNewInst?.opcode == Opcode.NEW_INSTANCE &&
+                thenInitCall?.opcode == Opcode.INVOKE_DIRECT &&
+                thenNullConst?.opcode == Opcode.CONST_4 &&
+                thenBuildCall?.opcode == Opcode.INVOKE_STATIC &&
+                thenBuildMv?.opcode == Opcode.MOVE_RESULT_OBJECT &&
+                thenAppendCall?.opcode == Opcode.INVOKE_VIRTUAL
+            ) {
+                val elseLambdaType = (elseNewInst as ReferenceInstruction).reference.toString()
+                val elseInitRef = (elseInitCall as ReferenceInstruction).reference as MethodReference
+                val elseInitRegs = elseInitCall.invokeRegisters()
+                val buildRef = (thenBuildCall as ReferenceInstruction).reference as MethodReference
+                val buildRegs = thenBuildCall.invokeRegisters()
+                val appendRef = (thenAppendCall as ReferenceInstruction).reference as MethodReference
+                val appendRegs = thenAppendCall.invokeRegisters()
+                val lambdaReg = (elseNewInst as OneRegisterInstruction).registerA
+                val nullReg = (thenNullConst as OneRegisterInstruction).registerA
+                val rowReg = (thenBuildMv as OneRegisterInstruction).registerA
+                if (elseInitRegs.size == 3 && buildRegs.size == 4 && appendRegs.size == 2 &&
+                    lambdaReg < 16 && nullReg < 16 && rowReg < 16 &&
+                    elseInitRegs.all { it < 16 } && buildRegs.all { it < 16 } && appendRegs.all { it < 16 } &&
+                    elseInitRegs[0] == lambdaReg && buildRegs[0] == strReg && buildRegs[1] == nullReg && buildRegs[2] == lambdaReg
+                ) {
+                    val caseHex = "0x" + Integer.toHexString(elseCaseConst.narrowLiteral)
+                    m.addInstructionsWithLabels(
+                        i + 1,
+                        """
+                            invoke-static {}, $PRIVACY_SAFETY_CLASS->shouldShowRecoveryCodeRow()Z
+                            move-result v$flagReg
+                            if-eqz v$flagReg, :skip_recovery_row
+                            const v$idReg, $recoveryHex
+                            invoke-static {v${labelRegs[0]}, v$idReg}, $labelRef
+                            move-result-object v$strReg
+                            const v$idReg, $caseHex
+                            new-instance v$lambdaReg, $elseLambdaType
+                            invoke-direct {v$lambdaReg, v${elseInitRegs[1]}, v$idReg}, $elseInitRef
+                            const/4 v$nullReg, 0x0
+                            invoke-static {v$strReg, v$nullReg, v$lambdaReg, v${buildRegs[3]}}, $buildRef
+                            move-result-object v$rowReg
+                            invoke-virtual {v${appendRegs[0]}, v$rowReg}, $appendRef
+                        """.trimIndent(),
+                        ExternalLabel("skip_recovery_row", origThen),
+                    )
+                    hooked = true
+                    break
+                }
+            }
         }
         if (!hooked) {
             throw PatchException("Messenger showRecoveryCode: Could not match More options / 40-char code branch")

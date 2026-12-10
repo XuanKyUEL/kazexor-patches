@@ -409,7 +409,7 @@ public final class FacebookSettings {
             for (FacebookPatchFeature f : FacebookPatchFeature.values()) {
                 if (f == FacebookPatchFeature.BIOMETRIC_APP_LOCK || f.buildTimeOnly) continue;
                 boolean on = f.section == FacebookPatchFeature.Section.ADS
-                        || (f.section == FacebookPatchFeature.Section.PRIVACY && f != FacebookPatchFeature.ALLOW_SCREENSHOTS)
+                        || f.section == FacebookPatchFeature.Section.PRIVACY
                         || f == FacebookPatchFeature.FLOATING_PILL_BACK_GUARD;
                 ed.putBoolean("feat_" + f.id, on);
             }

@@ -5,8 +5,10 @@ package app.zaxor.extension.discord;
 
 import android.app.Activity;
 import android.content.Intent;
+import android.database.Cursor;
 import android.net.Uri;
 import android.os.Bundle;
+import android.provider.OpenableColumns;
 import android.view.Window;
 import android.widget.Toast;
 
@@ -19,6 +21,8 @@ public final class DiscordSettingsActivity extends Activity {
 
     private static final int REQ_EXPORT_JSON = 5201;
     private static final int REQ_IMPORT_JSON = 5202;
+    private static final int REQ_IMPORT_FONT = 5203;
+    private static final int REQ_IMPORT_EMOJI = 5204;
     private static final int MAX_JSON_BYTES = 65536;
 
     private DiscordSettingsDialog dialog;
@@ -111,6 +115,44 @@ public final class DiscordSettingsActivity extends Activity {
         }
     }
 
+    public void launchSafImportFont() {
+        try {
+            Intent i = new Intent(Intent.ACTION_OPEN_DOCUMENT);
+            i.addCategory(Intent.CATEGORY_OPENABLE);
+            i.setType("*/*");
+            startActivityForResult(i, REQ_IMPORT_FONT);
+        } catch (Throwable e) {
+            DiscordLogger.error("SAF font import launch failed", e);
+        }
+    }
+
+    public void launchSafImportEmoji() {
+        try {
+            Intent i = new Intent(Intent.ACTION_OPEN_DOCUMENT);
+            i.addCategory(Intent.CATEGORY_OPENABLE);
+            i.setType("*/*");
+            startActivityForResult(i, REQ_IMPORT_EMOJI);
+        } catch (Throwable e) {
+            DiscordLogger.error("SAF emoji import launch failed", e);
+        }
+    }
+
+    private String queryDisplayName(Uri uri, String fallback) {
+        if (uri == null) return fallback;
+        try (Cursor c = getContentResolver().query(uri, new String[]{OpenableColumns.DISPLAY_NAME}, null, null, null)) {
+            if (c != null && c.moveToFirst()) {
+                int idx = c.getColumnIndex(OpenableColumns.DISPLAY_NAME);
+                if (idx >= 0) {
+                    String name = c.getString(idx);
+                    if (name != null && !name.trim().isEmpty()) return name.trim();
+                }
+            }
+        } catch (Throwable ignored) {
+        }
+        String last = uri.getLastPathSegment();
+        return (last != null && !last.trim().isEmpty()) ? last.trim() : fallback;
+    }
+
     @Override
     protected void onActivityResult(int requestCode, int resultCode, Intent data) {
         super.onActivityResult(requestCode, resultCode, data);
@@ -174,6 +216,50 @@ public final class DiscordSettingsActivity extends Activity {
                     DiscordLogger.error("JSON import read failed", e);
                 }
             }, "DiscordX0R-JsonImport").start();
+        } else if (req == REQ_IMPORT_FONT || req == REQ_IMPORT_EMOJI) {
+            final boolean isEmoji = req == REQ_IMPORT_EMOJI;
+            new Thread(() -> {
+                String fallback = isEmoji ? "custom-emoji.ttf" : "custom-font.ttf";
+                String name = queryDisplayName(uri, fallback);
+                DiscordNativeWaveO.FontImportResult res;
+                try (InputStream in = getContentResolver().openInputStream(uri)) {
+                    res = isEmoji
+                            ? DiscordNativeWaveO.importCustomEmojiFromStream(this, in, name)
+                            : DiscordNativeWaveO.importCustomFontFromStream(this, in, name);
+                } catch (Throwable e) {
+                    DiscordLogger.error(isEmoji ? "Emoji import failed" : "Font import failed", e);
+                    res = new DiscordNativeWaveO.FontImportResult(false, "io_error", "", 0L);
+                }
+                final DiscordNativeWaveO.FontImportResult finalRes = res;
+                runOnUiThread(() -> {
+                    if (isFinishing() || isDestroyed()) return;
+                    String msg;
+                    if (finalRes.ok) {
+                        DiscordPatchFeature feat = isEmoji
+                                ? DiscordPatchFeature.SYSTEM_EMOJI_OVERRIDE
+                                : DiscordPatchFeature.CUSTOM_FONT_OVERRIDE;
+                        if (DiscordSettings.isApplied(feat)) {
+                            DiscordSettings.setFeatureToggledOn(feat, true);
+                        }
+                        msg = isEmoji
+                                ? DiscordI18n.t("Đã nhập gói Emoji: " + finalRes.displayName + " (khởi động lại để áp dụng)",
+                                        "Imported emoji pack: " + finalRes.displayName + " (restart to apply)")
+                                : DiscordI18n.t("Đã nhập phông chữ: " + finalRes.displayName + " (khởi động lại để áp dụng)",
+                                        "Imported font: " + finalRes.displayName + " (restart to apply)");
+                    } else if ("too_large".equals(finalRes.errorCode)) {
+                        msg = isEmoji
+                                ? DiscordI18n.t("Tệp Emoji vượt quá giới hạn 64 MB", "Emoji font exceeds 64 MB limit")
+                                : DiscordI18n.t("Tệp phông vượt quá giới hạn 32 MB", "Font file exceeds 32 MB limit");
+                    } else if ("no_color_emoji_table".equals(finalRes.errorCode)) {
+                        msg = DiscordI18n.t("Tệp không chứa bảng màu Emoji (CBDT/COLR/sbix/SVG)",
+                                "File lacks a color-emoji OpenType table (CBDT/COLR/sbix/SVG)");
+                    } else {
+                        msg = DiscordI18n.t("Tệp phông .ttf/.otf không hợp lệ", "Invalid .ttf/.otf font file");
+                    }
+                    Toast.makeText(this, msg, Toast.LENGTH_LONG).show();
+                    if (dialog != null) dialog.rebuildUi();
+                });
+            }, isEmoji ? "DiscordX0R-EmojiImport" : "DiscordX0R-FontImport").start();
         }
     }
 }

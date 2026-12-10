@@ -1,5 +1,5 @@
 // patches/src/main/kotlin/app/zaxor/patches/snapchat/SnapchatPatches.kt
-// Kotlin / Morphe Patcher 2.7 / 10 Zero-R8 Non-Root Patches for Snapchat X0R (Argos spoof strictly EXCLUDED)
+// Kotlin / Morphe Patcher 2.7 / 9 Zero-R8 Non-Root Patches for Snapchat X0R (Argos spoof & screenshot bypass strictly EXCLUDED)
 // Portions derived from josselinonduty/morphe-patches (GPL-3.0).
 
 package app.zaxor.patches.snapchat
@@ -22,7 +22,6 @@ import app.zaxor.patches.snapchat.shared.SnapchatConstants.PACKAGE_NAME
 import app.zaxor.patches.snapchat.shared.SnapchatConstants.RUNTIME_CLASS
 import app.zaxor.patches.snapchat.shared.SnapchatConstants.SETTINGS_ACTIVITY_NAME
 import app.zaxor.patches.snapchat.shared.SnapchatFeatureId
-import app.zaxor.patches.snapchat.shared.hookSnapEarlyReturnVoid
 import app.zaxor.patches.snapchat.shared.hookSnapReturnBool
 import app.zaxor.patches.snapchat.shared.markSnapchatFeatureApplied
 import app.zaxor.patches.snapchat.shared.snapLocalCount
@@ -51,7 +50,7 @@ private val snapCustomAppNameOption = stringOption(
 @Suppress("unused")
 val snapchatSettingsMenuPatch = patch(
     name = "Settings menu",
-    description = "Integrates the Aurora X0R v4.0 Control Hub (96 global languages + 9 RTL, Theme Studio, Support Center & CrashGuard) into Snapchat via zaxor-snapchat://settings and floating X0R pill.",
+    description = "Integrates the Aurora X0R v4.0 Control Hub (222 languages + 26 variants, 17 RTL, Theme Studio, Support Center & CrashGuard) into Snapchat via zaxor-snapchat://settings and floating X0R pill.",
     default = true,
 ) {
     compatibleWith(COMPATIBILITY_SNAPCHAT)
@@ -284,39 +283,7 @@ val snapchatDisableLocationPatch = patch(
     }
 }
 
-// 4. Disable Screenshot & Recording Detection Permissions
-@Suppress("unused")
-val snapchatDisableScreenshotPatch = patch(
-    name = "Disable screenshot & recording flags",
-    description = "Removes Android 14/15 DETECT_SCREEN_CAPTURE & DETECT_SCREEN_RECORDING permissions and disables screen-capture callbacks.",
-    default = true,
-) {
-    compatibleWith(COMPATIBILITY_SNAPCHAT)
-    category("Privacy")
-    dependsOn(snapchatSettingsMenuPatch)
-
-    execute {
-        markSnapchatFeatureApplied(SnapchatFeatureId.DISABLE_SCREENSHOT_DETECTION)
-        val drop = setOf("android.permission.DETECT_SCREEN_CAPTURE", "android.permission.DETECT_SCREEN_RECORDING")
-        document("AndroidManifest.xml").use { doc ->
-            val nodes = doc.getElementsByTagName("uses-permission")
-            for (i in nodes.length - 1 downTo 0) {
-                val el = nodes.item(i) as? Element ?: continue
-                if (el.getAttribute("android:name") in drop) el.parentNode?.removeChild(el)
-            }
-        }
-        Fingerprint(
-            interfaces = listOf("Landroid/app/Activity\$ScreenCaptureCallback;"),
-            name = "onScreenCaptured",
-            returnType = "V",
-            parameters = emptyList(),
-        ).matchAllOrNull()?.forEach { match ->
-            hookSnapEarlyReturnVoid(match.method, "isDisableScreenshotDetectionActive")
-        }
-    }
-}
-
-// 5. Hide My AI & Team Snapchat
+// 4. Hide My AI & Team Snapchat
 @Suppress("unused")
 val snapchatHideMyAiTeamSnapPatch = patch(
     name = "Hide My AI & Team Snapchat rows",

@@ -29,9 +29,9 @@ public class FacebookExtensionLogicTest {
     }
 
     @Test
-    public void testCanonical170ZeroStubFeatureRegistry() {
+    public void testCanonical168ZeroStubFeatureRegistry() {
         FacebookPatchFeature[] all = FacebookPatchFeature.values();
-        assertEquals(170, all.length);
+        assertEquals(168, all.length);
         Set<String> ids = new HashSet<>();
         for (FacebookPatchFeature f : all) {
             assertTrue("Duplicate feature id: " + f.id, ids.add(f.id));
@@ -240,19 +240,6 @@ public class FacebookExtensionLogicTest {
     }
 
     @Test
-    public void testAllowScreenshotsYieldsToRecentsShield() {
-        FacebookSettings.markApplied(FacebookPatchFeature.ALLOW_SCREENSHOTS.id);
-        FacebookSettings.setBuildDefault("feat_" + FacebookPatchFeature.ALLOW_SCREENSHOTS.id, "true");
-        int stripped = FacebookHooks.filterSecureFlags(WindowManager.LayoutParams.FLAG_SECURE | 0x4);
-        assertEquals(0x4, stripped);
-
-        FacebookSettings.markApplied(FacebookPatchFeature.BIOMETRIC_APP_LOCK.id);
-        FacebookSettings.setBuildDefault("feat_" + FacebookPatchFeature.BIOMETRIC_APP_LOCK.id, "true");
-        int preserved = FacebookHooks.filterSecureFlags(WindowManager.LayoutParams.FLAG_SECURE | 0x4);
-        assertEquals(WindowManager.LayoutParams.FLAG_SECURE | 0x4, preserved);
-    }
-
-    @Test
     public void testCloneAuthorityRemapAndStrictOwnPackageScope() {
         FacebookSettings.setBuildDefault(FacebookSettings.BUILD_KEY_CLONE_PACKAGE, "com.facebook.katana.x0r");
         FacebookHooks.setRunningPackage("com.facebook.katana.x0r");
@@ -376,5 +363,13 @@ public class FacebookExtensionLogicTest {
         assertFalse(FacebookWaveOFeedMediaHooks.hidePostPrompt(true));
         FacebookSettings.setBuildDefault("feat_" + FacebookPatchFeature.HIDE_POST_PROMPTS.id, "false");
         assertTrue(FacebookWaveOFeedMediaHooks.hidePostPrompt(true));
+    }
+
+    @Test
+    public void testFilterAffiliateObjectNeverNullsStrings() {
+        FacebookSettings.markApplied(FacebookPatchFeature.HIDE_AFFILIATE_LINKS.id);
+        FacebookSettings.setBuildDefault("feat_" + FacebookPatchFeature.HIDE_AFFILIATE_LINKS.id, "true");
+        assertEquals("client_session_id", FacebookWaveOFeedMediaHooks.filterAffiliateObject("client_session_id"));
+        assertNull(FacebookWaveOFeedMediaHooks.filterAffiliateObject(new Object()));
     }
 }

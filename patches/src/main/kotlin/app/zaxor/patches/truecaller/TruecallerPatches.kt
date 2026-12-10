@@ -131,7 +131,7 @@ internal object TcAdAppOpeningFingerprint : Fingerprint(
 @Suppress("unused")
 val truecallerSettingsMenuPatch = patch(
     name = "Truecaller X0R Settings Hub",
-    description = "Embeds the Aurora X0R v4.0 Control Hub (96 global languages, 9 RTL, 5-mode Theme Studio, Support Center, live toggles & hook diagnostics) plus Truecaller's zero-R8 FeatureToggle resolver hook.",
+    description = "Embeds the Aurora X0R v4.0 Control Hub (222 languages + 26 variants, 17 RTL, 5-mode Theme Studio, Support Center, live toggles & hook diagnostics) plus Truecaller's zero-R8 FeatureToggle resolver hook.",
     default = true,
 ) {
     compatibleWith(COMPATIBILITY_TRUECALLER)

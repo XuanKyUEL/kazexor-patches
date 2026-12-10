@@ -52,24 +52,47 @@ public class MessengerExtensionTest {
     }
 
     @Test
-    public void allowScreenshotsAndSecureChatConflictGuardIsMutuallyExclusive() {
-        MessengerSettings.markApplied(MessengerPatchFeature.ALLOW_SCREENSHOTS.id);
-        MessengerSettings.markApplied(MessengerPatchFeature.SECURE_CHAT.id);
+    public void writeLongerNotesDynamicPublicApiInputFilterWorksWithoutHiddenApiReflection() {
+        MessengerSettings.markApplied(MessengerPatchFeature.WRITE_LONGER_NOTES.id);
+        MessengerSettings.setFeatureEnabled(MessengerPatchFeature.WRITE_LONGER_NOTES, true);
+        MessengerSettings.setNoteCharLimit(250);
 
-        assertTrue(MessengerSettings.getFeatureEnabled(MessengerPatchFeature.ALLOW_SCREENSHOTS));
-        assertFalse(MessengerSettings.getFeatureEnabled(MessengerPatchFeature.SECURE_CHAT));
-        assertTrue(MessengerRuntime.shouldAllowScreenshots());
-        assertEquals(0, MessengerRuntime.filterWindowFlags(0x2000));
+        android.text.InputFilter stock60 = new android.text.InputFilter() {
+            @Override
+            public CharSequence filter(CharSequence src, int start, int end, android.text.Spanned dest, int dstart, int dend) {
+                int keep = 60 - ((dest != null ? dest.length() : 0) - (dend - dstart));
+                if (keep <= 0) return "";
+                if (keep >= end - start) return null;
+                return src.subSequence(start, start + keep);
+            }
+        };
+        android.text.InputFilter wrapped = MessengerMediaHelpers.wrapNoteInputFilter(stock60, 60);
+        assertEquals(250, MessengerMediaHelpers.raiseNoteLimit(wrapped, 60));
 
-        MessengerSettings.setFeatureEnabled(MessengerPatchFeature.SECURE_CHAT, true);
-        assertTrue(MessengerSettings.getFeatureEnabled(MessengerPatchFeature.SECURE_CHAT));
-        assertFalse(MessengerSettings.getFeatureEnabled(MessengerPatchFeature.ALLOW_SCREENSHOTS));
-        assertFalse(MessengerRuntime.shouldAllowScreenshots());
-        assertEquals(0x2000, MessengerRuntime.filterWindowFlags(0x2000));
+        // 120-char note passes untouched (null means accept original)
+        StringBuilder s120 = new StringBuilder();
+        for (int i = 0; i < 120; i++) s120.append('a');
+        assertNull("120-char note must be accepted when limit=250",
+                wrapped.filter(s120.toString(), 0, s120.length(), null, 0, 0));
 
-        MessengerSettings.setFeatureEnabled(MessengerPatchFeature.ALLOW_SCREENSHOTS, true);
-        assertTrue(MessengerSettings.getFeatureEnabled(MessengerPatchFeature.ALLOW_SCREENSHOTS));
-        assertFalse(MessengerSettings.getFeatureEnabled(MessengerPatchFeature.SECURE_CHAT));
+        // 300-char note clamps cleanly to 250 chars
+        StringBuilder s300 = new StringBuilder();
+        for (int i = 0; i < 300; i++) s300.append('b');
+        CharSequence clamped = wrapped.filter(s300.toString(), 0, s300.length(), null, 0, 0);
+        assertNotNull(clamped);
+        assertEquals(250, clamped.length());
+
+        // Live limit bump to 500 accepts 300-char note immediately without restart
+        MessengerSettings.setNoteCharLimit(500);
+        assertNull("300-char note must pass live when limit raised to 500",
+                wrapped.filter(s300.toString(), 0, s300.length(), null, 0, 0));
+
+        // Disabling feature restores stock 60-char delegation cleanly
+        MessengerSettings.setFeatureEnabled(MessengerPatchFeature.WRITE_LONGER_NOTES, false);
+        assertEquals(60, MessengerMediaHelpers.raiseNoteLimit(wrapped, 60));
+        CharSequence stockClamped = wrapped.filter(s120.toString(), 0, s120.length(), null, 0, 0);
+        assertNotNull(stockClamped);
+        assertEquals(60, stockClamped.length());
     }
 
     @Test
@@ -246,12 +269,8 @@ public class MessengerExtensionTest {
 
     @Test
     public void quicksnapFeatureGatesAndAutoSaveSettingWorkAndRoundTrip() {
-        MessengerSettings.markApplied(MessengerPatchFeature.QUICKSNAP_VIEWONCE_REPLAY.id);
-        MessengerSettings.markApplied(MessengerPatchFeature.SAVE_QUICKSNAP_VIEWONCE.id);
         MessengerSettings.markApplied(MessengerPatchFeature.QUICKSNAP_SELECT_ALL.id);
 
-        assertTrue(MessengerQuicksnapHelpers.shouldKeepQuicksnapAndViewOnce());
-        assertTrue(MessengerQuicksnapHelpers.shouldSaveQuicksnapAndViewOnce());
         assertTrue(MessengerQuicksnapHelpers.shouldShowQuicksnapSelectAll());
         assertFalse(MessengerSettings.isQuicksnapAutoSaveEnabled());
 
@@ -265,8 +284,6 @@ public class MessengerExtensionTest {
         assertTrue(MessengerSettings.isQuicksnapAutoSaveEnabled());
 
         MessengerSettings.setPaused(true);
-        assertFalse(MessengerQuicksnapHelpers.shouldKeepQuicksnapAndViewOnce());
-        assertFalse(MessengerQuicksnapHelpers.shouldSaveQuicksnapAndViewOnce());
         assertFalse(MessengerQuicksnapHelpers.shouldShowQuicksnapSelectAll());
     }
 
@@ -328,16 +345,6 @@ public class MessengerExtensionTest {
         assertTrue(MessengerQuicksnapHelpers.isSearchListActive(binding));
         assertTrue(MessengerQuicksnapHelpers.collectActiveFriendRows(binding, true).isEmpty());
         assertFalse(MessengerQuicksnapHelpers.readIsLoadingMore(binding));
-
-        // Verify ExecuteEphemeralMediaAction separation of SCREENSHOT vs SEEN/REPLAY
-        MessengerSettings.markApplied(MessengerPatchFeature.ALLOW_SCREENSHOTS.id);
-        MessengerSettings.markApplied(MessengerPatchFeature.QUICKSNAP_VIEWONCE_REPLAY.id);
-        MessengerSettings.setFeatureEnabled(MessengerPatchFeature.QUICKSNAP_VIEWONCE_REPLAY, false);
-        assertFalse(MessengerQuicksnapHelpers.shouldBlockEphemeralAction("SEEN"));
-        assertTrue(MessengerQuicksnapHelpers.shouldBlockEphemeralAction("SCREENSHOT"));
-        MessengerSettings.setFeatureEnabled(MessengerPatchFeature.QUICKSNAP_VIEWONCE_REPLAY, true);
-        assertTrue(MessengerQuicksnapHelpers.shouldBlockEphemeralAction("SEEN"));
-        assertTrue(MessengerQuicksnapHelpers.shouldBlockEphemeralAction("REPLAY"));
     }
 
     @Test
@@ -561,7 +568,7 @@ public class MessengerExtensionTest {
 
     @Test
     public void wave3Suite160FeaturesPureViEnAndHelpersWorkCorrectly() {
-        assertEquals(174, MessengerPatchFeature.values().length);
+        assertEquals(167, MessengerPatchFeature.values().length);
         for (MessengerPatchFeature f : MessengerPatchFeature.values()) {
             assertFalse("Blank titleVi for " + f.id, f.titleVi == null || f.titleVi.trim().isEmpty());
             assertFalse("Blank titleEn for " + f.id, f.titleEn == null || f.titleEn.trim().isEmpty());

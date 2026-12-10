@@ -42,6 +42,7 @@ object TwitterFeatureId {
     const val REMOVE_VIEW_COUNT = "remove_view_count"
     const val DISABLE_CHIRP_FONT = "disable_chirp_font"
     const val DISABLE_IMMERSIVE_PLAYER = "disable_immersive_player"
+    const val HIDE_FULLSCREEN_STATUS_BAR = "hide_fullscreen_status_bar"
     const val BLOCK_XLITE_REDIRECT = "block_xlite_redirect"
     const val DISABLE_AUTO_REFRESH = "disable_auto_refresh"
     const val AMOLED_NIGHT_COMFORT = "amoled_night_comfort"
@@ -52,8 +53,8 @@ object TwitterFeatureId {
     val ALL_IDS: Set<String> = setOf(
         REMOVE_ADS, HIDE_PREMIUM_UPSELLS, CLEAR_TRACKING_PARAMS,
         CUSTOM_SHARE_DOMAIN, DISABLE_TELEMETRY, REMOVE_VIEW_COUNT,
-        DISABLE_CHIRP_FONT, DISABLE_IMMERSIVE_PLAYER, BLOCK_XLITE_REDIRECT,
-        DISABLE_AUTO_REFRESH, AMOLED_NIGHT_COMFORT, HIGH_REFRESH_RATE, CUSTOM_APP_NAME,
-        CHANGE_PACKAGE_NAME,
+        DISABLE_CHIRP_FONT, DISABLE_IMMERSIVE_PLAYER, HIDE_FULLSCREEN_STATUS_BAR,
+        BLOCK_XLITE_REDIRECT, DISABLE_AUTO_REFRESH, AMOLED_NIGHT_COMFORT,
+        HIGH_REFRESH_RATE, CUSTOM_APP_NAME, CHANGE_PACKAGE_NAME,
     )
 }

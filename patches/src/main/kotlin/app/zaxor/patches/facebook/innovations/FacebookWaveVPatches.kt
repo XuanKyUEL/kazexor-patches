@@ -40,14 +40,10 @@ import app.zaxor.patches.facebook.shared.ensureFacebookSearchResultsHooked
 import app.zaxor.patches.facebook.shared.ensureFacebookTabBarFilterHooked
 import app.zaxor.patches.facebook.shared.ensureFacebookVideoPlayerParamsHooked
 import app.zaxor.patches.facebook.shared.fbDescriptor
-import app.zaxor.patches.facebook.shared.fbHookBooleanReturns
-import app.zaxor.patches.facebook.shared.fbHookFloatReturns
 import app.zaxor.patches.facebook.shared.fbHookIntReturns
 import app.zaxor.patches.facebook.shared.fbLocalRegisterCount
 import app.zaxor.patches.facebook.shared.fbMethodRef
 import app.zaxor.patches.facebook.shared.fbParamRegisterName
-import app.zaxor.patches.facebook.shared.fbPrependNullGate
-import app.zaxor.patches.facebook.shared.fbPrependVoidGate
 import app.zaxor.patches.facebook.shared.findLifecycleMethodInHierarchy
 import app.zaxor.patches.facebook.shared.findMutableFbMethod
 import app.zaxor.patches.facebook.shared.formatStaticInvokeCall
@@ -58,46 +54,6 @@ import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.Opcode
 import com.android.tools.smali.dexlib2.iface.Method
 import com.android.tools.smali.dexlib2.iface.instruction.Instruction
-
-private fun hookWaveVByStrings(
-    needles: List<String>,
-    boolReturnSig: String? = null,
-    intReturnSig: String? = null,
-    floatReturnSig: String? = null,
-    voidGateSig: String? = null,
-    nullGateSig: String? = null,
-): Int {
-    val found = mutableListOf<Method>()
-    classDefForEach { cd ->
-        if (isClassDefFromZaxor(cd)) return@classDefForEach
-        for (m in cd.methods) {
-            if (m.name == "<init>" || m.name == "<clinit>" || m.implementation == null) continue
-            if (needles.any { methodContainsString(m, it) }) found += m
-        }
-    }
-    var hooked = 0
-    for (m in found) {
-        val mut = findMutableFbMethod(m)
-        when {
-            m.returnType == "Z" && boolReturnSig != null -> {
-                if (fbHookBooleanReturns(mut, boolReturnSig) > 0) hooked++
-            }
-            m.returnType == "I" && intReturnSig != null -> {
-                if (fbHookIntReturns(mut, intReturnSig) > 0) hooked++
-            }
-            m.returnType == "F" && floatReturnSig != null -> {
-                if (fbHookFloatReturns(mut, floatReturnSig) > 0) hooked++
-            }
-            m.returnType == "V" && voidGateSig != null -> {
-                if (fbPrependVoidGate(mut, voidGateSig)) hooked++
-            }
-            m.returnType.startsWith("L") && nullGateSig != null -> {
-                if (fbPrependNullGate(mut, nullGateSig)) hooked++
-            }
-        }
-    }
-    return hooked
-}
 
 // ==================== 1. Bottom-Anchored Navigation Tab Bar ====================
 
@@ -124,14 +80,6 @@ val facebookBottomAnchoredTabBarPatch = patch(
                 )
             }
         }
-
-        hookWaveVByStrings(
-            needles = listOf(
-                "fb4a_bottom_tabs_override_enabled",
-                "TabBarViewPager.init",
-            ),
-            boolReturnSig = "$WAVE_V_HOOKS_CLASS->forceBottomAnchoredTabsFlag(Z)Z",
-        )
 
         markFacebookFeatureApplied(FacebookFeatureId.FB_BOTTOM_ANCHORED_TAB_BAR)
     }
@@ -182,14 +130,6 @@ val facebookCommentSheetCompactOptionsPatch = patch(
             }
         }
 
-        hookWaveVByStrings(
-            needles = listOf(
-                "CommentActionsWithSimplifiedReactionsComponent",
-                "CommentFlyoutTopContentSocket",
-            ),
-            boolReturnSig = "$WAVE_V_HOOKS_CLASS->enableCompactCommentOptions(Z)Z",
-        )
-
         markFacebookFeatureApplied(FacebookFeatureId.FB_COMMENT_SHEET_COMPACT_OPTIONS)
     }
 }
@@ -233,19 +173,6 @@ val facebookHideMarketplaceWatchBannersPatch = patch(
                 }
             }
         }
-
-        hookWaveVByStrings(
-            needles = listOf(
-                "MarketplacePromoBanner",
-                "WatchPromoBanner",
-                "VideoHomePromoHeader",
-                "MarketplaceUpsell",
-                "WatchUpsell",
-            ),
-            boolReturnSig = "$WAVE_V_HOOKS_CLASS->keepMarketplaceWatchBanner(Z)Z",
-            voidGateSig = "$WAVE_V_HOOKS_CLASS->shouldHideMarketplaceWatchBanner()Z",
-            nullGateSig = "$WAVE_V_HOOKS_CLASS->shouldHideMarketplaceWatchBanner()Z",
-        )
 
         markFacebookFeatureApplied(FacebookFeatureId.FB_HIDE_MARKETPLACE_WATCH_BANNERS)
     }
@@ -369,15 +296,6 @@ val facebookStoryHoldPauseSensitivityPatch = patch(
             }
         }
 
-        hookWaveVByStrings(
-            needles = listOf(
-                "StoryViewerLongPress",
-                "StoryViewerTapController",
-                "story_hold_to_pause",
-            ),
-            intReturnSig = "$WAVE_V_HOOKS_CLASS->applyStoryHoldPauseDelayMs(I)I",
-        )
-
         markFacebookFeatureApplied(FacebookFeatureId.FB_STORY_HOLD_PAUSE_SENSITIVITY)
     }
 }
@@ -447,17 +365,6 @@ val facebookHidePymkGroupsSearchPatch = patch(
                 }
             }
         }
-
-        hookWaveVByStrings(
-            needles = listOf(
-                "GroupsPeopleYouMayKnow",
-                "PYMK_GROUPS",
-                "SEARCH_PYMK",
-                "PeopleYouMayKnowSearch",
-                "PaginatedGroupsPeopleYouMayInviteFeedUnit",
-            ),
-            boolReturnSig = "$WAVE_V_HOOKS_CLASS->shouldHidePymkGroupSearchElement(Z)Z",
-        )
 
         markFacebookFeatureApplied(FacebookFeatureId.FB_HIDE_PYMK_GROUPS_SEARCH)
     }
@@ -538,17 +445,6 @@ val facebookCompactCommentRepliesPatch = patch(
             }
         }
 
-        hookWaveVByStrings(
-            needles = listOf(
-                "CommentReplyIndentation",
-                "reply_indent",
-                "updateState:CommentSection.expandReplySection",
-                "ViewMoreRepliesComponent.render",
-            ),
-            intReturnSig = "$WAVE_V_HOOKS_CLASS->clampCommentReplyIndentPx(I)I",
-            floatReturnSig = "$WAVE_V_HOOKS_CLASS->clampCommentReplyIndentDp(F)F",
-        )
-
         markFacebookFeatureApplied(FacebookFeatureId.FB_COMPACT_COMMENT_REPLIES)
     }
 }
@@ -594,16 +490,6 @@ val facebookAutoMuteCellularVideosPatch = patch(
                 )
             }
         }
-
-        hookWaveVByStrings(
-            needles = listOf(
-                "stories_video_default_audible",
-                "WarionSoundStateManager.restoreSoundToggleState",
-                "sound_on_when_exit",
-            ),
-            boolReturnSig = "$WAVE_V_HOOKS_CLASS->shouldMuteAutoplayOnCellular(Z)Z",
-            floatReturnSig = "$WAVE_V_HOOKS_CLASS->filterCellularVideoVolume(F)F",
-        )
 
         markFacebookFeatureApplied(FacebookFeatureId.FB_AUTO_MUTE_CELLULAR_VIDEOS)
     }
@@ -670,20 +556,6 @@ val facebookHideCreateStoryReelCardsPatch = patch(
                 }
             }
         }
-
-        hookWaveVByStrings(
-            needles = listOf(
-                "CreateStoryCard",
-                "CreateReelCard",
-                "StoryCreationCard",
-                "ReelsCreationPrompt",
-                "SelfStoryBucket",
-                "CREATE_STORY_CARD",
-            ),
-            boolReturnSig = "$WAVE_V_HOOKS_CLASS->keepCreateStoryReelCard(Z)Z",
-            voidGateSig = "$WAVE_V_HOOKS_CLASS->shouldHideCreateStoryReelCard()Z",
-            nullGateSig = "$WAVE_V_HOOKS_CLASS->shouldHideCreateStoryReelCard()Z",
-        )
 
         markFacebookFeatureApplied(FacebookFeatureId.FB_HIDE_CREATE_STORY_REEL_CARDS)
     }

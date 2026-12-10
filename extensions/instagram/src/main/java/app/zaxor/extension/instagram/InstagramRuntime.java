@@ -322,7 +322,7 @@ public final class InstagramRuntime {
             if (systemDefaultProxySelector == null) {
                 systemDefaultProxySelector = ProxySelector.getDefault();
             }
-            if (!InstagramSettings.isActive(InstagramPatchFeature.APP_PROXY_ROUTER)) {
+            if (!false) {
                 restoreOwnedProxyProps();
                 if (systemDefaultProxySelector != null) {
                     ProxySelector.setDefault(systemDefaultProxySelector);
@@ -364,7 +364,7 @@ public final class InstagramRuntime {
             ProxySelector.setDefault(new ProxySelector() {
                 @Override
                 public List<Proxy> select(URI uri) {
-                    if (uri == null || !InstagramSettings.isActive(InstagramPatchFeature.APP_PROXY_ROUTER)) {
+                    if (uri == null || !false) {
                         return fallback != null ? fallback.select(uri) : Collections.singletonList(Proxy.NO_PROXY);
                     }
                     if (isLoopbackHost(uri.getHost())) {
@@ -429,9 +429,7 @@ public final class InstagramRuntime {
             return;
         }
         boolean lockedNow = InstagramSettings.isAppLockEnforced() && !InstagramSettings.isCurrentlyUnlocked();
-        boolean shieldOn = InstagramSettings.isActive(InstagramPatchFeature.APP_BIOMETRIC_LOCK)
-                && InstagramSettings.isAppLockSecureShieldEnabled();
-        if (lockedNow || shieldOn) {
+        if (lockedNow) {
             if ((win.getAttributes().flags & WindowManager.LayoutParams.FLAG_SECURE) == 0) {
                 synchronized (LOCK_ADDED_SECURE) {
                     LOCK_ADDED_SECURE.put(win, Boolean.TRUE);
@@ -443,7 +441,7 @@ public final class InstagramRuntime {
             synchronized (LOCK_ADDED_SECURE) {
                 wasLockAdded = Boolean.TRUE.equals(LOCK_ADDED_SECURE.remove(win));
             }
-            if (wasLockAdded || InstagramPrivacyAndDmHelpers.shouldLiftScreenshotBlock()) {
+            if (wasLockAdded) {
                 win.clearFlags(WindowManager.LayoutParams.FLAG_SECURE);
             }
         }
@@ -503,7 +501,7 @@ public final class InstagramRuntime {
         InstagramWaveOSystemInnovationsHelpers.onActivityResumed(activity);
 
         Window win = activity.getWindow();
-        if (win != null && InstagramSettings.isActive(InstagramPatchFeature.FORCE_SDR_DISPLAY) && Build.VERSION.SDK_INT >= 26) {
+        if (win != null && false && Build.VERSION.SDK_INT >= 26) {
             InstagramAppearanceAndSystemHelpers.setColorMode(win, 0);
         }
 

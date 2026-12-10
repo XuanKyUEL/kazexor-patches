@@ -80,7 +80,7 @@ public final class TelegramSettingsActivity extends Activity {
                     Color.parseColor("#00D4FF"),
                     "https://github.com/k4z3x0r/kazexor-patches",
                     new String[]{
-                            "Aurora X0R v4.0 Engine (5-Mode Theme Studio, 96 Global Languages, 9 RTL & Support Center)",
+                            "Aurora X0R v4.0 Engine (5-Mode Theme Studio, 222 Languages + 26 Variants, 17 RTL & Support Center)",
                             "16 non-root patches for Telegram & Telegram Web 13.4.x: Zero-R8 TL Request Gate, Ad Blocker, Analytics Shield & ClearURLs",
                             "GPL-3.0 credits: SysAdminDoc/HushTelegram, rahul9999xda/morphe-patches & MorpheApp"
                     }

@@ -1,0 +1,823 @@
+{
+  "schemaVersion": "1.0.0",
+  "mission": "KAZEXOR_OMEGA_MAIN_UPDATE",
+  "generatedAt": "2026-12-10T10:15:00Z",
+  "devices": {
+    "authorizedPhysicalAndroid15": {
+      "serial": "49d8c506",
+      "model": "22081212G (Android 15 / API 35)",
+      "abi": "arm64-v8a",
+      "rootState": "KERNELSU_PRESENT",
+      "fifoCoordinatorUsed": true,
+      "personalStockAppsUntouched": true,
+      "temporaryClonesUninstalledCleanly": true,
+      "inScopeBaselinesTested": 12,
+      "inScopeBaselinesPassed": 12,
+      "artHardVerifyErrorsTotal": 0,
+      "launchFatalCountTotal": 0
+    },
+    "dedicatedNonRootDevice": {
+      "status": "BLOCKED",
+      "blockerCode": "NON_ROOT_DEVICE_UNAVAILABLE"
+    }
+  },
+  "android15ResultsInScope": [
+    {
+      "id": "candycrush_1342",
+      "package": "com.king.candycrushsaga.xorqa",
+      "source_package": "com.king.candycrushsaga",
+      "version": "1.342.1.1",
+      "install_ok": true,
+      "art_verify_gate": {
+        "rc": 0,
+        "status": "PASS",
+        "hard_verify_errors": 0,
+        "elapsed_ms": 989,
+        "samples": []
+      },
+      "launch": {
+        "monkey_rc": 0,
+        "pid": "23396",
+        "alive": true,
+        "top_resumed": "topResumedActivity=ActivityRecord{f761bc u0 com.king.candycrushsaga.xorqa/com.king.candycrushsaga.CandyCrushSagaActivity t1376}",
+        "fatal_count": 0,
+        "fatals": []
+      },
+      "aurora_deeplink": {
+        "uri": "zaxor-candycrush://settings",
+        "rc": 0,
+        "stdout": "Starting: Intent { act=android.intent.action.VIEW dat=zaxor-candycrush://settings/... pkg=com.king.candycrushsaga.xorqa }",
+        "stderr": "Warning: Activity not started, intent has been delivered to currently running top-most instance.",
+        "top_resumed": "topResumedActivity=ActivityRecord{d06915c u0 com.king.candycrushsaga.xorqa/app.zaxor.extension.candycrushsaga.CandyCrushSettingsActivity t1376}",
+        "fatal_count": 0,
+        "fatals": []
+      },
+      "status": "PASS",
+      "uninstalled_cleanly": true
+    },
+    {
+      "id": "subwaysurf_372",
+      "package": "com.kiloo.subwaysurf.xorqa",
+      "source_package": "com.kiloo.subwaysurf",
+      "version": "3.72.10",
+      "install_ok": true,
+      "art_verify_gate": {
+        "rc": 0,
+        "status": "PASS",
+        "hard_verify_errors": 0,
+        "elapsed_ms": 1428,
+        "samples": []
+      },
+      "launch": {
+        "monkey_rc": 0,
+        "pid": "28418",
+        "alive": true,
+        "top_resumed": "topResumedActivity=ActivityRecord{dc2cfc u0 com.kiloo.subwaysurf.xorqa/com.sybogames.chili.multidex.ChiliMultidexSupportActivity t1377}",
+        "fatal_count": 0,
+        "fatals": []
+      },
+      "aurora_deeplink": {
+        "uri": "zaxor-subwaysurfers://settings",
+        "rc": 0,
+        "stdout": "Starting: Intent { act=android.intent.action.VIEW dat=zaxor-subwaysurfers://settings/... pkg=com.kiloo.subwaysurf.xorqa }",
+        "stderr": "Warning: Activity not started, intent has been delivered to currently running top-most instance.",
+        "top_resumed": "topResumedActivity=ActivityRecord{dc2cfc u0 com.kiloo.subwaysurf.xorqa/com.sybogames.chili.multidex.ChiliMultidexSupportActivity t1377}",
+        "fatal_count": 0,
+        "fatals": []
+      },
+      "status": "PASS",
+      "uninstalled_cleanly": true
+    },
+    {
+      "id": "gmail_2026",
+      "package": "app.zaxor.android.gm.xorqa",
+      "source_package": "com.google.android.gm",
+      "version": "2026.11.09.1019722178.Release",
+      "install_ok": true,
+      "art_verify_gate": {
+        "rc": 0,
+        "status": "PASS",
+        "hard_verify_errors": 0,
+        "elapsed_ms": 2419,
+        "samples": []
+      },
+      "launch": {
+        "monkey_rc": 0,
+        "pid": "8900",
+        "alive": true,
+        "top_resumed": "topResumedActivity=ActivityRecord{cf122e4 u0 app.zaxor.android.gm.xorqa/com.google.android.apps.gmail.libraries.welcometour.WelcomeTourActivity t1378}",
+        "fatal_count": 0,
+        "fatals": []
+      },
+      "aurora_deeplink": {
+        "uri": "zaxor-gmail://settings",
+        "rc": 0,
+        "stdout": "Starting: Intent { act=android.intent.action.VIEW dat=zaxor-gmail://settings/... pkg=app.zaxor.android.gm.xorqa }",
+        "stderr": "",
+        "top_resumed": "topResumedActivity=ActivityRecord{cf122e4 u0 app.zaxor.android.gm.xorqa/com.google.android.apps.gmail.libraries.welcometour.WelcomeTourActivity t1378}",
+        "fatal_count": 0,
+        "fatals": []
+      },
+      "status": "PASS",
+      "uninstalled_cleanly": true
+    },
+    {
+      "id": "photos_821",
+      "package": "com.google.android.apps.photos.xorqa",
+      "source_package": "com.google.android.apps.photos",
+      "version": "8.2.1.1030128190",
+      "install_ok": true,
+      "art_verify_gate": {
+        "rc": 0,
+        "status": "PASS",
+        "hard_verify_errors": 0,
+        "elapsed_ms": 2280,
+        "samples": []
+      },
+      "launch": {
+        "monkey_rc": 0,
+        "pid": "7592",
+        "alive": true,
+        "top_resumed": "topResumedActivity=ActivityRecord{316680c u0 com.lbe.security.miui/com.android.packageinstaller.permission.ui.GrantPermissionsActivity t1379}",
+        "fatal_count": 0,
+        "fatals": []
+      },
+      "aurora_deeplink": {
+        "uri": "zaxor-photos://settings",
+        "rc": 0,
+        "stdout": "Starting: Intent { act=android.intent.action.VIEW dat=zaxor-photos://settings/... pkg=com.google.android.apps.photos.xorqa }",
+        "stderr": "",
+        "top_resumed": "topResumedActivity=ActivityRecord{ece20af u0 com.lbe.security.miui/com.android.packageinstaller.permission.ui.GrantPermissionsActivity t1379}",
+        "fatal_count": 0,
+        "fatals": []
+      },
+      "status": "PASS",
+      "uninstalled_cleanly": true
+    },
+    {
+      "id": "capcut_2050",
+      "package": "com.lemon.lvoverseas.xorqa",
+      "source_package": "com.lemon.lvoverseas",
+      "version": "20.5.0",
+      "install_ok": true,
+      "art_verify_gate": {
+        "rc": 0,
+        "status": "PASS",
+        "hard_verify_errors": 0,
+        "elapsed_ms": 8375,
+        "samples": []
+      },
+      "launch": {
+        "monkey_rc": 0,
+        "pid": "13619",
+        "alive": true,
+        "top_resumed": "topResumedActivity=ActivityRecord{de295f1 u0 com.lemon.lvoverseas.xorqa/com.vega.main.TransLynxActivity t1380}",
+        "fatal_count": 0,
+        "fatals": []
+      },
+      "aurora_deeplink": {
+        "uri": "zaxor-capcut://settings",
+        "rc": 0,
+        "stdout": "Starting: Intent { act=android.intent.action.VIEW dat=zaxor-capcut://settings/... pkg=com.lemon.lvoverseas.xorqa }",
+        "stderr": "",
+        "top_resumed": "topResumedActivity=ActivityRecord{ac531f5 u0 com.lemon.lvoverseas.xorqa/com.lemon.vega.ug.ui.NoLoginDiversionPCActivity t1380}",
+        "fatal_count": 0,
+        "fatals": []
+      },
+      "status": "PASS",
+      "uninstalled_cleanly": true
+    },
+    {
+      "id": "gboard_1883",
+      "package": "com.google.android.inputmethod.latin.xorqa",
+      "source_package": "com.google.android.inputmethod.latin",
+      "version": "18.8.3.1022711984-beta-arm64-v8a",
+      "install_ok": true,
+      "art_verify_gate": {
+        "rc": 0,
+        "status": "PASS",
+        "hard_verify_errors": 0,
+        "elapsed_ms": 995,
+        "samples": []
+      },
+      "launch": {
+        "monkey_rc": 0,
+        "pid": "9695",
+        "alive": true,
+        "top_resumed": "topResumedActivity=ActivityRecord{1fce3f3 u0 com.google.android.inputmethod.latin.xorqa/com.google.android.apps.inputmethod.latin.firstrun.LatinFirstRunActivity t1381}",
+        "fatal_count": 0,
+        "fatals": []
+      },
+      "aurora_deeplink": {
+        "uri": "zaxor-gboard://settings",
+        "rc": 0,
+        "stdout": "Starting: Intent { act=android.intent.action.VIEW dat=zaxor-gboard://settings/... pkg=com.google.android.inputmethod.latin.xorqa }",
+        "stderr": "",
+        "top_resumed": "topResumedActivity=ActivityRecord{1fce3f3 u0 com.google.android.inputmethod.latin.xorqa/com.google.android.apps.inputmethod.latin.firstrun.LatinFirstRunActivity t1381}",
+        "fatal_count": 0,
+        "fatals": []
+      },
+      "status": "PASS",
+      "uninstalled_cleanly": true
+    },
+    {
+      "id": "soundcloud_2026",
+      "package": "com.soundcloud.android.xorqa",
+      "source_package": "com.soundcloud.android",
+      "version": "2026.12.03-release",
+      "install_ok": true,
+      "art_verify_gate": {
+        "rc": 0,
+        "status": "PASS",
+        "hard_verify_errors": 0,
+        "elapsed_ms": 1939,
+        "samples": []
+      },
+      "launch": {
+        "monkey_rc": 0,
+        "pid": "13058",
+        "alive": true,
+        "top_resumed": "topResumedActivity=ActivityRecord{89140a u0 com.soundcloud.android.xorqa/com.soundcloud.android.onboarding.auth.AuthenticationActivity t1382}",
+        "fatal_count": 0,
+        "fatals": []
+      },
+      "aurora_deeplink": {
+        "uri": "zaxor-soundcloud://settings",
+        "rc": 0,
+        "stdout": "Starting: Intent { act=android.intent.action.VIEW dat=zaxor-soundcloud://settings/... pkg=com.soundcloud.android.xorqa }",
+        "stderr": "",
+        "top_resumed": "topResumedActivity=ActivityRecord{99f800a u0 com.soundcloud.android.xorqa/app.zaxor.extension.soundcloud.SoundCloudSettingsActivity t1382}",
+        "fatal_count": 0,
+        "fatals": []
+      },
+      "status": "PASS",
+      "uninstalled_cleanly": true
+    },
+    {
+      "id": "messenger_589",
+      "package": "com.facebook.orca.xorqa589",
+      "source_package": "com.facebook.orca",
+      "version": "589.0.0.118.98",
+      "install_ok": true,
+      "art_verify_gate": {
+        "rc": 0,
+        "status": "PASS",
+        "hard_verify_errors": 0,
+        "elapsed_ms": 3939,
+        "samples": []
+      },
+      "launch": {
+        "monkey_rc": 0,
+        "pid": "14567",
+        "alive": true,
+        "top_resumed": "topResumedActivity=ActivityRecord{bce972a u0 com.google.android.gms/.identitycredentials.ui.CredentialChooserActivity t1385}",
+        "fatal_count": 0,
+        "fatals": []
+      },
+      "aurora_deeplink": {
+        "uri": "zaxor-messenger://settings",
+        "rc": 0,
+        "stdout": "Starting: Intent { act=android.intent.action.VIEW dat=zaxor-messenger://settings/... pkg=com.facebook.orca.xorqa589 }",
+        "stderr": "",
+        "top_resumed": "topResumedActivity=ActivityRecord{7d5cd19 u0 com.facebook.orca.xorqa589/app.zaxor.extension.messenger.MessengerSettingsActivity t1384}",
+        "fatal_count": 0,
+        "fatals": []
+      },
+      "status": "PASS",
+      "uninstalled_cleanly": true
+    },
+    {
+      "id": "messenger_590",
+      "package": "com.facebook.orca.xorqa",
+      "source_package": "com.facebook.orca",
+      "version": "590.0.0.12.199",
+      "install_ok": true,
+      "art_verify_gate": {
+        "rc": 0,
+        "status": "PASS",
+        "hard_verify_errors": 0,
+        "elapsed_ms": 6233,
+        "samples": []
+      },
+      "launch": {
+        "monkey_rc": 0,
+        "pid": "15639",
+        "alive": true,
+        "top_resumed": "topResumedActivity=ActivityRecord{38b26f6 u0 com.facebook.orca.xorqa/com.facebook.bloks.messenger.activity.MSGBloksActivity t1386}",
+        "fatal_count": 0,
+        "fatals": []
+      },
+      "aurora_deeplink": {
+        "uri": "zaxor-messenger://settings",
+        "rc": 0,
+        "stdout": "Starting: Intent { act=android.intent.action.VIEW dat=zaxor-messenger://settings/... pkg=com.facebook.orca.xorqa }",
+        "stderr": "",
+        "top_resumed": "topResumedActivity=ActivityRecord{ef30272 u0 com.facebook.orca.xorqa/app.zaxor.extension.messenger.MessengerSettingsActivity t1386}",
+        "fatal_count": 0,
+        "fatals": []
+      },
+      "status": "PASS",
+      "uninstalled_cleanly": true
+    },
+    {
+      "id": "instagram_458",
+      "package": "com.instagram.xorqa",
+      "source_package": "com.instagram.android",
+      "version": "458.0.0.58.163",
+      "install_ok": true,
+      "art_verify_gate": {
+        "rc": 0,
+        "status": "PASS",
+        "hard_verify_errors": 0,
+        "elapsed_ms": 9702,
+        "samples": []
+      },
+      "launch": {
+        "monkey_rc": 0,
+        "pid": "16099",
+        "alive": true,
+        "top_resumed": "topResumedActivity=ActivityRecord{7a4f1bd u0 com.instagram.xorqa/com.instagram.common.resources.downloadable.impl.WaitingForStringsActivity t1387}",
+        "fatal_count": 0,
+        "fatals": []
+      },
+      "aurora_deeplink": {
+        "uri": "zaxor-instagram://settings",
+        "rc": 0,
+        "stdout": "Starting: Intent { act=android.intent.action.VIEW dat=zaxor-instagram://settings/... pkg=com.instagram.xorqa }",
+        "stderr": "",
+        "top_resumed": "topResumedActivity=ActivityRecord{76df98f u0 com.instagram.xorqa/com.instagram.modal.ModalActivity t1387}",
+        "fatal_count": 0,
+        "fatals": []
+      },
+      "status": "PASS",
+      "uninstalled_cleanly": true
+    },
+    {
+      "id": "facebook_589",
+      "package": "com.facebook.katana.xorqa",
+      "source_package": "com.facebook.katana",
+      "version": "589.0.0.100.55",
+      "install_ok": true,
+      "art_verify_gate": {
+        "rc": 0,
+        "status": "PASS",
+        "hard_verify_errors": 0,
+        "elapsed_ms": 6984,
+        "samples": []
+      },
+      "launch": {
+        "monkey_rc": 0,
+        "pid": "18680",
+        "alive": true,
+        "top_resumed": "topResumedActivity=ActivityRecord{466d2af u0 com.facebook.katana.xorqa/com.facebook.bloks.facebook.loggedout.FbExperimentalLoggedOutBloksActivity t1392}",
+        "fatal_count": 0,
+        "fatals": []
+      },
+      "aurora_deeplink": {
+        "uri": "zaxor-facebook://settings",
+        "rc": 0,
+        "stdout": "Starting: Intent { act=android.intent.action.VIEW dat=zaxor-facebook://settings/... pkg=com.facebook.katana.xorqa }",
+        "stderr": "",
+        "top_resumed": "topResumedActivity=ActivityRecord{33b3799 u0 com.facebook.katana.xorqa/com.facebook.bloks.facebook.loggedout.FbExperimentalLoggedOutBloksActivity t1392}",
+        "fatal_count": 0,
+        "fatals": []
+      },
+      "status": "PASS",
+      "uninstalled_cleanly": true
+    },
+    {
+      "id": "tiktok_4821",
+      "package": "com.zhiliaoapp.musically.xorqa",
+      "source_package": "com.zhiliaoapp.musically",
+      "version": "48.2.1",
+      "install_ok": true,
+      "art_verify_gate": {
+        "rc": 0,
+        "status": "PASS",
+        "hard_verify_errors": 0,
+        "elapsed_ms": 14092,
+        "samples": []
+      },
+      "launch": {
+        "monkey_rc": 0,
+        "pid": "19520",
+        "alive": true,
+        "top_resumed": "topResumedActivity=ActivityRecord{5f176a1 u0 com.lbe.security.miui/com.android.packageinstaller.permission.ui.GrantPermissionsActivity t1393}",
+        "fatal_count": 0,
+        "fatals": []
+      },
+      "aurora_deeplink": {
+        "uri": "zaxor-tiktok://settings",
+        "rc": 0,
+        "stdout": "Starting: Intent { act=android.intent.action.VIEW dat=zaxor-tiktok://settings/... pkg=com.zhiliaoapp.musically.xorqa }",
+        "stderr": "",
+        "top_resumed": "topResumedActivity=ActivityRecord{43bd304 u0 com.zhiliaoapp.musically.xorqa/app.zaxor.extension.tiktok.TikTokSettingsActivity t1393}",
+        "fatal_count": 0,
+        "fatals": []
+      },
+      "status": "PASS",
+      "uninstalled_cleanly": true
+    }
+  ],
+  "untestedDueToMissingOfficialStockApk": [
+    {
+      "name": "1.1.1.1",
+      "packageName": "com.cloudflare.onedotonedotonedotone",
+      "formFactor": "MOBILE",
+      "patchCount": 8,
+      "targets": [
+        "6.38.12",
+        "6.38.11"
+      ]
+    },
+    {
+      "name": "Alight Motion",
+      "packageName": "com.alightcreative.motion",
+      "formFactor": "MOBILE",
+      "patchCount": 9,
+      "targets": [
+        "5.0.273.1028425",
+        "5.0.270.1002578"
+      ]
+    },
+    {
+      "name": "Brave Beta",
+      "packageName": "com.brave.browser_beta",
+      "formFactor": "MOBILE",
+      "patchCount": 26,
+      "targets": [
+        "1.102.64"
+      ]
+    },
+    {
+      "name": "Brave Browser",
+      "packageName": "com.brave.browser",
+      "formFactor": "MOBILE",
+      "patchCount": 26,
+      "targets": [
+        "1.100.62"
+      ]
+    },
+    {
+      "name": "Brave Nightly",
+      "packageName": "com.brave.browser_nightly",
+      "formFactor": "MOBILE",
+      "patchCount": 26,
+      "targets": [
+        "1.103.19"
+      ]
+    },
+    {
+      "name": "CamScanner",
+      "packageName": "com.intsig.camscanner",
+      "formFactor": "MOBILE",
+      "patchCount": 10,
+      "targets": [
+        "7.29.6.2611250000",
+        "7.27.0.2609220000",
+        "7.24.5.2608200000"
+      ]
+    },
+    {
+      "name": "Chess.com",
+      "packageName": "com.chess",
+      "formFactor": "MOBILE",
+      "patchCount": 61,
+      "targets": [
+        "4.10.33-googleplay"
+      ]
+    },
+    {
+      "name": "Deezer",
+      "packageName": "deezer.android.app",
+      "formFactor": "MOBILE",
+      "patchCount": 9,
+      "targets": [
+        "9.0.27.3",
+        "9.0.26.3",
+        "1.0.1.1"
+      ]
+    },
+    {
+      "name": "Discord",
+      "packageName": "com.discord",
+      "formFactor": "MOBILE",
+      "patchCount": 60,
+      "targets": [
+        "356.11 - Stable"
+      ]
+    },
+    {
+      "name": "Duolingo",
+      "packageName": "com.duolingo",
+      "formFactor": "MOBILE",
+      "patchCount": 11,
+      "targets": [
+        "6.107.4",
+        "6.106.7",
+        "6.106.6"
+      ]
+    },
+    {
+      "name": "Facebook Lite",
+      "packageName": "com.facebook.lite",
+      "formFactor": "MOBILE",
+      "patchCount": 9,
+      "targets": [
+        "536.0.0.11.107"
+      ]
+    },
+    {
+      "name": "Google Maps",
+      "packageName": "com.google.android.apps.maps",
+      "formFactor": "MOBILE",
+      "patchCount": 107,
+      "targets": [
+        "26.49.00.1032234246",
+        "26.47.00.1022347503",
+        "26.44.06.1006895251"
+      ]
+    },
+    {
+      "name": "InShot",
+      "packageName": "com.camerasideas.instashot",
+      "formFactor": "MOBILE",
+      "patchCount": 9,
+      "targets": [
+        "2.243.1555",
+        "2.214.1539"
+      ]
+    },
+    {
+      "name": "KineMaster",
+      "packageName": "com.nexstreaming.app.kinemasterfree",
+      "formFactor": "MOBILE",
+      "patchCount": 9,
+      "targets": [
+        "8.2.20.37538.GP"
+      ]
+    },
+    {
+      "name": "Lightroom Mobile",
+      "packageName": "com.adobe.lrmobile",
+      "formFactor": "MOBILE",
+      "patchCount": 10,
+      "targets": [
+        "12.0.02",
+        "11.5.31",
+        "6.2.1"
+      ]
+    },
+    {
+      "name": "LINE",
+      "packageName": "jp.naver.line.android",
+      "formFactor": "MOBILE",
+      "patchCount": 9,
+      "targets": [
+        "26.19.2",
+        "26.19.0",
+        "26.18.2"
+      ]
+    },
+    {
+      "name": "PicsArt",
+      "packageName": "com.picsart.studio",
+      "formFactor": "MOBILE",
+      "patchCount": 8,
+      "targets": [
+        "30.9.5",
+        "30.7.8"
+      ]
+    },
+    {
+      "name": "Pinterest",
+      "packageName": "com.pinterest",
+      "formFactor": "MOBILE",
+      "patchCount": 16,
+      "targets": [
+        "14.46.0",
+        "14.45.0",
+        "14.44.0",
+        "14.30.0",
+        "14.25.0"
+      ]
+    },
+    {
+      "name": "Reddit",
+      "packageName": "com.reddit.frontpage",
+      "formFactor": "MOBILE",
+      "patchCount": 31,
+      "targets": [
+        "2026.49.0",
+        "2026.48.2",
+        "2026.48.0",
+        "2026.47.0",
+        "2026.46.0",
+        "2026.44.0"
+      ]
+    },
+    {
+      "name": "Remini",
+      "packageName": "com.bigwinepot.nwdn.international",
+      "formFactor": "MOBILE",
+      "patchCount": 9,
+      "targets": [
+        "3.7.1481.202527932"
+      ]
+    },
+    {
+      "name": "Snapchat",
+      "packageName": "com.snapchat.android",
+      "formFactor": "MOBILE",
+      "patchCount": 9,
+      "targets": [
+        "14.35.1.0",
+        "14.33.1.0"
+      ]
+    },
+    {
+      "name": "Spotify",
+      "packageName": "com.spotify.music",
+      "formFactor": "MOBILE",
+      "patchCount": 69,
+      "targets": [
+        "9.2.6.2785",
+        "9.2.4.2659",
+        "9.2.4.2644"
+      ]
+    },
+    {
+      "name": "Telegram",
+      "packageName": "org.telegram.messenger",
+      "formFactor": "MOBILE",
+      "patchCount": 16,
+      "targets": [
+        "13.4.6",
+        "13.4.4",
+        "13.3.1"
+      ]
+    },
+    {
+      "name": "Telegram (Direct Web APK)",
+      "packageName": "org.telegram.messenger.web",
+      "formFactor": "MOBILE",
+      "patchCount": 16,
+      "targets": [
+        "13.4.6",
+        "13.4.4"
+      ]
+    },
+    {
+      "name": "Threads",
+      "packageName": "com.instagram.barcelona",
+      "formFactor": "MOBILE",
+      "patchCount": 73,
+      "targets": [
+        "457.0.0.57.74"
+      ]
+    },
+    {
+      "name": "TikTok Lite",
+      "packageName": "com.zhiliaoapp.musically.go",
+      "formFactor": "MOBILE",
+      "patchCount": 14,
+      "targets": [
+        "48.1.2",
+        "47.8.2"
+      ]
+    },
+    {
+      "name": "Tinder",
+      "packageName": "com.tinder",
+      "formFactor": "MOBILE",
+      "patchCount": 53,
+      "targets": [
+        "17.46.1",
+        "17.45.0"
+      ]
+    },
+    {
+      "name": "Truecaller",
+      "packageName": "com.truecaller",
+      "formFactor": "MOBILE",
+      "patchCount": 14,
+      "targets": [
+        "26.47.6",
+        "26.46.7"
+      ]
+    },
+    {
+      "name": "Twitch",
+      "packageName": "tv.twitch.android.app",
+      "formFactor": "MOBILE",
+      "patchCount": 10,
+      "targets": [
+        "32.3.0",
+        "32.0.0",
+        "31.9.0"
+      ]
+    },
+    {
+      "name": "VSCO",
+      "packageName": "com.vsco.cam",
+      "formFactor": "MOBILE",
+      "patchCount": 10,
+      "targets": [
+        "501.2",
+        "489.1"
+      ]
+    },
+    {
+      "name": "WhatsApp",
+      "packageName": "com.whatsapp",
+      "formFactor": "MOBILE",
+      "patchCount": 36,
+      "targets": [
+        "2.26.48.75",
+        "2.26.47.82"
+      ]
+    },
+    {
+      "name": "X (Twitter)",
+      "packageName": "com.twitter.android",
+      "formFactor": "MOBILE",
+      "patchCount": 16,
+      "targets": [
+        "12.48.1-prod.01",
+        "12.46.1-prod.01",
+        "12.19.1-release.0"
+      ]
+    },
+    {
+      "name": "YouTube for Android TV",
+      "packageName": "com.google.android.youtube.tv",
+      "formFactor": "MOBILE",
+      "patchCount": 18,
+      "targets": [
+        "8.03.302",
+        "8.03.300",
+        "8.02.300",
+        "7.31.300"
+      ]
+    },
+    {
+      "name": "YouTube Kids",
+      "packageName": "com.google.android.apps.youtube.kids",
+      "formFactor": "MOBILE",
+      "patchCount": 18,
+      "targets": [
+        "11.47.542",
+        "11.47.541"
+      ]
+    },
+    {
+      "name": "YouTube TV",
+      "packageName": "com.google.android.apps.youtube.unplugged",
+      "formFactor": "MOBILE",
+      "patchCount": 22,
+      "targets": [
+        "10.49.0",
+        "10.47.0",
+        "10.46.0"
+      ]
+    },
+    {
+      "name": "YouTube TV (Android TV)",
+      "packageName": "com.google.android.youtube.tvunplugged",
+      "formFactor": "MOBILE",
+      "patchCount": 14,
+      "targets": [
+        "4.01.03",
+        "3.83.01"
+      ]
+    },
+    {
+      "name": "YouTube VR",
+      "packageName": "com.google.android.apps.youtube.vr.oculus",
+      "formFactor": "MOBILE",
+      "patchCount": 17,
+      "targets": [
+        "1.92.11",
+        "1.91.10"
+      ]
+    }
+  ],
+  "excludedByUserDirective": [
+    {
+      "packageName": "com.locket.Locket",
+      "status": "SKIPPED_BY_USER_DIRECTIVE"
+    },
+    {
+      "packageName": "com.netflix.mediaclient",
+      "status": "SKIPPED_BY_USER_DIRECTIVE"
+    },
+    {
+      "packageName": "com.netflix.ninja",
+      "status": "SKIPPED_BY_USER_DIRECTIVE"
+    },
+    {
+      "packageName": "com.zing.zalo",
+      "status": "SKIPPED_BY_USER_DIRECTIVE"
+    }
+  ]
+}

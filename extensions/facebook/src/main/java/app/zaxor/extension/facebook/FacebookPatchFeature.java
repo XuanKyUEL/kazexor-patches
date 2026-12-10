@@ -425,15 +425,11 @@ public enum FacebookPatchFeature {
             "Cung cấp các alias biểu tượng thay thế và khóa PackageManager không cho Facebook tự đặt lại icon gốc.",
             "Adds toggleable launcher activity-aliases and guards PackageManager so Facebook never resets your chosen icon."),
 
-    // ==================== 9. Privacy & Anti-Tracking (13) ====================
+    // ==================== 9. Privacy & Anti-Tracking (11) ====================
     BLOCK_AD_TELEMETRY("block_ad_telemetry", Section.PRIVACY, true, false,
             "Chặn Telemetry quảng cáo & Advertising ID", "Block ad telemetry & Advertising ID",
             "Chặn 6 tác vụ theo dõi quảng cáo/PrivacySandbox, chặn gửi AD_ID và trả hàng rỗng cho AttributionIdProvider.",
             "Blocks 6 ad-telemetry/PrivacySandbox jobs, stops AD_ID senders, and returns a null row from AttributionIdProvider."),
-    BLOCK_SCREENSHOT_DETECTION("block_screenshot_detection", Section.PRIVACY, true, false,
-            "Chặn phát hiện chụp & quay màn hình", "Block screenshot & recording detection",
-            "Chặn ScreenshotContentObserver và các callback phát hiện chụp/quay màn hình Android 14/15 toàn ứng dụng.",
-            "Blocks ScreenshotContentObserver and Android 14/15 screen-capture/recording callbacks app-wide."),
     SANITIZE_SHARING_LINKS("sanitize_sharing_links", Section.PRIVACY, true, false,
             "Làm sạch link chia sẻ (gỡ mibextid/sfnsn/fbclid)", "Sanitize shared links (strip tracking)",
             "Gỡ bỏ mibextid, extid, sfnsn, fbclid, utm_* và giải bọc l.facebook.com/l.php trên link sao chép/chia sẻ.",
@@ -442,10 +438,6 @@ public enum FacebookPatchFeature {
             "Mở link web bằng trình duyệt ngoài", "Open web links in external browser",
             "Chuyển hướng link từ BrowserLite sang trình duyệt mặc định kèm làm sạch mã theo dõi.",
             "Redirects BrowserLite web URLs to Android's default browser with tracking stripped (App Lock safe)."),
-    ALLOW_SCREENSHOTS("allow_screenshots", Section.PRIVACY, false, false,
-            "Cho phép chụp màn hình ở trang bị khóa", "Allow screenshots on restricted screens",
-            "Gỡ FLAG_SECURE do Facebook tự đặt mà không bao giờ ghi đè Lá chắn Đa nhiệm X0R của bạn.",
-            "Clears Facebook-imposed FLAG_SECURE blocks without ever overriding your own X0R Recents Shield."),
     HIDE_CHAT_READ_RECEIPTS("hide_chat_read_receipts", Section.PRIVACY, false, false,
             "Ẩn trạng thái 'Đã xem' trong Chat Facebook", "Hide read receipts (FB Chats)",
             "Ngăn hộp thư tích hợp trong Facebook gửi biên nhận đã đọc tin nhắn.",

@@ -907,67 +907,8 @@ val saveProfilePicturePatch = bytecodePatch(
     }
 }
 
-// ── 79. Save Instants (QuickSnaps) to Gallery & Vault ────────────────────────
-
-@Suppress("unused")
-val saveInstantsMediaPatch = bytecodePatch(
-    name = "Save Instants to gallery and vault",
-    description = "Captures viewed QuickSnaps structurally and saves them to local storage inside Instagram X0R. [Toggle in Settings: Live]",
-    default = true,
-) {
-    compatibleWith(COMPATIBILITY_INSTAGRAM)
-    category(CATEGORY_MEDIA)
-    dependsOn(instagramSettingsMenuPatch)
-    extendWith(EXTENSION_FILE)
-
-    execute {
-        markInstagramFeatureApplied(InstagramFeatureId.SAVE_INSTANTS_MEDIA)
-        ensureMediaBridges()
-
-        // 1) Hook kept QuickSnapRoomDbAccessor methods storing or returning QuickSnap lists/items (verified in IG 457)
-        var hooked = false
-        mutableClassDefByOrNull("Lcom/instagram/quicksnap/data/persistence/QuickSnapRoomDbAccessor;")?.methods?.forEach { m ->
-            if (m.implementation == null) return@forEach
-            val listParamIdx = m.parameterTypes.indexOfFirst { it.toString() == "Ljava/util/List;" }
-            if (listParamIdx >= 0) {
-                val p = m.igParamPReg(listParamIdx)
-                m.addInstructions(0, "invoke-static/range { p$p .. p$p }, $MEDIA_CLASS->noteInstantMedia(Ljava/lang/Object;)V")
-                hooked = true
-            }
-        }
-
-        // 2) Also hook any QuickSnap/Instants model constructor taking Media
-        classDefForEach { cls ->
-            if (cls.type.startsWith(EXTENSION_PREFIX)) return@classDefForEach
-            val isQuickSnap = cls.type.contains("quicksnap", ignoreCase = true) ||
-                cls.methods.any { it.igLoadsString("NUX_VIDEO") }
-            if (!isQuickSnap) return@classDefForEach
-            val ctor = cls.methods.firstOrNull { m ->
-                m.name == "<init>" && m.implementation != null &&
-                    m.parameterTypes.any { it.toString() == MEDIA_CLASS_IG }
-            } ?: return@classDefForEach
-            val mutCtor = mutableClassDefBy(cls).methods.single {
-                it.name == ctor.name && it.parameterTypes == ctor.parameterTypes
-            }
-            val mediaIdx = mutCtor.parameterTypes.indexOfFirst { it.toString() == MEDIA_CLASS_IG }
-            val p = mutCtor.igParamPReg(mediaIdx)
-            mutCtor.addInstructions(0, "invoke-static/range { p$p .. p$p }, $MEDIA_CLASS->noteInstantMedia(Ljava/lang/Object;)V")
-            hooked = true
-        }
-        if (!hooked) {
-            // Fallback: QuickSnapRoomDbAccessor$loadCachedResponse$2 return hook
-            mutableClassDefByOrNull("Lcom/instagram/quicksnap/data/persistence/QuickSnapRoomDbAccessor\$loadCachedResponse\$2;")
-                ?.methods?.firstOrNull { it.name == "invokeSuspend" && it.implementation != null }
-                ?.let { m ->
-                    val code = m.instructions.toList()
-                    for (idx in code.indices.filter { code[it].opcode == Opcode.RETURN_OBJECT }.reversed()) {
-                        val reg = (code[idx] as OneRegisterInstruction).registerA
-                        m.addInstructions(idx, "invoke-static/range { v$reg .. v$reg }, $MEDIA_CLASS->noteInstantMedia(Ljava/lang/Object;)V")
-                    }
-                }
-        }
-    }
-}
+// ── 79. Ephemeral Instants (QuickSnaps) Privacy Boundary Preserved ───────────
+// Policy: Ephemeral QuickSnap capture removed to strictly preserve View-Once privacy boundaries.
 
 // ── 69. External Downloader Handoff (Seal / yt-dlp) ──────────────────────────
 

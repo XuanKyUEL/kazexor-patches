@@ -30,6 +30,7 @@ import app.zaxor.patches.facebook.shared.ensureFacebookVideoPlayerParamsHooked
 import app.zaxor.patches.facebook.shared.fbHookBooleanReturns
 import app.zaxor.patches.facebook.shared.fbHookFloatReturns
 import app.zaxor.patches.facebook.shared.fbHookIntReturns
+import app.zaxor.patches.facebook.shared.fbIsRedexStringTable
 import app.zaxor.patches.facebook.shared.fbParamRegisterName
 import app.zaxor.patches.facebook.shared.fbPrependVoidGate
 import app.zaxor.patches.facebook.shared.findMutableFbMethod
@@ -56,6 +57,7 @@ private fun hookMediaByStrings(
         if (isClassDefFromZaxor(cd)) return@classDefForEach
         for (m in cd.methods) {
             if (m.name == "<init>" || m.name == "<clinit>" || m.implementation == null) continue
+            if (fbIsRedexStringTable(m)) continue
             if (needles.any { methodContainsString(m, it) }) found += m
         }
     }

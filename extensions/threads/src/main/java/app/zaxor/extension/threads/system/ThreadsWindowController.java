@@ -201,11 +201,17 @@ public final class ThreadsWindowController {
         }
     }
 
+    private static boolean isPrivacyShieldActive() {
+        if (!Utils.settingsReady()) return false;
+        if (SettingsStatus.recentsPrivacyShield() && Settings.RECENTS_PRIVACY_SHIELD.savedValue()) return true;
+        return SettingsStatus.appLock() && Settings.APP_LOCK.savedValue();
+    }
+
     /** Applies or clears Zaxor-owned FLAG_SECURE on any Dialog window (SettingsDialog, AlertDialogs). */
     public static void applyPrivacyFlagToWindow(Window window) {
         if (window == null || !Utils.settingsReady()) return;
         try {
-            boolean shield = WindowSecurityHook.isPrivacyShieldActive();
+            boolean shield = isPrivacyShieldActive();
             if (shield) {
                 window.addFlags(WindowManager.LayoutParams.FLAG_SECURE);
                 OWNED_SECURE_SHIELD.put(window, Boolean.TRUE);
@@ -238,7 +244,7 @@ public final class ThreadsWindowController {
                 }
             } else {
                 boolean weSetFlag = Boolean.TRUE.equals(OWNED_SECURE_SHIELD.remove(window));
-                if (weSetFlag || WindowSecurityHook.shouldStripSecureFlag()) {
+                if (weSetFlag) {
                     window.clearFlags(WindowManager.LayoutParams.FLAG_SECURE);
                 }
                 if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU

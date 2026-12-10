@@ -379,7 +379,6 @@ public final class DiscordSettings {
             if ("privacy_max".equals(profileId)) {
                 on = f.section == DiscordPatchFeature.Section.PRIVACY
                         || f == DiscordPatchFeature.HIDE_NITRO_UPSELLS
-                        || f == DiscordPatchFeature.HIDE_GIFT_BUTTON
                         || f == DiscordPatchFeature.HIDE_QUEST_BANNER
                         || f == DiscordPatchFeature.HIDE_BLOCKED_MESSAGES
                         || f == DiscordPatchFeature.SEND_SAFETY_GUARD

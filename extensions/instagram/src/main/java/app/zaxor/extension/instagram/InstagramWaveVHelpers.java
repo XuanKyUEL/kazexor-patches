@@ -38,7 +38,7 @@ public final class InstagramWaveVHelpers {
     }
 
     public static boolean shouldHideProfileFollowerCounts() {
-        return InstagramSettings.isActive(InstagramPatchFeature.HIDE_PROFILE_FOLLOWER_COUNTS);
+        return false;
     }
 
     public static boolean shouldHideProfileFollowerCountView(String entryName) {
@@ -46,7 +46,7 @@ public final class InstagramWaveVHelpers {
     }
 
     public static boolean shouldHideReelsFollowButton() {
-        return InstagramSettings.isActive(InstagramPatchFeature.HIDE_REELS_FOLLOW_BUTTON);
+        return false;
     }
 
     public static void applyProfileFollowerCountsVisibility(View root) {

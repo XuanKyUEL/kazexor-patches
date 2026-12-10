@@ -34,7 +34,6 @@ import com.android.tools.smali.dexlib2.iface.instruction.RegisterRangeInstructio
 import com.android.tools.smali.dexlib2.iface.reference.MethodReference
 import org.w3c.dom.Element
 
-private const val WINDOW_SECURITY = "$EXTENSION_PACKAGE/system/WindowSecurityHook;"
 private const val HDR_CLAMP = "$EXTENSION_PACKAGE/system/HdrClampHook;"
 private const val HAPTIC_BLOCKER = "$EXTENSION_PACKAGE/system/HapticBlocker;"
 private const val FONT_SCALE = "$EXTENSION_PACKAGE/system/FontScaleController;"
@@ -91,42 +90,6 @@ val recentsPrivacyShieldPatch = bytecodePatch(
     execute {
         requireStatusMethod("recentsPrivacyShield")
         enableStatus("recentsPrivacyShield")
-    }
-}
-
-@Suppress("unused")
-val allowScreenshotsPatch = bytecodePatch(
-    name = "Allow screenshots everywhere",
-    description = "Intercepts Window.setFlags/addFlags and SurfaceView.setSecure to allow screenshots on protected Threads screens. " +
-        "Automatically yields when App lock or Recents privacy shield is enabled. Starts off in Threads X0R settings > Security.",
-    default = true,
-) {
-    category("Privacy")
-    dependsOn(settingsPatch)
-    dependsOn(threadsExtensionPatch)
-    compatibleWith(*AppCompatibilities.threads())
-
-    execute {
-        requireStatusMethod("allowScreenshots")
-        val rewrittenWindows = rerouteVirtualCalls(
-            targetClass = "Landroid/view/Window;",
-            knownSubclasses = KNOWN_WINDOW_SUBCLASSES,
-            replacements = mapOf(
-                "setFlags(II)V" to "$WINDOW_SECURITY->setFlags(Landroid/view/Window;II)V",
-                "addFlags(I)V" to "$WINDOW_SECURITY->addFlags(Landroid/view/Window;I)V",
-            ),
-        )
-        val rewrittenSurfaces = rerouteVirtualCalls(
-            targetClass = "Landroid/view/SurfaceView;",
-            knownSubclasses = KNOWN_SURFACE_VIEW_SUBCLASSES,
-            replacements = mapOf(
-                "setSecure(Z)V" to "$WINDOW_SECURITY->setSurfaceSecure(Landroid/view/SurfaceView;Z)V",
-            ),
-        )
-        if (rewrittenWindows + rewrittenSurfaces == 0) {
-            throw PatchException("Allow screenshots everywhere: no Window.setFlags/addFlags or SurfaceView.setSecure call sites found")
-        }
-        enableStatus("allowScreenshots")
     }
 }
 

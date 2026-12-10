@@ -80,7 +80,7 @@ public final class SubwaySurfersSettingsActivity extends Activity {
                     Color.parseColor("#FF5252"),
                     "https://github.com/k4z3x0r/kazexor-patches",
                     new String[]{
-                            "Aurora X0R v4.0 Engine (5-Mode Theme Studio, 96 Global Languages, 9 RTL & Support Center)",
+                            "Aurora X0R v4.0 Engine (5-Mode Theme Studio, 222 Languages + 26 Variants, 17 RTL & Support Center)",
                             "10 clean-room non-root patches for Subway Surfers 3.71–3.72: Multi-SDK Ad Blocker, Telemetry Shield, 120Hz Mode & Android Auto",
                             "100% original KazeXor clean-room implementation (zero cheats, zero NOASSERTION upstream code)"
                     }

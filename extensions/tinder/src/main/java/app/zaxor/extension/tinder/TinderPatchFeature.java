@@ -6,17 +6,7 @@ package app.zaxor.extension.tinder;
 @SuppressWarnings("unused")
 public enum TinderPatchFeature {
 
-    // ---- Swipe & Discovery (6) ----
-    UNLIMITED_REWIND(
-            "unlimited_rewind",
-            "tinder_unlimited_rewind",
-            true,
-            Section.SWIPE,
-            "Unlimited Rewind",
-            "Quay lại (Rewind) không giới hạn",
-            "Allows rewinding the last swipe on free accounts without paywall or rewarded-ad gates.",
-            "Cho phép quay lại thẻ vừa quẹt trên tài khoản thường mà không bị chặn paywall hay bắt xem quảng cáo."
-    ),
+    // ---- Swipe & Discovery ----
     DISTANCE_FIRST(
             "distance_first",
             "tinder_distance_first",
@@ -199,26 +189,6 @@ public enum TinderPatchFeature {
             "Dismisses Bouncer and Rewind rewarded-video bottom sheets automatically.",
             "Tự đóng các bảng bắt xem video quảng cáo (Bouncer & Rewind rewarded video)."
     ),
-    DISABLE_PAYWALL_FLOW(
-            "disable_paywall_flow",
-            "tinder_disable_paywall_flow",
-            false,
-            Section.ADS,
-            "Disable paywall flow",
-            "Chặn toàn bộ luồng mở Paywall (Nâng cao)",
-            "Short-circuits LaunchPaywallFlow screens. Toggle OFF if you ever want to open official upgrade screens.",
-            "Chặn luồng mở màn hình Paywall. Tắt công tắc này nếu bạn muốn tự mở trang mua gói chính thức."
-    ),
-    DISABLE_DYNAMIC_PAYWALL(
-            "disable_dynamic_paywall",
-            "tinder_disable_dynamic_paywall",
-            false,
-            Section.ADS,
-            "Disable dynamic paywall sheet",
-            "Chặn bảng Paywall động (DialogFragment)",
-            "Dismisses PaywallDialogFragment popups immediately when triggered.",
-            "Đóng ngay hộp thoại Paywall động khi Tinder tự bật lên."
-    ),
     DISABLE_CONSENT_PROMPT(
             "disable_consent_prompt",
             "tinder_disable_consent_prompt",
@@ -230,17 +200,7 @@ public enum TinderPatchFeature {
             "Chặn popup đồng ý CMP/TCF tự bật lên, vẫn cho mở thủ công trong phần Quyền riêng tư."
     ),
 
-    // ---- Privacy & Stealth (7) ----
-    BLOCK_SCREENSHOT_DETECTION(
-            "block_screenshot_detection",
-            "tinder_block_screenshot_detection",
-            true,
-            Section.PRIVACY,
-            "Block screenshot & screen-recording detection",
-            "Chặn phát hiện chụp & quay màn hình",
-            "Prevents Tinder from registering Android 14+ ScreenCaptureCallback and Android 15+ ScreenRecordingCallback.",
-            "Chặn Tinder đăng ký callback phát hiện chụp ảnh màn hình (Android 14+) và quay màn hình (Android 15+)."
-    ),
+    // ---- Privacy & Stealth (6) ----
     GHOST_TYPING_INDICATOR(
             "ghost_typing_indicator",
             "tinder_ghost_typing_indicator",

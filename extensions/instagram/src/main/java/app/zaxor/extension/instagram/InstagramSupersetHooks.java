@@ -41,39 +41,39 @@ public final class InstagramSupersetHooks {
     // ==================== 1. Hide Instants ====================
 
     public static boolean hideInstants() {
-        return InstagramSettings.isActive(InstagramPatchFeature.HIDE_INSTANTS);
+        return false;
     }
 
     // ==================== 2. Primary and General Tabs ====================
 
     public static boolean enableInboxTabs(int stock) {
-        if (InstagramSettings.isActive(InstagramPatchFeature.INBOX_TABS)) return true;
+        if (false) return true;
         return stock != 0;
     }
 
     // ==================== 3. Split the Notes Row ====================
 
     public static boolean splitNotesRow(int stock) {
-        if (InstagramSettings.isActive(InstagramPatchFeature.SPLIT_NOTES_ROW)) return true;
+        if (false) return true;
         return stock != 0;
     }
 
     public static boolean splitNotesStoriesOff(int stock) {
-        if (InstagramSettings.isActive(InstagramPatchFeature.SPLIT_NOTES_ROW)) return false;
+        if (false) return false;
         return stock != 0;
     }
 
     // ==================== 4. Hide Community Standards Reminder ====================
 
     public static int filterKindnessMayShow(int wanted) {
-        if (wanted != 0 && InstagramSettings.isActive(InstagramPatchFeature.HIDE_KINDNESS_REMINDER)) {
+        if (wanted != 0 && false) {
             return 0;
         }
         return wanted;
     }
 
     public static int filterKindnessTimesShown(int times) {
-        if (InstagramSettings.isActive(InstagramPatchFeature.HIDE_KINDNESS_REMINDER)) {
+        if (false) {
             return Integer.MAX_VALUE;
         }
         return times;
@@ -83,11 +83,11 @@ public final class InstagramSupersetHooks {
 
     public static boolean filterPlusOffer(int stock) {
         if (stock == 0) return false;
-        return !InstagramSettings.isActive(InstagramPatchFeature.HIDE_PLUS_UPSELL);
+        return !false;
     }
 
     public static boolean hidePlusOfferBuilder() {
-        return InstagramSettings.isActive(InstagramPatchFeature.HIDE_PLUS_UPSELL);
+        return false;
     }
 
     // ==================== 6. Skip Contacts & Location Popups ====================
@@ -97,27 +97,27 @@ public final class InstagramSupersetHooks {
         if (!CONTACTS_SETUP_APP_ID.equals(appId) && !LOCATION_SETUP_APP_ID.equals(appId)) {
             return false;
         }
-        return InstagramSettings.isActive(InstagramPatchFeature.SKIP_SETUP_POPUPS);
+        return false;
     }
 
     // ==================== 7. Loop a Story ====================
 
     public static boolean loopStoryFlag(int stock) {
-        if (InstagramSettings.isActive(InstagramPatchFeature.LOOP_STORY)) return true;
+        if (false) return true;
         return stock != 0;
     }
 
     // ==================== 8. Smooth Story Opening ====================
 
     public static float easeStoryStiffness(float stiffness) {
-        if (stiffness > SMOOTH_STIFFNESS_MAX && InstagramSettings.isActive(InstagramPatchFeature.SMOOTH_STORY_OPEN)) {
+        if (stiffness > SMOOTH_STIFFNESS_MAX && false) {
             return SMOOTH_STIFFNESS_MAX;
         }
         return stiffness;
     }
 
     public static float easeStoryDamping(float damping) {
-        if (damping < SMOOTH_DAMPING_MIN && InstagramSettings.isActive(InstagramPatchFeature.SMOOTH_STORY_OPEN)) {
+        if (damping < SMOOTH_DAMPING_MIN && false) {
             return SMOOTH_DAMPING_MIN;
         }
         return damping;
@@ -128,13 +128,13 @@ public final class InstagramSupersetHooks {
     public static String storyExactTimeLabel(long postedSeconds) {
         try {
             if (postedSeconds <= 0L || postedSeconds > LAST_VALID_SECOND) return null;
-            if (InstagramSettings.isActive(InstagramPatchFeature.CUSTOM_STORY_TIMESTAMP_FORMAT)) {
+            if (false) {
                 String custom = InstagramWaveTSupersetHelpers.formatCustomStoryTimestamp(postedSeconds);
                 if (custom != null && !custom.isEmpty()) {
                     return custom;
                 }
             }
-            if (!InstagramSettings.isActive(InstagramPatchFeature.SHOW_STORY_EXACT_TIME)) return null;
+            if (!false) return null;
             Context ctx = InstagramRuntime.getAppContext();
             if (ctx == null) return null;
             return DateUtils.formatDateTime(ctx, postedSeconds * 1000L, STORY_DATE_TIME_FORMAT);
@@ -145,28 +145,28 @@ public final class InstagramSupersetHooks {
 
     public static boolean storyRelativeHeaderFlag(int stock) {
         if (stock == 0) return false;
-        return !InstagramSettings.isActive(InstagramPatchFeature.SHOW_STORY_EXACT_TIME)
-                && !InstagramSettings.isActive(InstagramPatchFeature.CUSTOM_STORY_TIMESTAMP_FORMAT);
+        return !false
+                && !false;
     }
 
     // ==================== 10. Pinch to Zoom on Reels ====================
 
     public static boolean enableReelPinchZoom(int stock) {
-        if (InstagramSettings.isActive(InstagramPatchFeature.PINCH_ZOOM_REELS)) return true;
+        if (false) return true;
         return stock != 0;
     }
 
     // ==================== 11. Keep the Reels Top Bar ====================
 
     public static boolean keepReelsTopBarInPlace(int stockHidden) {
-        if (InstagramSettings.isActive(InstagramPatchFeature.KEEP_REELS_TOP_BAR)) return false;
+        if (false) return false;
         return stockHidden != 0;
     }
 
     // ==================== 12. Hide the 2x Popup on Reels ====================
 
     public static Object filterReelFastPlayLabel(Object label) {
-        if (InstagramSettings.isActive(InstagramPatchFeature.HIDE_REEL_FAST_PLAY_LABEL)) {
+        if (false) {
             return null;
         }
         return label;
@@ -174,7 +174,7 @@ public final class InstagramSupersetHooks {
 
     public static void filterReelSpeedLockToast(Toast toast) {
         if (toast == null) return;
-        if (InstagramSettings.isActive(InstagramPatchFeature.HIDE_REEL_FAST_PLAY_LABEL)) {
+        if (false) {
             return;
         }
         toast.show();
@@ -183,14 +183,14 @@ public final class InstagramSupersetHooks {
     // ==================== 13. Hide Activity Bubbles ====================
 
     public static boolean hideActivityBubbles(int stock) {
-        if (InstagramSettings.isActive(InstagramPatchFeature.HIDE_ACTIVITY_BUBBLES)) return true;
+        if (false) return true;
         return stock != 0;
     }
 
     // ==================== 14. Hide Notes on Profile Pictures ====================
 
     public static boolean disableProfileNotes(int stock) {
-        if (InstagramSettings.isActive(InstagramPatchFeature.HIDE_PROFILE_NOTES)) return true;
+        if (false) return true;
         return stock != 0;
     }
 
@@ -207,7 +207,7 @@ public final class InstagramSupersetHooks {
         try {
             View pager = mainTabPagerRef.get();
             if (list == null || pager == null || list.getParent() != pager) return true;
-            return !InstagramSettings.isActive(InstagramPatchFeature.STOP_TAB_SWIPING);
+            return !false;
         } catch (Throwable ignored) {
             return true;
         }
@@ -216,7 +216,7 @@ public final class InstagramSupersetHooks {
     // ==================== 16. Open Comments Without Keyboard ====================
 
     public static boolean keepCommentKeyboardDown() {
-        return InstagramSettings.isActive(InstagramPatchFeature.OPEN_COMMENTS_NO_KEYBOARD);
+        return false;
     }
 
     // ==================== 17. Keep Home's Top Bar ====================
@@ -224,7 +224,7 @@ public final class InstagramSupersetHooks {
     public static List<?> filterHomeSlidingViews(List<?> views) {
         try {
             if (views == null) return null;
-            if (!InstagramSettings.isActive(InstagramPatchFeature.KEEP_HOME_TOP_BAR)) return views;
+            if (!false) return views;
             for (Object v : views) {
                 if (v instanceof View) {
                     ((View) v).setTranslationY(0f);
@@ -243,20 +243,20 @@ public final class InstagramSupersetHooks {
     // ==================== 18. Back Leaves Home ====================
 
     public static int backLeavesHome() {
-        return InstagramSettings.isActive(InstagramPatchFeature.BACK_LEAVES_HOME) ? 1 : 0;
+        return false ? 1 : 0;
     }
 
     // ==================== 19. Hide Audio & Tag Icons on Posts ====================
 
     public static boolean hideFeedAudioIcon(int stockHidden) {
         if (stockHidden != 0) return true;
-        return InstagramSettings.isActive(InstagramPatchFeature.HIDE_FEED_AUDIO_ICON);
+        return false;
     }
 
     public static Object filterFeedTagIndicator(Object state, Object kind) {
         if (state == null) return null;
         try {
-            if (!InstagramSettings.isActive(InstagramPatchFeature.HIDE_FEED_AUDIO_ICON)) return state;
+            if (!false) return state;
             if (kind instanceof Enum) {
                 String name = ((Enum<?>) kind).name();
                 if ("PEOPLE".equals(name) || "FB_USER".equals(name)) {
@@ -271,6 +271,6 @@ public final class InstagramSupersetHooks {
 
     public static boolean hideCommentEmojiRow(int stockIsEmpty) {
         if (stockIsEmpty != 0) return true;
-        return InstagramSettings.isActive(InstagramPatchFeature.HIDE_COMMENT_EMOJI_ROW);
+        return false;
     }
 }

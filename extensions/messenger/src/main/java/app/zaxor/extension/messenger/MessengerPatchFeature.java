@@ -8,7 +8,6 @@ package app.zaxor.extension.messenger;
  * 100% English ({@code titleEn}/{@code descEn}) copy.
  */
 public enum MessengerPatchFeature {
-    // ── Setup, Coexistence & System (9) ─────────────────────────────────────
     INSTALL_BESIDE_META_APPS(
             "install_beside_meta_apps", null, true, Section.SETUP, true,
             "Cài song song với ứng dụng Meta", "Install beside Meta apps",
@@ -69,8 +68,6 @@ public enum MessengerPatchFeature {
             "Thêm lối vào Messenger X0R vào mục Menu và cho phép nhấn giữ dòng chữ Messenger đầu hộp thư để mở nhanh cài đặt.",
             "Adds a Messenger X0R entry to the Menu tab and opens settings when long-pressing the Messenger header wordmark."
     ),
-
-    // ── Privacy, Ghost Mode & Calls (30) ────────────────────────────────────
     HIDE_READ_RECEIPTS(
             "hide_read_receipts", "msg_hide_read_receipts", true, Section.PRIVACY, false,
             "Ẩn trạng thái đã xem", "Hide read receipts",
@@ -101,12 +98,6 @@ public enum MessengerPatchFeature {
             "Xem Tin mà không gửi lượt đã xem về máy chủ Meta.",
             "Prevents Messenger from marking stories as seen on Meta servers."
     ),
-    QUICKSNAP_VIEWONCE_REPLAY(
-            "quicksnap_viewonce_replay", "msg_quicksnap_viewonce_replay", true, Section.PRIVACY, false,
-            "Xem lại Quicksnap & Ảnh xem 1 lần", "Keep & replay Quicksnap & View Once",
-            "Chặn đánh dấu đã xem và chống hết hạn ở cả Quicksnap lẫn Ảnh/Video xem 1 lần (chat thường & E2EE) để xem lại không giới hạn.",
-            "Blocks seen/expired reports for both Quicksnap and View Once media (standard & E2EE) enabling unlimited replays."
-    ),
     KEEP_UNSENT_MESSAGES(
             "keep_unsent_messages", "msg_keep_unsent", true, Section.PRIVACY, false,
             "Chống thu hồi tin nhắn", "Keep unsent messages",
@@ -118,18 +109,6 @@ public enum MessengerPatchFeature {
             "Nhật ký tin nhắn (Cả chat tắt thông báo)", "Message log (Including muted chats)",
             "Lưu bản sao cục bộ tin nhắn đến (kể cả cuộc trò chuyện đã tắt chuông) để xem lại trong Messenger X0R.",
             "Records incoming messages locally (including muted chats) for viewing inside Messenger X0R."
-    ),
-    ALLOW_SCREENSHOTS(
-            "allow_screenshots", "msg_allow_screenshots", true, Section.PRIVACY, false,
-            "Cho phép chụp & quay màn hình", "Allow screenshots & screen recording",
-            "Gỡ khóa cấm chụp và quay màn hình trên Quicksnap, Ảnh/Video xem 1 lần (cả thường lẫn mã hóa E2EE).",
-            "Removes screenshot and screen-recording window locks across Quicksnap and View Once viewers (standard & E2EE)."
-    ),
-    BLOCK_SCREENSHOT_DETECTION(
-            "block_screenshot_detection", "msg_block_screenshot_detection", true, Section.PRIVACY, false,
-            "Chặn thông báo khi chụp màn hình", "Block screenshot detection",
-            "Chặn cảm biến chụp/quay màn hình trên Android 14/15 và chặn gửi báo cáo chụp màn hình lên máy chủ Meta.",
-            "Blocks Android 14/15 capture/recording observers and suppresses outbound screenshot notices to Meta servers."
     ),
     SECURE_CHAT(
             "secure_chat", "msg_secure_chat", false, Section.PRIVACY, false,
@@ -257,8 +236,6 @@ public enum MessengerPatchFeature {
             "Bảo vệ Messenger bằng vân tay, khuôn mặt hoặc mã PIN thiết bị kèm lá chắn chống chụp màn hình tự khóa khi rời ứng dụng (không bị tắt bởi Tạm dừng tổng).",
             "Protects Messenger with BiometricPrompt or device PIN behind a fail-closed FLAG_SECURE shield on resume (immune to Master Pause)."
     ),
-
-    // ── Ads & Meta AI (11) ──────────────────────────────────────────────────
     HIDE_INBOX_ADS(
             "hide_inbox_ads", "msg_hide_inbox_ads", true, Section.ADS_AI, false,
             "Chặn quảng cáo trong hộp thư", "Hide inbox ads",
@@ -325,8 +302,6 @@ public enum MessengerPatchFeature {
             "Chặn thẻ quảng bá tính năng mới và bảng hướng dẫn Ghi chú gây phiền.",
             "Blocks growth promotion units and repetitive Notes tip sheets."
     ),
-
-    // ── Inbox, Tabs & Declutter (28) ────────────────────────────────────────
     HIDE_STORIES_TRAY(
             "hide_stories_tray", "msg_hide_stories_tray", false, Section.DECLUTTER, true,
             "Ẩn hàng Tin & Ghi chú", "Hide stories and notes tray",
@@ -495,8 +470,6 @@ public enum MessengerPatchFeature {
             "Thu gọn các nút Máy ảnh, Thư viện ảnh và Ghi âm vào menu dấu + để khung soạn tin rộng rãi hơn.",
             "Moves the camera, gallery, and microphone buttons neatly into the + menu for a cleaner composer bar."
     ),
-
-    // ── Media, Picker & Audio (19) ──────────────────────────────────────────
     ORIGINAL_PHOTO_QUALITY(
             "original_photo_quality", "msg_original_photo", true, Section.MEDIA, false,
             "Gửi ảnh chất lượng gốc (Không nén)", "Send photos at original quality",
@@ -532,12 +505,6 @@ public enum MessengerPatchFeature {
             "Sửa lỗi bấm nút Google Photos không mở", "Fix Photos picker button not opening",
             "Khắc phục lỗi chặn trình chọn ảnh bên ngoài trên cả khung soạn tin mới và cũ.",
             "Bypasses Meta's fail-closed external media picker filter on both new and legacy composers."
-    ),
-    SAVE_QUICKSNAP_VIEWONCE(
-            "save_quicksnap_viewonce", "msg_save_quicksnap_viewonce", true, Section.MEDIA, false,
-            "Lưu ảnh & video Quicksnap / Xem 1 lần", "Save Quicksnap & View Once media",
-            "Thêm nút 💾 Lưu nổi (kéo thả được) trên Quicksnap & Xem 1 lần và mở khóa nút Lưu gốc ở chat mã hóa E2EE — lưu thẳng vào thư viện không cần root.",
-            "Adds a draggable 💾 Save pill on Quicksnap & View Once viewers and unlocks native Save on E2EE View Once via non-root MediaStore."
     ),
     SAVE_ANY_STORY(
             "save_any_story", "msg_save_any_story", true, Section.MEDIA, false,
@@ -611,8 +578,6 @@ public enum MessengerPatchFeature {
             "Thay âm báo tin nhắn mới mặc định của Messenger bằng tệp .ogg/.mp3/.m4a/.wav riêng ngay lúc vá.",
             "Replaces Messenger's bundled new-message notification sound with your chosen audio file at patch time."
     ),
-
-    // ── Conversations, Links & Power Tools (24) ─────────────────────────────
     OPEN_LINKS_EXTERNALLY(
             "open_links_externally", "msg_open_links_externally", true, Section.CONVERSATIONS, false,
             "Mở liên kết bằng trình duyệt ngoài", "Open links externally",
@@ -775,8 +740,6 @@ public enum MessengerPatchFeature {
             "Theo dõi thời lượng mở Messenger trong ngày hoàn toàn cục bộ và nhắc nhẹ nghỉ mắt khi chạm mốc 15–60 phút.",
             "Locally tracks active foreground Messenger time today and displays a gentle break reminder after 15–60 minutes."
     ),
-
-    // ── Appearance, Navigation & Themes (31) ────────────────────────────────
     AMOLED_DARK_THEME(
             "amoled_dark_theme", "msg_amoled_theme", false, Section.APPEARANCE, false,
             "Giao diện đen tuyền AMOLED (Tiết kiệm pin)", "AMOLED pure black theme",
@@ -939,12 +902,6 @@ public enum MessengerPatchFeature {
             "Đổi ảnh đại diện và viền Tin từ hình tròn sang hình vuông hoặc hình vuông bo góc mềm mại.",
             "Displays profile pictures and story rings as squares or softly rounded squares instead of circles."
     ),
-    SMALLER_STORIES_ROW(
-            "smaller_stories_row", "msg_smaller_stories_row", false, Section.APPEARANCE, false,
-            "Thu nhỏ hàng Tin & Ghi chú đầu hộp thư", "Smaller stories row",
-            "Thu gọn tỷ lệ hàng bong bóng Tin và Ghi chú phía trên danh sách chat để hiển thị nhiều người hơn.",
-            "Scales the Stories and Notes tray more compactly so more contacts fit across the screen."
-    ),
     INVISIBLE_BUTTONS(
             "invisible_buttons", "msg_invisible_buttons", false, Section.APPEARANCE, false,
             "Làm mờ / tàng hình các nút tùy chọn", "Invisible buttons",
@@ -963,8 +920,6 @@ public enum MessengerPatchFeature {
             "Đổi biểu tượng Messenger trên màn hình chính sang kiểu trắng trên nền đen hoặc đen trên nền trắng ngay khi vá.",
             "Restyles the adaptive launcher icon to minimal white-on-black or black-on-white at patch time."
     ),
-
-    // ── Tracking & Telemetry (7) ────────────────────────────────────────────
     BLOCK_ANALYTICS(
             "block_analytics", "msg_block_analytics", true, Section.TRACKING, false,
             "Chặn tải lên dữ liệu phân tích hành vi", "Stop analytics uploads",
@@ -1019,8 +974,6 @@ public enum MessengerPatchFeature {
             "Ẩn và tắt toàn bộ bề mặt QuickSnap khỏi hộp thư, góc xem nhanh, thanh công cụ, tiện ích và thông báo đẩy (áp dụng tại lúc vá).",
             "Removes QuickSnap / S'more ephemeral photo sharing from inbox tray, corner peek, toolbar, widgets, and push handlers (applied at patch time)."
     ),
-
-    // ── Wave V Hardening & Original Innovations (8) ─────────────────────────
     MINICHAT_BOUNDS_ROTATION_GUARD(
             "minichat_bounds_rotation_guard", "msg_minichat_bounds_guard", true, Section.APPEARANCE, false,
             "Chống lệch bong bóng Mini Chat khi xoay màn hình", "Mini Chat rotation & detach guard",
@@ -1044,18 +997,6 @@ public enum MessengerPatchFeature {
             "Tạm dừng tải trước video nặng trên 4G/5G", "Pause heavy media preload on cellular",
             "Tiết kiệm dung lượng di động bằng cách chặn tải ngầm video khi dùng mạng tính phí, vẫn phát ngay khi bạn chủ động bấm xem.",
             "Pauses background video/media prefetching on metered cellular networks while allowing manual taps to play immediately."
-    ),
-    COMPACT_REPLY_QUOTE_PREVIEW(
-            "compact_reply_quote_preview", "msg_compact_reply_quote", false, Section.CONVERSATIONS, false,
-            "Thu gọn khung trích dẫn trả lời dài", "Compact quoted reply previews",
-            "Giới hạn khung trích dẫn tin nhắn trả lời tối đa 2 dòng gọn gàng để hiển thị được nhiều hội thoại hơn trên màn hình.",
-            "Clamps oversized quoted-reply previews to 2 lines with ellipsis so more chat messages remain visible."
-    ),
-    HIGH_CONTRAST_CHAT_TIMESTAMPS(
-            "high_contrast_chat_timestamps", "msg_high_contrast_timestamps", false, Section.APPEARANCE, false,
-            "Tăng độ tương phản mốc thời gian chat", "High-contrast chat timestamps",
-            "Tăng độ sắc nét chuẩn WCAG AA cho mốc giờ và dòng phân cách ngày trong khung chat ở cả nền tối AMOLED lẫn nền sáng.",
-            "Boosts chat timestamp and date divider legibility to WCAG AA contrast in both AMOLED dark and light themes."
     ),
     DOUBLE_BACK_EXIT_GUARD(
             "double_back_exit_guard", "msg_double_back_exit", false, Section.CONVERSATIONS, false,

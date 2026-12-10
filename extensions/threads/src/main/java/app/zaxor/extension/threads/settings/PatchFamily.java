@@ -78,7 +78,6 @@ public enum PatchFamily {
     CUSTOM_ACCENT_COLOR(FamilyNames.CUSTOM_ACCENT_COLOR, "customAccentColor", null, Settings.CUSTOM_ACCENT_COLOR),
     APP_LOCK(FamilyNames.APP_LOCK, "appLock", null, Settings.APP_LOCK),
     RECENTS_PRIVACY_SHIELD(FamilyNames.RECENTS_PRIVACY_SHIELD, "recentsPrivacyShield", null, Settings.RECENTS_PRIVACY_SHIELD),
-    ALLOW_SCREENSHOTS(FamilyNames.ALLOW_SCREENSHOTS, "allowScreenshots", null, Settings.ALLOW_SCREENSHOTS),
     PER_APP_PROXY(FamilyNames.PER_APP_PROXY, "perAppProxy", null, Settings.PER_APP_PROXY),
     HIGH_REFRESH_RATE(FamilyNames.HIGH_REFRESH_RATE, "highRefreshRate", null, Settings.HIGH_REFRESH_RATE),
     DISABLE_HDR_BOOST(FamilyNames.DISABLE_HDR_BOOST, "disableHdrBoost", null, Settings.DISABLE_HDR_BOOST),

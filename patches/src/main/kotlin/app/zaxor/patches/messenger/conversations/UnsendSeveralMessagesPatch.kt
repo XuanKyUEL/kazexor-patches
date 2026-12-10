@@ -184,7 +184,7 @@ val unsendSeveralMessagesPatch = bytecodePatch(
             """.trimIndent(),
         )
 
-        // Hook ConfirmActionDialogFragment neutral-button handler (non-static ()V checking DownloadAttachmentDialogFragment)
+        // Hook ConfirmActionDialogFragment neutral-button handler (588/589 DownloadAttachmentDialogFragment, 590+ PaymentsConfirmDialogFragment)
         var neutralHooked = false
         classDefByOrNull(CONFIRM_DIALOG)?.let { confirmCls ->
             val neutralHandler = confirmCls.methods.firstOrNull { cm ->
@@ -193,8 +193,10 @@ val unsendSeveralMessagesPatch = bytecodePatch(
                     cm.returnType == "V" &&
                     cm.implementation?.instructions?.any { ins ->
                         ins.opcode == Opcode.INSTANCE_OF &&
-                            ((ins as ReferenceInstruction).reference as? TypeReference)?.type
-                                ?.endsWith("DownloadAttachmentDialogFragment;") == true
+                            ((ins as ReferenceInstruction).reference as? TypeReference)?.type?.let { t ->
+                                t.endsWith("DownloadAttachmentDialogFragment;") ||
+                                    t.endsWith("PaymentsConfirmDialogFragment;")
+                            } == true
                     } == true
             }
             if (neutralHandler != null) {

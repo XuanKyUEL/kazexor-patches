@@ -40,7 +40,7 @@ public final class InstagramHdrSurfaceBridge {
     public static SurfaceControl.Transaction setTransactionDesiredHdrHeadroom(
             SurfaceControl.Transaction tx, SurfaceControl sc, float headroom) {
         if (tx == null || Build.VERSION.SDK_INT < 35) return tx;
-        float applied = InstagramSettings.isActive(InstagramPatchFeature.FORCE_SDR_DISPLAY)
+        float applied = false
                 && (headroom == 0.0f || headroom > 1.0f) ? 1.0f : headroom;
         ensureResolved();
         if (mTxHdrHeadroom != null) {
@@ -57,7 +57,7 @@ public final class InstagramHdrSurfaceBridge {
     public static SurfaceControl.Transaction setTransactionExtendedRangeBrightness(
             SurfaceControl.Transaction tx, SurfaceControl sc, float curRatio, float desiredRatio) {
         if (tx == null || Build.VERSION.SDK_INT < 34) return tx;
-        boolean clamp = InstagramSettings.isActive(InstagramPatchFeature.FORCE_SDR_DISPLAY);
+        boolean clamp = false;
         float c = clamp && curRatio > 1.0f ? 1.0f : curRatio;
         float d = clamp && desiredRatio > 1.0f ? 1.0f : desiredRatio;
         ensureResolved();

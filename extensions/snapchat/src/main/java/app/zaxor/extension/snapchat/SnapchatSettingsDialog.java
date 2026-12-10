@@ -54,7 +54,7 @@ public final class SnapchatSettingsDialog extends Dialog {
                 ACCENT_1, ACCENT_2, ACCENT_3,
                 "https://github.com/k4z3x0r/kazexor-patches",
                 new String[]{
-                        "Aurora X0R v4.0 UI Engine (5-Mode Theme Studio, Follow System, 96 Global Languages, 9 RTL & Support Center)",
+                        "Aurora X0R v4.0 UI Engine (5-Mode Theme Studio, Follow System, 222 Languages + 26 Variants, 17 RTL & Support Center)",
                         "10 zero-R8 non-root patches for Snapchat 14.33–14.35+: Ads & Blizzard analytics block, Location/Loda disable, Screenshot/Recording permission strip, Hide My AI & Team Snapchat rows, Honest Disclaimer & Clone",
                         "Strict Policy: Signature spoofing / Argos anti-tamper bypass is strictly EXCLUDED",
                         "GPL-3.0 credit: josselinonduty/morphe-patches"

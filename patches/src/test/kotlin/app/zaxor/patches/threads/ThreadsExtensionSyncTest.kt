@@ -25,6 +25,9 @@ class ThreadsExtensionSyncTest {
             "ProcessBuilder(\"su\"",
             "libmagisk",
             "XposedBridge",
+            "allowScreenshotsPatch",
+            "ALLOW_SCREENSHOTS",
+            "WindowSecurityHook",
         )
 
         val javaFiles = extRoot.walkTopDown().filter { it.isFile && it.extension == "java" }.toList()

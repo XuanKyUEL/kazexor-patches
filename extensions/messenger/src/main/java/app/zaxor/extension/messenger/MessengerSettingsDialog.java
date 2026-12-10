@@ -1556,27 +1556,9 @@ public final class MessengerSettingsDialog {
                     }, () -> onFullRebuild.run());
                     return;
                 }
-                boolean conflictDisabledOther =
-                        (checked && f == MessengerPatchFeature.SECURE_CHAT
-                                && MessengerSettings.isApplied(MessengerPatchFeature.ALLOW_SCREENSHOTS)
-                                && MessengerSettings.getFeatureEnabled(MessengerPatchFeature.ALLOW_SCREENSHOTS))
-                        || (checked && f == MessengerPatchFeature.ALLOW_SCREENSHOTS
-                                && MessengerSettings.isApplied(MessengerPatchFeature.SECURE_CHAT)
-                                && MessengerSettings.getFeatureEnabled(MessengerPatchFeature.SECURE_CHAT));
                 MessengerSettings.setFeatureEnabled(f, checked);
                 onCountsUpdated.run();
                 if (f.restartRequired) onRestartNeeded.run();
-                if (conflictDisabledOther) {
-                    String msg = (f == MessengerPatchFeature.SECURE_CHAT)
-                            ? MessengerI18n.t(
-                                    "Đã tự tắt 'Cho phép chụp màn hình' để tránh xung đột với 'Khóa riêng tư'.",
-                                    "Auto-disabled 'Allow screenshots' because it conflicts with 'Secure chat'.")
-                            : MessengerI18n.t(
-                                    "Đã tự tắt 'Khóa riêng tư' để tránh xung đột với 'Cho phép chụp màn hình'.",
-                                    "Auto-disabled 'Secure chat' because it conflicts with 'Allow screenshots'.");
-                    Toast.makeText(activity, msg, Toast.LENGTH_SHORT).show();
-                    onFullRebuild.run();
-                }
             });
             LinearLayout.LayoutParams swLp = new LinearLayout.LayoutParams(
                     ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
@@ -1639,17 +1621,6 @@ public final class MessengerSettingsDialog {
                 flow.addView(chip);
             }
             ui.add(box, flow, 6);
-            return box;
-        }
-
-        if (f == MessengerPatchFeature.SAVE_QUICKSNAP_VIEWONCE) {
-            LinearLayout box = ui.column();
-            ui.add(box, buildNestedSubSwitch(ui,
-                    MessengerI18n.t("Tự động lưu Quicksnap khi mở xem", "Auto-save Quicksnap on view"),
-                    MessengerI18n.t("Tự lưu vào thư viện MessengerX0R/Quicksnap (chống trùng).",
-                            "Automatically saves to MessengerX0R/Quicksnap (deduplicated)."),
-                    MessengerSettings.isQuicksnapAutoSaveEnabled(),
-                    MessengerSettings::setQuicksnapAutoSaveEnabled), 0);
             return box;
         }
 
@@ -1986,20 +1957,6 @@ public final class MessengerSettingsDialog {
                     MessengerI18n.t("Bo tròn nhẹ 4 góc thay vì vuông sắc cạnh.", "Uses soft rounded corners."),
                     MessengerSettings.isAvatarRoundedSquare(),
                     MessengerSettings::setAvatarRoundedSquare), 0);
-            return box;
-        }
-
-        if (f == MessengerPatchFeature.SMALLER_STORIES_ROW) {
-            LinearLayout box = ui.column();
-            ui.add(box, ui.text(MessengerI18n.t("Tỷ lệ hàng Tin (Stories)", "Stories row scale"), 12f, ui.muted, true), 0);
-            MessengerSettingsUi.WrapFlowLayout flow = new MessengerSettingsUi.WrapFlowLayout(activity, ui.dp(6), ui.dp(6));
-            int curSc = MessengerSettings.getStoryRowScalePct();
-            for (final int sc : new int[]{75, 85, 100}) {
-                Button chip = ui.pillChip(sc + "%", sc == curSc);
-                chip.setOnClickListener(v -> { hapticTick(v); MessengerSettings.setStoryRowScalePct(sc); onFullRebuild.run(); });
-                flow.addView(chip);
-            }
-            ui.add(box, flow, 6);
             return box;
         }
 

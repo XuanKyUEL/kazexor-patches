@@ -40,7 +40,6 @@ internal object SnapchatConstants {
 internal enum class SnapchatFeatureId(val id: String) {
     DISABLE_ADS_BLIZZARD("disable_ads_blizzard"),
     DISABLE_LOCATION("disable_location"),
-    DISABLE_SCREENSHOT_DETECTION("disable_screenshot_detection"),
     HIDE_MY_AI_TEAM_SNAP("hide_my_ai_team_snap"),
     SHOW_DISCLAIMER("show_disclaimer"),
     PRIVACY_RECENTS_SHIELD("privacy_recents_shield"),

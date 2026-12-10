@@ -58,7 +58,6 @@ public final class FamilyNames {
     public static final String CUSTOM_ACCENT_COLOR = "Custom accent color";
     public static final String APP_LOCK = "App lock (Biometric & PIN)";
     public static final String RECENTS_PRIVACY_SHIELD = "Recents & screenshot privacy shield";
-    public static final String ALLOW_SCREENSHOTS = "Allow screenshots everywhere";
     public static final String PER_APP_PROXY = "Per-app HTTP proxy";
     public static final String HIGH_REFRESH_RATE = "High refresh rate (120Hz / 90Hz)";
     public static final String DISABLE_HDR_BOOST = "Disable HDR brightness boost";

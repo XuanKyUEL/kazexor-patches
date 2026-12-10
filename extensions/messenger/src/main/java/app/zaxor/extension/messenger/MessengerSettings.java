@@ -462,11 +462,8 @@ public final class MessengerSettings {
                     MessengerPatchFeature.HIDE_TYPING_INDICATOR,
                     MessengerPatchFeature.APPEAR_OFFLINE,
                     MessengerPatchFeature.ANONYMOUS_STORIES,
-                    MessengerPatchFeature.QUICKSNAP_VIEWONCE_REPLAY,
                     MessengerPatchFeature.KEEP_UNSENT_MESSAGES,
                     MessengerPatchFeature.MESSAGE_LOG,
-                    MessengerPatchFeature.ALLOW_SCREENSHOTS,
-                    MessengerPatchFeature.BLOCK_SCREENSHOT_DETECTION,
                     MessengerPatchFeature.STOP_NEARBY_SCANS,
                     MessengerPatchFeature.LOCAL_READ_STATE,
                     MessengerPatchFeature.MARK_CHATS_READ_LOCALLY,
@@ -556,16 +553,6 @@ public final class MessengerSettings {
     public static void setFeatureEnabled(MessengerPatchFeature feature, boolean enabled) {
         if (feature == null || !feature.isToggleable()) return;
         putBoolean(feature.prefKey, enabled);
-        // Conflict guard: Allow screenshots and Secure chat (FLAG_SECURE) are mutually exclusive.
-        if (enabled && feature == MessengerPatchFeature.SECURE_CHAT
-                && getFeatureEnabled(MessengerPatchFeature.ALLOW_SCREENSHOTS)) {
-            putBoolean(MessengerPatchFeature.ALLOW_SCREENSHOTS.prefKey, false);
-            MessengerLogger.i("Conflict guard: disabled allow_screenshots because secure_chat was enabled.");
-        } else if (enabled && feature == MessengerPatchFeature.ALLOW_SCREENSHOTS
-                && getFeatureEnabled(MessengerPatchFeature.SECURE_CHAT)) {
-            putBoolean(MessengerPatchFeature.SECURE_CHAT.prefKey, false);
-            MessengerLogger.i("Conflict guard: disabled secure_chat because allow_screenshots was enabled.");
-        }
         if (feature == MessengerPatchFeature.LOCAL_READ_STATE
                 || feature == MessengerPatchFeature.MARK_CHATS_READ_LOCALLY
                 || feature == MessengerPatchFeature.MARK_READ_BUTTON
@@ -966,11 +953,6 @@ public final class MessengerSettings {
                 } else if (v instanceof Boolean) {
                     putBoolean(k, (Boolean) v);
                 }
-            }
-            // Enforce mutual exclusion after bulk import
-            if (getFeatureEnabled(MessengerPatchFeature.SECURE_CHAT)
-                    && getFeatureEnabled(MessengerPatchFeature.ALLOW_SCREENSHOTS)) {
-                putBoolean(MessengerPatchFeature.SECURE_CHAT.prefKey, false);
             }
             resetHelperCaches();
             MessengerLogger.i("Imported " + applied + " Messenger X0R settings from JSON.");

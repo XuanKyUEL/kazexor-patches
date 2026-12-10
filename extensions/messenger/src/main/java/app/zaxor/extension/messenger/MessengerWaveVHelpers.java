@@ -656,8 +656,8 @@ public final class MessengerWaveVHelpers {
         }
         applyThermalGovernor(activity);
 
-        boolean compactQuotes = MessengerSettings.isActive(MessengerPatchFeature.COMPACT_REPLY_QUOTE_PREVIEW);
-        boolean hiContrastTs = MessengerSettings.isActive(MessengerPatchFeature.HIGH_CONTRAST_CHAT_TIMESTAMPS);
+        boolean compactQuotes = false;
+        boolean hiContrastTs = false;
         if (!compactQuotes && !hiContrastTs && SAVED_QUOTE_STYLES.isEmpty() && SAVED_TIMESTAMP_STYLES.isEmpty()) {
             return;
         }

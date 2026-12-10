@@ -80,7 +80,7 @@ public final class PicsArtSettingsActivity extends Activity {
                     Color.parseColor("#19B5FE"),
                     "https://github.com/k4z3x0r/kazexor-patches",
                     new String[]{
-                            "Aurora X0R v4.0 Engine (5-Mode Theme Studio, 96 Global Languages, 9 RTL & Support Center)",
+                            "Aurora X0R v4.0 Engine (5-Mode Theme Studio, 222 Languages + 26 Variants, 17 RTL & Support Center)",
                             "8 non-root policy-clean patches for PicsArt 30.7–30.9 (Ads, Try PRO Badge & Privacy; Premium/Watermark/CertCheck excluded)",
                             "GPL-3.0 credits: WaggBR/Wagg13Patch_Morphe, rushiforai/morphe-patches & MorpheApp"
                     }

@@ -134,7 +134,7 @@ public final class InstagramWaveOPlaybackStoriesHelpers {
         if (savedPosMs > 0) {
             RESUME_POSITIONS_MS.put("player_" + id, savedPosMs);
         }
-        if (InstagramSettings.isActive(InstagramPatchFeature.KEEP_SCREEN_ON_VIDEO)) {
+        if (false) {
             setCurrentWindowKeepScreenOn(true);
         }
     }

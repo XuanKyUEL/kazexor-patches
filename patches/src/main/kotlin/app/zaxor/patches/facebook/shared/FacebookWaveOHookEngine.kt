@@ -106,8 +106,22 @@ internal fun fbHookIntReturns(method: MutableMethod, hookSig: String): Int =
 internal fun fbHookFloatReturns(method: MutableMethod, hookSig: String): Int =
     fbHookBooleanReturns(method, hookSig)
 
+/**
+ * Returns `true` if [method] is a Meta Redex global string-table switch (`(I)Ljava/lang/String;`
+ * or a `String`-returning method with a `packed-switch`/`sparse-switch`). Generic string-needle
+ * hooks MUST NEVER instrument Redex string tables or they corrupt thousands of unrelated strings.
+ */
+internal fun fbIsRedexStringTable(method: Method): Boolean {
+    if (method.returnType != "Ljava/lang/String;") return false
+    val params = method.parameterTypes
+    if (params.size == 1 && params[0].toString() == "I") return true
+    val insns = method.implementation?.instructions ?: return false
+    return insns.any { it.opcode == Opcode.PACKED_SWITCH || it.opcode == Opcode.SPARSE_SWITCH }
+}
+
 /** Branch-target-safe object return interceptor `(Object)Object` with optional check-cast. */
 internal fun fbHookObjectReturns(method: MutableMethod, hookSig: String, castType: String? = null): Int {
+    if (fbIsRedexStringTable(method)) return 0
     val key = "objRet:${method.fbDescriptor()}:$hookSig"
     if (!currentFacebookState().hookedMethods.add(key)) return 0
     val insns = method.instructions.toList()
@@ -176,9 +190,13 @@ internal fun fbPrependBooleanFalseGate(method: MutableMethod, hookSig: String): 
     return true
 }
 
-/** Prepends a deduplicated `()Z` early `return null` gate to an object-returning method. */
+/** Prepends a deduplicated `()Z` early `return null` gate to an object-returning method (never `String` / Redex string tables). */
 internal fun fbPrependNullGate(method: MutableMethod, hookSig: String): Boolean {
-    if (!method.returnType.startsWith("L") || method.fbLocalRegisterCount() < 1) return false
+    if (!method.returnType.startsWith("L") ||
+        method.returnType == "Ljava/lang/String;" ||
+        fbIsRedexStringTable(method) ||
+        method.fbLocalRegisterCount() < 1
+    ) return false
     val key = "nullGate:${method.fbDescriptor()}:$hookSig"
     if (!currentFacebookState().hookedMethods.add(key)) return false
     val first = method.getInstruction(0)
