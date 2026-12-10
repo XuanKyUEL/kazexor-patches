@@ -15,10 +15,8 @@ body:
     attributes:
       label: "Target Application / Ứng dụng mục tiêu"
       options:
-        - "Instagram (com.instagram.android)"
-        - "Discord (com.discord)"
-        - "Messenger (com.facebook.orca)"
         - "Facebook (com.facebook.katana)"
+        - "Messenger (com.facebook.orca)"
         - "Zalo (com.zing.zalo)"
         - "Locket Widget (com.locket.Locket)"
         - "Google Maps (com.google.android.apps.maps)"
@@ -28,10 +26,16 @@ body:
         - "Threads (com.instagram.barcelona)"
         - "Spotify (com.spotify.music)"
         - "Chess.com (com.chess)"
+        - "Discord (com.discord)"
         - "Google Photos (com.google.android.apps.photos)"
+        - "Instagram (com.instagram.android)"
         - "Tinder (com.tinder)"
-        - "All 48 Apps (Aurora X0R v4.0 / Localization / Support Center)"
-        - "Other existing supported app (specify below)"
+        - "Gmail (com.google.android.gm)"
+        - "TikTok (com.zhiliaoapp.musically)"
+        - "Duolingo (com.duolingo)"
+        - "Facebook Lite (com.facebook.lite)"
+        - "InShot (com.camerasideas.instashot)"
+        - "All 20 Apps (Aurora X0R v4.0 / Localization / Support Center)"
         - "New Android App Request (specify exact packageName below)"
     validations:
       required: true

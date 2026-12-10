@@ -3,48 +3,6 @@
   "source": "Per-channel public store or official app page",
   "entries": [
     {
-      "packageName": "com.adobe.lrmobile",
-      "version": "12.0.11",
-      "updatedMs": 1795597618000,
-      "available": true,
-      "sourceFingerprint": ""
-    },
-    {
-      "packageName": "com.alightcreative.motion",
-      "version": "5.0.273.1028425",
-      "updatedMs": 1789064002000,
-      "available": true,
-      "sourceFingerprint": ""
-    },
-    {
-      "packageName": "com.bigwinepot.nwdn.international",
-      "version": "3.7.1481.202527932",
-      "updatedMs": 1796566936000,
-      "available": true,
-      "sourceFingerprint": ""
-    },
-    {
-      "packageName": "com.brave.browser",
-      "version": "1.100.62",
-      "updatedMs": 1796844381000,
-      "available": true,
-      "sourceFingerprint": ""
-    },
-    {
-      "packageName": "com.brave.browser_beta",
-      "version": "1.102.61",
-      "updatedMs": 1796275336000,
-      "available": true,
-      "sourceFingerprint": ""
-    },
-    {
-      "packageName": "com.brave.browser_nightly",
-      "version": "1.103.5",
-      "updatedMs": 1796342237000,
-      "available": true,
-      "sourceFingerprint": ""
-    },
-    {
       "packageName": "com.camerasideas.instashot",
       "version": "2.262.1562",
       "updatedMs": 1796389768000,
@@ -55,13 +13,6 @@
       "packageName": "com.chess",
       "version": null,
       "updatedMs": 1796760279000,
-      "available": true,
-      "sourceFingerprint": ""
-    },
-    {
-      "packageName": "com.cloudflare.onedotonedotonedotone",
-      "version": "6.38.12",
-      "updatedMs": 1793321116000,
       "available": true,
       "sourceFingerprint": ""
     },
@@ -115,51 +66,9 @@
       "sourceFingerprint": ""
     },
     {
-      "packageName": "com.google.android.apps.youtube.kids",
-      "version": null,
-      "updatedMs": 1796153031000,
-      "available": true,
-      "sourceFingerprint": ""
-    },
-    {
-      "packageName": "com.google.android.apps.youtube.unplugged",
-      "version": null,
-      "updatedMs": 1796667893000,
-      "available": true,
-      "sourceFingerprint": ""
-    },
-    {
-      "packageName": "com.google.android.apps.youtube.vr.oculus",
-      "version": null,
-      "updatedMs": 0,
-      "available": true,
-      "sourceFingerprint": "359eeec9384baefe13d352cdfe34919c46da2049532dd99f3ee4530e07addf15"
-    },
-    {
       "packageName": "com.google.android.gm",
       "version": null,
       "updatedMs": 1796809115000,
-      "available": true,
-      "sourceFingerprint": ""
-    },
-    {
-      "packageName": "com.google.android.inputmethod.latin",
-      "version": null,
-      "updatedMs": 1796347067000,
-      "available": true,
-      "sourceFingerprint": ""
-    },
-    {
-      "packageName": "com.google.android.youtube.tv",
-      "version": "5.30.304",
-      "updatedMs": 1796856391000,
-      "available": true,
-      "sourceFingerprint": ""
-    },
-    {
-      "packageName": "com.google.android.youtube.tvunplugged",
-      "version": "3.83.01",
-      "updatedMs": 1793132587000,
       "available": true,
       "sourceFingerprint": ""
     },
@@ -174,27 +83,6 @@
       "packageName": "com.instagram.barcelona",
       "version": "457.0.0.57.74",
       "updatedMs": 1796674631000,
-      "available": true,
-      "sourceFingerprint": ""
-    },
-    {
-      "packageName": "com.intsig.camscanner",
-      "version": "7.30.5.2611260000",
-      "updatedMs": 1796127974000,
-      "available": true,
-      "sourceFingerprint": ""
-    },
-    {
-      "packageName": "com.kiloo.subwaysurf",
-      "version": "3.72.20",
-      "updatedMs": 1796390918000,
-      "available": true,
-      "sourceFingerprint": ""
-    },
-    {
-      "packageName": "com.king.candycrushsaga",
-      "version": "1.342.2.4",
-      "updatedMs": 1796383365000,
       "available": true,
       "sourceFingerprint": ""
     },
@@ -220,48 +108,6 @@
       "sourceFingerprint": ""
     },
     {
-      "packageName": "com.netflix.ninja",
-      "version": null,
-      "updatedMs": 1796323148000,
-      "available": true,
-      "sourceFingerprint": ""
-    },
-    {
-      "packageName": "com.nexstreaming.app.kinemasterfree",
-      "version": "8.2.20.37538.GP",
-      "updatedMs": 1796696508000,
-      "available": true,
-      "sourceFingerprint": ""
-    },
-    {
-      "packageName": "com.picsart.studio",
-      "version": "31.2.6",
-      "updatedMs": 1794824907000,
-      "available": true,
-      "sourceFingerprint": ""
-    },
-    {
-      "packageName": "com.pinterest",
-      "version": null,
-      "updatedMs": 1796674528000,
-      "available": true,
-      "sourceFingerprint": ""
-    },
-    {
-      "packageName": "com.reddit.frontpage",
-      "version": null,
-      "updatedMs": 1796727559000,
-      "available": true,
-      "sourceFingerprint": ""
-    },
-    {
-      "packageName": "com.snapchat.android",
-      "version": "14.36.0.53",
-      "updatedMs": 1796758923000,
-      "available": true,
-      "sourceFingerprint": ""
-    },
-    {
       "packageName": "com.soundcloud.android",
       "version": null,
       "updatedMs": 1796389852000,
@@ -283,34 +129,6 @@
       "sourceFingerprint": ""
     },
     {
-      "packageName": "com.truecaller",
-      "version": null,
-      "updatedMs": 1796394064000,
-      "available": true,
-      "sourceFingerprint": ""
-    },
-    {
-      "packageName": "com.twitter.android",
-      "version": "12.50.0-prod.01",
-      "updatedMs": 1796705523000,
-      "available": true,
-      "sourceFingerprint": ""
-    },
-    {
-      "packageName": "com.vsco.cam",
-      "version": "501.2",
-      "updatedMs": 1793229645000,
-      "available": true,
-      "sourceFingerprint": ""
-    },
-    {
-      "packageName": "com.whatsapp",
-      "version": null,
-      "updatedMs": 1796740810000,
-      "available": true,
-      "sourceFingerprint": ""
-    },
-    {
       "packageName": "com.zhiliaoapp.musically",
       "version": null,
       "updatedMs": 1796787758000,
@@ -318,51 +136,9 @@
       "sourceFingerprint": ""
     },
     {
-      "packageName": "com.zhiliaoapp.musically.go",
-      "version": null,
-      "updatedMs": 1796303198000,
-      "available": true,
-      "sourceFingerprint": ""
-    },
-    {
       "packageName": "com.zing.zalo",
       "version": "26.11.02",
       "updatedMs": 1796045073000,
-      "available": true,
-      "sourceFingerprint": ""
-    },
-    {
-      "packageName": "deezer.android.app",
-      "version": null,
-      "updatedMs": 1796041651000,
-      "available": true,
-      "sourceFingerprint": ""
-    },
-    {
-      "packageName": "jp.naver.line.android",
-      "version": null,
-      "updatedMs": 1796126308000,
-      "available": true,
-      "sourceFingerprint": ""
-    },
-    {
-      "packageName": "org.telegram.messenger",
-      "version": null,
-      "updatedMs": 1796589334000,
-      "available": true,
-      "sourceFingerprint": ""
-    },
-    {
-      "packageName": "org.telegram.messenger.web",
-      "version": null,
-      "updatedMs": 0,
-      "available": true,
-      "sourceFingerprint": "\"83c510cc9a5458e45300a6007750165cbc62a7e9\""
-    },
-    {
-      "packageName": "tv.twitch.android.app",
-      "version": null,
-      "updatedMs": 1796419094000,
       "available": true,
       "sourceFingerprint": ""
     }
