@@ -35,7 +35,7 @@ public class PhotosExtensionLogicTest {
 
     @Test
     public void testFeatureCountAndUniqueIds() {
-        assertEquals(53, PhotosPatchFeature.values().length);
+        assertEquals(54, PhotosPatchFeature.values().length);
         Set<String> ids = new HashSet<>();
         for (PhotosPatchFeature f : PhotosPatchFeature.values()) {
             assertTrue("Duplicate id: " + f.id, ids.add(f.id));

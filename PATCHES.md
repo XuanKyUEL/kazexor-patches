@@ -1,6 +1,6 @@
 # Patches
 
-> Generated from `patches-list.json` — **v1.96.0** (`dev`) · **398 patches** across **4 apps** · back to [README](README.md)
+> Generated from `patches-list.json` — **v1.96.0** (`dev`) · **399 patches** across **4 apps** · back to [README](README.md)
 
 ---
 
@@ -57,6 +57,7 @@
 | **Restore Made for You &amp; creation downloads** | Restores the Made for You carousel in the Create tab and enables local saving of Creations and Stories without cloud upload. |
 | **Sanitize shared links** | Automatically strips tracking parameters (utm_*, fbclid, gclid, si, igsh) from outgoing share links when sharing from Google Photos. |
 | **Settings menu** | Adds the bilingual (Vietnamese/English) 'Photos X0R' Aurora X0R v2 control hub accessible via the floating X0R pill, launcher shortcut, and zaxor-photos://settings deep link with live ON/OFF switches, search, Quick Profiles, EXIF Privacy Lab, MicroG-RE Guide, Cache Cleaner, Diagnostics, and JSON Backup.<br><sub>Options: Default settings language</sub> |
+| **Spoof Pixel device profile** | Emulates a generation-isolated Pixel XL (unlimited Original Quality), Pixel 5 (unlimited Storage Saver), or Pixel 9 Pro XL profile across android.os.Build and PackageManager APIs while suppressing conflicting newer Pixel flags.<br><sub>Options: Initial Pixel device profile</sub> |
 | **Storage &amp; cache cleaner** | Adds an NIO symlink-safe cache analyzer and cleaner inside Photos X0R that clears temporary cache without ever touching user photos. |
 | **Story fonts &amp; Memory carousel** | Preloads Google Sans story fonts for Skottie rendering and enables the organic scrapbook Memory carousel styling and typography. |
 | **Thermal &amp; low-battery refresh governor** | Automatically steps down 120Hz display negotiation to system default when thermal status reaches moderate+ (API 29+) or unplugged battery drops to 15%. |

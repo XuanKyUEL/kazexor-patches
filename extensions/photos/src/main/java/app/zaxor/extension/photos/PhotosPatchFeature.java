@@ -7,7 +7,7 @@
  * and visibly credit https://github.com/k4z3x0r/kazexor-patches.
  */
 // extensions/photos/src/main/java/app/zaxor/extension/photos/PhotosPatchFeature.java
-// Java / Android API 26+ / Canonical 53 Feature IDs for Photos X0R (1:1 synced with Kotlin PhotosFeatureId)
+// Java / Android API 26+ / Canonical 54 Feature IDs for Photos X0R (1:1 synced with Kotlin PhotosFeatureId)
 
 package app.zaxor.extension.photos;
 
@@ -486,6 +486,16 @@ public enum PhotosPatchFeature {
             false,
             Section.SYSTEM_COEXIST,
             true
+    ),
+    DEVICE_PROFILE_SPOOF(
+            "device_profile_spoof",
+            "Spoof Pixel device profile",
+            "Giả lập hồ sơ thiết bị Pixel",
+            "Emulates a generation-isolated Pixel XL (unlimited Original Quality), Pixel 5 (unlimited Storage Saver), or Pixel 9 Pro XL profile across Build and PackageManager APIs.",
+            "Giả lập hồ sơ Pixel XL (ảnh gốc không giới hạn), Pixel 5 (tiết kiệm dung lượng không giới hạn) hoặc Pixel 9 Pro XL có cô lập thế hệ trên Build & PackageManager.",
+            true,
+            Section.SYSTEM_COEXIST,
+            false
     ),
     HEADPHONE_AUTOPAUSE(
             "headphone_autopause",

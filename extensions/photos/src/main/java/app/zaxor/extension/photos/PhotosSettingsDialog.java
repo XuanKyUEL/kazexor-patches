@@ -85,7 +85,7 @@ public final class PhotosSettingsDialog extends Dialog {
                 "https://github.com/K4Z3X0R/kazexor-patches",
                 new String[]{
                         "Aurora X0R v4.0 UI Engine (14 Themes, 0.25x AGSL, Bento Ring Gauge, 222 Languages + 26 Variants, 17 RTL & Adaptive 120Hz)",
-                        "54 clean-room non-root patches for Google Photos 8.3.0 with Viewer EXIF/GPS HUD, Orientation Lock, Video Loudness, Unified Notes Vault, .nomedia Shield, Hide AI/Promos, DCIM, SQLite Tokenizer Filter, Phenotype, Toolkit & App Lock",
+                        "55 clean-room non-root patches for Google Photos 8.3.0 with Pixel Device Profile Engine, Viewer EXIF/GPS HUD, Orientation Lock, Video Loudness, Unified Notes Vault, .nomedia Shield, Hide AI/Promos, DCIM, SQLite Tokenizer Filter, Phenotype, Toolkit & App Lock",
                         "Built on MorpheApp patcher framework · Clean-room KazeXor Patches (GPL-3.0)"
                 }
         );
@@ -325,6 +325,8 @@ public final class PhotosSettingsDialog extends Dialog {
                         PhotosTimelineFilter.getMode() + " · " + PhotosTimelineFilter.getConfiguredFolders().size()},
                 {"floatingbar", PhotosI18n.t("Floating Tab Bar", "Thanh điều hướng nổi"),
                         PhotosSettings.getFloatingTabBarStyle()},
+                {"device_profile", PhotosI18n.t("Pixel Device Profile", "Hồ sơ thiết bị Pixel"),
+                        PhotosDeviceProfileEngine.formatShortBadge(isViUi())},
                 {"notes", PhotosI18n.t("Photo Notes Vault", "Sổ ghi chú ảnh"),
                         PhotosNotesVault.listNotes().size() + PhotosI18n.t(" offline notes", " ghi chú offline")},
                 {"proxy", PhotosI18n.t("Per-App Proxy Router", "Proxy riêng HTTP/SOCKS5"),
@@ -672,6 +674,8 @@ public final class PhotosSettingsDialog extends Dialog {
             showTimelineFilterDialog();
         } else if ("floatingbar".equals(id)) {
             showFloatingTabBarDialog();
+        } else if ("device_profile".equals(id)) {
+            showDeviceProfileStudioDialog();
         } else if ("notes".equals(id)) {
             showPhotoNotesVaultDialog();
         } else if ("proxy".equals(id)) {
@@ -1232,6 +1236,60 @@ public final class PhotosSettingsDialog extends Dialog {
                     PhotosSettings.setFeatureToggledOn(PhotosPatchFeature.FLOATING_TAB_BAR, !"stock".equals(styles[which]));
                     rebuildUi();
                     PhotosRuntime.refreshActiveWindow();
+                })
+                .setNegativeButton(PhotosI18n.t("Close", "Đóng"), null)
+                .create();
+        PhotosAppLock.secureDialog(dlg);
+        PhotosAppLock.trackOwnedDialog(dlg);
+        dlg.show();
+    }
+
+    private void showDeviceProfileStudioDialog() {
+        String[] profileIds = {
+                PhotosDeviceProfileEngine.PROFILE_PIXEL_XL,
+                PhotosDeviceProfileEngine.PROFILE_PIXEL_5,
+                PhotosDeviceProfileEngine.PROFILE_PIXEL_9_PRO_XL,
+                PhotosDeviceProfileEngine.PROFILE_STOCK
+        };
+        String current = PhotosSettings.isFeatureActive(PhotosPatchFeature.DEVICE_PROFILE_SPOOF)
+                ? PhotosSettings.getDeviceProfile()
+                : PhotosDeviceProfileEngine.PROFILE_STOCK;
+        String[] labels = {
+                (PhotosDeviceProfileEngine.PROFILE_PIXEL_XL.equals(current) ? "● " : "○ ")
+                        + PhotosI18n.t(PhotosDeviceProfileEngine.SPEC_PIXEL_XL.labelEn, PhotosDeviceProfileEngine.SPEC_PIXEL_XL.labelVi),
+                (PhotosDeviceProfileEngine.PROFILE_PIXEL_5.equals(current) ? "● " : "○ ")
+                        + PhotosI18n.t(PhotosDeviceProfileEngine.SPEC_PIXEL_5.labelEn, PhotosDeviceProfileEngine.SPEC_PIXEL_5.labelVi),
+                (PhotosDeviceProfileEngine.PROFILE_PIXEL_9_PRO_XL.equals(current) ? "● " : "○ ")
+                        + PhotosI18n.t(PhotosDeviceProfileEngine.SPEC_PIXEL_9_PRO_XL.labelEn, PhotosDeviceProfileEngine.SPEC_PIXEL_9_PRO_XL.labelVi),
+                (PhotosDeviceProfileEngine.PROFILE_STOCK.equals(current) ? "● " : "○ ")
+                        + PhotosI18n.t(PhotosDeviceProfileEngine.SPEC_STOCK.labelEn, PhotosDeviceProfileEngine.SPEC_STOCK.labelVi)
+        };
+        AlertDialog dlg = new AlertDialog.Builder(host)
+                .setTitle(PhotosI18n.t("Pixel Device Profile Engine", "Hồ sơ thiết bị Pixel"))
+                .setItems(labels, (d, which) -> {
+                    String chosen = profileIds[which];
+                    PhotosSettings.setDeviceProfile(chosen);
+                    boolean active = !PhotosDeviceProfileEngine.PROFILE_STOCK.equals(chosen);
+                    PhotosSettings.setFeatureToggledOn(PhotosPatchFeature.DEVICE_PROFILE_SPOOF, active);
+                    rebuildUi();
+                    Toast.makeText(
+                            host,
+                            PhotosI18n.t(
+                                    "Profile set to " + chosen + " — restart Google Photos to refresh backup tier",
+                                    "Đã chọn hồ sơ " + chosen + " — khởi động lại Google Photos để làm mới gói sao lưu"
+                            ),
+                            Toast.LENGTH_LONG
+                    ).show();
+                })
+                .setNeutralButton(PhotosI18n.t("Status", "Trạng thái"), (d, w) -> {
+                    AlertDialog statusDlg = new AlertDialog.Builder(host)
+                            .setTitle(PhotosI18n.t("Device Profile Telemetry", "Trạng thái hồ sơ thiết bị"))
+                            .setMessage(PhotosDeviceProfileEngine.formatDiagnosticLine())
+                            .setPositiveButton(PhotosI18n.t("Close", "Đóng"), null)
+                            .create();
+                    PhotosAppLock.secureDialog(statusDlg);
+                    PhotosAppLock.trackOwnedDialog(statusDlg);
+                    statusDlg.show();
                 })
                 .setNegativeButton(PhotosI18n.t("Close", "Đóng"), null)
                 .create();

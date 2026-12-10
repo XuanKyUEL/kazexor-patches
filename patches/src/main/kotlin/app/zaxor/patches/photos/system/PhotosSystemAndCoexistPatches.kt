@@ -559,7 +559,81 @@ val photosPhenotypeFlagManagerPatch = patch(
 }
 
 // ---------------------------------------------------------------------------
-// 10-12. Headphone Auto-Pause, Metered Backup Reminder & Thermal Governor
+// 10. Clean-Room Generation-Isolated Pixel Device Profile Engine
+// ---------------------------------------------------------------------------
+private val photosDeviceProfileOption = stringOption(
+    key = "deviceProfile",
+    default = "pixel_xl",
+    values = mapOf(
+        "Pixel XL (Unlimited Original Quality)" to "pixel_xl",
+        "Pixel 5 (Unlimited Storage Saver)" to "pixel_5",
+        "Pixel 9 Pro XL (Modern Pixel Editor & AI)" to "pixel_9_pro_xl",
+        "Stock (Real Device — Passthrough)" to "stock",
+    ),
+    title = "Initial Pixel device profile",
+    description = "Generation-isolated device identity & system-feature profile applied on startup (switchable in Photos X0R).",
+    required = true,
+) { it in setOf("pixel_xl", "pixel_5", "pixel_9_pro_xl", "stock") }
+
+private val PACKAGE_MANAGER_CAPABILITY_REDIRECTS = listOf(
+    PhotosPatchKernel.VirtualCallRedirect(
+        superClass = "Landroid/content/pm/PackageManager;",
+        methodName = "hasSystemFeature",
+        parameterTypes = listOf("Ljava/lang/String;"),
+        returnType = "Z",
+        staticBridge = "$HOOKS_CLASS->evaluateSystemFeature(Landroid/content/pm/PackageManager;Ljava/lang/String;)Z",
+    ),
+    PhotosPatchKernel.VirtualCallRedirect(
+        superClass = "Landroid/content/pm/PackageManager;",
+        methodName = "hasSystemFeature",
+        parameterTypes = listOf("Ljava/lang/String;", "I"),
+        returnType = "Z",
+        staticBridge = "$HOOKS_CLASS->evaluateSystemFeature(Landroid/content/pm/PackageManager;Ljava/lang/String;I)Z",
+    ),
+    PhotosPatchKernel.VirtualCallRedirect(
+        superClass = "Landroid/content/pm/PackageManager;",
+        methodName = "getSystemAvailableFeatures",
+        parameterTypes = emptyList(),
+        returnType = "[Landroid/content/pm/FeatureInfo;",
+        staticBridge = "$HOOKS_CLASS->filterAvailableSystemFeatures(Landroid/content/pm/PackageManager;)[Landroid/content/pm/FeatureInfo;",
+    ),
+)
+
+private val BUILD_IDENTITY_BRIDGES = mapOf(
+    "MANUFACTURER" to "$HOOKS_CLASS->resolveDeviceManufacturer(Ljava/lang/String;)Ljava/lang/String;",
+    "BRAND" to "$HOOKS_CLASS->resolveDeviceBrand(Ljava/lang/String;)Ljava/lang/String;",
+    "MODEL" to "$HOOKS_CLASS->resolveDeviceModel(Ljava/lang/String;)Ljava/lang/String;",
+    "DEVICE" to "$HOOKS_CLASS->resolveDeviceCodename(Ljava/lang/String;)Ljava/lang/String;",
+    "PRODUCT" to "$HOOKS_CLASS->resolveDeviceProduct(Ljava/lang/String;)Ljava/lang/String;",
+    "FINGERPRINT" to "$HOOKS_CLASS->resolveDeviceFingerprint(Ljava/lang/String;)Ljava/lang/String;",
+    "ID" to "$HOOKS_CLASS->resolveDeviceBuildId(Ljava/lang/String;)Ljava/lang/String;",
+    "TAGS" to "$HOOKS_CLASS->resolveDeviceBuildTags(Ljava/lang/String;)Ljava/lang/String;",
+    "TYPE" to "$HOOKS_CLASS->resolveDeviceBuildType(Ljava/lang/String;)Ljava/lang/String;",
+)
+
+@Suppress("unused")
+val photosDeviceProfileSpoofPatch = patch(
+    name = "Spoof Pixel device profile",
+    description = "Emulates a generation-isolated Pixel XL (unlimited Original Quality), Pixel 5 (unlimited Storage Saver), or Pixel 9 Pro XL profile across android.os.Build and PackageManager APIs while suppressing conflicting newer Pixel flags.",
+    default = true,
+) {
+    compatibleWith(COMPATIBILITY_PHOTOS)
+    category(CATEGORY_SYSTEM)
+    dependsOn(photosSettingsMenuPatch)
+    extendWith(EXTENSION_FILE)
+    photosDeviceProfileOption()
+
+    execute {
+        markPhotosFeatureApplied(PhotosFeatureId.DEVICE_PROFILE_SPOOF)
+        applyPhotosDefault("photos_device_profile", photosDeviceProfileOption.value ?: "pixel_xl")
+
+        PhotosPatchKernel.redirectVirtualCallsToStatic(PACKAGE_MANAGER_CAPABILITY_REDIRECTS)
+        PhotosPatchKernel.wrapStaticStringFieldReads("Landroid/os/Build;", BUILD_IDENTITY_BRIDGES)
+    }
+}
+
+// ---------------------------------------------------------------------------
+// 11-13. Headphone Auto-Pause, Metered Backup Reminder & Thermal Governor
 // ---------------------------------------------------------------------------
 @Suppress("unused")
 val photosHeadphoneAutopausePatch = patch(

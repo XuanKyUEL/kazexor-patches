@@ -56,7 +56,7 @@ public final class PhotosRuntime {
 
     public static void onApplicationCreate(Application app) {
         if (app == null || !INITIALIZED.compareAndSet(false, true)) return;
-        PhotosSettings.registerBuildMetadata();
+        PhotosSettings.ensureBuildMetadataRegistered();
         PhotosSettings.init(app);
         PhotosAppLock.init(app);
         PhotosLogger.init(app);

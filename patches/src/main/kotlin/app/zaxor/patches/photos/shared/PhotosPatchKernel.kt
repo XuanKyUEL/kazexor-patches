@@ -11,6 +11,7 @@
 
 package app.zaxor.patches.photos.shared
 
+import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.replaceInstruction
@@ -21,7 +22,10 @@ import app.morphe.patcher.util.smali.ExternalLabel
 import app.zaxor.patches.photos.shared.PhotosConstants.EXTENSION_PREFIX
 import app.zaxor.patches.photos.shared.PhotosConstants.HOOKS_CLASS
 import com.android.tools.smali.dexlib2.Opcode
+import com.android.tools.smali.dexlib2.iface.instruction.FiveRegisterInstruction
+import com.android.tools.smali.dexlib2.iface.instruction.Instruction
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
+import com.android.tools.smali.dexlib2.iface.instruction.RegisterRangeInstruction
 import org.w3c.dom.Document
 import org.w3c.dom.Element
 import java.util.Locale
@@ -142,6 +146,141 @@ internal object PhotosPatchKernel {
                 else -> append(ch)
             }
         }
+    }
+
+    // ---- Zero-Scratch Call-Site & Static-Field DEX Instrumentation ----
+
+    /** Internal KazeXor namespaces excluded from host-app identity/capability rewriting so diagnostics report real hardware. */
+    val KAZEXOR_INTERNAL_PREFIXES: List<String> = listOf(
+        "Lapp/zaxor/extension/",
+        "Lapp/zaxor/aurora/",
+    )
+
+    fun isInternalKazeXorClass(typeDesc: String): Boolean =
+        KAZEXOR_INTERNAL_PREFIXES.any { typeDesc.startsWith(it) }
+
+    data class VirtualCallRedirect(
+        val superClass: String,
+        val methodName: String,
+        val parameterTypes: List<String>,
+        val returnType: String,
+        val staticBridge: String,
+    )
+
+    private fun formatInvokeRegisters(insn: Instruction): String? = when (insn) {
+        is FiveRegisterInstruction -> {
+            val regs = listOf(insn.registerC, insn.registerD, insn.registerE, insn.registerF, insn.registerG)
+                .take(insn.registerCount)
+            "{ ${regs.joinToString(", ") { "v$it" }} }"
+        }
+        is RegisterRangeInstruction -> {
+            val start = insn.startRegister
+            "{ v$start .. v${start + insn.registerCount - 1} }"
+        }
+        else -> null
+    }
+
+    /**
+     * Rewrites matching `invoke-virtual` / `invoke-virtual/range` call sites in-place to static
+     * bridge invocations across all non-KazeXor classes in a single DEX pass (0 extra instructions,
+     * 0 scratch registers, preserving `invoke-super` to avoid wrapper recursion).
+     */
+    fun redirectVirtualCallsToStatic(rules: List<VirtualCallRedirect>): Int {
+        if (rules.isEmpty()) return 0
+        val rulesByName = rules.groupBy { it.methodName }
+        val candidateTypes = mutableListOf<String>()
+
+        classDefForEach { cls ->
+            if (isInternalKazeXorClass(cls.type)) return@classDefForEach
+            val hasHit = cls.methods.any { m ->
+                m.implementation?.instructions?.any { insn ->
+                    if (insn.opcode != Opcode.INVOKE_VIRTUAL && insn.opcode != Opcode.INVOKE_VIRTUAL_RANGE) return@any false
+                    val ref = insn.photosMethodRef() ?: return@any false
+                    val candidates = rulesByName[ref.name] ?: return@any false
+                    candidates.any { rule ->
+                        ref.returnType == rule.returnType &&
+                            ref.parameterTypes.map(CharSequence::toString) == rule.parameterTypes &&
+                            isPhotosSubtypeOf(ref.definingClass, rule.superClass)
+                    }
+                } == true
+            }
+            if (hasHit) candidateTypes += cls.type
+        }
+
+        var rewritten = 0
+        for (clsType in candidateTypes) {
+            val mutCls = mutableClassDefBy(clsType)
+            for (mutMethod in mutCls.methods) {
+                val insns = mutMethod.implementation?.instructions?.toList() ?: continue
+                for (i in insns.indices.reversed()) {
+                    val insn = insns[i]
+                    if (insn.opcode != Opcode.INVOKE_VIRTUAL && insn.opcode != Opcode.INVOKE_VIRTUAL_RANGE) continue
+                    val ref = insn.photosMethodRef() ?: continue
+                    val rule = rulesByName[ref.name]?.firstOrNull { r ->
+                        ref.returnType == r.returnType &&
+                            ref.parameterTypes.map(CharSequence::toString) == r.parameterTypes &&
+                            isPhotosSubtypeOf(ref.definingClass, r.superClass)
+                    } ?: continue
+                    val regs = formatInvokeRegisters(insn) ?: continue
+                    val op = if (insn.opcode == Opcode.INVOKE_VIRTUAL_RANGE) "invoke-static/range" else "invoke-static"
+                    mutMethod.replaceInstruction(i, "$op $regs, ${rule.staticBridge}")
+                    rewritten++
+                }
+            }
+        }
+        return rewritten
+    }
+
+    /**
+     * Instruments static `Ljava/lang/String;` field reads (`sget-object vR, definingClass->field`)
+     * across all non-KazeXor classes using zero-scratch `invoke-static/range { vR .. vR }` +
+     * `move-result-object vR`, supporting all 8-bit registers `v0..v255` without register clobbering.
+     */
+    fun wrapStaticStringFieldReads(
+        definingClass: String,
+        fieldToStaticBridge: Map<String, String>,
+    ): Int {
+        if (fieldToStaticBridge.isEmpty()) return 0
+        val candidateTypes = mutableListOf<String>()
+
+        classDefForEach { cls ->
+            if (isInternalKazeXorClass(cls.type)) return@classDefForEach
+            val hasHit = cls.methods.any { m ->
+                m.implementation?.instructions?.any { insn ->
+                    if (insn.opcode != Opcode.SGET_OBJECT) return@any false
+                    val field = insn.photosFieldRef() ?: return@any false
+                    field.definingClass == definingClass &&
+                        field.type == "Ljava/lang/String;" &&
+                        field.name in fieldToStaticBridge
+                } == true
+            }
+            if (hasHit) candidateTypes += cls.type
+        }
+
+        var wrapped = 0
+        for (clsType in candidateTypes) {
+            val mutCls = mutableClassDefBy(clsType)
+            for (mutMethod in mutCls.methods) {
+                val insns = mutMethod.implementation?.instructions?.toList() ?: continue
+                for (i in insns.indices.reversed()) {
+                    val insn = insns[i]
+                    if (insn.opcode != Opcode.SGET_OBJECT) continue
+                    val field = insn.photosFieldRef() ?: continue
+                    if (field.definingClass != definingClass || field.type != "Ljava/lang/String;") continue
+                    val bridge = fieldToStaticBridge[field.name] ?: continue
+                    val reg = (insn as? OneRegisterInstruction)?.registerA ?: continue
+                    mutMethod.addInstructions(
+                        i + 1,
+                        """
+                            invoke-static/range { v$reg .. v$reg }, $bridge
+                            move-result-object v$reg
+                        """.trimIndent(),
+                    )
+                    wrapped++
+                }
+            }
+        }
+        return wrapped
     }
 
     // ---- Declarative Manifest Privacy Rule Engine ----

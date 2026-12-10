@@ -182,7 +182,8 @@ public final class PhotosLogger {
                 .append(" | Active: ").append(PhotosSettings.getActiveFeatureCount())
                 .append(" | SafeMode: ").append(safeModeActive)
                 .append(" | MasterPause: ").append(PhotosSettings.isMasterPaused()).append('\n');
-        sb.append("Hook hits: ").append(PhotosHooks.formatHitSummary()).append("\n\n");
+        sb.append("Hook hits: ").append(PhotosHooks.formatHitSummary()).append('\n');
+        sb.append(PhotosDeviceProfileEngine.formatDiagnosticLine()).append("\n\n");
         synchronized (RING) {
             for (String line : RING) {
                 sb.append(line).append('\n');

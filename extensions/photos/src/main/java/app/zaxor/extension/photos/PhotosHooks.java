@@ -12,6 +12,7 @@
 package app.zaxor.extension.photos;
 
 import android.content.Intent;
+import android.content.pm.FeatureInfo;
 import android.content.pm.PackageManager;
 import android.net.Uri;
 import android.os.Build;
@@ -414,6 +415,56 @@ public final class PhotosHooks {
 
     public static String filterPhenotypeString(String flagName, String original) {
         return PhotosPhenotypeManager.resolveStringFlag(flagName, original);
+    }
+
+    // ---- Clean-Room Pixel Device Profile & Capability Matrix ----
+
+    public static String resolveDeviceManufacturer(String original) {
+        return PhotosDeviceProfileEngine.resolveBuildIdentity(PhotosDeviceProfileEngine.SLOT_MANUFACTURER, original);
+    }
+
+    public static String resolveDeviceBrand(String original) {
+        return PhotosDeviceProfileEngine.resolveBuildIdentity(PhotosDeviceProfileEngine.SLOT_BRAND, original);
+    }
+
+    public static String resolveDeviceModel(String original) {
+        return PhotosDeviceProfileEngine.resolveBuildIdentity(PhotosDeviceProfileEngine.SLOT_MODEL, original);
+    }
+
+    public static String resolveDeviceCodename(String original) {
+        return PhotosDeviceProfileEngine.resolveBuildIdentity(PhotosDeviceProfileEngine.SLOT_DEVICE, original);
+    }
+
+    public static String resolveDeviceProduct(String original) {
+        return PhotosDeviceProfileEngine.resolveBuildIdentity(PhotosDeviceProfileEngine.SLOT_PRODUCT, original);
+    }
+
+    public static String resolveDeviceFingerprint(String original) {
+        return PhotosDeviceProfileEngine.resolveBuildIdentity(PhotosDeviceProfileEngine.SLOT_FINGERPRINT, original);
+    }
+
+    public static String resolveDeviceBuildId(String original) {
+        return PhotosDeviceProfileEngine.resolveBuildIdentity(PhotosDeviceProfileEngine.SLOT_ID, original);
+    }
+
+    public static String resolveDeviceBuildTags(String original) {
+        return PhotosDeviceProfileEngine.resolveBuildIdentity(PhotosDeviceProfileEngine.SLOT_TAGS, original);
+    }
+
+    public static String resolveDeviceBuildType(String original) {
+        return PhotosDeviceProfileEngine.resolveBuildIdentity(PhotosDeviceProfileEngine.SLOT_TYPE, original);
+    }
+
+    public static boolean evaluateSystemFeature(PackageManager pm, String featureName) {
+        return PhotosDeviceProfileEngine.evaluateSystemFeature(pm, featureName);
+    }
+
+    public static boolean evaluateSystemFeature(PackageManager pm, String featureName, int version) {
+        return PhotosDeviceProfileEngine.evaluateSystemFeature(pm, featureName, version);
+    }
+
+    public static FeatureInfo[] filterAvailableSystemFeatures(PackageManager pm) {
+        return PhotosDeviceProfileEngine.filterAvailableSystemFeatures(pm);
     }
 
     public static boolean shouldFixSelectedAccount() {

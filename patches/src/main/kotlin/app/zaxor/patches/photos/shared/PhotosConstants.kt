@@ -7,7 +7,7 @@
  * and visibly credit https://github.com/k4z3x0r/kazexor-patches.
  */
 // patches/src/main/kotlin/app/zaxor/patches/photos/shared/PhotosConstants.kt
-// Kotlin / Morphe Patcher 2.7 (JVM 11, Android API 26) / Canonical Photos X0R constants & 53 Feature IDs
+// Kotlin / Morphe Patcher 2.7 (JVM 11, Android API 26) / Canonical Photos X0R constants & 54 Feature IDs
 
 package app.zaxor.patches.photos.shared
 
@@ -50,7 +50,7 @@ internal object PhotosConstants {
     val COMPATIBILITY_PHOTOS = Compatibility(
         name = "Google Photos",
         packageName = PACKAGE_NAME,
-        description = "Customize Google Photos with Photos X0R (54 non-root clean-room patches, Aurora X0R v4.0 · 222 languages + 26 variants, 17 RTL): Hide AI/Gemini/Ask Photos, Hide Google One/Storage/Memories/Print promos, Remove Telemetry, Only DCIM/Camera counts as Camera, DCIM Backup Control, Independent Media Scanner, Clean-Room SQLite Tokenizer Timeline Filter, Local Duplicate Hash Inspector, Dynamic AMOLED Pure Black, Grayscale Monochrome Viewing, Custom UI Font Scale, Viewer Brightness Boost, Viewer Orientation Lock, Unified EXIF/GPS Privacy & Display HUD, Video Loudness Normalizer, Gallery Session Timer & Eye-Rest Guard, 120Hz with Thermal/Battery Governor, OLED Night Comfort Dimmer (App & Viewer-Only), WCAG AA High-Contrast Date Headers, Low-Memory Thumbnail Trim Guard, Lossless EXIF/GPS Scrubber, Offline Photo & Album Notes Vault (Search + Export), .nomedia Cache Shield, Per-App Proxy Router, Headphone Auto-Pause, Metered Backup Reminder, Share Link Sanitizer, Biometric/PIN App Lock, Recents Shield, MicroG-RE Support, and Side-by-Side Clone.",
+        description = "Customize Google Photos with Photos X0R (55 non-root clean-room patches, Aurora X0R v4.0 · 222 languages + 26 variants, 17 RTL): Generation-Isolated Pixel Device Profile Engine (Pixel XL / Pixel 5 / Pixel 9 Pro XL / Stock), Hide AI/Gemini/Ask Photos, Hide Google One/Storage/Memories/Print promos, Remove Telemetry, Only DCIM/Camera counts as Camera, DCIM Backup Control, Independent Media Scanner, Clean-Room SQLite Tokenizer Timeline Filter, Local Duplicate Hash Inspector, Dynamic AMOLED Pure Black, Grayscale Monochrome Viewing, Custom UI Font Scale, Viewer Brightness Boost, Viewer Orientation Lock, Unified EXIF/GPS Privacy & Display HUD, Video Loudness Normalizer, Gallery Session Timer & Eye-Rest Guard, 120Hz with Thermal/Battery Governor, OLED Night Comfort Dimmer (App & Viewer-Only), WCAG AA High-Contrast Date Headers, Low-Memory Thumbnail Trim Guard, Lossless EXIF/GPS Scrubber, Offline Photo & Album Notes Vault (Search + Export), .nomedia Cache Shield, Per-App Proxy Router, Headphone Auto-Pause, Metered Backup Reminder, Share Link Sanitizer, Biometric/PIN App Lock, Recents Shield, MicroG-RE Support, and Side-by-Side Clone.",
         apkFileType = ApkFileType.APK,
         appIconColor = 0x4285F4,
         formFactor = FormFactor.MOBILE,
@@ -119,7 +119,7 @@ internal object PhotosFeatureId {
     const val LOCAL_PHOTO_NOTES_VAULT = "local_photo_notes_vault"
     const val NOMEDIA_FOLDER_SHIELD = "nomedia_folder_shield"
 
-    // MicroG & System (13)
+    // MicroG & System (14)
     const val FLOATING_SETTINGS_PILL = "floating_settings_pill"
     const val FIX_SELECTED_ACCOUNT = "fix_selected_account"
     const val GMSCORE_SUPPORT = "gmscore_support"
@@ -129,6 +129,7 @@ internal object PhotosFeatureId {
     const val CRASH_HANDLER_LOGS = "crash_handler_logs"
     const val PHOTOS_TOOLKIT = "photos_toolkit"
     const val PHENOTYPE_FLAG_MANAGER = "phenotype_flag_manager"
+    const val DEVICE_PROFILE_SPOOF = "device_profile_spoof"
     const val HEADPHONE_AUTOPAUSE = "headphone_autopause"
     const val METERED_BACKUP_REMINDER = "metered_backup_reminder"
     const val THERMAL_BATTERY_GOVERNOR = "thermal_battery_governor"

@@ -1,5 +1,5 @@
 // patches/src/test/kotlin/app/zaxor/patches/photos/PhotosExtensionSyncTest.kt
-// Kotlin / kotlin.test + JUnit 5 (JVM 11) / Contract sync, clean-room kernel checks, version-resilience, non-root & zero-storage-spoofing policy test
+// Kotlin / kotlin.test + JUnit 5 (JVM 11) / Contract sync, clean-room kernel checks, version-resilience & non-root policy test
 
 package app.zaxor.patches.photos
 
@@ -32,6 +32,7 @@ import app.zaxor.patches.photos.shared.PhotosPatchKernel
 import app.zaxor.patches.photos.system.photosChangePackageNamePatch
 import app.zaxor.patches.photos.system.photosCrashHandlerLogsPatch
 import app.zaxor.patches.photos.system.photosCustomAppNamePatch
+import app.zaxor.patches.photos.system.photosDeviceProfileSpoofPatch
 import app.zaxor.patches.photos.system.photosDisablePlayAutoUpdatesPatch
 import app.zaxor.patches.photos.system.photosFixSelectedAccountPatch
 import app.zaxor.patches.photos.system.photosFloatingSettingsPillPatch
@@ -113,7 +114,7 @@ class PhotosExtensionSyncTest {
         photosCacheDiagnosticsCleanerPatch,
         photosLocalPhotoNotesVaultPatch,
         photosNomediaFolderShieldPatch,
-        // MicroG & System (13)
+        // MicroG & System (14)
         photosFloatingSettingsPillPatch,
         photosFixSelectedAccountPatch,
         photosGmsCoreSupportPatch,
@@ -123,6 +124,7 @@ class PhotosExtensionSyncTest {
         photosCrashHandlerLogsPatch,
         photosToolkitPatch,
         photosPhenotypeFlagManagerPatch,
+        photosDeviceProfileSpoofPatch,
         photosHeadphoneAutopausePatch,
         photosMeteredBackupReminderPatch,
         photosThermalBatteryGovernorPatch,
@@ -182,8 +184,8 @@ class PhotosExtensionSyncTest {
             PhotosConstants.CATEGORY_PRIVACY,
             PhotosConstants.CATEGORY_SYSTEM,
         )
-        assertEquals(54, allPatches.size, "Expected 54 Google Photos patches (1 base + 53 deduplicated features).")
-        assertEquals(54, allPatches.mapNotNull { it.name }.toSet().size, "All Photos patch names must be unique.")
+        assertEquals(55, allPatches.size, "Expected 55 Google Photos patches (1 base + 54 deduplicated features).")
+        assertEquals(55, allPatches.mapNotNull { it.name }.toSet().size, "All Photos patch names must be unique.")
 
         for (patch in allPatches) {
             assertFalse(patch.name.isNullOrBlank(), "Patch name must not be blank.")
@@ -219,7 +221,7 @@ class PhotosExtensionSyncTest {
             RegexOption.DOT_MATCHES_ALL,
         )
         val javaFeatureIds = enumEntryRegex.findAll(featureJava).map { it.groupValues[1] }.toSet()
-        assertEquals(53, javaFeatureIds.size, "Expected 53 enum entries in PhotosPatchFeature.java.")
+        assertEquals(54, javaFeatureIds.size, "Expected 54 enum entries in PhotosPatchFeature.java.")
 
         val kotlinFeatureIds = setOf(
             PhotosFeatureId.HIDE_AI_TOOLS,
@@ -268,6 +270,7 @@ class PhotosExtensionSyncTest {
             PhotosFeatureId.CRASH_HANDLER_LOGS,
             PhotosFeatureId.PHOTOS_TOOLKIT,
             PhotosFeatureId.PHENOTYPE_FLAG_MANAGER,
+            PhotosFeatureId.DEVICE_PROFILE_SPOOF,
             PhotosFeatureId.HEADPHONE_AUTOPAUSE,
             PhotosFeatureId.METERED_BACKUP_REMINDER,
             PhotosFeatureId.THERMAL_BATTERY_GOVERNOR,
@@ -283,7 +286,7 @@ class PhotosExtensionSyncTest {
             .joinToString("\n") { it.readText() }
         val markRegex = Regex("""markPhotosFeatureApplied\(PhotosFeatureId\.([A-Z0-9_]+)\)""")
         val markedConsts = markRegex.findAll(combinedKotlin).map { it.groupValues[1] }.toSet()
-        assertEquals(53, markedConsts.size, "All 53 feature patches must call markPhotosFeatureApplied(...).")
+        assertEquals(54, markedConsts.size, "All 54 feature patches must call markPhotosFeatureApplied(...).")
     }
 
     @Test
@@ -303,6 +306,16 @@ class PhotosExtensionSyncTest {
             PhotosPatchKernel.MicroGRouteTable.mapDexString("content://com.google.android.gms.phenotype/photos"),
         )
         assertEquals(null, PhotosPatchKernel.MicroGRouteTable.mapDexString("https://photos.google.com"))
+
+        // Internal KazeXor namespaces must be excluded from host-app Build/PackageManager instrumentation
+        assertTrue(PhotosPatchKernel.isInternalKazeXorClass("Lapp/zaxor/extension/photos/PhotosHooks;"))
+        assertTrue(PhotosPatchKernel.isInternalKazeXorClass("Lapp/zaxor/aurora/AuroraDiagnosticReport;"))
+        assertFalse(PhotosPatchKernel.isInternalKazeXorClass("Lcom/google/android/apps/photos/home/HomeActivity;"))
+
+        // Clean-room Pixel device profile patch metadata contract
+        assertEquals("Spoof Pixel device profile", photosDeviceProfileSpoofPatch.name)
+        assertTrue(photosDeviceProfileSpoofPatch.default)
+        assertEquals("pixel_xl", photosDeviceProfileSpoofPatch.options["deviceProfile"].default)
     }
 
     @Test
@@ -322,9 +335,6 @@ class PhotosExtensionSyncTest {
             "QUERY_ALL_PACKAGES",
             "MANAGE_EXTERNAL_STORAGE",
             "de.robv.android.xposed",
-            "NEXUS_PRELOAD",
-            "PIXEL_2016_PRELOAD",
-            "PIXEL_2020_MIDYEAR_EXPERIENCE",
             "spoofBuildField",
             "photosSpoofFeaturesPatch",
         )

@@ -24,6 +24,7 @@ import java.util.Iterator;
 import java.util.Map;
 import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
+import java.util.concurrent.atomic.AtomicBoolean;
 
 @SuppressWarnings("unused")
 public final class PhotosSettings {
@@ -50,6 +51,7 @@ public final class PhotosSettings {
     public static final String KEY_FLOATING_TAB_BAR_STYLE = "photos_floating_tab_bar_style";
     public static final String KEY_AI_MODELS_BYPASS_MODE = "photos_ai_models_bypass_mode";
     public static final String KEY_BRANDING_STYLE = "photos_branding_style";
+    public static final String KEY_DEVICE_PROFILE = "photos_device_profile";
     public static final String KEY_VIEWER_ORIENTATION = "photos_viewer_orientation"; // 0=Auto, 1=Portrait, 2=Landscape, 3=SensorLandscape
     public static final String KEY_VIDEO_LOUDNESS_MB = "photos_video_loudness_mb"; // 0..800 mB
     public static final String KEY_SESSION_REMINDER_MIN = "photos_session_reminder_min"; // 15..180 min
@@ -89,6 +91,7 @@ public final class PhotosSettings {
             KEY_FLOATING_TAB_BAR_STYLE,
             KEY_AI_MODELS_BYPASS_MODE,
             KEY_BRANDING_STYLE,
+            KEY_DEVICE_PROFILE,
             KEY_ORIENTATION_MODE,
             PhotosTimelineFilter.KEY_MODE,
             PhotosTimelineFilter.KEY_FOLDERS,
@@ -112,12 +115,23 @@ public final class PhotosSettings {
 
     private static final Set<String> APPLIED_FEATURES = Collections.newSetFromMap(new ConcurrentHashMap<>());
     private static final Map<String, String> BUILD_DEFAULTS = new ConcurrentHashMap<>();
+    private static final AtomicBoolean BUILD_METADATA_REGISTERED = new AtomicBoolean(false);
     private static volatile String buildMetadataAnchorKey;
     private static volatile String buildMetadataAnchorValue;
     private static volatile SharedPreferences prefs;
     private static volatile Map<String, Object> lastProfileUndoSnapshot;
 
     private PhotosSettings() {
+    }
+
+    /**
+     * Idempotent bootstrap so early cold-start hooks (such as static {@code <clinit>} reads of
+     * {@code android.os.Build} before {@code Application.onCreate()}) immediately observe patch defaults.
+     */
+    public static void ensureBuildMetadataRegistered() {
+        if (BUILD_METADATA_REGISTERED.compareAndSet(false, true)) {
+            registerBuildMetadata();
+        }
     }
 
     /**
@@ -434,6 +448,21 @@ public final class PhotosSettings {
         return val != null ? val.trim().toLowerCase(java.util.Locale.ROOT) : "stock";
     }
 
+    public static String getDeviceProfile() {
+        SharedPreferences sp = prefs;
+        String def = BUILD_DEFAULTS.getOrDefault(KEY_DEVICE_PROFILE, PhotosDeviceProfileEngine.PROFILE_PIXEL_XL);
+        String val = sp != null ? sp.getString(KEY_DEVICE_PROFILE, def) : def;
+        return PhotosDeviceProfileEngine.normalizeProfileId(val);
+    }
+
+    public static void setDeviceProfile(String profile) {
+        String norm = PhotosDeviceProfileEngine.normalizeProfileId(profile);
+        SharedPreferences sp = prefs;
+        if (sp != null) {
+            sp.edit().putString(KEY_DEVICE_PROFILE, norm).apply();
+        }
+    }
+
     public static int getViewerOrientationMode() {
         SharedPreferences sp = prefs;
         return clamp(sp != null ? sp.getInt(KEY_VIEWER_ORIENTATION, 0) : 0, 0, 3);
@@ -678,6 +707,8 @@ public final class PhotosSettings {
                                 }
                             } else if (KEY_BRANDING_STYLE.equals(k)) {
                                 ed.putString(k, sv.trim().toLowerCase(java.util.Locale.ROOT));
+                            } else if (KEY_DEVICE_PROFILE.equals(k)) {
+                                ed.putString(k, PhotosDeviceProfileEngine.normalizeProfileId(sv));
                             } else if (PhotosTimelineFilter.KEY_MODE.equals(k)) {
                                 String fm = sv.trim().toLowerCase(java.util.Locale.ROOT);
                                 ed.putString(k, PhotosTimelineFilter.MODE_ALLOWLIST.equals(fm)
@@ -709,10 +740,12 @@ public final class PhotosSettings {
         prefs = mockPrefs;
         APPLIED_FEATURES.clear();
         BUILD_DEFAULTS.clear();
+        BUILD_METADATA_REGISTERED.set(false);
         lastProfileUndoSnapshot = null;
         PhotosPhenotypeManager.resetForTesting();
         PhotosToolkit.resetForTesting();
         PhotosSessionGuard.resetForTesting();
+        PhotosDeviceProfileEngine.resetForTesting();
     }
 
     private static int clamp(int v, int min, int max) {
