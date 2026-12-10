@@ -460,6 +460,32 @@ public class ChatHeadActionTest {
     }
 
     @Test
+    public void miniChatKeyboardHeightReachesTheTopOfTheKeyboard() {
+        // 1440x3200 screen, the chat reaches the screen bottom, a 1240 px keyboard from the screen
+        // bottom. Zalo took the 160 px navigation bar out of its height; the composer must sit on the
+        // keyboard, 1240 px above the chat's bottom.
+        assertEquals(1240, ChatHeadAction.keyboardHeightFromGeometry(1080, 3200, 1960, 3200));
+        // Zalo's height already right: unchanged.
+        assertEquals(1240, ChatHeadAction.keyboardHeightFromGeometry(1240, 3200, 1960, 3200));
+        // Zalo found no keyboard but one is up: the composer still goes above it.
+        assertEquals(1240, ChatHeadAction.keyboardHeightFromGeometry(0, 3200, 1960, 3200));
+        // A chat that ends above the screen bottom measures from its own bottom.
+        assertEquals(1000, ChatHeadAction.keyboardHeightFromGeometry(1080, 2960, 1960, 3200));
+    }
+
+    @Test
+    public void miniChatKeyboardHeightKeepsZalosWithoutAKeyboard() {
+        // Keyboard closed: below the visible frame is only the navigation bar.
+        assertEquals(0, ChatHeadAction.keyboardHeightFromGeometry(0, 3200, 3040, 3200));
+        assertEquals(0, ChatHeadAction.keyboardHeightFromGeometry(0, 3200, 3200, 3200));
+        // Chat not laid out yet, or not inside the window.
+        assertEquals(1080, ChatHeadAction.keyboardHeightFromGeometry(1080, Integer.MIN_VALUE, 1960, 3200));
+        // More than Zalo accepts as a keyboard, or a window with no height.
+        assertEquals(1080, ChatHeadAction.keyboardHeightFromGeometry(1080, 3200, 200, 3200));
+        assertEquals(1080, ChatHeadAction.keyboardHeightFromGeometry(1080, 3200, 1960, 0));
+    }
+
+    @Test
     public void requestedAlphaIsClampedToValidRange() {
         assertEquals(1.0f, ChatHeadAction.sanitizeRequestedAlpha(Float.NaN), 0.0f);
         assertEquals(1.0f, ChatHeadAction.sanitizeRequestedAlpha(3.0f), 0.0f);

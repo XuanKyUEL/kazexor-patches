@@ -5,6 +5,7 @@ import android.content.Context;
 import android.content.Intent;
 import android.content.IntentFilter;
 import android.graphics.PixelFormat;
+import android.graphics.Rect;
 import android.graphics.drawable.ColorDrawable;
 import android.graphics.drawable.Drawable;
 import android.hardware.input.InputManager;
@@ -14,6 +15,7 @@ import android.os.Parcelable;
 import android.view.View;
 import android.view.ViewGroup;
 import android.view.ViewManager;
+import android.view.ViewParent;
 import android.view.ViewTreeObserver;
 import android.view.WindowManager;
 
@@ -625,34 +627,95 @@ public final class ChatHeadAction {
         }
     }
 
-    /** Last keyboard height {@link #miniChatKeyboardHeight} logged, so a steady height is logged once. */
-    private static int sLoggedMiniChatKeyboard = -1;
+    /** View Zalo is measuring the keyboard for, set by {@link #beginKeyboardHeight}. */
+    private static WeakReference<View> sKeyboardView;
+    /** Last values {@link #miniChatKeyboardHeight} logged, so a steady keyboard is logged once. */
+    private static String sLoggedMiniChatKeyboard;
+    /** Smallest share of the window a keyboard covers; less is the navigation bar, not a keyboard. */
+    static final float MIN_KEYBOARD_FRACTION = 0.15f;
+    /** Largest share of the window Zalo accepts as a keyboard. */
+    static final float MAX_KEYBOARD_FRACTION = 0.8f;
+
+    /** Hook at the start of Zalo's keyboard height method: the view it measures the keyboard for. */
+    public static void beginKeyboardHeight(View view) {
+        sKeyboardView = view != null ? new WeakReference<>(view) : null;
+    }
 
     /**
-     * Hook after Zalo computes the soft keyboard height for a chat screen ({@code zaloHeight}, in
-     * pixels above the bottom of {@code root}'s content). Zalo measures the keyboard from the top of
-     * the navigation bar, where an activity's content ends. The Mini Chat window reaches the bottom
-     * of the screen, so its composer stayed the navigation bar's height under the keyboard. For the
-     * Mini Chat window the keyboard height is that window's IME inset. Any other window, a window
-     * without an IME inset, and Android 10 and older keep Zalo's height.
+     * Hook after Zalo computes the soft keyboard height ({@code zaloHeight}, in pixels) for the view
+     * given to {@link #beginKeyboardHeight}. A chat screen places its composer that far above its own
+     * bottom. Zalo takes the status bar and navigation bar insets out of its height, which fits an
+     * activity, whose content ends at the navigation bar. The Mini Chat window covers the whole
+     * screen, so its composer stayed partly under the keyboard. In the Mini Chat window, while a
+     * keyboard is up, the height becomes the distance from the view's bottom on screen down to the
+     * top of the keyboard (the bottom of the window's visible frame). Any other window, a closed
+     * keyboard and Android 10 and older keep Zalo's height.
      */
     public static int miniChatKeyboardHeight(View root, int zaloHeight) {
-        if (root == null || Build.VERSION.SDK_INT < 30) return zaloHeight;
+        WeakReference<View> ref = sKeyboardView;
+        sKeyboardView = null;
+        View view = ref != null ? ref.get() : null;
+        if (root == null || view == null || Build.VERSION.SDK_INT < 30) return zaloHeight;
         try {
             if (!MiniChatRestMode.isHost(root)) return zaloHeight;
-            int ime = Api30Insets.imeBottom(root);
-            if (ime <= 0 || ime > root.getHeight() * 0.8f) return zaloHeight;
-            if (ime != zaloHeight && ime != sLoggedMiniChatKeyboard) {
-                sLoggedMiniChatKeyboard = ime;
-                ZaxorLog.d(Patch.CHAT_HEADS_INSTEAD_OF_ANDROID_BUBBLES, TAG,
-                    "Mini Chat keyboard height " + ime + " px (Zalo measured " + zaloHeight + ")");
-            }
-            return ime;
+            int viewBottom = bottomOnScreen(view, root);
+            Rect visible = new Rect();
+            view.getWindowVisibleDisplayFrame(visible);
+            int height = keyboardHeightFromGeometry(zaloHeight, viewBottom, visible.bottom, root.getHeight());
+            logMiniChatKeyboard(root, zaloHeight, height, viewBottom, visible.bottom);
+            return height;
         } catch (Throwable error) {
             ZaxorLog.swallowedOnce(Patch.CHAT_HEADS_INSTEAD_OF_ANDROID_BUBBLES, TAG,
                 "Mini Chat keyboard height failed", error);
             return zaloHeight;
         }
+    }
+
+    /**
+     * The keyboard height for a view whose bottom is {@code viewBottom} on screen, with the top of
+     * the keyboard at {@code visibleBottom}: the distance between them, when that is the size of a
+     * keyboard in a window {@code rootHeight} tall. Otherwise (no keyboard, or a position that is
+     * not known) Zalo's own height.
+     */
+    static int keyboardHeightFromGeometry(int zaloHeight, int viewBottom, int visibleBottom, int rootHeight) {
+        if (rootHeight <= 0 || viewBottom == Integer.MIN_VALUE) return zaloHeight;
+        int height = viewBottom - visibleBottom;
+        if (height < rootHeight * MIN_KEYBOARD_FRACTION || height > rootHeight * MAX_KEYBOARD_FRACTION) {
+            return zaloHeight;
+        }
+        return height;
+    }
+
+    /**
+     * Bottom of {@code view}'s laid-out frame on screen, or {@link Integer#MIN_VALUE} when it has no
+     * size yet or is not inside {@code root}. Translations are left out: Zalo places the composer
+     * from layout positions, and an opening animation must not move the keyboard height.
+     */
+    static int bottomOnScreen(View view, View root) {
+        if (view.getHeight() <= 0) return Integer.MIN_VALUE;
+        int y = view.getHeight();
+        View current = view;
+        while (current != root) {
+            ViewParent parent = current.getParent();
+            if (!(parent instanceof View)) return Integer.MIN_VALUE;
+            y += current.getTop() - ((View) parent).getScrollY();
+            current = (View) parent;
+        }
+        int[] location = new int[2];
+        root.getLocationOnScreen(location);
+        return location[1] + y;
+    }
+
+    private static void logMiniChatKeyboard(View root, int zaloHeight, int height, int viewBottom, int visibleBottom) {
+        if (zaloHeight <= 0 && height <= 0) return;
+        String values = zaloHeight + "/" + height + "/" + viewBottom + "/" + visibleBottom;
+        if (values.equals(sLoggedMiniChatKeyboard)) return;
+        sLoggedMiniChatKeyboard = values;
+        ZaxorLog.d(Patch.CHAT_HEADS_INSTEAD_OF_ANDROID_BUBBLES, TAG,
+            "Mini Chat keyboard: Zalo " + zaloHeight + " px, " + (height == zaloHeight ? "kept" : "set " + height + " px")
+                + " (chat bottom " + viewBottom + ", keyboard top " + visibleBottom
+                + ", IME inset " + Api30Insets.imeBottom(root) + ", navigation inset " + Api30Insets.navigationBottom(root)
+                + ", window " + root.getHeight() + ")");
     }
 
     /** {@link MiniChatRestMode} started or stopped holding {@code view}'s window at alpha 0. */
@@ -1075,6 +1138,12 @@ public final class ChatHeadAction {
         static int imeBottom(View view) {
             android.view.WindowInsets insets = view.getRootWindowInsets();
             return insets != null ? insets.getInsets(android.view.WindowInsets.Type.ime()).bottom : 0;
+        }
+
+        /** Height of the navigation bar over the bottom of {@code view}'s window, or 0. */
+        static int navigationBottom(View view) {
+            android.view.WindowInsets insets = view.getRootWindowInsets();
+            return insets != null ? insets.getInsets(android.view.WindowInsets.Type.navigationBars()).bottom : 0;
         }
     }
 
