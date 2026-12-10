@@ -31,6 +31,8 @@ import android.view.View;
 import android.view.ViewConfiguration;
 import android.view.ViewGroup;
 import android.view.ViewParent;
+import android.view.ViewStub;
+import android.view.ViewTreeObserver;
 import android.view.Window;
 import android.view.animation.DecelerateInterpolator;
 import android.widget.CheckBox;
@@ -77,6 +79,10 @@ public final class InboxFilter {
     private static final String TAG = "InboxFilter";
     private static final String BAR_TAG = "zaxor-inbox-filter-bar";
     private static final String ZDS_TAB_BAR_CLASS = "com.zing.zalo.zdesign.component.tab.ZdsTabBar";
+    /** Zalo inflates its "Ưu tiên | Khác" row from this stub after onCreateView. */
+    private static final String LABEL_TAB_STUB_ID = "stub_conversation_label_tab";
+    /** Room kept between the dock and the first conversation. */
+    static final int LIST_GAP_DP = 4;
     private static final String MY_CLOUD_UID = "204278670";
     private static final String ZALO_SYSTEM_UID = "68386082";
     public static final String DEFAULT_VISIBLE_MODES = "PRIORITY,OTHER";
@@ -158,6 +164,12 @@ public final class InboxFilter {
      */
     private static final WeakHashMap<View, WeakReference<BarHandle>> BARS = new WeakHashMap<>();
     private static final WeakHashMap<View, Boolean> SWIPE_INSTALLED = new WeakHashMap<>();
+    /**
+     * Top padding of each conversation list under an overlay strip: Zalo's own value and the
+     * strip's room on top of it. Keyed by the list itself, so it holds while the list is detached
+     * (another screen on top), when MessagesView pads it again on resume.
+     */
+    private static final WeakHashMap<View, ListTopPadding> LIST_PADDING = new WeakHashMap<>();
     private static volatile RecyclerTouchBridge cachedTouchBridge;
     private static volatile Mode activeMode = Mode.ALL;
     private static volatile String activeTagId;
@@ -1001,6 +1013,9 @@ public final class InboxFilter {
                     MessagesTab.refreshList(Patch.INBOX_FILTER_CHIPS);
                 }
             }
+            if (mounted.overlayMode) {
+                NativeRowFollower.install(mounted, root, context);
+            }
             applyBarState(mounted, enabled);
             attachSwipeTabSwitcher(listView);
             ZaxorLog.i(Patch.INBOX_FILTER_CHIPS, TAG,
@@ -1045,6 +1060,10 @@ public final class InboxFilter {
 
     static void ensureListClearsDock(BarHandle handle, boolean visible) {
         if (handle == null || handle.rootView == null || handle.listView == null || handle.adjustingPadding) return;
+        if (handle.overlayMode) {
+            keepOverlayStripClear(handle, visible);
+            return;
+        }
         View listView = handle.listView;
         View dockView = handle.rootView;
         int dockBottom = 0;
@@ -1056,7 +1075,7 @@ public final class InboxFilter {
             listTop = handle.listLoc[1];
         }
         int curTop = listView.getPaddingTop();
-        int gapPx = ZaloUi.px(dockView.getContext(), 4);
+        int gapPx = ZaloUi.px(dockView.getContext(), LIST_GAP_DP);
         int targetTop = computeRequiredListTopPadding(
             curTop, handle.appliedExtraTop, dockBottom, listTop,
             handle.heightPx, handle.overlayMode, gapPx, visible);
@@ -1199,6 +1218,138 @@ public final class InboxFilter {
             }
         }
         return handle;
+    }
+
+    /**
+     * Overlay strip: sits right under Zalo's "Ưu tiên | Khác" row while that row is shown (see
+     * {@link NativeRowFollower}), and the list keeps the strip's room on top of the padding Zalo
+     * sets for its row. The dock's place on screen alone cannot tell how much of the padding is
+     * Zalo's, since the strip moves under the row: {@link ListTopPadding} tracks it instead.
+     */
+    private static void keepOverlayStripClear(BarHandle handle, boolean visible) {
+        placeOverlayStrip(handle);
+        View list = handle.listView;
+        int room = visible ? handle.heightPx + ZaloUi.px(list.getContext(), LIST_GAP_DP) : 0;
+        int top;
+        synchronized (LOCK) {
+            ListTopPadding padding = LIST_PADDING.get(list);
+            if (padding == null) {
+                if (room == 0) return;
+                padding = new ListTopPadding(list.getPaddingTop());
+                LIST_PADDING.put(list, padding);
+            }
+            top = padding.zaloTop(list) + room;
+            if (list.getPaddingTop() == top && padding.strip == room) return;
+        }
+        if (list.isInLayout()) {
+            // Called from a layout listener: pad the list, and scroll it if needed, once that pass is over.
+            list.post(() -> keepOverlayStripClear(handle, visible));
+            return;
+        }
+        synchronized (LOCK) {
+            ListTopPadding padding = LIST_PADDING.get(list);
+            if (padding == null) return;
+            padding.zalo = padding.zaloTop(list);
+            padding.strip = room;
+            top = padding.zalo + room;
+        }
+        if (visible) {
+            ((ViewGroup) list).setClipToPadding(false);
+        }
+        if (list.getPaddingTop() != top) {
+            setListPadding(list, list.getPaddingLeft(), top, list.getPaddingRight(), list.getPaddingBottom());
+        }
+    }
+
+    /**
+     * Puts the overlay strip right under Zalo's "Ưu tiên | Khác" row while that row is shown,
+     * following it when Zalo's hide-on-scroll animation slides it up, and at the top of the list
+     * otherwise. Only moves the strip: no layout pass.
+     */
+    private static void placeOverlayStrip(BarHandle handle) {
+        View row = handle.nativeRow;
+        boolean rowShown = row != null && row.getVisibility() == View.VISIBLE
+            && row.getParent() == handle.rootView.getParent();
+        float offset = rowShown ? Math.max(0f, row.getBottom() + row.getTranslationY()) : 0f;
+        if (handle.rootView.getTranslationY() != offset) {
+            handle.rootView.setTranslationY(offset);
+        }
+    }
+
+    /**
+     * Sets a list's padding. A RecyclerView keeps its first row where it was when its top padding
+     * grows, so if the list sat at its top, scroll that row down with the padding: otherwise the
+     * first conversation would stay under the strip. A list with no rows yet is left alone: its
+     * first layout starts at the new padding.
+     */
+    private static void setListPadding(View list, int left, int top, int right, int bottom) {
+        int grow = top - list.getPaddingTop();
+        boolean keepAtTop = grow > 0 && isRecyclerView(list) && ((ViewGroup) list).getChildCount() > 0
+            && !list.canScrollVertically(-1);
+        list.setPadding(left, top, right, bottom);
+        if (!keepAtTop) return;
+        try {
+            list.scrollBy(0, -grow);
+        } catch (Throwable failure) {
+            ZaxorLog.swallowedOnce(Patch.INBOX_FILTER_CHIPS, TAG, "list scroll with padding failed", failure);
+        }
+    }
+
+    private static boolean isRecyclerView(View view) {
+        for (Class<?> type = view.getClass(); type != null && type != View.class; type = type.getSuperclass()) {
+            if (type.getName().equals("androidx.recyclerview.widget.RecyclerView")) return true;
+        }
+        return false;
+    }
+
+    /**
+     * Hooked in place of {@code View.setPadding} inside {@code MessagesView}, whose {@code J7} and
+     * {@code E7} pad the conversation list for the "Ưu tiên | Khác" row on resume and on each
+     * tab switch. Keeps the strip's room on top of Zalo's value in the same call, so the list is
+     * never laid out with less room than the strip needs.
+     */
+    public static void zaloSetsListPadding(View view, int left, int top, int right, int bottom) {
+        int strip;
+        synchronized (LOCK) {
+            ListTopPadding padding = LIST_PADDING.get(view);
+            strip = padding == null ? 0 : padding.strip;
+            if (padding != null) padding.zalo = top;
+        }
+        if (strip == 0) {
+            view.setPadding(left, top, right, bottom);
+        } else {
+            setListPadding(view, left, top + strip, right, bottom);
+        }
+    }
+
+    /**
+     * Hooked in place of {@code View.getPaddingTop} inside {@code MessagesView}: gives Zalo back its
+     * own value, which {@code J7} compares with its row's height.
+     */
+    public static int zaloListTopPadding(View view) {
+        synchronized (LOCK) {
+            ListTopPadding padding = LIST_PADDING.get(view);
+            return padding == null ? view.getPaddingTop() : padding.zaloTop(view);
+        }
+    }
+
+    /** A conversation list's top padding, split into Zalo's value and an overlay strip's room. */
+    private static final class ListTopPadding {
+        int zalo;
+        int strip;
+
+        ListTopPadding(int zalo) {
+            this.zalo = zalo;
+        }
+
+        /**
+         * Zalo's value now. If the padding is not what was last set, something set it without
+         * going through {@link #zaloSetsListPadding}, so without the strip: that is Zalo's value.
+         */
+        int zaloTop(View list) {
+            int actual = list.getPaddingTop();
+            return actual == zalo + strip ? zalo : actual;
+        }
     }
 
     private static InboxTabDock createDock(Context context, View listView, boolean alwaysSample) {
@@ -1527,6 +1678,74 @@ public final class InboxFilter {
         return 0L;
     }
 
+    private static final class NativeRowFollower implements ViewStub.OnInflateListener,
+            ViewTreeObserver.OnPreDrawListener, View.OnAttachStateChangeListener {
+        private final BarHandle handle;
+        private ViewTreeObserver observer;
+
+        private NativeRowFollower(BarHandle handle) {
+            this.handle = handle;
+        }
+
+        static void install(BarHandle handle, View root, Context context) {
+            String pkg = context.getPackageName();
+            int stubId = context.getResources().getIdentifier(LABEL_TAB_STUB_ID, "id", pkg);
+            if (stubId == 0 && !"com.zing.zalo".equals(pkg)) {
+                // Under Clone package the resource table keeps Zalo's own package name.
+                stubId = context.getResources().getIdentifier(LABEL_TAB_STUB_ID, "id", "com.zing.zalo");
+            }
+            View stub = stubId == 0 ? null : root.findViewById(stubId);
+            if (!(stub instanceof ViewStub)) return;
+            NativeRowFollower follower = new NativeRowFollower(handle);
+            // MessagesView.x7() inflates the stub and sets no listener of its own on it.
+            ((ViewStub) stub).setOnInflateListener(follower);
+            handle.rootView.addOnAttachStateChangeListener(follower);
+            if (handle.rootView.isAttachedToWindow()) follower.onViewAttachedToWindow(handle.rootView);
+        }
+
+        @Override
+        public void onInflate(ViewStub stub, View inflated) {
+            // Runs inside inflate(), before the row's first frame.
+            handle.nativeRow = inflated;
+            try {
+                placeOverlayStrip(handle);
+            } catch (Throwable failure) {
+                ZaxorLog.swallowedOnce(Patch.INBOX_FILTER_CHIPS, TAG, "label row inflate failed", failure);
+            }
+        }
+
+        @Override
+        public boolean onPreDraw() {
+            if (handle.nativeRow == null || handle.rootView.getVisibility() != View.VISIBLE) return true;
+            try {
+                // Zalo moves its row in its own animation frames; follow it in the same frame.
+                placeOverlayStrip(handle);
+            } catch (Throwable failure) {
+                ZaxorLog.swallowedOnce(Patch.INBOX_FILTER_CHIPS, TAG, "tab dock placement failed", failure);
+            }
+            return true;
+        }
+
+        @Override
+        public void onViewAttachedToWindow(View v) {
+            ViewTreeObserver current = v.getViewTreeObserver();
+            if (current == observer) return;
+            stopObserving();
+            observer = current;
+            current.addOnPreDrawListener(this);
+        }
+
+        @Override
+        public void onViewDetachedFromWindow(View v) {
+            stopObserving();
+        }
+
+        private void stopObserving() {
+            if (observer != null && observer.isAlive()) observer.removeOnPreDrawListener(this);
+            observer = null;
+        }
+    }
+
     private static final class NativeRowBackup {
         final LinearLayout tabRow;
         final View nativeSlot;
@@ -1586,6 +1805,8 @@ public final class InboxFilter {
         int baseTopPadding;
         int appliedExtraTop;
         boolean adjustingPadding;
+        /** Zalo's "Ưu tiên | Khác" row once inflated (overlay mode only). */
+        View nativeRow;
 
         BarHandle(View rootView, InboxTabDock dock, View listView, int heightPx,
                 boolean overlayMode, boolean inPlaceMode, NativeRowBackup backup) {
