@@ -20,17 +20,23 @@ import app.morphe.patcher.patch.classDefByOrNull
 import app.morphe.patcher.patch.classDefForEach
 import app.morphe.patcher.patch.document
 import app.morphe.patcher.patch.mutableClassDefBy
+import app.morphe.patcher.util.proxy.mutableTypes.MutableClass
 import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod
+import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod.Companion.toMutable
 import app.morphe.patcher.util.smali.ExternalLabel
 import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.Opcode
+import com.android.tools.smali.dexlib2.builder.MutableMethodImplementation
 import com.android.tools.smali.dexlib2.iface.instruction.FiveRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.Instruction
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.ReferenceInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.RegisterRangeInstruction
+import com.android.tools.smali.dexlib2.iface.instruction.TwoRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.reference.FieldReference
 import com.android.tools.smali.dexlib2.iface.reference.MethodReference
+import com.android.tools.smali.dexlib2.immutable.ImmutableMethod
+import com.android.tools.smali.dexlib2.immutable.ImmutableMethodParameter
 import org.w3c.dom.Element
 
 internal const val ZALO_EXTENSION_FILE = "extensions/zalo.mpe"
@@ -364,5 +370,88 @@ internal object ZaloPolicyKernel {
             }
         }
         return sites
+    }
+
+    /**
+     * Wraps a void instance method [orig] on [cls] in a verifier-safe trampoline that delegates to a
+     * `private final` clone (`[copyName]`) first and then executes [postHookSmali] with intact
+     * parameter registers (`p0..pN`), preventing ART `VerifyError` when R8 clobbers parameters inside
+     * the original method body.
+     */
+    fun wrapVoidMethodWithPostHook(
+        cls: MutableClass,
+        orig: MutableMethod,
+        copyName: String = "${orig.name}\$zaxorOrig",
+        postHookSmali: String,
+    ): MutableMethod {
+        val origImpl = checkNotNull(orig.implementation) {
+            "Cannot wrap abstract method ${orig.definingClass}->${orig.name}"
+        }
+        val clonedParams = orig.parameters.map { ImmutableMethodParameter(it.type, it.annotations, it.name) }
+        val origCopy = ImmutableMethod(
+            orig.definingClass,
+            copyName,
+            clonedParams,
+            "V",
+            AccessFlags.PRIVATE.value or AccessFlags.FINAL.value,
+            orig.annotations,
+            orig.hiddenApiRestrictions,
+            MutableMethodImplementation(origImpl),
+        ).toMutable()
+        val paramWords = 1 + orig.parameterTypes.sumOf { if (it == "J" || it == "D") 2 else 1 }
+        val paramDesc = orig.parameterTypes.joinToString("")
+        val wrapper = ImmutableMethod(
+            orig.definingClass,
+            orig.name,
+            clonedParams,
+            "V",
+            orig.accessFlags,
+            orig.annotations,
+            orig.hiddenApiRestrictions,
+            MutableMethodImplementation(paramWords),
+        ).toMutable()
+        wrapper.addInstructions(
+            0,
+            """
+                invoke-direct/range {p0 .. p${paramWords - 1}}, ${orig.definingClass}->$copyName($paramDesc)V
+                $postHookSmali
+                return-void
+            """.trimIndent(),
+        )
+        cls.methods.remove(orig)
+        cls.methods.add(origCopy)
+        cls.methods.add(wrapper)
+        return wrapper
+    }
+
+    /**
+     * Returns `true` iff register `v0` is never read before its first write along the entry sequence
+     * of [method], guaranteeing `v0` is verifier-safe as a scratch register at instruction index `0`.
+     */
+    fun isV0UnusedBeforeFirstWrite(method: MutableMethod): Boolean {
+        val insns = method.implementation?.instructions?.toList() ?: return false
+        for (ins in insns) {
+            val readsV0 = when (ins) {
+                is FiveRegisterInstruction -> (0 until ins.registerCount).any { idx ->
+                    val r = when (idx) {
+                        0 -> ins.registerC
+                        1 -> ins.registerD
+                        2 -> ins.registerE
+                        3 -> ins.registerF
+                        else -> ins.registerG
+                    }
+                    r == 0
+                }
+                is RegisterRangeInstruction -> 0 in ins.startRegister until (ins.startRegister + ins.registerCount)
+                is TwoRegisterInstruction -> ins.registerB == 0 || (!ins.opcode.setsRegister() && ins.registerA == 0)
+                is OneRegisterInstruction -> !ins.opcode.setsRegister() && ins.registerA == 0
+                else -> false
+            }
+            if (readsV0) return false
+            if (ins.opcode.setsRegister() && ins is OneRegisterInstruction && ins.registerA == 0) {
+                return true
+            }
+        }
+        return true
     }
 }

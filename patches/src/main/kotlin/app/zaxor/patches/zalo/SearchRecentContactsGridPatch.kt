@@ -11,9 +11,7 @@ package app.zaxor.patches.zalo
 import app.morphe.patcher.Fingerprint
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.replaceInstruction
-import app.morphe.patcher.patch.ApkFileType
-import app.morphe.patcher.patch.AppTarget
-import app.morphe.patcher.patch.Compatibility
+import app.morphe.patcher.patch.classDefBy
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.string
 import com.android.tools.smali.dexlib2.Opcode
@@ -21,6 +19,7 @@ import com.android.tools.smali.dexlib2.iface.instruction.FiveRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.Instruction
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.ReferenceInstruction
+import com.android.tools.smali.dexlib2.iface.reference.FieldReference
 import com.android.tools.smali.dexlib2.iface.reference.MethodReference
 import com.android.tools.smali.dexlib2.iface.reference.StringReference
 
@@ -68,17 +67,10 @@ val searchRecentContactsGridPatch = patch(
     description = "Shows up to 10 recent searched contacts in a 5x2 grid inside Global Search V3, toggleable in Zaxor Settings.",
     default = true,
 ) {
-    compatibleWith(Compatibility(
-        name = "Zalo",
-        packageName = "com.zing.zalo",
-        description = "Fast and reliable messaging, HD voice and video calls, file sharing, and social moments.",
-        apkFileType = ApkFileType.APKM,
-        appIconColor = 0x0068FF,
-        targets = listOf(AppTarget(version = "26.12.01", minSdk = 32), AppTarget(version = null, minSdk = 26, isExperimental = true)),
-    ))
+    compatibleWith(ZALO_COMPATIBILITY)
 
     dependsOn(nativeSignaturePatch)
-    extendWith("extensions/zalo.mpe")
+    extendWith(ZALO_EXTENSION_FILE)
 
     execute {
         registerApplied(PatchId.SEARCH_RECENT_CONTACTS_GRID)
@@ -107,9 +99,14 @@ val searchRecentContactsGridPatch = patch(
             ((displayCode[it] as? ReferenceInstruction)?.reference as? StringReference)?.string ==
                 "features@globalsearch@globalsearch_v3@recent_search@contact_shown"
         }
-        val takeIdx = (displayKey + 1 until displayCode.size).first {
-            displayCode[it].methodSignature() == "Lpc5;->N0(Ljava/lang/Iterable;I)"
+        // Structurally resolve CollectionsKt.take(Iterable, int) -> List (zero hardcoded Kotlin stdlib class name).
+        val takeIdx = (displayKey + 1 until displayCode.size).first { idx ->
+            if (displayCode[idx].opcode != Opcode.INVOKE_STATIC) return@first false
+            val ref = (displayCode[idx] as ReferenceInstruction).reference as? MethodReference ?: return@first false
+            ref.returnType == "Ljava/util/List;" &&
+                ref.parameterTypes.map(CharSequence::toString) == listOf("Ljava/lang/Iterable;", "I")
         }
+        val takeRef = (displayCode[takeIdx] as ReferenceInstruction).reference as MethodReference
         val takeCall = displayCode[takeIdx] as FiveRegisterInstruction
         val itemsReg = takeCall.registerC
         val countReg = takeCall.registerD
@@ -123,20 +120,48 @@ val searchRecentContactsGridPatch = patch(
         displayLimit.addInstructions(
             takeIdx + 2,
             """
-                invoke-static {v$itemsReg, v$countReg}, Lpc5;->N0(Ljava/lang/Iterable;I)Ljava/util/List;
+                invoke-static {v$itemsReg, v$countReg}, $takeRef
                 move-result-object v$resultReg
             """.trimIndent(),
         )
 
+        val rvCls = classDefBy("Landroidx/recyclerview/widget/RecyclerView;")
+        val layoutManagerDesc = rvCls.methods.single {
+            it.name == "setLayoutManager" && it.parameterTypes.size == 1 && it.returnType == "V"
+        }.parameterTypes.single().toString()
+        bakeStringStub(
+            SEARCH_RECENT_CONTACTS_GRID,
+            "bakedLayoutManagerClassName",
+            layoutManagerDesc.removePrefix("L").removeSuffix(";").replace('/', '.'),
+        )
+
         val section = RecentContactSectionFingerprint.method
         val setup = checkNotNull(section.implementation).instructions.toList()
-        val decorIdx = setup.indices.single {
-            setup[it].methodSignature() == "Landroidx/recyclerview/widget/RecyclerView;->C(Landroidx/recyclerview/widget/h;)"
-        }
-        val decorCall = setup[decorIdx] as FiveRegisterInstruction
-        val adapterCall = setup.single {
-            it.methodSignature() == "Landroidx/recyclerview/widget/RecyclerView;->setAdapter(Landroidx/recyclerview/widget/g;)"
+        val adapterCall = setup.single { ins ->
+            val ref = (ins as? ReferenceInstruction)?.reference as? MethodReference ?: return@single false
+            ref.definingClass == "Landroidx/recyclerview/widget/RecyclerView;" &&
+                ref.name == "setAdapter" &&
+                ref.parameterTypes.size == 1 &&
+                ref.returnType == "V"
         } as FiveRegisterInstruction
+        val decorIdx = setup.indices.single { idx ->
+            val ref = (setup[idx] as? ReferenceInstruction)?.reference as? MethodReference ?: return@single false
+            ref.definingClass == "Landroidx/recyclerview/widget/RecyclerView;" &&
+                ref.name != "setAdapter" &&
+                ref.name != "setLayoutManager" &&
+                ref.returnType == "V" &&
+                ref.parameterTypes.size == 1 &&
+                ref.parameterTypes[0].toString().startsWith("Landroidx/recyclerview/widget/") &&
+                (setup[idx] as? FiveRegisterInstruction)?.registerC == adapterCall.registerC
+        }
+        val decorRef = (setup[decorIdx] as ReferenceInstruction).reference as MethodReference
+        bakeStringStub(
+            SEARCH_RECENT_CONTACTS_GRID,
+            "bakedDecorationClassName",
+            decorRef.parameterTypes.single().toString().removePrefix("L").removeSuffix(";").replace('/', '.'),
+        )
+        bakeStringStub(SEARCH_RECENT_CONTACTS_GRID, "bakedDecorationMethodName", decorRef.name)
+        val decorCall = setup[decorIdx] as FiveRegisterInstruction
         check(decorCall.registerC == adapterCall.registerC)
         section.replaceInstruction(
             decorIdx,
@@ -146,21 +171,28 @@ val searchRecentContactsGridPatch = patch(
 
         val binding = RecentContactBindingFingerprint.method
         val binds = checkNotNull(binding.implementation).instructions.toList()
+        // Structurally resolve ListAdapter.submitList(List)V fed by an IGET_OBJECT of a List field (zero R8 pins).
         val submitIdx = binds.indices.single { index ->
-            binds[index].methodSignature() == "Lade;->Q(Ljava/util/List;)" &&
-                (binds.getOrNull(index - 1) as? ReferenceInstruction)?.reference?.toString()?.startsWith("Lw9b;->a:") == true
+            if (binds[index].opcode != Opcode.INVOKE_VIRTUAL) return@single false
+            val ref = (binds[index] as ReferenceInstruction).reference as? MethodReference ?: return@single false
+            val prevField = (binds.getOrNull(index - 1) as? ReferenceInstruction)?.reference as? FieldReference
+            ref.returnType == "V" &&
+                ref.parameterTypes.map(CharSequence::toString) == listOf("Ljava/util/List;") &&
+                binds.getOrNull(index - 1)?.opcode == Opcode.IGET_OBJECT &&
+                prevField?.type == "Ljava/util/List;"
         }
+        val submitRef = (binds[submitIdx] as ReferenceInstruction).reference as MethodReference
         val submitCall = binds[submitIdx] as FiveRegisterInstruction
         val listReg = submitCall.registerD
         binding.replaceInstruction(
             submitIdx,
-            "invoke-static {v$listReg}, $SEARCH_RECENT_CONTACTS_GRID->firstTen(Ljava/util/List;)Ljava/util/List;",
+            "invoke-static/range {v$listReg .. v$listReg}, $SEARCH_RECENT_CONTACTS_GRID->firstTen(Ljava/util/List;)Ljava/util/List;",
         )
         binding.addInstructions(
             submitIdx + 1,
             """
                 move-result-object v$listReg
-                invoke-virtual {v${submitCall.registerC}, v$listReg}, Lade;->Q(Ljava/util/List;)V
+                invoke-virtual {v${submitCall.registerC}, v$listReg}, $submitRef
             """.trimIndent(),
         )
 

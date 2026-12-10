@@ -56,16 +56,17 @@ public final class GroupCallRecorder {
     private static final String TAG = "GroupCallRecorder";
     private static final long MIN_DURATION_MS = 2000;
 
-    // Obfuscated Zalo 26.12.01 names, kept in one place (checked by CallRecordingPatch at patch time).
+    // Baked at patch time when resolved structurally (26.12.01 defaults for standalone JVM tests).
+    private static String bakedGroupCallbackHolder() { return "p2w"; }
+    private static String bakedGroupPeerHolder() { return "h5c"; }
+
     private static final String GROUP_FLAG_CLASS = "f9t";   // static boolean B: the current call is a group call
     private static final String GROUP_FLAG = "B";
-    private static final String GROUP_CALLBACK_HOLDER = "p2w"; // static final q2w a
     private static final String GROUP_CALLBACK_FIELD = "a";
-    private static final String GROUP_MODEL = "a";           // q2w.a() -> g5c (synchronized)
+    private static final String GROUP_MODEL = "a";           // callback.a() -> groupModel (synchronized)
     private static final String GROUP_MODEL_STATE = "H";     // int, 5 = connected
     private static final String GROUP_MODEL_NAME = "j";      // String group name
     private static final String GROUP_MODEL_OUTGOING = "J";  // boolean
-    private static final String GROUP_PEER_HOLDER = "h5c";   // static a() -> h5c, b() -> in call
     private static final String GROUP_INFO_HOLDER = "fat";   // static final hat a
     private static final String GROUP_INFO_NAME = "h";       // hat.h String group name
     private static final int STATE_CONNECTED = 5;
@@ -112,6 +113,11 @@ public final class GroupCallRecorder {
      * Zalo's crashing native {@code webrtc::FileRecorderImpl::RecordMixAudioToFile}.
      * Skipped when call recording is fully off (button off and auto-record off for this call kind).
      */
+    /** 0-arg hook entry reading Zalo's cached group-call flag internally (zero hardcoded field descriptor in Smali). */
+    public static boolean forceJavaAudio() {
+        return forceJavaAudio(isGroupFlag());
+    }
+
     public static boolean forceJavaAudio(boolean groupCall) {
         try {
             Context context = ZaloEnv.appContext(Patch.CALL_RECORDING);
@@ -488,7 +494,7 @@ public final class GroupCallRecorder {
     /** dvb.a().b(): GroupCallPeerJNI.group_call_peer_is_in_call on the current group handle (read only). */
     private static boolean groupPeerInCall() {
         try {
-            Class<?> holder = Class.forName(GROUP_PEER_HOLDER);
+            Class<?> holder = Class.forName(bakedGroupPeerHolder());
             Object peer = holder.getMethod("a").invoke(null);
             return peer != null && Boolean.TRUE.equals(holder.getMethod("b").invoke(peer));
         } catch (Throwable failure) {
@@ -497,10 +503,10 @@ public final class GroupCallRecorder {
         }
     }
 
-    /** cfv.a(): the group call model (cvb), or null. */
+    /** callback.a(): the group call model, or null. */
     private static Object groupModel() {
         try {
-            Object callback = Class.forName(GROUP_CALLBACK_HOLDER).getField(GROUP_CALLBACK_FIELD).get(null);
+            Object callback = Class.forName(bakedGroupCallbackHolder()).getField(GROUP_CALLBACK_FIELD).get(null);
             return callback == null ? null : callback.getClass().getMethod(GROUP_MODEL).invoke(callback);
         } catch (Throwable failure) {
             ZaxorLog.swallowedOnce(Patch.CALL_RECORDING, TAG, "group call model unavailable", failure);

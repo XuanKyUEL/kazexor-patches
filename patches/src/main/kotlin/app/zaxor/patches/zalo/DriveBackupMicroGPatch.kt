@@ -14,9 +14,6 @@ import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLa
 import app.morphe.patcher.extensions.InstructionExtensions.replaceInstruction
 import app.morphe.patcher.fieldAccess
 import app.morphe.patcher.methodCall
-import app.morphe.patcher.patch.ApkFileType
-import app.morphe.patcher.patch.AppTarget
-import app.morphe.patcher.patch.Compatibility
 import app.morphe.patcher.patch.classDefBy
 import app.morphe.patcher.patch.classDefForEach
 import app.morphe.patcher.patch.document
@@ -36,18 +33,6 @@ import com.android.tools.smali.dexlib2.iface.instruction.WideLiteralInstruction
 import com.android.tools.smali.dexlib2.iface.reference.MethodReference
 import com.android.tools.smali.dexlib2.iface.reference.StringReference
 import org.w3c.dom.Element
-
-private val ZALO_DRIVE_COMPAT = Compatibility(
-    name = "Zalo",
-    packageName = "com.zing.zalo",
-    description = "Fast and reliable messaging, HD voice and video calls, file sharing, and social moments.",
-    apkFileType = ApkFileType.APKM,
-    appIconColor = 0x0068FF,
-    targets = listOf(
-        AppTarget(version = "26.12.01", minSdk = 32),
-        AppTarget(version = null, minSdk = 26, isExperimental = true),
-    ),
-)
 
 private const val MICROG_GMS_PKG = "app.revanced.android.gms"
 private const val MORPHE_GMS_PKG = "app.morphe.android.gms"
@@ -134,7 +119,7 @@ private fun Method.containsCallMatching(predicate: (MethodReference) -> Boolean)
     } == true
 
 internal val driveMicroGManifest = patch {
-    compatibleWith(ZALO_DRIVE_COMPAT)
+    compatibleWith(ZALO_COMPATIBILITY)
 
     execute {
         document("AndroidManifest.xml").use { doc ->
@@ -201,9 +186,9 @@ val driveBackupMicroGPatch = patch(
     description = "Enable Google Drive photo backup and route Zalo Drive account picker, OAuth consent recovery, and GetToken binding through MicroG-RE.",
     default = true,
 ) {
-    compatibleWith(ZALO_DRIVE_COMPAT)
+    compatibleWith(ZALO_COMPATIBILITY)
     dependsOn(nativeSignaturePatch, driveMicroGManifest, browserQueriesPatch)
-    extendWith("extensions/zalo.mpe")
+    extendWith(ZALO_EXTENSION_FILE)
 
     execute {
         registerApplied(PatchId.DRIVE_BACKUP_VIA_MICROG)

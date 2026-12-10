@@ -32,6 +32,21 @@ public final class SearchRecentContactsGrid {
 
     private SearchRecentContactsGrid() { }
 
+    /** Baked at patch time from RecyclerView.setLayoutManager's parameter type. */
+    private static String bakedLayoutManagerClassName() {
+        return "androidx.recyclerview.widget.k";
+    }
+
+    /** Baked at patch time from RecyclerView.addItemDecoration's parameter type. */
+    private static String bakedDecorationClassName() {
+        return "androidx.recyclerview.widget.h";
+    }
+
+    /** Baked at patch time from RecyclerView's addItemDecoration method name. */
+    private static String bakedDecorationMethodName() {
+        return "C";
+    }
+
     public static boolean isEnabled(Context context) {
         return ZaxorPrefs.bool(context, ZaxorPrefs.SEARCH_RECENT_CONTACTS_GRID, true);
     }
@@ -44,7 +59,7 @@ public final class SearchRecentContactsGrid {
                 restoreDecoration(recycler, decoration, loader);
                 return;
             }
-            Class<?> managerType = Class.forName("androidx.recyclerview.widget.k", false, loader);
+            Class<?> managerType = Class.forName(bakedLayoutManagerClassName(), false, loader);
             Class<?> gridType = Class.forName("androidx.recyclerview.widget.GridLayoutManager", false, loader);
             Object grid = gridType.getConstructor(int.class, int.class).newInstance(COLUMNS, 1);
             recycler.getClass().getMethod("setLayoutManager", managerType).invoke(recycler, grid);
@@ -62,8 +77,8 @@ public final class SearchRecentContactsGrid {
     private static void restoreDecoration(View recycler, Object decoration, ClassLoader loader)
             throws ReflectiveOperationException {
         if (decoration == null) return;
-        Class<?> decorationType = Class.forName("androidx.recyclerview.widget.h", false, loader);
-        recycler.getClass().getMethod("C", decorationType).invoke(recycler, decoration);
+        Class<?> decorationType = Class.forName(bakedDecorationClassName(), false, loader);
+        recycler.getClass().getMethod(bakedDecorationMethodName(), decorationType).invoke(recycler, decoration);
     }
 
     public static int contactLimit(int original) {

@@ -15,9 +15,6 @@ import app.morphe.patcher.fieldAccess
 import app.morphe.patcher.instanceOf
 import app.morphe.patcher.literal
 import app.morphe.patcher.opcode
-import app.morphe.patcher.patch.ApkFileType
-import app.morphe.patcher.patch.AppTarget
-import app.morphe.patcher.patch.Compatibility
 import app.morphe.patcher.patch.classDefBy
 import app.morphe.patcher.patch.classDefByOrNull
 import app.morphe.patcher.patch.patch
@@ -32,18 +29,6 @@ import com.android.tools.smali.dexlib2.iface.instruction.ReferenceInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.TwoRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.reference.FieldReference
 import com.android.tools.smali.dexlib2.iface.reference.StringReference
-
-private val ZALO_MAPS_COMPAT = Compatibility(
-    name = "Zalo",
-    packageName = "com.zing.zalo",
-    description = "Fast and reliable messaging, HD voice and video calls, file sharing, and social moments.",
-    apkFileType = ApkFileType.APKM,
-    appIconColor = 0x0068FF,
-    targets = listOf(
-        AppTarget(version = "26.12.01", minSdk = 32),
-        AppTarget(version = null, minSdk = 26, isExperimental = true),
-    ),
-)
 
 private const val MAPS_CONTAINER_ERR = "Unable to load maps module, maps container context is null"
 
@@ -97,9 +82,9 @@ val googleMapsMicroGPatch = patch(
     description = "Routes Zalo's location-sharing Google Maps Dynamite module to verified MicroG-RE with a leak-safe LocationManager bridge so maps render cleanly without ANRs on non-root builds.",
     default = true,
 ) {
-    compatibleWith(ZALO_MAPS_COMPAT)
+    compatibleWith(ZALO_COMPATIBILITY)
     dependsOn(nativeSignaturePatch, driveMicroGManifest)
-    extendWith("extensions/zalo.mpe")
+    extendWith(ZALO_EXTENSION_FILE)
 
     execute {
         registerApplied(PatchId.GOOGLE_MAPS_VIA_MICROG)

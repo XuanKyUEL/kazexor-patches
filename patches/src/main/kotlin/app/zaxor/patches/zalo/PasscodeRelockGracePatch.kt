@@ -15,9 +15,6 @@ import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLa
 import app.morphe.patcher.fieldAccess
 import app.morphe.patcher.methodCall
 import app.morphe.patcher.opcode
-import app.morphe.patcher.patch.ApkFileType
-import app.morphe.patcher.patch.AppTarget
-import app.morphe.patcher.patch.Compatibility
 import app.morphe.patcher.patch.classDefBy
 import app.morphe.patcher.patch.document
 import app.morphe.patcher.patch.mutableClassDefBy
@@ -47,15 +44,6 @@ private const val DEFAULT_GRACE = 5000
 
 /** Stored grace value of the "When app closes or screen turns off" option; `PasscodeTimeout.LOCK_ON_SCREEN_OFF`. */
 private const val LOCK_ON_SCREEN_OFF = Int.MAX_VALUE
-
-private val passcodeRelockGraceCompatibility = Compatibility(
-    name = "Zalo",
-    packageName = "com.zing.zalo",
-    description = "Fast and reliable messaging, HD voice and video calls, file sharing, and social moments.",
-    apkFileType = ApkFileType.APKM,
-    appIconColor = 0x0068FF,
-    targets = listOf(AppTarget(version = "26.12.01", minSdk = 32), AppTarget(version = null, minSdk = 26, isExperimental = true)),
-)
 
 /**
  * `mug.W(int, BaseZaloActivity, String)`: Zalo's passcode relock state machine (1 = onCreate,
@@ -144,7 +132,7 @@ private val stockGraceValues = listOf("0", "5000", "10000", "15000", "30000")
 
 /** Appends [extraGraceOptions] to the passcode timeout label and value arrays (they must stay the same length). */
 private val passcodeGraceOptionsPatch = patch {
-    compatibleWith(passcodeRelockGraceCompatibility)
+    compatibleWith(ZALO_COMPATIBILITY)
 
     execute {
         // Only these two qualifiers define the arrays in 26.11.01 (no other locale, no split).
@@ -189,10 +177,10 @@ val passcodeRelockGracePatch = patch(
         "and locks it when the screen turns off or Zalo is closed.",
     default = false,
 ) {
-    compatibleWith(passcodeRelockGraceCompatibility)
+    compatibleWith(ZALO_COMPATIBILITY)
 
     dependsOn(nativeSignaturePatch, passcodeGraceOptionsPatch)
-    extendWith("extensions/zalo.mpe")
+    extendWith(ZALO_EXTENSION_FILE)
 
     execute {
         // The extension logs its own breadcrumb when the screen-off receiver fires.

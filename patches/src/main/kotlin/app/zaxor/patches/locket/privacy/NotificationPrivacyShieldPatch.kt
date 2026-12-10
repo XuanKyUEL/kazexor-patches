@@ -11,10 +11,8 @@
 
 package app.zaxor.patches.locket.privacy
 
-import app.morphe.patcher.Fingerprint
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.instructions
-import app.morphe.patcher.methodCall
 import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.patcher.patch.patch
@@ -24,6 +22,7 @@ import app.zaxor.patches.locket.settings.locketSettingsMenuPatch
 import app.zaxor.patches.locket.shared.Constants.CATEGORY_FEED_PRIVACY
 import app.zaxor.patches.locket.shared.Constants.COMPATIBILITY_LOCKET
 import app.zaxor.patches.locket.shared.LOCKET_NOTIFICATION_PRIVACY_CLASS
+import app.zaxor.patches.locket.shared.LocketSharedDexAnchors
 import app.zaxor.patches.locket.shared.PatchFeatureId
 import app.zaxor.patches.locket.shared.PatchOptionId
 import app.zaxor.patches.locket.shared.applyPatchDefaultInMainApplication
@@ -31,12 +30,6 @@ import app.zaxor.patches.locket.shared.localRegisterCount
 import app.zaxor.patches.locket.shared.markFeatureAppliedInMainApplication
 import app.zaxor.patches.locket.shared.smaliRegisterName
 import com.android.tools.smali.dexlib2.AccessFlags
-import com.android.tools.smali.dexlib2.Opcode
-import com.android.tools.smali.dexlib2.iface.instruction.FiveRegisterInstruction
-import com.android.tools.smali.dexlib2.iface.instruction.Instruction
-import com.android.tools.smali.dexlib2.iface.instruction.ReferenceInstruction
-import com.android.tools.smali.dexlib2.iface.instruction.RegisterRangeInstruction
-import com.android.tools.smali.dexlib2.iface.reference.MethodReference
 
 private const val NOTIFICATION_WORKER_CLASS = "Lcom/locket/Locket/NotificationWorker;"
 private const val NOTIFICATION_HANDLER_CLASS = "Lcom/locket/Locket/NotificationHandler;"
@@ -48,16 +41,6 @@ private const val STRING_TYPE = "Ljava/lang/String;"
 
 private val ALLOWED_PRIVACY_MODES = setOf("lockscreen", "always")
 private val ALLOWED_PRIVACY_TEXTS = setOf("generic", "minimal", "dots")
-
-private val fcmDisplayNotificationFingerprint = Fingerprint(
-    strings = listOf("Showing notification"),
-    filters = listOf(
-        methodCall(
-            definingClass = NOTIFICATION_MANAGER_TYPE,
-            name = "notify",
-        ),
-    ),
-)
 
 /**
  * Attachment:
@@ -127,7 +110,7 @@ val notificationPrivacyShieldPatch = patch(
                 method.parameterTypes[0].toString() == CONTEXT_TYPE &&
                 method.parameterTypes[1].toString() == MAP_TYPE &&
                 method.parameterTypes[2].toString() == NOTIFICATION_TYPE &&
-                method.instructions.any { extractNotifRegFromNotifyCall(it) != null }
+                method.instructions.any { LocketSharedDexAnchors.extractNotificationRegFromNotifyCall(it) != null }
         } ?: throw PatchException(
             "Could not locate instance notify(Context, Map, Notification)String on $NOTIFICATION_WORKER_CLASS.",
         )
@@ -148,7 +131,7 @@ val notificationPrivacyShieldPatch = patch(
                 method.returnType == "V" &&
                 method.parameterTypes.size == 2 &&
                 method.parameterTypes[0].toString() == NOTIFICATION_MANAGER_TYPE &&
-                method.instructions.any { extractNotifRegFromNotifyCall(it) != null }
+                method.instructions.any { LocketSharedDexAnchors.extractNotificationRegFromNotifyCall(it) != null }
         } ?: throw PatchException(
             "Could not locate instance NotificationManager.notify method on $NOTIFICATION_HANDLER_CLASS.",
         )
@@ -157,7 +140,9 @@ val notificationPrivacyShieldPatch = patch(
             throw PatchException("p0 exceeds 4-bit invoke limit in $NOTIFICATION_HANDLER_CLASS.")
         }
         val handlerCallSites = handlerNotifyMethod.instructions.withIndex()
-            .mapNotNull { (idx, insn) -> extractNotifRegFromNotifyCall(insn)?.let { idx to it } }
+            .mapNotNull { (idx, insn) ->
+                LocketSharedDexAnchors.extractNotificationRegFromNotifyCall(insn)?.let { idx to it }
+            }
             .asReversed()
         for ((idx, notifReg) in handlerCallSites) {
             if (notifReg > 15) {
@@ -174,13 +159,15 @@ val notificationPrivacyShieldPatch = patch(
         }
 
         // 3. Hook Firebase Messaging's background/killed notification display path dynamically.
-        val fcmMethod = fcmDisplayNotificationFingerprint.methodOrNull
+        val fcmMethod = LocketSharedDexAnchors.fcmBackgroundDisplayNotificationFingerprint.methodOrNull
         if (fcmMethod == null) {
             java.util.logging.Logger.getLogger("LocketNotificationPrivacy")
-                .warning("fcmDisplayNotificationFingerprint did not match; background FCM notifications rely on foreground handler only.")
+                .warning("fcmBackgroundDisplayNotificationFingerprint did not match; background FCM notifications rely on foreground handler only.")
         } else {
             val fcmCallSites = fcmMethod.instructions.withIndex()
-                .mapNotNull { (idx, insn) -> extractNotifRegFromNotifyCall(insn)?.let { idx to it } }
+                .mapNotNull { (idx, insn) ->
+                    LocketSharedDexAnchors.extractNotificationRegFromNotifyCall(insn)?.let { idx to it }
+                }
                 .asReversed()
             for ((idx, notifReg) in fcmCallSites) {
                 val notifRegName = fcmMethod.smaliRegisterName(notifReg)
@@ -198,24 +185,5 @@ val notificationPrivacyShieldPatch = patch(
                 )
             }
         }
-    }
-}
-
-private fun extractNotifRegFromNotifyCall(insn: Instruction): Int? {
-    if (insn.opcode != Opcode.INVOKE_VIRTUAL && insn.opcode != Opcode.INVOKE_VIRTUAL_RANGE) return null
-    val ref = (insn as? ReferenceInstruction)?.reference as? MethodReference ?: return null
-    if (ref.definingClass != NOTIFICATION_MANAGER_TYPE || ref.name != "notify") return null
-    val twoArg = ref.parameterTypes.size == 2 &&
-        ref.parameterTypes[0].toString() == "I" &&
-        ref.parameterTypes[1].toString() == NOTIFICATION_TYPE
-    val threeArg = ref.parameterTypes.size == 3 &&
-        ref.parameterTypes[0].toString() == STRING_TYPE &&
-        ref.parameterTypes[1].toString() == "I" &&
-        ref.parameterTypes[2].toString() == NOTIFICATION_TYPE
-    if (!twoArg && !threeArg) return null
-    return when (insn) {
-        is FiveRegisterInstruction -> if (twoArg) insn.registerE else insn.registerF
-        is RegisterRangeInstruction -> if (twoArg) insn.startRegister + 2 else insn.startRegister + 3
-        else -> null
     }
 }
