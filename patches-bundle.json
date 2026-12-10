@@ -1,7 +1,7 @@
 {
-  "created_at": "2026-12-10T11:10:44",
-  "description": "## [1.94.0](https://github.com/k4z3x0r/kazexor-patches/compare/v1.93.0...v1.94.0) (2026-12-10)\n\n### ✨ New Features\n\n* **messenger:** curate 85 flagship patches with default iOS 27.3 Liquid Glass, fix 590 ModularSync read receipts & drop 82 broken/bloat patches ([7fc7121](https://github.com/k4z3x0r/kazexor-patches/commit/7fc7121b275d37232d72edcdd49807da0dd047c4))",
-  "download_url": "https://github.com/k4z3x0r/kazexor-patches/releases/download/v1.94.0/patches-1.94.0.mpp",
+  "created_at": "2026-12-10T11:49:18",
+  "description": "## [1.95.0](https://github.com/k4z3x0r/kazexor-patches/compare/v1.94.0...v1.95.0) (2026-12-10)\n\n### ✨ New Features\n\n* **portfolio:** remove InShot suite and consolidate to 19 apps (1,375 patches) ([1d30613](https://github.com/k4z3x0r/kazexor-patches/commit/1d30613d32993525944466f7ec546641c3aa0486))",
+  "download_url": "https://github.com/k4z3x0r/kazexor-patches/releases/download/v1.95.0/patches-1.95.0.mpp",
   "signature_download_url": "",
-  "version": "1.94.0"
+  "version": "1.95.0"
 }
