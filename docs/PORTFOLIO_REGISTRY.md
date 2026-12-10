@@ -1,15 +1,15 @@
 # KazeXor Patches — Master Multi-App Portfolio Engineering Registry
 
 > **Repository:** [`k4z3x0r/kazexor-patches`](https://github.com/k4z3x0r/kazexor-patches)  
-> **Registry Updated:** `2026-12-10 (Morphe Final Compliance — 20-App Consolidation Sync)`  
+> **Registry Updated:** `2026-12-10 (Morphe Final Compliance — v1.95.0 19-App Consolidation Sync)`  
 > **Architecture:** 100% Non-Root Production Morphe Patch Suite (Morphe Patcher 2.7 · Gradle · Kotlin · AnimalSniffer Android API 26)  
-> **Current Live Portfolio Scale (`v1.94.0`):** **20 Android Applications (`20` package channels, `21` extension modules + `shared-ui`) · `1,384` Unique Non-Root Patches**, unified under **Aurora X0R v4.0** (**222 distinct languages + 26 regional/script variants = 248 offline locales / 17 RTL / `50,592` verified strings**), **Smart Support & Diagnostics Center** with linear `O(N)` `AuroraRedactor`, shared `ReturnVoidSafety` / `ReturnHookSafety` D8 guards, and **18 automated CI gates**.  
+> **Current Live Portfolio Scale (`v1.95.0`):** **19 Android Applications (`19` package channels, `20` extension modules + `shared-ui`) · `1375` Unique Non-Root Patches**, unified under **Aurora X0R v4.0** (**222 distinct languages + 26 regional/script variants = 248 offline locales / 17 RTL / `50,592` verified strings**), **Smart Support & Diagnostics Center** with linear `O(N)` `AuroraRedactor`, shared `ReturnVoidSafety` / `ReturnHookSafety` D8 guards, and **18 automated CI gates**.  
 > **Provenance & Attribution:** See [`docs/PROVENANCE.md`](PROVENANCE.md), [`docs/UPSTREAM.md`](UPSTREAM.md), [`THIRD_PARTY_NOTICES.md`](../THIRD_PARTY_NOTICES.md), and [`NOTICE`](../NOTICE).  
-> **Historical Note:** Prior to `v1.93.0` (`9147003e`), the repository temporarily held up to 49 apps (52 channels). 29 apps were removed to concentrate on the 20 verified suites below; Section 2 preserves the archived wave log for Git transparency.
+> **Historical Note:** Prior to `v1.93.0` (`9147003e`) and `v1.95.0` (`1d30613d`), the repository temporarily held up to 49 apps (52 channels). 30 apps were removed to concentrate on the 19 verified suites below; Section 2 preserves the archived wave log for Git transparency.
 
 ---
 
-## 1. Current Active Application Matrix (20 Apps / 20 Channels · 1,384 Patches)
+## 1. Current Active Application Matrix (19 Apps / 19 Channels · 1375 Patches)
 
 | # | Application | Package Name | Live Patches | Declared Target Versions | Provenance Class | Documentation |
 | :---: | :--- | :--- | ---: | :--- | :---: | :--- |
@@ -32,7 +32,6 @@
 | 17 | **TikTok** | `com.zhiliaoapp.musically` | **20** | `48.2.1`, `48.1.3`, `47.9.3` (+1 more) | `B` | [Overview](tiktok/README.md) |
 | 18 | **Duolingo** | `com.duolingo` | **11** | `6.107.4`, `6.106.7`, `6.106.6` | `B` | [Overview](duolingo/README.md) |
 | 19 | **Facebook Lite** | `com.facebook.lite` | **9** | `536.0.0.11.107` | `B` | [Overview](facebooklite/README.md) |
-| 20 | **InShot** | `com.camerasideas.instashot` | **9** | `2.243.1555`, `2.214.1539` | `A` | [Overview](inshot/README.md) |
 
 ---
 ## 2. Historical Engineering Waves (Archived Log — Prior to v1.93.0 20-App Consolidation)

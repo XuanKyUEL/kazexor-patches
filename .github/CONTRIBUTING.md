@@ -56,7 +56,7 @@ flowchart LR
 
 ## Tiếng Việt
 
-Cảm ơn bạn đã tham gia phát triển **KazeXor Patches** — bộ bản vá Android **100% Non-Root** mã nguồn mở tương thích **Morphe** (**20 ứng dụng · 20 gói · 1.384 bản vá duy nhất**, tích hợp **Aurora X0R v4.0 Adaptive UI**, **222 ngôn ngữ (+26 biến thể = 248 locale) / 17 RTL**, và **Trung tâm Hỗ trợ & Chẩn đoán Thông minh**). Mọi thay đổi phát triển mới **bắt buộc** đi vào nhánh `dev` (tuyệt đối không commit trực tiếp lên `main`). Xem thêm [`AGENTS.md`](../AGENTS.md) và [`docs/UPSTREAM.md`](../docs/UPSTREAM.md).
+Cảm ơn bạn đã tham gia phát triển **KazeXor Patches** — bộ bản vá Android **100% Non-Root** mã nguồn mở tương thích **Morphe** (**19 ứng dụng · 19 gói · 1.375 bản vá duy nhất**, tích hợp **Aurora X0R v4.0 Adaptive UI**, **222 ngôn ngữ (+26 biến thể = 248 locale) / 17 RTL**, và **Trung tâm Hỗ trợ & Chẩn đoán Thông minh**). Mọi thay đổi phát triển mới **bắt buộc** đi vào nhánh `dev` (tuyệt đối không commit trực tiếp lên `main`). Xem thêm [`AGENTS.md`](../AGENTS.md) và [`docs/UPSTREAM.md`](../docs/UPSTREAM.md).
 
 > [!NOTE]
 > Trước khi gửi Pull Request đầu tiên, vui lòng đọc [Quy tắc Ứng xử](CODE_OF_CONDUCT.md) và [Chính sách Bảo mật](SECURITY.md). Nếu bạn định phát triển tính năng lớn hoặc thêm ứng dụng mới, hãy mở một [Feature Request](https://github.com/k4z3x0r/kazexor-patches/issues/new?template=feature_request.yml) để thống nhất thiết kế trước khi viết mã.
@@ -136,7 +136,7 @@ Cảm ơn bạn đã tham gia phát triển **KazeXor Patches** — bộ bản v
 
 ## English
 
-Thank you for contributing to **KazeXor Patches** — an open-source, **100% Non-Root** Android patch bundle compatible with **Morphe** (**20 apps · 20 package channels · 1,384 unique patches**, unified under **Aurora X0R v4.0**, **222 distinct languages / 248 locales / 17 RTL**, and an in-app **Smart Support & Diagnostics Center**). All development pull requests must branch from and target **`dev`** — never commit directly to `main`. When improving a patch that originates in an upstream Morphe bundle, prefer contributing upstream via pull request whenever independent maintenance would create unnecessary fragmentation.
+Thank you for contributing to **KazeXor Patches** — an open-source, **100% Non-Root** Android patch bundle compatible with **Morphe** (**19 apps · 19 package channels · 1,375 unique patches**, unified under **Aurora X0R v4.0**, **222 distinct languages / 248 locales / 17 RTL**, and an in-app **Smart Support & Diagnostics Center**). All development pull requests must branch from and target **`dev`** — never commit directly to `main`. When improving a patch that originates in an upstream Morphe bundle, prefer contributing upstream via pull request whenever independent maintenance would create unnecessary fragmentation.
 
 ### 1. Repository Architecture
 

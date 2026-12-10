@@ -78,4 +78,4 @@ Portions of KazeXor Patches are derived from or adapted from GPL-3.0 community M
 - **TikTok:** `SysAdminDoc/hushfeed`, `icysymmetra/tiktok-patches-for-morphe`
 - **Duolingo:** `hyzor/hyzor-morphe-patches`, `hxreborn/morphe-patches`
 
-Historical attributions for the 29 applications removed in `v1.93.0` (`9147003e`) are preserved in [`NOTICE`](NOTICE) and [`docs/UPSTREAM.md`](docs/UPSTREAM.md#historical-attributions-removed-applications).
+Historical attributions for the 30 applications removed in `v1.93.0` (`9147003e`) and `v1.95.0` (`1d30613d`, InShot) are preserved in [`NOTICE`](NOTICE) and [`docs/UPSTREAM.md`](docs/UPSTREAM.md#historical-attributions-removed-applications).

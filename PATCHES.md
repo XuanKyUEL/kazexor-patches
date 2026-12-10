@@ -1,6 +1,6 @@
 # Patches
 
-> Generated from `patches-list.json` — **v1.94.0** (`main`) · **1384 patches** across **20 apps** · back to [README](README.md)
+> Generated from `patches-list.json` — **v1.95.0** (`main`) · **1375 patches** across **19 apps** · back to [README](README.md)
 
 ---
 
@@ -675,26 +675,6 @@
 | **Viewer double-back exit guard** | Prevents accidental edge-swipe exits while inspecting full-screen photos and videos by requiring two back gestures within 2 seconds. |
 | **Viewer orientation lock** | Locks full-screen photo and video viewer screens to Portrait, Landscape, or Sensor Landscape and restores system orientation automatically on exit. |
 | **Viewing session eye-rest timer** | Tracks active gallery viewing time locally and surfaces a gentle eye-rest reminder after your chosen interval (15–180 min). |
-
----
-
-## InShot (com.camerasideas.instashot)
-
-<img src="https://publicmetadata.co.uk/com.camerasideas.instashot" width="48" height="48" alt="">
-
-**Supported versions:** `2.243.1555` `2.214.1539`
-
-| Patch | Details |
-|---|---|
-| **Clean workspace &amp; promo clutter** | Live-toggleable UI filter hiding distracting tutorial and promotional nag cards (InShot Pro/Watermark/Paid-FX bypasses strictly EXCLUDED). |
-| **Clone package &amp; custom app name** | Rewrites package name, custom permissions, ContentProvider authorities, and launcher label so InShot X0R installs side-by-side alongside stock InShot.<br><sub>Options: Clone package name (blank = com.camerasideas.instashot.x0r), Custom app name</sub> |
-| **Disable ads &amp; mediation SDKs** | Strips Advertising ID / Privacy Sandbox permissions and live-toggleably blocks AdMob, AppLovin, and IronSource ad SDK initialization without touching paid entitlements. |
-| **Disable analytics &amp; telemetry** | Disables Firebase Analytics, Crashlytics, Adjust, and AppsFlyer telemetry cleanly via manifest opt-out flags and live-toggleable SDK guards. |
-| **Disable screenshot detection** | Removes Android 14/15 DETECT_SCREEN_CAPTURE permissions and live-toggleably guards screen-capture callbacks. |
-| **Floating X0R pill &amp; CrashGuard** | Attaches a draggable non-blocking Aurora X0R control pill and redacted CrashGuard Safe Mode diagnostics. |
-| **OLED dimmer, Keep awake &amp; 120Hz+** | Adds a warm/neutral OLED dimmer (0–65%), Keep Screen Awake during long exports, and highest display refresh rate selection. |
-| **Privacy recents shield** | Adds an opt-in FLAG_SECURE recents shield concealing private media projects in Android Recents. |
-| **Settings menu** | Integrates the Aurora X0R v4.0 Control Hub (222 languages + 26 variants, 17 RTL, Theme Studio, Support Center &amp; CrashGuard) into InShot via zaxor-inshot://settings and floating X0R pill. |
 
 ---
 

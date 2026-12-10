@@ -1,6 +1,6 @@
 {
   "NOTE": "Do NOT manually edit this file. This file is automatically updated when semantic release (release.yml) runs. Manually editing this file can break your releases and break third party tools that use this file.",
-  "version": "1.94.0",
+  "version": "1.95.0",
   "patches": [
     {
       "name": "1-tap driving profiles",
@@ -13692,40 +13692,6 @@
       "options": []
     },
     {
-      "name": "Clean workspace & promo clutter",
-      "description": "Live-toggleable UI filter hiding distracting tutorial and promotional nag cards (InShot Pro/Watermark/Paid-FX bypasses strictly EXCLUDED).",
-      "default": true,
-      "category": "Interface",
-      "compatiblePackages": [
-        {
-          "packageName": "com.camerasideas.instashot",
-          "name": "InShot",
-          "description": null,
-          "apkFileType": null,
-          "appIconColor": null,
-          "signatures": null,
-          "formFactor": "MOBILE",
-          "targets": [
-            {
-              "version": "2.243.1555",
-              "versionCodes": null,
-              "isExperimental": false,
-              "minSdk": null,
-              "description": null
-            },
-            {
-              "version": "2.214.1539",
-              "versionCodes": null,
-              "isExperimental": false,
-              "minSdk": null,
-              "description": null
-            }
-          ]
-        }
-      ],
-      "options": []
-    },
-    {
       "name": "Clone Chess.com",
       "description": "Renames the app to com.chess.x0r so it installs next to the real Chess.com app instead of over it. Leave it off to keep updating your current install.",
       "default": false,
@@ -13943,59 +13909,6 @@
           "required": true,
           "type": "java.lang.String (Kotlin reflection is not available)",
           "default": "Zalo X0R",
-          "values": null
-        }
-      ]
-    },
-    {
-      "name": "Clone package & custom app name",
-      "description": "Rewrites package name, custom permissions, ContentProvider authorities, and launcher label so InShot X0R installs side-by-side alongside stock InShot.",
-      "default": false,
-      "category": "System",
-      "compatiblePackages": [
-        {
-          "packageName": "com.camerasideas.instashot",
-          "name": "InShot",
-          "description": null,
-          "apkFileType": null,
-          "appIconColor": null,
-          "signatures": null,
-          "formFactor": "MOBILE",
-          "targets": [
-            {
-              "version": "2.243.1555",
-              "versionCodes": null,
-              "isExperimental": false,
-              "minSdk": null,
-              "description": null
-            },
-            {
-              "version": "2.214.1539",
-              "versionCodes": null,
-              "isExperimental": false,
-              "minSdk": null,
-              "description": null
-            }
-          ]
-        }
-      ],
-      "options": [
-        {
-          "key": "clonePackageName",
-          "title": "Clone package name (blank = com.camerasideas.instashot.x0r)",
-          "description": "Target package ID for side-by-side install alongside stock InShot.",
-          "required": false,
-          "type": "java.lang.String (Kotlin reflection is not available)",
-          "default": "",
-          "values": null
-        },
-        {
-          "key": "customAppName",
-          "title": "Custom app name",
-          "description": "Launcher display name for the cloned InShot X0R installation.",
-          "required": false,
-          "type": "java.lang.String (Kotlin reflection is not available)",
-          "default": "InShot X0R",
           "values": null
         }
       ]
@@ -21907,40 +21820,6 @@
       "options": []
     },
     {
-      "name": "Disable ads & mediation SDKs",
-      "description": "Strips Advertising ID / Privacy Sandbox permissions and live-toggleably blocks AdMob, AppLovin, and IronSource ad SDK initialization without touching paid entitlements.",
-      "default": true,
-      "category": "Privacy",
-      "compatiblePackages": [
-        {
-          "packageName": "com.camerasideas.instashot",
-          "name": "InShot",
-          "description": null,
-          "apkFileType": null,
-          "appIconColor": null,
-          "signatures": null,
-          "formFactor": "MOBILE",
-          "targets": [
-            {
-              "version": "2.243.1555",
-              "versionCodes": null,
-              "isExperimental": false,
-              "minSdk": null,
-              "description": null
-            },
-            {
-              "version": "2.214.1539",
-              "versionCodes": null,
-              "isExperimental": false,
-              "minSdk": null,
-              "description": null
-            }
-          ]
-        }
-      ],
-      "options": []
-    },
-    {
       "name": "Disable analytics",
       "description": "Stops Threads from sending most of its usage reports to Meta. A few may still get through. Good if you'd rather share less about how you use the app. On by default. Turn it off in HushThreads settings > Privacy.",
       "default": true,
@@ -21970,40 +21849,6 @@
               "versionCodes": null,
               "isExperimental": true,
               "minSdk": 28,
-              "description": null
-            }
-          ]
-        }
-      ],
-      "options": []
-    },
-    {
-      "name": "Disable analytics & telemetry",
-      "description": "Disables Firebase Analytics, Crashlytics, Adjust, and AppsFlyer telemetry cleanly via manifest opt-out flags and live-toggleable SDK guards.",
-      "default": true,
-      "category": "Privacy",
-      "compatiblePackages": [
-        {
-          "packageName": "com.camerasideas.instashot",
-          "name": "InShot",
-          "description": null,
-          "apkFileType": null,
-          "appIconColor": null,
-          "signatures": null,
-          "formFactor": "MOBILE",
-          "targets": [
-            {
-              "version": "2.243.1555",
-              "versionCodes": null,
-              "isExperimental": false,
-              "minSdk": null,
-              "description": null
-            },
-            {
-              "version": "2.214.1539",
-              "versionCodes": null,
-              "isExperimental": false,
-              "minSdk": null,
               "description": null
             }
           ]
@@ -23271,40 +23116,6 @@
               "version": null,
               "versionCodes": null,
               "isExperimental": true,
-              "minSdk": null,
-              "description": null
-            }
-          ]
-        }
-      ],
-      "options": []
-    },
-    {
-      "name": "Disable screenshot detection",
-      "description": "Removes Android 14/15 DETECT_SCREEN_CAPTURE permissions and live-toggleably guards screen-capture callbacks.",
-      "default": true,
-      "category": "Privacy",
-      "compatiblePackages": [
-        {
-          "packageName": "com.camerasideas.instashot",
-          "name": "InShot",
-          "description": null,
-          "apkFileType": null,
-          "appIconColor": null,
-          "signatures": null,
-          "formFactor": "MOBILE",
-          "targets": [
-            {
-              "version": "2.243.1555",
-              "versionCodes": null,
-              "isExperimental": false,
-              "minSdk": null,
-              "description": null
-            },
-            {
-              "version": "2.214.1539",
-              "versionCodes": null,
-              "isExperimental": false,
               "minSdk": null,
               "description": null
             }
@@ -29040,40 +28851,6 @@
               "versionCodes": null,
               "isExperimental": true,
               "minSdk": 27,
-              "description": null
-            }
-          ]
-        }
-      ],
-      "options": []
-    },
-    {
-      "name": "Floating X0R pill & CrashGuard",
-      "description": "Attaches a draggable non-blocking Aurora X0R control pill and redacted CrashGuard Safe Mode diagnostics.",
-      "default": true,
-      "category": "System",
-      "compatiblePackages": [
-        {
-          "packageName": "com.camerasideas.instashot",
-          "name": "InShot",
-          "description": null,
-          "apkFileType": null,
-          "appIconColor": null,
-          "signatures": null,
-          "formFactor": "MOBILE",
-          "targets": [
-            {
-              "version": "2.243.1555",
-              "versionCodes": null,
-              "isExperimental": false,
-              "minSdk": null,
-              "description": null
-            },
-            {
-              "version": "2.214.1539",
-              "versionCodes": null,
-              "isExperimental": false,
-              "minSdk": null,
               "description": null
             }
           ]
@@ -50906,40 +50683,6 @@
       "options": []
     },
     {
-      "name": "OLED dimmer, Keep awake & 120Hz+",
-      "description": "Adds a warm/neutral OLED dimmer (0–65%), Keep Screen Awake during long exports, and highest display refresh rate selection.",
-      "default": true,
-      "category": "System",
-      "compatiblePackages": [
-        {
-          "packageName": "com.camerasideas.instashot",
-          "name": "InShot",
-          "description": null,
-          "apkFileType": null,
-          "appIconColor": null,
-          "signatures": null,
-          "formFactor": "MOBILE",
-          "targets": [
-            {
-              "version": "2.243.1555",
-              "versionCodes": null,
-              "isExperimental": false,
-              "minSdk": null,
-              "description": null
-            },
-            {
-              "version": "2.214.1539",
-              "versionCodes": null,
-              "isExperimental": false,
-              "minSdk": null,
-              "description": null
-            }
-          ]
-        }
-      ],
-      "options": []
-    },
-    {
       "name": "OLED night comfort dimmer",
       "description": "Adds an in-window warm/dim OLED comfort filter with intensity slider and dusk-to-dawn schedule (zero overlay permission needed).",
       "default": true,
@@ -57234,40 +56977,6 @@
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": 26,
-              "description": null
-            }
-          ]
-        }
-      ],
-      "options": []
-    },
-    {
-      "name": "Privacy recents shield",
-      "description": "Adds an opt-in FLAG_SECURE recents shield concealing private media projects in Android Recents.",
-      "default": false,
-      "category": "Privacy",
-      "compatiblePackages": [
-        {
-          "packageName": "com.camerasideas.instashot",
-          "name": "InShot",
-          "description": null,
-          "apkFileType": null,
-          "appIconColor": null,
-          "signatures": null,
-          "formFactor": "MOBILE",
-          "targets": [
-            {
-              "version": "2.243.1555",
-              "versionCodes": null,
-              "isExperimental": false,
-              "minSdk": null,
-              "description": null
-            },
-            {
-              "version": "2.214.1539",
-              "versionCodes": null,
-              "isExperimental": false,
-              "minSdk": null,
               "description": null
             }
           ]
@@ -63630,40 +63339,6 @@
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": 26,
-              "description": null
-            }
-          ]
-        }
-      ],
-      "options": []
-    },
-    {
-      "name": "Settings menu",
-      "description": "Integrates the Aurora X0R v4.0 Control Hub (222 languages + 26 variants, 17 RTL, Theme Studio, Support Center & CrashGuard) into InShot via zaxor-inshot://settings and floating X0R pill.",
-      "default": true,
-      "category": "Settings",
-      "compatiblePackages": [
-        {
-          "packageName": "com.camerasideas.instashot",
-          "name": "InShot",
-          "description": null,
-          "apkFileType": null,
-          "appIconColor": null,
-          "signatures": null,
-          "formFactor": "MOBILE",
-          "targets": [
-            {
-              "version": "2.243.1555",
-              "versionCodes": null,
-              "isExperimental": false,
-              "minSdk": null,
-              "description": null
-            },
-            {
-              "version": "2.214.1539",
-              "versionCodes": null,
-              "isExperimental": false,
-              "minSdk": null,
               "description": null
             }
           ]

@@ -3,13 +3,6 @@
   "source": "Per-channel public store or official app page",
   "entries": [
     {
-      "packageName": "com.camerasideas.instashot",
-      "version": "2.262.1562",
-      "updatedMs": 1796389768000,
-      "available": true,
-      "sourceFingerprint": ""
-    },
-    {
       "packageName": "com.chess",
       "version": null,
       "updatedMs": 1796760279000,

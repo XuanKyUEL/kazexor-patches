@@ -5,7 +5,7 @@
   "gradleVerification": {
     "command": "./gradlew test :patches:buildAndroid :patches:checkAndroidApi :patches:generatePatchesList --no-daemon --console=plain",
     "status": "PASS",
-    "extensionModulesBuiltAndTested": 21,
+    "extensionModulesBuiltAndTested": 20,
     "sharedUiTested": true,
     "patchesUnitTestsPass": true,
     "animalSnifferApi26Violations": 0,
@@ -22,8 +22,8 @@
     "passed": 18,
     "failed": 0,
     "auroraPerformanceGate": "PASS (generatedJava=1096089/1572864, packs=248, releaseArtifact=39259381/83886080)",
-    "featureGapGate": "PASS (20 apps, 1384 patches, 1818 candidates, 0 blockers)",
-    "readmeGeneratorCheck": "PASS (v1.94.0, 1384 patches, 20 apps)"
+    "featureGapGate": "PASS (19 apps, 1375 patches, 1816 candidates, 0 blockers)",
+    "readmeGeneratorCheck": "PASS (v1.95.0, 1375 patches, 19 apps)"
   },
   "android15PhysicalVerification": {
     "deviceSerial": "49d8c506",

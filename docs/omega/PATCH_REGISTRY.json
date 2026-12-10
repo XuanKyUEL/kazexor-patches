@@ -1,15 +1,10 @@
 {
   "schemaVersion": "2.0.0",
   "mission": "MORPHE_FINAL_COMPLIANCE",
-  "generatedAt": "2026-12-10T11:38:10Z",
-  "bundleVersion": "1.94.0",
-  "mppArtifact": {
-    "path": "patches/build/libs/patches-1.94.0.mpp",
-    "sizeBytes": 39259381,
-    "sha256": "a5ff5bda8845f8b37c5dea4b8faf7af70bf821663a380181e4a08790adc3b409"
-  },
-  "uniquePatchCount": 1384,
-  "packageChannelCount": 20,
+  "generatedAt": "2026-12-10T11:56:23Z",
+  "bundleVersion": "1.95.0",
+  "uniquePatchCount": 1375,
+  "packageChannelCount": 19,
   "patches": [
     {
       "name": "1-tap driving profiles",
@@ -1916,14 +1911,6 @@
       "description": "Independently strips [TAG] clan badges and decorative gradient/font username styles in chat and profiles."
     },
     {
-      "name": "Clean workspace & promo clutter",
-      "packages": [
-        "com.camerasideas.instashot"
-      ],
-      "use": true,
-      "description": "Live-toggleable UI filter hiding distracting tutorial and promotional nag cards (InShot Pro/Watermark/Paid-FX bypasses strictly EXCLUDED)."
-    },
-    {
       "name": "Clone Chess.com",
       "packages": [
         "com.chess"
@@ -1954,14 +1941,6 @@
       ],
       "use": true,
       "description": "Install an ARM64 Zalo clone alongside the original with a custom package and app name. Separate accounts are required."
-    },
-    {
-      "name": "Clone package & custom app name",
-      "packages": [
-        "com.camerasideas.instashot"
-      ],
-      "use": true,
-      "description": "Rewrites package name, custom permissions, ContentProvider authorities, and launcher label so InShot X0R installs side-by-side alongside stock InShot."
     },
     {
       "name": "Cockpit night-vision & tunnel auto-dimmer",
@@ -3020,28 +2999,12 @@
       "description": "Automatically dismisses Bouncer and Rewind rewarded-video ad bottom sheets."
     },
     {
-      "name": "Disable ads & mediation SDKs",
-      "packages": [
-        "com.camerasideas.instashot"
-      ],
-      "use": true,
-      "description": "Strips Advertising ID / Privacy Sandbox permissions and live-toggleably blocks AdMob, AppLovin, and IronSource ad SDK initialization without touching paid entitlements."
-    },
-    {
       "name": "Disable analytics",
       "packages": [
         "com.instagram.barcelona"
       ],
       "use": true,
       "description": "Stops Threads from sending most of its usage reports to Meta. A few may still get through. Good if you'd rather share less about how you use the app. On by default. Turn it off in HushThreads settings > Privacy."
-    },
-    {
-      "name": "Disable analytics & telemetry",
-      "packages": [
-        "com.camerasideas.instashot"
-      ],
-      "use": true,
-      "description": "Disables Firebase Analytics, Crashlytics, Adjust, and AppsFlyer telemetry cleanly via manifest opt-out flags and live-toggleable SDK guards."
     },
     {
       "name": "Disable animated sticker autoplay",
@@ -3210,14 +3173,6 @@
       ],
       "use": true,
       "description": "Opt-in patch removing POST_NOTIFICATIONS permission to silence daily streak reminder prompts."
-    },
-    {
-      "name": "Disable screenshot detection",
-      "packages": [
-        "com.camerasideas.instashot"
-      ],
-      "use": true,
-      "description": "Removes Android 14/15 DETECT_SCREEN_CAPTURE permissions and live-toggleably guards screen-capture callbacks."
     },
     {
       "name": "Disable screenshot detection",
@@ -4074,14 +4029,6 @@
       ],
       "use": true,
       "description": "Enables Locket's high-performance FlashList gallery grid recycler for smoother 120Hz scrolling in History. [Toggle in Settings: Restart]"
-    },
-    {
-      "name": "Floating X0R pill & CrashGuard",
-      "packages": [
-        "com.camerasideas.instashot"
-      ],
-      "use": true,
-      "description": "Attaches a draggable non-blocking Aurora X0R control pill and redacted CrashGuard Safe Mode diagnostics."
     },
     {
       "name": "Floating X0R pill & double-back guard",
@@ -7444,14 +7391,6 @@
       "description": "Adds an adjustable warm amber eye-protection screen overlay (0–65%) inside the Duolingo X0R Hub."
     },
     {
-      "name": "OLED dimmer, Keep awake & 120Hz+",
-      "packages": [
-        "com.camerasideas.instashot"
-      ],
-      "use": true,
-      "description": "Adds a warm/neutral OLED dimmer (0–65%), Keep Screen Awake during long exports, and highest display refresh rate selection."
-    },
-    {
       "name": "OLED night comfort dimmer",
       "packages": [
         "com.discord"
@@ -8362,14 +8301,6 @@
       ],
       "use": true,
       "description": "Original X0R live-toggleable FLAG_SECURE privacy shield hiding sensitive Gmail messages in Android Recents and screenshots."
-    },
-    {
-      "name": "Privacy recents shield",
-      "packages": [
-        "com.camerasideas.instashot"
-      ],
-      "use": true,
-      "description": "Adds an opt-in FLAG_SECURE recents shield concealing private media projects in Android Recents."
     },
     {
       "name": "Privacy recents shield",
@@ -9354,14 +9285,6 @@
       ],
       "use": true,
       "description": "Integrates the Aurora X0R Control Hub (Global Offline Localization + RTL, 5-Mode Theme Studio, Support Center, Quick Profiles & CrashGuard) into Gmail via Settings overflow menu, account avatar long-press, zaxor-gmail://settings, launcher shortcut, and floating X0R pill."
-    },
-    {
-      "name": "Settings menu",
-      "packages": [
-        "com.camerasideas.instashot"
-      ],
-      "use": true,
-      "description": "Integrates the Aurora X0R v4.0 Control Hub (222 languages + 26 variants, 17 RTL, Theme Studio, Support Center & CrashGuard) into InShot via zaxor-inshot://settings and floating X0R pill."
     },
     {
       "name": "Settings menu",

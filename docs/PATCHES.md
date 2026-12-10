@@ -1,10 +1,10 @@
 # KazeXor Patches — Supported Application Guide
 
-> **Catalog Source:** [`patches-list.json`](../patches-list.json) (`v1.94.0` baseline) · **20 Applications / 20 Package Channels · 1,384 Unique Patches**  
+> **Catalog Source:** [`patches-list.json`](../patches-list.json) (`v1.95.0` baseline) · **19 Applications / 19 Package Channels · 1,375 Unique Patches**  
 > **Complete Per-Patch Reference:** [`PATCHES.md`](../PATCHES.md) (auto-generated on every release from `patches-list.json`)  
 > **Provenance & Originality Breakdown:** [`docs/PROVENANCE.md`](PROVENANCE.md) · [`docs/UPSTREAM.md`](UPSTREAM.md)
 
-This guide summarizes the **20 applications** currently included in the KazeXor Patches distribution bundle, their provenance classification, declared target versions, and where to find per-app catalogs and test records.
+This guide summarizes the **19 applications** currently included in the KazeXor Patches distribution bundle, their provenance classification, declared target versions, and where to find per-app catalogs and test records.
 
 ## Classification Legend
 
@@ -12,7 +12,7 @@ This guide summarizes the **20 applications** currently included in the KazeXor 
 - **A + B — Original + Improved Derivative:** Combines substantial independently developed KazeXor features/studios with heavily refactored, attributed upstream GPL-3.0 patches.
 - **B — Improved Derivative:** Adapted from attributed open-source community bundles with structural hardening (zero hardcoded R8/Redex names, live ON/OFF switches, Aurora X0R v4.0 integration, policy curation, and API 26+ / D8 safety verification).
 
-## Shared Platform Infrastructure (All 20 Applications)
+## Shared Platform Infrastructure (All 19 Applications)
 
 | Module | Source Path | Classification | Capabilities |
 | :--- | :--- | :---: | :--- |
@@ -21,7 +21,7 @@ This guide summarizes the **20 applications** currently included in the KazeXor 
 | **Smart Support & Diagnostics Center** | `shared-ui/` (`AuroraSupportCenterDialog.java`, `AuroraDiagnosticReport.java`, `AuroraRedactor.java`) | **A** | API 30+ `ApplicationExitInfo` crash log, Safe Recovery Mode, linear `O(N)` PII/token redaction, TXT/JSON/ZIP diagnostic exports, zero background telemetry. |
 | **D8 Return-Hook Safety Guards** | `patches/src/main/kotlin/app/zaxor/patches/shared/` | **A** | `ReturnVoidSafety.kt` and `ReturnHookSafety.kt` register-clobber guards preventing ART `VerifyError`s before `RETURN_VOID` hooks. |
 
-## Currently Distributed Applications (20 Apps · 1,384 Patches)
+## Currently Distributed Applications (19 Apps · 1,375 Patches)
 
 ### Social & Messaging
 
@@ -53,7 +53,6 @@ This guide summarizes the **20 applications** currently included in the KazeXor 
 | :--- | :--- | ---: | :--- | :---: | :--- |
 | **CapCut** | `com.lemon.lvoverseas` | 79 | `20.5.0`, `20.3.0`, `20.0.0` | **A** *(+ 2 B slimmers)* | [Catalog](capcut/PATCH_CATALOG.md) · [Tests](capcut/TEST_RESULTS.md) · [All Patches](../PATCHES.md#capcut-comlemonlvoverseas) |
 | **Google Photos** | `com.google.android.apps.photos` | 59 | `8.3.0.1035852144` | **B** | [Catalog](photos/PATCH_CATALOG.md) · [Tests](photos/TEST_RESULTS.md) · [All Patches](../PATCHES.md#google-photos-comgoogleandroidappsphotos) |
-| **InShot** | `com.camerasideas.instashot` | 9 | `2.243.1555`, `2.214.1539` | **A** | [Overview](inshot/README.md) · [All Patches](../PATCHES.md#inshot-comcamerasideasinstashot) |
 
 ### Navigation, Email & Learning
 
@@ -65,4 +64,4 @@ This guide summarizes the **20 applications** currently included in the KazeXor 
 
 ## Removed Applications (Historical Consolidation)
 
-Prior to `v1.93.0` (`9147003e`), the repository briefly contained up to 49 applications. **29 applications** were removed from the source tree and distributed `.mpp` bundle to focus maintenance strictly on verified, differentiated suites. Removed applications are not present in `patches-list.json` or `patches-1.94.0.mpp`; historical attribution for removed work is preserved transparently in [`docs/UPSTREAM.md`](UPSTREAM.md#historical-attributions-removed-applications) and [`NOTICE`](../NOTICE).
+Prior to `v1.93.0` (`9147003e`) and `v1.95.0` (`1d30613d`), the repository briefly contained up to 49 applications. **30 applications** (29 in `v1.93.0` plus InShot in `v1.95.0`) were removed from the source tree and distributed `.mpp` bundle to focus maintenance strictly on verified, differentiated suites. Removed applications are not present in `patches-list.json` or `patches-1.95.0.mpp`; historical attribution for removed work is preserved transparently in [`docs/UPSTREAM.md`](UPSTREAM.md#historical-attributions-removed-applications) and [`NOTICE`](../NOTICE).

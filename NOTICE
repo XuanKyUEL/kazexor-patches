@@ -21,11 +21,11 @@ provided that such references:
 - Appear only in a secondary or descriptive context, not as part of the product or project name.
 
 ========================================================================
-Active 20-Application Bundle — Third-Party Code & Attributions
+Active 19-Application Bundle — Third-Party Code & Attributions
 ========================================================================
 
 See docs/UPSTREAM.md and THIRD_PARTY_NOTICES.md for the full URL-verified
-attribution matrix and modification summaries. Portions of the 20 currently
+attribution matrix and modification summaries. Portions of the 19 currently
 distributed applications in KazeXor Patches are derived from or adapted from
 open-source community projects under GPL-3.0-compatible licenses:
 
@@ -252,20 +252,18 @@ Duolingo (com.duolingo):
 - hxreborn/morphe-patches (https://github.com/hxreborn/morphe-patches, @e8983901, GPL-3.0 §7(b);
   Super/Max/Play Integrity/timer cheats strictly excluded)
 
-InShot (com.camerasideas.instashot):
-- Clean-room original KazeXor non-entitlement implementation (zero Pro/Watermark bypasses).
 
 Research References Audited:
 - assc0d3r/GLYPHCHEMY & BiliRoamingX/BiliRoamingX (open-source Android/UI compatibility references)
 
 ========================================================================
-Historical Attributions — Removed Applications (Removed in v1.93.0)
+Historical Attributions — Removed Applications (Removed in v1.93.0 & v1.95.0)
 ========================================================================
 
-The following 29 applications existed in earlier repository commits (Waves P, U, V)
-and were permanently removed in commit 9147003e (v1.93.0). Their GPL-3.0 attributions
-are preserved below strictly for Git history transparency; none of these applications
-are present in the current 20-application bundle:
+The following 30 applications existed in earlier repository commits (Waves P, U, V)
+and were permanently removed in commits 9147003e (v1.93.0) and 1d30613d (v1.95.0).
+Their attributions are preserved below strictly for Git history transparency; none
+of these applications are present in the current 19-application bundle:
 
 - Gboard (removed): jasonwu1994/Gboard-patches, havaem/Gboard-patches, JZ6/Flexboard,
   kveld9/kveld-morphe-patches, Akshayykadam/PixelBoard, muhib-karim/Rambler-Bangla,
@@ -300,4 +298,4 @@ are present in the current 20-application bundle:
 - Snapchat (removed): josselinonduty/morphe-patches
 - VSCO (removed): Rov3r/morphe-patches
 - Deezer (removed): johninnld/nl-morphe-patches (GitLab), LuckyTheCookie/unison-morphe-patches
-- Alight Motion, Lightroom Mobile, Remini, KineMaster (removed): clean-room non-entitlement
+- Alight Motion, InShot, Lightroom Mobile, Remini, KineMaster (removed): clean-room non-entitlement

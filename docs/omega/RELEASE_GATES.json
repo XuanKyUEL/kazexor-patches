@@ -5,7 +5,7 @@
   "gates": [
     {
       "id": "GATE-01",
-      "name": "Full Gradle Build & Unit Tests (21 extensions + shared-ui + :patches:test)",
+      "name": "Full Gradle Build & Unit Tests (20 extensions + shared-ui + :patches:test)",
       "status": "PASS"
     },
     {

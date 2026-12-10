@@ -24,7 +24,7 @@ CI enforces these limits:
 These JVM timing checks are regression guards, not physical-device first-frame measurements. The `.mpp` check measures the exact artifact named by the generated patch catalog.
 
 ## Architecture Overview
-Aurora X0R provides a unified, zero-dependency, Android 7–18 (API 24–38) universal localization and Right-to-Left (RTL) layout engine shared across **all 20 patched Android applications** via `shared-ui/`:
+Aurora X0R provides a unified, zero-dependency, Android 7–18 (API 24–38) universal localization and Right-to-Left (RTL) layout engine shared across **all 19 patched Android applications** via `shared-ui/`:
 
 - **Global Language Discovery (`scripts/universal_language_discovery.py`)**:
   - Cross-references authoritative registries: **IANA Language Subtag Registry**, **SIL ISO 639-3**, **ISO 15924**, and **Unicode CLDR** (`availableLocales`, `likelySubtags`, `parentLocales`, English names & territories).

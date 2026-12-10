@@ -1,41 +1,18 @@
 {
   "schemaVersion": "2.0.0",
   "mission": "MORPHE_FINAL_COMPLIANCE",
-  "generatedAt": "2026-12-10T11:38:10Z",
-  "baselineOriginMain": "44a11a500955bbb9d7a6edc8d059db05838a208e",
-  "bundleVersion": "1.94.0",
+  "generatedAt": "2026-12-10T11:56:23Z",
+  "baselineOriginMain": "42022a09",
+  "bundleVersion": "1.95.0",
   "summary": {
-    "totalApplications": 20,
-    "totalPackageChannels": 20,
-    "extensionModules": 21,
-    "uniquePatches": 1384,
+    "totalApplications": 19,
+    "totalPackageChannels": 19,
+    "extensionModules": 20,
+    "uniquePatches": 1375,
     "universalPatches": 0,
-    "removedAppsPurgedInV193": 29
+    "removedAppsPurgedTotal": 30
   },
   "applications": [
-    {
-      "name": "InShot",
-      "packageName": "com.camerasideas.instashot",
-      "formFactor": "MOBILE",
-      "patchCount": 9,
-      "targets": [
-        {
-          "version": "2.243.1555",
-          "versionCodes": null,
-          "isExperimental": false,
-          "minSdk": null,
-          "description": null
-        },
-        {
-          "version": "2.214.1539",
-          "versionCodes": null,
-          "isExperimental": false,
-          "minSdk": null,
-          "description": null
-        }
-      ],
-      "verificationStatus": "BUILD_UNIT_API26_CI_PASS"
-    },
     {
       "name": "Chess.com",
       "packageName": "com.chess",

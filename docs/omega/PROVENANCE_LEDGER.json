@@ -17,7 +17,6 @@
     "patches/src/main/kotlin/app/zaxor/patches/shared/ReturnHookSafety.kt"
   ],
   "classAOriginalAppSuitesOrModules": [
-    "InShot (9/9 clean-room)",
     "CapCut (77/79 clean-room creator ergonomics + 2 attributed slimmers)",
     "Zalo (PhishingLinkGuard, ChatEntityExtractor, ImageOcr/VietQR, OledNightDimmer, Liquid Glass chat classifier, pure-Java call capture)",
     "Locket Widget (Camera Studio Pro 3D LUT/Photobooth/Ring Light/Dual-Cam PiP, AVC transcoder, offline Wrapped & Heatmap)",
@@ -27,7 +26,7 @@
   "priorClassDAndPolicyRemovals": [
     "Deleted 12 copied patches/src/main/kotlin/app/zaxor/patches/capcut/pro/* files (edb3b886)",
     "Purged policy-violating patches across Photos, Tinder, Instagram, Messenger, Facebook, Threads, Snapchat (edb3b886)",
-    "Removed 29 non-differentiated applications consolidating 49 -> 20 apps (9147003e)",
+    "Removed 30 non-differentiated applications consolidating 49 -> 19 apps (9147003e & 1d30613d InShot)",
     "Curated Messenger 167 -> 85 (7fc7121b), Instagram 302 -> 58 (48d21479/edb3b886), Discord 219 -> 60 (78718226)"
   ],
   "verifiedLiveUpstreamUrlsCount": 84,

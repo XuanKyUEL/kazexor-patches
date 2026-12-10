@@ -1,6 +1,6 @@
 # Upstream Projects & Community Patch Bundles
 
-> **Scope:** Complete, URL-verified upstream attribution directory for the **20 applications** currently distributed in KazeXor Patches (`v1.94.0` baseline), separated cleanly from third-party libraries and historical removed-app attributions.  
+> **Scope:** Complete, URL-verified upstream attribution directory for the **19 applications** currently distributed in KazeXor Patches (`v1.95.0` baseline), separated cleanly from third-party libraries and historical removed-app attributions.  
 > **Companion Documents:** [`README.md`](../README.md#upstream-projects-and-attribution) · [`docs/PROVENANCE.md`](PROVENANCE.md) · [`THIRD_PARTY_NOTICES.md`](../THIRD_PARTY_NOTICES.md) · [`NOTICE`](../NOTICE)
 
 All active upstream links below were verified live against GitHub, GitLab, and Codeberg on `2026-12-10`. Repositories that have since been removed, renamed, or subjected to takedown are explicitly labeled rather than linked as dead URLs.
@@ -17,7 +17,7 @@ All active upstream links below were verified live against GitHub, GitLab, and C
 
 ---
 
-## 2. Current 20-Application Community Patch Bundles
+## 2. Current 19-Application Community Patch Bundles
 
 ### Zalo (`com.zing.zalo`)
 
@@ -125,7 +125,6 @@ All active upstream links below were verified live against GitHub, GitLab, and C
 | **TikTok Bundles** | [SysAdminDoc/hushfeed](https://github.com/SysAdminDoc/hushfeed) · [icysymmetra/tiktok-patches-for-morphe](https://github.com/icysymmetra/tiktok-patches-for-morphe) | `GPL-3.0` | Feed/Splash/Shop/LIVE/AIGC filtering, telemetry/Pitaya suppression, link sanitization, SDR/Original Audio/exact counts | Excluded watermark removal & DRM/integrity bypasses; added zero-R8 `zaxor_bootstrap`, `48.2.1` support, and Aurora X0R v4.0. |
 | **Duolingo Bundles** | [hyzor/hyzor-morphe-patches](https://github.com/hyzor/hyzor-morphe-patches) · [hxreborn/morphe-patches](https://github.com/hxreborn/morphe-patches) | `GPL-3.0` | Ad/telemetry neutralization, dynamic icon cleanup, dark theme concepts | Strictly excluded Super/Max/Play Integrity/timer cheats; preserved `FacebookContentProvider` OAuth; added zero-R8 color-literal AMOLED, Pomodoro Study Timer, and Aurora X0R v4.0. |
 
-*Note: **InShot (`com.camerasideas.instashot`)** is a clean-room KazeXor implementation with no copied upstream patch bundle.*
 
 ---
 
@@ -145,7 +144,7 @@ All active upstream links below were verified live against GitHub, GitLab, and C
 
 ## 4. Historical Attributions (Removed Applications)
 
-The following applications existed in earlier repository waves (Waves P, U, V) and were **completely removed** from the source tree and distributed `.mpp` bundles in commit `9147003e` (`v1.93.0`). Their historical upstream attributions are retained here and in [`NOTICE`](../NOTICE) for Git-history transparency:
+The following applications existed in earlier repository waves (Waves P, U, V) and were **completely removed** from the source tree and distributed `.mpp` bundles in commits `9147003e` (`v1.93.0`) and `1d30613d` (`v1.95.0`, InShot). Their historical upstream attributions are retained here and in [`NOTICE`](../NOTICE) for Git-history transparency:
 
 - **Gboard** (`jasonwu1994/Gboard-patches`, `havaem/Gboard-patches`, `JZ6/Flexboard`, `kveld9/kveld-morphe-patches`, `Akshayykadam/PixelBoard`, `muhib-karim/Rambler-Bangla`, `vortexnode/GboardSamsung`, `bin0culars/bin0culars-patches`, `abotmaker/gboard-rambler-enhancements`, `JacksonJones2003/immersive-keyboard-patches`, `leverageinventions/GboardTweaks`)
 - **WhatsApp** (`mich111discord/MightyMichs-Patches`, `BOPBOP-glitch/WhatsApp-share`)
@@ -160,4 +159,4 @@ The following applications existed in earlier repository waves (Waves P, U, V) a
 - **Reddit** (`jkennethcarino/adobo`, `bryceaspringfield/morphe-reddit-keyword-filter`, `Santodan/santodan-patches`, `DrTron1c/reddit-user-insights`, `henr1klmb/henr1k-patches`, `beepboopmachine/redsave`, `the-nelsonator/custom-morphe-patches`, `pomee4/morphe-patches`, `Mubelotix/my-morphe-patches`, `warleysr/reddit-nsfw-blocker`, `TahmidSummy/proxy-patches`)
 - **TikTok Lite** (`KyVexo/tiktok-lite-patches`)
 - **Pinterest** (`SysAdminDoc/HushPinterest`, `browzomje/browzomje-patches`, `archivesteak/Quest`, `SouBryan/pinterest-morphed`, `binarymend/morphe-patches`)
-- **Snapchat, VSCO, Deezer, PicsArt, 1.1.1.1, Alight Motion, Lightroom, Remini, KineMaster, Subway Surfers, Netflix TV** (`josselinonduty/morphe-patches`, `Rov3r/morphe-patches`, `LuckyTheCookie/unison-morphe-patches`, and clean-room non-entitlement implementations)
+- **Snapchat, VSCO, Deezer, PicsArt, 1.1.1.1, Alight Motion, InShot, Lightroom, Remini, KineMaster, Subway Surfers, Netflix TV** (`josselinonduty/morphe-patches`, `Rov3r/morphe-patches`, `LuckyTheCookie/unison-morphe-patches`, and clean-room non-entitlement implementations)

@@ -6,7 +6,7 @@
   "regionalVariantsVerified": 26,
   "totalOfflineBundledLocales": 248,
   "requiredKeysPerLocale": 204,
-  "applicationsCount": 20,
+  "applicationsCount": 19,
   "applications": [
     {
       "app": "capcut",
@@ -70,16 +70,6 @@
     },
     {
       "app": "gmail",
-      "distinctLanguages": 222,
-      "regionalVariants": 26,
-      "totalOfflineLocales": 248,
-      "keyCompleteness": 1.0,
-      "offlineBundled": true,
-      "patchSettingsOnlyIsolation": true,
-      "oneTapViEnQuickSwitch": true
-    },
-    {
-      "app": "inshot",
       "distinctLanguages": 222,
       "regionalVariants": 26,
       "totalOfflineLocales": 248,

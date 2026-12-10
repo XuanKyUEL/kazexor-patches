@@ -99,7 +99,6 @@ REQUIRED_PACKAGES: Set[str] = {
     "com.zhiliaoapp.musically",
     "com.facebook.lite",
     "com.duolingo",
-    "com.camerasideas.instashot",
     "com.google.android.gm",
 }
 
