@@ -26,6 +26,25 @@ public class ZaloPrismGlassTest {
     }
 
     @Test
+    public void nonOverlappingHeadersSkipBackdropCaptureWhileOverlappingDocksCapture() {
+        // Header sitting above backdrop source without edge clamping -> never teleports content upward
+        assertFalse(LiquidGlassView.shouldSampleBackdrop(-140f, false, false, 2000, 120));
+        assertFalse(LiquidGlassView.shouldSampleBackdrop(-120f, false, false, 2000, 120));
+        // Composer sitting completely below backdrop source -> never teleports bottom edge
+        assertFalse(LiquidGlassView.shouldSampleBackdrop(2000f, false, false, 2000, 120));
+        // Bottom dock overlapping pager -> captures live backdrop
+        assertTrue(LiquidGlassView.shouldSampleBackdrop(1820f, false, false, 2000, 156));
+        // Partial overlap at top -> captures real intersecting strip
+        assertTrue(LiquidGlassView.shouldSampleBackdrop(-40f, false, false, 2000, 120));
+        // Explicit edge-clamp mode still samples when requested
+        assertTrue(LiquidGlassView.shouldSampleBackdrop(-140f, true, false, 2000, 120));
+        assertTrue(LiquidGlassView.shouldSampleBackdrop(-140f, false, true, 2000, 120));
+        // Degenerate zero dimensions never sample
+        assertFalse(LiquidGlassView.shouldSampleBackdrop(0f, false, false, 0, 120));
+        assertFalse(LiquidGlassView.shouldSampleBackdrop(0f, false, false, 2000, 0));
+    }
+
+    @Test
     public void prismShaderDefinesKazeXorUniformsAndThermalQualityTiers() {
         assertTrue(PrismOpticsRenderer.KAZEXOR_PRISM_AGSL.contains("uniform shader uBackdrop;"));
         assertTrue(PrismOpticsRenderer.KAZEXOR_PRISM_AGSL.contains("uniform float  uCauchySplit;"));

@@ -235,7 +235,9 @@ final class PrismOpticsRenderer {
         host.getLocationOnScreen(glassScreen);
         source.getLocationOnScreen(sourceScreen);
         float dx = glassScreen[0] - sourceScreen[0];
-        float dy = host.computeClampedBackdropY(glassScreen[1] - sourceScreen[1]);
+        int rawOffsetY = glassScreen[1] - sourceScreen[1];
+        boolean shouldSample = host.shouldCaptureBackdrop(rawOffsetY);
+        float dy = host.computeClampedBackdropY(rawOffsetY);
 
         int recW = width + 2 * padPx;
         int recH = height + 2 * padPx;
@@ -246,12 +248,14 @@ final class PrismOpticsRenderer {
             if (baseColor != 0) {
                 rec.drawColor(baseColor);
             }
-            rec.translate(padPx - dx, padPx - dy);
-            host.setSamplingInProgress(true);
-            try {
-                sampler.captureScene(rec, source, host);
-            } finally {
-                host.setSamplingInProgress(false);
+            if (shouldSample) {
+                rec.translate(padPx - dx, padPx - dy);
+                host.setSamplingInProgress(true);
+                try {
+                    sampler.captureScene(rec, source, host);
+                } finally {
+                    host.setSamplingInProgress(false);
+                }
             }
         } finally {
             prismNode.endRecording();

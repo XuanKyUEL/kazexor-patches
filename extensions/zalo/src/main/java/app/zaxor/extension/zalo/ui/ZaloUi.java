@@ -108,32 +108,90 @@ public final class ZaloUi {
     }
 
     /**
-     * Zalo's own Light/Dark/System choice, exposed as the {@code themeId} attr (1 = dark). Zalo
-     * switches themes itself, so the system night mode can disagree with it (dark phone, light Zalo).
+     * Zalo's own Light/Dark/System choice, exposed as the {@code themeId} attr (1 = dark, 0 = light).
+     * Resolves {@code themeId} authoritatively (including cloned packages whose resources stay under
+     * {@code com.zing.zalo}), then theme surface/text attributes, and finally system night mode.
      */
     public static boolean isDarkMode(Context context) {
-        int attr = context.getResources().getIdentifier("themeId", "attr", context.getPackageName());
-        if (attr != 0) {
+        Boolean explicit = resolveAuthoritativeDarkMode(context);
+        if (explicit != null) return explicit;
+        if (context == null) return false;
+        return (context.getResources().getConfiguration().uiMode & Configuration.UI_MODE_NIGHT_MASK)
+                == Configuration.UI_MODE_NIGHT_YES;
+    }
+
+    /**
+     * Resolves Zalo's Light/Dark state using the view's own themed context first, then {@code context}.
+     * Never infers dark mode from arbitrary child {@link TextView} colors (e.g. white-on-blue
+     * ActionBar titles or active blue filter pills), which previously caused Light Mode headers,
+     * status bars, focus-reader pills, and the inbox dock to flip into Dark Mode.
+     */
+    public static boolean isDarkMode(Context context, View reference) {
+        if (reference != null) {
+            Boolean refDark = resolveAuthoritativeDarkMode(reference.getContext());
+            if (refDark != null) return refDark;
+        }
+        return isDarkMode(context);
+    }
+
+    static Boolean resolveAuthoritativeDarkMode(Context context) {
+        if (context == null || context.getResources() == null) return null;
+        int themeAttr = resolveAttrId(context, "themeId");
+        if (themeAttr != 0 && context.getTheme() != null) {
             TypedValue value = new TypedValue();
-            if (context.getTheme().resolveAttribute(attr, value, true)
+            if (context.getTheme().resolveAttribute(themeAttr, value, true)
                     && value.type >= TypedValue.TYPE_FIRST_INT
                     && value.type <= TypedValue.TYPE_LAST_INT) {
                 return value.data == 1;
             }
         }
-        return (context.getResources().getConfiguration().uiMode & Configuration.UI_MODE_NIGHT_MASK)
-                == Configuration.UI_MODE_NIGHT_YES;
+        int bgColor = resolveOpaqueThemeColor(context, "layer_background");
+        if (bgColor == 0) bgColor = resolveOpaqueThemeColor(context, "ui_background");
+        if (bgColor != 0) {
+            return colorLuminance(bgColor) < 128;
+        }
+        int textColor = resolveOpaqueThemeColor(context, "text_01");
+        if (textColor != 0) {
+            return colorLuminance(textColor) > 180;
+        }
+        return null;
     }
 
-    public static boolean isDarkMode(Context context, View reference) {
-        if (isDarkMode(context)) return true;
-        TextView nativeLabel = findTextView(reference);
-        if (nativeLabel == null) return false;
-        int color = nativeLabel.getCurrentTextColor();
-        int red = (color >> 16) & 0xFF;
-        int green = (color >> 8) & 0xFF;
-        int blue = color & 0xFF;
-        return (red * 299 + green * 587 + blue * 114) / 1000 > 180;
+    static int colorLuminance(int argb) {
+        int red = (argb >> 16) & 0xFF;
+        int green = (argb >> 8) & 0xFF;
+        int blue = argb & 0xFF;
+        return (red * 299 + green * 587 + blue * 114) / 1000;
+    }
+
+    private static int resolveAttrId(Context context, String attrName) {
+        String pkg = context.getPackageName();
+        int id = context.getResources().getIdentifier(attrName, "attr", pkg);
+        if (id == 0 && !"com.zing.zalo".equals(pkg)) {
+            id = context.getResources().getIdentifier(attrName, "attr", "com.zing.zalo");
+        }
+        return id;
+    }
+
+    private static int resolveOpaqueThemeColor(Context context, String attrName) {
+        if (context.getTheme() == null) return 0;
+        int attr = resolveAttrId(context, attrName);
+        if (attr == 0) return 0;
+        TypedValue value = new TypedValue();
+        if (!context.getTheme().resolveAttribute(attr, value, true)) return 0;
+        try {
+            int color;
+            if (value.type >= TypedValue.TYPE_FIRST_COLOR_INT && value.type <= TypedValue.TYPE_LAST_COLOR_INT) {
+                color = value.data;
+            } else if (value.resourceId != 0) {
+                color = context.getColorStateList(value.resourceId).getDefaultColor();
+            } else {
+                return 0;
+            }
+            return ((color >>> 24) & 0xFF) >= 0xD0 ? color : 0;
+        } catch (RuntimeException ignored) {
+            return 0;
+        }
     }
 
     private static TextView findTextView(View view) {

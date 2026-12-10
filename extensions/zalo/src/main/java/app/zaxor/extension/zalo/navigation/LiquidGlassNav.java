@@ -91,8 +91,12 @@ public final class LiquidGlassNav {
 
     static final String TAG_SEARCH_GLASS = "zaxor_search_glass";
     static final String TAG_BLUE_DOCK = "zaxor_blue_dock";
+    static final int LIGHT_GLASS_BASE_COLOR = 0xFFF3F6FA;
+    static final int DARK_GLASS_BASE_COLOR = 0xFF1F232B;
+    static final int LIGHT_HEADER_INK = 0xFF14181F;
+    static final int LIGHT_HEADER_HINT = 0xFF5A6577;
     private static final ColorFilter BLACK_SEARCH_ICON =
-        new PorterDuffColorFilter(Color.BLACK, PorterDuff.Mode.SRC_IN);
+        new PorterDuffColorFilter(LIGHT_HEADER_INK, PorterDuff.Mode.SRC_IN);
 
     /** Wrapped screens, keyed by their MainTabFrameLayout root. */
     private static final Map<View, Screen> SCREENS = new WeakHashMap<>();
@@ -121,18 +125,17 @@ public final class LiquidGlassNav {
         Context context = view.getContext();
         boolean dark = ZaloUi.isDarkMode(context, view);
         applyLook(view, context, config, dark);
+        view.setBackdropBaseColor(dark ? DARK_GLASS_BASE_COLOR : LIGHT_GLASS_BASE_COLOR);
         if (ChatScreenGlass.isSoftBlurEnabled(context)) return;
 
         view.setLensHairline(true);
-        view.setBackdropBaseColor(dark ? 0xFF202124 : Color.WHITE);
         if (TAG_SEARCH_GLASS.equals(view.getTag())) {
-            view.setBackdropBaseColor(Color.TRANSPARENT);
             GradientDrawable rim = new GradientDrawable(
                 GradientDrawable.Orientation.TOP_BOTTOM,
                 dark ? new int[] { 0x1EFFFFFF, 0x06FFFFFF, 0x0EFFFFFF }
-                     : new int[] { 0x38FFFFFF, 0x08FFFFFF, 0x16FFFFFF });
+                     : new int[] { 0x48FFFFFF, 0x10FFFFFF, 0x1EFFFFFF });
             rim.setCornerRadius((dp(view, 36) + 4) / 2f);
-            rim.setStroke(Math.max(1, dp(view, 1)), dark ? 0x62FFFFFF : 0x5225374D);
+            rim.setStroke(Math.max(1, dp(view, 1)), dark ? 0x62FFFFFF : 0x3625374D);
             view.setForeground(rim);
         }
     }
@@ -457,7 +460,8 @@ public final class LiquidGlassNav {
             glass.setTag(TAG_SEARCH_GLASS);
             glass.setCornerRadius(pillHeight / 2f);
             glass.setBackdropSource(pager);
-            glass.setSampleBelowSource(true);
+            glass.setSampleBelowSource(false);
+            glass.setSampleNearestSourceEdge(false);
             glass.setDynamicBackground(true);
             glass.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
             FrameLayout.LayoutParams lp = new FrameLayout.LayoutParams(
@@ -477,7 +481,7 @@ public final class LiquidGlassNav {
             }
 
             boolean dark = ZaloUi.isDarkMode(context, actionBar);
-            tintSearchControls(actionBar, dark ? 0xFFF3F7FD : Color.BLACK);
+            tintSearchControls(actionBar, dark ? 0xFFF3F7FD : LIGHT_HEADER_INK, dark ? 0xFFB4BECC : LIGHT_HEADER_HINT);
             registerHeader(glass);
 
             final SearchButtonGlass groupGlass = new SearchButtonGlass(
@@ -547,6 +551,7 @@ public final class LiquidGlassNav {
                 }
                 if (!ZaloUi.isDarkMode(search.getContext(), search)) {
                     ensureDarkSearchIcons(hostBar);
+                    ensureDarkSearchText(search);
                 }
                 return true;
             };
@@ -589,7 +594,7 @@ public final class LiquidGlassNav {
     }
 
     static void ensureDarkSearchIcons(View view) {
-        if (view == null) return;
+        if (view == null || view instanceof LiquidGlassView) return;
         if (view instanceof ImageView) {
             ImageView iv = (ImageView) view;
             if (iv.getColorFilter() != BLACK_SEARCH_ICON) {
@@ -604,20 +609,39 @@ public final class LiquidGlassNav {
         }
     }
 
-    private static void tintSearchControls(View view, int color) {
-        if (view == null) return;
+    static void ensureDarkSearchText(View view) {
+        if (view == null || view instanceof LiquidGlassView) return;
+        if (view instanceof TextView) {
+            TextView tv = (TextView) view;
+            if (tv.getCurrentTextColor() != LIGHT_HEADER_INK) {
+                tv.setTextColor(LIGHT_HEADER_INK);
+            }
+            if (tv.getCurrentHintTextColor() != LIGHT_HEADER_HINT) {
+                tv.setHintTextColor(LIGHT_HEADER_HINT);
+            }
+        }
+        if (view instanceof ViewGroup) {
+            ViewGroup vg = (ViewGroup) view;
+            for (int i = 0; i < vg.getChildCount(); i++) {
+                ensureDarkSearchText(vg.getChildAt(i));
+            }
+        }
+    }
+
+    private static void tintSearchControls(View view, int color, int hintColor) {
+        if (view == null || view instanceof LiquidGlassView) return;
         if (view instanceof ImageView) {
             ((ImageView) view).setColorFilter(color);
         }
         if (view instanceof TextView) {
             TextView tv = (TextView) view;
             tv.setTextColor(color);
-            tv.setHintTextColor(color);
+            tv.setHintTextColor(hintColor);
         }
         if (view instanceof ViewGroup) {
             ViewGroup vg = (ViewGroup) view;
             for (int i = 0; i < vg.getChildCount(); i++) {
-                tintSearchControls(vg.getChildAt(i), color);
+                tintSearchControls(vg.getChildAt(i), color, hintColor);
             }
         }
     }
@@ -703,7 +727,8 @@ public final class LiquidGlassNav {
                 circle = new LiquidGlassView(host.getContext());
                 circle.setCornerRadius(diameter / 2f);
                 circle.setBackdropSource(pager);
-                circle.setSampleBelowSource(true);
+                circle.setSampleBelowSource(false);
+                circle.setSampleNearestSourceEdge(false);
                 circle.setDynamicBackground(true);
                 circle.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
                 host.addView(circle, 0, new FrameLayout.LayoutParams(
@@ -1158,7 +1183,12 @@ public final class LiquidGlassNav {
 
     private static int id(View view, String name) {
         Context context = view.getContext();
-        return context.getResources().getIdentifier(name, "id", context.getPackageName());
+        String pkg = context.getPackageName();
+        int resId = context.getResources().getIdentifier(name, "id", pkg);
+        if (resId == 0 && !"com.zing.zalo".equals(pkg)) {
+            resId = context.getResources().getIdentifier(name, "id", "com.zing.zalo");
+        }
+        return resId;
     }
 
     static int dp(View view, int value) {

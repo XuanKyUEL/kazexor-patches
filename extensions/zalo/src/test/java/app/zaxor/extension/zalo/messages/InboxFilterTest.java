@@ -252,4 +252,25 @@ public class InboxFilterTest {
         assertTrue(Math.abs(boundary) < Math.abs(normal));
         assertEquals(0f, InboxFilter.computeDampedSwipeOffset(0f, true, 84f), 0f);
     }
+
+    @Test
+    public void listClearancePreventsDockOverlapRecoversFromResetsAndRestoresWhenHidden() {
+        // Overlay mode (dock height 132px, gap 12px): adds 144px cleanly on first pass
+        int first = InboxFilter.computeRequiredListTopPadding(0, 0, 412, 280, 132, true, 12, true);
+        assertEquals(144, first);
+        // Second layout pass with appliedExtra=144 stays idempotent (no double-stacking)
+        assertEquals(144, InboxFilter.computeRequiredListTopPadding(144, 144, 412, 280, 132, true, 12, true));
+        // If Zalo resets paddingTop back to 0 while appliedExtra=144, clearance immediately recovers to 144
+        assertEquals(144, InboxFilter.computeRequiredListTopPadding(0, 144, 412, 280, 132, true, 12, true));
+        // Preserves existing native top padding (20px) + 144px = 164px
+        assertEquals(164, InboxFilter.computeRequiredListTopPadding(20, 0, 412, 280, 132, true, 12, true));
+        assertEquals(164, InboxFilter.computeRequiredListTopPadding(164, 144, 412, 280, 132, true, 12, true));
+        // Disabling the bar restores native top padding (20px)
+        assertEquals(20, InboxFilter.computeRequiredListTopPadding(164, 144, 412, 280, 132, true, 12, false));
+
+        // In-place mode with real physical overlap (dockBottom=390 > listTop=280 -> overlap 110 + 12 gap = 122)
+        assertEquals(122, InboxFilter.computeRequiredListTopPadding(0, 0, 390, 280, 108, false, 12, true));
+        // In-place mode stacked cleanly above list (dockBottom=280 <= listTop=280) -> 0 extra padding
+        assertEquals(0, InboxFilter.computeRequiredListTopPadding(0, 0, 280, 280, 108, false, 12, true));
+    }
 }

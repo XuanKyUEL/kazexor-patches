@@ -177,6 +177,27 @@ public final class ChatScreenGlass {
         return Math.min(needed, Math.max(0, maxExtraPx));
     }
 
+    /**
+     * Pure rightmost-action selector (exposed for unit tests): chooses the candidate with the largest
+     * right edge ({@code left + width}) that lies in the right half of the container, avoiding false
+     * hits on intermediate header slots or misplaced trailing placeholders.
+     */
+    public static int selectRightmostActionIndex(int[] lefts, int[] widths, int containerLeft, int containerWidth) {
+        if (lefts == null || widths == null || lefts.length == 0 || lefts.length != widths.length) return -1;
+        int minRight = containerWidth > 0 ? containerLeft + containerWidth / 2 : Integer.MIN_VALUE;
+        int bestIdx = -1;
+        int bestRight = Integer.MIN_VALUE;
+        for (int i = 0; i < lefts.length; i++) {
+            if (widths[i] <= 0) continue;
+            int right = lefts[i] + widths[i];
+            if (right > minRight && right > bestRight) {
+                bestRight = right;
+                bestIdx = i;
+            }
+        }
+        return bestIdx;
+    }
+
     /** Creates a multi-layer specular Liquid Glass drawable usable on bars, chips, and sheets. */
     public static Drawable createSurfaceDrawable(Context context, boolean dark, boolean softBlur,
             GlassConfig config, float cornerRadiusDp, boolean highLegibility) {
@@ -340,9 +361,18 @@ public final class ChatScreenGlass {
         if (window == null) return;
         boolean dark = ZaloUi.isDarkMode(context, anchor);
         int desiredState = dark ? 1 : 2;
+        boolean appearanceMatches = true;
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+            WindowInsetsController controller = window.getInsetsController();
+            if (controller != null) {
+                int lightFlag = WindowInsetsController.APPEARANCE_LIGHT_STATUS_BARS;
+                int desiredAppearance = dark ? 0 : lightFlag;
+                appearanceMatches = (controller.getSystemBarsAppearance() & lightFlag) == desiredAppearance;
+            }
+        }
         synchronized (LOCK) {
             Integer prev = STATUS_BAR_STATE.get(window);
-            if (prev != null && prev == desiredState && window.getStatusBarColor() == Color.TRANSPARENT) {
+            if (prev != null && prev == desiredState && appearanceMatches && window.getStatusBarColor() == Color.TRANSPARENT) {
                 return;
             }
             STATUS_BAR_STATE.put(window, desiredState);
@@ -373,7 +403,11 @@ public final class ChatScreenGlass {
 
     static View find(View root, String idName) {
         if (root == null || idName == null) return null;
-        int id = root.getResources().getIdentifier(idName, "id", root.getContext().getPackageName());
+        String pkg = root.getContext().getPackageName();
+        int id = root.getResources().getIdentifier(idName, "id", pkg);
+        if (id == 0 && !"com.zing.zalo".equals(pkg)) {
+            id = root.getResources().getIdentifier(idName, "id", "com.zing.zalo");
+        }
         return id == 0 ? null : root.findViewById(id);
     }
 
@@ -477,9 +511,8 @@ public final class ChatScreenGlass {
         final View initialTitle = headerButton(header, "getMiddleTitleItem");
         final View initialSubtitle = headerButton(header, "getMiddleSubTitleItem");
         final float density = composerView.getResources().getDisplayMetrics().density;
-        final WeakHashMap<View, Boolean> tintedIcons = new WeakHashMap<>();
+        final WeakHashMap<View, Object> tintedIcons = new WeakHashMap<>();
         final WeakHashMap<View, int[]> headerStartPaddings = new WeakHashMap<>();
-        final int[] rightBtnLoc = new int[2];
         final int[] actionBtnLoc = new int[2];
         final int[] titleLoc = new int[2];
 
@@ -492,15 +525,15 @@ public final class ChatScreenGlass {
                 return true;
             }
             boolean dark = ZaloUi.isDarkMode(ctx, root);
-            View rightHeaderBtn = findHeaderRightButton(headerRef);
+            View backBtn = initialBack != null && initialBack.isShown()
+                ? initialBack : headerButton(headerRef, "getLeadingButton");
+            View title = initialTitle != null && initialTitle.isShown()
+                ? initialTitle : headerButton(headerRef, "getMiddleTitleItem");
+            View subtitle = initialSubtitle != null && initialSubtitle.isShown()
+                ? initialSubtitle : headerButton(headerRef, "getMiddleSubTitleItem");
+            View rightHeaderBtn = findHeaderRightButton(headerRef, backBtn, title, subtitle);
 
             if (headerRef.isShown() && headerRef.getWidth() > 0 && headerRef.getHeight() > 0) {
-                View backBtn = initialBack != null && initialBack.isShown()
-                    ? initialBack : headerButton(headerRef, "getLeadingButton");
-                View title = initialTitle != null && initialTitle.isShown()
-                    ? initialTitle : headerButton(headerRef, "getMiddleTitleItem");
-                View subtitle = initialSubtitle != null && initialSubtitle.isShown()
-                    ? initialSubtitle : headerButton(headerRef, "getMiddleSubTitleItem");
                 headerStrip.header(backBtn, title, rightHeaderBtn);
                 if (backBtn != null && backBtn.isShown() && headerStrip.hasCenterPill()) {
                     alignHeaderTitleInset(
@@ -513,56 +546,36 @@ public final class ChatScreenGlass {
                     LiquidGlassNav.applySearchStatusBar(headerRef);
                 }
                 if (!dark) {
-                    makeHeaderTextReadable(title, density);
-                    makeHeaderTextReadable(subtitle, density);
-                    LiquidGlassNav.ensureDarkSearchIcons(headerRef);
-                    if (backBtn != null && !tintedIcons.containsKey(backBtn)) {
-                        SearchScreenGlass.tintButton(backBtn, Color.BLACK);
-                        tintedIcons.put(backBtn, Boolean.TRUE);
-                    }
-                    if (rightHeaderBtn != null && rightHeaderBtn.getParent() instanceof ViewGroup) {
-                        ViewGroup actions = (ViewGroup) rightHeaderBtn.getParent();
-                        for (int i = 0; i < actions.getChildCount(); i++) {
-                            View child = actions.getChildAt(i);
-                            if (!tintedIcons.containsKey(child) && tintChatIcon(child)) {
-                                tintedIcons.put(child, Boolean.TRUE);
-                            }
-                        }
-                    }
+                    makeHeaderTextReadable(title, density, false);
+                    makeHeaderTextReadable(subtitle, density, true);
+                    tintHeaderActionControls(headerRef, backBtn, title, subtitle,
+                        LiquidGlassNav.LIGHT_HEADER_INK, tintedIcons);
+                } else {
+                    clearHeaderTextHalo(title);
+                    clearHeaderTextHalo(subtitle);
                 }
             } else {
                 headerStrip.hide();
             }
 
             if (inputView.isShown() && emojiBtn.isShown() && inputView.getHeight() > 0) {
-                View rightAction = pickActiveRightAction(sendBtn, galleryBtn, voiceBtn);
+                View richTextBtn = composerHost.findViewWithTag("zaxor_rich_text_aa");
+                compactActions(attachBtn, richTextBtn, voiceBtn, galleryBtn, sendBtn);
+                resetActionTranslations(sendBtn, galleryBtn, voiceBtn, attachBtn, richTextBtn);
+                restoreMicrophone(voiceBtn, Math.round(24f * density));
+
+                View rightAction = pickActiveRightAction(sendBtn, galleryBtn, voiceBtn, attachBtn, actionBtnLoc);
                 if (rightAction != null && rightAction.isShown() && rightAction.getWidth() > 0) {
-                    View richTextBtn = composerHost.findViewWithTag("zaxor_rich_text_aa");
-                    compactActions(attachBtn, richTextBtn, voiceBtn, galleryBtn, sendBtn);
-                    restoreMicrophone(voiceBtn, Math.round(24f * density));
-
-                    float shiftX = Math.round(4f * density);
-                    if (rightHeaderBtn != null && rightHeaderBtn.isShown() && rightHeaderBtn.getWidth() > 0) {
-                        rightHeaderBtn.getLocationInWindow(rightBtnLoc);
-                        rightAction.getLocationInWindow(actionBtnLoc);
-                        int headerCenterX = rightBtnLoc[0] + rightHeaderBtn.getWidth() / 2;
-                        int baseActionCenterX = actionBtnLoc[0] + rightAction.getWidth() / 2
-                            - Math.round(rightAction.getTranslationX());
-                        shiftX = headerCenterX - baseActionCenterX;
-                    }
-                    if (rightAction.getTranslationX() != shiftX) {
-                        rightAction.setTranslationX(shiftX);
-                    }
-
                     composerStrip.composer(emojiBtn, inputView, rightAction);
                     clearBackground(composerHost);
                     clearComposerSeparator(composerHost);
-                    if (!dark) {
-                        LiquidGlassNav.ensureDarkSearchIcons(composerHost);
-                        if (inputView instanceof TextView) {
-                            TextView tv = (TextView) inputView;
-                            if (tv.getCurrentTextColor() != Color.BLACK) tv.setTextColor(Color.BLACK);
-                            if (tv.getCurrentHintTextColor() != Color.BLACK) tv.setHintTextColor(Color.BLACK);
+                    if (!dark && inputView instanceof TextView) {
+                        TextView tv = (TextView) inputView;
+                        if (isPaleColor(tv.getCurrentTextColor())) {
+                            tv.setTextColor(LiquidGlassNav.LIGHT_HEADER_INK);
+                        }
+                        if (isPaleColor(tv.getCurrentHintTextColor())) {
+                            tv.setHintTextColor(LiquidGlassNav.LIGHT_HEADER_HINT);
                         }
                     }
                     if (composerHost.getParent() instanceof FrameLayout) {
@@ -611,58 +624,216 @@ public final class ChatScreenGlass {
         return true;
     }
 
-    private static View pickActiveRightAction(View sendBtn, View galleryBtn, View voiceBtn) {
-        if (sendBtn != null && sendBtn.isShown() && sendBtn.getWidth() > 0) return sendBtn;
-        if (galleryBtn != null && galleryBtn.isShown() && galleryBtn.getWidth() > 0) return galleryBtn;
-        if (voiceBtn != null && voiceBtn.isShown() && voiceBtn.getWidth() > 0) return voiceBtn;
-        return null;
-    }
-
-    /**
-     * Resolves the rightmost trailing action button in Zalo's chat {@code ZdsActionBar} without
-     * relying on version-specific obfuscated {@code ChatView} field names.
-     */
-    private static View findHeaderRightButton(View header) {
-        View trailing = headerButton(header, "getTrailingButton");
-        if (trailing != null && trailing.isShown() && trailing.getWidth() > 0) {
-            return trailing;
-        }
-        if (!(header instanceof ViewGroup)) return null;
-        int[] bestRight = new int[] { Integer.MIN_VALUE };
-        View[] bestView = new View[1];
-        int[] loc = new int[2];
-        findRightmostChatAction((ViewGroup) header, loc, bestRight, bestView);
-        return bestView[0];
-    }
-
-    private static void findRightmostChatAction(ViewGroup group, int[] loc, int[] bestRight, View[] bestView) {
-        for (int i = 0; i < group.getChildCount(); i++) {
-            View child = group.getChildAt(i);
-            if (!child.isShown() || child.getWidth() <= 0) continue;
-            if (CHAT_ACTION_BUTTON_CLASS.equals(child.getClass().getName())) {
-                child.getLocationInWindow(loc);
-                int rightEdge = loc[0] + child.getWidth();
-                if (rightEdge > bestRight[0]) {
-                    bestRight[0] = rightEdge;
-                    bestView[0] = child;
-                }
-            } else if (child instanceof ViewGroup) {
-                findRightmostChatAction((ViewGroup) child, loc, bestRight, bestView);
+    private static void resetActionTranslations(View... views) {
+        for (View view : views) {
+            if (view != null && view.getTranslationX() != 0f) {
+                view.setTranslationX(0f);
             }
         }
     }
 
-    private static void makeHeaderTextReadable(View view, float density) {
+    private static View pickActiveRightAction(View sendBtn, View galleryBtn, View voiceBtn, View attachBtn, int[] loc) {
+        if (sendBtn != null && sendBtn.isShown() && sendBtn.getWidth() > 0) return sendBtn;
+        View[] candidates = new View[] { galleryBtn, voiceBtn, attachBtn };
+        View rightmost = null;
+        int bestRight = Integer.MIN_VALUE;
+        for (View v : candidates) {
+            if (v == null || !v.isShown() || v.getWidth() <= 0) continue;
+            v.getLocationInWindow(loc);
+            int right = loc[0] + v.getWidth() - Math.round(v.getTranslationX());
+            if (right > bestRight) {
+                bestRight = right;
+                rightmost = v;
+            }
+        }
+        return rightmost;
+    }
+
+    /**
+     * Resolves the true rightmost visible trailing action button in Zalo's chat {@code ZdsActionBar}
+     * without stopping early on an intermediate {@code getTrailingButton()} slot.
+     */
+    private static View findHeaderRightButton(View header, View backBtn, View title, View subtitle) {
+        if (header == null || !header.isShown() || header.getWidth() <= 0) return null;
+        int[] headerLoc = new int[2];
+        header.getLocationInWindow(headerLoc);
+        int headerLeft = headerLoc[0];
+        int headerWidth = header.getWidth();
+        View titleContainer = resolveTitleContainer(header, backBtn, title, subtitle);
+
+        List<View> candidates = new ArrayList<>(8);
+        View trailing = headerButton(header, "getTrailingButton");
+        if (trailing != null && trailing.isShown() && trailing.getWidth() > 0
+                && trailing != backBtn && trailing != title && trailing != subtitle) {
+            candidates.add(trailing);
+        }
+        if (header instanceof ViewGroup) {
+            collectHeaderRightCandidates((ViewGroup) header, backBtn, title, subtitle, titleContainer, candidates);
+        }
+        if (candidates.isEmpty()) return null;
+
+        int n = candidates.size();
+        int[] lefts = new int[n];
+        int[] widths = new int[n];
+        int[] loc = new int[2];
+        for (int i = 0; i < n; i++) {
+            View c = candidates.get(i);
+            c.getLocationInWindow(loc);
+            lefts[i] = loc[0];
+            widths[i] = c.getWidth();
+        }
+        int best = selectRightmostActionIndex(lefts, widths, headerLeft, headerWidth);
+        return best >= 0 ? candidates.get(best) : candidates.get(0);
+    }
+
+    private static void collectHeaderRightCandidates(
+            ViewGroup group,
+            View backBtn,
+            View title,
+            View subtitle,
+            View titleContainer,
+            List<View> out
+    ) {
+        for (int i = 0; i < group.getChildCount(); i++) {
+            View child = group.getChildAt(i);
+            if (!child.isShown() || child.getWidth() <= 0 || child instanceof LiquidGlassView) continue;
+            if (child == backBtn || child == title || child == subtitle || child == titleContainer) continue;
+            if (CHAT_ACTION_BUTTON_CLASS.equals(child.getClass().getName())) {
+                out.add(child);
+                continue;
+            }
+            if (child instanceof ViewGroup) {
+                ViewGroup vg = (ViewGroup) child;
+                if (vg.getChildCount() == 0 && vg.isClickable()) {
+                    out.add(vg);
+                } else {
+                    collectHeaderRightCandidates(vg, backBtn, title, subtitle, titleContainer, out);
+                }
+            } else if (child instanceof ImageView || (child instanceof TextView && child.isClickable())) {
+                out.add(child);
+            }
+        }
+    }
+
+    private static View resolveTitleContainer(View headerRef, View backBtn, View title, View subtitle) {
+        if (title == null) return null;
+        View cur = title;
+        while (cur.getParent() instanceof ViewGroup && cur.getParent() != headerRef) {
+            ViewGroup p = (ViewGroup) cur.getParent();
+            if (backBtn != null && isAncestorOf(p, backBtn)) break;
+            if (containsChatActionButton(p)) break;
+            cur = p;
+        }
+        return cur != title ? cur : null;
+    }
+
+    private static boolean containsChatActionButton(ViewGroup group) {
+        for (int i = 0; i < group.getChildCount(); i++) {
+            View child = group.getChildAt(i);
+            if (CHAT_ACTION_BUTTON_CLASS.equals(child.getClass().getName())) return true;
+            if (child instanceof ViewGroup && containsChatActionButton((ViewGroup) child)) return true;
+        }
+        return false;
+    }
+
+    private static boolean isPaleColor(int argb) {
+        int r = (argb >> 16) & 0xFF;
+        int g = (argb >> 8) & 0xFF;
+        int b = argb & 0xFF;
+        return (r * 299 + g * 587 + b * 114) / 1000 > 180;
+    }
+
+    private static void makeHeaderTextReadable(View view, float density, boolean muted) {
         if (!(view instanceof TextView)) return;
         TextView tv = (TextView) view;
-        if (tv.getCurrentTextColor() != Color.BLACK) {
-            tv.setTextColor(Color.BLACK);
+        int ink = muted ? LiquidGlassNav.LIGHT_HEADER_HINT : LiquidGlassNav.LIGHT_HEADER_INK;
+        if (tv.getCurrentTextColor() != ink) {
+            tv.setTextColor(ink);
         }
-        float radius = Math.max(1f, density);
-        int halo = 0xEEFFFFFF;
+        float radius = Math.max(1f, density * 0.75f);
+        int halo = 0xAAFFFFFF;
         if (tv.getShadowRadius() != radius || tv.getShadowColor() != halo
                 || tv.getShadowDx() != 0f || tv.getShadowDy() != 0f) {
             tv.setShadowLayer(radius, 0f, 0f, halo);
+        }
+    }
+
+    private static void clearHeaderTextHalo(View view) {
+        if (!(view instanceof TextView)) return;
+        TextView tv = (TextView) view;
+        if (tv.getShadowRadius() != 0f) {
+            tv.setShadowLayer(0f, 0f, 0f, 0);
+        }
+    }
+
+    /**
+     * Tints monochrome navigation & trailing action icons in the chat header for Light Mode while
+     * strictly skipping the middle title/avatar container (preserving user avatars & verified badges).
+     */
+    private static void tintHeaderActionControls(
+            View headerRef,
+            View backBtn,
+            View title,
+            View subtitle,
+            int color,
+            WeakHashMap<View, Object> tintedCache
+    ) {
+        if (backBtn != null) {
+            tintHeaderActionLeaf(backBtn, color, tintedCache);
+        }
+        if (!(headerRef instanceof ViewGroup)) return;
+        View titleContainer = resolveTitleContainer(headerRef, backBtn, title, subtitle);
+        tintHeaderActionsWalk((ViewGroup) headerRef, backBtn, title, subtitle, titleContainer, color, tintedCache);
+    }
+
+    private static void tintHeaderActionsWalk(
+            ViewGroup group,
+            View backBtn,
+            View title,
+            View subtitle,
+            View titleContainer,
+            int color,
+            WeakHashMap<View, Object> tintedCache
+    ) {
+        for (int i = 0; i < group.getChildCount(); i++) {
+            View child = group.getChildAt(i);
+            if (child instanceof LiquidGlassView || child == title || child == subtitle || child == titleContainer) {
+                continue;
+            }
+            if (child == backBtn) {
+                tintHeaderActionLeaf(child, color, tintedCache);
+                continue;
+            }
+            if (CHAT_ACTION_BUTTON_CLASS.equals(child.getClass().getName())) {
+                tintChatIcon(child, color, tintedCache);
+                continue;
+            }
+            if (child instanceof ViewGroup) {
+                tintHeaderActionsWalk((ViewGroup) child, backBtn, title, subtitle, titleContainer, color, tintedCache);
+            } else {
+                tintHeaderActionLeaf(child, color, tintedCache);
+            }
+        }
+    }
+
+    private static void tintHeaderActionLeaf(View view, int color, WeakHashMap<View, Object> tintedCache) {
+        if (view == null || view instanceof LiquidGlassView) return;
+        if (CHAT_ACTION_BUTTON_CLASS.equals(view.getClass().getName())) {
+            tintChatIcon(view, color, tintedCache);
+            return;
+        }
+        if (view instanceof ImageView) {
+            ImageView iv = (ImageView) view;
+            Drawable d = iv.getDrawable();
+            if (d != null && tintedCache.get(iv) != d) {
+                iv.setColorFilter(color, android.graphics.PorterDuff.Mode.SRC_IN);
+                tintedCache.put(iv, d);
+            }
+        } else if (view instanceof TextView) {
+            if (!Integer.valueOf(color).equals(tintedCache.get(view))) {
+                SearchScreenGlass.tintButton(view, color);
+                tintedCache.put(view, Integer.valueOf(color));
+            }
         }
     }
 
@@ -756,7 +927,7 @@ public final class ChatScreenGlass {
         paddedState.clear();
     }
 
-    private static boolean tintChatIcon(View view) {
+    private static boolean tintChatIcon(View view, int color, WeakHashMap<View, Object> tintedCache) {
         if (view == null || !CHAT_ACTION_BUTTON_CLASS.equals(view.getClass().getName())) {
             return false;
         }
@@ -765,7 +936,9 @@ public final class ChatScreenGlass {
             getIcon.setAccessible(true);
             Object icon = getIcon.invoke(view);
             if (!(icon instanceof Drawable)) return false;
-            ((Drawable) icon).setTint(Color.BLACK);
+            if (tintedCache.get(view) == icon) return true;
+            ((Drawable) icon).setTint(color);
+            tintedCache.put(view, icon);
             view.invalidate();
             return true;
         } catch (ReflectiveOperationException | RuntimeException ignored) {
@@ -829,7 +1002,8 @@ public final class ChatScreenGlass {
             for (int i = 0; i < pieces.length; i++) {
                 LiquidGlassView piece = new LiquidGlassView(getContext());
                 piece.setBackdropSource(backdropSource);
-                piece.setSampleNearestSourceEdge(true);
+                piece.setSampleBelowSource(false);
+                piece.setSampleNearestSourceEdge(false);
                 piece.setDynamicBackground(true);
                 piece.setCornerRadius(dp(24));
                 piece.setVisibility(View.INVISIBLE);
@@ -841,9 +1015,9 @@ public final class ChatScreenGlass {
                     GradientDrawable rim = new GradientDrawable(
                         GradientDrawable.Orientation.TOP_BOTTOM,
                         dark ? new int[] { 0x1AFFFFFF, 0x04FFFFFF, 0x0BFFFFFF }
-                             : new int[] { 0x36FFFFFF, 0x08FFFFFF, 0x14FFFFFF });
+                             : new int[] { 0x48FFFFFF, 0x10FFFFFF, 0x1CFFFFFF });
                     rim.setCornerRadius(dp(20));
-                    rim.setStroke(Math.max(1, dp(1)), dark ? 0x54FFFFFF : 0x4E25374D);
+                    rim.setStroke(Math.max(1, dp(1)), dark ? 0x54FFFFFF : 0x3625374D);
                     piece.setForeground(rim);
                 }
             }
@@ -1113,8 +1287,9 @@ public final class ChatScreenGlass {
             }
             underlay.setCornerRadius(rounded ? ZaloUi.px(context, 18) : 0f);
             underlay.setBackdropSource(backdropSource);
-            underlay.setSampleNearestSourceEdge(true);
-            underlay.setBackdropBaseColor(LiquidGlassNav.resolveBackdropBaseColor(target, context));
+            underlay.setSampleBelowSource(false);
+            underlay.setSampleNearestSourceEdge(false);
+            underlay.setBackdropBaseColor(dark ? LiquidGlassNav.DARK_GLASS_BASE_COLOR : LiquidGlassNav.LIGHT_GLASS_BASE_COLOR);
             underlay.setDynamicBackground(true);
             LiquidGlassNav.styleSurface(underlay, context, dark, softBlur);
             target.setBackground(null);
