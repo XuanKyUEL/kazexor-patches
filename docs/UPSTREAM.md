@@ -1,7 +1,7 @@
 # Upstream Projects & Community Patch Bundles
 
 > **Scope:** Complete, URL-verified upstream attribution directory for the **4 applications** currently distributed in KazeXor Patches (`Zalo`, `Locket Widget`, `Netflix`, and `Google Photos`), separated cleanly from third-party libraries and historical removed-app attributions.  
-> **Companion Documents:** [`README.md`](../README.md#upstream-projects-and-attribution) · [`docs/PROVENANCE.md`](PROVENANCE.md) · [`THIRD_PARTY_NOTICES.md`](../THIRD_PARTY_NOTICES.md) · [`NOTICE`](../NOTICE)
+> **Companion Documents:** [`README.md`](../README.md#license) · [`docs/PROVENANCE.md`](PROVENANCE.md) · [`THIRD_PARTY_NOTICES.md`](../THIRD_PARTY_NOTICES.md) · [`NOTICE`](../NOTICE)
 
 All active upstream links below were verified live against GitHub on `2026-12-10`.
 
