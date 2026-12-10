@@ -1,3 +1,21 @@
+## [1.96.0](https://github.com/k4z3x0r/kazexor-patches/compare/v1.95.0...v1.96.0) (2026-12-10)
+
+### ✨ New Features
+
+* **portfolio:** remove 15 overlapping third-party apps and focus bundle on 4 apps (408 patches) ([0783a47](https://github.com/k4z3x0r/kazexor-patches/commit/0783a47a65f561ec4d2d2ee12ac7c924c0355653)), closes [#58](https://github.com/k4z3x0r/kazexor-patches/issues/58)
+
+### 🐛 Bug Fixes
+
+* **tiktok:** hook all three static count formatters via matchAll() in Show exact counts ([d3637ed](https://github.com/k4z3x0r/kazexor-patches/commit/d3637edd529016a9485c835cc02af3d5c90219ab))
+* **zalo,ci:** add GitHub fallback for offline feedback gateway ([#30](https://github.com/k4z3x0r/kazexor-patches/issues/30)) and prune retired apps in version watch ([#39](https://github.com/k4z3x0r/kazexor-patches/issues/39)) ([7ae6270](https://github.com/k4z3x0r/kazexor-patches/commit/7ae627064ac16add543d87f196bf8f597a382e5e))
+* **zalo:** keep the glass chat composer under the gallery and panels above it ([703cc7e](https://github.com/k4z3x0r/kazexor-patches/commit/703cc7e2e8f5f4cb032042a36b4375527e90212c))
+* **zalo:** lay the Mini Chat out again when the keyboard opens or closes ([16cd5b7](https://github.com/k4z3x0r/kazexor-patches/commit/16cd5b790887d3f18fd313a3745609661d268c8b))
+* **zalo:** put the Mini Chat composer on top of the keyboard from the chat's position ([5d3d9d8](https://github.com/k4z3x0r/kazexor-patches/commit/5d3d9d8749b4ffe1029fd2f3860db9361bb63ec2))
+
+### 🚀 Updated App Support
+
+* **portfolio:** pin all 19 apps to single latest official Google Play stable versions ([612276d](https://github.com/k4z3x0r/kazexor-patches/commit/612276d708c2612574766765efbec73c305a13ad))
+
 ## [1.96.0-dev.1](https://github.com/k4z3x0r/kazexor-patches/compare/v1.95.1-dev.2...v1.96.0-dev.1) (2026-12-10)
 
 ### ✨ New Features
