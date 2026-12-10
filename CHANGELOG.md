@@ -1,3 +1,9 @@
+## [1.98.0-dev.1](https://github.com/k4z3x0r/kazexor-patches/compare/v1.97.0...v1.98.0-dev.1) (2026-12-10)
+
+### ✨ New Features
+
+* **netflix:** replace libnfkill.so with clean-room W^X BTI/PAC libkxguard.so & PatchCatalogExporter ([0e73cd3](https://github.com/k4z3x0r/kazexor-patches/commit/0e73cd3496cdcf0f50bb5ec28a6443f05e5624de))
+
 ## [1.97.0-dev.3](https://github.com/k4z3x0r/kazexor-patches/compare/v1.97.0-dev.2...v1.97.0-dev.3) (2026-12-10)
 
 ### ✨ New Features
