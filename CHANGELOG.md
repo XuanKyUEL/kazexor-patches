@@ -1,3 +1,9 @@
+## [1.93.0](https://github.com/k4z3x0r/kazexor-patches/compare/v1.92.0...v1.93.0) (2026-12-10)
+
+### ✨ New Features
+
+* **portfolio:** remove 29 apps and consolidate suite to 20 apps (1,466 patches) ([9147003](https://github.com/k4z3x0r/kazexor-patches/commit/9147003efb82bafec486f2678198074c19d4ff51))
+
 ## [1.92.0](https://github.com/k4z3x0r/kazexor-patches/compare/v1.91.0...v1.92.0) (2026-12-10)
 
 ### ✨ New Features
