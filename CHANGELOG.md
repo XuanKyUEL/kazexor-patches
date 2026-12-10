@@ -1,3 +1,9 @@
+## [1.88.0](https://github.com/k4z3x0r/kazexor-patches/compare/v1.87.0...v1.88.0) (2026-12-10)
+
+### ✨ New Features
+
+* **zalo:** upgrade iOS 26 Liquid Glass floating search pill, circular QR/+ buttons, 75% icon-only dock, and 3-piece Chat/Search strips ([133dece](https://github.com/k4z3x0r/kazexor-patches/commit/133dece898579edaa6fa0d40e1db1ad6fe38da75))
+
 ## [1.87.0](https://github.com/k4z3x0r/kazexor-patches/compare/v1.86.0...v1.87.0) (2026-12-10)
 
 ### ✨ New Features
