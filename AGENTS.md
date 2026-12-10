@@ -53,7 +53,7 @@ All contributors and automated engineering sessions operating in `k4z3x0r/kazexo
 32. **Resolve GitHub issues using real evidence**, citing actual verified root causes, commits, and published releases.
 33. **Never close issues merely to improve statistics** or because a newer release tag exists without verifying the specific report.
 34. **Protect user data and device security**; never request credentials, tokens, private messages, or unnecessary PII; keep diagnostics offline/redacted via `AuroraRedactor`.
-35. **Exclude enforcement-evasion and unacceptable-risk features**: zero root/Xposed dependencies, zero invasive permissions (`SYSTEM_ALERT_WINDOW`, `WRITE_SETTINGS`, `QUERY_ALL_PACKAGES`, `MANAGE_EXTERNAL_STORAGE`), zero paid-tier/DRM/Play-Billing/SSL-pinning/reCAPTCHA/anti-ban/watermark/screenshot-detection/View-Once/covert-unsend-retention bypasses, and fail-closed Chess.com live-match fair play.
+35. **Exclude enforcement-evasion and unacceptable-risk features**: zero root/Xposed dependencies, zero invasive permissions (`SYSTEM_ALERT_WINDOW`, `WRITE_SETTINGS`, `QUERY_ALL_PACKAGES`, `MANAGE_EXTERNAL_STORAGE`), and zero paid-tier/DRM/Play-Billing/SSL-pinning/reCAPTCHA/anti-ban/watermark/screenshot-detection/View-Once/covert-unsend-retention bypasses.
 36. **Never make unsupported accusations against other developers** or automatically file external reports without credible implementation-level evidence and owner review.
 37. **Save persistent engineering checkpoints** under `engineering/` after every meaningful milestone.
 38. **Maintain release manifests and rollback procedures** linking source revisions, artifacts, hashes, and verified issues.
@@ -62,4 +62,4 @@ All contributors and automated engineering sessions operating in `k4z3x0r/kazexo
 
 ## Technical Safety Invariants
 
-- **Zero Hardcoded Obfuscation:** No hardcoded `LX/*`, `Lp/*`, or `0x7f......` hex IDs; guard `RETURN_VOID` parameter hooks via `ReturnVoidSafety` / `ReturnHookSafety`; outline Android API 28+ calls; keep Discord `bootstrap.js` strictly 7-bit ASCII ES5.
+- **Zero Hardcoded Obfuscation:** No hardcoded `LX/*`, `Lp/*`, or `0x7f......` hex IDs; guard `RETURN_VOID` parameter hooks via `ReturnVoidSafety` / `ReturnHookSafety`; outline Android API 28+ calls.

@@ -24,7 +24,7 @@
   ],
   "aurora_keys_per_locale": 204,
   "aurora_total_strings": 50592,
-  "threads_tsv_files": 11,
+  "threads_tsv_files": 0,
   "universal_deliverables": 14,
   "verified_packs_sha256": 248,
   "errors": [],

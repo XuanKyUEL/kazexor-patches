@@ -35,8 +35,6 @@ DIMMER_RE = re.compile(r"(dimmer|night_dimmer|overlay_dim|safe_zone|SafeZone|Nig
 def audit_mini_chat_controls() -> Dict[str, Any]:
     zalo_java = (EXT_DIR / "zalo/src/main/java/app/zaxor/extension/zalo/chat/ChatHeadAction.java").read_text(encoding="utf-8")
     zalo_kt = (PATCH_DIR / "zalo/ChatHeadsPatch.kt").read_text(encoding="utf-8")
-    msg_java = (EXT_DIR / "messenger/src/main/java/app/zaxor/extension/messenger/MessengerVoiceAndStoryHelpers.java").read_text(encoding="utf-8")
-    msg_kt = (PATCH_DIR / "messenger/appearance/EnableChatHeadsAndSplitScreenPatch.kt").read_text(encoding="utf-8")
 
     zalo_checks = {
         "has_max_obscuring_opacity_api31": "getMaximumObscuringOpacityForTouch" in zalo_java,
@@ -59,31 +57,12 @@ def audit_mini_chat_controls() -> Dict[str, Any]:
         ),
         "has_d8_param_reuse_guard": "rememberOverlayContext" in zalo_kt and "lpClobbered" in zalo_kt,
     }
-    messenger_checks = {
-        "has_max_obscuring_opacity_api31": "getMaximumObscuringOpacityForTouch" in msg_java,
-        "has_stacked_opacity_cap": "computeStackedChatHeadOpacityCap" in msg_java,
-        "has_non_touch_modal_enforcement": "CHAT_HEAD_FLAG_NOT_TOUCH_MODAL" in msg_java,
-        "has_dim_behind_strip_on_hidden_or_passthrough": "CHAT_HEAD_FLAG_DIM_BEHIND" in msg_java,
-        "has_bitmask_delta_hide_show_restore": "addedFlagsMask" in msg_java and "clearedFlagsMask" in msg_java,
-        "has_transparent_empty_proxy_collapse": "isTransparentEmptyChatHeadProxy" in msg_java,
-        "has_set_visibility_sync": "setChatHeadVisibilityAndSync" in msg_java and "setChatHeadVisibilityAndSync" in msg_kt,
-        "has_safe_window_add_update_remove": all(
-            k in msg_kt for k in ("safeAddChatHeadView", "safeUpdateChatHeadLayout", "safeRemoveChatHeadView", "safeRemoveChatHeadViewImmediate")
-        ),
-        "has_bubble_ime_inset_fix": "adjustBubbleScreenHeight" in msg_kt,
-    }
     return {
         "zalo": {
             "package": "com.zing.zalo",
             "all_passed": all(zalo_checks.values()),
             "checks": zalo_checks,
             "regression_test": "extensions/zalo/src/test/java/app/zaxor/extension/zalo/chat/ChatHeadActionTest.java",
-        },
-        "messenger": {
-            "package": "com.facebook.orca",
-            "all_passed": all(messenger_checks.values()),
-            "checks": messenger_checks,
-            "regression_test": "extensions/messenger/src/test/java/app/zaxor/extension/messenger/MessengerExtensionTest.java",
         },
     }
 
@@ -133,7 +112,7 @@ def main() -> int:
     mini_chat = audit_mini_chat_controls()
     portfolio_audit = audit_other_apps_overlays()
     risky_total = sum(len(a["risky_findings"]) for a in portfolio_audit)
-    ok = mini_chat["zalo"]["all_passed"] and mini_chat["messenger"]["all_passed"] and risky_total == 0
+    ok = mini_chat["zalo"]["all_passed"] and risky_total == 0
 
     report = {
         "schema": "kazexor-mini-chat-regression-report-v2",
@@ -151,7 +130,7 @@ def main() -> int:
 
     print(
         f"[OVERLAY AUDIT] status={report['status']} "
-        f"zalo={mini_chat['zalo']['all_passed']} messenger={mini_chat['messenger']['all_passed']} "
+        f"zalo={mini_chat['zalo']['all_passed']} "
         f"modules={len(portfolio_audit)} risky={risky_total}"
     )
     for mod in portfolio_audit:

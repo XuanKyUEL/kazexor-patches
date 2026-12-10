@@ -17,27 +17,12 @@ body:
       label: "Target Application / Ứng dụng bị lỗi"
       description: "Select the affected application / Chọn ứng dụng gặp sự cố."
       options:
-        - "Facebook (com.facebook.katana)"
-        - "Messenger (com.facebook.orca)"
         - "Zalo (com.zing.zalo)"
         - "Locket Widget (com.locket.Locket)"
-        - "Google Maps (com.google.android.apps.maps)"
-        - "CapCut (com.lemon.lvoverseas)"
-        - "SoundCloud (com.soundcloud.android)"
         - "Netflix (com.netflix.mediaclient)"
-        - "Threads (com.instagram.barcelona)"
-        - "Spotify (com.spotify.music)"
-        - "Chess.com (com.chess)"
-        - "Discord (com.discord)"
         - "Google Photos (com.google.android.apps.photos)"
-        - "Instagram (com.instagram.android)"
-        - "Tinder (com.tinder)"
-        - "Gmail (com.google.android.gm)"
-        - "TikTok (com.zhiliaoapp.musically)"
-        - "Duolingo (com.duolingo)"
-        - "Facebook Lite (com.facebook.lite)"
         - "Shared UI / Aurora X0R v4.0 / Localization"
-        - "Other supported app (specify below)"
+        - "Other"
     validations:
       required: true
 

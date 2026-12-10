@@ -83,7 +83,6 @@ jobs:
           python3 scripts/verify_return_hooks_audit.py --root . --strict
           python3 scripts/provenance_attribution_gate.py --root . --strict
           python3 scripts/test_provenance_attribution_gate.py
-          node scripts/test_discord_bootstrap.mjs
           python3 scripts/test_device_coordinator.py
           python3 scripts/test_crash_triage_engine.py
           python3 scripts/test_diagnostic_processor.py
@@ -130,7 +129,7 @@ jobs:
         uses: actions/cache@v6
         with:
           path: ~/.m2/repository/org/robolectric
-          key: ${{ runner.os }}-robolectric-${{ hashFiles('extensions/maps/build.gradle.kts') }}
+          key: ${{ runner.os }}-robolectric-${{ hashFiles('extensions/zalo/build.gradle.kts', 'extensions/locket/build.gradle.kts', 'shared-ui/build.gradle.kts') }}
           restore-keys: |
             ${{ runner.os }}-robolectric-
 

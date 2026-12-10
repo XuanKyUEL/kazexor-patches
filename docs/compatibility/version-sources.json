@@ -5,100 +5,12 @@
   "language": "en",
   "packageChannels": [
     {
-      "packageName": "com.chess",
-      "appName": "Chess.com",
-      "sourceType": "google-play",
-      "country": "us",
-      "language": "en",
-      "url": "https://play.google.com/store/apps/details?id=com.chess&hl=en&gl=us"
-    },
-    {
-      "packageName": "com.discord",
-      "appName": "Discord",
-      "sourceType": "google-play",
-      "country": "us",
-      "language": "en",
-      "url": "https://play.google.com/store/apps/details?id=com.discord&hl=en&gl=us"
-    },
-    {
-      "packageName": "com.duolingo",
-      "appName": "Duolingo",
-      "sourceType": "google-play",
-      "country": "us",
-      "language": "en",
-      "url": "https://play.google.com/store/apps/details?id=com.duolingo&hl=en&gl=us"
-    },
-    {
-      "packageName": "com.facebook.katana",
-      "appName": "Facebook",
-      "sourceType": "google-play",
-      "country": "us",
-      "language": "en",
-      "url": "https://play.google.com/store/apps/details?id=com.facebook.katana&hl=en&gl=us"
-    },
-    {
-      "packageName": "com.facebook.lite",
-      "appName": "Facebook Lite",
-      "sourceType": "google-play",
-      "country": "us",
-      "language": "en",
-      "url": "https://play.google.com/store/apps/details?id=com.facebook.lite&hl=en&gl=us"
-    },
-    {
-      "packageName": "com.facebook.orca",
-      "appName": "Messenger",
-      "sourceType": "google-play",
-      "country": "us",
-      "language": "en",
-      "url": "https://play.google.com/store/apps/details?id=com.facebook.orca&hl=en&gl=us"
-    },
-    {
-      "packageName": "com.google.android.apps.maps",
-      "appName": "Google Maps",
-      "sourceType": "google-play",
-      "country": "us",
-      "language": "en",
-      "url": "https://play.google.com/store/apps/details?id=com.google.android.apps.maps&hl=en&gl=us"
-    },
-    {
       "packageName": "com.google.android.apps.photos",
       "appName": "Google Photos",
       "sourceType": "google-play",
       "country": "us",
       "language": "en",
       "url": "https://play.google.com/store/apps/details?id=com.google.android.apps.photos&hl=en&gl=us"
-    },
-    {
-      "packageName": "com.google.android.gm",
-      "appName": "Gmail",
-      "sourceType": "google-play",
-      "country": "us",
-      "language": "en",
-      "url": "https://play.google.com/store/apps/details?id=com.google.android.gm&hl=en&gl=us"
-    },
-    {
-      "packageName": "com.instagram.android",
-      "appName": "Instagram",
-      "sourceType": "google-play",
-      "country": "us",
-      "language": "en",
-      "url": "https://play.google.com/store/apps/details?id=com.instagram.android&hl=en&gl=us"
-    },
-    {
-      "packageName": "com.instagram.barcelona",
-      "appName": "Threads",
-      "sourceType": "google-play",
-      "country": "us",
-      "language": "en",
-      "url": "https://play.google.com/store/apps/details?id=com.instagram.barcelona&hl=en&gl=us"
-    },
-    {
-      "packageName": "com.lemon.lvoverseas",
-      "appName": "CapCut",
-      "sourceType": "google-play",
-      "country": "us",
-      "language": "en",
-      "url": "https://play.google.com/store/apps/details?id=com.lemon.lvoverseas&hl=en&gl=us"
     },
     {
       "packageName": "com.locket.Locket",
@@ -115,38 +27,6 @@
       "country": "us",
       "language": "en",
       "url": "https://play.google.com/store/apps/details?id=com.netflix.mediaclient&hl=en&gl=us"
-    },
-    {
-      "packageName": "com.soundcloud.android",
-      "appName": "SoundCloud",
-      "sourceType": "google-play",
-      "country": "us",
-      "language": "en",
-      "url": "https://play.google.com/store/apps/details?id=com.soundcloud.android&hl=en&gl=us"
-    },
-    {
-      "packageName": "com.spotify.music",
-      "appName": "Spotify",
-      "sourceType": "google-play",
-      "country": "us",
-      "language": "en",
-      "url": "https://play.google.com/store/apps/details?id=com.spotify.music&hl=en&gl=us"
-    },
-    {
-      "packageName": "com.tinder",
-      "appName": "Tinder",
-      "sourceType": "google-play",
-      "country": "us",
-      "language": "en",
-      "url": "https://play.google.com/store/apps/details?id=com.tinder&hl=en&gl=us"
-    },
-    {
-      "packageName": "com.zhiliaoapp.musically",
-      "appName": "TikTok",
-      "sourceType": "google-play",
-      "country": "us",
-      "language": "en",
-      "url": "https://play.google.com/store/apps/details?id=com.zhiliaoapp.musically&hl=en&gl=us"
     },
     {
       "packageName": "com.zing.zalo",

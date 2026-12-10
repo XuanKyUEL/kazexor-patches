@@ -18,7 +18,7 @@ import kotlin.test.assertTrue
  * compiled extension `.mpe` DEX bytecode.
  *
  * Prevents runtime `NoSuchMethodError` / `NoSuchFieldError` / `IllegalAccessError` /
- * `NoClassDefFoundError` regressions across all 19 apps (20 extension modules).
+ * `NoClassDefFoundError` regressions across all 4 apps (4 extension modules).
  */
 class ExtensionBridgeVerificationTest {
 
@@ -79,14 +79,14 @@ class ExtensionBridgeVerificationTest {
             ?.listFiles { f -> f.isFile && f.extension == "mpe" }
             ?.sortedBy { it.name }
             .orEmpty()
-        if (fromResources.size >= 20) return fromResources
+        if (fromResources.size >= 4) return fromResources
 
         val fromExtensions = File(root, "extensions")
             .walkTopDown()
             .filter { it.isFile && it.extension == "mpe" && it.parentFile.name == "morphe" }
             .sortedBy { it.name }
             .toList()
-        if (fromExtensions.size >= 20) return fromExtensions
+        if (fromExtensions.size >= 4) return fromExtensions
 
         return File(root, "patches/build")
             .takeIf { it.isDirectory }
@@ -225,11 +225,7 @@ class ExtensionBridgeVerificationTest {
     }
 
     private fun appModulesFor(app: String, allModules: Map<String, ModuleIndex>): List<ModuleIndex> {
-        val names = when (app) {
-            "maps" -> listOf("maps.mpe", "maps-car.mpe")
-            else -> listOf("$app.mpe")
-        }
-        return names.mapNotNull { allModules[it] }.ifEmpty { allModules.values.toList() }
+        return listOf("$app.mpe").mapNotNull { allModules[it] }.ifEmpty { allModules.values.toList() }
     }
 
     @Test
@@ -237,14 +233,14 @@ class ExtensionBridgeVerificationTest {
         val root = locateRepoRoot()
         val mpeFiles = findBuiltMpeFiles(root)
         assertTrue(
-            mpeFiles.size >= 20,
-            "Expected >= 20 compiled extension .mpe files across all 19 apps (20 modules) before running :patches:test, found ${mpeFiles.size}: ${mpeFiles.map { it.name }}",
+            mpeFiles.size >= 4,
+            "Expected >= 4 compiled extension .mpe files across all 4 apps (4 modules) before running :patches:test, found ${mpeFiles.size}: ${mpeFiles.map { it.name }}",
         )
         val modules = loadMpeModules(mpeFiles)
         val totalClasses = modules.values.sumOf { it.classes.size }
         val totalMethods = modules.values.sumOf { it.methods.size }
         assertTrue(
-            totalClasses >= 100 && totalMethods >= 500,
+            totalClasses >= 50 && totalMethods >= 250,
             "Compiled .mpe index unexpectedly small: $totalClasses classes, $totalMethods methods",
         )
 
@@ -255,12 +251,7 @@ class ExtensionBridgeVerificationTest {
         val sharedConstRe = Regex("""(?:^|\n)\s*(?:internal\s+)?const\s+val\s+([A-Za-z0-9_]+)\s*=\s*"([^"\n]+)"""")
         val templateRe = Regex("""\$\{([A-Za-z0-9_.]+)\}|\$([A-Za-z0-9_]+)""")
         val sharedConstStems = setOf(
-            "Constants", "ExtensionClasses", "MessengerConstants", "SpotifyConstants",
-            "ThreadsConstants", "SoundCloudConstants", "NetflixConstants", "InstagramConstants",
-            "LocketConstants", "TinderConstants", "PhotosConstants", "DiscordConstants",
-            "FacebookConstants", "CapCutConstants",
-            "TikTokConstants", "FacebookLiteConstants", "DuolingoConstants",
-            "GmailConstants",
+            "Constants", "ExtensionClasses", "NetflixConstants", "LocketConstants", "PhotosConstants",
         )
         val dollarSentinel = "\u0001"
 
@@ -313,10 +304,10 @@ class ExtensionBridgeVerificationTest {
 
         // After resolveTemplates, escaped JVM inner-class '$' lives as dollarSentinel (\u0001).
         val invokeRe = Regex(
-            """\b(invoke-(?:static|virtual|direct|interface|super)(?:/range)?)\s*\{[^}\n]*\},\s*(L(?:app/zaxor/extension|app/zaxor/aurora|org/ungoogled|patches/maps/gearslip|app/danielthemaniel|nl/johninnl|app/waze/elevenlabs)/[A-Za-z0-9_/\u0001$]+;)->([A-Za-z0-9_<>\u0001$]+)(\([^)\n]*\)(?:\[*[ZBCSIJFDV]|\[*L[^;\s",\n\\]+;))""",
+            """\b(invoke-(?:static|virtual|direct|interface|super)(?:/range)?)\s*\{[^}\n]*\},\s*(L(?:app/zaxor/extension|app/zaxor/aurora)/[A-Za-z0-9_/\u0001$]+;)->([A-Za-z0-9_<>\u0001$]+)(\([^)\n]*\)(?:\[*[ZBCSIJFDV]|\[*L[^;\s",\n\\]+;))""",
         )
         val fieldRe = Regex(
-            """\b(sget|sput|iget|iput)(?:-[a-z]+)?\s+[^,\n]+,\s*(?:[^,\n]+,\s*)?(L(?:app/zaxor/extension|app/zaxor/aurora|org/ungoogled|patches/maps/gearslip|app/danielthemaniel|nl/johninnl|app/waze/elevenlabs)/[A-Za-z0-9_/\u0001$]+;)->([A-Za-z0-9_\u0001$]+):(\[*[ZBCSIJFD]|\[*L[^;\s",\n\\]+;)""",
+            """\b(sget|sput|iget|iput)(?:-[a-z]+)?\s+[^,\n]+,\s*(?:[^,\n]+,\s*)?(L(?:app/zaxor/extension|app/zaxor/aurora)/[A-Za-z0-9_/\u0001$]+;)->([A-Za-z0-9_\u0001$]+):(\[*[ZBCSIJFD]|\[*L[^;\s",\n\\]+;)""",
         )
 
         val issues = mutableListOf<String>()
@@ -414,8 +405,8 @@ class ExtensionBridgeVerificationTest {
         }
 
         assertTrue(
-            checkedInvokes >= 500,
-            "Expected >= 500 verified extension DEX bridge invocations across all 19 apps (20 extension modules), only checked $checkedInvokes",
+            checkedInvokes >= 100,
+            "Expected >= 100 verified extension DEX bridge invocations across all 4 apps (4 extension modules), only checked $checkedInvokes",
         )
         assertTrue(
             dynamicSkipped <= 120,

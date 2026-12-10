@@ -205,7 +205,7 @@ def validate_threads_tsv(root: pathlib.Path) -> Dict[str, Any]:
     warnings: List[str] = []
     files_checked = 0
     if not tsv_dir.is_dir():
-        return {"errors": [], "warnings": ["Threads l10n directory not found"], "files": 0}
+        return {"errors": [], "warnings": [], "files": 0}
 
     for p in sorted(tsv_dir.glob("*.tsv")):
         files_checked += 1
