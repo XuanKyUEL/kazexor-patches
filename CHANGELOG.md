@@ -1,3 +1,9 @@
+## [1.94.0](https://github.com/k4z3x0r/kazexor-patches/compare/v1.93.0...v1.94.0) (2026-12-10)
+
+### ✨ New Features
+
+* **messenger:** curate 85 flagship patches with default iOS 27.3 Liquid Glass, fix 590 ModularSync read receipts & drop 82 broken/bloat patches ([7fc7121](https://github.com/k4z3x0r/kazexor-patches/commit/7fc7121b275d37232d72edcdd49807da0dd047c4))
+
 ## [1.93.0](https://github.com/k4z3x0r/kazexor-patches/compare/v1.92.0...v1.93.0) (2026-12-10)
 
 ### ✨ New Features
