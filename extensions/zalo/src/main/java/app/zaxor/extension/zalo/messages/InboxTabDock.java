@@ -332,7 +332,7 @@ public final class InboxTabDock extends LiquidGlassView {
             setCornerRadius(dpf(ctx, DOCK_CORNER_DP));
             setDynamicBackground(true);
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
-                setBackdropBaseColor(dark ? 0xFF1F232B : 0xFFF3F6FA);
+                setBackdropBaseColor(dark ? 0xFF172030 : 0xFFEEF5FF);
                 LiquidGlassNav.styleSurface(this, ctx, dark, softBlur);
                 setBackground(null);
             } else {
@@ -450,7 +450,7 @@ public final class InboxTabDock extends LiquidGlassView {
         boolean canAdd = tagsEnabled && (customTags == null || customTags.size() < ChatTags.MAX_TAGS);
         addButton.setVisibility(canAdd ? View.VISIBLE : View.GONE);
         addButton.setContentDescription(vietnamese ? "Th\u00eam tab t\u00f9y ch\u1ec9nh" : "Add custom tab");
-        addButton.setTextColor(dark ? 0xFFE3E9F2 : 0xFF2B3A4B);
+        addButton.setTextColor(ZaloUi.accentColor(dark));
 
         boolean keyChanged = nextKey != null && selectedKey != null && !nextKey.equals(selectedKey);
         selectTabView(nextSelected, nextKey, nextAccent);

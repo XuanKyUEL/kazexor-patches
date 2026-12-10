@@ -437,6 +437,8 @@ public final class ZaxorPrefs {
     public static final String CHAT_FOCUS_HIDE_HEADER = "chat_focus_hide_header";
     /** Child of {@link #CHAT_FOCUS_READER}: show quick jump up/down buttons alongside Focus Reader; default on. */
     public static final String CHAT_QUICK_JUMP = "chat_quick_jump";
+    /** Persisted vertical drag offset (dp) of the floating Focus Reader capsule from its default resting position. */
+    public static final String CHAT_FOCUS_OFFSET_Y_DP = "chat_focus_offset_y_dp";
     /** Show Google Photos / system photo picker button next to gallery in Wall/Timeline comments; default on. */
     public static final String WALL_COMMENT_GOOGLE_PHOTOS = "wall_comment_google_photos";
     /** Wave V: Require two-tap confirmation before unfriend, leave group, or chat wipe; default on. */

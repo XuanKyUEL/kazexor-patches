@@ -212,4 +212,85 @@ public class ChatHeaderPaddingRobolectricTest {
         assertEquals("Drop center must align directly with equal-width slot 0 icon center",
             expectedSlot0Center, actualDropCenter, 2f);
     }
+
+    @Test
+    public void dockBadgeCenteringStripsStalePaddingAndShapesSecondaryBadgesUniformly() {
+        float density = activity.getResources().getDisplayMetrics().density;
+        int dockWidth = Math.round(300f * density);
+        int dockHeight = Math.round(52f * density);
+
+        LiquidGlassView pill = new LiquidGlassView(activity);
+        FrameLayout tabBar = new FrameLayout(activity);
+        LinearLayout row = new LinearLayout(activity);
+        row.setOrientation(LinearLayout.HORIZONTAL);
+
+        // Tab 0: has crookedly-padded "5+" badge; Tab 1: plain label "Bạn" (no bg); Tab 2: tall "N" badge
+        TextView msgBadge = new TextView(activity);
+        msgBadge.setText("5+");
+        msgBadge.setPadding(12, 4, 2, 10);
+        msgBadge.setBackground(new android.graphics.drawable.ColorDrawable(0xFFFF0000));
+
+        TextView plainLabel = new TextView(activity);
+        plainLabel.setText("B\u1ea1n");
+
+        TextView feedBadge = new TextView(activity);
+        feedBadge.setText("N");
+        feedBadge.setPadding(0, 8, 0, 8);
+        feedBadge.setBackground(new android.graphics.drawable.ColorDrawable(0xFFFF0000));
+
+        for (int i = 0; i < 3; i++) {
+            FrameLayout tab = new FrameLayout(activity);
+            FrameLayout iconGroup = new FrameLayout(activity);
+            iconGroup.addView(new View(activity), new FrameLayout.LayoutParams(
+                Math.round(24f * density), Math.round(24f * density)));
+            tab.addView(iconGroup, new FrameLayout.LayoutParams(
+                ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+            if (i == 0) {
+                tab.addView(msgBadge, new FrameLayout.LayoutParams(
+                    Math.round(18f * density), Math.round(18f * density)));
+            } else if (i == 1) {
+                tab.addView(plainLabel, new FrameLayout.LayoutParams(
+                    ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+            } else {
+                tab.addView(feedBadge, new FrameLayout.LayoutParams(
+                    Math.round(12f * density), Math.round(22f * density)));
+            }
+            row.addView(tab, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.MATCH_PARENT, 1f));
+        }
+        tabBar.addView(row, new FrameLayout.LayoutParams(
+            ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
+        pill.addView(tabBar, new FrameLayout.LayoutParams(
+            ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
+
+        View pager = new View(activity);
+        FrameLayout root = new FrameLayout(activity);
+        root.addView(pager, new FrameLayout.LayoutParams(dockWidth, dockHeight));
+        root.addView(pill, new FrameLayout.LayoutParams(dockWidth, dockHeight));
+        activity.setContentView(root);
+
+        GlassTabIndicator indicator = GlassTabIndicator.attach(pill, tabBar, pager, 0xFFFFFFFF, false);
+        assertTrue(indicator != null);
+
+        layout(root, dockWidth, dockHeight);
+        indicator.onPreDraw();
+
+        // "5+" badge must have zero residual uneven padding, centered gravity, and 19x16dp pill size
+        assertEquals(0, msgBadge.getPaddingLeft());
+        assertEquals(0, msgBadge.getPaddingTop());
+        assertEquals(0, msgBadge.getPaddingRight());
+        assertEquals(0, msgBadge.getPaddingBottom());
+        assertEquals(android.view.Gravity.CENTER, msgBadge.getGravity());
+        assertEquals(Math.round(19f * density), msgBadge.getLayoutParams().width);
+        assertEquals(Math.round(16f * density), msgBadge.getLayoutParams().height);
+
+        // "N" secondary badge must be normalized into a crisp 16x16dp circle with zero padding
+        assertEquals(0, feedBadge.getPaddingTop());
+        assertEquals(0, feedBadge.getPaddingBottom());
+        assertEquals(Math.round(16f * density), feedBadge.getLayoutParams().width);
+        assertEquals(Math.round(16f * density), feedBadge.getLayoutParams().height);
+
+        // Plain label without badge background must NOT be turned into a red pill
+        assertEquals(0f, plainLabel.getAlpha(), 0.001f);
+        assertEquals(null, plainLabel.getBackground());
+    }
 }
