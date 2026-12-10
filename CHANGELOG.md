@@ -1,3 +1,9 @@
+## [1.91.0](https://github.com/k4z3x0r/kazexor-patches/compare/v1.90.0...v1.91.0) (2026-12-10)
+
+### ✨ New Features
+
+* **zalo:** add per-tab show/hide toggles for built-in inbox filter tabs in inline editor and Settings ([85f4b49](https://github.com/k4z3x0r/kazexor-patches/commit/85f4b49ac71793073a7616f3dc9f4702141e0dfb))
+
 ## [1.90.0](https://github.com/k4z3x0r/kazexor-patches/compare/v1.89.0...v1.90.0) (2026-12-10)
 
 ### ✨ New Features
