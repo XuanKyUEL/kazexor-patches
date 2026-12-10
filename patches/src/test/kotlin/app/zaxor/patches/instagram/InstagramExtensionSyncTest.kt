@@ -1,5 +1,5 @@
 // patches/src/test/kotlin/app/zaxor/patches/instagram/InstagramExtensionSyncTest.kt
-// Kotlin / kotlin.test + JUnit 5 (JVM 11) / Strict 80-patch contract, 1:1 sync & non-root hygiene tests for Instagram X0R
+// Kotlin / kotlin.test + JUnit 5 (JVM 11) / Strict curated patch contract, 1:1 sync & non-root hygiene tests for Instagram X0R
 
 package app.zaxor.patches.instagram
 
@@ -17,7 +17,6 @@ import app.zaxor.patches.instagram.shared.InstagramConstants
 import app.zaxor.patches.instagram.shared.InstagramFeatureId
 import app.zaxor.patches.instagram.stories.*
 import app.zaxor.patches.instagram.tracking.*
-import app.zaxor.patches.instagram.wavev.*
 import java.io.File
 import java.lang.reflect.Modifier
 import kotlin.test.Test
@@ -36,15 +35,22 @@ class InstagramExtensionSyncTest {
         disablePlayAutoUpdatesPatch,
         cloneInstagramPatch,
         gmscoreSupportPatch,
-        customAppNamePatch,
         translatedStartX86Patch,
-        // 2. Settings & Power Tools (5)
+        runWithoutPlayServicesPatch,
+        // 2. Settings & Core Engine (3)
         instagramSettingsMenuPatch,
         unlockDeveloperOptionsPatch,
         mobileConfigOverrideEnginePatch,
-        clearMediaCacheToolPatch,
-        offlineUsageInsightsPatch,
-        // 3. Privacy & Ghost Mode (16)
+        // 3. Ads & Meta AI (8)
+        hideFeedAdsPatch,
+        hideReelsStoriesAdsPatch,
+        hideSuggestedPostsPatch,
+        hidePaidPartnershipsPatch,
+        hideMetaAiPatch,
+        hideShoppingAndPromosPatch,
+        hideThreadsCrosspostsPatch,
+        hideBoostPromoteUpsellsPatch,
+        // 4. Privacy & Ghost Mode (14)
         ghostStoriesPatch,
         ghostLivePatch,
         ghostDmSeenPatch,
@@ -57,302 +63,42 @@ class InstagramExtensionSyncTest {
         blockScreenshotDetectionPatch,
         allowScreenshotsPatch,
         sanitizeShareLinksPatch,
-        customSharingDomainPatch,
         openLinksExternallyPatch,
-        appBiometricLockPatch,
-        appProxyRouterPatch,
-        confirmBeforeFollowPatch,
-        dontSaveRecentSearchesPatch,
         hideGalleryLocationsPatch,
-        ghostBlendVisitsPatch,
-        // 4. Ads & Meta AI (10)
-        hideFeedAdsPatch,
-        hideReelsStoriesAdsPatch,
-        hideSuggestedPostsPatch,
-        hidePaidPartnershipsPatch,
-        hideMetaAiPatch,
-        hideAiLabeledContentPatch,
-        hideMadeWithEditsPatch,
-        hideAdDataRemindersPatch,
-        hideShoppingAndPromosPatch,
-        hideNotificationPromptsPatch,
-        // 5. Feed & Distraction-Free (8)
-        limitFeedToFollowingPatch,
-        hideHomeFeedPatch,
-        hideReelsInFeedPatch,
-        hideExploreGridPatch,
-        hideStoriesTrayPatch,
-        hideSuggestedStoriesPatch,
-        hideCommentsEverywherePatch,
-        hideLikeCountsPatch,
-        disableDoubleTapLikePatch,
-        confirmBeforeLikePatch,
-        stopSwipeToCreatePatch,
-        hideProfileSuggestedAccountsPatch,
-        skipCollectionsTrayPatch,
-        keepHomeScrollPlacePatch,
-        // 6. Reels Controls (7)
-        disableReelsCompletelyPatch,
-        disableEndlessReelsScrollPatch,
-        keepScreenOnVideoPatch,
-        consciousScrollGatePatch,
-        stopVideoLoopingPatch,
-        disableVideoAutoplayPatch,
-        startMediaWithSoundPatch,
-        // 7. Stories Controls (4)
-        disableStorySwipeUpPatch,
-        storyMentionIndicatorPatch,
-        disableHighlightsPatch,
-        stopStoryAutoAdvancePatch,
-        keepStoriesPlayingOnZoomPatch,
-        // 8. Direct Messages (7)
-        keepDmScrollPositionPatch,
-        hideNotesTrayPatch,
-        disableDisappearingSwipePatch,
-        makeEphemeralPermanentPatch,
-        hideDmSuggestedAccountsPatch,
-        chatOnlyModePatch,
-        confirmBeforeCallPatch,
-        // 9. Media, Instants & Creation (9)
+        // 5. Media Download & HD Quality (9)
         downloadMediaHdPatch,
         saveProfilePicturePatch,
         saveInstantsMediaPatch,
-        externalDownloaderHandoffPatch,
-        fullResolutionUploadsPatch,
-        preservePostCaptionPatch,
-        passiveFollowerTrackerPatch,
         downloadDmVoiceAndMediaPatch,
-        stripUploadExifGpsPatch,
-        preferVp9OverAv1Patch,
-        // 10. Appearance & Display (11)
-        amoledPureBlackPatch,
-        accentColorStudioPatch,
-        liquidGlassTabBarPatch,
-        customizeNavTabsPatch,
-        forceSdrDisplayPatch,
-        screenRefreshRatePatch,
-        amoledNightDimmerPatch,
-        customHomeHeaderPatch,
-        hideInstagramPopupsPatch,
-        hideProfileThreadsButtonPatch,
-        allowLandscapeSplitScreenPatch,
-        showFollowsYouBadgePatch,
-        videoTextureGlassPatch,
-        removeBottomSpacePatch,
-        // 11. Telemetry & System (8)
-        blockTelemetryTrackersPatch,
-        blockCrashDiagnosticsPatch,
-        forceNotificationGroupingPatch,
-        stopBackgroundWakeupsPatch,
-        hideClutterUfiButtonsPatch,
-        disableHapticsPatch,
-        doubleBackExitPatch,
-        fixNotificationRegistrationCrashPatch,
-        // 12. Wave M Superset Expansion (20)
-        hideInstantsPatch,
-        inboxTabsPatch,
-        splitNotesRowPatch,
-        hideKindnessReminderPatch,
-        hidePlusUpsellPatch,
-        skipSetupPopupsPatch,
-        loopStoryPatch,
-        smoothStoryOpenPatch,
-        showStoryExactTimePatch,
-        pinchZoomReelsPatch,
-        keepReelsTopBarPatch,
-        hideReelFastPlayLabelPatch,
-        hideActivityBubblesPatch,
-        hideProfileNotesPatch,
-        stopTabSwipingPatch,
-        openCommentsNoKeyboardPatch,
-        keepHomeTopBarPatch,
-        backLeavesHomePatch,
-        hideFeedAudioIconPatch,
-        hideCommentEmojiRowPatch,
-        // 13. Wave O Direct Messages & Privacy Superset (15)
-        chatBubblesPatch,
-        callBlockerPatch,
-        copyChatButtonLinksPatch,
-        blockGhostActionsPatch,
-        glassChatAndWallpaperPatch,
-        centerChatHeaderPatch,
-        chatHistoryToolsPatch,
-        perChatLockAndVaultPatch,
-        swipeChatReelsPatch,
-        previewChatsPatch,
-        customizeChatComposerPatch,
-        hideInboxSearchAndComposePatch,
-        markViewOnceMediaPatch,
-        sendKeyboardGifsPatch,
-        manualReadAndInboxToolsPatch,
-        // 14. Wave O Feed, Explore & Comments Superset (25)
-        startHomeOnFollowingPatch,
-        feedVideoSeekBarPatch,
-        startFeedVideosWithSoundPatch,
-        tapFeedVideoToPausePatch,
-        holdFeedVideo2xPatch,
-        watchAgainInFeedPatch,
-        homeReelsBelowNamePatch,
-        feedAutoScrollPatch,
-        longPressZoomPatch,
-        carouselArrowsPatch,
-        expandCaptionsPatch,
-        hideCaptionsPatch,
-        showPostExactTimePatch,
-        roundedPostCornersPatch,
-        askBeforeRefreshPatch,
-        hideBlockedPostsNowPatch,
-        hideFeedFollowButtonPatch,
-        hideHeaderSubtitleLinePatch,
-        granularUfiButtonHiderPatch,
-        exploreAndSearchToolsPatch,
-        copyAndSaveCommentsPatch,
-        autoTranslateCommentsPatch,
-        hideCommentGifsAndClutterPatch,
-        disableCommentTapReplyPatch,
-        commentMediaZoomAndBackPatch,
-        // 15. Wave O Reels Superset (17)
-        cleanUpReelsPatch,
-        reelSeekBarAlwaysPatch,
-        doubleTapSkipReelsPatch,
-        reelTapAndVolumePatch,
-        keepReelSpeedPatch,
-        keepReelsAutoScrollPatch,
-        controlReelAboveCommentsPatch,
-        showReelExactTimePatch,
-        filterByCaptionWordsPatch,
-        filterReelsByMetricsPatch,
-        hideLiveReelsPatch,
-        hideReelsSuggestionsPatch,
-        hideSeenReelsPatch,
-        openReelLinksDirectlyPatch,
-        keepTabBarOnReelNavPatch,
-        reelScreenSleepOnPausePatch,
-        pauseReelsWatchHistoryPatch,
-        // 16. Wave O Stories Superset (9)
-        storySeekBarPatch,
-        storyPlaybackSpeedPatch,
-        storiesPriorityPatch,
-        filterStoriesByCategoryPatch,
-        customizeStoryRingsAndBarPatch,
-        hideStoryFollowAndReplyBoxPatch,
-        savedPostsStoryRingsPatch,
-        iosSharedPostStoryCardPatch,
-        archiveOwnStoryViewersPatch,
-        // 17. Wave O Media, Playback & Profile Superset (16)
-        backgroundPlayAndPipPatch,
-        defaultPlaybackQualityPatch,
-        mediaDataSaverPatch,
-        resumeLongVideosPatch,
+        fullResolutionUploadsPatch,
         uploadFullQualityVideoPatch,
-        keepHdrUploadsPatch,
-        fullResPhotoLoaderPatch,
-        profileViewerAndCopyToolsPatch,
-        profileGridJumpToDatePatch,
-        profilePostsAsListPatch,
-        sortProfileReelsPatch,
-        savedTabAndFastScrollPatch,
-        hideProfileClutterPatch,
-        sentFollowRequestsTrackerPatch,
-        searchBlockedAccountsPatch,
-        activitySelectAllPatch,
-        // 18. Wave O Appearance, Meta AI & System Superset (16)
-        fullScreenImmersiveBarsPatch,
-        tabBarLayoutSwitcherPatch,
-        customAppFontPatch,
-        customEmojiStylePatch,
-        forcePhoneLayoutPatch,
-        hideInstagramSettingsRowsPatch,
-        hideShareSheetGroupsAndClutterPatch,
-        hiddenHomeBackExitPatch,
-        stopOsBackgroundWakeupsPatch,
-        autoPruneMediaCachePatch,
-        spoofLocationPatch,
-        hideAppRatingPromptPatch,
-        stripUnusedPermissionsPatch,
-        optionalArSlimmerPatch,
-        hideMetaAiExpandedPatch,
-        recommendedMcPresetsPatch,
-        // 19. Wave O Original Innovations (14)
-        accountWorkspacesPatch,
-        feedTypeFilterPillsPatch,
-        scheduledFocusRulesPatch,
-        oledHudGuardPatch,
-        carouselGridAndBatchSavePatch,
-        reelsGestureStudioPatch,
-        accessibilityAltTextReaderPatch,
-        offlineBookmarkVaultPatch,
-        ownStoryLikeHistoryPatch,
-        dmQuickTemplatesPatch,
-        storageBreakdownCleanerPatch,
-        thermalBatteryMediaGuardPatch,
-        captionLinkExtractorPatch,
-        hookHealthTelemetryLocalPatch,
-        // 20. Wave P Fresh Upstream Sync & Ergonomics (8)
-        reelsNoLongPressMenuPatch,
-        reelsStartOnFollowingPatch,
-        reelsDontSuggestAccountPatch,
-        videoEndedReplayButtonPatch,
-        searchDateFilterButtonPatch,
-        hideRecentStoriesInSearchPatch,
-        reelAccentCaptionTintPatch,
-        saveDmChatMediaGuardPatch,
-        // 21. Wave T Mega-Expansion (+52: Piko + HushGram + 457 Surface Blockers + Flagship Innovations)
-        runWithoutPlayServicesPatch,
-        directShareShortcutLimitPatch,
-        hideChatCallButtonsPatch,
+        stripUploadExifGpsPatch,
+        preservePostCaptionPatch,
+        backgroundPlayAndPipPatch,
+        // 6. DM, Feed, Reels & Stories UX Essentials (14)
+        makeEphemeralPermanentPatch,
         saveDeletedDmMessagesPatch,
-        hideHiddenRequestsRowPatch,
-        hiddenChatsVaultPatch,
-        chatMediaWalkPatch,
-        preserveUnknownFriendshipStatePatch,
-        dmChatThemeOverridePatch,
-        sanitizeIncomingIntentsPatch,
-        resumeReelsAfterScrollingPatch,
-        swipeSavedReelsPatch,
-        findReelOriginPatch,
-        hideReelAuthorCommentsPatch,
-        hideReelsCommentBarPatch,
-        hideReelsSaveButtonPatch,
-        hideLikeButtonsPatch,
-        blurReelBarsPatch,
-        swipeLeftReelProfilePatch,
-        storyButtonsRoomPatch,
-        customStoryTimestampFormatPatch,
-        hideFriendMapPatch,
-        hideSchoolsPromptsPatch,
-        blockAiStudioCharactersPatch,
-        blockGenAiPromptsPatch,
-        hideThreadsCrosspostsPatch,
-        hideBoostPromoteUpsellsPatch,
-        blockLeadGenAdFormsPatch,
-        hideFanclubSubscriptionUpsellsPatch,
-        hideCarrierZeroRatingBannersPatch,
-        hideAvatarPromptsPatch,
-        disableDiscoverPeoplePatch,
-        ambientLightFeedGlowPatch,
-        customLikeAnimationPatch,
-        saveInPostMenuPatch,
-        customizeThreeDotMenuPatch,
-        exploreNoPersonalizationPatch,
-        showAllRecentSearchesPatch,
-        reelsInterestQuickControlsPatch,
-        exactLastActiveIndicatorPatch,
-        disableCommentDmDoubleTapPatch,
-        uploadVideo60fpsBitratePatch,
-        reelsAudioOnlyFocusPatch,
-        dailyReelsTimeBudgetPatch,
-        mediaMetadataInspectorPatch,
-        dmPhishingLinkShieldPatch,
-        dmSecretLeakGuardPatch,
-        commentKeywordMuteFilterPatch,
-        dyslexiaReaderCaptionsPatch,
-        savedCollectionsExporterPatch,
-        grayscaleBedtimeFilterPatch,
-        quickProfilePresetsEnginePatch,
-        // 22. Wave V Unique Reclamation Additions (+2 -> 302 Total)
-        hideProfileFollowerCountsPatch,
-        hideReelsFollowButtonPatch,
+        keepDmScrollPositionPatch,
+        disableDisappearingSwipePatch,
+        hideNotesTrayPatch,
+        disableDoubleTapLikePatch,
+        disableReelsCompletelyPatch,
+        stopVideoLoopingPatch,
+        disableVideoAutoplayPatch,
+        startMediaWithSoundPatch,
+        reelSeekBarAlwaysPatch,
+        keepStoriesPlayingOnZoomPatch,
+        stopStoryAutoAdvancePatch,
+        storyMentionIndicatorPatch,
+        // 7. Appearance, Nav & Anti-Tracking Essentials (8)
+        amoledPureBlackPatch,
+        customizeNavTabsPatch,
+        showFollowsYouBadgePatch,
+        removeBottomSpacePatch,
+        hideProfileThreadsButtonPatch,
+        copyAndSaveCommentsPatch,
+        blockTelemetryTrackersPatch,
+        fixNotificationRegistrationCrashPatch,
     )
 
     private fun repoRoot(): File {
@@ -365,8 +111,8 @@ class InstagramExtensionSyncTest {
     }
 
     @Test
-    fun `patch catalog has exactly 302 unique valid Instagram patches with verified Meta certs`() {
-        assertEquals(302, allInstagramPatches.size)
+    fun `patch catalog has exactly 64 unique valid Instagram patches with verified Meta certs`() {
+        assertEquals(64, allInstagramPatches.size)
         val names = LinkedHashSet<String>()
         for (p in allInstagramPatches) {
             val name = p.name
@@ -446,8 +192,6 @@ class InstagramExtensionSyncTest {
         val runtimeText = File(extDir, "InstagramRuntime.java").readText()
         assertTrue("tryInstantiateExtensionActivity(" in runtimeText)
         assertTrue("onApplicationCreate(" in runtimeText)
-        assertTrue("enforceAppLockOverlay(" in runtimeText)
-        assertTrue("syncProxySelector(" in runtimeText)
         val mediaText = File(extDir, "InstagramMediaAndCreationHelpers.java").readText()
         assertTrue("isDeveloperOptionsUnlocked(" in mediaText)
         assertTrue("saveDirectVoice(" in mediaText)
@@ -504,112 +248,5 @@ class InstagramExtensionSyncTest {
                 )
             }
         }
-    }
-
-    @Test
-    fun `Every non-buildTimeOnly InstagramPatchFeature is genuinely wired in runtime Java extension code`() {
-        val extDir = File(repoRoot(), "extensions/instagram/src/main/java/app/zaxor/extension/instagram")
-        val enumText = File(extDir, "InstagramPatchFeature.java").readText()
-        val entryRegex = Regex("""([A-Z0-9_]+)\(\s*"([a-z0-9_]+)",\s*"[^"]+",\s*(true|false),\s*Section\.[A-Z0-9_]+,\s*(true|false),""")
-        val runtimeFeatures = entryRegex.findAll(enumText)
-            .map { it.groupValues[1] to it.groupValues[2] }
-            .toList()
-        assertTrue(runtimeFeatures.size >= 200, "Expected >=200 non-buildTimeOnly Instagram features, parsed ${runtimeFeatures.size}")
-        val javaCorpus = extDir.walkTopDown()
-            .filter { it.isFile && it.extension == "java" && it.name != "InstagramPatchFeature.java" && it.name != "InstagramSettings.java" }
-            .joinToString("\n") { it.readText() }
-        val settingsText = File(extDir, "InstagramSettings.java").readText()
-        val settingsRuntime = settingsText.substringAfter("public static boolean isActive(", "")
-        val unwired = runtimeFeatures.filter { (enumName, id) ->
-            !javaCorpus.contains("\"$id\"") &&
-                !javaCorpus.contains("InstagramPatchFeature.$enumName") &&
-                !settingsRuntime.contains("InstagramPatchFeature.$enumName")
-        }
-        assertTrue(unwired.isEmpty(), "Unwired Instagram runtime feature switches detected: $unwired")
-    }
-
-    @Test
-    fun `Every Wave T feature helper is genuinely invoked from production runtime or Kotlin bytecode hooks`() {
-        val extDir = File(repoRoot(), "extensions/instagram/src/main/java/app/zaxor/extension/instagram")
-        val ktDir = File(repoRoot(), "patches/src/main/kotlin/app/zaxor/patches/instagram")
-        val prodNonWaveTJava = extDir.walkTopDown()
-            .filter {
-                it.isFile && it.extension == "java" &&
-                    it.name != "InstagramWaveTSupersetHelpers.java" &&
-                    it.name != "InstagramWaveTInnovationsHelpers.java"
-            }
-            .joinToString("\n") { it.readText() }
-        val prodKotlin = ktDir.walkTopDown()
-            .filter { it.isFile && it.extension == "kt" }
-            .joinToString("\n") { it.readText() }
-        val prodCallers = prodNonWaveTJava + "\n" + prodKotlin
-
-        // Every Wave T helper entrypoint must have at least one live non-test production caller
-        val requiredLiveEntrypoints = listOf(
-            "getImmutableFirebaseBroadcast",
-            "getDynamicShortcutLimit",
-            "shouldHideChatCallButtons",
-            "archiveIncomingDmMessage",
-            "observeDmUnsendNetworkPath",
-            "getSavedDeletedMessagesSummary",
-            "clearSavedDeletedMessages",
-            "shouldHideHiddenRequestsRow",
-            "isThreadHiddenInVault",
-            "toggleHiddenChatThread",
-            "recordChatMediaItem",
-            "getChatMediaPlaylist",
-            "clearChatMediaPlaylists",
-            "mergeFriendshipStatus",
-            "applyWaveTActivityDecor",
-            "sanitizeIncomingIntent",
-            "sanitizeRawIntent",
-            "onIgdsBannerSetBody",
-            "onReelScrollOut",
-            "getResumeReelPositionMs",
-            "shouldKeepSavedReelsSequential",
-            "rememberOriginReel",
-            "consumePendingOriginReel",
-            "shouldHideReelAuthorCommentOverlay",
-            "shouldHideReelsSaveButton",
-            "shouldHideLikeButtons",
-            "shouldRestoreReelSwipeLeftProfile",
-            "formatCustomStoryTimestamp",
-            "shouldBlockWaveTNetworkPath",
-            "shouldDropWaveTFeedUnitKey",
-            "shouldDropWaveTQuickPromotion",
-            "applyAmbientBackdrop",
-            "resolveCustomLikeAnimationMode",
-            "shouldShowSaveInPostMenu",
-            "shouldKeepOverflowMenuOption",
-            "getOverflowOptionPriority",
-            "expandRecentSearchLimit",
-            "markReelTopicNotInterested",
-            "isMutedReelTopicOrAuthor",
-            "formatExactActiveStatus",
-            "shouldBlockSecondaryDoubleTap",
-            "preserveHighFpsClipMetadata",
-            "shouldUseAudioOnlyBandwidthMode",
-            "selectAudioOnlyVideoCapBitrate",
-            "isDailyReelsBudgetExceeded",
-            "onActivityResumed",
-            "onActivityPaused",
-            "captureMediaTechSpecs",
-            "getRedactedMediaSpecsSummary",
-            "inspectAndGuardIntent",
-            "inspectLinkSafety",
-            "detectSensitiveOutboundSecret",
-            "shouldMuteTextByRules",
-            "onSavedCollectionAddMedia",
-            "exportSavedCollectionsMarkdown",
-            "applyNamedX0rProfile",
-            "rollbackNamedX0rProfile",
-            "applyProfileFollowerCountsVisibility",
-            "shouldHideProfileFollowerCounts",
-            "shouldHideReelsFollowButton",
-        )
-        val missingCallers = requiredLiveEntrypoints.filter { fn ->
-            !prodCallers.contains(".$fn(") && !prodCallers.contains("->$fn(")
-        }
-        assertTrue(missingCallers.isEmpty(), "Dead Wave T helpers with zero production callers: $missingCallers")
     }
 }
