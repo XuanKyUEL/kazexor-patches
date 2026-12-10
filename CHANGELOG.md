@@ -1,3 +1,10 @@
+## [1.85.2](https://github.com/k4z3x0r/kazexor-patches/compare/v1.85.1...v1.85.2) (2026-12-10)
+
+### 🐛 Bug Fixes
+
+* **locket:** transcode uploads to empirical AVC target ([123f177](https://github.com/k4z3x0r/kazexor-patches/commit/123f177b97fa323e9b3c873d2b2fa8447e4b5277))
+* **spotify:** restrict diagnostic service labels ([1cce201](https://github.com/k4z3x0r/kazexor-patches/commit/1cce201d9beeafc0680f2d1f491d1263b331c505))
+
 ## [1.85.1](https://github.com/k4z3x0r/kazexor-patches/compare/v1.85.0...v1.85.1) (2026-12-10)
 
 ### 🔧 Improvements
