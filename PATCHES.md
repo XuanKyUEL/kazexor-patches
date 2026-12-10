@@ -1,6 +1,6 @@
 # Patches
 
-> Generated from `patches-list.json` — **v1.88.0** (`main`) · **2008 patches** across **52 apps** · back to [README](README.md)
+> Generated from `patches-list.json` — **v1.89.0** (`main`) · **2008 patches** across **52 apps** · back to [README](README.md)
 
 ---
 
@@ -1443,7 +1443,7 @@
 | **Strip photo GPS &amp; EXIF before send** | Losslessly strips GPS coordinates, camera make/model, serial number, timestamps, IPTC, and XMP metadata from JPEG photos before sending while preserving image pixels and orientation. [Toggle in Settings: Live] |
 | **Swipe between bottom tabs** | Wraps Messenger's main tab host so you can swipe left and right cleanly across bottom navigation tabs while respecting horizontal Stories carousels. [Toggle in Settings: Live] |
 | **Thin story rings** | Draws thinner colored story rings around profile pictures at your chosen thickness (and suppresses rings automatically when Stories tray is hidden). [Toggle in Settings: Live] |
-| **Translucent blurred chat bars** | Applies frosted translucent top header and bottom composer backdrops inside conversations with GPU RenderEffect blur on Android 12+ (clean translucent tint on API 26-30). [Toggle in Settings: Live] |
+| **Translucent blurred chat bars** | Upgrades the in-chat header and floating composer into live GPU-refractive iOS 27.3 RC Liquid Glass on Android 12+ with multi-layer specular frosted glass fallback on Android 8-11. [Toggle in Settings: Live] |
 | **Typing indicator in chat list** | Shows 'typing...' directly over a conversation's last message in your inbox list without opening the chat (0 hardcoded MobileConfig IDs). [Toggle in Settings: Restart] |
 | **Unsend several messages** | Populates the neutral 'Pick more' action in Messenger's Unsend dialog so you can select and unsend multiple own messages in one batch. [Toggle in Settings: Live] |
 | **Use phone camera app** | Routes Messenger's chat camera button to your device's native Camera app via a non-exported capture Activity and ContentProvider for crisp native HDR/night shots. [Toggle in Settings: Live] |

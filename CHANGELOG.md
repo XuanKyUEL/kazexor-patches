@@ -1,3 +1,10 @@
+## [1.89.0](https://github.com/k4z3x0r/kazexor-patches/compare/v1.88.0...v1.89.0) (2026-12-10)
+
+### ✨ New Features
+
+* **messenger:** build GPU AGSL iOS 27.3 RC Liquid Glass dock, chat bars, top search pill, spring menus, and live presets ([02907b0](https://github.com/k4z3x0r/kazexor-patches/commit/02907b0daac04044a15ddc71a2fe6c3150369b6e))
+* **zalo:** upgrade UI to iOS 27.3 RC Liquid Glass preset, GPU blur guard, crystal bubbles, spring popovers, and 120Hz haptics ([4a0ad8c](https://github.com/k4z3x0r/kazexor-patches/commit/4a0ad8c89863f60a914ca6f99ec3b6a435844bbc))
+
 ## [1.88.0](https://github.com/k4z3x0r/kazexor-patches/compare/v1.87.0...v1.88.0) (2026-12-10)
 
 ### ✨ New Features
