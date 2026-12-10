@@ -31,7 +31,6 @@ REQUIRED_APPS: Dict[str, Tuple[str, ...]] = {
     "facebook": ("extensions/facebook/src/main/java/app/zaxor/extension/facebook/FacebookSettingsDialog.java",),
     "facebooklite": ("extensions/facebooklite/src/main/java/app/zaxor/extension/facebooklite/FacebookLiteSettingsActivity.java",),
     "gmail": ("extensions/gmail/src/main/java/app/zaxor/extension/gmail/GmailSettingsDialog.java",),
-    "inshot": ("extensions/inshot/src/main/java/app/zaxor/extension/inshot/InShotSettingsDialog.java",),
     "instagram": ("extensions/instagram/src/main/java/app/zaxor/extension/instagram/InstagramSettingsDialog.java",),
     "locket": ("extensions/locket/src/main/java/app/zaxor/extension/locket/LocketPatchesDialog.java",),
     "maps": ("extensions/maps/src/main/java/org/ungoogled/ui/CustomizationActivity.java",),

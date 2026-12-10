@@ -34,8 +34,7 @@ body:
         - "TikTok (com.zhiliaoapp.musically)"
         - "Duolingo (com.duolingo)"
         - "Facebook Lite (com.facebook.lite)"
-        - "InShot (com.camerasideas.instashot)"
-        - "All 20 Apps (Aurora X0R v4.0 / Localization / Support Center)"
+        - "All 19 Apps (Aurora X0R v4.0 / Localization / Support Center)"
         - "New Android App Request (specify exact packageName below)"
     validations:
       required: true

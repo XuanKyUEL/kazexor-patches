@@ -1,11 +1,11 @@
 # KazeXor Patches — Master Application Registry (`APP_REGISTRY.md`)
 
 > **Repository:** https://github.com/k4z3x0r/kazexor-patches  
-> **Last Updated:** `2026-12-10 (UTC+7 — Focused 20-App Portfolio Consolidation)`  
-> **Total Live Verified Scale:** **`1,384` Unique Non-Root Morphe Patches** across **20 Android Applications** (`20` package channels & **21** extension modules + `shared-ui`).  
+> **Last Updated:** `2026-12-10 (UTC+7 — Focused 19-App Portfolio)`  
+> **Total Live Verified Scale:** **`1,375` Unique Non-Root Morphe Patches** across **19 Android Applications** (`19` package channels & **20** extension modules + `shared-ui`).  
 > **Machine-Readable Ledgers:** [`patches-list.json`](../patches-list.json), [`docs/FEATURE_GAP_MATRIX.json`](FEATURE_GAP_MATRIX.json), and [`docs/compatibility/version-sources.json`](compatibility/version-sources.json).
 
-## 1. Live Package Inventory (20 Apps / 20 Channels)
+## 1. Live Package Inventory (19 Apps / 19 Channels)
 
 | # | Application | Package Channel | Patches | Verification Status |
 | :---: | :--- | :--- | :---: | :--- |
@@ -18,14 +18,13 @@
 | 7 | **Gmail** | `com.google.android.gm` | **20** | `BUILD_UNIT_BRIDGE_API26_CI_PASS` · Android 15 ART Verified |
 | 8 | **Google Maps** | `com.google.android.apps.maps` | **107** | `BUILD_UNIT_BRIDGE_API26_CI_PASS` |
 | 9 | **Google Photos** | `com.google.android.apps.photos` | **59** | `BUILD_UNIT_BRIDGE_API26_CI_PASS` · Android 15 ART Verified |
-| 10 | **InShot** | `com.camerasideas.instashot` | **9** | `BUILD_UNIT_BRIDGE_API26_CI_PASS` |
-| 11 | **Instagram** | `com.instagram.android` | **58** | `BUILD_UNIT_BRIDGE_API26_CI_PASS` · Android 15 ART Verified |
-| 12 | **Locket Widget** | `com.locket.Locket` | **141** | `BUILD_UNIT_BRIDGE_API26_CI_PASS` |
-| 13 | **Messenger** | `com.facebook.orca` | **85** | `BUILD_UNIT_CLI_DEX_ANDROID15_ART_LAUNCH_PASS` · Curated Flagship 590/589 + Default iOS 27.3 Liquid Glass |
-| 14 | **Netflix** | `com.netflix.mediaclient` | **76** | `BUILD_UNIT_BRIDGE_API26_CI_PASS` |
-| 15 | **SoundCloud** | `com.soundcloud.android` | **79** | `BUILD_UNIT_BRIDGE_API26_CI_PASS` · Android 15 ART Verified |
-| 16 | **Spotify** | `com.spotify.music` | **69** | `BUILD_UNIT_BRIDGE_API26_CI_PASS` |
-| 17 | **Threads** | `com.instagram.barcelona` | **73** | `BUILD_UNIT_BRIDGE_API26_CI_PASS` |
-| 18 | **TikTok** | `com.zhiliaoapp.musically` | **20** | `BUILD_UNIT_BRIDGE_API26_CI_PASS` · Android 15 ART Verified |
-| 19 | **Tinder** | `com.tinder` | **53** | `BUILD_UNIT_BRIDGE_API26_CI_PASS` |
-| 20 | **Zalo** | `com.zing.zalo` | **146** | `BUILD_UNIT_BRIDGE_API26_CI_PASS` |
+| 10 | **Instagram** | `com.instagram.android` | **58** | `BUILD_UNIT_BRIDGE_API26_CI_PASS` · Android 15 ART Verified |
+| 11 | **Locket Widget** | `com.locket.Locket` | **141** | `BUILD_UNIT_BRIDGE_API26_CI_PASS` |
+| 12 | **Messenger** | `com.facebook.orca` | **85** | `BUILD_UNIT_CLI_DEX_ANDROID15_ART_LAUNCH_PASS` · Curated Flagship 590/589 + Default iOS 27.3 Liquid Glass |
+| 13 | **Netflix** | `com.netflix.mediaclient` | **76** | `BUILD_UNIT_BRIDGE_API26_CI_PASS` |
+| 14 | **SoundCloud** | `com.soundcloud.android` | **79** | `BUILD_UNIT_BRIDGE_API26_CI_PASS` · Android 15 ART Verified |
+| 15 | **Spotify** | `com.spotify.music` | **69** | `BUILD_UNIT_BRIDGE_API26_CI_PASS` |
+| 16 | **Threads** | `com.instagram.barcelona` | **73** | `BUILD_UNIT_BRIDGE_API26_CI_PASS` |
+| 17 | **TikTok** | `com.zhiliaoapp.musically` | **20** | `BUILD_UNIT_BRIDGE_API26_CI_PASS` · Android 15 ART Verified |
+| 18 | **Tinder** | `com.tinder` | **53** | `BUILD_UNIT_BRIDGE_API26_CI_PASS` |
+| 19 | **Zalo** | `com.zing.zalo` | **146** | `BUILD_UNIT_BRIDGE_API26_CI_PASS` |

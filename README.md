@@ -15,10 +15,10 @@
     <img src="https://img.shields.io/github/license/k4z3x0r/kazexor-patches?style=for-the-badge&color=10B981&label=License" alt="GPL-3.0 License">
   </a>
   <a href="#supported-apps">
-    <img src="https://img.shields.io/badge/Apps-20%20Verified-06B6D4?style=for-the-badge&logo=android" alt="20 Apps">
+    <img src="https://img.shields.io/badge/Apps-19%20Verified-06B6D4?style=for-the-badge&logo=android" alt="19 Apps">
   </a>
   <a href="PATCHES.md">
-    <img src="https://img.shields.io/badge/Patches-1%2C384%20Unique-8B5CF6?style=for-the-badge" alt="1,384 Unique Patches">
+    <img src="https://img.shields.io/badge/Patches-1%2C375%20Unique-8B5CF6?style=for-the-badge" alt="1,375 Unique Patches">
   </a>
 </p>
 
@@ -64,8 +64,8 @@
 
 | Pillar | Live Verified Specification |
 | :--- | :--- |
-| **Portfolio Scale** | **20 Android Apps** (`20` package channels) &middot; **1,384 unique non-root patches** &middot; [Patch-version inventory](docs/PORTFOLIO_COMPATIBILITY.md) |
-| **Adaptive UI Engine** | **Aurora X0R v4.0** across all 20 apps &middot; `0.25×` AGSL GPU shader &middot; **14 Themes** &middot; **WCAG 2.2 AA** &middot; `AuroraPerformanceGovernor` &middot; `X0R1` CRC32 share codes |
+| **Portfolio Scale** | **19 Android Apps** (`19` package channels) &middot; **1,375 unique non-root patches** &middot; [Patch-version inventory](docs/PORTFOLIO_COMPATIBILITY.md) |
+| **Adaptive UI Engine** | **Aurora X0R v4.0** across all 19 apps &middot; `0.25×` AGSL GPU shader &middot; **14 Themes** &middot; **WCAG 2.2 AA** &middot; `AuroraPerformanceGovernor` &middot; `X0R1` CRC32 share codes |
 | **Global Localization** | **222 Genuinely Distinct Languages** (+ **26 regional/script variants** = **248 locales**) including **17 full RTL locales** &middot; **50,592** validated strings (`248 × 204`) &middot; Pinned 1-tap `Tiếng Việt`/`English` &middot; Offline ranked search |
 | **Privacy & Diagnostics** | Zero telemetry &middot; In-app **Smart Support Center** &middot; Linear $O(N)$ **`AuroraRedactor`** PII scrubber &middot; TXT/JSON/ZIP exports &middot; Safe Recovery |
 | **Verification & Trust** | **18 automated CI gates** (static, compatibility, localization, security, overlay & performance) &middot; `AnimalSniffer` API 26 (`0` violations) &middot; D8 `RETURN_VOID` safety &middot; Real-device ART (`0` `VerifyError`) &middot; **GitHub Build Attestation** |
@@ -109,10 +109,10 @@ gh attestation verify patches-<version>.mpp --repo k4z3x0r/kazexor-patches
 ## Supported Applications & Live Patch Index
 
 <details open>
-<summary><strong>Click to expand / collapse the live 20-app index (auto-synced from <code>patches-list.json</code> on every release)</strong></summary>
+<summary><strong>Click to expand / collapse the live 19-app index (auto-synced from <code>patches-list.json</code> on every release)</strong></summary>
 
 <!-- PATCHES_START -->
-> **[v1.94.0](https://github.com/k4z3x0r/kazexor-patches/releases/tag/v1.94.0)**&nbsp;&nbsp;&middot;&nbsp;&nbsp;`main`&nbsp;&nbsp;&middot;&nbsp;&nbsp;**1384 patches** across **20 apps**&nbsp;&nbsp;&middot;&nbsp;&nbsp;[Full details](PATCHES.md)
+> **[v1.94.0](https://github.com/k4z3x0r/kazexor-patches/releases/tag/v1.94.0)**&nbsp;&nbsp;&middot;&nbsp;&nbsp;`main`&nbsp;&nbsp;&middot;&nbsp;&nbsp;**1375 patches** across **19 apps**&nbsp;&nbsp;&middot;&nbsp;&nbsp;[Full details](PATCHES.md)
 
 | # | App | Patches | Version | Package |
 |---|---|---|---|---|
@@ -125,17 +125,16 @@ gh attestation verify patches-<version>.mpp --repo k4z3x0r/kazexor-patches
 | 7 | <img src="https://publicmetadata.co.uk/com.google.android.gm" width="24" height="24" align="absmiddle" alt=""> [**Gmail**](PATCHES.md#gmail-comgoogleandroidgm) | 20 | `2026.11.09.1019722178.Release`, `2026.11.02.1012472355.Release` | [`com.google.android.gm`](https://play.google.com/store/apps/details?id=com.google.android.gm) |
 | 8 | <img src="https://publicmetadata.co.uk/com.google.android.apps.maps" width="24" height="24" align="absmiddle" alt=""> [**Google Maps**](PATCHES.md#google-maps-comgoogleandroidappsmaps) | 107 | `26.49.00.1032234246`, `26.47.00.1022347503`, `26.44.06.1006895251` | [`com.google.android.apps.maps`](https://play.google.com/store/apps/details?id=com.google.android.apps.maps) |
 | 9 | <img src="https://publicmetadata.co.uk/com.google.android.apps.photos" width="24" height="24" align="absmiddle" alt=""> [**Google Photos**](PATCHES.md#google-photos-comgoogleandroidappsphotos) | 59 | `8.3.0.1035852144` | [`com.google.android.apps.photos`](https://play.google.com/store/apps/details?id=com.google.android.apps.photos) |
-| 10 | <img src="https://publicmetadata.co.uk/com.camerasideas.instashot" width="24" height="24" align="absmiddle" alt=""> [**InShot**](PATCHES.md#inshot-comcamerasideasinstashot) | 9 | `2.243.1555`, `2.214.1539` | [`com.camerasideas.instashot`](https://play.google.com/store/apps/details?id=com.camerasideas.instashot) |
-| 11 | <img src="https://publicmetadata.co.uk/com.instagram.android" width="24" height="24" align="absmiddle" alt=""> [**Instagram**](PATCHES.md#instagram-cominstagramandroid) | 58 | `458.0.0.58.163`, `457.0.0.55.73` | [`com.instagram.android`](https://play.google.com/store/apps/details?id=com.instagram.android) |
-| 12 | <img src="https://publicmetadata.co.uk/com.locket.Locket" width="24" height="24" align="absmiddle" alt=""> [**Locket Widget**](PATCHES.md#locket-widget-comlocketlocket) | 141 | `1.247.3`, `1.247.2`, `1.247.1` | [`com.locket.Locket`](https://play.google.com/store/apps/details?id=com.locket.Locket) |
-| 13 | <img src="https://publicmetadata.co.uk/com.facebook.orca" width="24" height="24" align="absmiddle" alt=""> [**Messenger**](PATCHES.md#messenger-comfacebookorca) | 85 | `590.0.0.12.199`, `589.0.0.118.98`, `588.1.0.66.98` | [`com.facebook.orca`](https://play.google.com/store/apps/details?id=com.facebook.orca) |
-| 14 | <img src="https://publicmetadata.co.uk/com.netflix.mediaclient" width="24" height="24" align="absmiddle" alt=""> [**Netflix**](PATCHES.md#netflix-comnetflixmediaclient) | 76 | `experimental 9.96.0 build 10 74962`, `experimental 9.96.0 build 7 74946`, `9.95.0 build 3 74918`, `9.95.0 build 3 74917`, `9.95.0 build 3 74836`, `9.94.0 build 2 74898`, `9.94.0 build 2 74816`, `9.93.0 build 8 74889`, `9.93.0 build 8 74808`, `experimental 9.93.0 build 7 74878`, `9.92.0 build 9 74772`, `9.91.0 build 10 74833`, `9.91.0 build 10 74752`, `9.90.1 build 12 74736`, `9.90.0 build 10 74793`, `9.90.0 build 10 74712`, `9.89.0 build 14 74684`, `9.88.0 build 7 74729` | [`com.netflix.mediaclient`](https://play.google.com/store/apps/details?id=com.netflix.mediaclient) |
-| 15 | <img src="https://publicmetadata.co.uk/com.soundcloud.android" width="24" height="24" align="absmiddle" alt=""> [**SoundCloud**](PATCHES.md#soundcloud-comsoundcloudandroid) | 79 | `2026.12.03-release`, `2026.11.20-release`, `2026.11.02-release`, `2026.10.28-release`, `2026.09.09-release`, `2026.08.26-release` | [`com.soundcloud.android`](https://play.google.com/store/apps/details?id=com.soundcloud.android) |
-| 16 | <img src="https://publicmetadata.co.uk/com.spotify.music" width="24" height="24" align="absmiddle" alt=""> [**Spotify**](PATCHES.md#spotify-comspotifymusic) | 69 | `9.2.6.2785`, `9.2.4.2659`, `9.2.4.2644` | [`com.spotify.music`](https://play.google.com/store/apps/details?id=com.spotify.music) |
-| 17 | <img src="https://publicmetadata.co.uk/com.instagram.barcelona" width="24" height="24" align="absmiddle" alt=""> [**Threads**](PATCHES.md#threads-cominstagrambarcelona) | 73 | `457.0.0.57.74` | [`com.instagram.barcelona`](https://play.google.com/store/apps/details?id=com.instagram.barcelona) |
-| 18 | <img src="https://publicmetadata.co.uk/com.zhiliaoapp.musically" width="24" height="24" align="absmiddle" alt=""> [**TikTok**](PATCHES.md#tiktok-comzhiliaoappmusically) | 20 | `48.2.1`, `48.1.3`, `47.9.3`, `47.4.3` | [`com.zhiliaoapp.musically`](https://play.google.com/store/apps/details?id=com.zhiliaoapp.musically) |
-| 19 | <img src="https://publicmetadata.co.uk/com.tinder" width="24" height="24" align="absmiddle" alt=""> [**Tinder**](PATCHES.md#tinder-comtinder) | 53 | `17.46.1`, `17.45.0` | [`com.tinder`](https://play.google.com/store/apps/details?id=com.tinder) |
-| 20 | <img src="https://publicmetadata.co.uk/com.zing.zalo" width="24" height="24" align="absmiddle" alt=""> [**Zalo**](PATCHES.md#zalo-comzingzalo) | 146 | `26.12.01` | [`com.zing.zalo`](https://play.google.com/store/apps/details?id=com.zing.zalo) |
+| 10 | <img src="https://publicmetadata.co.uk/com.instagram.android" width="24" height="24" align="absmiddle" alt=""> [**Instagram**](PATCHES.md#instagram-cominstagramandroid) | 58 | `458.0.0.58.163`, `457.0.0.55.73` | [`com.instagram.android`](https://play.google.com/store/apps/details?id=com.instagram.android) |
+| 11 | <img src="https://publicmetadata.co.uk/com.locket.Locket" width="24" height="24" align="absmiddle" alt=""> [**Locket Widget**](PATCHES.md#locket-widget-comlocketlocket) | 141 | `1.247.3`, `1.247.2`, `1.247.1` | [`com.locket.Locket`](https://play.google.com/store/apps/details?id=com.locket.Locket) |
+| 12 | <img src="https://publicmetadata.co.uk/com.facebook.orca" width="24" height="24" align="absmiddle" alt=""> [**Messenger**](PATCHES.md#messenger-comfacebookorca) | 85 | `590.0.0.12.199`, `589.0.0.118.98`, `588.1.0.66.98` | [`com.facebook.orca`](https://play.google.com/store/apps/details?id=com.facebook.orca) |
+| 13 | <img src="https://publicmetadata.co.uk/com.netflix.mediaclient" width="24" height="24" align="absmiddle" alt=""> [**Netflix**](PATCHES.md#netflix-comnetflixmediaclient) | 76 | `experimental 9.96.0 build 10 74962`, `experimental 9.96.0 build 7 74946`, `9.95.0 build 3 74918`, `9.95.0 build 3 74917`, `9.95.0 build 3 74836`, `9.94.0 build 2 74898`, `9.94.0 build 2 74816`, `9.93.0 build 8 74889`, `9.93.0 build 8 74808`, `experimental 9.93.0 build 7 74878`, `9.92.0 build 9 74772`, `9.91.0 build 10 74833`, `9.91.0 build 10 74752`, `9.90.1 build 12 74736`, `9.90.0 build 10 74793`, `9.90.0 build 10 74712`, `9.89.0 build 14 74684`, `9.88.0 build 7 74729` | [`com.netflix.mediaclient`](https://play.google.com/store/apps/details?id=com.netflix.mediaclient) |
+| 14 | <img src="https://publicmetadata.co.uk/com.soundcloud.android" width="24" height="24" align="absmiddle" alt=""> [**SoundCloud**](PATCHES.md#soundcloud-comsoundcloudandroid) | 79 | `2026.12.03-release`, `2026.11.20-release`, `2026.11.02-release`, `2026.10.28-release`, `2026.09.09-release`, `2026.08.26-release` | [`com.soundcloud.android`](https://play.google.com/store/apps/details?id=com.soundcloud.android) |
+| 15 | <img src="https://publicmetadata.co.uk/com.spotify.music" width="24" height="24" align="absmiddle" alt=""> [**Spotify**](PATCHES.md#spotify-comspotifymusic) | 69 | `9.2.6.2785`, `9.2.4.2659`, `9.2.4.2644` | [`com.spotify.music`](https://play.google.com/store/apps/details?id=com.spotify.music) |
+| 16 | <img src="https://publicmetadata.co.uk/com.instagram.barcelona" width="24" height="24" align="absmiddle" alt=""> [**Threads**](PATCHES.md#threads-cominstagrambarcelona) | 73 | `457.0.0.57.74` | [`com.instagram.barcelona`](https://play.google.com/store/apps/details?id=com.instagram.barcelona) |
+| 17 | <img src="https://publicmetadata.co.uk/com.zhiliaoapp.musically" width="24" height="24" align="absmiddle" alt=""> [**TikTok**](PATCHES.md#tiktok-comzhiliaoappmusically) | 20 | `48.2.1`, `48.1.3`, `47.9.3`, `47.4.3` | [`com.zhiliaoapp.musically`](https://play.google.com/store/apps/details?id=com.zhiliaoapp.musically) |
+| 18 | <img src="https://publicmetadata.co.uk/com.tinder" width="24" height="24" align="absmiddle" alt=""> [**Tinder**](PATCHES.md#tinder-comtinder) | 53 | `17.46.1`, `17.45.0` | [`com.tinder`](https://play.google.com/store/apps/details?id=com.tinder) |
+| 19 | <img src="https://publicmetadata.co.uk/com.zing.zalo" width="24" height="24" align="absmiddle" alt=""> [**Zalo**](PATCHES.md#zalo-comzingzalo) | 146 | `26.12.01` | [`com.zing.zalo`](https://play.google.com/store/apps/details?id=com.zing.zalo) |
 <!-- PATCHES_END -->
 
 </details>
@@ -155,22 +154,22 @@ flowchart LR
     E --> F["Real-Device Acceptance<br/>ART dex2oat 0 VerifyError<br/>100% Non-Root Verified"]
 ```
 
-### Shared Platform Capabilities (All 20 Applications)
+### Shared Platform Capabilities (All 19 Applications)
 
 | Module | Specification & Documentation |
 | :--- | :--- |
 | **Aurora X0R v4.0 Design System** | Quarter-resolution `0.25×` **AGSL `RuntimeShader`** (`16×` lower fragment cost on Android 13–18; zero-allocation `RadialGradient` fallback on Android 8–12), **Bento Ring Gauge**, **14 WCAG 2.2 AA Themes** (Follow System / Aurora Frost / Midnight Aurora / Obsidian AMOLED `#000000` / Personal Studio), **5 Adaptive Rendering Profiles** (*Ultra / Balanced / Performance / Minimal / Custom*), **`AuroraPerformanceGovernor`** thermal-aware throttle, and **`X0R1` CRC32** compact theme share codes. &rarr; [`docs/AURORA_DESIGN_SYSTEM.md`](docs/AURORA_DESIGN_SYSTEM.md) |
 | **Universal 222-Language Engine** | **222 genuinely distinct languages + 26 regional/script variants = 248 verified locales** including **17 full RTL locales** (`ar`, `ar-EG`, `ar-MA`, `ar-SA`, `bal`, `bm-Nkoo`, `ckb`, `dv`, `fa`, `he`, `ms-Arab`, `pa-Arab`, `ps`, `sd`, `ug`, `ur`, `yi`), **50,592** CI-validated Patch Settings strings (`248 × 204`), pinned 1-tap `Tiếng Việt`/`English` quick switches on every homepage, collapsed-by-default expandable selector, diacritic-free multi-script offline ranked search, BiDi isolation (`\u2066...\u2069`), and strict host-app locale isolation. &rarr; [`docs/LOCALIZATION_GUIDE.md`](docs/LOCALIZATION_GUIDE.md) |
-| **Smart Support & Diagnostics Center** | Built directly into 20/20 apps: `ApplicationExitInfo` API 30+ crash history, Safe Recovery Mode, exportable **TXT / JSON / ZIP** diagnostics scrubbed through linear $O(N)$ **`AuroraRedactor`** (strips Bearer/JWT/Cookies/Auth/PII), one-tap GitHub Issue forms, and explicit user-initiated `ACTION_SENDTO` email drafts (`nguyenngocanhtuwork@gmail.com`). Zero background telemetry. &rarr; [`docs/SUPPORT_CENTER.md`](docs/SUPPORT_CENTER.md) &middot; [`docs/PRIVACY_AND_DIAGNOSTICS.md`](docs/PRIVACY_AND_DIAGNOSTICS.md) |
+| **Smart Support & Diagnostics Center** | Built directly into 19/19 apps: `ApplicationExitInfo` API 30+ crash history, Safe Recovery Mode, exportable **TXT / JSON / ZIP** diagnostics scrubbed through linear $O(N)$ **`AuroraRedactor`** (strips Bearer/JWT/Cookies/Auth/PII), one-tap GitHub Issue forms, and explicit user-initiated `ACTION_SENDTO` email drafts (`nguyenngocanhtuwork@gmail.com`). Zero background telemetry. &rarr; [`docs/SUPPORT_CENTER.md`](docs/SUPPORT_CENTER.md) &middot; [`docs/PRIVACY_AND_DIAGNOSTICS.md`](docs/PRIVACY_AND_DIAGNOSTICS.md) |
 | **Security & Bytecode Hardening** | `FLAG_SECURE` dialog propagation, fail-closed **PBKDF2-HMAC-SHA256 (`100k` iter) + `BIOMETRIC_STRONG`** App Lock across security-locked apps, automated **D8 `RETURN_VOID` register-clobber auditing** (`ReturnVoidSafety` / `ReturnHookSafety`), `AnimalSniffer` API 26 enforcement, and pure 7-bit ASCII ES5 Hermes `HBC98` JS bridge for Discord. &rarr; [`docs/ANDROID_COMPATIBILITY_MATRIX.md`](docs/ANDROID_COMPATIBILITY_MATRIX.md) |
 
 ---
 
 <a id="vi"></a>
 
-## Tiếng Việt — Tổng Quan Hệ Sinh Thái (20 Ứng Dụng · 1.384 Bản Vá)
+## Tiếng Việt — Tổng Quan Hệ Sinh Thái (19 Ứng Dụng · 1.375 Bản Vá)
 
-**KazeXor Patches** mang lại trải nghiệm sạch quảng cáo, bảo vệ quyền riêng tư tuyệt đối, tối ưu hiệu năng **120–144Hz** và tùy biến sâu **100% không cần Root** cho **20 ứng dụng Android (`1.384` bản vá duy nhất)**. Mọi tính năng tùy chọn đều có công tắc **Bật/Tắt sống** trong hệ giao diện **Aurora X0R v4.0** (hỗ trợ **222 ngôn ngữ riêng biệt + 26 biến thể vùng = 248 locale / 17 RTL**, chuyển nhanh 1 chạm **Tiếng Việt / English**, tạm dừng tổng `Master Pause`, sao lưu/khôi phục JSON đã lọc bí mật, và Trung tâm Hỗ trợ & Chẩn đoán Thông minh).
+**KazeXor Patches** mang lại trải nghiệm sạch quảng cáo, bảo vệ quyền riêng tư tuyệt đối, tối ưu hiệu năng **120–144Hz** và tùy biến sâu **100% không cần Root** cho **19 ứng dụng Android (`1.375` bản vá duy nhất)**. Mọi tính năng tùy chọn đều có công tắc **Bật/Tắt sống** trong hệ giao diện **Aurora X0R v4.0** (hỗ trợ **222 ngôn ngữ riêng biệt + 26 biến thể vùng = 248 locale / 17 RTL**, chuyển nhanh 1 chạm **Tiếng Việt / English**, tạm dừng tổng `Master Pause`, sao lưu/khôi phục JSON đã lọc bí mật, và Trung tâm Hỗ trợ & Chẩn đoán Thông minh).
 
 <details>
 <summary><strong>Mạng Xã Hội & Nhắn Tin</strong> — Facebook (169) · Zalo (146) · Locket (141) · Messenger (85) · Threads (73) · Discord (60) · Instagram (58) · Tinder (53) · Facebook Lite (9)</summary>
@@ -199,11 +198,10 @@ flowchart LR
 </details>
 
 <details>
-<summary><strong>Sáng Tạo, Chỉnh Sửa Ảnh & Video</strong> — CapCut (79) · Google Photos (59) · InShot (9)</summary>
+<summary><strong>Sáng Tạo, Chỉnh Sửa Ảnh & Video</strong> — CapCut (79) · Google Photos (59)</summary>
 
 - **CapCut (`79` bản vá · `20.5.0` — [`Catalog`](docs/capcut/PATCH_CATALOG.md) · [`Test`](docs/capcut/TEST_RESULTS.md)):** Hỗ trợ hạng nhất 100% Non-Root sạch mã nguồn độc lập — tối ưu trải nghiệm timeline & xem trước, dọn dẹp splash/telemetry/thẻ rườm rà, kho ghi chú & sao lưu nháp ZIP cục bộ, trình dọn cache thông minh, 120Hz AMOLED + Night Dimmer, khóa xoay, khóa sinh trắc học/PIN và nhân bản song song (`com.lemon.lvoverseas.x0r`). *(Bảo toàn toàn vẹn kiểm tra chữ ký, cảnh báo bảo mật, kiểm soát truy cập máy chủ, gói Pro/VIP, Play Billing, DRM, watermark và `libluster.so`.)*
 - **Google Photos (`59` bản vá · `8.3.0` — [`Catalog`](docs/photos/PATCH_CATALOG.md) · [`Test`](docs/photos/TEST_RESULTS.md)):** Xóa EXIF/GPS JPEG không nén lại (`ITU-T T.81`), dọn thẻ quảng bá Google One/in ảnh, tối ưu truy vấn SQL timeline v8.3, MicroG-RE, khóa PBKDF2-100k, `FLAG_SECURE`, AMOLED 120Hz và nhân bản song song. *(Tuyệt đối không giả mạo phần cứng/quyền lưu trữ Pixel.)*
-- **InShot (`9` bản vá · `2.243.1555` — [`Docs`](docs/inshot/README.md)):** Dọn quảng cáo/telemetry, 120Hz AMOLED, quyền riêng tư hiển thị & Aurora X0R v4.0 (0% bẻ khóa Pro/Watermark).
 
 </details>
 
@@ -220,9 +218,9 @@ flowchart LR
 
 <a id="en"></a>
 
-## English — Ecosystem Highlights (20 Apps · 1,384 Unique Patches)
+## English — Ecosystem Highlights (19 Apps · 1,375 Unique Patches)
 
-**KazeXor Patches** delivers a clean, privacy-first, **120–144Hz** optimized, **100% Non-Root** Android patching suite for **Morphe** across **20 applications (`1,384` unique patches)**. Every optional capability exposes an independent live **ON/OFF** switch inside **Aurora X0R v4.0** (**222 distinct languages + 26 regional variants = 248 locales / 17 RTL**, pinned 1-tap `Tiếng Việt` / `English`, `Master Pause`, secret-redacted JSON backup/restore, and an offline-capable Smart Support & Diagnostics Center).
+**KazeXor Patches** delivers a clean, privacy-first, **120–144Hz** optimized, **100% Non-Root** Android patching suite for **Morphe** across **19 applications (`1,375` unique patches)**. Every optional capability exposes an independent live **ON/OFF** switch inside **Aurora X0R v4.0** (**222 distinct languages + 26 regional variants = 248 locales / 17 RTL**, pinned 1-tap `Tiếng Việt` / `English`, `Master Pause`, secret-redacted JSON backup/restore, and an offline-capable Smart Support & Diagnostics Center).
 
 <details>
 <summary><strong>Social & Messaging</strong> — Facebook (169) · Zalo (146) · Locket (141) · Messenger (85) · Threads (73) · Discord (60) · Instagram (58) · Tinder (53) · Facebook Lite (9)</summary>
@@ -249,11 +247,10 @@ flowchart LR
 </details>
 
 <details>
-<summary><strong>Creative, Photo & Video Editing</strong> — CapCut (79) · Google Photos (59) · InShot (9)</summary>
+<summary><strong>Creative, Photo & Video Editing</strong> — CapCut (79) · Google Photos (59)</summary>
 
 - **CapCut (`79` patches · `20.5.0` — [`Catalog`](docs/capcut/PATCH_CATALOG.md) · [`Tests`](docs/capcut/TEST_RESULTS.md)):** First-class independent non-root suite with timeline/preview ergonomics, local draft notes & safe ZIP backup, smart cache cleaner, 120Hz AMOLED & Night Dimmer, splash/telemetry cleanup, Biometric/PIN Lock, and Clone. *(Strictly preserves platform integrity checks, security warnings, server-side access controls, Pro/VIP entitlements, Play Billing, DRM, watermarks, and `libluster.so`.)*
 - **Google Photos (`59` patches · `8.3.0` — [`Catalog`](docs/photos/PATCH_CATALOG.md) · [`Tests`](docs/photos/TEST_RESULTS.md)):** Lossless `ITU-T T.81` JPEG EXIF/GPS scrubber, Google One/print upsell declutter, hardened v8.3 timeline SQL handling, MicroG-RE, PBKDF2-100k Lock, `FLAG_SECURE`, 120Hz AMOLED, and Clone. *(Zero Pixel hardware/storage spoofing.)*
-- **InShot (`9` patches · `2.243.1555` — [`Docs`](docs/inshot/README.md)):** Ad/telemetry hygiene, 120Hz display comfort, and Aurora X0R v4.0 (zero Pro/Watermark bypasses).
 
 </details>
 
@@ -273,7 +270,7 @@ flowchart LR
 Requires **JDK 21**, **Python 3.10+**, and **Node.js 20+**:
 
 ```bash
-# 1. Compile all 20 app suites, run unit tests, verify Android API 26+ & generate patches-list.json
+# 1. Compile all 19 app suites, run unit tests, verify Android API 26+ & generate patches-list.json
 ./gradlew test :patches:buildAndroid :patches:checkAndroidApi :patches:generatePatchesList --no-daemon
 
 # 2. Run all 18 automated CI quality, security, compatibility, bytecode & localization gates
@@ -309,7 +306,7 @@ The compiled Morphe bundle is emitted to `patches/build/libs/patches-*.mpp`.
 | [**Code of Conduct**](.github/CODE_OF_CONDUCT.md) | Contributor Covenant v2.1 standards, engineering honesty, and 4-level transparent enforcement ladder |
 | [**Security Policy**](.github/SECURITY.md) | Supported versions, in-scope vulnerability matrix, private disclosure SLA, and `gh attestation verify` guide |
 | [**Support & Troubleshooting**](.github/SUPPORT.md) | In-app Aurora Support Center workflow, Issue forms, and official contact (`nguyenngocanhtuwork@gmail.com`) |
-| [**App, Issue & Release Registries**](docs/APP_REGISTRY.md) | Live 20-app inventory ([`APP_REGISTRY.md`](docs/APP_REGISTRY.md)), verified GitHub issue tracker ([`ISSUE_REGISTRY.md`](docs/ISSUE_REGISTRY.md)), release checklist ([`RELEASE_CHECKLIST.md`](docs/RELEASE_CHECKLIST.md)), and machine-readable audit ledgers ([`docs/omega/`](docs/omega/CHECKPOINT.md)) |
+| [**App, Issue & Release Registries**](docs/APP_REGISTRY.md) | Live 19-app inventory ([`APP_REGISTRY.md`](docs/APP_REGISTRY.md)), verified GitHub issue tracker ([`ISSUE_REGISTRY.md`](docs/ISSUE_REGISTRY.md)), release checklist ([`RELEASE_CHECKLIST.md`](docs/RELEASE_CHECKLIST.md)), and machine-readable audit ledgers ([`docs/omega/`](docs/omega/CHECKPOINT.md)) |
 | [**GNU GPL v3.0 License**](LICENSE) & [**NOTICE**](NOTICE) | Full copyleft license text, Morphe GPL-3.0 §7(c) branding compliance, and complete third-party commit attributions |
 
 <div align="center">

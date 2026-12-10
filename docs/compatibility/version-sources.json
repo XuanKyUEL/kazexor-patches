@@ -5,14 +5,6 @@
   "language": "en",
   "packageChannels": [
     {
-      "packageName": "com.camerasideas.instashot",
-      "appName": "InShot",
-      "sourceType": "google-play",
-      "country": "us",
-      "language": "en",
-      "url": "https://play.google.com/store/apps/details?id=com.camerasideas.instashot&hl=en&gl=us"
-    },
-    {
       "packageName": "com.chess",
       "appName": "Chess.com",
       "sourceType": "google-play",

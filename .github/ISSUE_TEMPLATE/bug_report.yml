@@ -36,7 +36,6 @@ body:
         - "TikTok (com.zhiliaoapp.musically)"
         - "Duolingo (com.duolingo)"
         - "Facebook Lite (com.facebook.lite)"
-        - "InShot (com.camerasideas.instashot)"
         - "Shared UI / Aurora X0R v4.0 / Localization"
         - "Other supported app (specify below)"
     validations:

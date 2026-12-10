@@ -4,17 +4,17 @@
   "generated_at": "2026-12-10T11:10:00Z",
   "repositories_probed": 332,
   "active_external_providers": 263,
-  "portfolio_apps_count": 20,
-  "total_live_kazexor_patches": 1384,
-  "total_unique_external_candidates": 1818,
+  "portfolio_apps_count": 19,
+  "total_live_kazexor_patches": 1375,
+  "total_unique_external_candidates": 1816,
   "global_status_counts": {
     "ALREADY_IMPLEMENTED": 738,
-    "EXCLUDED": 566,
+    "EXCLUDED": 565,
     "DUPLICATE": 33,
     "INCOMPATIBLE": 166,
     "VERIFIED": 155,
     "LICENSE_RESTRICTED": 88,
-    "INTEGRATED": 72
+    "INTEGRATED": 71
   },
   "owner_removed_apps": [
     {
@@ -206,6 +206,12 @@
     {
       "app_name": "Twitch",
       "package_name": "tv.twitch.android.app",
+      "status": "EXCLUDED",
+      "rationale": "Removed from active portfolio by repository owner directive."
+    },
+    {
+      "app_name": "InShot",
+      "package_name": "com.camerasideas.instashot",
       "status": "EXCLUDED",
       "rationale": "Removed from active portfolio by repository owner directive."
     }
@@ -34514,82 +34520,6 @@
         "INCOMPATIBLE": 113,
         "INTEGRATED": 49,
         "LICENSE_RESTRICTED": 69
-      }
-    },
-    "com.camerasideas.instashot": {
-      "app_name": "InShot",
-      "package_name": "com.camerasideas.instashot",
-      "our_patch_count": 9,
-      "external_providers_count": 2,
-      "external_providers": [
-        {
-          "repo": "mich111discord/MightyMichs-Patches",
-          "url": "https://github.com/mich111discord/MightyMichs-Patches",
-          "head_sha": "6224c138b7",
-          "head_date": "2026-12-08T00:00:00Z",
-          "license": "GPL-3.0",
-          "stars": 78,
-          "patch_count": 2,
-          "source_files_count": 2
-        },
-        {
-          "repo": "arandomhooman/hoomans-morphe-patches",
-          "url": "https://github.com/arandomhooman/hoomans-morphe-patches",
-          "head_sha": "wave-v-audit",
-          "head_date": "2026-12-08T00:00:00Z",
-          "license": "GPL-3.0",
-          "stars": 292,
-          "patch_count": 1,
-          "source_files_count": 1
-        }
-      ],
-      "unique_external_candidates": 2,
-      "status_counts": {
-        "INTEGRATED": 1,
-        "EXCLUDED": 1
-      },
-      "candidates": [
-        {
-          "external_patch_name": "Ad/Mediation privacy, telemetry opt-out & export keep-awake",
-          "status": "INTEGRATED",
-          "primary_provider": "K4Z3X0R/kazexor-patches",
-          "primary_provider_url": "https://github.com/k4z3x0r/kazexor-patches",
-          "primary_commit_sha": "wave-v-clean-room",
-          "license": "GPL-3.0",
-          "all_providers": [
-            "K4Z3X0R/kazexor-patches"
-          ],
-          "target_versions": [
-            "2.243.1555",
-            "2.214.1539"
-          ],
-          "rationale": "Clean-room 9-patch non-entitlement suite; 9/9 --validate & ART 0 errors on local APK (SHA 085162f5d538ed1a); Chinese YingYongBao StubApp packer boundary transparently documented without unpacking; global Play Store 2.243.1555 APK_SOURCE_GATED.",
-          "kazexor_patch_names": [
-            "Disable ads & mediation SDKs",
-            "Disable analytics & telemetry",
-            "Clean workspace & promo clutter",
-            "OLED dimmer, Keep awake & 120Hz+"
-          ]
-        },
-        {
-          "external_patch_name": "Unlock InShot Pro / Remove Watermark",
-          "status": "EXCLUDED",
-          "primary_provider": "mich111discord/MightyMichs-Patches",
-          "primary_provider_url": "https://github.com/mich111discord/MightyMichs-Patches",
-          "primary_commit_sha": "6224c138b7",
-          "license": "GPL-3.0",
-          "all_providers": [
-            "mich111discord/MightyMichs-Patches"
-          ],
-          "target_versions": [
-            "2.243.1555"
-          ],
-          "rationale": "Strictly excluded under KazeXor ethics policy: paid Pro & watermark removal bypasses are prohibited."
-        }
-      ],
-      "status_breakdown": {
-        "EXCLUDED": 1,
-        "INTEGRATED": 1
       }
     },
     "com.google.android.gm": {

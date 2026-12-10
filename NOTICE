@@ -480,10 +480,10 @@ projects under GPL-3.0:
     AudioPatchLab/deezer-morphe-patches; dual-device verified):
     johninnld/nl-morphe-patches (GitLab, GPL-3.0), LuckyTheCookie/unison-morphe-patches (GPL-3.0).
   - Strictly Non-Entitlement Creative Suites (Alight Motion X0R 9p, Lightroom Mobile X0R 10p,
-    InShot X0R 9p, Remini X0R 9p, KineMaster X0R 9p — clean-room KazeXor ad/telemetry/display
-    privacy implementations; ZERO Pro/Premium/Watermark/License/PairIP/StubApp bypasses;
+    Remini X0R 9p, KineMaster X0R 9p — clean-room KazeXor ad/telemetry/display
+    privacy implementations; ZERO Pro/Premium/Watermark/License/PairIP bypasses;
     KineMaster dual-device verified, Lightroom MuMuPlayer verified, Remini MuMuPlayer verified;
-    PairIP and StubApp integrity boundaries transparently documented without bypass).
+    PairIP integrity boundaries transparently documented without bypass).
   - Aurora X0R v4.0 Performance Governor (`AuroraPerformanceGovernor.java`) + CRC32 `X0R1`
     compact cross-app theme share codes (preserving all 222 languages + 26 variants & 17 RTL layouts),
     shared `ReturnHookSafety.isParamIntact()` D8 register-clobber guard, and Google Maps
