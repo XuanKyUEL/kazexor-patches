@@ -34,9 +34,8 @@ import com.android.tools.smali.dexlib2.iface.reference.MethodReference
 import com.android.tools.smali.dexlib2.iface.reference.StringReference
 import org.w3c.dom.Element
 
-// Passcode relock grace (issue 75): longer passcode lock timeouts plus a "When app closes or screen
-// turns off" option. Evidence: analysis/zalo/notes/passcode-timeout-targets.md (Zalo 26.12.01).
-// Every obfuscated member is resolved here from the fingerprint below, never named directly.
+// Clean-room KazeXor passcode relock grace binder: extends passcode lock timeouts and adds a
+// "When app closes or screen turns off" option. Every obfuscated member is resolved structurally.
 
 private const val GRACE_PREFERENCE = "SaveActiveTimePasscodeSetting"
 private const val LAST_STOP_PREFERENCE = "lastTimeOnStopAct"

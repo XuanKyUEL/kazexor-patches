@@ -9,7 +9,6 @@
 package app.zaxor.patches.zalo
 
 import app.morphe.patcher.Fingerprint
-import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.literal
 import app.morphe.patcher.methodCall
 import app.morphe.patcher.patch.patch
@@ -103,12 +102,12 @@ val shareHiddenStickerPacksPatch = patch(
                     ref.type == "I"
             }
             val reg = (insns[hiddenReadIdx] as TwoRegisterInstruction).registerA
-            method.addInstructions(
-                hiddenReadIdx + 1,
-                """
-                    invoke-static/range {v$reg .. v$reg}, $ZAXOR_EXTRAS->filterHiddenStickerPackFlag(I)I
-                    move-result v$reg
-                """.trimIndent(),
+            ZaloPolicyKernel.bindSingleIntFilter(
+                method = method,
+                insertionIndex = hiddenReadIdx + 1,
+                reg = reg,
+                helperClass = ZAXOR_EXTRAS,
+                helperMethod = "filterHiddenStickerPackFlag",
             )
         }
 

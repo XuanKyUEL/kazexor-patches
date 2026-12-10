@@ -115,11 +115,19 @@ public final class ZaloEnv {
     }
 
     public static void collectNativeFlow(Object flow) throws ReflectiveOperationException {
-        Object ioContext = Class.forName("kotlinx.coroutines.scheduling.DefaultIoScheduler")
-            .getField("c").get(null);
-        Class<?> scopeClass = Class.forName("kotlinx.coroutines.CoroutineScope");
+        Class<?> ioSchedulerCls = ZaloReflectCache.findClass("kotlinx.coroutines.scheduling.DefaultIoScheduler");
+        java.lang.reflect.Field ioField = ZaloReflectCache.findPublicField(ioSchedulerCls, "c");
+        if (ioField == null) {
+            throw new NoSuchFieldException("DefaultIoScheduler.c");
+        }
+        Object ioContext = ioField.get(null);
+        Class<?> scopeClass = ZaloReflectCache.findClass("kotlinx.coroutines.CoroutineScope");
+        Class<?> scopeKtClass = ZaloReflectCache.findClass("kotlinx.coroutines.CoroutineScopeKt");
+        if (scopeClass == null || scopeKtClass == null) {
+            throw new ClassNotFoundException("kotlinx.coroutines.CoroutineScope");
+        }
         Object scope = null;
-        for (java.lang.reflect.Method method : Class.forName("kotlinx.coroutines.CoroutineScopeKt").getMethods()) {
+        for (java.lang.reflect.Method method : scopeKtClass.getMethods()) {
             Class<?>[] types = method.getParameterTypes();
             if (java.lang.reflect.Modifier.isStatic(method.getModifiers()) && types.length == 1
                 && types[0].isInstance(ioContext) && scopeClass.isAssignableFrom(method.getReturnType())) {
@@ -127,9 +135,12 @@ public final class ZaloEnv {
                 break;
             }
         }
-        Class<?> flowClass = Class.forName("kotlinx.coroutines.flow.Flow");
-        Class<?> flowKtClass = Class.forName("kotlinx.coroutines.flow.FlowKt");
-        Class<?> jobClass = Class.forName("kotlinx.coroutines.Job");
+        Class<?> flowClass = ZaloReflectCache.findClass("kotlinx.coroutines.flow.Flow");
+        Class<?> flowKtClass = ZaloReflectCache.findClass("kotlinx.coroutines.flow.FlowKt");
+        Class<?> jobClass = ZaloReflectCache.findClass("kotlinx.coroutines.Job");
+        if (flowClass == null || flowKtClass == null || jobClass == null) {
+            throw new ClassNotFoundException("kotlinx.coroutines.flow.FlowKt");
+        }
         for (java.lang.reflect.Method method : flowKtClass.getMethods()) {
             Class<?>[] types = method.getParameterTypes();
             if (scope != null && java.lang.reflect.Modifier.isStatic(method.getModifiers())

@@ -9,6 +9,7 @@
 // extensions/netflix/src/main/java/app/zaxor/extension/netflix/NetflixRuntime.java
 package app.zaxor.extension.netflix;
 
+import app.zaxor.aurora.AuroraReflectCache;
 import android.annotation.TargetApi;
 import android.app.Activity;
 import android.app.Notification;
@@ -2320,9 +2321,14 @@ public final class NetflixRuntime {
             return null;
         }
         try {
-            Class<?> cls = Class.forName(playerListFactoryClass);
-            Method m = cls.getMethod(playerListFactoryMethod, Object[].class);
-            m.setAccessible(true);
+            Class<?> cls = AuroraReflectCache.findClass(playerListFactoryClass);
+            Method m = AuroraReflectCache.findPublicMethod(cls, playerListFactoryMethod, Object[].class);
+            if (m == null) {
+                m = AuroraReflectCache.findMethod(cls, playerListFactoryMethod, Object[].class);
+            }
+            if (m == null) {
+                return null;
+            }
             cachedPlayerListFactory = m;
             return m;
         } catch (Throwable t) {
@@ -2338,8 +2344,10 @@ public final class NetflixRuntime {
         try {
             Method m = cachedSetZoomMethod;
             if (m == null || !m.getDeclaringClass().isInstance(container)) {
-                m = container.getClass().getMethod("setZoom", boolean.class);
-                m.setAccessible(true);
+                m = AuroraReflectCache.findPublicMethod(container.getClass(), "setZoom", boolean.class);
+                if (m == null) {
+                    return;
+                }
                 cachedSetZoomMethod = m;
             }
             m.invoke(container, Boolean.TRUE);
@@ -2573,17 +2581,8 @@ public final class NetflixRuntime {
     }
 
     private static List<?> readListFieldSafe(Object obj, String fieldName) {
-        if (obj == null || fieldName == null || fieldName.isEmpty()) {
-            return null;
-        }
-        try {
-            Field f = obj.getClass().getDeclaredField(fieldName);
-            f.setAccessible(true);
-            Object v = f.get(obj);
-            return v instanceof List<?> ? (List<?>) v : null;
-        } catch (Throwable ignored) {
-            return null;
-        }
+        Object v = AuroraReflectCache.readField(obj, fieldName);
+        return v instanceof List<?> ? (List<?>) v : null;
     }
 
     private static boolean isSubtitleCompatible(Object audioTrack, Object subTrack) {
@@ -2605,9 +2604,11 @@ public final class NetflixRuntime {
     }
 
     private static String readStringFieldSafe(Class<?> cls, Object obj, String name) {
+        Field f = AuroraReflectCache.findField(cls, name);
+        if (f == null) {
+            return null;
+        }
         try {
-            Field f = cls.getDeclaredField(name);
-            f.setAccessible(true);
             Object v = f.get(obj);
             return v instanceof String ? (String) v : null;
         } catch (Throwable ignored) {
@@ -2616,12 +2617,11 @@ public final class NetflixRuntime {
     }
 
     private static int readIntFieldSafe(Class<?> cls, Object obj, String name, int fallback) {
-        if (name == null || name.isEmpty()) {
+        Field f = AuroraReflectCache.findField(cls, name);
+        if (f == null) {
             return fallback;
         }
         try {
-            Field f = cls.getDeclaredField(name);
-            f.setAccessible(true);
             return f.getInt(obj);
         } catch (Throwable ignored) {
             return fallback;
@@ -2629,28 +2629,16 @@ public final class NetflixRuntime {
     }
 
     private static String readStringMethodSafe(Object obj, String methodName) {
-        try {
-            Method m = obj.getClass().getMethod(methodName);
-            m.setAccessible(true);
-            Object v = m.invoke(obj);
-            return v instanceof String ? (String) v : null;
-        } catch (Throwable ignored) {
-            return null;
-        }
+        Object v = AuroraReflectCache.invoke(obj, methodName);
+        return v instanceof String ? (String) v : null;
     }
 
     private static String readEnumNameMethodSafe(Object obj, String methodName) {
         if (methodName == null || methodName.isEmpty()) {
             return "";
         }
-        try {
-            Method m = obj.getClass().getMethod(methodName);
-            m.setAccessible(true);
-            Object v = m.invoke(obj);
-            return v == null ? "" : v.toString();
-        } catch (Throwable ignored) {
-            return "";
-        }
+        Object v = AuroraReflectCache.invoke(obj, methodName);
+        return v == null ? "" : v.toString();
     }
 
     public static boolean shouldDisableHaptics() {

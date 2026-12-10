@@ -11,10 +11,12 @@
 
 package app.zaxor.patches.photos.shared
 
+import app.morphe.patcher.extensions.InstructionExtensions.addInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.replaceInstruction
+import app.morphe.patcher.patch.classDefByOrNull
 import app.morphe.patcher.patch.classDefForEach
 import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod
@@ -513,5 +515,98 @@ internal object PhotosPatchKernel {
             }
             return null
         }
+    }
+
+    /**
+     * Scans all non-extension DEX methods for static calls matching `targetClass->targetMethodName(firstParamType, ...)`
+     * and inserts a high-register-safe observer on the first argument immediately before each call site.
+     */
+    fun bindStaticCallFirstArgObserver(
+        targetClass: String,
+        targetMethodName: String,
+        firstParamType: String,
+        observerClass: String,
+        observerMethod: String,
+    ): Int {
+        val matchingClasses = mutableListOf<String>()
+        classDefForEach { cls ->
+            if (cls.type.startsWith(EXTENSION_PREFIX)) return@classDefForEach
+            val hit = cls.methods.any { m ->
+                m.implementation?.instructions?.any { insn ->
+                    if (insn.opcode != Opcode.INVOKE_STATIC && insn.opcode != Opcode.INVOKE_STATIC_RANGE) return@any false
+                    val r = insn.photosMethodRef() ?: return@any false
+                    r.definingClass == targetClass &&
+                        r.name == targetMethodName &&
+                        r.parameterTypes.firstOrNull()?.toString() == firstParamType
+                } == true
+            }
+            if (hit) matchingClasses += cls.type
+        }
+        var sites = 0
+        for (clsType in matchingClasses) {
+            val mutCls = mutableClassDefBy(clsType)
+            for (m in mutCls.methods) {
+                val insns = m.implementation?.instructions?.toList() ?: continue
+                for (i in insns.indices.reversed()) {
+                    val insn = insns[i]
+                    if (insn.opcode != Opcode.INVOKE_STATIC && insn.opcode != Opcode.INVOKE_STATIC_RANGE) continue
+                    val r = insn.photosMethodRef() ?: continue
+                    if (r.definingClass != targetClass || r.name != targetMethodName) continue
+                    if (r.parameterTypes.firstOrNull()?.toString() != firstParamType) continue
+                    val argReg = when (insn) {
+                        is FiveRegisterInstruction -> insn.registerC
+                        is RegisterRangeInstruction -> insn.startRegister
+                        else -> continue
+                    }
+                    m.addInstruction(
+                        i,
+                        "invoke-static/range { v$argReg .. v$argReg }, $observerClass->$observerMethod($firstParamType)V",
+                    )
+                    sites++
+                }
+            }
+        }
+        return sites
+    }
+
+    /**
+     * Walks the Activity hierarchy starting at [startActivityDesc] to locate the first concrete
+     * `onBackPressed()V` override and binds a live Activity-aware early-return guard.
+     */
+    fun bindActivityBackPressGuard(
+        startActivityDesc: String,
+        guardClass: String,
+        guardMethod: String,
+        labelName: String,
+    ): Boolean {
+        var cursor: String? = startActivityDesc
+        while (cursor != null && cursor != "Landroid/app/Activity;" && cursor != "Ljava/lang/Object;") {
+            val def = classDefByOrNull(cursor) ?: break
+            val hasBack = def.methods.any {
+                it.name == "onBackPressed" && it.parameterTypes.isEmpty() && it.returnType == "V" && it.implementation != null
+            }
+            if (hasBack) {
+                val mut = mutableClassDefBy(def.type).methods.single {
+                    it.name == "onBackPressed" && it.parameterTypes.isEmpty() && it.returnType == "V" && it.implementation != null
+                }
+                if (mut.photosLocalRegisterCount() >= 1) {
+                    val orig = mut.getInstruction(0)
+                    mut.addInstructionsWithLabels(
+                        0,
+                        """
+                            invoke-static/range { p0 .. p0 }, $guardClass->$guardMethod(Landroid/app/Activity;)Z
+                            move-result v0
+                            if-eqz v0, :$labelName
+                            return-void
+                        """.trimIndent(),
+                        ExternalLabel(labelName, orig),
+                    )
+                    return true
+                }
+                return false
+            }
+            cursor = def.superclass
+        }
+        return false
     }
 }

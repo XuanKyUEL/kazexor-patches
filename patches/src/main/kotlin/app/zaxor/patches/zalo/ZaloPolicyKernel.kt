@@ -13,6 +13,7 @@ package app.zaxor.patches.zalo
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
+import app.morphe.patcher.extensions.InstructionExtensions.removeInstruction
 import app.morphe.patcher.patch.ApkFileType
 import app.morphe.patcher.patch.AppTarget
 import app.morphe.patcher.patch.Compatibility
@@ -422,6 +423,194 @@ internal object ZaloPolicyKernel {
         cls.methods.add(origCopy)
         cls.methods.add(wrapper)
         return wrapper
+    }
+
+    /**
+     * Inserts a high-register-safe 1-arg static `int -> int` filter (`invoke-static/range {vR .. vR}`)
+     * transforming an `int` in [reg] at [insertionIndex].
+     */
+    fun bindSingleIntFilter(
+        method: MutableMethod,
+        insertionIndex: Int,
+        reg: Int,
+        helperClass: String,
+        helperMethod: String,
+    ) {
+        method.addInstructions(
+            insertionIndex,
+            """
+                invoke-static/range {v$reg .. v$reg}, $helperClass->$helperMethod(I)I
+                move-result v$reg
+            """.trimIndent(),
+        )
+    }
+
+    /**
+     * Prepends a zero-arg float override gate at index 0 of an `F`-returning method: when
+     * `helperClass->predicateMethod()Z` returns `true`, returns IEEE-754 float [overrideValue].
+     */
+    fun bindFloatOverrideEntry(
+        method: MutableMethod,
+        helperClass: String,
+        predicateMethod: String,
+        overrideValue: Float,
+        labelName: String,
+    ) {
+        val impl = checkNotNull(method.implementation) {
+            "Cannot bind float override on abstract ${method.definingClass}->${method.name}"
+        }
+        check(method.returnType == "F") { "Expected float method, got ${method.returnType}" }
+        val paramWords = (if (AccessFlags.STATIC.isSet(method.accessFlags)) 0 else 1) +
+            method.parameterTypes.sumOf { if (it == "J" || it == "D") 2 else 1 }
+        check(impl.registerCount - paramWords >= 1) {
+            "${method.definingClass}->${method.name} lacks free local register v0"
+        }
+        val bits = java.lang.Float.floatToRawIntBits(overrideValue)
+        val constInsn = if ((bits and 0xffff) == 0) {
+            "const/high16 v0, 0x${Integer.toHexString(bits)}"
+        } else {
+            "const v0, 0x${Integer.toHexString(bits)}"
+        }
+        method.addInstructionsWithLabels(
+            0,
+            """
+                invoke-static {}, $helperClass->$predicateMethod()Z
+                move-result v0
+                if-eqz v0, :$labelName
+                $constInsn
+                return v0
+            """.trimIndent(),
+            ExternalLabel(labelName, impl.instructions.first()),
+        )
+    }
+
+    /**
+     * Prepends a zero-arg boolean override gate at index 0 of a `Z`-returning method: when
+     * `helperClass->predicateMethod()Z` returns `true`, returns [overrideValue] immediately.
+     */
+    fun bindBooleanOverrideEntry(
+        method: MutableMethod,
+        helperClass: String,
+        predicateMethod: String,
+        overrideValue: Boolean,
+        labelName: String,
+    ) {
+        val impl = checkNotNull(method.implementation) {
+            "Cannot bind boolean override on abstract ${method.definingClass}->${method.name}"
+        }
+        check(method.returnType == "Z") { "Expected boolean method, got ${method.returnType}" }
+        check(impl.registerCount >= 1) { "${method.definingClass}->${method.name} has no free local register" }
+        val first = impl.instructions.first()
+        val lit = if (overrideValue) "0x1" else "0x0"
+        method.addInstructionsWithLabels(
+            0,
+            """
+                invoke-static {}, $helperClass->$predicateMethod()Z
+                move-result v0
+                if-eqz v0, :$labelName
+                const/4 v0, $lit
+                return v0
+            """.trimIndent(),
+            ExternalLabel(labelName, first),
+        )
+    }
+
+    /**
+     * Inserts an early `return-void` guard at [insertionIndex] using a caller-verified [scratchReg]
+     * (`v0..v15`): when `helperClass->predicateMethod()Z` returns `true`, exits immediately.
+     */
+    fun bindVoidEarlyReturnAt(
+        method: MutableMethod,
+        insertionIndex: Int,
+        scratchReg: Int,
+        helperClass: String,
+        predicateMethod: String,
+        labelName: String,
+    ) {
+        val impl = checkNotNull(method.implementation) {
+            "Cannot bind void early return on abstract ${method.definingClass}->${method.name}"
+        }
+        check(method.returnType == "V") { "Expected void method, got ${method.returnType}" }
+        check(scratchReg in 0..15) { "Scratch register v$scratchReg out of 4-bit invoke/if range" }
+        val continueTarget = impl.instructions[insertionIndex]
+        method.addInstructionsWithLabels(
+            insertionIndex,
+            """
+                invoke-static {}, $helperClass->$predicateMethod()Z
+                move-result v$scratchReg
+                if-eqz v$scratchReg, :$labelName
+                return-void
+            """.trimIndent(),
+            ExternalLabel(labelName, continueTarget),
+        )
+    }
+
+    /**
+     * Rewrites every `sget-object` reading [sourceField] inside [method] to read [replacementField]
+     * instead, returning the number of rewritten instructions.
+     */
+    fun redirectStaticObjectFieldReads(
+        method: MutableMethod,
+        sourceField: FieldReference,
+        replacementField: FieldReference,
+    ): Int {
+        check(sourceField.definingClass == replacementField.definingClass && sourceField.type == replacementField.type) {
+            "Incompatible field redirect: $sourceField -> $replacementField"
+        }
+        val insns = checkNotNull(method.implementation).instructions.toList()
+        var replaced = 0
+        for (idx in insns.indices) {
+            val ins = insns[idx]
+            if (ins.opcode != Opcode.SGET_OBJECT) continue
+            val ref = (ins as ReferenceInstruction).reference as? FieldReference ?: continue
+            if (ref.definingClass == sourceField.definingClass && ref.name == sourceField.name) {
+                val reg = (ins as OneRegisterInstruction).registerA
+                method.addInstructions(idx, "sget-object v$reg, $replacementField")
+                method.removeInstruction(idx + 1)
+                replaced++
+            }
+        }
+        return replaced
+    }
+
+    /**
+     * Structurally finds static `(I, String, Z) -> I` config readers anchored by string constant [key]
+     * and zeroes the loaded register right after `move-result` using high-register-safe `const/4`/`const/16`.
+     */
+    fun zeroStaticIntConfigReaders(key: String, minExpected: Int): List<MutableMethod> {
+        val sites = mutableListOf<Pair<MutableMethod, Pair<Int, Int>>>()
+        classDefForEach { cls ->
+            for (orig in cls.methods) {
+                val insns = orig.implementation?.instructions?.toList() ?: continue
+                for (i in insns.indices) {
+                    if (insns[i].opcode != Opcode.CONST_STRING) continue
+                    val str = ((insns[i] as ReferenceInstruction).reference as? com.android.tools.smali.dexlib2.iface.reference.StringReference)?.string
+                    if (str != key) continue
+                    val window = (i + 1..minOf(i + 8, insns.lastIndex - 1))
+                    val invokeIdx = window.firstOrNull { w ->
+                        val ref = (insns[w] as? ReferenceInstruction)?.reference as? MethodReference
+                        insns[w].opcode == Opcode.INVOKE_STATIC &&
+                            ref != null &&
+                            ref.returnType == "I" &&
+                            ref.parameterTypes.map(CharSequence::toString) == listOf("I", "Ljava/lang/String;", "Z")
+                    } ?: continue
+                    val moveResult = insns[invokeIdx + 1]
+                    if (moveResult.opcode != Opcode.MOVE_RESULT) continue
+                    val reg = (moveResult as OneRegisterInstruction).registerA
+                    val mutMethod = mutableClassDefBy(cls).methods.single {
+                        it.name == orig.name && it.parameterTypes == orig.parameterTypes && it.returnType == orig.returnType
+                    }
+                    sites += mutMethod to ((invokeIdx + 1) to reg)
+                }
+            }
+        }
+        check(sites.size >= minExpected) { "Expected >=$minExpected '$key' config readers, found ${sites.size}" }
+        sites.groupBy({ it.first }, { it.second }).forEach { (method, methodSites) ->
+            methodSites.sortedByDescending { it.first }.forEach { (moveIdx, reg) ->
+                method.addInstructions(moveIdx + 1, emitZeroIntRegister(reg))
+            }
+        }
+        return sites.map { it.first }.distinct()
     }
 
     /**

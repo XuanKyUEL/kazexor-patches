@@ -57,7 +57,9 @@ import java.nio.file.Path;
 import java.util.Calendar;
 import java.util.Collections;
 
+import app.zaxor.aurora.AuroraBackGuard;
 import app.zaxor.aurora.AuroraComponents;
+import app.zaxor.aurora.AuroraReflectCache;
 import java.util.Set;
 import java.util.WeakHashMap;
 
@@ -477,26 +479,7 @@ public final class PhotosWindowController {
     // ---- Double-Back Exit Guard (HomeActivity, Fragment/Dispatcher Back-Stack Safe) ----
 
     private static boolean hasInAppBackHandlers(Activity activity) {
-        if (activity == null) return false;
-        try {
-            Method getFm = activity.getClass().getMethod("getSupportFragmentManager");
-            Object fm = getFm.invoke(activity);
-            if (fm != null) {
-                Object cnt = fm.getClass().getMethod("getBackStackEntryCount").invoke(fm);
-                if (cnt instanceof Integer && (Integer) cnt > 0) return true;
-            }
-        } catch (Throwable ignored) {
-        }
-        try {
-            Method getDisp = activity.getClass().getMethod("getOnBackPressedDispatcher");
-            Object disp = getDisp.invoke(activity);
-            if (disp != null) {
-                Object has = disp.getClass().getMethod("hasEnabledCallbacks").invoke(disp);
-                if (Boolean.TRUE.equals(has)) return true;
-            }
-        } catch (Throwable ignored) {
-        }
-        return false;
+        return AuroraBackGuard.hasActiveBackHandlers(activity);
     }
 
     public static boolean shouldInterceptBackPress(Activity activity) {
@@ -734,17 +717,7 @@ public final class PhotosWindowController {
         synchronized (API33_DOUBLE_BACK) {
             proxy = API33_DOUBLE_BACK.remove(activity);
         }
-        if (proxy == null) return;
-        try {
-            Class<?> cbClass = Class.forName("android.window.OnBackInvokedCallback");
-            Method getDispatcher = Activity.class.getMethod("getOnBackInvokedDispatcher");
-            Object dispatcher = getDispatcher.invoke(activity);
-            if (dispatcher != null) {
-                Method unreg = dispatcher.getClass().getMethod("unregisterOnBackInvokedCallback", cbClass);
-                unreg.invoke(dispatcher, proxy);
-            }
-        } catch (Throwable ignored) {
-        }
+        AuroraBackGuard.unregisterPredictiveBack(activity, proxy);
     }
 
     // ---- Draggable Floating X0R Quick-Access Pill (Zero Overlay Permission) ----
@@ -987,11 +960,7 @@ public final class PhotosWindowController {
                 int targetPadV = styleCode == 2 ? (int) (2 * density) : (int) (6 * density);
                 child.setPadding(child.getPaddingLeft(), targetPadV, child.getPaddingRight(), targetPadV);
                 if (styleCode == 2) {
-                    try {
-                        Method setLabelVis = child.getClass().getMethod("setLabelVisibilityMode", int.class);
-                        setLabelVis.invoke(child, 2); // LABEL_VISIBILITY_UNLABELED
-                    } catch (Throwable ignored) {
-                    }
+                    AuroraReflectCache.invoke(child, "setLabelVisibilityMode", new Class<?>[]{int.class}, 2);
                 }
                 return;
             }

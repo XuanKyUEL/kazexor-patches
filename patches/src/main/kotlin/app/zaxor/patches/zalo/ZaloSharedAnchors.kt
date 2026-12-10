@@ -540,3 +540,103 @@ internal object ZaloVoipAndMessageAnchor {
         return msgClass
     }
 }
+
+/**
+ * Shared DEX anchor for Zalo's outgoing read/delivery ACK packet sender (`RequestPacket` fields
+ * `g`/`h` with `"seen"` and `"data"` markers). Unifies `HideReadReceiptsPatch` and
+ * `HideDeliveryReceiptsPatch` onto one verified structural target and callback resolver.
+ */
+internal object ZaloAckPacketAnchor {
+
+    private const val REQUEST_PACKET_CLASS = "Lcom/zing/zalocore/connection/socket/RequestPacket;"
+
+    object AckPacketSenderFingerprint : Fingerprint(
+        returnType = "V",
+        accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.FINAL),
+        filters = listOf(
+            string("seen"),
+            string("data"),
+            fieldAccess(opcode = Opcode.IPUT_SHORT, definingClass = REQUEST_PACKET_CLASS, name = "g"),
+            fieldAccess(opcode = Opcode.IPUT_BYTE, definingClass = REQUEST_PACKET_CLASS, name = "h"),
+        ),
+    )
+
+    data class AckSenderBinding(
+        val method: MutableMethod,
+        val callbackType: String,
+        val callbackMethodName: String,
+    )
+
+    fun resolveAckSender(): AckSenderBinding {
+        check(AckPacketSenderFingerprint.matchAll(1..1).size == 1)
+        val method = AckPacketSenderFingerprint.method
+        check(
+            method.parameters.size == 5 &&
+                method.parameters.map { it.type }.take(4) == listOf("Ljava/util/List;", "Z", "I", "I"),
+        ) { "Unexpected Zalo ACK sender signature: ${method.parameters.map { it.type }}" }
+        check((method.implementation?.registerCount ?: 0) >= 8) {
+            "Zalo ACK sender has fewer than 8 registers"
+        }
+        val callbackType = method.parameters.last().type
+        val callback = mutableClassDefBy(callbackType).methods.single {
+            it.parameterTypes == listOf("Ljava/lang/Object;") &&
+                it.returnType == "V" &&
+                (it.accessFlags and AccessFlags.PUBLIC.value) != 0
+        }
+        return AckSenderBinding(method, callbackType, callback.name)
+    }
+}
+
+/**
+ * Shared DEX anchor for Zalo's Messages-tab special box row builder (`BizBox` / `MediaBox`).
+ * Eliminates duplicated 6-param builder fingerprints and signature checks across `HideBusinessBoxPatch`
+ * and `HideMediaBoxPatch`.
+ */
+internal object ZaloMessagesBoxAnchor {
+
+    object BoxRowBuilderFingerprint : Fingerprint(
+        returnType = "V",
+        accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.FINAL),
+        filters = listOf(
+            literal(3),
+            literal(4),
+            methodCall(definingClass = "Ljava/util/ArrayList;", name = "add"),
+        ),
+        custom = { method, _ ->
+            val insns = method.implementation?.instructions
+            if (insns == null) {
+                false
+            } else {
+                var hasBiz = false
+                var hasMedia = false
+                for (ins in insns) {
+                    if (ins.opcode != Opcode.SGET_OBJECT) continue
+                    val ref = ((ins as ReferenceInstruction).reference as? FieldReference)?.name ?: continue
+                    if (ref == "BizBox") hasBiz = true
+                    if (ref == "MediaBox") hasMedia = true
+                }
+                hasBiz && hasMedia
+            }
+        },
+    )
+
+    fun resolveBuilderMethod(callerTag: String): MutableMethod {
+        check(BoxRowBuilderFingerprint.matchAll(1..1).size == 1)
+        val method = BoxRowBuilderFingerprint.method
+        check(method.implementation!!.registerCount == 16) { "$callerTag: unexpected register count" }
+        check(method.parameters.size == 6) { "$callerTag: unexpected parameter count" }
+        check(
+            method.parameters.map { it.type }.take(5) == listOf(
+                ZALO_CONVERSATION_MODEL,
+                "Ljava/util/ArrayList;",
+                "I",
+                "Z",
+                "I",
+            ),
+        ) { "$callerTag: unexpected parameter types" }
+        check(!app.zaxor.patches.shared.isParamRegisterClobbered(method, 6)) {
+            "$callerTag: p6 clobbered before guard insertion"
+        }
+        return method
+    }
+}

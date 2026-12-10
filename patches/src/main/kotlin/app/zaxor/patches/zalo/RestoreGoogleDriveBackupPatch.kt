@@ -8,11 +8,9 @@
  */
 package app.zaxor.patches.zalo
 
-import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
 import app.morphe.patcher.patch.classDefForEach
 import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.patcher.patch.patch
-import app.morphe.patcher.util.smali.ExternalLabel
 import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.iface.ClassDef
 import com.android.tools.smali.dexlib2.iface.instruction.ReferenceInstruction
@@ -82,16 +80,12 @@ val restoreGoogleDriveBackupPatch = patch(
         check(oldGate.implementation!!.registerCount >= 2) {
             "SMLBackupManager oldGate lacks free local register v0: regs=${oldGate.implementation!!.registerCount}"
         }
-        oldGate.addInstructionsWithLabels(
-            0,
-            """
-                invoke-static {}, $ZAXOR_EXTRAS->isRestoreGoogleDriveBackupEnabled()Z
-                move-result v0
-                if-eqz v0, :zaxor_drive_old_orig
-                const/4 v0, 0x1
-                return v0
-            """.trimIndent(),
-            ExternalLabel("zaxor_drive_old_orig", oldGate.implementation!!.instructions.first()),
+        ZaloPolicyKernel.bindBooleanOverrideEntry(
+            method = oldGate,
+            helperClass = ZAXOR_EXTRAS,
+            predicateMethod = "isRestoreGoogleDriveBackupEnabled",
+            overrideValue = true,
+            labelName = "zaxor_drive_old_orig",
         )
 
         // Gate 2: SMLZCloudManager static ()Z method delegating to static ()Z reading ZALO_CLOUD_SUBSCRIPTION_PLAN_.
@@ -117,19 +111,12 @@ val restoreGoogleDriveBackupPatch = patch(
                     ref != null && ref.definingClass == zCloudCls.type && ref.name in innerPlanCheckers
                 } == true
         }
-        check(newGate.implementation!!.registerCount >= 1) {
-            "SMLZCloudManager newGate lacks free local register v0: regs=${newGate.implementation!!.registerCount}"
-        }
-        newGate.addInstructionsWithLabels(
-            0,
-            """
-                invoke-static {}, $ZAXOR_EXTRAS->isRestoreGoogleDriveBackupEnabled()Z
-                move-result v0
-                if-eqz v0, :zaxor_drive_new_orig
-                const/4 v0, 0x1
-                return v0
-            """.trimIndent(),
-            ExternalLabel("zaxor_drive_new_orig", newGate.implementation!!.instructions.first()),
+        ZaloPolicyKernel.bindBooleanOverrideEntry(
+            method = newGate,
+            helperClass = ZAXOR_EXTRAS,
+            predicateMethod = "isRestoreGoogleDriveBackupEnabled",
+            overrideValue = true,
+            labelName = "zaxor_drive_new_orig",
         )
 
         registerHooks(PatchId.RESTORE_GOOGLE_DRIVE_BACKUP, oldGate, newGate)

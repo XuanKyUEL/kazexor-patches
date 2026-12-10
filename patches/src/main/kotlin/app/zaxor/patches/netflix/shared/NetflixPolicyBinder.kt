@@ -509,4 +509,123 @@ internal object NetflixPolicyBinder {
         }
         return "L${fqcn.replace('.', '/')};"
     }
+
+    /**
+     * Prepends a receiver-aware void entry guard (`NetflixRuntime.<predicate>(Object)Z`) at index 0
+     * of an instance method; when `true`, returns immediately.
+     */
+    fun bindInstanceVoidEntryGuard(
+        method: MutableMethod,
+        runtimePredicateMethod: String,
+        bypassLabel: String,
+    ) {
+        if (method.returnType != "V") {
+            throw PatchException("Cannot bind instance void guard on ${method.definingClass}->${method.name}")
+        }
+        val orig = method.getInstruction(0)
+        method.addInstructionsWithLabels(
+            0,
+            """
+                invoke-static/range { p0 .. p0 }, $RUNTIME_CLASS->$runtimePredicateMethod(Ljava/lang/Object;)Z
+                move-result v0
+                if-eqz v0, :$bypassLabel
+                return-void
+            """.trimIndent(),
+            ExternalLabel(bypassLabel, orig),
+        )
+    }
+
+    /**
+     * Finds non-extension `String`-returning methods containing all [requiredStrings] (optionally
+     * requiring `static`) and filters every `return-object` register through `NetflixRuntime.<runtimeFilterMethod>(String)String`.
+     */
+    fun bindStringReturnFilter(
+        description: String,
+        requiredStrings: Set<String>,
+        runtimeFilterMethod: String,
+        requireStatic: Boolean = true,
+    ): Int {
+        var hooked = 0
+        classDefForEach { cls ->
+            if (cls.type.startsWith(EXTENSION_PREFIX)) return@classDefForEach
+            for (m in cls.methods) {
+                if (requireStatic && !AccessFlags.STATIC.isSet(m.accessFlags)) continue
+                if (m.returnType != "Ljava/lang/String;" || m.implementation == null) continue
+                val strings = m.stringConstants()
+                if (!requiredStrings.all { it in strings }) continue
+
+                val mutMethod = mutableClassDefBy(cls.type).methods.first {
+                    it.name == m.name && it.parameterTypes == m.parameterTypes && it.returnType == m.returnType
+                }
+                val insns = mutMethod.implementation!!.instructions.toList()
+                for (i in insns.indices.reversed()) {
+                    if (insns[i].opcode != Opcode.RETURN_OBJECT) continue
+                    val reg = (insns[i] as OneRegisterInstruction).registerA
+                    mutMethod.addInstructions(
+                        i,
+                        """
+                            invoke-static/range { v$reg .. v$reg }, $RUNTIME_CLASS->$runtimeFilterMethod(Ljava/lang/String;)Ljava/lang/String;
+                            move-result-object v$reg
+                        """.trimIndent(),
+                    )
+                    hooked++
+                }
+            }
+        }
+        if (hooked == 0) {
+            throw PatchException("Netflix policy target '$description' not found")
+        }
+        return hooked
+    }
+
+    /**
+     * Finds the first method containing all [requiredStrings] and filters every `Z` result loaded from
+     * `calleeClass->calleeName(...)Z` through `NetflixRuntime.<runtimeFilterMethod>(Z)Z`.
+     */
+    fun bindCalleeBooleanResultFilter(
+        description: String,
+        requiredStrings: Set<String>,
+        calleeClass: String,
+        calleeName: String,
+        runtimeFilterMethod: String,
+    ): Int {
+        var hooked = 0
+        classDefForEach { cls ->
+            if (cls.type.startsWith(EXTENSION_PREFIX) || hooked > 0) return@classDefForEach
+            val targetMethod = cls.methods.firstOrNull { m ->
+                m.implementation != null && m.stringConstants().let { s -> requiredStrings.all { it in s } }
+            } ?: return@classDefForEach
+
+            val mutMethod = mutableClassDefBy(cls.type).methods.first {
+                it.name == targetMethod.name &&
+                    it.parameterTypes == targetMethod.parameterTypes &&
+                    it.returnType == targetMethod.returnType
+            }
+            val insns = mutMethod.implementation!!.instructions.toList()
+            for (i in insns.indices.reversed()) {
+                val ins = insns[i]
+                if ((ins.opcode == Opcode.INVOKE_VIRTUAL || ins.opcode == Opcode.INVOKE_VIRTUAL_RANGE) &&
+                    i + 1 < insns.size &&
+                    insns[i + 1].opcode == Opcode.MOVE_RESULT
+                ) {
+                    val ref = (ins as? ReferenceInstruction)?.reference as? MethodReference ?: continue
+                    if (ref.definingClass == calleeClass && ref.name == calleeName && ref.returnType == "Z") {
+                        val reg = (insns[i + 1] as OneRegisterInstruction).registerA
+                        mutMethod.addInstructions(
+                            i + 2,
+                            """
+                                invoke-static/range { v$reg .. v$reg }, $RUNTIME_CLASS->$runtimeFilterMethod(Z)Z
+                                move-result v$reg
+                            """.trimIndent(),
+                        )
+                        hooked++
+                    }
+                }
+            }
+        }
+        if (hooked == 0) {
+            throw PatchException("Netflix policy target '$description' not found")
+        }
+        return hooked
+    }
 }
