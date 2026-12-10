@@ -255,7 +255,14 @@ public final class SettingsBackup extends Fragment {
             ZaxorPrefs.WAVE_V_CALL_NETWORK_HUD,
             ZaxorPrefs.WAVE_V_CACHE_BREAKDOWN,
             ZaxorPrefs.WAVE_V_HIGH_CONTRAST_TIMESTAMPS,
-            ZaxorPrefs.WAVE_V_MINICHAT_BOUNDS_GUARD
+            ZaxorPrefs.WAVE_V_MINICHAT_BOUNDS_GUARD,
+            ZaxorPrefs.PHISHING_LINK_GUARD,
+            ZaxorPrefs.PHISHING_UNSHORTEN_PREVIEW,
+            ZaxorPrefs.CHAT_ENTITY_EXTRACTOR,
+            ZaxorPrefs.IMAGE_OCR_ENABLED,
+            ZaxorPrefs.IMAGE_OCR_VIEWER_BUTTON,
+            ZaxorPrefs.OLED_DIMMER_ENABLED,
+            ZaxorPrefs.OLED_DIMMER_AUTO_NIGHT
         };
         for (String key : boolKeys) map.put(key, "b");
 
@@ -289,7 +296,9 @@ public final class SettingsBackup extends Fragment {
             ZaxorPrefs.CUSTOM_TTL_SECONDS,
             ZaxorPrefs.VOICE_PLAYBACK_SPEED_PCT,
             ZaxorPrefs.AUTO_REPLY_COOLDOWN_MIN,
-            ZaxorPrefs.MESSAGE_SHIELD_BLUR_DP
+            ZaxorPrefs.MESSAGE_SHIELD_BLUR_DP,
+            ZaxorPrefs.OLED_DIMMER_INTENSITY,
+            ZaxorPrefs.OLED_DIMMER_WARMTH
         };
         for (String key : intKeys) map.put(key, "i");
 
@@ -564,6 +573,12 @@ public final class SettingsBackup extends Fragment {
         if (ZaxorPrefs.MESSAGE_SHIELD_BLUR_DP.equals(key)) {
             return (value == 8 || value == 14 || value == 22) ? value : 14;
         }
+        if (ZaxorPrefs.OLED_DIMMER_INTENSITY.equals(key)) {
+            return Math.max(0, Math.min(75, value));
+        }
+        if (ZaxorPrefs.OLED_DIMMER_WARMTH.equals(key)) {
+            return Math.max(0, Math.min(60, value));
+        }
         return value;
     }
 
@@ -796,6 +811,7 @@ public final class SettingsBackup extends Fragment {
                             app.zaxor.extension.zalo.ui.MessageShield.refreshAll();
                             app.zaxor.extension.zalo.ui.RecentsPrivacy.refreshAll();
                             app.zaxor.extension.zalo.ui.HighRefreshRate.refreshAll();
+                            app.zaxor.extension.zalo.ui.OledNightDimmer.refreshAll();
                             app.zaxor.extension.zalo.ui.ChatFocusReader.refreshAll();
                             app.zaxor.extension.zalo.appearance.ChatWallpaper.refreshAll();
                             app.zaxor.extension.zalo.messages.InboxFilter.resetSessionDefault();

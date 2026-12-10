@@ -1,0 +1,502 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-09T10:18:31Z",
+  "sharedLocalizationEngine": "app.zaxor.aurora.AuroraGlobalStrings",
+  "distinctLanguagesVerified": 222,
+  "regionalVariantsVerified": 26,
+  "totalOfflineBundledLocales": 248,
+  "requiredKeysPerLocale": 204,
+  "applicationsCount": 49,
+  "applications": [
+    {
+      "app": "alightmotion",
+      "distinctLanguages": 222,
+      "regionalVariants": 26,
+      "totalOfflineLocales": 248,
+      "keyCompleteness": 1.0,
+      "offlineBundled": true,
+      "patchSettingsOnlyIsolation": true,
+      "oneTapViEnQuickSwitch": true
+    },
+    {
+      "app": "brave",
+      "distinctLanguages": 222,
+      "regionalVariants": 26,
+      "totalOfflineLocales": 248,
+      "keyCompleteness": 1.0,
+      "offlineBundled": true,
+      "patchSettingsOnlyIsolation": true,
+      "oneTapViEnQuickSwitch": true
+    },
+    {
+      "app": "camscanner",
+      "distinctLanguages": 222,
+      "regionalVariants": 26,
+      "totalOfflineLocales": 248,
+      "keyCompleteness": 1.0,
+      "offlineBundled": true,
+      "patchSettingsOnlyIsolation": true,
+      "oneTapViEnQuickSwitch": true
+    },
+    {
+      "app": "candycrushsaga",
+      "distinctLanguages": 222,
+      "regionalVariants": 26,
+      "totalOfflineLocales": 248,
+      "keyCompleteness": 1.0,
+      "offlineBundled": true,
+      "patchSettingsOnlyIsolation": true,
+      "oneTapViEnQuickSwitch": true
+    },
+    {
+      "app": "capcut",
+      "distinctLanguages": 222,
+      "regionalVariants": 26,
+      "totalOfflineLocales": 248,
+      "keyCompleteness": 1.0,
+      "offlineBundled": true,
+      "patchSettingsOnlyIsolation": true,
+      "oneTapViEnQuickSwitch": true
+    },
+    {
+      "app": "chess",
+      "distinctLanguages": 222,
+      "regionalVariants": 26,
+      "totalOfflineLocales": 248,
+      "keyCompleteness": 1.0,
+      "offlineBundled": true,
+      "patchSettingsOnlyIsolation": true,
+      "oneTapViEnQuickSwitch": true
+    },
+    {
+      "app": "cloudflare1111",
+      "distinctLanguages": 222,
+      "regionalVariants": 26,
+      "totalOfflineLocales": 248,
+      "keyCompleteness": 1.0,
+      "offlineBundled": true,
+      "patchSettingsOnlyIsolation": true,
+      "oneTapViEnQuickSwitch": true
+    },
+    {
+      "app": "deezer",
+      "distinctLanguages": 222,
+      "regionalVariants": 26,
+      "totalOfflineLocales": 248,
+      "keyCompleteness": 1.0,
+      "offlineBundled": true,
+      "patchSettingsOnlyIsolation": true,
+      "oneTapViEnQuickSwitch": true
+    },
+    {
+      "app": "discord",
+      "distinctLanguages": 222,
+      "regionalVariants": 26,
+      "totalOfflineLocales": 248,
+      "keyCompleteness": 1.0,
+      "offlineBundled": true,
+      "patchSettingsOnlyIsolation": true,
+      "oneTapViEnQuickSwitch": true
+    },
+    {
+      "app": "duolingo",
+      "distinctLanguages": 222,
+      "regionalVariants": 26,
+      "totalOfflineLocales": 248,
+      "keyCompleteness": 1.0,
+      "offlineBundled": true,
+      "patchSettingsOnlyIsolation": true,
+      "oneTapViEnQuickSwitch": true
+    },
+    {
+      "app": "facebook",
+      "distinctLanguages": 222,
+      "regionalVariants": 26,
+      "totalOfflineLocales": 248,
+      "keyCompleteness": 1.0,
+      "offlineBundled": true,
+      "patchSettingsOnlyIsolation": true,
+      "oneTapViEnQuickSwitch": true
+    },
+    {
+      "app": "facebooklite",
+      "distinctLanguages": 222,
+      "regionalVariants": 26,
+      "totalOfflineLocales": 248,
+      "keyCompleteness": 1.0,
+      "offlineBundled": true,
+      "patchSettingsOnlyIsolation": true,
+      "oneTapViEnQuickSwitch": true
+    },
+    {
+      "app": "gboard",
+      "distinctLanguages": 222,
+      "regionalVariants": 26,
+      "totalOfflineLocales": 248,
+      "keyCompleteness": 1.0,
+      "offlineBundled": true,
+      "patchSettingsOnlyIsolation": true,
+      "oneTapViEnQuickSwitch": true
+    },
+    {
+      "app": "gmail",
+      "distinctLanguages": 222,
+      "regionalVariants": 26,
+      "totalOfflineLocales": 248,
+      "keyCompleteness": 1.0,
+      "offlineBundled": true,
+      "patchSettingsOnlyIsolation": true,
+      "oneTapViEnQuickSwitch": true
+    },
+    {
+      "app": "inshot",
+      "distinctLanguages": 222,
+      "regionalVariants": 26,
+      "totalOfflineLocales": 248,
+      "keyCompleteness": 1.0,
+      "offlineBundled": true,
+      "patchSettingsOnlyIsolation": true,
+      "oneTapViEnQuickSwitch": true
+    },
+    {
+      "app": "instagram",
+      "distinctLanguages": 222,
+      "regionalVariants": 26,
+      "totalOfflineLocales": 248,
+      "keyCompleteness": 1.0,
+      "offlineBundled": true,
+      "patchSettingsOnlyIsolation": true,
+      "oneTapViEnQuickSwitch": true
+    },
+    {
+      "app": "kinemaster",
+      "distinctLanguages": 222,
+      "regionalVariants": 26,
+      "totalOfflineLocales": 248,
+      "keyCompleteness": 1.0,
+      "offlineBundled": true,
+      "patchSettingsOnlyIsolation": true,
+      "oneTapViEnQuickSwitch": true
+    },
+    {
+      "app": "lightroom",
+      "distinctLanguages": 222,
+      "regionalVariants": 26,
+      "totalOfflineLocales": 248,
+      "keyCompleteness": 1.0,
+      "offlineBundled": true,
+      "patchSettingsOnlyIsolation": true,
+      "oneTapViEnQuickSwitch": true
+    },
+    {
+      "app": "line",
+      "distinctLanguages": 222,
+      "regionalVariants": 26,
+      "totalOfflineLocales": 248,
+      "keyCompleteness": 1.0,
+      "offlineBundled": true,
+      "patchSettingsOnlyIsolation": true,
+      "oneTapViEnQuickSwitch": true
+    },
+    {
+      "app": "locket",
+      "distinctLanguages": 222,
+      "regionalVariants": 26,
+      "totalOfflineLocales": 248,
+      "keyCompleteness": 1.0,
+      "offlineBundled": true,
+      "patchSettingsOnlyIsolation": true,
+      "oneTapViEnQuickSwitch": true
+    },
+    {
+      "app": "maps",
+      "distinctLanguages": 222,
+      "regionalVariants": 26,
+      "totalOfflineLocales": 248,
+      "keyCompleteness": 1.0,
+      "offlineBundled": true,
+      "patchSettingsOnlyIsolation": true,
+      "oneTapViEnQuickSwitch": true
+    },
+    {
+      "app": "messenger",
+      "distinctLanguages": 222,
+      "regionalVariants": 26,
+      "totalOfflineLocales": 248,
+      "keyCompleteness": 1.0,
+      "offlineBundled": true,
+      "patchSettingsOnlyIsolation": true,
+      "oneTapViEnQuickSwitch": true
+    },
+    {
+      "app": "netflix",
+      "distinctLanguages": 222,
+      "regionalVariants": 26,
+      "totalOfflineLocales": 248,
+      "keyCompleteness": 1.0,
+      "offlineBundled": true,
+      "patchSettingsOnlyIsolation": true,
+      "oneTapViEnQuickSwitch": true
+    },
+    {
+      "app": "netflixtv",
+      "distinctLanguages": 222,
+      "regionalVariants": 26,
+      "totalOfflineLocales": 248,
+      "keyCompleteness": 1.0,
+      "offlineBundled": true,
+      "patchSettingsOnlyIsolation": true,
+      "oneTapViEnQuickSwitch": true
+    },
+    {
+      "app": "photos",
+      "distinctLanguages": 222,
+      "regionalVariants": 26,
+      "totalOfflineLocales": 248,
+      "keyCompleteness": 1.0,
+      "offlineBundled": true,
+      "patchSettingsOnlyIsolation": true,
+      "oneTapViEnQuickSwitch": true
+    },
+    {
+      "app": "picsart",
+      "distinctLanguages": 222,
+      "regionalVariants": 26,
+      "totalOfflineLocales": 248,
+      "keyCompleteness": 1.0,
+      "offlineBundled": true,
+      "patchSettingsOnlyIsolation": true,
+      "oneTapViEnQuickSwitch": true
+    },
+    {
+      "app": "pinterest",
+      "distinctLanguages": 222,
+      "regionalVariants": 26,
+      "totalOfflineLocales": 248,
+      "keyCompleteness": 1.0,
+      "offlineBundled": true,
+      "patchSettingsOnlyIsolation": true,
+      "oneTapViEnQuickSwitch": true
+    },
+    {
+      "app": "reddit",
+      "distinctLanguages": 222,
+      "regionalVariants": 26,
+      "totalOfflineLocales": 248,
+      "keyCompleteness": 1.0,
+      "offlineBundled": true,
+      "patchSettingsOnlyIsolation": true,
+      "oneTapViEnQuickSwitch": true
+    },
+    {
+      "app": "remini",
+      "distinctLanguages": 222,
+      "regionalVariants": 26,
+      "totalOfflineLocales": 248,
+      "keyCompleteness": 1.0,
+      "offlineBundled": true,
+      "patchSettingsOnlyIsolation": true,
+      "oneTapViEnQuickSwitch": true
+    },
+    {
+      "app": "snapchat",
+      "distinctLanguages": 222,
+      "regionalVariants": 26,
+      "totalOfflineLocales": 248,
+      "keyCompleteness": 1.0,
+      "offlineBundled": true,
+      "patchSettingsOnlyIsolation": true,
+      "oneTapViEnQuickSwitch": true
+    },
+    {
+      "app": "soundcloud",
+      "distinctLanguages": 222,
+      "regionalVariants": 26,
+      "totalOfflineLocales": 248,
+      "keyCompleteness": 1.0,
+      "offlineBundled": true,
+      "patchSettingsOnlyIsolation": true,
+      "oneTapViEnQuickSwitch": true
+    },
+    {
+      "app": "spotify",
+      "distinctLanguages": 222,
+      "regionalVariants": 26,
+      "totalOfflineLocales": 248,
+      "keyCompleteness": 1.0,
+      "offlineBundled": true,
+      "patchSettingsOnlyIsolation": true,
+      "oneTapViEnQuickSwitch": true
+    },
+    {
+      "app": "subwaysurfers",
+      "distinctLanguages": 222,
+      "regionalVariants": 26,
+      "totalOfflineLocales": 248,
+      "keyCompleteness": 1.0,
+      "offlineBundled": true,
+      "patchSettingsOnlyIsolation": true,
+      "oneTapViEnQuickSwitch": true
+    },
+    {
+      "app": "telegram",
+      "distinctLanguages": 222,
+      "regionalVariants": 26,
+      "totalOfflineLocales": 248,
+      "keyCompleteness": 1.0,
+      "offlineBundled": true,
+      "patchSettingsOnlyIsolation": true,
+      "oneTapViEnQuickSwitch": true
+    },
+    {
+      "app": "threads",
+      "distinctLanguages": 222,
+      "regionalVariants": 26,
+      "totalOfflineLocales": 248,
+      "keyCompleteness": 1.0,
+      "offlineBundled": true,
+      "patchSettingsOnlyIsolation": true,
+      "oneTapViEnQuickSwitch": true
+    },
+    {
+      "app": "tiktok",
+      "distinctLanguages": 222,
+      "regionalVariants": 26,
+      "totalOfflineLocales": 248,
+      "keyCompleteness": 1.0,
+      "offlineBundled": true,
+      "patchSettingsOnlyIsolation": true,
+      "oneTapViEnQuickSwitch": true
+    },
+    {
+      "app": "tiktoklite",
+      "distinctLanguages": 222,
+      "regionalVariants": 26,
+      "totalOfflineLocales": 248,
+      "keyCompleteness": 1.0,
+      "offlineBundled": true,
+      "patchSettingsOnlyIsolation": true,
+      "oneTapViEnQuickSwitch": true
+    },
+    {
+      "app": "tinder",
+      "distinctLanguages": 222,
+      "regionalVariants": 26,
+      "totalOfflineLocales": 248,
+      "keyCompleteness": 1.0,
+      "offlineBundled": true,
+      "patchSettingsOnlyIsolation": true,
+      "oneTapViEnQuickSwitch": true
+    },
+    {
+      "app": "truecaller",
+      "distinctLanguages": 222,
+      "regionalVariants": 26,
+      "totalOfflineLocales": 248,
+      "keyCompleteness": 1.0,
+      "offlineBundled": true,
+      "patchSettingsOnlyIsolation": true,
+      "oneTapViEnQuickSwitch": true
+    },
+    {
+      "app": "twitch",
+      "distinctLanguages": 222,
+      "regionalVariants": 26,
+      "totalOfflineLocales": 248,
+      "keyCompleteness": 1.0,
+      "offlineBundled": true,
+      "patchSettingsOnlyIsolation": true,
+      "oneTapViEnQuickSwitch": true
+    },
+    {
+      "app": "twitter",
+      "distinctLanguages": 222,
+      "regionalVariants": 26,
+      "totalOfflineLocales": 248,
+      "keyCompleteness": 1.0,
+      "offlineBundled": true,
+      "patchSettingsOnlyIsolation": true,
+      "oneTapViEnQuickSwitch": true
+    },
+    {
+      "app": "vsco",
+      "distinctLanguages": 222,
+      "regionalVariants": 26,
+      "totalOfflineLocales": 248,
+      "keyCompleteness": 1.0,
+      "offlineBundled": true,
+      "patchSettingsOnlyIsolation": true,
+      "oneTapViEnQuickSwitch": true
+    },
+    {
+      "app": "whatsapp",
+      "distinctLanguages": 222,
+      "regionalVariants": 26,
+      "totalOfflineLocales": 248,
+      "keyCompleteness": 1.0,
+      "offlineBundled": true,
+      "patchSettingsOnlyIsolation": true,
+      "oneTapViEnQuickSwitch": true
+    },
+    {
+      "app": "youtubekids",
+      "distinctLanguages": 222,
+      "regionalVariants": 26,
+      "totalOfflineLocales": 248,
+      "keyCompleteness": 1.0,
+      "offlineBundled": true,
+      "patchSettingsOnlyIsolation": true,
+      "oneTapViEnQuickSwitch": true
+    },
+    {
+      "app": "youtubetv",
+      "distinctLanguages": 222,
+      "regionalVariants": 26,
+      "totalOfflineLocales": 248,
+      "keyCompleteness": 1.0,
+      "offlineBundled": true,
+      "patchSettingsOnlyIsolation": true,
+      "oneTapViEnQuickSwitch": true
+    },
+    {
+      "app": "youtubetvunplugged",
+      "distinctLanguages": 222,
+      "regionalVariants": 26,
+      "totalOfflineLocales": 248,
+      "keyCompleteness": 1.0,
+      "offlineBundled": true,
+      "patchSettingsOnlyIsolation": true,
+      "oneTapViEnQuickSwitch": true
+    },
+    {
+      "app": "youtubeunplugged",
+      "distinctLanguages": 222,
+      "regionalVariants": 26,
+      "totalOfflineLocales": 248,
+      "keyCompleteness": 1.0,
+      "offlineBundled": true,
+      "patchSettingsOnlyIsolation": true,
+      "oneTapViEnQuickSwitch": true
+    },
+    {
+      "app": "youtubevr",
+      "distinctLanguages": 222,
+      "regionalVariants": 26,
+      "totalOfflineLocales": 248,
+      "keyCompleteness": 1.0,
+      "offlineBundled": true,
+      "patchSettingsOnlyIsolation": true,
+      "oneTapViEnQuickSwitch": true
+    },
+    {
+      "app": "zalo",
+      "distinctLanguages": 222,
+      "regionalVariants": 26,
+      "totalOfflineLocales": 248,
+      "keyCompleteness": 1.0,
+      "offlineBundled": true,
+      "patchSettingsOnlyIsolation": true,
+      "oneTapViEnQuickSwitch": true
+    }
+  ]
+}

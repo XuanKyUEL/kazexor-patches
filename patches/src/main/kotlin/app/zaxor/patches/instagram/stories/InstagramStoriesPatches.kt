@@ -55,23 +55,6 @@ import com.android.tools.smali.dexlib2.iface.reference.TypeReference
 
 // ── 57. Disable Story Swipe-Up Reply Gesture ─────────────────────────────────
 
-@Suppress("unused")
-val disableStorySwipeUpPatch = bytecodePatch(
-    name = "Disable Story swipe-up reply",
-    description = "Blocks the accidental swipe-up reply gesture on Stories while keeping the reply composer clickable. [Toggle in Settings: Live]",
-    default = true,
-) {
-    compatibleWith(COMPATIBILITY_INSTAGRAM)
-    category(CATEGORY_STORIES)
-    dependsOn(instagramSettingsMenuPatch)
-    extendWith(EXTENSION_FILE)
-
-    execute {
-        markInstagramFeatureApplied(InstagramFeatureId.DISABLE_STORY_SWIPE_UP)
-        ensureStorySwipeUpHook()
-    }
-}
-
 // ── 58. Inspect Hidden Story Mentions ────────────────────────────────────────
 
 @Suppress("unused")
@@ -177,31 +160,13 @@ val storyMentionIndicatorPatch = bytecodePatch(
 
 // ── 59. Hide Profile Story Highlights ────────────────────────────────────────
 
-@Suppress("unused")
-val disableHighlightsPatch = bytecodePatch(
-    name = "Hide profile Story Highlights",
-    description = "Suppresses Story Highlights trays on user profiles at the network layer. [Toggle in Settings: Live]",
-    default = true,
-) {
-    compatibleWith(COMPATIBILITY_INSTAGRAM)
-    category(CATEGORY_STORIES)
-    dependsOn(instagramSettingsMenuPatch)
-    extendWith(EXTENSION_FILE)
-
-    execute {
-        markInstagramFeatureApplied(InstagramFeatureId.DISABLE_HIGHLIGHTS)
-        ensureTigonNetworkBlockedHook()
-        igSkipProfileHeaderItemType("ITEM_TYPE_REEL_TRAY", "shouldKeepProfileHighlights")
-    }
-}
-
 // ── 60. Stop Story Auto-Advance ──────────────────────────────────────────────
 
 @Suppress("unused")
 val stopStoryAutoAdvancePatch = bytecodePatch(
     name = "Stop Story auto-advance",
     description = "Holds the current Story when its timer runs out instead of automatically advancing to the next slide. [Toggle in Settings: Live]",
-    default = true,
+    default = false,
 ) {
     compatibleWith(COMPATIBILITY_INSTAGRAM)
     category(CATEGORY_STORIES)

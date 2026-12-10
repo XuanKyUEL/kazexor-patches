@@ -7,7 +7,7 @@ import java.util.Map;
 /**
  * Compact zero-dependency Turkish ({@code tr}) translation catalog for shared KazeXor
  * Settings Hubs, dialogs, quick profiles, App Lock prompts, diagnostics, and patch feature
- * titles across all 14 patched applications (GitHub Issue #14).
+ * titles across all patched applications in the KazeXor portfolio (GitHub Issue #14).
  *
  * <p>Performs exact case-preserving lookup first, followed by clean structural prefix/phrase
  * adaptation for standardized English patch labels while leaving format placeholders, URLs,
@@ -164,7 +164,7 @@ public final class AuroraTrDictionary {
         m.put("Open MicroG-RE", "MicroG-RE'yi aç");
         m.put("Unable to open MicroG-RE", "MicroG-RE açılamadı");
 
-        // --- Common Portfolio Patch Titles (All 14 Apps) ---
+        // --- Common Portfolio Patch Titles (All Apps) ---
         m.put("Settings menu", "Ayarlar menüsü");
         m.put("AMOLED pure black dark theme", "AMOLED tam siyah karanlık tema");
         m.put("OLED night comfort dimmer", "OLED gece konfor karartıcı");

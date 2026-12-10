@@ -66,12 +66,13 @@ object InstagramConstants {
     val COMPATIBILITY_INSTAGRAM = Compatibility(
         name = "Instagram",
         packageName = PACKAGE_NAME,
-        description = "Instagram X0R — 302 non-root modular patches: Full Ghost Mode & Action Guard, Per-Chat Lock, Hidden Chats Vault & Deleted DM Archive, Run Without Play Services & Direct Share Guard, Hide Chat Call/Like/Save/Follow Buttons & Profile Follower Counts, Verified MediaStore HD & Non-Ephemeral DM Media/Voice Downloads, Background Play, Audio-Only Podcast Mode & Daily Reels Budget, Resume Reels & Swipe Saved Reels, Find Reel Origin, Dedicated 457 Blockers (AI Studio, GenAI, Friend Map, Schools, Threads Cross-Posts, Boost/Lead Ads, Zero-Rating, Avatars), DM Phishing & Secret Leak Shields, Dyslexia Reader & Bedtime Grayscale, Offline Saved Collections Markdown Exporter, One-Tap Quick Profiles, and Aurora X0R Global Control Hub.",
+        description = "Instagram X0R — 64 curated high-utility non-root patches: Ad & Meta AI removal, Full Ghost Mode & Privacy, HD Media & DM Voice Downloads, Full-Quality Uploads, Anti-Revoke DMs, Background Play & PiP, AMOLED Dark, Coexistence & Restore Trust, and Aurora X0R Control Hub.",
         apkFileType = ApkFileType.APKM,
         appIconColor = 0xE1306C,
         formFactor = FormFactor.MOBILE,
         signatures = setOf(IG_CERT_SHA256_ROTATED, IG_CERT_SHA256_LEGACY),
         targets = listOf(
+            AppTarget(version = "458.0.0.58.163", minSdk = 28),
             AppTarget(version = "457.0.0.55.73", minSdk = 28),
             AppTarget(version = null, isExperimental = true, minSdk = 28),
         ),

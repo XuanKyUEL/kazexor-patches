@@ -725,23 +725,6 @@ private val customAppNameResourcePatch = resourcePatch {
     }
 }
 
-@Suppress("unused")
-val customAppNamePatch = bytecodePatch(
-    name = "Custom app name",
-    description = "Sets a custom launcher display label for Instagram during patching. [Opt-in]",
-    default = false,
-) {
-    compatibleWith(COMPATIBILITY_INSTAGRAM)
-    category(CATEGORY_SETUP)
-    dependsOn(restoreTrustPatch, customAppNameResourcePatch)
-    extendWith(EXTENSION_FILE)
-    customAppNameOption()
-
-    execute {
-        markInstagramFeatureApplied(InstagramFeatureId.CUSTOM_APP_NAME)
-    }
-}
-
 // ── 8. Start on x86 Devices (Wave 4 — Translated ARM-on-x86 mprotectExecCode Guard) ──
 
 private const val IG_MPROTECT_EXEC_CODE = "Lcom/facebook/common/dextricks/RuntimeInternals;->mprotectExecCode()V"

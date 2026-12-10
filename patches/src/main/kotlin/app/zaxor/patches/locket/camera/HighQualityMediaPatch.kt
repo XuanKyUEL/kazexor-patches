@@ -40,12 +40,12 @@ val highQualityMediaPatch = patch(
 
     val imageUploadSizePx by intOption(
         key = "imageUploadSizePx",
-        default = 1440,
+        default = 2160,
         values = mapOf(
             "1020 px (Stock)" to 1020,
-            "1440 px (Default)" to 1440,
+            "1440 px (HD+)" to 1440,
             "1920 px (Full HD)" to 1920,
-            "2160 px (4K — use <= 92% quality)" to 2160,
+            "2160 px (4K XL — Default, <= 92% quality)" to 2160,
         ),
         title = "Photo upload size (px)",
         description = "Square upload resolution for captured and gallery Moment photos (1020–2160 px). Note: 2160 px requires <= 92% quality to stay within Locket's storage upload limit.",

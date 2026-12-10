@@ -133,6 +133,8 @@ REQUIRED_PACKAGES: Set[str] = {
     "com.camerasideas.instashot",
     "com.bigwinepot.nwdn.international",
     "com.nexstreaming.app.kinemasterfree",
+    # Wave W — Gmail X0R (Issue #33: 48 -> 49 Apps / 51 Packages)
+    "com.google.android.gm",
 }
 
 

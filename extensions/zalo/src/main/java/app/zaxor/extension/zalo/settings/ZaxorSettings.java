@@ -504,4 +504,20 @@ public final class ZaxorSettings {
     public static void attachMiniChatBoundsGuard(View root, View anchor) {
         ZaxorSettingsPage.attach(root, anchor, ZaxorSettingsPage.FEATURE_MINICHAT_BOUNDS_GUARD);
     }
+
+    public static void attachPhishingLinkGuard(View root, View anchor) {
+        ZaxorSettingsPage.attach3(root, anchor, ZaxorSettingsPage.FEATURE3_PHISHING_LINK_GUARD);
+    }
+
+    public static void attachChatEntityExtractor(View root, View anchor) {
+        ZaxorSettingsPage.attach3(root, anchor, ZaxorSettingsPage.FEATURE3_CHAT_ENTITY_EXTRACTOR);
+    }
+
+    public static void attachImageOcr(View root, View anchor) {
+        ZaxorSettingsPage.attach3(root, anchor, ZaxorSettingsPage.FEATURE3_IMAGE_OCR);
+    }
+
+    public static void attachOledNightDimmer(View root, View anchor) {
+        ZaxorSettingsPage.attach3(root, anchor, ZaxorSettingsPage.FEATURE3_OLED_NIGHT_DIMMER);
+    }
 }

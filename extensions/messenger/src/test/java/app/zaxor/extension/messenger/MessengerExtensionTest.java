@@ -1483,4 +1483,43 @@ public class MessengerExtensionTest {
         assertFalse(MessengerWaveVHelpers.isVoiceNotePlaybackContextActiveAt(51_000L));
         assertEquals(1.0f, MessengerWaveVHelpers.resolvePlaybackSpeedAt(1.0f, 51_000L), 0.001f);
     }
+
+    @Test
+    public void chatHeadDimBehindStackedOpacityAndEmptyProxySanitizationWork() {
+        int hiddenDim = MessengerVoiceAndStoryHelpers.computeSafeChatHeadFlags(
+                MessengerVoiceAndStoryHelpers.CHAT_HEAD_FLAG_DIM_BEHIND
+                        | MessengerVoiceAndStoryHelpers.CHAT_HEAD_FLAG_NOT_TOUCH_MODAL,
+                720, 960, false);
+        assertEquals(0, hiddenDim & MessengerVoiceAndStoryHelpers.CHAT_HEAD_FLAG_DIM_BEHIND);
+        assertTrue((hiddenDim & MessengerVoiceAndStoryHelpers.CHAT_HEAD_FLAG_NOT_TOUCHABLE) != 0);
+
+        int passthroughDim = MessengerVoiceAndStoryHelpers.computeSafeChatHeadFlags(
+                MessengerVoiceAndStoryHelpers.CHAT_HEAD_FLAG_NOT_TOUCHABLE
+                        | MessengerVoiceAndStoryHelpers.CHAT_HEAD_FLAG_DIM_BEHIND,
+                720, 960, true);
+        assertEquals(0, passthroughDim & MessengerVoiceAndStoryHelpers.CHAT_HEAD_FLAG_DIM_BEHIND);
+
+        Object token = new Object();
+        int[] fwh = {
+                MessengerVoiceAndStoryHelpers.CHAT_HEAD_FLAG_DIM_BEHIND
+                        | MessengerVoiceAndStoryHelpers.CHAT_HEAD_FLAG_NOT_TOUCH_MODAL,
+                720, 960
+        };
+        float[] alpha = { 1.0f };
+        MessengerVoiceAndStoryHelpers.applyChatHeadSanitization(token, 35, 0.8f, false, false, fwh, alpha);
+        assertEquals(0, fwh[0] & MessengerVoiceAndStoryHelpers.CHAT_HEAD_FLAG_DIM_BEHIND);
+        assertEquals(0.0f, alpha[0], 0.001f);
+        MessengerVoiceAndStoryHelpers.applyChatHeadSanitization(token, 35, 0.8f, true, false, fwh, alpha);
+        assertTrue((fwh[0] & MessengerVoiceAndStoryHelpers.CHAT_HEAD_FLAG_DIM_BEHIND) != 0);
+        assertEquals(1.0f, alpha[0], 0.001f);
+
+        assertEquals(0.8f, MessengerVoiceAndStoryHelpers.computeStackedChatHeadOpacityCap(0.8f, 1), 0.001f);
+        for (int n = 2; n <= 4; n++) {
+            float perWin = MessengerVoiceAndStoryHelpers.computeStackedChatHeadOpacityCap(0.8f, n);
+            double combined = 1.0d - Math.pow(1.0d - perWin, n);
+            assertTrue("Stacked opacity for n=" + n + " exceeded 0.8f: " + combined,
+                    combined <= 0.8001d && perWin > 0.0f && perWin < 0.8f);
+        }
+        assertFalse(MessengerVoiceAndStoryHelpers.isTransparentEmptyChatHeadProxy(null));
+    }
 }

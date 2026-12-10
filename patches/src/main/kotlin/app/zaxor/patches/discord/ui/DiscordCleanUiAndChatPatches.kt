@@ -28,19 +28,6 @@ val discordHideNitroUpsellsPatch = patch(
 }
 
 @Suppress("unused")
-val discordHideGiftButtonPatch = patch(
-    name = "Hide Gift Nitro button",
-    description = "Hides the Nitro gift box button beside the chat composer input via dynamic Hermes runtime hook.",
-    default = true,
-) {
-    compatibleWith(COMPATIBILITY_DISCORD)
-    category(CATEGORY_CLEAN_UI)
-    dependsOn(discordSettingsMenuPatch)
-    extendWith(EXTENSION_FILE)
-    execute { markDiscordFeatureApplied(DiscordFeatureId.HIDE_GIFT_BUTTON, jsDefaultOn = true) }
-}
-
-@Suppress("unused")
 val discordHideQuestBannerPatch = patch(
     name = "Hide Quest promo banner",
     description = "Hides the QUEST_BAR_MOBILE promotional banner at the top of server channel lists.",
@@ -90,19 +77,6 @@ val discordHideSystemMessagesPatch = patch(
     dependsOn(discordSettingsMenuPatch)
     extendWith(EXTENSION_FILE)
     execute { markDiscordFeatureApplied(DiscordFeatureId.HIDE_SYSTEM_MESSAGES, jsDefaultOn = false) }
-}
-
-@Suppress("unused")
-val discordCleanChannelNamesPatch = patch(
-    name = "Clean channel names",
-    description = "Strips decorative leading emoji/symbols and replaces dashes with readable spaces in channel titles.",
-    default = false,
-) {
-    compatibleWith(COMPATIBILITY_DISCORD)
-    category(CATEGORY_CLEAN_UI)
-    dependsOn(discordSettingsMenuPatch)
-    extendWith(EXTENSION_FILE)
-    execute { markDiscordFeatureApplied(DiscordFeatureId.CLEAN_CHANNEL_NAMES, jsDefaultOn = false) }
 }
 
 @Suppress("unused")
@@ -173,19 +147,6 @@ val discordSendSafetyGuardPatch = patch(
 }
 
 @Suppress("unused")
-val discordConfirmCallsReactionsPatch = patch(
-    name = "Confirm reactions & voice calls",
-    description = "Adds a safety confirmation guard against accidental DM voice/video calls.",
-    default = true,
-) {
-    compatibleWith(COMPATIBILITY_DISCORD)
-    category(CATEGORY_CHAT)
-    dependsOn(discordSettingsMenuPatch)
-    extendWith(EXTENSION_FILE)
-    execute { markDiscordFeatureApplied(DiscordFeatureId.CONFIRM_CALLS_REACTIONS, jsDefaultOn = true) }
-}
-
-@Suppress("unused")
 val discordQuickDeleteMessagesPatch = patch(
     name = "Quick delete without confirmation",
     description = "Skips the repetitive delete confirmation prompt when deleting your own chat messages.",
@@ -248,17 +209,4 @@ val discordLocalBookmarksFilterPatch = patch(
     dependsOn(discordSettingsMenuPatch)
     extendWith(EXTENSION_FILE)
     execute { markDiscordFeatureApplied(DiscordFeatureId.LOCAL_BOOKMARKS_FILTER, jsDefaultOn = true) }
-}
-
-@Suppress("unused")
-val discordTimestampShortcutsPatch = patch(
-    name = "Discord timestamp & spoiler shortcuts",
-    description = "Expands @now and @+Nm/@+Nh/@+Nd shorthand into dynamic Discord <t:unix:R> timestamps automatically.",
-    default = true,
-) {
-    compatibleWith(COMPATIBILITY_DISCORD)
-    category(CATEGORY_CHAT)
-    dependsOn(discordSettingsMenuPatch)
-    extendWith(EXTENSION_FILE)
-    execute { markDiscordFeatureApplied(DiscordFeatureId.TIMESTAMP_SHORTCUTS, jsDefaultOn = true) }
 }

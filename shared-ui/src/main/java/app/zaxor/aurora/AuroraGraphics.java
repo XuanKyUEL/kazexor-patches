@@ -493,6 +493,7 @@ public final class AuroraGraphics {
         private float phase;
         private float radiusPx;
         private long lastFrameNs;
+        private boolean plainSurfaceMode;
         private final View gpuBlurBackdrop;
 
         public AuroraHeroContainer(Context context, AuroraTokens.AuroraPalette palette) {
@@ -534,7 +535,19 @@ public final class AuroraGraphics {
         }
 
         public boolean isAgslActive() {
-            return agslActive;
+            return !plainSurfaceMode && agslActive;
+        }
+
+        public void setBannerSurfaceMode(boolean plainSurface) {
+            if (this.plainSurfaceMode == plainSurface) return;
+            this.plainSurfaceMode = plainSurface;
+            gpuBlurBackdrop.setVisibility(plainSurface ? GONE : VISIBLE);
+            if (plainSurface) {
+                stopAmbientLoop();
+            } else if (isAttachedToWindow() && getWindowVisibility() == VISIBLE) {
+                startAmbientLoopIfEnabled();
+            }
+            invalidate();
         }
 
         private void applyBackdropBlur() {
@@ -638,7 +651,9 @@ public final class AuroraGraphics {
             canvas.clipPath(clipPath);
             super.dispatchDraw(canvas);
             canvas.restoreToCount(save);
-            canvas.drawRoundRect(bounds, radiusPx, radiusPx, rimPaint);
+            if (!plainSurfaceMode) {
+                canvas.drawRoundRect(bounds, radiusPx, radiusPx, rimPaint);
+            }
         }
 
         private void drawAmbientMesh(Canvas canvas, int w, int h) {
@@ -686,7 +701,7 @@ public final class AuroraGraphics {
         }
 
         private void startAmbientLoopIfEnabled() {
-            if (!palette.ambientEffects || AuroraMotion.isReducedMotion(getContext(), palette)) {
+            if (plainSurfaceMode || !palette.ambientEffects || AuroraMotion.isReducedMotion(getContext(), palette)) {
                 gpuBlurBackdrop.setLayerType(View.LAYER_TYPE_HARDWARE, null);
                 return;
             }

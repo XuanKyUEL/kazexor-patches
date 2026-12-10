@@ -175,6 +175,10 @@ internal object PatchId {
     const val CHAT_MEDIA_CACHE_BREAKDOWN = "chat-media-cache-breakdown"
     const val HIGH_CONTRAST_CHAT_TIMESTAMPS = "high-contrast-chat-timestamps"
     const val MINI_CHAT_BOUNDS_ROTATION_GUARD = "mini-chat-bounds-rotation-guard"
+    const val PHISHING_AND_PUNYCODE_LINK_GUARD = "phishing-and-punycode-link-guard"
+    const val CHAT_ENTITY_EXTRACTOR = "chat-entity-extractor"
+    const val ON_DEVICE_IMAGE_OCR = "on-device-image-ocr"
+    const val OLED_NIGHT_DIMMER = "oled-night-dimmer"
 }
 
 private class BugLogRegistry {

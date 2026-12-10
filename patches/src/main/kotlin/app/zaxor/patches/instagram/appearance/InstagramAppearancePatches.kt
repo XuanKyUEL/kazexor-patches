@@ -107,7 +107,7 @@ private val amoledOverlayResourcePatch = resourcePatch {
 val amoledPureBlackPatch = bytecodePatch(
     name = "True AMOLED pure-black theme",
     description = "Applies a reversible #000000 pure-black overlay across both View styles (X0rAmoledOverlay) and Compose BasePrismColors/BasePrismColorsV2 without mutating stock colors. [Toggle in Settings: Restart]",
-    default = true,
+    default = false,
 ) {
     compatibleWith(COMPATIBILITY_INSTAGRAM)
     category(CATEGORY_APPEARANCE)
@@ -162,132 +162,7 @@ val amoledPureBlackPatch = bytecodePatch(
 
 // ── 87. Custom Accent Color Studio ───────────────────────────────────────────
 
-@Suppress("unused")
-val accentColorStudioPatch = bytecodePatch(
-    name = "Custom Accent Color Studio",
-    description = "Customizes accent highlight colors across both Instagram DSP ColorData tokens and Instagram X0R controls with custom hex presets. [Toggle in Settings: Live]",
-    default = true,
-) {
-    compatibleWith(COMPATIBILITY_INSTAGRAM)
-    category(CATEGORY_APPEARANCE)
-    dependsOn(instagramSettingsMenuPatch)
-    extendWith(EXTENSION_FILE)
-
-    execute {
-        markInstagramFeatureApplied(InstagramFeatureId.ACCENT_COLOR_STUDIO)
-
-        // Hook kept com.facebook.dsp.core.ColorData.<init> integer color parameters (replaces exact IG accent blues)
-        mutableClassDefByOrNull("Lcom/facebook/dsp/core/ColorData;")?.methods?.filter {
-            it.name == "<init>" && it.implementation != null && it.parameterTypes.count { p -> p.toString() == "I" } >= 2
-        }?.forEach { ctor ->
-            val intIndices = ctor.parameterTypes.indices.filter { ctor.parameterTypes[it].toString() == "I" }
-            val snippet = intIndices.joinToString("\n") { idx ->
-                val p = ctor.igParamPReg(idx)
-                """
-                    invoke-static/range { p$p .. p$p }, $APPEARANCE_CLASS->tintAccentColor(I)I
-                    move-result p$p
-                """.trimIndent()
-            }
-            if (snippet.isNotEmpty()) {
-                ctor.addInstructions(0, snippet)
-            }
-        }
-    }
-}
-
 // ── 88. Liquid Glass Navigation Bar & TextureView Surface ────────────────────
-
-@Suppress("unused")
-val liquidGlassTabBarPatch = bytecodePatch(
-    name = "Liquid Glass navigation bar",
-    description = "Applies a floating Liquid Glass pill over the bottom tab bar and optionally switches videos to TextureView (via getEnforceTextureView) for smooth translucency. [Toggle in Settings: Live]",
-    default = true,
-) {
-    compatibleWith(COMPATIBILITY_INSTAGRAM)
-    category(CATEGORY_APPEARANCE)
-    dependsOn(instagramSettingsMenuPatch)
-    extendWith(EXTENSION_FILE)
-
-    execute {
-        markInstagramFeatureApplied(InstagramFeatureId.LIQUID_GLASS_TAB_BAR)
-
-        // Hook getEnforceTextureView callers so TextureView refraction is runtime-toggleable
-        classDefForEach { cls ->
-            if (cls.type.startsWith(EXTENSION_PREFIX)) return@classDefForEach
-            val hits = cls.methods.any { m ->
-                m.implementation?.instructions?.any {
-                    it.igMethodRef()?.let { r -> r.name == "getEnforceTextureView" && r.returnType == "Z" } == true
-                } == true
-            }
-            if (!hits) return@classDefForEach
-            mutableClassDefBy(cls).methods.forEach { m ->
-                val code = m.implementation?.instructions?.toList() ?: return@forEach
-                for (i in code.indices.reversed()) {
-                    if (code[i].igMethodRef()?.let { r -> r.name == "getEnforceTextureView" && r.returnType == "Z" } == true &&
-                        code.getOrNull(i + 1)?.opcode == Opcode.MOVE_RESULT
-                    ) {
-                        val reg = (code[i + 1] as OneRegisterInstruction).registerA
-                        if (reg < 16) {
-                            m.addInstructions(
-                                i + 2,
-                                """
-                                    invoke-static { v$reg }, $APPEARANCE_CLASS->shouldForceTextureView(Z)Z
-                                    move-result v$reg
-                                """.trimIndent(),
-                            )
-                        }
-                    }
-                }
-            }
-        }
-
-        // Settings-screen hide polish (jellyfinsta 3.13.4 parity): hide floating Liquid Glass tab bar on native Settings screens
-        val settingsScreenCls = Fingerprint(
-            accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.STATIC, AccessFlags.FINAL),
-            parameters = listOf("L", "Ljava/lang/String;"),
-            strings = listOf("screen_id", "entry_point"),
-        ).classDefOrNull
-        if (settingsScreenCls != null) {
-            mutableClassDefBy(settingsScreenCls).methods.forEach { m ->
-                val pts = m.parameterTypes.map(Any::toString)
-                val isOpenHook = (m.name == "onViewCreated" && pts == listOf("Landroid/view/View;", "Landroid/os/Bundle;") && m.returnType == "V") ||
-                    (m.name == "onResume" && pts.isEmpty() && m.returnType == "V")
-                if (isOpenHook && m.implementation != null && !m.igBranchesToEntry()) {
-                    m.addInstructions(
-                        0,
-                        "invoke-static/range { p0 .. p0 }, $APPEARANCE_CLASS->onSettingsScreenOpened(Ljava/lang/Object;)V",
-                    )
-                }
-            }
-        }
-        Fingerprint(
-            name = "onDestroy",
-            parameters = emptyList(),
-            returnType = "V",
-            strings = listOf("IgFragment.onDestroy"),
-        ).methodOrNull?.let { m ->
-            if (!m.igBranchesToEntry()) {
-                m.addInstructions(
-                    0,
-                    "invoke-static/range { p0 .. p0 }, $APPEARANCE_CLASS->onSettingsScreenDestroyed(Ljava/lang/Object;)V",
-                )
-            }
-        }
-        Fingerprint(
-            name = "onResume",
-            parameters = emptyList(),
-            returnType = "V",
-            strings = listOf("IgTabHostFragment.onResume"),
-        ).methodOrNull?.let { m ->
-            if (!m.igBranchesToEntry()) {
-                m.addInstructions(
-                    0,
-                    "invoke-static/range { p0 .. p0 }, $APPEARANCE_CLASS->onTabHostResumed(Ljava/lang/Object;)V",
-                )
-            }
-        }
-    }
-}
 
 // ── 89. Customize Bottom Navigation Tabs ─────────────────────────────────────
 
@@ -310,143 +185,13 @@ val customizeNavTabsPatch = bytecodePatch(
 
 // ── 77. Force SDR Display (Fix Washed-Out OLED HDR Blacks) ───────────────────
 
-@Suppress("unused")
-val forceSdrDisplayPatch = bytecodePatch(
-    name = "Force SDR display mode",
-    description = "Reroutes every Window.setColorMode(int) call across the DEX to pin windows to SDR so OLED dark blacks stay deep instead of washing out under HDR. [Toggle in Settings: Live]",
-    default = true,
-) {
-    compatibleWith(COMPATIBILITY_INSTAGRAM)
-    category(CATEGORY_APPEARANCE)
-    dependsOn(instagramSettingsMenuPatch)
-    extendWith(EXTENSION_FILE)
-
-    execute {
-        markInstagramFeatureApplied(InstagramFeatureId.FORCE_SDR_DISPLAY)
-
-        val hdrSurfaceBridge = "${EXTENSION_PREFIX}InstagramHdrSurfaceBridge;"
-        val hdrTargets = mapOf(
-            "Landroid/view/Window;->setColorMode(I)V"
-                to "$APPEARANCE_CLASS->setColorMode(Landroid/view/Window;I)V",
-            "Landroid/view/Window;->setDesiredHdrHeadroom(F)V"
-                to "$APPEARANCE_CLASS->setWindowDesiredHdrHeadroom(Landroid/view/Window;F)V",
-            "Landroid/view/SurfaceView;->setDesiredHdrHeadroom(F)V"
-                to "$APPEARANCE_CLASS->setSurfaceDesiredHdrHeadroom(Landroid/view/SurfaceView;F)V",
-            "Landroid/view/SurfaceControl\$Transaction;->setDesiredHdrHeadroom(Landroid/view/SurfaceControl;F)Landroid/view/SurfaceControl\$Transaction;"
-                to "$hdrSurfaceBridge->setTransactionDesiredHdrHeadroom(Landroid/view/SurfaceControl\$Transaction;Landroid/view/SurfaceControl;F)Landroid/view/SurfaceControl\$Transaction;",
-            "Landroid/view/SurfaceControl\$Transaction;->setExtendedRangeBrightness(Landroid/view/SurfaceControl;FF)Landroid/view/SurfaceControl\$Transaction;"
-                to "$hdrSurfaceBridge->setTransactionExtendedRangeBrightness(Landroid/view/SurfaceControl\$Transaction;Landroid/view/SurfaceControl;FF)Landroid/view/SurfaceControl\$Transaction;",
-        )
-
-        classDefForEach { cls ->
-            if (cls.type.startsWith(EXTENSION_PREFIX)) return@classDefForEach
-            val hits = cls.methods.any { m ->
-                m.implementation?.instructions?.any { ins ->
-                    (ins.opcode == Opcode.INVOKE_VIRTUAL || ins.opcode == Opcode.INVOKE_VIRTUAL_RANGE) &&
-                        ins.igMethodRef()?.toString() in hdrTargets
-                } == true
-            }
-            if (!hits) return@classDefForEach
-            mutableClassDefBy(cls).methods.forEach { m ->
-                val code = m.implementation?.instructions?.toList() ?: return@forEach
-                code.forEachIndexed { idx, ins ->
-                    if (ins.opcode != Opcode.INVOKE_VIRTUAL && ins.opcode != Opcode.INVOKE_VIRTUAL_RANGE) return@forEachIndexed
-                    val target = ins.igMethodRef()?.toString()?.let(hdrTargets::get) ?: return@forEachIndexed
-                    val isRange = ins.opcode == Opcode.INVOKE_VIRTUAL_RANGE
-                    val regList = ins.igRegisterList()
-                    m.replaceInstruction(
-                        idx,
-                        "invoke-static${if (isRange) "/range" else ""} { $regList }, $target",
-                    )
-                }
-            }
-        }
-    }
-}
-
 // ── 92. High Refresh Rate Display Lock (120Hz / 90Hz / 60Hz) ─────────────────
-
-@Suppress("unused")
-val screenRefreshRatePatch = bytecodePatch(
-    name = "High refresh rate display lock",
-    description = "Locks Instagram windows to the highest supported refresh rate (120Hz/90Hz/60Hz) for ultra-smooth scrolling. [Toggle in Settings: Live]",
-    default = true,
-) {
-    compatibleWith(COMPATIBILITY_INSTAGRAM)
-    category(CATEGORY_APPEARANCE)
-    dependsOn(instagramSettingsMenuPatch)
-    extendWith(EXTENSION_FILE)
-
-    execute {
-        markInstagramFeatureApplied(InstagramFeatureId.SCREEN_REFRESH_RATE)
-    }
-}
 
 // ── 93. AMOLED Night Dimmer & Blue-Light Filter ──────────────────────────────
 
-@Suppress("unused")
-val amoledNightDimmerPatch = bytecodePatch(
-    name = "AMOLED night dimmer and blue filter",
-    description = "Adds a touch-transparent sub-1% night dimming overlay and optional warm amber filter for dark rooms. [Toggle in Settings: Live]",
-    default = true,
-) {
-    compatibleWith(COMPATIBILITY_INSTAGRAM)
-    category(CATEGORY_APPEARANCE)
-    dependsOn(instagramSettingsMenuPatch)
-    extendWith(EXTENSION_FILE)
-
-    execute {
-        markInstagramFeatureApplied(InstagramFeatureId.AMOLED_NIGHT_DIMMER)
-    }
-}
-
 // ── 94. Custom Home Header Text ──────────────────────────────────────────────
 
-@Suppress("unused")
-val customHomeHeaderPatch = bytecodePatch(
-    name = "Custom Home header text",
-    description = "Lets you personalize the Home feed header wordmark text inside Instagram X0R. [Toggle in Settings: Live]",
-    default = true,
-) {
-    compatibleWith(COMPATIBILITY_INSTAGRAM)
-    category(CATEGORY_APPEARANCE)
-    dependsOn(instagramSettingsMenuPatch)
-    extendWith(EXTENSION_FILE)
-
-    execute {
-        markInstagramFeatureApplied(InstagramFeatureId.CUSTOM_HOME_HEADER)
-    }
-}
-
 // ── 81. Suppress Noisy Refresh Error Toasts ("Couldn't refresh feed") ────────
-
-@Suppress("unused")
-val hideInstagramPopupsPatch = bytecodePatch(
-    name = "Suppress noisy refresh error toasts",
-    description = "Intercepts Instagram's Toast subclass show() to silence repeated network-block error pills cleanly (toggleable live; disabled by default inside X0R). [Toggle in Settings: Live]",
-    default = true,
-) {
-    compatibleWith(COMPATIBILITY_INSTAGRAM)
-    category(CATEGORY_APPEARANCE)
-    dependsOn(instagramSettingsMenuPatch)
-    extendWith(EXTENSION_FILE)
-
-    execute {
-        markInstagramFeatureApplied(InstagramFeatureId.HIDE_INSTAGRAM_POPUPS)
-        classDefForEach { cls ->
-            if (cls.superclass != "Landroid/widget/Toast;") return@classDefForEach
-            val hasShow = cls.methods.any { it.name == "show" && it.parameterTypes.isEmpty() && it.returnType == "V" && it.implementation != null }
-            if (!hasShow) return@classDefForEach
-            mutableClassDefBy(cls).methods
-                .firstOrNull { it.name == "show" && it.parameterTypes.isEmpty() && it.returnType == "V" }
-                ?.let { m ->
-                    if (m.igLocalCount() >= 1) {
-                        m.igReturnVoidIf(NETWORK_FEED_CLASS, "shouldSuppressToast")
-                    }
-                }
-        }
-    }
-}
 
 // ── 82. Hide Threads Button & Bio Chip on Profiles ───────────────────────────
 
@@ -581,46 +326,6 @@ private val resizeableManifestPatch = resourcePatch {
     execute {
         document("AndroidManifest.xml").use { doc ->
             doc.igManifestApplication().setAttribute("android:resizeableActivity", "true")
-        }
-    }
-}
-
-@Suppress("unused")
-val allowLandscapeSplitScreenPatch = bytecodePatch(
-    name = "Allow landscape and split-screen",
-    description = "Enables multi-window resizing in AndroidManifest and routes Activity.setRequestedOrientation(int) so forced portrait locks relax when enabled. [Toggle in Settings: Live]",
-    default = true,
-) {
-    compatibleWith(COMPATIBILITY_INSTAGRAM)
-    category(CATEGORY_APPEARANCE)
-    dependsOn(instagramSettingsMenuPatch, resizeableManifestPatch)
-    extendWith(EXTENSION_FILE)
-
-    execute {
-        markInstagramFeatureApplied(InstagramFeatureId.ALLOW_LANDSCAPE_SPLIT_SCREEN)
-
-        val setOrientSig = "Landroid/app/Activity;->setRequestedOrientation(I)V"
-        classDefForEach { cls ->
-            if (cls.type.startsWith(EXTENSION_PREFIX)) return@classDefForEach
-            val hits = cls.methods.any { m ->
-                m.implementation?.instructions?.any { ins ->
-                    (ins.opcode == Opcode.INVOKE_VIRTUAL || ins.opcode == Opcode.INVOKE_VIRTUAL_RANGE) &&
-                        ins.igMethodRef()?.toString() == setOrientSig
-                } == true
-            }
-            if (!hits) return@classDefForEach
-            mutableClassDefBy(cls).methods.forEach { m ->
-                val code = m.implementation?.instructions?.toList() ?: return@forEach
-                code.forEachIndexed { idx, ins ->
-                    if (ins.opcode != Opcode.INVOKE_VIRTUAL && ins.opcode != Opcode.INVOKE_VIRTUAL_RANGE) return@forEachIndexed
-                    if (ins.igMethodRef()?.toString() != setOrientSig) return@forEachIndexed
-                    val isRange = ins.opcode == Opcode.INVOKE_VIRTUAL_RANGE
-                    m.replaceInstruction(
-                        idx,
-                        "invoke-static${if (isRange) "/range" else ""} { ${ins.igRegisterList()} }, $APPEARANCE_CLASS->setRequestedOrientationBridge(Landroid/app/Activity;I)V",
-                    )
-                }
-            }
         }
     }
 }
@@ -1305,64 +1010,6 @@ val showFollowsYouBadgePatch = bytecodePatch(
 }
 
 // ── 13. Glass Over Videos via TextureView (Wave 4) ───────────────────────────
-
-@Suppress("unused")
-val videoTextureGlassPatch = bytecodePatch(
-    name = "Glass over videos (TextureView)",
-    description = "Forces video playback onto TextureView instead of SurfaceView when enabled so Liquid Glass bars refract live videos cleanly. [Toggle in Settings: Live]",
-    default = true,
-) {
-    compatibleWith(COMPATIBILITY_INSTAGRAM)
-    category(CATEGORY_APPEARANCE)
-    dependsOn(instagramSettingsMenuPatch)
-    extendWith(EXTENSION_FILE)
-
-    execute {
-        markInstagramFeatureApplied(InstagramFeatureId.VIDEO_TEXTURE_GLASS)
-        val markedMatches = mutableListOf<com.android.tools.smali.dexlib2.iface.Method>()
-        val modelSdkMatches = mutableListOf<com.android.tools.smali.dexlib2.iface.Method>()
-        classDefForEach { cls ->
-            if (cls.type.startsWith(EXTENSION_PREFIX)) return@classDefForEach
-            for (m in cls.methods) {
-                if (!AccessFlags.STATIC.isSet(m.accessFlags) || m.returnType != "Z" || m.implementation == null) continue
-                if (m.parameterTypes.map(Any::toString) != listOf(USER_SESSION, "Ljava/lang/String;")) continue
-                if (m.igLoadsString("Pixel 10")) {
-                    markedMatches += m
-                }
-                var readsModel = false
-                var readsSdk = false
-                for (ins in m.implementation!!.instructions) {
-                    if (ins.opcode != Opcode.SGET && ins.opcode != Opcode.SGET_OBJECT) continue
-                    val f = ins.igFieldRef() ?: continue
-                    if (f.definingClass == "Landroid/os/Build;" && f.name == "MODEL") readsModel = true
-                    if (f.definingClass == "Landroid/os/Build\$VERSION;" && f.name == "SDK_INT") readsSdk = true
-                }
-                if (readsModel && readsSdk) modelSdkMatches += m
-            }
-        }
-        val candidates = if (markedMatches.isNotEmpty()) markedMatches else modelSdkMatches
-        val stock = candidates.singleOrNull()
-            ?: throw PatchException("Glass over videos (TextureView): Expected 1 surface choice method (Pixel 10 or Build.MODEL+SDK_INT), found ${candidates.size}.")
-        val sig = stock.parameterTypes.map(Any::toString)
-        val mut = mutableClassDefBy(stock.definingClass).methods.single {
-            it.name == stock.name && it.returnType == stock.returnType && it.parameterTypes.map(Any::toString) == sig
-        }
-        if (mut.igLocalCount() < 1 || mut.igBranchesToEntry()) {
-            throw PatchException("Glass over videos (TextureView): ${mut.definingClass}->${mut.name} unsafe for entry guard.")
-        }
-        mut.addInstructionsWithLabels(
-            0,
-            """
-                invoke-static { }, $APPEARANCE_CLASS->shouldForceVideoTextureView()Z
-                move-result v0
-                if-eqz v0, :ig_orig_video_surface
-                const/4 v0, 0x0
-                return v0
-            """.trimIndent(),
-            ExternalLabel("ig_orig_video_surface", mut.getInstruction(0)),
-        )
-    }
-}
 
 // ── 14. Remove Empty Space Under Bottom Bar (Wave 4) ─────────────────────────
 

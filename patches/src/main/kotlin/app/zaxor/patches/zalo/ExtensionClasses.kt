@@ -106,6 +106,10 @@ internal const val REMINDER_RECEIVER_CLASS = "app.zaxor.extension.zalo.chat.Remi
 internal const val MEDIA_INFO_INSPECTOR = "$EXTENSION/media/MediaInfoInspector;"
 internal const val CHAT_FOCUS_READER = "$EXTENSION/ui/ChatFocusReader;"
 internal const val WAVE_V_ZALO_SUITE = "$EXTENSION/chat/WaveVZaloSuite;"
+internal const val PHISHING_LINK_GUARD = "$EXTENSION/chat/PhishingLinkGuard;"
+internal const val CHAT_ENTITY_EXTRACTOR = "$EXTENSION/chat/ChatEntityExtractor;"
+internal const val IMAGE_OCR_TOOL = "$EXTENSION/media/ImageOcrTool;"
+internal const val OLED_NIGHT_DIMMER = "$EXTENSION/ui/OledNightDimmer;"
 
 /** Descriptor prefix of every extension class; methods under it are Zaxor code, not Zalo code. */
 internal const val EXTENSION_DESCRIPTOR_PREFIX = "$EXTENSION/"

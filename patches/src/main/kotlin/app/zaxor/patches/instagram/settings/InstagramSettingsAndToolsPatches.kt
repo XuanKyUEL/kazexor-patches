@@ -177,7 +177,7 @@ val instagramSettingsMenuPatch = bytecodePatch(
 val unlockDeveloperOptionsPatch = bytecodePatch(
     name = "Unlock internal Developer Options",
     description = "Unlocks Instagram's hidden internal Developer Options and QuickExperiment flag inspector. [Toggle in Settings: Restart]",
-    default = true,
+    default = false,
 ) {
     compatibleWith(COMPATIBILITY_INSTAGRAM)
     category(CATEGORY_SETTINGS)
@@ -311,36 +311,5 @@ val mobileConfigOverrideEnginePatch = bytecodePatch(
 
 // ── 11. In-App Media & ExoPlayer Cache Cleaner ───────────────────────────────
 
-@Suppress("unused")
-val clearMediaCacheToolPatch = bytecodePatch(
-    name = "Media and ExoPlayer cache cleaner",
-    description = "Measures and clears Instagram's temporary image and video caches right from Instagram X0R without touching login sessions. [Toggle in Settings: Live]",
-    default = true,
-) {
-    compatibleWith(COMPATIBILITY_INSTAGRAM)
-    category(CATEGORY_SETTINGS)
-    dependsOn(instagramSettingsMenuPatch)
-    extendWith(EXTENSION_FILE)
-
-    execute {
-        markInstagramFeatureApplied(InstagramFeatureId.CLEAR_MEDIA_CACHE_TOOL)
-    }
-}
-
 // ── 12. Offline Usage Insights & Session Stats ───────────────────────────────
 
-@Suppress("unused")
-val offlineUsageInsightsPatch = bytecodePatch(
-    name = "Offline usage insights",
-    description = "Tracks local session time and launch metrics completely on-device inside Instagram X0R with zero external telemetry. [Toggle in Settings: Live]",
-    default = true,
-) {
-    compatibleWith(COMPATIBILITY_INSTAGRAM)
-    category(CATEGORY_SETTINGS)
-    dependsOn(instagramSettingsMenuPatch)
-    extendWith(EXTENSION_FILE)
-
-    execute {
-        markInstagramFeatureApplied(InstagramFeatureId.OFFLINE_USAGE_INSIGHTS)
-    }
-}

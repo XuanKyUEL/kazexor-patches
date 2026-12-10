@@ -1,7 +1,7 @@
 {
-  "generated_at": "2026-12-09T03:47:00Z",
-  "wave": "Wave V Ultimate Portfolio Integration (Post-Audit Final)",
-  "measurements_count": 40,
+  "generated_at": "2026-12-09T10:57:49Z",
+  "wave": "Wave W — Ultimate Global Omni Edition",
+  "measurements_count": 42,
   "measurements": [
     {
       "device_serial": "49d8c506",
@@ -640,6 +640,33 @@
       "rss_mb": 419.6,
       "gfx_total_frames": 19,
       "gfx_janky_frames": 0,
+      "fatals": 0,
+      "ok": true
+    },
+    {
+      "wave_w": true,
+      "device_serial": "49d8c506",
+      "device_label": "Physical Android 15 ARM64 (Xiaomi 22081212G)",
+      "app_id": "gmail",
+      "package": "app.zaxor.android.gm.microg",
+      "versionName": "2026.11.09.1019722178.Release",
+      "art_status": "PASS",
+      "art_compile_ms": 2303,
+      "cold_start_ms": 528,
+      "hub_launch_ms": 386,
+      "one_tap_vi_en_cycle_ms": 1265,
+      "fatals": 0,
+      "ok": true
+    },
+    {
+      "wave_w": true,
+      "device_serial": "49d8c506",
+      "device_label": "Physical Android 15 ARM64 (Xiaomi 22081212G)",
+      "app_id": "messenger",
+      "package": "com.facebook.orca.x0r",
+      "versionName": "589.0.0.118.98",
+      "art_status": "PASS",
+      "art_compile_ms": 3744,
       "fatals": 0,
       "ok": true
     }

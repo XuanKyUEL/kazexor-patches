@@ -436,109 +436,9 @@ val hideMetaAiPatch = bytecodePatch(
 
 // ── 36. Hide AI-Labeled Content ──────────────────────────────────────────────
 
-@Suppress("unused")
-val hideAiLabeledContentPatch = bytecodePatch(
-    name = "Hide AI-labeled content",
-    description = "Filters posts and Reels carrying AI-generated provenance labels at parse time. [Toggle in Settings: Live]",
-    default = true,
-) {
-    compatibleWith(COMPATIBILITY_INSTAGRAM)
-    category(CATEGORY_ADS_AI)
-    dependsOn(instagramSettingsMenuPatch)
-    extendWith(EXTENSION_FILE)
-
-    execute {
-        markInstagramFeatureApplied(InstagramFeatureId.HIDE_AI_LABELED_CONTENT)
-        ensureFeedItemJsonFilterHook()
-        ensureParsedFeedItemFilterHook()
-        ensureReelsPageFilterHook()
-        ensurePaidPartnershipAndAiBridges()
-    }
-}
-
 // ── 37. Hide "Made with Edits" & Instagram Plus Promos ───────────────────────
 
-@Suppress("unused")
-val hideMadeWithEditsPatch = bytecodePatch(
-    name = "Hide Edits badges and Plus promos",
-    description = "Suppresses Made with Edits attribution promotions and Instagram Plus / Meta Verified upsells. [Toggle in Settings: Live]",
-    default = true,
-) {
-    compatibleWith(COMPATIBILITY_INSTAGRAM)
-    category(CATEGORY_ADS_AI)
-    dependsOn(instagramSettingsMenuPatch)
-    extendWith(EXTENSION_FILE)
-
-    execute {
-        markInstagramFeatureApplied(InstagramFeatureId.HIDE_MADE_WITH_EDITS)
-        ensureQuickPromotionFilterHook()
-
-        // Strip BASEL_* ("Made with Edits") attribution enums from MediaHeaderUiState label list in <init>
-        val baselEnums = HashSet<String>()
-        classDefForEach { cls ->
-            if (cls.superclass == "Ljava/lang/Enum;" && cls.methods.any { it.igLoadsString("BASEL_ATTRIBUTION") }) {
-                baselEnums.add(cls.type)
-            }
-        }
-        val headerMethod = Fingerprint(
-            strings = listOf("null cannot be cast to non-null type instagram.features.feed.ui.rows.mediaheader.domain.uicontract.MediaHeaderUiState"),
-        ).methodOrNull
-        if (headerMethod != null && baselEnums.isNotEmpty()) {
-            val code = headerMethod.instructions.toList()
-            val listField = code.indices.firstNotNullOfOrNull { i ->
-                if (code[i].opcode != Opcode.IGET_OBJECT) return@firstNotNullOfOrNull null
-                val f = code[i].igFieldRef() ?: return@firstNotNullOfOrNull null
-                if (f.type != "Ljava/util/List;") return@firstNotNullOfOrNull null
-                val hasCast = (i + 1 until minOf(i + 28, code.size)).any { j ->
-                    code[j].opcode == Opcode.CHECK_CAST &&
-                        ((code[j] as? ReferenceInstruction)?.reference as? TypeReference)?.type in baselEnums
-                }
-                if (hasCast) f else null
-            }
-            if (listField != null) {
-                mutableClassDefByOrNull(listField.definingClass)?.methods?.filter { it.name == "<init>" }?.forEach { ctor ->
-                    val cInsns = ctor.implementation?.instructions?.toList() ?: return@forEach
-                    val puts = cInsns.indices.filter {
-                        cInsns[it].opcode == Opcode.IPUT_OBJECT && cInsns[it].igFieldRef()?.toString() == listField.toString()
-                    }
-                    for (idx in puts.reversed()) {
-                        val valReg = (cInsns[idx] as TwoRegisterInstruction).registerA
-                        val isSafeList = cInsns.igIsTypedNonConstAt(ctor, idx, valReg, "Ljava/util/List;")
-                        val notReadAfter = (idx + 1 until cInsns.size).none { valReg in cInsns[it].igReadRegs() }
-                        if (valReg < 256 && (isSafeList || notReadAfter)) {
-                            ctor.igAddInstructionsAtControlFlowLabel(
-                                idx,
-                                """
-                                    invoke-static/range { v$valReg .. v$valReg }, $NETWORK_FEED_CLASS->filterEditsHeaderLabels(Ljava/util/List;)Ljava/util/List;
-                                    move-result-object v$valReg
-                                """.trimIndent(),
-                            )
-                        }
-                    }
-                }
-            }
-        }
-    }
-}
-
 // ── 38. Skip Ad-Data & Tracking Consent Reminders ────────────────────────────
-
-@Suppress("unused")
-val hideAdDataRemindersPatch = bytecodePatch(
-    name = "Skip ad-data consent reminders",
-    description = "Suppresses recurring ad-preferences and tracking personalization nag prompts. [Toggle in Settings: Live]",
-    default = true,
-) {
-    compatibleWith(COMPATIBILITY_INSTAGRAM)
-    category(CATEGORY_ADS_AI)
-    dependsOn(instagramSettingsMenuPatch)
-    extendWith(EXTENSION_FILE)
-
-    execute {
-        markInstagramFeatureApplied(InstagramFeatureId.HIDE_AD_DATA_REMINDERS)
-        ensureQuickPromotionFilterHook()
-    }
-}
 
 // ── 39. Hide Shopping Tags & Promotional Banners ─────────────────────────────
 
@@ -563,19 +463,3 @@ val hideShoppingAndPromosPatch = bytecodePatch(
 
 // ── 40. Hide Turn-On-Notifications Prompts ───────────────────────────────────
 
-@Suppress("unused")
-val hideNotificationPromptsPatch = bytecodePatch(
-    name = "Hide turn-on-notifications prompts",
-    description = "Suppresses notification opt-in nag promotions structurally across locales without affecting real notifications. [Toggle in Settings: Live]",
-    default = true,
-) {
-    compatibleWith(COMPATIBILITY_INSTAGRAM)
-    category(CATEGORY_ADS_AI)
-    dependsOn(instagramSettingsMenuPatch)
-    extendWith(EXTENSION_FILE)
-
-    execute {
-        markInstagramFeatureApplied(InstagramFeatureId.HIDE_NOTIFICATION_PROMPTS)
-        ensureQuickPromotionFilterHook()
-    }
-}

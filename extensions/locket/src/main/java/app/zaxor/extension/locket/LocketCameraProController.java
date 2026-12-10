@@ -105,7 +105,8 @@ public final class LocketCameraProController {
             }
         }
         LocketCameraHardwarePro.onControllerReady(controller);
-        // Trigger viewfinder live-filter re-sync immediately in case Front/Back preset differs.
+        // Trigger viewfinder live-filter & PreviewView mode re-sync immediately in case Front/Back preset differs.
+        LocketPhotoProcessor.syncPreviewImplementationMode();
         LocketGridDrawable.refreshAll();
     }
 

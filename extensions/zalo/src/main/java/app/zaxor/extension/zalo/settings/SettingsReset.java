@@ -67,6 +67,7 @@ public final class SettingsReset {
         app.zaxor.extension.zalo.messages.SmartAutoReply.resetState();
         app.zaxor.extension.zalo.messages.NotificationRules.invalidateCache();
         app.zaxor.extension.zalo.ui.ChatFocusReader.refreshAll();
+        app.zaxor.extension.zalo.ui.OledNightDimmer.refreshAll();
 
         // Restore Zalo's native online-status sharing flag if Zaxor had forced it OFF.
         if (wasHidingOnline && OnlineStatus.isOnlinePatchAvailable()) {

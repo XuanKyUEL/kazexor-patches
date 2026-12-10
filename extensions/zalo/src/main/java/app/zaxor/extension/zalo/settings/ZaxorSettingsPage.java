@@ -339,15 +339,28 @@ public final class ZaxorSettingsPage {
 
     static final long FEATURE2_CALL_NETWORK_HUD = 1L << 62;
 
+    // Third 64-bit feature bank (total 192 feature slots) — zero overflow risk for future waves.
+    static final long FEATURE3_PHISHING_LINK_GUARD = 1L << 0;
+
+    static final long FEATURE3_CHAT_ENTITY_EXTRACTOR = 1L << 1;
+
+    static final long FEATURE3_IMAGE_OCR = 1L << 2;
+
+    static final long FEATURE3_OLED_NIGHT_DIMMER = 1L << 3;
+
     static void attach(View root, View anchor, long feature) {
-        attach(root, anchor, feature, 0L);
+        attach(root, anchor, feature, 0L, 0L);
     }
 
     static void attach2(View root, View anchor, long feature2) {
-        attach(root, anchor, 0L, feature2);
+        attach(root, anchor, 0L, feature2, 0L);
     }
 
-    private static void attach(View root, View anchor, long feature, long feature2) {
+    static void attach3(View root, View anchor, long feature3) {
+        attach(root, anchor, 0L, 0L, feature3);
+    }
+
+    private static void attach(View root, View anchor, long feature, long feature2, long feature3) {
         if (root == null || anchor == null || !(anchor.getParent() instanceof ViewGroup)) return;
         ViewGroup parent = (ViewGroup) anchor.getParent();
         for (int index = 0; index < parent.getChildCount(); index++) {
@@ -356,6 +369,7 @@ public final class ZaxorSettingsPage {
                 EntryState existing = (EntryState) tag;
                 existing.features |= feature;
                 existing.features2 |= feature2;
+                existing.features3 |= feature3;
                 return;
             }
         }
@@ -369,7 +383,7 @@ public final class ZaxorSettingsPage {
         if (background != null && background.getConstantState() != null) {
             entry.setBackground(background.getConstantState().newDrawable(context.getResources()).mutate());
         }
-        EntryState state = new EntryState(feature, feature2, ZaloUi.rowTitle(entry));
+        EntryState state = new EntryState(feature, feature2, feature3, ZaloUi.rowTitle(entry));
         entry.setTag(state);
         entry.setOnClickListener(view -> show(context, darkMode, state));
         parent.addView(entry, parent.indexOfChild(anchor) + 1);
@@ -381,18 +395,21 @@ public final class ZaxorSettingsPage {
     private static final class EntryState {
         private long features;
         private long features2;
+        private long features3;
         /** Title of the entry row in Zalo's settings screen, renamed live from the page. */
         private final TextView title;
 
-        private EntryState(long features, long features2, TextView title) {
+        private EntryState(long features, long features2, long features3, TextView title) {
             this.features = features;
             this.features2 = features2;
+            this.features3 = features3;
             this.title = title;
         }
     }
 
     private static volatile long lastFeatures;
     private static volatile long lastFeatures2;
+    private static volatile long lastFeatures3;
 
     private static void show(Context context, boolean darkMode, EntryState state) {
         show(context, darkMode, state, null, null, null, null);
@@ -411,8 +428,10 @@ public final class ZaxorSettingsPage {
         boolean vietnamese = ZaloEnv.isVietnamese(Patch.CORE, context);
         long features = state.features;
         long features2 = state.features2;
+        long features3 = state.features3;
         lastFeatures = features;
         lastFeatures2 = features2;
+        lastFeatures3 = features3;
         boolean hasChatFeatures = (features & (FEATURE_ONLINE_STATUS | FEATURE_REACTION |
             FEATURE_TYPING | FEATURE_READ_RECEIPTS | FEATURE_DELIVERY_RECEIPTS |
             FEATURE_RECALLED_MESSAGES | FEATURE_CONVERSATION_PROTECTION | FEATURE_RICH_TEXT |
@@ -439,7 +458,9 @@ public final class ZaxorSettingsPage {
                 | FEATURE2_WALL_COMMENT_GOOGLE_PHOTOS | FEATURE2_CONFIRM_UNFRIEND_LEAVE
                 | FEATURE2_VOICE_SPEED_MEMORY | FEATURE2_AUTO_SAVE_CHAT_DRAFTS
                 | FEATURE2_CLEAN_TEXT_QUICK_COPY | FEATURE2_QUICK_JUMP_PINNED
-                | FEATURE2_COMPACT_STICKER_BAR | FEATURE2_CALL_NETWORK_HUD)) != 0;
+                | FEATURE2_COMPACT_STICKER_BAR | FEATURE2_CALL_NETWORK_HUD)) != 0
+            || (features3 & (FEATURE3_PHISHING_LINK_GUARD | FEATURE3_CHAT_ENTITY_EXTRACTOR
+                | FEATURE3_IMAGE_OCR)) != 0;
         String reactionLabel = vietnamese ? "Mở khóa biểu tượng cảm xúc" : "Unlock reaction icons";
         String typingLabel = vietnamese ? "Ẩn trạng thái đang nhập" : "Hide typing status";
         String readLabel = vietnamese ? "Ẩn trạng thái đã xem" : "Hide read receipts";
@@ -899,6 +920,69 @@ public final class ZaxorSettingsPage {
             SettingsSearch.tagKeywords(badgeRow, "media info badge viewer huy hieu thong so trinh xem anh");
             miChild[0] = badgeRow;
             badgeRow.setVisibility(miOn ? View.VISIBLE : View.GONE);
+        }
+        if ((features3 & FEATURE3_PHISHING_LINK_GUARD) != 0) {
+            LinearLayout pgGroup = ZaloUi.linkedRows(list, context, darkMode);
+            boolean pgOn = prefs.getBoolean(ZaxorPrefs.PHISHING_LINK_GUARD, true);
+            String pgLabel = vietnamese ? "Khiên chống link lừa đảo & Punycode" : "Phishing & Punycode link guard";
+            String pgNote = vietnamese
+                ? "Cảnh báo trước khi mở link giả mạo Ngân hàng / VNeID / Zalo, tên miền Punycode (xn--), dấu '@', link tải trực tiếp .apk"
+                : "Warns before opening Punycode/IDN homoglyphs, '@' spoofs, direct .apk downloads, and bank/gov lookalikes";
+            View[] pgChild = new View[1];
+            View pgMaster = ZaloUi.toggleRow(pgGroup, context, pgLabel, "shield", pgOn, darkMode,
+                (b, checked) -> {
+                    prefs.edit().putBoolean(ZaxorPrefs.PHISHING_LINK_GUARD, checked).apply();
+                    if (pgChild[0] != null) ZaloUi.setChildRowVisible(list, pgChild[0], checked, true);
+                });
+            ZaloUi.setRowNote(ZaloUi.rowTitle(pgMaster), pgLabel, pgNote, darkMode);
+            SettingsSearch.tagKeywords(pgMaster, "phishing punycode scam link guard apk vneid bank lua dao canh bao lien ket");
+
+            String unshortLabel = vietnamese ? "Giải mã xem trước link rút gọn (bit.ly, bom.so...)" : "Preview shortened URLs (bit.ly, tinyurl...)";
+            String unshortNote = vietnamese
+                ? "Tự kiểm tra đích đến an toàn (HEAD-only, không tải trang) trước khi mở các link rút gọn"
+                : "Safely resolves shortened link destinations (HEAD-only, SSRF-hardened) before opening";
+            View unshortRow = ZaloUi.toggleRow(pgGroup, context, unshortLabel, "search",
+                prefs.getBoolean(ZaxorPrefs.PHISHING_UNSHORTEN_PREVIEW, true), darkMode,
+                (b, checked) -> prefs.edit().putBoolean(ZaxorPrefs.PHISHING_UNSHORTEN_PREVIEW, checked).apply());
+            ZaloUi.setRowNote(ZaloUi.rowTitle(unshortRow), unshortLabel, unshortNote, darkMode);
+            SettingsSearch.tagKeywords(unshortRow, "shortener bitly tinyurl unshorten preview link rut gon giai ma");
+            pgChild[0] = unshortRow;
+            unshortRow.setVisibility(pgOn ? View.VISIBLE : View.GONE);
+        }
+        if ((features3 & FEATURE3_CHAT_ENTITY_EXTRACTOR) != 0) {
+            String eeLabel = vietnamese ? "Trích xuất STK · SĐT · Link · Mã vận đơn" : "Chat entity extractor (Bank · Phone · Links · Tracking)";
+            String eeNote = vietnamese
+                ? "Thêm nút quét cục bộ tin nhắn trong Tùy chọn (⋮) và menu hội thoại để gom & sao chép nhanh STK ngân hàng, SĐT, link và mã vận đơn"
+                : "Adds 1-tap offline scanner in Chat Info & Conversation menu to extract & copy bank accounts, phones, links, and courier tracking codes";
+            View eeRow = ZaloUi.toggleRow(list, context, eeLabel, "search",
+                prefs.getBoolean(ZaxorPrefs.CHAT_ENTITY_EXTRACTOR, true), darkMode,
+                (b, checked) -> prefs.edit().putBoolean(ZaxorPrefs.CHAT_ENTITY_EXTRACTOR, checked).apply());
+            ZaloUi.setRowNote(ZaloUi.rowTitle(eeRow), eeLabel, eeNote, darkMode);
+            SettingsSearch.tagKeywords(eeRow, "extract entity stk bank phone link tracking spx ghn ghtk trich xuat so tai khoan sdt van don");
+        }
+        if ((features3 & FEATURE3_IMAGE_OCR) != 0) {
+            LinearLayout ocrGroup = ZaloUi.linkedRows(list, context, darkMode);
+            boolean ocrOn = prefs.getBoolean(ZaxorPrefs.IMAGE_OCR_ENABLED, true);
+            String ocrLabel = vietnamese ? "Trích xuất chữ & VietQR từ ảnh (OCR cục bộ)" : "On-device image OCR & VietQR decoder";
+            String ocrNote = vietnamese
+                ? "Thêm nút \"Trích xuất chữ (OCR)\" khi nhấn giữ ảnh để chép văn bản hoặc giải mã nhanh mã VietQR chuyển khoản ngay trên máy"
+                : "Adds \"Extract text (OCR)\" to photo menus to copy image text or decode VietQR banking codes locally with Google Lens fallback";
+            View[] ocrChild = new View[1];
+            View ocrMaster = ZaloUi.toggleRow(ocrGroup, context, ocrLabel, "photo", ocrOn, darkMode,
+                (b, checked) -> {
+                    prefs.edit().putBoolean(ZaxorPrefs.IMAGE_OCR_ENABLED, checked).apply();
+                    if (ocrChild[0] != null) ZaloUi.setChildRowVisible(list, ocrChild[0], checked, true);
+                });
+            ZaloUi.setRowNote(ZaloUi.rowTitle(ocrMaster), ocrLabel, ocrNote, darkMode);
+            SettingsSearch.tagKeywords(ocrMaster, "ocr image text scan qr vietqr lens trich xuat chu anh quet ma");
+
+            String pillLabel = vietnamese ? "Hiện nút OCR nổi khi xem ảnh toàn màn hình" : "Show quick OCR button in full-screen image viewer";
+            View pillRow = ZaloUi.toggleRow(ocrGroup, context, pillLabel, "full_view",
+                prefs.getBoolean(ZaxorPrefs.IMAGE_OCR_VIEWER_BUTTON, true), darkMode,
+                (b, checked) -> prefs.edit().putBoolean(ZaxorPrefs.IMAGE_OCR_VIEWER_BUTTON, checked).apply());
+            SettingsSearch.tagKeywords(pillRow, "ocr button viewer image pill nut ocr xem anh");
+            ocrChild[0] = pillRow;
+            pillRow.setVisibility(ocrOn ? View.VISIBLE : View.GONE);
         }
         if ((features2 & FEATURE2_CHAT_FOCUS_READER) != 0) {
             LinearLayout frGroup = ZaloUi.linkedRows(list, context, darkMode);
@@ -1945,7 +2029,8 @@ public final class ZaxorSettingsPage {
         }
         if ((features & (FEATURE_CUSTOM_FONT | FEATURE_APP_ICON | FEATURE_ACCENT_COLOR | FEATURE_AVATAR_COMET)) != 0
                 || (features2 & (FEATURE2_CUSTOM_CHAT_TEXT_COLOR | FEATURE2_CUSTOM_APP_FONT_SCALE
-                    | FEATURE2_CUSTOM_CHAT_WALLPAPER | FEATURE2_FORCE_HIGH_REFRESH_RATE)) != 0) {
+                    | FEATURE2_CUSTOM_CHAT_WALLPAPER | FEATURE2_FORCE_HIGH_REFRESH_RATE)) != 0
+                || (features3 & FEATURE3_OLED_NIGHT_DIMMER) != 0) {
             ZaloUi.addGroup(list, context, vietnamese ? "Giao diện" : "Appearance", darkMode);
         }
         if ((features2 & FEATURE2_CUSTOM_CHAT_TEXT_COLOR) != 0) {
@@ -2020,6 +2105,13 @@ public final class ZaxorSettingsPage {
                 addHighRefreshRateRow(list, context, prefs, darkMode, vietnamese);
             } catch (RuntimeException | LinkageError failure) {
                 ZaxorLog.e(Patch.FORCE_HIGH_REFRESH_RATE, "ZaxorSettingsPage", "high refresh rate row failed", failure);
+            }
+        }
+        if ((features3 & FEATURE3_OLED_NIGHT_DIMMER) != 0) {
+            try {
+                addOledNightDimmerRows(list, context, prefs, darkMode, vietnamese);
+            } catch (RuntimeException | LinkageError failure) {
+                ZaxorLog.e(Patch.OLED_NIGHT_DIMMER, "ZaxorSettingsPage", "oled night dimmer rows failed", failure);
             }
         }
         if ((features & FEATURE_CUSTOM_SOUNDS) != 0 || (features2 & FEATURE2_PER_CONTACT_SOUNDS) != 0) {
@@ -2131,7 +2223,7 @@ public final class ZaxorSettingsPage {
         }
         ZaloUi.trimGroupDividers(list);
         try {
-            int appliedCount = Long.bitCount(features) + Long.bitCount(features2);
+            int appliedCount = Long.bitCount(features) + Long.bitCount(features2) + Long.bitCount(features3);
             int activeCount = countActiveSwitches(list);
             android.app.Activity hostAct = ZaloEnv.activityOf(context);
             if (hostAct != null) {
@@ -2412,7 +2504,7 @@ public final class ZaxorSettingsPage {
     private static void showInfo(Context context, boolean darkMode, boolean vietnamese) {
         android.app.Activity act = ZaloEnv.activityOf(context);
         if (act != null && !act.isFinishing() && !act.isDestroyed()) {
-            int applied = Long.bitCount(lastFeatures) + Long.bitCount(lastFeatures2);
+            int applied = Long.bitCount(lastFeatures) + Long.bitCount(lastFeatures2) + Long.bitCount(lastFeatures3);
             int active = 0;
             try {
                 SharedPreferences sp = ZaxorPrefs.of(context);
@@ -3611,6 +3703,106 @@ public final class ZaxorSettingsPage {
         });
         SettingsSearch.tagKeywords(row, "refresh rate fps 120hz 90hz 60hz smooth display tan so quet muot man hinh");
         list.addView(row);
+    }
+
+    private static void addOledNightDimmerRows(LinearLayout list, Context context, SharedPreferences prefs,
+            boolean darkMode, boolean vietnamese) {
+        LinearLayout group = ZaloUi.linkedRows(list, context, darkMode);
+        boolean enabled = ZaxorPrefs.rawBool(context, ZaxorPrefs.OLED_DIMMER_ENABLED, false);
+        View[] children = new View[3];
+
+        String masterLabel = vietnamese ? "Giảm độ sáng sâu OLED & Lọc ánh sáng xanh" : "OLED night dimmer & blue-light filter";
+        String masterNote = vietnamese
+            ? "Phủ lớp làm tối êm mắt & ám vàng ấm riêng trong Zalo (không cần quyền vẽ đè, giới hạn an toàn tối đa 75%)"
+            : "Per-app ultra-dimmer & warm amber tint inside Zalo only (zero overlay permission, safety-capped at 75%)";
+        View master = ZaloUi.toggleRow(group, context, masterLabel, "eye", enabled, darkMode,
+            (button, checked) -> {
+                prefs.edit().putBoolean(ZaxorPrefs.OLED_DIMMER_ENABLED, checked).apply();
+                for (View c : children) {
+                    if (c != null) ZaloUi.setChildRowVisible(list, c, checked, true);
+                }
+                app.zaxor.extension.zalo.ui.OledNightDimmer.refreshAll();
+            });
+        ZaloUi.setRowNote(ZaloUi.rowTitle(master), masterLabel, masterNote, darkMode);
+        SettingsSearch.tagKeywords(master, "oled night dimmer dark brightness blue light filter amber eye care ban dem giam sang loc anh sang xanh");
+
+        // 1. Dim intensity picker (15%..75%)
+        String dimTitle = vietnamese ? "Độ tối màn hình (Dimmer)" : "Dim intensity";
+        View dimRow = ZaloUi.row(context, dimTitle, ZaloUi.zdsIcon(context, "setting", darkMode), true, darkMode, null);
+        TextView dimLabel = ZaloUi.rowTitle(dimRow);
+        int[] dimChoices = { 15, 25, 35, 50, 65, 75 };
+        String[] dimLabels = { "15%", "25%", "35%", "50%", "65%", "75% (Max)" };
+        Runnable updateDim = () -> {
+            int cur = app.zaxor.extension.zalo.ui.OledNightDimmer.currentIntensity(context);
+            ZaloUi.setRowNote(dimLabel, dimTitle, cur + "%", ZaloUi.secondaryText(darkMode));
+        };
+        updateDim.run();
+        dimRow.setOnClickListener(v -> {
+            int cur = app.zaxor.extension.zalo.ui.OledNightDimmer.currentIntensity(context);
+            int idx = 2;
+            for (int i = 0; i < dimChoices.length; i++) {
+                if (dimChoices[i] == cur) { idx = i; break; }
+            }
+            new android.app.AlertDialog.Builder(context,
+                    darkMode ? android.R.style.Theme_DeviceDefault_Dialog_Alert : android.R.style.Theme_DeviceDefault_Light_Dialog_Alert)
+                .setTitle(dimTitle)
+                .setSingleChoiceItems(dimLabels, idx, (dialog, which) -> {
+                    prefs.edit().putInt(ZaxorPrefs.OLED_DIMMER_INTENSITY, dimChoices[which]).apply();
+                    app.zaxor.extension.zalo.ui.OledNightDimmer.refreshAll();
+                    updateDim.run();
+                    dialog.dismiss();
+                })
+                .setNegativeButton(vietnamese ? "Đóng" : "Close", null)
+                .show();
+        });
+        group.addView(dimRow);
+        children[0] = dimRow;
+
+        // 2. Warm amber blue-light filter picker
+        String warmTitle = vietnamese ? "Mức lọc ánh sáng xanh (Ám vàng)" : "Warm amber blue-light filter";
+        View warmRow = ZaloUi.row(context, warmTitle, ZaloUi.zdsIcon(context, "setting", darkMode), true, darkMode, null);
+        TextView warmLabel = ZaloUi.rowTitle(warmRow);
+        int[] warmChoices = { 0, 15, 30, 50 };
+        String[] warmLabels = vietnamese
+            ? new String[] { "Tắt (0% — Đen trung tính)", "Nhẹ (15%)", "Vừa (30%)", "Ấm sâu (50%)" }
+            : new String[] { "Off (0% — Pure neutral dim)", "Light (15%)", "Medium (30%)", "Deep warm (50%)" };
+        Runnable updateWarm = () -> {
+            int cur = app.zaxor.extension.zalo.ui.OledNightDimmer.currentWarmth(context);
+            ZaloUi.setRowNote(warmLabel, warmTitle, cur + "%", ZaloUi.secondaryText(darkMode));
+        };
+        updateWarm.run();
+        warmRow.setOnClickListener(v -> {
+            int cur = app.zaxor.extension.zalo.ui.OledNightDimmer.currentWarmth(context);
+            int idx = 1;
+            for (int i = 0; i < warmChoices.length; i++) {
+                if (warmChoices[i] == cur) { idx = i; break; }
+            }
+            new android.app.AlertDialog.Builder(context,
+                    darkMode ? android.R.style.Theme_DeviceDefault_Dialog_Alert : android.R.style.Theme_DeviceDefault_Light_Dialog_Alert)
+                .setTitle(warmTitle)
+                .setSingleChoiceItems(warmLabels, idx, (dialog, which) -> {
+                    prefs.edit().putInt(ZaxorPrefs.OLED_DIMMER_WARMTH, warmChoices[which]).apply();
+                    app.zaxor.extension.zalo.ui.OledNightDimmer.refreshAll();
+                    updateWarm.run();
+                    dialog.dismiss();
+                })
+                .setNegativeButton(vietnamese ? "Đóng" : "Close", null)
+                .show();
+        });
+        group.addView(warmRow);
+        children[1] = warmRow;
+
+        // 3. Auto-night schedule (22:00-06:00)
+        String schedLabel = vietnamese ? "Chỉ tự bật vào ban đêm (22:00 – 06:00)" : "Auto-night schedule only (22:00 – 06:00)";
+        View schedRow = ZaloUi.toggleRow(group, context, schedLabel, "auto_clockwise",
+            ZaxorPrefs.rawBool(context, ZaxorPrefs.OLED_DIMMER_AUTO_NIGHT, false), darkMode,
+            (button, checked) -> {
+                prefs.edit().putBoolean(ZaxorPrefs.OLED_DIMMER_AUTO_NIGHT, checked).apply();
+                app.zaxor.extension.zalo.ui.OledNightDimmer.refreshAll();
+            });
+        children[2] = schedRow;
+
+        for (View c : children) c.setVisibility(enabled ? View.VISIBLE : View.GONE);
     }
 
     private static void addBugLogRows(LinearLayout list, Context context, SharedPreferences prefs,
