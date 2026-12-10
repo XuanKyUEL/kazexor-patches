@@ -1,3 +1,9 @@
+## [1.92.0](https://github.com/k4z3x0r/kazexor-patches/compare/v1.91.0...v1.92.0) (2026-12-10)
+
+### ✨ New Features
+
+* **portfolio:** harden 45 apps, purge copied CapCut pro/ & policy bypasses, fix FB 589 Redex crash & sync docs ([edb3b88](https://github.com/k4z3x0r/kazexor-patches/commit/edb3b8860aad788a82f482c36c81aa3f3483736d)), closes [#36](https://github.com/k4z3x0r/kazexor-patches/issues/36) [#59](https://github.com/k4z3x0r/kazexor-patches/issues/59) [56/#55](https://github.com/56/kazexor-patches/issues/55) [#48](https://github.com/k4z3x0r/kazexor-patches/issues/48) [8/#7](https://github.com/8/kazexor-patches/issues/7) [38/#29](https://github.com/38/kazexor-patches/issues/29)
+
 ## [1.91.0](https://github.com/k4z3x0r/kazexor-patches/compare/v1.90.0...v1.91.0) (2026-12-10)
 
 ### ✨ New Features
