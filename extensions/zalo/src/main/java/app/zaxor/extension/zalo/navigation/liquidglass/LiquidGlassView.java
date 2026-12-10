@@ -75,7 +75,11 @@ public class LiquidGlassView extends FrameLayout {
     private View backdropSource;
     private boolean capturingBackdrop;
     private boolean dynamicBackground;
+    private boolean sampleBelowSource;
+    private boolean sampleNearestSourceEdge;
+    private boolean blurOnly;
     private boolean pressEffect = true;
+    private boolean observerCapturedTouch;
 
     private float cornerRadius = 999f;
     private float blurRadius;
@@ -155,6 +159,55 @@ public class LiquidGlassView extends FrameLayout {
         updateClipPath();
         invalidateOutline();
         invalidate();
+    }
+
+    /**
+     * When true, a glass positioned above its backdrop source (such as the floating main search bar
+     * or QR/+ circles above the pager) clamps negative Y offsets to the top edge of the source
+     * instead of sampling empty black space above it.
+     */
+    public void setSampleBelowSource(boolean enabled) {
+        sampleBelowSource = enabled;
+        invalidate();
+    }
+
+    /**
+     * When true, clamps vertical backdrop sampling to the nearest in-bounds edge of the source
+     * ({@code [0, sourceHeight - glassHeight]}), preventing black seams on top/bottom strips.
+     */
+    public void setSampleNearestSourceEdge(boolean enabled) {
+        sampleNearestSourceEdge = enabled;
+        invalidate();
+    }
+
+    /** When true, bypasses AGSL refraction and renders pure hardware backdrop blur + tint. */
+    public void setBlurOnly(boolean enabled) {
+        blurOnly = enabled;
+        invalidate();
+    }
+
+    /** Pure clamping helper for backdrop Y offset (exposed for unit tests). */
+    public static float computeBackdropOffsetY(
+            float rawOffsetY,
+            boolean sampleNearestEdge,
+            boolean sampleBelow,
+            int sourceHeight,
+            int glassHeight
+    ) {
+        if (sampleNearestEdge && sourceHeight > 0) {
+            float maxOffset = sourceHeight - glassHeight;
+            return Math.max(0f, Math.min(rawOffsetY, maxOffset));
+        }
+        if (sampleBelow) {
+            return Math.max(0f, rawOffsetY);
+        }
+        return rawOffsetY;
+    }
+
+    float backdropOffsetY(float rawOffsetY) {
+        int sourceHeight = backdropSource != null ? backdropSource.getHeight() : 0;
+        return computeBackdropOffsetY(
+            rawOffsetY, sampleNearestSourceEdge, sampleBelowSource, sourceHeight, getHeight());
     }
 
     /** Redraws whenever the window draws, so content moving under the glass is followed. */
@@ -311,7 +364,7 @@ public class LiquidGlassView extends FrameLayout {
     protected void onDraw(Canvas canvas) {
         super.onDraw(canvas);
         if (getWidth() <= 0 || getHeight() <= 0) return;
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU && tryDrawLens(canvas)) {
+        if (!blurOnly && Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU && tryDrawLens(canvas)) {
             if (lensHairline) drawHairline(canvas);
             return;
         }
@@ -408,8 +461,21 @@ public class LiquidGlassView extends FrameLayout {
 
     @Override
     public boolean dispatchTouchEvent(MotionEvent event) {
+        if (event.getActionMasked() == MotionEvent.ACTION_DOWN) {
+            observerCapturedTouch = false;
+        }
+        boolean anyCaptured = false;
         for (int i = 0; i < touchObservers.size(); i++) {
-            touchObservers.get(i).onTouch(this, event);
+            if (touchObservers.get(i).onTouch(this, event)) {
+                anyCaptured = true;
+            }
+        }
+        if (anyCaptured && !observerCapturedTouch) {
+            observerCapturedTouch = true;
+            MotionEvent cancel = MotionEvent.obtain(event);
+            cancel.setAction(MotionEvent.ACTION_CANCEL);
+            super.dispatchTouchEvent(cancel);
+            cancel.recycle();
         }
         if (pressEffect && isEnabled()) {
             switch (event.getActionMasked()) {
@@ -433,7 +499,7 @@ public class LiquidGlassView extends FrameLayout {
                     break;
             }
         }
-        return super.dispatchTouchEvent(event);
+        return observerCapturedTouch || super.dispatchTouchEvent(event);
     }
 
     private void animatePress(boolean down) {

@@ -230,7 +230,7 @@ public enum Patch {
     INSTANT_DELETE_EFFECT("instant-delete-effect",
         "chat.InstantDeleteEffect"),
     CHAT_SCREEN_GLASS("chat-screen-glass",
-        "navigation.ChatScreenGlass", "navigation.ChatBubbleGlass", "navigation.UnreadGlow"),
+        "navigation.ChatScreenGlass", "navigation.SearchScreenGlass", "navigation.ChatBubbleGlass", "navigation.UnreadGlow"),
     REACTION_CONTROLS("reaction-controls",
         "chat.ReactionControls", "chat.EmojiReactionDialog"),
     RESTORE_GOOGLE_DRIVE_BACKUP("restore-google-drive-backup",

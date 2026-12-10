@@ -329,7 +329,11 @@ public final class LiquidGlassDialog {
         reset.setClickable(true);
         reset.setOnClickListener(view -> {
             GlassConfig defaults = GlassConfig.defaults();
-            draft.applyPreset(GlassConfig.PRESET_BALANCED);
+            draft.blurDp = defaults.blurDp;
+            draft.refractDp = defaults.refractDp;
+            draft.tintLight = defaults.tintLight;
+            draft.tintDark = defaults.tintDark;
+            draft.dispersion = defaults.dispersion;
             draft.drop = defaults.drop;
             draft.drag = defaults.drag;
             draft.press = defaults.press;

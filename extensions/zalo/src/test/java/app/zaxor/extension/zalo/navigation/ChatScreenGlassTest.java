@@ -60,4 +60,15 @@ public class ChatScreenGlassTest {
         assertTrue(((ChatScreenGlass.resolveSpecularTopColor(true, true) >>> 24) & 0xFF)
             > ((ChatScreenGlass.resolveSpecularTopColor(true, false) >>> 24) & 0xFF));
     }
+
+    @Test
+    public void composerPillBoundsSeparateInputFromCircularSideButtons() {
+        int[] bounds = ChatScreenGlass.computeComposerPillBounds(60, 1020, 108, 12);
+        assertEquals(60 + 54 + 12 + 3, bounds[0]);
+        assertEquals(1020 - 54 - 12 - 3, bounds[1]);
+        assertTrue(bounds[1] > bounds[0]);
+
+        int[] collapsed = ChatScreenGlass.computeComposerPillBounds(100, 120, 108, 12);
+        assertEquals(collapsed[0], collapsed[1]);
+    }
 }
