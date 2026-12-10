@@ -81,6 +81,12 @@ public final class GlassTabIndicator implements ViewTreeObserver.OnPreDrawListen
     private Field dockIconGroup;
     private Field dockLabel;
     private boolean dockFieldsChecked;
+    /**
+     * Set once updateDockIcons has moved the tab icons into equal slots. The drop and touches then
+     * follow the slots instead of Zalo's tab views, whose selected tab is about 1.6x wider. Never
+     * reset: the ids it depends on do not change at runtime.
+     */
+    private boolean slotIcons;
     private GradientDrawable unreadBadgeFill;
 
     private ViewTreeObserver observer;
@@ -281,7 +287,8 @@ public final class GlassTabIndicator implements ViewTreeObserver.OnPreDrawListen
         float targetWidth;
         if (dragging) {
             int index = tabAt(row, fingerX);
-            targetWidth = Math.max(slotWidth, row.getChildAt(Math.max(0, index)).getWidth());
+            // Over the selected tab, Zalo's tab is wider than the slot its icon sits in.
+            targetWidth = slotIcons ? slotWidth : Math.max(slotWidth, row.getChildAt(Math.max(0, index)).getWidth());
             float min = rowOffset;
             float max = min + row.getWidth() - targetWidth;
             targetLeft = Math.max(min, Math.min(max, fingerX - targetWidth / 2f));
@@ -294,6 +301,7 @@ public final class GlassTabIndicator implements ViewTreeObserver.OnPreDrawListen
             float weight = 0f;
             float center = 0f;
             float size = 0f;
+            float position = 0f;
             for (int index = 0; index < count; index++) {
                 View child = row.getChildAt(index);
                 float extra = child.getWidth() - narrow;
@@ -301,11 +309,18 @@ public final class GlassTabIndicator implements ViewTreeObserver.OnPreDrawListen
                 weight += extra;
                 center += extra * (child.getLeft() + child.getWidth() / 2f);
                 size += extra * child.getWidth();
+                position += extra * index;
             }
             if (weight <= 0f) {
                 int selected = Math.max(0, Math.min(count - 1, currentPagerItem()));
                 targetWidth = slotWidth;
                 targetLeft = rowOffset + selected * slotWidth;
+            } else if (slotIcons) {
+                // The icons sit in equal slots, so Zalo's wider tab would make the drop about 1.44
+                // slots wide and off-centre. Use the widths only for the selection progress (k at
+                // rest, k + t mid-swipe) and put the drop on that slot.
+                targetWidth = slotWidth;
+                targetLeft = rowOffset + (position / weight) * slotWidth;
             } else {
                 targetWidth = size / weight;
                 targetLeft = rowOffset + center / weight - targetWidth / 2f;
@@ -433,6 +448,7 @@ public final class GlassTabIndicator implements ViewTreeObserver.OnPreDrawListen
                 if (Math.abs(wantTy - iconGroup.getTranslationY()) >= 1f) {
                     iconGroup.setTranslationY(wantTy);
                 }
+                slotIcons = true;
             }
             if (msgTabId != 0 && tab.getId() == msgTabId && unreadId != 0) {
                 unreadView = tab.findViewById(unreadId);
@@ -687,6 +703,12 @@ public final class GlassTabIndicator implements ViewTreeObserver.OnPreDrawListen
     private int tabAt(LinearLayout row, float x) {
         float local = x - row.getLeft() - tabBar.getLeft();
         int count = row.getChildCount();
+        if (slotIcons && row.getWidth() > 0) {
+            // Pick the tab whose icon is under the finger, not the tab view: near the selected
+            // tab, its wide view covers part of the next icon.
+            int slot = (int) Math.floor(local * count / row.getWidth());
+            return Math.max(0, Math.min(count - 1, slot));
+        }
         for (int index = 0; index < count; index++) {
             View child = row.getChildAt(index);
             if (local < child.getRight()) return index;
