@@ -1,6 +1,19 @@
 # Google Photos X0R (`8.3.0.1035852144`) — Verification & Dual-Device Test Results
 
-## 1. Automated Build, Unit, Contract & Bytecode Gates
+## 0. Current Curated Zero-Bloat & 4K Smoothness Build (`34` Patches — `dev`, 2026-12-10)
+
+| Gate | Command / Tool | Status | Notes |
+| :--- | :--- | :---: | :--- |
+| Fresh Non-Cached Full Gradle Suite | `.\gradlew.bat test :patches:buildAndroid :patches:checkAndroidApi :patches:generatePatchesList --rerun-tasks --no-daemon --console=plain` | **PASS** | `210/210` tasks succeeded (`1m 39s`), 0 Kotlin warnings, AnimalSniffer API 26 clean, `patches-1.97.0-dev.1.mpp` (`11,391,525` B, `378` total / `34` Photos patches) |
+| Extension Unit & 80k-Op Concurrency Stress | `:extensions:photos:test` (`PhotosDeviceProfileEngineTest`, `PhotosExtensionLogicTest`) | **PASS** | Verifies wait-free `volatile` cache invalidation, 8-thread × 10,000-iteration concurrent profile switching (80,000 ops), 33 features, ITU-T T.81 EXIF scrubber, PBKDF2-100k PIN, link sanitizer |
+| Patch Contract & DEX Bridge Audit | `:patches:test` (`PhotosExtensionSyncTest`, `ExtensionBridgeVerificationTest`) | **PASS** | Verifies exact `34` patch / `33` feature sync, `Media3`/`ExoPlayer2`/`CameraX`/`WorkManager`/`Aurora` Build-spoof exclusion, `BackupService`/`INTERNET` retention, and ban on removed bloat/blind-heuristic tokens |
+| Static, Provenance, Return-Hook, L10N & Perf CI Gates | All 18 Python/Node CI gates (`.github/workflows/ci.yml`) | **PASS** | `18/18` PASS: `sources=801`, `modified_by=0`, `patches=378`, `blockers=0`, `warnings=0`, `errors=0`, `0` unguarded HIGH-risk return hooks |
+| Morphe CLI `--validate` against stock Photos 8.3.0.1035852144 APK | `morphe-cli patch --validate` | **NOT_RUN** | Stock Google Photos APK not staged in local workspace during this pass |
+| Physical Android Device Runtime & 4K Upload Verification | Live patched install on physical device | **REAL_DEVICE_TEST_REQUIRED** | Requires patching stock APK and validating live 4K photo/video upload + 120Hz UI on physical Android hardware |
+
+---
+
+## 1. Historical Baseline Automated Build & Dual-Device Record (`v1.60.0` — `30` Patches)
 
 | Gate | Command / Tool | Result | Notes |
 | :--- | :--- | :---: | :--- |

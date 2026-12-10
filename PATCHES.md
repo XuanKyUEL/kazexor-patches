@@ -1,6 +1,6 @@
 # Patches
 
-> Generated from `patches-list.json` — **v1.97.0-dev.1** (`dev`) · **399 patches** across **4 apps** · back to [README](README.md)
+> Generated from `patches-list.json` — **v1.97.0-dev.1** (`dev`) · **378 patches** across **4 apps** · back to [README](README.md)
 
 ---
 
@@ -12,61 +12,40 @@
 
 | Patch | Details |
 |---|---|
-| **120Hz high refresh rate** | Negotiates the highest supported display refresh mode (90Hz/120Hz/144Hz) on every Google Photos window for ultra-smooth gallery scrolling. |
+| **120Hz high refresh rate** | Negotiates the highest supported display refresh mode (90Hz/120Hz/144Hz) for smooth gallery scrolling with built-in cached thermal &amp; low-battery safety step-down. |
 | **AMOLED pure black dark theme** | Dynamically converts dark-theme surfaces, bars, and gallery viewer backdrops to pure #000000 via KazeXor's semantic luminance classifier while keeping Light Mode untouched. |
-| **Auto-download AI models** | Auto-seeds Gemini Nano, Magic Eraser, and MDD editing models so on-device AI tools work without Play Store MDD waits (toggleable in Photos X0R).<br><sub>Options: AI model download mode</sub> |
 | **Biometric &amp; PIN app lock** | Protects Google Photos with fail-closed BiometricPrompt (BIOMETRIC_STRONG) and salted PBKDF2-100k PIN lock with exponential lockout, opaque veil, and Android 13+ Predictive Back trap. |
 | **CrashGuard &amp; redacted logs** | Installs CrashGuard Safe Mode and PII-redacted diagnostic logging (automatically stripping OAuth tokens, emails, and cookies) inside Photos X0R. |
-| **Custom UI font scale** | Scales Google Photos interface text cleanly between 85% and 130% without altering system-wide font size. |
 | **Custom app name** | Customizes Google Photos' launcher display label (default: Photos X0R) and optional branding style (violet / teal / indigo / slate / hand-drawn).<br><sub>Options: Custom application label, Custom branding style</sub> |
 | **Disable Play Store auto-updates** | Suppresses Google Play in-app update checks and version upgrade nags on patched Photos X0R builds. |
 | **Disable haptic feedback** | Suppresses View haptic taps and Vibrator pulses across Google Photos interactions. Toggleable live in Photos X0R. |
 | **Double-back exit guard** | Requires pressing Back twice within 2 seconds on both the Home gallery and full-screen photo/video viewer before exiting (supports Android 13+ Predictive Back). |
 | **EXIF &amp; GPS privacy scrubber** | Adds the EXIF Privacy Lab inside Photos X0R to inspect and losslessly strip GPS coordinates, camera metadata, XMP, IPTC, and post-EOI trailers from JPEG photos via Android SAF. |
 | **Enable DCIM folders backup control** | Unlocks individual cloud backup toggles for Camera and every other DCIM subfolder (opt-in; live toggleable in Photos X0R). |
-| **Exynos video encoder compatibility** | Applies Exynos MediaCodec video encoder compatibility fixes for smoother playback and export without Google One storage spoofing. |
 | **Fix DCIM folder classification** | Filters forced LocalMedia inCameraFolder flags for full manual DCIM folder backup control (opt-in; live toggleable in Photos X0R). |
 | **Fix selected account persistence** | Prevents Google Photos from clearing the selected Google account after cold start when running under MicroG-RE (live toggleable in Photos X0R). |
 | **Floating X0R quick-access pill** | Shows a draggable frosted 'X0R' quick-access pill inside Google Photos with persisted coordinates (zero overlay permission). |
-| **Floating tab bar** | Enables Floating Menu Bar style switching (Stock / Compact / Minimal), adjustable both at patch time and inside Photos X0R.<br><sub>Options: Floating tab bar style</sub> |
-| **Gallery session timer &amp; eye-rest guard** | Tracks daily offline gallery viewing time on-device and displays gentle 20-second eye-rest reminders at your chosen interval with zero telemetry. |
 | **GmsCore / MicroG-RE support** | Routes Google Play Services bindings, permissions, push actions, and signature checks through MicroG-RE (app.revanced.android.gms) for non-root installs. |
-| **Google Photos toolkit** | Enables the Native Media Toolkit, local WebView Toolkit bridge, and resumable Batch Export Queue inside Photos X0R. |
-| **Grayscale monochrome viewing mode** | Applies a hardware-accelerated B&amp;W grayscale layer across Google Photos for tonal composition checks and eye comfort (live toggleable in Photos X0R). |
-| **Headphone disconnect auto-pause** | Listens for ACTION_AUDIO_BECOMING_NOISY (API 33+ RECEIVER_NOT_EXPORTED) and pauses video playback cleanly when headphones disconnect. |
 | **Hide AI &amp; Gemini tools** | Hides Ask Photos, Gemini, Help me edit, Magic Editor, Remix, Photo-to-Video, and generative Create tools with live runtime toggling in Photos X0R. |
 | **Hide Google One &amp; storage promos** | Hides Google One upgrade offers, backup nags, winback banners, and the account menu storage upsell card (toggleable live in Photos X0R). |
 | **Hide Memories &amp; Creations nags** | Suppresses 'Try this' launch promos, Create tab stamps, and intrusive memory feature tooltips while preserving legal and storage-full alerts. |
 | **Hide print &amp; photo-book offers** | Blocks photo-book, canvas, mug, and retail print store upsell banners inside Google Photos. |
-| **High-contrast timeline date headers (WCAG AA)** | Boosts timeline date header legibility to WCAG AA/AAA contrast ratios with high-contrast pill surfaces and cleanly restores original styling when toggled OFF. |
 | **Independent local media scanner** | Relaxes ContentResolverWrapper local read permission bottlenecks so Google Photos reliably indexes local media folders without root (live toggleable in Photos X0R). |
 | **Install beside stock Photos (Clone)** | Renames package name, all provider authorities (including Samsung media-sync and Locked Folder), permissions, task affinities, and internal DEX literals so Photos X0R installs side-by-side with system Google Photos.<br><sub>Options: Clone package name</sub> |
 | **Keep screen on in viewer** | Keeps the display awake with owned FLAG_KEEP_SCREEN_ON while inspecting full-screen photos and videos. |
 | **Lift 200 MiB local file cap** | Raises legacy 200 MiB (209,715,200 B) client-side file size limits to 10 GiB so large 4K/60fps local videos back up smoothly without hitting legacy size caps. |
 | **Local duplicate photo size/hash inspector** | Performs a read-only Scoped Storage MediaStore scan grouping exact byte-size and SHA-256 photo duplicates locally to estimate reclaimable storage without root or broad file permissions. |
-| **Low-memory gallery thumbnail trim guard** | Listens to Android ComponentCallbacks2 memory-pressure trim signals and safely trims expired temporary thumbnail cache files under app cache without touching user media. |
-| **Metered cellular backup reminder** | Detects active metered cellular connections on startup and surfaces a once-per-session reminder so large video backups never unexpectedly burn mobile data. |
 | **OLED night comfort dimmer** | Adds an adjustable (0-65%) warm-amber or pure-dim touch-passthrough night filter supporting both full-app and viewer-only scope with optional 20:00-06:00 dusk-to-dawn scheduling. |
-| **Offline photo &amp; album notes vault** | Adds a 100% offline, sanitized private photo journal &amp; trip notes vault (up to 100 entries with search, timestamps, JSON &amp; plain-text export) inside Photos X0R with zero cloud upload. |
 | **Only DCIM/Camera counts as Camera** | Restricts automatic Camera-roll classification to DCIM/Camera so screenshots and other DCIM subfolders can be backed up selectively (live toggleable in Photos X0R). |
-| **Per-app HTTP &amp; SOCKS5 proxy router** | Routes in-app Java HTTP/HTTPS/SOCKS5 network requests through your configured proxy endpoint while bypassing localhost cleanly without root. |
-| **Phenotype flag manager** | Enables the in-app Phenotype Flag Manager, curated feature flag presets (Ultra Pixel, Modern UI, Editor), and automatic curated flag overrides on startup.<br><sub>Options: Initial Phenotype preset</sub> |
-| **Prevent temp cache gallery pollution (.nomedia)** | Maintains .nomedia markers inside Photos X0R external cache directories so temporary scrubbed thumbnails never duplicate in Gallery. |
 | **Privacy recents shield** | Blanks Google Photos thumbnails in Android Recents and prevents unauthorized captures using owned per-window FLAG_SECURE. |
 | **Remove telemetry &amp; analytics** | Deregisters Clearcut/Primes/Surveys Phenotype packages, disables Cronet &amp; Firebase Analytics, removes AD_ID permission, null-routes HaTS survey hosts, and neutralizes GrowthKit startup. |
-| **Restore Made for You &amp; creation downloads** | Restores the Made for You carousel in the Create tab and enables local saving of Creations and Stories without cloud upload. |
 | **Sanitize shared links** | Automatically strips tracking parameters (utm_*, fbclid, gclid, si, igsh) from outgoing share links when sharing from Google Photos. |
 | **Settings menu** | Adds the bilingual (Vietnamese/English) 'Photos X0R' Aurora X0R v2 control hub accessible via the floating X0R pill, launcher shortcut, and zaxor-photos://settings deep link with live ON/OFF switches, search, Quick Profiles, EXIF Privacy Lab, MicroG-RE Guide, Cache Cleaner, Diagnostics, and JSON Backup.<br><sub>Options: Default settings language</sub> |
-| **Spoof Pixel device profile** | Auto-locks to generation-isolated Pixel XL (4K Unlimited Original Quality) by default, with optional Pixel 5 (Unlimited Storage Saver) or Pixel 9 Pro XL emulation across android.os.Build and all 3 PackageManager APIs while suppressing conflicting newer Pixel flags.<br><sub>Options: Initial Pixel device profile</sub> |
-| **Storage &amp; cache cleaner** | Adds an NIO symlink-safe cache analyzer and cleaner inside Photos X0R that clears temporary cache without ever touching user photos. |
-| **Story fonts &amp; Memory carousel** | Preloads Google Sans story fonts for Skottie rendering and enables the organic scrapbook Memory carousel styling and typography. |
-| **Thermal &amp; low-battery refresh governor** | Automatically steps down 120Hz display negotiation to system default when thermal status reaches moderate+ (API 29+) or unplugged battery drops to 15%. |
+| **Spoof Pixel device profile** | Auto-locks to generation-isolated Pixel XL (4K Unlimited Original Quality) by default across android.os.Build and all 3 PackageManager APIs while excluding Media3/ExoPlayer/CameraX/WorkManager so 4K video playback and uploads run at full native hardware speed.<br><sub>Options: Initial Pixel device profile</sub> |
+| **Storage &amp; cache cleaner** | Adds an NIO symlink-safe cache analyzer and cleaner with automatic external-cache .nomedia shield and low-RAM expired thumbnail trim without touching user photos. |
 | **Timeline folder filter** | Adds per-folder allowlist/blocklist filtering powered by KazeXor's SQLite lexical tokenizer rewriter to control which device folders appear in the main Photos timeline. |
 | **Upload photos only** | Adds the 'Upload photos only' toggle inside Photos X0R to skip video uploads during cloud backup while keeping photo backup active. |
-| **Video playback loudness normalizer** | Applies session-local LoudnessEnhancer (+0 to +800 mB) during full-screen video playback so quiet home clips stay audible without modifying source files. |
-| **Viewer EXIF &amp; display HUD badge** | Shows a compact non-blocking corner HUD badge in full-screen viewer with display Hz and 1-tap live JPEG GPS/EXIF/XMP/motion-trailer privacy audit &amp; lossless scrubber. |
 | **Viewer brightness boost** | Automatically boosts screen brightness (configurable 40-100%) inside Google Photos full-screen photo/video viewer and restores system brightness on exit. |
-| **Viewer orientation lock** | Locks full-screen photo and video viewer screens to Portrait, Landscape, or Sensor Landscape and restores system orientation automatically on exit. |
 
 ---
 

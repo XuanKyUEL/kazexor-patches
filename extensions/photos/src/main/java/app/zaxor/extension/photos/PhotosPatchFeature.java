@@ -7,7 +7,7 @@
  * and visibly credit https://github.com/k4z3x0r/kazexor-patches.
  */
 // extensions/photos/src/main/java/app/zaxor/extension/photos/PhotosPatchFeature.java
-// Java / Android API 26+ / Canonical 54 Feature IDs for Photos X0R (1:1 synced with Kotlin PhotosFeatureId)
+// Java / Android API 26+ / Canonical 33 Feature IDs for Photos X0R (1:1 synced with Kotlin PhotosFeatureId)
 
 package app.zaxor.extension.photos;
 
@@ -69,28 +69,8 @@ public enum PhotosPatchFeature {
             Section.CLEAN_AI,
             false
     ),
-    AUTO_DOWNLOAD_AI_MODELS(
-            "auto_download_ai_models",
-            "Auto-download AI models",
-            "Tự tải mô hình AI (MDD)",
-            "Auto-seeds Gemini Nano, Magic Eraser and MDD editing models or enables bypass mode for manual control.",
-            "Tự động nạp mô hình Gemini Nano, Magic Eraser, MDD hoặc bật chế độ bypass để điều khiển thủ công.",
-            false,
-            Section.CLEAN_AI,
-            true
-    ),
-    RESTORE_MADE_FOR_YOU(
-            "restore_made_for_you",
-            "Restore Made for You & creation downloads",
-            "Khôi phục Dành cho bạn & tải Sáng tạo",
-            "Restores the Made for You carousel in Create tab and enables local saving of Creations and Stories without cloud upload.",
-            "Khôi phục băng chuyền Dành cho bạn ở tab Tạo và cho phép lưu Sáng tạo, Tin về máy không cần tải lên.",
-            false,
-            Section.CLEAN_AI,
-            true
-    ),
 
-    // Camera, DCIM & Local Media (5)
+    // Camera, DCIM & Local Media (8)
     ONLY_REAL_CAMERA_DCIM(
             "only_real_camera_dcim",
             "Only DCIM/Camera counts as Camera",
@@ -145,8 +125,8 @@ public enum PhotosPatchFeature {
             "upload_photos_only",
             "Upload photos only (skip videos)",
             "Chỉ sao lưu ảnh (bỏ qua video)",
-            "Skips video files during cloud backup while keeping photo uploads active.",
-            "Bỏ qua video khi sao lưu đám mây, chỉ tải lên ảnh để tiết kiệm dung lượng.",
+            "Skips video files during cloud backup while keeping photo uploads and local video playback untouched.",
+            "Bỏ qua video khi sao lưu đám mây, chỉ tải lên ảnh mà không ảnh hưởng phát video nội bộ.",
             false,
             Section.MEDIA_DCIM,
             true
@@ -158,6 +138,16 @@ public enum PhotosPatchFeature {
             "Adds per-folder allowlist and blocklist filtering to customize which local folders appear in the main timeline.",
             "Thêm danh sách chặn hoặc cho phép từng thư mục để tùy chỉnh thư mục hiện trên Dòng thời gian chính.",
             false,
+            Section.MEDIA_DCIM,
+            true
+    ),
+    PHOTOS_DUPLICATE_HASH_SCANNER(
+            "photos_duplicate_hash_scanner",
+            "Local duplicate photo size/hash inspector",
+            "Trình kiểm tra ảnh trùng lặp (kích thước/SHA-256)",
+            "Read-only Scoped Storage MediaStore scan grouping exact byte-size and SHA-256 duplicate photos locally.",
+            "Quét chỉ đọc MediaStore theo dung lượng và mã băm SHA-256 để phát hiện ảnh trùng lặp hoàn toàn trên máy.",
+            true,
             Section.MEDIA_DCIM,
             true
     ),
@@ -197,8 +187,8 @@ public enum PhotosPatchFeature {
             "high_refresh_rate",
             "120Hz high refresh rate",
             "Tần số quét cao 120Hz",
-            "Negotiates the highest supported display refresh mode (90Hz/120Hz/144Hz) for butter-smooth gallery scrolling.",
-            "Yêu cầu tần số quét tối đa màn hình hỗ trợ (90Hz/120Hz/144Hz) giúp cuộn thư viện siêu mượt.",
+            "Negotiates the highest supported display refresh mode (90Hz/120Hz/144Hz) with built-in cached thermal & low-battery safety.",
+            "Yêu cầu tần số quét tối đa (90Hz/120Hz/144Hz) giúp cuộn mượt và tự hạ nhiệt khi máy nóng/pin yếu.",
             true,
             Section.VIEWER_DISPLAY,
             true
@@ -219,96 +209,6 @@ public enum PhotosPatchFeature {
             "Tắt rung phản hồi",
             "Suppresses View haptic taps and Vibrator pulses during multi-select and gallery gestures.",
             "Tắt rung phản hồi khi chọn nhiều ảnh hoặc thao tác cử chỉ trong Google Photos.",
-            false,
-            Section.VIEWER_DISPLAY,
-            true
-    ),
-    FLOATING_TAB_BAR(
-            "floating_tab_bar",
-            "Floating tab bar",
-            "Thanh điều hướng nổi",
-            "Switches Floating Menu Bar style (Stock / Compact / Minimal) at patch time and live in Photos X0R.",
-            "Chuyển kiểu thanh điều hướng nổi (Gốc / Gọn / Tối giản) khi vá và trực tiếp trong Photos X0R.",
-            false,
-            Section.VIEWER_DISPLAY,
-            true
-    ),
-    STORY_FONTS_MEMORY_CAROUSEL(
-            "story_fonts_memory_carousel",
-            "Story fonts & Memory carousel",
-            "Phông chữ Tin & Băng chuyền Kỷ niệm",
-            "Preloads Google Sans story fonts for Skottie rendering and enables organic scrapbook Memory carousel styling.",
-            "Nạp sẵn phông Google Sans cho Skottie và bật kiểu băng chuyền Kỷ niệm sổ tay sinh động.",
-            false,
-            Section.VIEWER_DISPLAY,
-            true
-    ),
-    EXYNOS_VIDEO_COMPAT(
-            "exynos_video_compat",
-            "Exynos video encoder compatibility",
-            "Tương thích mã hóa video Exynos",
-            "Applies Exynos MediaCodec video encoder compatibility fixes for smoother playback and export without storage spoofing.",
-            "Sửa lỗi tương thích bộ mã hóa video Exynos để phát và xuất video mượt mà hơn.",
-            false,
-            Section.VIEWER_DISPLAY,
-            true
-    ),
-    MONOCHROME_VIEWING_MODE(
-            "monochrome_viewing_mode",
-            "Grayscale monochrome viewing mode",
-            "Chế độ xem ảnh đơn sắc đen trắng",
-            "Applies a GPU hardware B&W grayscale layer for tonal composition inspection and late-night eye comfort.",
-            "Áp dụng lớp hiển thị đen trắng tăng tốc phần cứng để kiểm tra bố cục ánh sáng và dịu mắt ban đêm.",
-            false,
-            Section.VIEWER_DISPLAY,
-            true
-    ),
-    VIEWER_ORIENTATION_LOCK(
-            "viewer_orientation_lock",
-            "Viewer orientation lock",
-            "Khóa hướng xoay trong trình xem ảnh",
-            "Locks full-screen photo/video viewer orientation (Portrait / Landscape / Sensor Landscape) and restores on exit.",
-            "Khóa hướng xoay khi xem ảnh/video toàn màn hình (Dọc / Ngang / Ngang cảm biến) và trả về như cũ khi thoát.",
-            false,
-            Section.VIEWER_DISPLAY,
-            true
-    ),
-    EXIF_HUD_INSPECTOR(
-            "exif_hud_inspector",
-            "Viewer EXIF & display HUD badge",
-            "Huy hiệu kiểm toán EXIF/GPS & Hz trình xem",
-            "Shows a compact non-blocking corner HUD badge in full-screen viewer with display Hz and 1-tap live JPEG GPS/EXIF/XMP privacy audit & scrubber.",
-            "Hiển thị huy hiệu góc gọn nhẹ trong trình xem với Hz và 1 chạm kiểm toán/xóa GPS, EXIF, XMP trực tiếp.",
-            true,
-            Section.VIEWER_DISPLAY,
-            true
-    ),
-    VIDEO_LOUDNESS_NORMALIZER(
-            "video_loudness_normalizer",
-            "Video playback loudness normalizer",
-            "Tăng âm lượng nghe video nhỏ (+mB)",
-            "Applies session-local LoudnessEnhancer (+0 to +800 mB) during video viewing without altering original files.",
-            "Khuếch đại âm thanh tạm thời (+0 đến +800 mB) khi xem video nhỏ tiếng mà không sửa tệp gốc.",
-            false,
-            Section.VIEWER_DISPLAY,
-            true
-    ),
-    CUSTOM_UI_FONT_SCALE(
-            "custom_ui_font_scale",
-            "Custom UI font scale",
-            "Tùy chỉnh cỡ chữ giao diện",
-            "Scales Google Photos interface typography smoothly between 85% and 130% without changing system font size.",
-            "Điều chỉnh tỷ lệ chữ trong Google Photos từ 85% đến 130% mà không ảnh hưởng toàn hệ thống.",
-            false,
-            Section.VIEWER_DISPLAY,
-            true
-    ),
-    VIEWER_SESSION_TIMER(
-            "viewer_session_timer",
-            "Gallery session timer & eye-rest guard",
-            "Hẹn giờ xem ảnh & nhắc nghỉ mắt",
-            "Tracks offline daily gallery minutes and triggers gentle 20-second eye-rest reminders at your chosen interval (5-180 min) with zero telemetry.",
-            "Theo dõi thời lượng xem ảnh ngoại tuyến mỗi ngày và nhắc thư giãn mắt 20 giây theo mốc phút tự chọn hoàn toàn trên máy.",
             false,
             Section.VIEWER_DISPLAY,
             true
@@ -368,35 +268,15 @@ public enum PhotosPatchFeature {
     CACHE_DIAGNOSTICS_CLEANER(
             "cache_diagnostics_cleaner",
             "Storage & cache cleaner",
-            "Dọn bộ nhớ đệm an toàn",
-            "Safely inspects and clears temporary thumbnail and network caches inside Photos X0R without touching local media.",
-            "Phân tích và dọn sạch bộ nhớ đệm tạm trong Photos X0R an toàn, tuyệt đối không xóa ảnh gốc.",
-            true,
-            Section.PRIVACY_SECURITY,
-            true
-    ),
-    LOCAL_PHOTO_NOTES_VAULT(
-            "local_photo_notes_vault",
-            "Offline photo & album notes vault",
-            "Sổ ghi chú ảnh & album ngoại tuyến",
-            "Stores up to 100 private offline photo/trip notes & caption drafts locally with search, timestamps, JSON and plain-text export inside Photos X0R.",
-            "Lưu tối đa 100 ghi chú ảnh/chuyến đi riêng tư hoàn toàn offline kèm tìm kiếm và xuất văn bản/JSON ngay trong Photos X0R.",
-            true,
-            Section.PRIVACY_SECURITY,
-            true
-    ),
-    NOMEDIA_FOLDER_SHIELD(
-            "nomedia_folder_shield",
-            "Prevent temp cache gallery pollution (.nomedia)",
-            "Chống rác ảnh tạm vào Thư viện (.nomedia)",
-            "Maintains .nomedia markers inside Photos X0R external cache directories so temp frames never pollute Gallery.",
-            "Tạo tệp .nomedia trong thư mục cache tạm ngoài để ảnh tạm không bị lặp trong Thư viện.",
+            "Dọn bộ nhớ đệm & bảo vệ .nomedia",
+            "Inspects and clears temporary caches with automatic external .nomedia protection and low-RAM expired thumbnail trim without touching local media.",
+            "Phân tích và dọn cache tạm kèm chống rác ảnh tạm (.nomedia) và tự giải phóng thumbnail khi thiếu RAM, không đụng ảnh gốc.",
             true,
             Section.PRIVACY_SECURITY,
             true
     ),
 
-    // Coexistence, MicroG & System (7)
+    // Coexistence, MicroG & System (8)
     FLOATING_SETTINGS_PILL(
             "floating_settings_pill",
             "Floating X0R quick-access pill",
@@ -423,7 +303,7 @@ public enum PhotosPatchFeature {
             "Hỗ trợ GmsCore / MicroG-RE",
             "Routes Play Services calls, push actions and account sign-in through MicroG-RE for non-root installs.",
             "Định tuyến dịch vụ Google Play và đăng nhập qua MicroG-RE cho máy không root.",
-            true,
+            false,
             Section.SYSTEM_COEXIST,
             false
     ),
@@ -433,7 +313,7 @@ public enum PhotosPatchFeature {
             "Cài song song với Photos gốc (Clone)",
             "Renames package, all 17 providers (including Samsung & Locked Folder), and permissions for clean side-by-side install.",
             "Đổi tên gói, toàn bộ 17 provider và quyền hạn để cài song song không đụng Google Photos mặc định.",
-            true,
+            false,
             Section.SYSTEM_COEXIST,
             false
     ),
@@ -443,7 +323,7 @@ public enum PhotosPatchFeature {
             "Tùy chỉnh tên ứng dụng",
             "Changes the Google Photos launcher label in AndroidManifest.xml (default: Photos X0R).",
             "Đổi tên hiển thị của ứng dụng ngoài màn hình chính (mặc định: Photos X0R).",
-            true,
+            false,
             Section.SYSTEM_COEXIST,
             false
     ),
@@ -453,7 +333,7 @@ public enum PhotosPatchFeature {
             "Chặn tự cập nhật từ Play Store",
             "Suppresses in-app Google Play update prompts and version nags on patched builds.",
             "Chặn hộp thoại nhắc cập nhật từ Google Play Store trên bản đã vá.",
-            true,
+            false,
             Section.SYSTEM_COEXIST,
             true
     ),
@@ -467,107 +347,15 @@ public enum PhotosPatchFeature {
             Section.SYSTEM_COEXIST,
             true
     ),
-    PHOTOS_TOOLKIT(
-            "photos_toolkit",
-            "Google Photos toolkit",
-            "Bộ công cụ Google Photos",
-            "Enables the Native Media Toolkit, local WebView Toolkit bridge and resumable Batch Export Queue inside Photos X0R.",
-            "Bật Bộ công cụ Media, cầu nối WebView nội bộ và Hàng đợi xuất hàng loạt có thể tạm dừng/tiếp tục.",
-            true,
-            Section.SYSTEM_COEXIST,
-            true
-    ),
-    PHENOTYPE_FLAG_MANAGER(
-            "phenotype_flag_manager",
-            "Phenotype flag manager",
-            "Trình quản lý cờ Phenotype",
-            "Enables the in-app Phenotype Flag Manager, curated presets (Ultra Pixel, Modern UI, Editor) and startup overrides.",
-            "Bật Trình quản lý cờ Phenotype, các gói cấu hình sẵn (Ultra Pixel, Modern UI, Editor) và ghi đè khi khởi động.",
-            false,
-            Section.SYSTEM_COEXIST,
-            true
-    ),
     DEVICE_PROFILE_SPOOF(
             "device_profile_spoof",
             "Spoof Pixel device profile",
             "Giả lập hồ sơ thiết bị Pixel (Auto 4K XL)",
-            "Auto-locks to generation-isolated Pixel XL (4K Unlimited Original Quality) by default, with optional Pixel 5 (Unlimited Storage Saver), Pixel 9 Pro XL, or Stock passthrough across Build and PackageManager APIs.",
-            "Tự động khóa cứng hồ sơ Pixel XL 4K (ảnh & video gốc không giới hạn) mặc định, có thể chuyển sang Pixel 5, Pixel 9 Pro XL hoặc Gốc trên toàn bộ Build & PackageManager.",
+            "Auto-locks to generation-isolated Pixel XL (4K Unlimited Original Quality) by default across Build and all 3 PackageManager APIs while isolating Media3/ExoPlayer/CameraX/WorkManager.",
+            "Tự động khóa cứng hồ sơ Pixel XL 4K (ảnh & video gốc không giới hạn) mặc định, cách ly Media3/ExoPlayer/WorkManager giúp phát & tải 4K mượt tuyệt đối.",
             true,
             Section.SYSTEM_COEXIST,
             false
-    ),
-    HEADPHONE_AUTOPAUSE(
-            "headphone_autopause",
-            "Headphone disconnect auto-pause",
-            "Tự dừng video khi rút tai nghe",
-            "Listens for ACTION_AUDIO_BECOMING_NOISY (API 33+ NOT_EXPORTED) and pauses video playback if headphones unplug.",
-            "Tự động tạm dừng phát video ngay khi tai nghe bị ngắt kết nối để tránh phát ra loa ngoài.",
-            true,
-            Section.SYSTEM_COEXIST,
-            true
-    ),
-    METERED_BACKUP_REMINDER(
-            "metered_backup_reminder",
-            "Metered cellular backup reminder",
-            "Cảnh báo khi đang dùng mạng di động 4G/5G",
-            "Detects metered cellular networks on launch and surfaces a gentle reminder to protect mobile data.",
-            "Phát hiện đang dùng mạng di động giới hạn dung lượng để nhắc nhở tránh sao lưu tốn data.",
-            true,
-            Section.SYSTEM_COEXIST,
-            true
-    ),
-    THERMAL_BATTERY_GOVERNOR(
-            "thermal_battery_governor",
-            "Thermal & low-battery refresh governor",
-            "Tự hạ 120Hz khi máy nóng hoặc pin yếu",
-            "Automatically steps down 120Hz display negotiation when thermal status is moderate+ or unplugged battery <= 15%.",
-            "Tự hạ tần số quét về mặc định khi máy nóng (API 29+) hoặc pin dưới 15% chưa cắm sạc.",
-            true,
-            Section.SYSTEM_COEXIST,
-            true
-    ),
-    PER_APP_PROXY_ROUTER(
-            "per_app_proxy_router",
-            "Per-app HTTP & SOCKS5 proxy router",
-            "Bộ định tuyến Proxy HTTP & SOCKS5 riêng",
-            "Routes in-app Java HTTP/SOCKS5 network requests through your configured proxy endpoint without root.",
-            "Định tuyến kết nối HTTP/SOCKS5 trong Google Photos qua máy chủ proxy riêng mà không cần root.",
-            false,
-            Section.SYSTEM_COEXIST,
-            true
-    ),
-
-    // Wave V Original Non-Root Innovations (3)
-    PHOTOS_DUPLICATE_HASH_SCANNER(
-            "photos_duplicate_hash_scanner",
-            "Local duplicate photo size/hash inspector",
-            "Trình kiểm tra ảnh trùng lặp (kích thước/SHA-256)",
-            "Read-only Scoped Storage MediaStore scan grouping exact byte-size and SHA-256 duplicate photos locally.",
-            "Quét chỉ đọc MediaStore theo dung lượng và mã băm SHA-256 để phát hiện ảnh trùng lặp hoàn toàn trên máy.",
-            true,
-            Section.MEDIA_DCIM,
-            true
-    ),
-    PHOTOS_HIGH_CONTRAST_DATES(
-            "photos_high_contrast_dates",
-            "High-contrast timeline date headers (WCAG AA)",
-            "Tiêu đề ngày dòng thời gian tương phản cao (WCAG AA)",
-            "Enhances timeline date headers to WCAG AA+ legibility and restores original header styling when disabled.",
-            "Tăng độ tương phản tiêu đề ngày trên dòng thời gian đạt chuẩn WCAG AA và khôi phục nguyên bản khi tắt.",
-            false,
-            Section.VIEWER_DISPLAY,
-            true
-    ),
-    PHOTOS_THUMBNAIL_MEM_GUARD(
-            "photos_thumbnail_mem_guard",
-            "Low-memory gallery thumbnail trim guard",
-            "Bảo vệ bộ nhớ & dọn cache ảnh thu nhỏ khi thiếu RAM",
-            "Responds to Android memory-pressure trim callbacks by safely purging expired thumbnail cache files.",
-            "Tự động lắng nghe cảnh báo thiếu RAM của Android để dọn tệp cache ảnh thu nhỏ hết hạn an toàn.",
-            true,
-            Section.SYSTEM_COEXIST,
-            true
     );
 
     public enum Section {

@@ -78,6 +78,7 @@ public final class PhotosDeviceProfileEngine {
 
     public static final class ProfileSpec {
         public final String id;
+        public final String buildHitKey;
         public final String labelEn;
         public final String labelVi;
         public final boolean passthrough;
@@ -115,6 +116,7 @@ public final class PhotosDeviceProfileEngine {
                 List<String> advertisedFeatures
         ) {
             this.id = id;
+            this.buildHitKey = "device_profile_build_" + id;
             this.labelEn = labelEn;
             this.labelVi = labelVi;
             this.passthrough = passthrough;
@@ -310,7 +312,20 @@ public final class PhotosDeviceProfileEngine {
     private static final AtomicLong FEATURE_SUPPRESS_COUNT = new AtomicLong(0L);
     private static final AtomicLong FEATURE_ARRAY_FILTER_COUNT = new AtomicLong(0L);
 
+    /**
+     * Wait-free hot-path cache for the active profile so thousands of {@code Build.*} and
+     * {@code PackageManager.hasSystemFeature} calls never contend on {@code SharedPreferencesImpl} locks
+     * or allocate strings during 120Hz scrolling and 4K photo/video backup.
+     */
+    private static volatile ProfileSpec cachedActiveSpec;
+    private static volatile boolean cacheValid;
+
     private PhotosDeviceProfileEngine() {
+    }
+
+    public static void invalidateCache() {
+        cacheValid = false;
+        cachedActiveSpec = null;
     }
 
     public static String normalizeProfileId(String raw) {
@@ -344,12 +359,24 @@ public final class PhotosDeviceProfileEngine {
     }
 
     public static ProfileSpec activeSpecOrNull() {
-        PhotosSettings.ensureBuildMetadataRegistered();
-        if (!PhotosSettings.isFeatureActive(PhotosPatchFeature.DEVICE_PROFILE_SPOOF)) {
-            return null;
+        if (cacheValid) {
+            return cachedActiveSpec;
         }
-        ProfileSpec spec = specForId(PhotosSettings.getDeviceProfile());
-        return spec.passthrough ? null : spec;
+        return refreshActiveSpecCache();
+    }
+
+    private static ProfileSpec refreshActiveSpecCache() {
+        PhotosSettings.ensureBuildMetadataRegistered();
+        ProfileSpec resolved = null;
+        if (PhotosSettings.isFeatureActive(PhotosPatchFeature.DEVICE_PROFILE_SPOOF)) {
+            ProfileSpec spec = specForId(PhotosSettings.getDeviceProfile());
+            if (!spec.passthrough) {
+                resolved = spec;
+            }
+        }
+        cachedActiveSpec = resolved;
+        cacheValid = true;
+        return resolved;
     }
 
     public static String resolveBuildIdentity(int slot, String original) {
@@ -360,7 +387,7 @@ public final class PhotosDeviceProfileEngine {
             }
             String resolved = spec.resolveField(slot, original);
             BUILD_REWRITE_COUNT.incrementAndGet();
-            PhotosHooks.recordHit("device_profile_build_" + spec.id);
+            PhotosHooks.recordHit(spec.buildHitKey);
             return resolved;
         } catch (Throwable ignored) {
             return original;
@@ -563,6 +590,7 @@ public final class PhotosDeviceProfileEngine {
     }
 
     public static void resetForTesting() {
+        invalidateCache();
         BUILD_REWRITE_COUNT.set(0L);
         FEATURE_GRANT_COUNT.set(0L);
         FEATURE_SUPPRESS_COUNT.set(0L);

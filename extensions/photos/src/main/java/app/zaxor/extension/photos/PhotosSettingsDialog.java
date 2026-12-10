@@ -85,7 +85,7 @@ public final class PhotosSettingsDialog extends Dialog {
                 "https://github.com/K4Z3X0R/kazexor-patches",
                 new String[]{
                         "Aurora X0R v4.0 UI Engine (14 Themes, 0.25x AGSL, Bento Ring Gauge, 222 Languages + 26 Variants, 17 RTL & Adaptive 120Hz)",
-                        "55 clean-room non-root patches for Google Photos 8.3.0 with Pixel Device Profile Engine, Viewer EXIF/GPS HUD, Orientation Lock, Video Loudness, Unified Notes Vault, .nomedia Shield, Hide AI/Promos, DCIM, SQLite Tokenizer Filter, Phenotype, Toolkit & App Lock",
+                        "34 focused, zero-bloat non-root patches for Google Photos 8.3.0 with Auto Pixel XL 4K Profile Engine (Media3/ExoPlayer codec isolation), 10 GiB 4K Video Cap, Lossless EXIF/GPS Scrubber, Hide AI/Promos, DCIM, SQLite Tokenizer Filter, Safe Cache Cleaner & App Lock",
                         "Built on MorpheApp patcher framework · Clean-room KazeXor Patches (GPL-3.0)"
                 }
         );
@@ -293,6 +293,8 @@ public final class PhotosSettingsDialog extends Dialog {
         grid.setOrientation(LinearLayout.VERTICAL);
 
         String[][] items = {
+                {"device_profile", PhotosI18n.t("Pixel Device Profile", "Hồ sơ thiết bị Pixel"),
+                        PhotosDeviceProfileEngine.formatShortBadge(isViUi())},
                 {"exif", PhotosI18n.t("EXIF Privacy Lab", "Xóa EXIF & GPS"),
                         PhotosI18n.t("Lossless JPEG scrub", "Xóa GPS giữ chất lượng")},
                 {"exif_preview", PhotosI18n.t("EXIF Privacy Preview", "Kiểm tra EXIF/GPS"),
@@ -312,27 +314,13 @@ public final class PhotosSettingsDialog extends Dialog {
                                 ? PhotosI18n.t("MicroG detected", "Đã cài MicroG")
                                 : PhotosI18n.t("Setup & account fix", "Cài đặt & tài khoản")},
                 {"cache", PhotosI18n.t("Cache Cleaner", "Dọn bộ nhớ đệm"),
-                        PhotosI18n.t("Safe cache cleanup", "Không đụng ảnh gốc")},
+                        PhotosI18n.t("Safe cache + .nomedia", "Không đụng ảnh gốc")},
+                {"timeline", PhotosI18n.t("Timeline Filter", "Lọc Dòng thời gian"),
+                        PhotosTimelineFilter.getMode() + " · " + PhotosTimelineFilter.getConfiguredFolders().size()},
                 {"diag", PhotosI18n.t("Diagnostics", "Chẩn đoán"),
                         PhotosI18n.t("Hits & redacted logs", "Hook & nhật ký")},
                 {"backup", PhotosI18n.t("JSON Backup", "Sao lưu JSON"),
-                        PhotosI18n.t("Export / Import / Reset", "Xuất / Nhập / Đặt lại")},
-                {"phenotype", PhotosI18n.t("Phenotype Flags", "Cờ Phenotype"),
-                        PhotosPhenotypeManager.getActivePreset() + " · " + PhotosPhenotypeManager.getOverrideCount() + " flags"},
-                {"toolkit", PhotosI18n.t("Photos Toolkit", "Bộ công cụ Photos"),
-                        PhotosI18n.t("Export Queue & Bridge", "Hàng đợi xuất & WebView")},
-                {"timeline", PhotosI18n.t("Timeline Filter", "Lọc Dòng thời gian"),
-                        PhotosTimelineFilter.getMode() + " · " + PhotosTimelineFilter.getConfiguredFolders().size()},
-                {"floatingbar", PhotosI18n.t("Floating Tab Bar", "Thanh điều hướng nổi"),
-                        PhotosSettings.getFloatingTabBarStyle()},
-                {"device_profile", PhotosI18n.t("Pixel Device Profile", "Hồ sơ thiết bị Pixel"),
-                        PhotosDeviceProfileEngine.formatShortBadge(isViUi())},
-                {"notes", PhotosI18n.t("Photo Notes Vault", "Sổ ghi chú ảnh"),
-                        PhotosNotesVault.listNotes().size() + PhotosI18n.t(" offline notes", " ghi chú offline")},
-                {"proxy", PhotosI18n.t("Per-App Proxy Router", "Proxy riêng HTTP/SOCKS5"),
-                        PhotosProxyRouter.getProxyHost().isEmpty()
-                                ? PhotosI18n.t("Not configured", "Chưa cấu hình")
-                                : PhotosProxyRouter.getProxyType().toUpperCase(Locale.US) + " " + PhotosProxyRouter.getProxyHost() + ":" + PhotosProxyRouter.getProxyPort()}
+                        PhotosI18n.t("Export / Import / Reset", "Xuất / Nhập / Đặt lại")}
         };
 
         for (int r = 0; r < items.length; r += 2) {
@@ -666,123 +654,14 @@ public final class PhotosSettingsDialog extends Dialog {
             dlg.show();
         } else if ("backup".equals(id)) {
             showBackupDialog();
-        } else if ("phenotype".equals(id)) {
-            showPhenotypeStudioDialog();
-        } else if ("toolkit".equals(id)) {
-            showToolkitStudioDialog();
         } else if ("timeline".equals(id)) {
             showTimelineFilterDialog();
-        } else if ("floatingbar".equals(id)) {
-            showFloatingTabBarDialog();
         } else if ("device_profile".equals(id)) {
             showDeviceProfileStudioDialog();
-        } else if ("notes".equals(id)) {
-            showPhotoNotesVaultDialog();
-        } else if ("proxy".equals(id)) {
-            showProxyRouterDialog();
         } else if ("about".equals(id)) {
             AuroraAboutDialog.show(host, photosBrandSpec(),
                     PhotosSettings.getActiveFeatureCount(), PhotosSettings.getAppliedCount(), isViUi());
         }
-    }
-
-    private void showPhotoNotesVaultDialog() {
-        java.util.List<PhotosNotesVault.PhotoNote> notes = PhotosNotesVault.listNotes();
-        AlertDialog.Builder b = new AlertDialog.Builder(host)
-                .setTitle(PhotosI18n.t(
-                        "Offline Photo Notes (" + notes.size() + "/" + PhotosNotesVault.MAX_NOTES + ")",
-                        "Sổ ghi chú ảnh ngoại tuyến (" + notes.size() + "/" + PhotosNotesVault.MAX_NOTES + ")"));
-        if (notes.isEmpty()) {
-            b.setMessage(PhotosI18n.t(
-                    "No offline photo/album notes yet. Tap 'Add Note' to store private captions locally.",
-                    "Chưa có ghi chú nào. Bấm 'Thêm ghi chú' để lưu ghi chú ảnh riêng tư hoàn toàn offline."));
-        } else {
-            String[] labels = new String[notes.size()];
-            for (int i = 0; i < notes.size(); i++) {
-                PhotosNotesVault.PhotoNote n = notes.get(i);
-                labels[i] = n.title + (n.body.isEmpty() ? "" : "\n" + n.body);
-            }
-            b.setItems(labels, (d, idx) -> {
-                PhotosNotesVault.PhotoNote sel = notes.get(idx);
-                AlertDialog detail = new AlertDialog.Builder(host)
-                        .setTitle(sel.title)
-                        .setMessage(sel.body.isEmpty() ? sel.title : sel.body)
-                        .setNegativeButton(PhotosI18n.t("Delete", "Xóa"), (dd, ww) -> {
-                            PhotosNotesVault.deleteNote(sel.id);
-                            rebuildUi();
-                        })
-                        .setPositiveButton(PhotosI18n.t("Close", "Đóng"), null)
-                        .create();
-                PhotosAppLock.secureDialog(detail);
-                PhotosAppLock.trackOwnedDialog(detail);
-                detail.show();
-            });
-        }
-        b.setPositiveButton(PhotosI18n.t("Add Note", "Thêm ghi chú"), (d, w) -> {
-            LinearLayout box = new LinearLayout(host);
-            box.setOrientation(LinearLayout.VERTICAL);
-            box.setPadding(dp(18), dp(10), dp(18), dp(6));
-
-            TextView tLbl = new TextView(host);
-            tLbl.setText(PhotosI18n.t("Album or photo title", "Tên album hoặc ảnh"));
-            box.addView(tLbl);
-            EditText tEt = new EditText(host);
-            int tId = View.generateViewId();
-            tEt.setId(tId);
-            tLbl.setLabelFor(tId);
-            tEt.setMinHeight(dp(48));
-            tEt.setHint(PhotosI18n.t("Album or photo title", "Tên album hoặc ảnh"));
-            box.addView(tEt);
-
-            TextView bLbl = new TextView(host);
-            bLbl.setText(PhotosI18n.t("Private offline note", "Ghi chú riêng tư ngoại tuyến"));
-            bLbl.setPadding(0, dp(8), 0, 0);
-            box.addView(bLbl);
-            EditText bEt = new EditText(host);
-            int bId = View.generateViewId();
-            bEt.setId(bId);
-            bLbl.setLabelFor(bId);
-            bEt.setMinHeight(dp(48));
-            bEt.setHint(PhotosI18n.t("Private offline note…", "Ghi chú riêng tư ngoại tuyến…"));
-            bEt.setMinLines(3);
-            box.addView(bEt);
-
-            AlertDialog addDlg = new AlertDialog.Builder(host)
-                    .setTitle(PhotosI18n.t("New Offline Note", "Thêm ghi chú mới"))
-                    .setView(box)
-                    .setNegativeButton(PhotosI18n.t("Cancel", "Hủy"), null)
-                    .setPositiveButton(PhotosI18n.t("Save", "Lưu"), null)
-                    .create();
-            addDlg.setOnShowListener(sd -> addDlg.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener(v -> {
-                String titleVal = tEt.getText() != null ? tEt.getText().toString().trim() : "";
-                String bodyVal = bEt.getText() != null ? bEt.getText().toString() : "";
-                if (titleVal.isEmpty()) {
-                    tEt.setError(PhotosI18n.t("Title is required", "Vui lòng nhập tiêu đề"));
-                    tEt.requestFocus();
-                    return;
-                }
-                if (PhotosNotesVault.addNote(titleVal, bodyVal)) {
-                    Toast.makeText(host, PhotosI18n.t("Saved offline", "Đã lưu cục bộ"), Toast.LENGTH_SHORT).show();
-                    addDlg.dismiss();
-                    rebuildUi();
-                }
-            }));
-            PhotosAppLock.secureDialog(addDlg);
-            PhotosAppLock.trackOwnedDialog(addDlg);
-            addDlg.show();
-        });
-        b.setNeutralButton(PhotosI18n.t("Copy Export", "Chép toàn bộ"), (d, w) -> {
-            String txt = PhotosNotesVault.exportPlainText();
-            if (!txt.isEmpty()) {
-                PhotosRuntime.copySensitiveToClipboard(host, "Photos X0R Notes", txt);
-                Toast.makeText(host, PhotosI18n.t("Exported to clipboard", "Đã chép vào bộ nhớ tạm"), Toast.LENGTH_SHORT).show();
-            }
-        });
-        b.setNegativeButton(PhotosI18n.t("Close", "Đóng"), null);
-        AlertDialog dlg = b.create();
-        PhotosAppLock.secureDialog(dlg);
-        PhotosAppLock.trackOwnedDialog(dlg);
-        dlg.show();
     }
 
     private void showQuickProfilesDialog() {
@@ -1044,122 +923,6 @@ public final class PhotosSettingsDialog extends Dialog {
         return (int) TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_DIP, v, host.getResources().getDisplayMetrics());
     }
 
-    private void showPhenotypeStudioDialog() {
-        String cur = PhotosPhenotypeManager.getActivePreset();
-        String[] actions = {
-                PhotosI18n.t("Preset: Ultra Pixel (HDR & RAW)", "Gói: Ultra Pixel (HDR & RAW)"),
-                PhotosI18n.t("Preset: Modern UI (Floating Bar & Carousel)", "Gói: Modern UI (Thanh nổi & Băng chuyền)"),
-                PhotosI18n.t("Preset: Pro Editor (Tone & Depth)", "Gói: Pro Editor (Chỉnh sửa chuyên sâu)"),
-                PhotosI18n.t("Add Custom Boolean Flag Override", "Thêm cờ Boolean tùy chỉnh"),
-                PhotosI18n.t("Clear All Overrides", "Xóa toàn bộ ghi đè")
-        };
-        AlertDialog dlg = new AlertDialog.Builder(host)
-                .setTitle(PhotosI18n.t("Phenotype Flag Manager (" + cur + ")", "Quản lý cờ Phenotype (" + cur + ")"))
-                .setItems(actions, (d, which) -> {
-                    if (which == 0) {
-                        PhotosPhenotypeManager.applyPreset(PhotosPhenotypeManager.PRESET_ULTRA_PIXEL);
-                        PhotosSettings.setFeatureToggledOn(PhotosPatchFeature.PHENOTYPE_FLAG_MANAGER, true);
-                    } else if (which == 1) {
-                        PhotosPhenotypeManager.applyPreset(PhotosPhenotypeManager.PRESET_MODERN_UI);
-                        PhotosSettings.setFeatureToggledOn(PhotosPatchFeature.PHENOTYPE_FLAG_MANAGER, true);
-                    } else if (which == 2) {
-                        PhotosPhenotypeManager.applyPreset(PhotosPhenotypeManager.PRESET_EDITOR);
-                        PhotosSettings.setFeatureToggledOn(PhotosPatchFeature.PHENOTYPE_FLAG_MANAGER, true);
-                    } else if (which == 3) {
-                        promptAddPhenotypeFlag();
-                        return;
-                    } else if (which == 4) {
-                        PhotosPhenotypeManager.clearOverrides();
-                    }
-                    rebuildUi();
-                    Toast.makeText(host, PhotosI18n.t("Phenotype preset updated", "Đã cập nhật gói Phenotype"), Toast.LENGTH_SHORT).show();
-                })
-                .setNegativeButton(PhotosI18n.t("Close", "Đóng"), null)
-                .create();
-        PhotosAppLock.secureDialog(dlg);
-        PhotosAppLock.trackOwnedDialog(dlg);
-        dlg.show();
-    }
-
-    private void promptAddPhenotypeFlag() {
-        EditText input = new EditText(host);
-        input.setHint("Namespace__flag_name=true");
-        AlertDialog dlg = new AlertDialog.Builder(host)
-                .setTitle(PhotosI18n.t("Set Phenotype Boolean Flag", "Đặt cờ Phenotype Boolean"))
-                .setView(input)
-                .setPositiveButton(PhotosI18n.t("Save", "Lưu"), (d, w) -> {
-                    String raw = input.getText() != null ? input.getText().toString().trim() : "";
-                    if (raw.isEmpty()) return;
-                    String[] parts = raw.split("=", 2);
-                    boolean val = parts.length < 2 || Boolean.parseBoolean(parts[1].trim());
-                    PhotosPhenotypeManager.setBooleanOverride(parts[0].trim(), val);
-                    PhotosSettings.setFeatureToggledOn(PhotosPatchFeature.PHENOTYPE_FLAG_MANAGER, true);
-                    rebuildUi();
-                })
-                .setNegativeButton(PhotosI18n.t("Cancel", "Hủy"), null)
-                .create();
-        PhotosAppLock.secureDialog(dlg);
-        PhotosAppLock.trackOwnedDialog(dlg);
-        dlg.show();
-    }
-
-    private void showToolkitStudioDialog() {
-        int pending = PhotosToolkit.countByStatus(PhotosToolkit.STATUS_PENDING);
-        int done = PhotosToolkit.countByStatus(PhotosToolkit.STATUS_COMPLETED);
-        boolean paused = PhotosToolkit.isQueuePaused();
-        String[] actions = {
-                paused ? PhotosI18n.t("Resume Batch Export Queue", "Tiếp tục hàng đợi xuất")
-                        : PhotosI18n.t("Pause Batch Export Queue", "Tạm dừng hàng đợi xuất"),
-                PhotosI18n.t("Retry Failed Exports", "Thử lại mục lỗi"),
-                PhotosI18n.t("Clear Completed (" + done + ")", "Xóa mục đã xong (" + done + ")"),
-                PhotosI18n.t("Open Local WebView Toolkit", "Mở Bộ công cụ WebView nội bộ")
-        };
-        AlertDialog dlg = new AlertDialog.Builder(host)
-                .setTitle(PhotosI18n.t("Photos Toolkit (Pending: " + pending + ")", "Bộ công cụ Photos (Chờ: " + pending + ")"))
-                .setItems(actions, (d, which) -> {
-                    if (which == 0) {
-                        if (paused) PhotosToolkit.resumeQueue();
-                        else PhotosToolkit.pauseQueue();
-                    } else if (which == 1) {
-                        PhotosToolkit.retryFailed();
-                    } else if (which == 2) {
-                        PhotosToolkit.clearCompleted();
-                    } else if (which == 3) {
-                        showWebViewToolkitModal();
-                        return;
-                    }
-                    rebuildUi();
-                })
-                .setNegativeButton(PhotosI18n.t("Close", "Đóng"), null)
-                .create();
-        PhotosAppLock.secureDialog(dlg);
-        PhotosAppLock.trackOwnedDialog(dlg);
-        dlg.show();
-    }
-
-    private void showWebViewToolkitModal() {
-        try {
-            android.webkit.WebView webView = new android.webkit.WebView(host);
-            android.webkit.WebSettings ws = webView.getSettings();
-            ws.setJavaScriptEnabled(true);
-            ws.setAllowFileAccess(false);
-            ws.setAllowContentAccess(false);
-            webView.addJavascriptInterface(new PhotosToolkit.WebBridge(), "PhotosToolkitBridge");
-            webView.loadDataWithBaseURL("https://localhost/", PhotosToolkit.buildLocalToolkitHtml(isViUi()),
-                    "text/html", "utf-8", null);
-            AlertDialog dlg = new AlertDialog.Builder(host)
-                    .setTitle(PhotosI18n.t("WebView Toolkit Bridge", "Cầu nối WebView Toolkit"))
-                    .setView(webView)
-                    .setNegativeButton(PhotosI18n.t("Close", "Đóng"), null)
-                    .create();
-            PhotosAppLock.secureDialog(dlg);
-            PhotosAppLock.trackOwnedDialog(dlg);
-            dlg.show();
-        } catch (Throwable e) {
-            Toast.makeText(host, PhotosI18n.t("WebView unavailable", "WebView không khả dụng"), Toast.LENGTH_SHORT).show();
-        }
-    }
-
     private void showTimelineFilterDialog() {
         String mode = PhotosTimelineFilter.getMode();
         Set<String> folders = PhotosTimelineFilter.getConfiguredFolders();
@@ -1222,28 +985,6 @@ public final class PhotosSettingsDialog extends Dialog {
         dlg.show();
     }
 
-    private void showFloatingTabBarDialog() {
-        String[] styles = {"stock", "compact", "minimal"};
-        String[] labels = {
-                PhotosI18n.t("Stock (Default)", "Gốc (Mặc định)"),
-                PhotosI18n.t("Compact (Tighter Padding)", "Gọn (Giảm khoảng trống)"),
-                PhotosI18n.t("Minimal (Icons Only)", "Tối giản (Chỉ hiện biểu tượng)")
-        };
-        AlertDialog dlg = new AlertDialog.Builder(host)
-                .setTitle(PhotosI18n.t("Floating Tab Bar Style", "Kiểu thanh điều hướng nổi"))
-                .setItems(labels, (d, which) -> {
-                    PhotosSettings.setFloatingTabBarStyle(styles[which]);
-                    PhotosSettings.setFeatureToggledOn(PhotosPatchFeature.FLOATING_TAB_BAR, !"stock".equals(styles[which]));
-                    rebuildUi();
-                    PhotosRuntime.refreshActiveWindow();
-                })
-                .setNegativeButton(PhotosI18n.t("Close", "Đóng"), null)
-                .create();
-        PhotosAppLock.secureDialog(dlg);
-        PhotosAppLock.trackOwnedDialog(dlg);
-        dlg.show();
-    }
-
     private void showDeviceProfileStudioDialog() {
         String[] profileIds = {
                 PhotosDeviceProfileEngine.PROFILE_AUTO,
@@ -1295,42 +1036,6 @@ public final class PhotosSettingsDialog extends Dialog {
                     statusDlg.show();
                 })
                 .setNegativeButton(PhotosI18n.t("Close", "Đóng"), null)
-                .create();
-        PhotosAppLock.secureDialog(dlg);
-        PhotosAppLock.trackOwnedDialog(dlg);
-        dlg.show();
-    }
-
-    private void showProxyRouterDialog() {
-        LinearLayout box = new LinearLayout(host);
-        box.setOrientation(LinearLayout.VERTICAL);
-        box.setPadding(dp(18), dp(10), dp(18), dp(4));
-        EditText typeIn = new EditText(host);
-        typeIn.setHint("http or socks");
-        typeIn.setText(PhotosProxyRouter.getProxyType());
-        box.addView(typeIn);
-        EditText hostIn = new EditText(host);
-        hostIn.setHint(PhotosI18n.t("Proxy host (e.g. 127.0.0.1)", "Địa chỉ host proxy"));
-        hostIn.setText(PhotosProxyRouter.getProxyHost());
-        box.addView(hostIn);
-        EditText portIn = new EditText(host);
-        portIn.setInputType(InputType.TYPE_CLASS_NUMBER);
-        portIn.setHint(PhotosI18n.t("Port (1-65535)", "Cổng (1-65535)"));
-        if (PhotosProxyRouter.getProxyPort() > 0) portIn.setText(String.valueOf(PhotosProxyRouter.getProxyPort()));
-        box.addView(portIn);
-        AlertDialog dlg = new AlertDialog.Builder(host)
-                .setTitle(PhotosI18n.t("Per-App Proxy Router", "Proxy riêng HTTP/SOCKS5"))
-                .setView(box)
-                .setPositiveButton(PhotosI18n.t("Apply", "Áp dụng"), (d, w) -> {
-                    int port = 0;
-                    try {
-                        port = Integer.parseInt(portIn.getText().toString().trim());
-                    } catch (Throwable ignored) {
-                    }
-                    PhotosProxyRouter.configure(typeIn.getText().toString(), hostIn.getText().toString(), port);
-                    rebuildUi();
-                })
-                .setNegativeButton(PhotosI18n.t("Cancel", "Hủy"), null)
                 .create();
         PhotosAppLock.secureDialog(dlg);
         PhotosAppLock.trackOwnedDialog(dlg);

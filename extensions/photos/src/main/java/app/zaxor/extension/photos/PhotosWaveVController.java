@@ -19,22 +19,10 @@ import android.content.ComponentCallbacks2;
 import android.content.ContentResolver;
 import android.content.ContentUris;
 import android.content.Context;
-import android.content.res.ColorStateList;
 import android.content.res.Configuration;
 import android.database.Cursor;
-import android.graphics.Typeface;
-import android.graphics.drawable.Drawable;
-import android.graphics.drawable.GradientDrawable;
 import android.net.Uri;
 import android.provider.MediaStore;
-import android.util.DisplayMetrics;
-import android.util.TypedValue;
-import android.view.Gravity;
-import android.view.View;
-import android.view.ViewGroup;
-import android.view.Window;
-import android.widget.FrameLayout;
-import android.widget.TextView;
 import android.widget.Toast;
 
 import java.io.ByteArrayOutputStream;
@@ -47,42 +35,20 @@ import java.nio.file.Path;
 import java.nio.file.attribute.BasicFileAttributes;
 import java.security.MessageDigest;
 import java.util.ArrayList;
-import java.util.Calendar;
 import java.util.Collections;
 import java.util.HashMap;
-import java.util.Iterator;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
-import java.util.WeakHashMap;
 import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.concurrent.atomic.AtomicLong;
-import java.util.regex.Pattern;
-
-import app.zaxor.aurora.AuroraComponents;
 
 @SuppressWarnings("unused")
 public final class PhotosWaveVController {
 
-    public static final String VIEWER_DIMMER_TAG = "zaxor_photos_wavev_oled_viewer_dimmer";
-    public static final String EXIF_PRIVACY_BADGE_TAG = "zaxor_photos_wavev_exif_privacy_badge";
-
-    // WCAG AA/AAA High-Contrast Date Header tokens (Dark: #FFFFFF on #E60B0F14 -> ~19:1; Light: #0B0F14 on #F2FFFFFF -> ~18:1)
-    public static final int HC_DARK_TEXT_ARGB = 0xFFFFFFFF;
-    public static final int HC_DARK_BG_ARGB = 0xE60B0F14;
-    public static final int HC_LIGHT_TEXT_ARGB = 0xFF0B0F14;
-    public static final int HC_LIGHT_BG_ARGB = 0xF2FFFFFF;
-
     private static final int MAX_CACHE_DEPTH = 10;
     private static final long DEFAULT_THUMB_MAX_AGE_MS = 24L * 60L * 60L * 1000L;
     private static final int PARTIAL_HASH_BYTES = 4096;
-
-    private static final Pattern DATE_HEADER_PATTERN = Pattern.compile(
-            "^(?:today|yesterday|hôm nay|hôm qua|mon|tue|wed|thu|fri|sat|sun|thg|tháng|"
-                    + "jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec|"
-                    + "\\d{1,2}[/\\-.]\\d{1,2}(?:[/\\-.]\\d{2,4})?|(?:19|20)\\d{2})\\b.*",
-            Pattern.CASE_INSENSITIVE | Pattern.UNICODE_CASE
-    );
 
     private static final AtomicBoolean MEM_CALLBACK_REGISTERED = new AtomicBoolean(false);
     private static final AtomicBoolean TRIM_IN_FLIGHT = new AtomicBoolean(false);
@@ -90,8 +56,6 @@ public final class PhotosWaveVController {
     private static final AtomicBoolean EXIF_AUDIT_IN_FLIGHT = new AtomicBoolean(false);
     private static final AtomicLong TOTAL_TRIMMED_BYTES = new AtomicLong(0L);
     private static final AtomicLong TOTAL_TRIM_EVENTS = new AtomicLong(0L);
-
-    private static final WeakHashMap<TextView, OrigHeaderStyle> OWNED_DATE_HEADERS = new WeakHashMap<>();
 
     private PhotosWaveVController() {
     }
@@ -428,7 +392,7 @@ public final class PhotosWaveVController {
     }
 
     public static PrivacyAuditSummary auditJpegPrivacy(byte[] jpegBytes) {
-        if (!PhotosSettings.isFeatureActive(PhotosPatchFeature.EXIF_HUD_INSPECTOR)) {
+        if (!PhotosSettings.isFeatureActive(PhotosPatchFeature.EXIF_PRIVACY_SCRUBBER)) {
             return new PrivacyAuditSummary(false, false, false, false, false, false, "", "");
         }
         if (jpegBytes == null || jpegBytes.length < 4) {
@@ -613,10 +577,10 @@ public final class PhotosWaveVController {
      */
     public static void openLatestExifPrivacyPreviewDialog(Activity activity) {
         if (activity == null || activity.isFinishing() || activity.isDestroyed()) return;
-        if (!PhotosSettings.isFeatureActive(PhotosPatchFeature.EXIF_HUD_INSPECTOR)) {
+        if (!PhotosSettings.isFeatureActive(PhotosPatchFeature.EXIF_PRIVACY_SCRUBBER)) {
             Toast.makeText(activity, PhotosI18n.t(
-                    "Enable 'Viewer EXIF & display HUD badge' first",
-                    "Hãy bật 'Huy hiệu kiểm toán EXIF/GPS & Hz trình xem' trước"),
+                    "Enable 'EXIF & GPS privacy scrubber' first",
+                    "Hãy bật 'Xóa EXIF & tọa độ GPS sạch' trước"),
                     Toast.LENGTH_SHORT).show();
             return;
         }
@@ -678,138 +642,10 @@ public final class PhotosWaveVController {
         return Math.max(0, Math.min(180, (int) Math.round(clamped * 2.55)));
     }
 
-    // ---- 4. High-Contrast Timeline Date Headers (WCAG AA) ----
-
-    private static final class OrigHeaderStyle {
-        final ColorStateList textColors;
-        final Drawable background;
-        final Typeface typeface;
-        final int padL, padT, padR, padB;
-
-        OrigHeaderStyle(TextView tv) {
-            this.textColors = tv.getTextColors();
-            this.background = tv.getBackground();
-            this.typeface = tv.getTypeface();
-            this.padL = tv.getPaddingLeft();
-            this.padT = tv.getPaddingTop();
-            this.padR = tv.getPaddingRight();
-            this.padB = tv.getPaddingBottom();
-        }
-    }
-
-    public static boolean isDateHeaderCandidate(CharSequence text) {
-        if (text == null) return false;
-        String trimmed = text.toString().trim();
-        if (trimmed.isEmpty() || trimmed.length() > 42) return false;
-        return DATE_HEADER_PATTERN.matcher(trimmed).matches();
-    }
-
-    public static double computeContrastRatio(int fgArgb, int bgArgb) {
-        double l1 = relativeLuminance(fgArgb);
-        double l2 = relativeLuminance(bgArgb);
-        double lighter = Math.max(l1, l2);
-        double darker = Math.min(l1, l2);
-        return (lighter + 0.05) / (darker + 0.05);
-    }
-
-    private static double relativeLuminance(int argb) {
-        double r = linearizeChannel(((argb >>> 16) & 0xFF) / 255.0);
-        double g = linearizeChannel(((argb >>> 8) & 0xFF) / 255.0);
-        double b = linearizeChannel((argb & 0xFF) / 255.0);
-        return 0.2126 * r + 0.7152 * g + 0.0722 * b;
-    }
-
-    private static double linearizeChannel(double c) {
-        return c <= 0.03928 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4);
-    }
-
-    public static int resolveHighContrastHeaderTextColor(boolean darkMode) {
-        if (!PhotosSettings.isFeatureActive(PhotosPatchFeature.PHOTOS_HIGH_CONTRAST_DATES)) {
-            return 0;
-        }
-        return darkMode ? HC_DARK_TEXT_ARGB : HC_LIGHT_TEXT_ARGB;
-    }
-
-    private static void applyHighContrastDateHeaders(Activity activity, boolean isHome) {
-        Window w = activity.getWindow();
-        if (w == null) return;
-        View decor = w.getDecorView();
-        if (!(decor instanceof ViewGroup)) return;
-        boolean want = isHome && PhotosSettings.isFeatureActive(PhotosPatchFeature.PHOTOS_HIGH_CONTRAST_DATES);
-        if (!want) {
-            restoreOwnedDateHeaders();
-            return;
-        }
-        boolean darkMode = (activity.getResources().getConfiguration().uiMode
-                & Configuration.UI_MODE_NIGHT_MASK) == Configuration.UI_MODE_NIGHT_YES;
-        DisplayMetrics dm = activity.getResources().getDisplayMetrics();
-        decor.post(() -> {
-            if (!PhotosSettings.isFeatureActive(PhotosPatchFeature.PHOTOS_HIGH_CONTRAST_DATES)) {
-                restoreOwnedDateHeaders();
-                return;
-            }
-            walkAndStyleDateHeaders((ViewGroup) decor, darkMode, dm.density, 0);
-        });
-    }
-
-    private static void walkAndStyleDateHeaders(ViewGroup root, boolean darkMode, float density, int depth) {
-        if (root == null || depth > 14) return;
-        for (int i = 0; i < root.getChildCount(); i++) {
-            View child = root.getChildAt(i);
-            if (child instanceof TextView) {
-                TextView tv = (TextView) child;
-                Object tag = tv.getTag();
-                if (VIEWER_DIMMER_TAG.equals(tag) || EXIF_PRIVACY_BADGE_TAG.equals(tag)) continue;
-                if (isDateHeaderCandidate(tv.getText())) {
-                    synchronized (OWNED_DATE_HEADERS) {
-                        if (!OWNED_DATE_HEADERS.containsKey(tv)) {
-                            OWNED_DATE_HEADERS.put(tv, new OrigHeaderStyle(tv));
-                        }
-                    }
-                    int fg = darkMode ? HC_DARK_TEXT_ARGB : HC_LIGHT_TEXT_ARGB;
-                    int bgCol = darkMode ? HC_DARK_BG_ARGB : HC_LIGHT_BG_ARGB;
-                    tv.setTextColor(fg);
-                    tv.setTypeface(Typeface.DEFAULT_BOLD);
-                    GradientDrawable pill = new GradientDrawable();
-                    pill.setColor(bgCol);
-                    pill.setCornerRadius(10f * density);
-                    tv.setBackground(pill);
-                    int hp = Math.round(8f * density);
-                    int vp = Math.round(3f * density);
-                    tv.setPadding(hp, vp, hp, vp);
-                    PhotosHooks.recordHit("photos_high_contrast_dates");
-                }
-            } else if (child instanceof ViewGroup) {
-                walkAndStyleDateHeaders((ViewGroup) child, darkMode, density, depth + 1);
-            }
-        }
-    }
-
-    private static void restoreOwnedDateHeaders() {
-        synchronized (OWNED_DATE_HEADERS) {
-            Iterator<Map.Entry<TextView, OrigHeaderStyle>> it = OWNED_DATE_HEADERS.entrySet().iterator();
-            while (it.hasNext()) {
-                Map.Entry<TextView, OrigHeaderStyle> e = it.next();
-                TextView tv = e.getKey();
-                OrigHeaderStyle orig = e.getValue();
-                if (tv != null && orig != null) {
-                    try {
-                        if (orig.textColors != null) tv.setTextColor(orig.textColors);
-                        tv.setBackground(orig.background);
-                        tv.setTypeface(orig.typeface);
-                        tv.setPadding(orig.padL, orig.padT, orig.padR, orig.padB);
-                    } catch (Throwable ignored) {
-                    }
-                }
-                it.remove();
-            }
-        }
-    }
-
-    // ---- 5. Low-Memory Gallery Thumbnail Trim Guard ----
+    // ---- 4. Low-Memory Gallery Thumbnail Trim Guard (owned by Storage & Cache Cleaner) ----
 
     public static boolean shouldTrimAtLevel(int trimLevel) {
-        if (!PhotosSettings.isFeatureActive(PhotosPatchFeature.PHOTOS_THUMBNAIL_MEM_GUARD)) {
+        if (!PhotosSettings.isFeatureActive(PhotosPatchFeature.CACHE_DIAGNOSTICS_CLEANER)) {
             return false;
         }
         return trimLevel >= ComponentCallbacks2.TRIM_MEMORY_RUNNING_LOW;
@@ -827,7 +663,7 @@ public final class PhotosWaveVController {
     }
 
     public static long trimExpiredThumbnails(File cacheDir, long nowMs, long maxAgeMs) {
-        if (!PhotosSettings.isFeatureActive(PhotosPatchFeature.PHOTOS_THUMBNAIL_MEM_GUARD)) {
+        if (!PhotosSettings.isFeatureActive(PhotosPatchFeature.CACHE_DIAGNOSTICS_CLEANER)) {
             return 0L;
         }
         if (cacheDir == null || !cacheDir.isDirectory()) return 0L;
@@ -955,28 +791,11 @@ public final class PhotosWaveVController {
         return TOTAL_TRIM_EVENTS.get();
     }
 
-    // ---- Activity Lifecycle Dispatch ----
-
-    public static void applyToActivity(Activity activity, boolean isHome, boolean isViewer) {
-        if (activity == null || activity.isFinishing() || activity.isDestroyed()) return;
-        applyHighContrastDateHeaders(activity, isHome);
-    }
-
-    public static void onActivityDestroyed(Activity activity) {
-        if (activity == null) return;
-        if (!PhotosSettings.isFeatureActive(PhotosPatchFeature.PHOTOS_HIGH_CONTRAST_DATES)) {
-            restoreOwnedDateHeaders();
-        }
-    }
-
     public static void resetForTesting() {
         TRIM_IN_FLIGHT.set(false);
         DUP_SCAN_IN_FLIGHT.set(false);
         EXIF_AUDIT_IN_FLIGHT.set(false);
         TOTAL_TRIMMED_BYTES.set(0L);
         TOTAL_TRIM_EVENTS.set(0L);
-        synchronized (OWNED_DATE_HEADERS) {
-            OWNED_DATE_HEADERS.clear();
-        }
     }
 }

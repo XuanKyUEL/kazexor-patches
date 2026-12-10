@@ -62,14 +62,14 @@
     },
     {
       "name": "120Hz high refresh rate",
-      "description": "Negotiates the highest supported display refresh mode (90Hz/120Hz/144Hz) on every Google Photos window for ultra-smooth gallery scrolling.",
+      "description": "Negotiates the highest supported display refresh mode (90Hz/120Hz/144Hz) for smooth gallery scrolling with built-in cached thermal & low-battery safety step-down.",
       "default": true,
       "category": "Viewer & Display",
       "compatiblePackages": [
         {
           "packageName": "com.google.android.apps.photos",
           "name": "Google Photos",
-          "description": "Customize Google Photos with Photos X0R (55 non-root clean-room patches, Aurora X0R v4.0 · 222 languages + 26 variants, 17 RTL): Generation-Isolated Pixel Device Profile Engine (Pixel XL / Pixel 5 / Pixel 9 Pro XL / Stock), Hide AI/Gemini/Ask Photos, Hide Google One/Storage/Memories/Print promos, Remove Telemetry, Only DCIM/Camera counts as Camera, DCIM Backup Control, Independent Media Scanner, Clean-Room SQLite Tokenizer Timeline Filter, Local Duplicate Hash Inspector, Dynamic AMOLED Pure Black, Grayscale Monochrome Viewing, Custom UI Font Scale, Viewer Brightness Boost, Viewer Orientation Lock, Unified EXIF/GPS Privacy & Display HUD, Video Loudness Normalizer, Gallery Session Timer & Eye-Rest Guard, 120Hz with Thermal/Battery Governor, OLED Night Comfort Dimmer (App & Viewer-Only), WCAG AA High-Contrast Date Headers, Low-Memory Thumbnail Trim Guard, Lossless EXIF/GPS Scrubber, Offline Photo & Album Notes Vault (Search + Export), .nomedia Cache Shield, Per-App Proxy Router, Headphone Auto-Pause, Metered Backup Reminder, Share Link Sanitizer, Biometric/PIN App Lock, Recents Shield, MicroG-RE Support, and Side-by-Side Clone.",
+          "description": "Customize Google Photos with Photos X0R (34 focused, zero-bloat non-root patches, Aurora X0R v4.0 · 222 languages + 26 variants, 17 RTL): Auto Pixel XL 4K Unlimited Original Device Profile Engine (with Media3/ExoPlayer/WorkManager codec isolation), 10 GiB 4K Local Video Cap Raise, Hide AI/Gemini/Ask Photos, Hide Google One/Storage/Memories/Print promos, Remove Telemetry, Only DCIM/Camera counts as Camera, DCIM Backup Control, Independent Media Scanner, Clean-Room SQLite Tokenizer Timeline Filter, Local Duplicate Hash Inspector, Dynamic AMOLED Pure Black, 120Hz High Refresh Rate with Cached Thermal Guard, Viewer Brightness Boost, Keep Screen On, OLED Night Dimmer, Disable Haptics, Lossless EXIF/GPS Privacy Scrubber & Preview, Share Link Sanitizer, Double-Back Exit Guard, Safe Cache Cleaner (.nomedia + Low-RAM Trim), Biometric/PIN App Lock, Recents Shield, MicroG-RE Support, and Side-by-Side Clone.",
           "apkFileType": "APK",
           "appIconColor": "#4285F4",
           "signatures": [
@@ -359,7 +359,7 @@
         {
           "packageName": "com.google.android.apps.photos",
           "name": "Google Photos",
-          "description": "Customize Google Photos with Photos X0R (55 non-root clean-room patches, Aurora X0R v4.0 · 222 languages + 26 variants, 17 RTL): Generation-Isolated Pixel Device Profile Engine (Pixel XL / Pixel 5 / Pixel 9 Pro XL / Stock), Hide AI/Gemini/Ask Photos, Hide Google One/Storage/Memories/Print promos, Remove Telemetry, Only DCIM/Camera counts as Camera, DCIM Backup Control, Independent Media Scanner, Clean-Room SQLite Tokenizer Timeline Filter, Local Duplicate Hash Inspector, Dynamic AMOLED Pure Black, Grayscale Monochrome Viewing, Custom UI Font Scale, Viewer Brightness Boost, Viewer Orientation Lock, Unified EXIF/GPS Privacy & Display HUD, Video Loudness Normalizer, Gallery Session Timer & Eye-Rest Guard, 120Hz with Thermal/Battery Governor, OLED Night Comfort Dimmer (App & Viewer-Only), WCAG AA High-Contrast Date Headers, Low-Memory Thumbnail Trim Guard, Lossless EXIF/GPS Scrubber, Offline Photo & Album Notes Vault (Search + Export), .nomedia Cache Shield, Per-App Proxy Router, Headphone Auto-Pause, Metered Backup Reminder, Share Link Sanitizer, Biometric/PIN App Lock, Recents Shield, MicroG-RE Support, and Side-by-Side Clone.",
+          "description": "Customize Google Photos with Photos X0R (34 focused, zero-bloat non-root patches, Aurora X0R v4.0 · 222 languages + 26 variants, 17 RTL): Auto Pixel XL 4K Unlimited Original Device Profile Engine (with Media3/ExoPlayer/WorkManager codec isolation), 10 GiB 4K Local Video Cap Raise, Hide AI/Gemini/Ask Photos, Hide Google One/Storage/Memories/Print promos, Remove Telemetry, Only DCIM/Camera counts as Camera, DCIM Backup Control, Independent Media Scanner, Clean-Room SQLite Tokenizer Timeline Filter, Local Duplicate Hash Inspector, Dynamic AMOLED Pure Black, 120Hz High Refresh Rate with Cached Thermal Guard, Viewer Brightness Boost, Keep Screen On, OLED Night Dimmer, Disable Haptics, Lossless EXIF/GPS Privacy Scrubber & Preview, Share Link Sanitizer, Double-Back Exit Guard, Safe Cache Cleaner (.nomedia + Low-RAM Trim), Biometric/PIN App Lock, Recents Shield, MicroG-RE Support, and Side-by-Side Clone.",
           "apkFileType": "APK",
           "appIconColor": "#4285F4",
           "signatures": [
@@ -803,60 +803,6 @@
       "options": []
     },
     {
-      "name": "Auto-download AI models",
-      "description": "Auto-seeds Gemini Nano, Magic Eraser, and MDD editing models so on-device AI tools work without Play Store MDD waits (toggleable in Photos X0R).",
-      "default": false,
-      "category": "Clean, AI & Promos",
-      "compatiblePackages": [
-        {
-          "packageName": "com.google.android.apps.photos",
-          "name": "Google Photos",
-          "description": "Customize Google Photos with Photos X0R (55 non-root clean-room patches, Aurora X0R v4.0 · 222 languages + 26 variants, 17 RTL): Generation-Isolated Pixel Device Profile Engine (Pixel XL / Pixel 5 / Pixel 9 Pro XL / Stock), Hide AI/Gemini/Ask Photos, Hide Google One/Storage/Memories/Print promos, Remove Telemetry, Only DCIM/Camera counts as Camera, DCIM Backup Control, Independent Media Scanner, Clean-Room SQLite Tokenizer Timeline Filter, Local Duplicate Hash Inspector, Dynamic AMOLED Pure Black, Grayscale Monochrome Viewing, Custom UI Font Scale, Viewer Brightness Boost, Viewer Orientation Lock, Unified EXIF/GPS Privacy & Display HUD, Video Loudness Normalizer, Gallery Session Timer & Eye-Rest Guard, 120Hz with Thermal/Battery Governor, OLED Night Comfort Dimmer (App & Viewer-Only), WCAG AA High-Contrast Date Headers, Low-Memory Thumbnail Trim Guard, Lossless EXIF/GPS Scrubber, Offline Photo & Album Notes Vault (Search + Export), .nomedia Cache Shield, Per-App Proxy Router, Headphone Auto-Pause, Metered Backup Reminder, Share Link Sanitizer, Biometric/PIN App Lock, Recents Shield, MicroG-RE Support, and Side-by-Side Clone.",
-          "apkFileType": "APK",
-          "appIconColor": "#4285F4",
-          "signatures": [
-            "5aad2bee6db95d17e05a08d7d1e64c10a1511879154483916b6ae6c7fd9cb0c6",
-            "3d7a1223019aa39d9ea0e3436ab7c0896bfb4fb679f4de5fe7c23f326c8f994a"
-          ],
-          "formFactor": "MOBILE",
-          "targets": [
-            {
-              "version": "8.3.0.1035852144",
-              "versionCodes": {
-                "ARM64_V8A": 52801740,
-                "X86_64": 52801740
-              },
-              "isExperimental": false,
-              "minSdk": 26,
-              "description": null
-            },
-            {
-              "version": null,
-              "versionCodes": null,
-              "isExperimental": true,
-              "minSdk": 26,
-              "description": null
-            }
-          ]
-        }
-      ],
-      "options": [
-        {
-          "key": "aiModelsBypassMode",
-          "title": "AI model download mode",
-          "description": "Auto-seeds Gemini Nano, Magic Eraser and MDD editing models or bypasses Play Store MDD wait.",
-          "required": true,
-          "type": "java.lang.String (Kotlin reflection is not available)",
-          "default": "auto_seed",
-          "values": {
-            "Auto-Seed AI Models": "auto_seed",
-            "Bypass MDD Wait (Manual Control)": "bypass_mdd_wait",
-            "Stock On-Demand": "stock"
-          }
-        }
-      ]
-    },
-    {
       "name": "Auto-hide keyboard on scroll",
       "description": "Opt-in toggle in Zaxor Settings to automatically dismiss the soft keyboard when scrolling through chat messages.",
       "default": true,
@@ -1182,7 +1128,7 @@
         {
           "packageName": "com.google.android.apps.photos",
           "name": "Google Photos",
-          "description": "Customize Google Photos with Photos X0R (55 non-root clean-room patches, Aurora X0R v4.0 · 222 languages + 26 variants, 17 RTL): Generation-Isolated Pixel Device Profile Engine (Pixel XL / Pixel 5 / Pixel 9 Pro XL / Stock), Hide AI/Gemini/Ask Photos, Hide Google One/Storage/Memories/Print promos, Remove Telemetry, Only DCIM/Camera counts as Camera, DCIM Backup Control, Independent Media Scanner, Clean-Room SQLite Tokenizer Timeline Filter, Local Duplicate Hash Inspector, Dynamic AMOLED Pure Black, Grayscale Monochrome Viewing, Custom UI Font Scale, Viewer Brightness Boost, Viewer Orientation Lock, Unified EXIF/GPS Privacy & Display HUD, Video Loudness Normalizer, Gallery Session Timer & Eye-Rest Guard, 120Hz with Thermal/Battery Governor, OLED Night Comfort Dimmer (App & Viewer-Only), WCAG AA High-Contrast Date Headers, Low-Memory Thumbnail Trim Guard, Lossless EXIF/GPS Scrubber, Offline Photo & Album Notes Vault (Search + Export), .nomedia Cache Shield, Per-App Proxy Router, Headphone Auto-Pause, Metered Backup Reminder, Share Link Sanitizer, Biometric/PIN App Lock, Recents Shield, MicroG-RE Support, and Side-by-Side Clone.",
+          "description": "Customize Google Photos with Photos X0R (34 focused, zero-bloat non-root patches, Aurora X0R v4.0 · 222 languages + 26 variants, 17 RTL): Auto Pixel XL 4K Unlimited Original Device Profile Engine (with Media3/ExoPlayer/WorkManager codec isolation), 10 GiB 4K Local Video Cap Raise, Hide AI/Gemini/Ask Photos, Hide Google One/Storage/Memories/Print promos, Remove Telemetry, Only DCIM/Camera counts as Camera, DCIM Backup Control, Independent Media Scanner, Clean-Room SQLite Tokenizer Timeline Filter, Local Duplicate Hash Inspector, Dynamic AMOLED Pure Black, 120Hz High Refresh Rate with Cached Thermal Guard, Viewer Brightness Boost, Keep Screen On, OLED Night Dimmer, Disable Haptics, Lossless EXIF/GPS Privacy Scrubber & Preview, Share Link Sanitizer, Double-Back Exit Guard, Safe Cache Cleaner (.nomedia + Low-RAM Trim), Biometric/PIN App Lock, Recents Shield, MicroG-RE Support, and Side-by-Side Clone.",
           "apkFileType": "APK",
           "appIconColor": "#4285F4",
           "signatures": [
@@ -3229,7 +3175,7 @@
         {
           "packageName": "com.google.android.apps.photos",
           "name": "Google Photos",
-          "description": "Customize Google Photos with Photos X0R (55 non-root clean-room patches, Aurora X0R v4.0 · 222 languages + 26 variants, 17 RTL): Generation-Isolated Pixel Device Profile Engine (Pixel XL / Pixel 5 / Pixel 9 Pro XL / Stock), Hide AI/Gemini/Ask Photos, Hide Google One/Storage/Memories/Print promos, Remove Telemetry, Only DCIM/Camera counts as Camera, DCIM Backup Control, Independent Media Scanner, Clean-Room SQLite Tokenizer Timeline Filter, Local Duplicate Hash Inspector, Dynamic AMOLED Pure Black, Grayscale Monochrome Viewing, Custom UI Font Scale, Viewer Brightness Boost, Viewer Orientation Lock, Unified EXIF/GPS Privacy & Display HUD, Video Loudness Normalizer, Gallery Session Timer & Eye-Rest Guard, 120Hz with Thermal/Battery Governor, OLED Night Comfort Dimmer (App & Viewer-Only), WCAG AA High-Contrast Date Headers, Low-Memory Thumbnail Trim Guard, Lossless EXIF/GPS Scrubber, Offline Photo & Album Notes Vault (Search + Export), .nomedia Cache Shield, Per-App Proxy Router, Headphone Auto-Pause, Metered Backup Reminder, Share Link Sanitizer, Biometric/PIN App Lock, Recents Shield, MicroG-RE Support, and Side-by-Side Clone.",
+          "description": "Customize Google Photos with Photos X0R (34 focused, zero-bloat non-root patches, Aurora X0R v4.0 · 222 languages + 26 variants, 17 RTL): Auto Pixel XL 4K Unlimited Original Device Profile Engine (with Media3/ExoPlayer/WorkManager codec isolation), 10 GiB 4K Local Video Cap Raise, Hide AI/Gemini/Ask Photos, Hide Google One/Storage/Memories/Print promos, Remove Telemetry, Only DCIM/Camera counts as Camera, DCIM Backup Control, Independent Media Scanner, Clean-Room SQLite Tokenizer Timeline Filter, Local Duplicate Hash Inspector, Dynamic AMOLED Pure Black, 120Hz High Refresh Rate with Cached Thermal Guard, Viewer Brightness Boost, Keep Screen On, OLED Night Dimmer, Disable Haptics, Lossless EXIF/GPS Privacy Scrubber & Preview, Share Link Sanitizer, Double-Back Exit Guard, Safe Cache Cleaner (.nomedia + Low-RAM Trim), Biometric/PIN App Lock, Recents Shield, MicroG-RE Support, and Side-by-Side Clone.",
           "apkFileType": "APK",
           "appIconColor": "#4285F4",
           "signatures": [
@@ -3312,46 +3258,6 @@
           }
         }
       ]
-    },
-    {
-      "name": "Custom UI font scale",
-      "description": "Scales Google Photos interface text cleanly between 85% and 130% without altering system-wide font size.",
-      "default": false,
-      "category": "Viewer & Display",
-      "compatiblePackages": [
-        {
-          "packageName": "com.google.android.apps.photos",
-          "name": "Google Photos",
-          "description": "Customize Google Photos with Photos X0R (55 non-root clean-room patches, Aurora X0R v4.0 · 222 languages + 26 variants, 17 RTL): Generation-Isolated Pixel Device Profile Engine (Pixel XL / Pixel 5 / Pixel 9 Pro XL / Stock), Hide AI/Gemini/Ask Photos, Hide Google One/Storage/Memories/Print promos, Remove Telemetry, Only DCIM/Camera counts as Camera, DCIM Backup Control, Independent Media Scanner, Clean-Room SQLite Tokenizer Timeline Filter, Local Duplicate Hash Inspector, Dynamic AMOLED Pure Black, Grayscale Monochrome Viewing, Custom UI Font Scale, Viewer Brightness Boost, Viewer Orientation Lock, Unified EXIF/GPS Privacy & Display HUD, Video Loudness Normalizer, Gallery Session Timer & Eye-Rest Guard, 120Hz with Thermal/Battery Governor, OLED Night Comfort Dimmer (App & Viewer-Only), WCAG AA High-Contrast Date Headers, Low-Memory Thumbnail Trim Guard, Lossless EXIF/GPS Scrubber, Offline Photo & Album Notes Vault (Search + Export), .nomedia Cache Shield, Per-App Proxy Router, Headphone Auto-Pause, Metered Backup Reminder, Share Link Sanitizer, Biometric/PIN App Lock, Recents Shield, MicroG-RE Support, and Side-by-Side Clone.",
-          "apkFileType": "APK",
-          "appIconColor": "#4285F4",
-          "signatures": [
-            "5aad2bee6db95d17e05a08d7d1e64c10a1511879154483916b6ae6c7fd9cb0c6",
-            "3d7a1223019aa39d9ea0e3436ab7c0896bfb4fb679f4de5fe7c23f326c8f994a"
-          ],
-          "formFactor": "MOBILE",
-          "targets": [
-            {
-              "version": "8.3.0.1035852144",
-              "versionCodes": {
-                "ARM64_V8A": 52801740,
-                "X86_64": 52801740
-              },
-              "isExperimental": false,
-              "minSdk": 26,
-              "description": null
-            },
-            {
-              "version": null,
-              "versionCodes": null,
-              "isExperimental": true,
-              "minSdk": 26,
-              "description": null
-            }
-          ]
-        }
-      ],
-      "options": []
     },
     {
       "name": "Custom UI font scale for browse cards",
@@ -3638,7 +3544,7 @@
         {
           "packageName": "com.google.android.apps.photos",
           "name": "Google Photos",
-          "description": "Customize Google Photos with Photos X0R (55 non-root clean-room patches, Aurora X0R v4.0 · 222 languages + 26 variants, 17 RTL): Generation-Isolated Pixel Device Profile Engine (Pixel XL / Pixel 5 / Pixel 9 Pro XL / Stock), Hide AI/Gemini/Ask Photos, Hide Google One/Storage/Memories/Print promos, Remove Telemetry, Only DCIM/Camera counts as Camera, DCIM Backup Control, Independent Media Scanner, Clean-Room SQLite Tokenizer Timeline Filter, Local Duplicate Hash Inspector, Dynamic AMOLED Pure Black, Grayscale Monochrome Viewing, Custom UI Font Scale, Viewer Brightness Boost, Viewer Orientation Lock, Unified EXIF/GPS Privacy & Display HUD, Video Loudness Normalizer, Gallery Session Timer & Eye-Rest Guard, 120Hz with Thermal/Battery Governor, OLED Night Comfort Dimmer (App & Viewer-Only), WCAG AA High-Contrast Date Headers, Low-Memory Thumbnail Trim Guard, Lossless EXIF/GPS Scrubber, Offline Photo & Album Notes Vault (Search + Export), .nomedia Cache Shield, Per-App Proxy Router, Headphone Auto-Pause, Metered Backup Reminder, Share Link Sanitizer, Biometric/PIN App Lock, Recents Shield, MicroG-RE Support, and Side-by-Side Clone.",
+          "description": "Customize Google Photos with Photos X0R (34 focused, zero-bloat non-root patches, Aurora X0R v4.0 · 222 languages + 26 variants, 17 RTL): Auto Pixel XL 4K Unlimited Original Device Profile Engine (with Media3/ExoPlayer/WorkManager codec isolation), 10 GiB 4K Local Video Cap Raise, Hide AI/Gemini/Ask Photos, Hide Google One/Storage/Memories/Print promos, Remove Telemetry, Only DCIM/Camera counts as Camera, DCIM Backup Control, Independent Media Scanner, Clean-Room SQLite Tokenizer Timeline Filter, Local Duplicate Hash Inspector, Dynamic AMOLED Pure Black, 120Hz High Refresh Rate with Cached Thermal Guard, Viewer Brightness Boost, Keep Screen On, OLED Night Dimmer, Disable Haptics, Lossless EXIF/GPS Privacy Scrubber & Preview, Share Link Sanitizer, Double-Back Exit Guard, Safe Cache Cleaner (.nomedia + Low-RAM Trim), Biometric/PIN App Lock, Recents Shield, MicroG-RE Support, and Side-by-Side Clone.",
           "apkFileType": "APK",
           "appIconColor": "#4285F4",
           "signatures": [
@@ -4676,7 +4582,7 @@
         {
           "packageName": "com.google.android.apps.photos",
           "name": "Google Photos",
-          "description": "Customize Google Photos with Photos X0R (55 non-root clean-room patches, Aurora X0R v4.0 · 222 languages + 26 variants, 17 RTL): Generation-Isolated Pixel Device Profile Engine (Pixel XL / Pixel 5 / Pixel 9 Pro XL / Stock), Hide AI/Gemini/Ask Photos, Hide Google One/Storage/Memories/Print promos, Remove Telemetry, Only DCIM/Camera counts as Camera, DCIM Backup Control, Independent Media Scanner, Clean-Room SQLite Tokenizer Timeline Filter, Local Duplicate Hash Inspector, Dynamic AMOLED Pure Black, Grayscale Monochrome Viewing, Custom UI Font Scale, Viewer Brightness Boost, Viewer Orientation Lock, Unified EXIF/GPS Privacy & Display HUD, Video Loudness Normalizer, Gallery Session Timer & Eye-Rest Guard, 120Hz with Thermal/Battery Governor, OLED Night Comfort Dimmer (App & Viewer-Only), WCAG AA High-Contrast Date Headers, Low-Memory Thumbnail Trim Guard, Lossless EXIF/GPS Scrubber, Offline Photo & Album Notes Vault (Search + Export), .nomedia Cache Shield, Per-App Proxy Router, Headphone Auto-Pause, Metered Backup Reminder, Share Link Sanitizer, Biometric/PIN App Lock, Recents Shield, MicroG-RE Support, and Side-by-Side Clone.",
+          "description": "Customize Google Photos with Photos X0R (34 focused, zero-bloat non-root patches, Aurora X0R v4.0 · 222 languages + 26 variants, 17 RTL): Auto Pixel XL 4K Unlimited Original Device Profile Engine (with Media3/ExoPlayer/WorkManager codec isolation), 10 GiB 4K Local Video Cap Raise, Hide AI/Gemini/Ask Photos, Hide Google One/Storage/Memories/Print promos, Remove Telemetry, Only DCIM/Camera counts as Camera, DCIM Backup Control, Independent Media Scanner, Clean-Room SQLite Tokenizer Timeline Filter, Local Duplicate Hash Inspector, Dynamic AMOLED Pure Black, 120Hz High Refresh Rate with Cached Thermal Guard, Viewer Brightness Boost, Keep Screen On, OLED Night Dimmer, Disable Haptics, Lossless EXIF/GPS Privacy Scrubber & Preview, Share Link Sanitizer, Double-Back Exit Guard, Safe Cache Cleaner (.nomedia + Low-RAM Trim), Biometric/PIN App Lock, Recents Shield, MicroG-RE Support, and Side-by-Side Clone.",
           "apkFileType": "APK",
           "appIconColor": "#4285F4",
           "signatures": [
@@ -5121,7 +5027,7 @@
         {
           "packageName": "com.google.android.apps.photos",
           "name": "Google Photos",
-          "description": "Customize Google Photos with Photos X0R (55 non-root clean-room patches, Aurora X0R v4.0 · 222 languages + 26 variants, 17 RTL): Generation-Isolated Pixel Device Profile Engine (Pixel XL / Pixel 5 / Pixel 9 Pro XL / Stock), Hide AI/Gemini/Ask Photos, Hide Google One/Storage/Memories/Print promos, Remove Telemetry, Only DCIM/Camera counts as Camera, DCIM Backup Control, Independent Media Scanner, Clean-Room SQLite Tokenizer Timeline Filter, Local Duplicate Hash Inspector, Dynamic AMOLED Pure Black, Grayscale Monochrome Viewing, Custom UI Font Scale, Viewer Brightness Boost, Viewer Orientation Lock, Unified EXIF/GPS Privacy & Display HUD, Video Loudness Normalizer, Gallery Session Timer & Eye-Rest Guard, 120Hz with Thermal/Battery Governor, OLED Night Comfort Dimmer (App & Viewer-Only), WCAG AA High-Contrast Date Headers, Low-Memory Thumbnail Trim Guard, Lossless EXIF/GPS Scrubber, Offline Photo & Album Notes Vault (Search + Export), .nomedia Cache Shield, Per-App Proxy Router, Headphone Auto-Pause, Metered Backup Reminder, Share Link Sanitizer, Biometric/PIN App Lock, Recents Shield, MicroG-RE Support, and Side-by-Side Clone.",
+          "description": "Customize Google Photos with Photos X0R (34 focused, zero-bloat non-root patches, Aurora X0R v4.0 · 222 languages + 26 variants, 17 RTL): Auto Pixel XL 4K Unlimited Original Device Profile Engine (with Media3/ExoPlayer/WorkManager codec isolation), 10 GiB 4K Local Video Cap Raise, Hide AI/Gemini/Ask Photos, Hide Google One/Storage/Memories/Print promos, Remove Telemetry, Only DCIM/Camera counts as Camera, DCIM Backup Control, Independent Media Scanner, Clean-Room SQLite Tokenizer Timeline Filter, Local Duplicate Hash Inspector, Dynamic AMOLED Pure Black, 120Hz High Refresh Rate with Cached Thermal Guard, Viewer Brightness Boost, Keep Screen On, OLED Night Dimmer, Disable Haptics, Lossless EXIF/GPS Privacy Scrubber & Preview, Share Link Sanitizer, Double-Back Exit Guard, Safe Cache Cleaner (.nomedia + Low-RAM Trim), Biometric/PIN App Lock, Recents Shield, MicroG-RE Support, and Side-by-Side Clone.",
           "apkFileType": "APK",
           "appIconColor": "#4285F4",
           "signatures": [
@@ -5381,7 +5287,7 @@
         {
           "packageName": "com.google.android.apps.photos",
           "name": "Google Photos",
-          "description": "Customize Google Photos with Photos X0R (55 non-root clean-room patches, Aurora X0R v4.0 · 222 languages + 26 variants, 17 RTL): Generation-Isolated Pixel Device Profile Engine (Pixel XL / Pixel 5 / Pixel 9 Pro XL / Stock), Hide AI/Gemini/Ask Photos, Hide Google One/Storage/Memories/Print promos, Remove Telemetry, Only DCIM/Camera counts as Camera, DCIM Backup Control, Independent Media Scanner, Clean-Room SQLite Tokenizer Timeline Filter, Local Duplicate Hash Inspector, Dynamic AMOLED Pure Black, Grayscale Monochrome Viewing, Custom UI Font Scale, Viewer Brightness Boost, Viewer Orientation Lock, Unified EXIF/GPS Privacy & Display HUD, Video Loudness Normalizer, Gallery Session Timer & Eye-Rest Guard, 120Hz with Thermal/Battery Governor, OLED Night Comfort Dimmer (App & Viewer-Only), WCAG AA High-Contrast Date Headers, Low-Memory Thumbnail Trim Guard, Lossless EXIF/GPS Scrubber, Offline Photo & Album Notes Vault (Search + Export), .nomedia Cache Shield, Per-App Proxy Router, Headphone Auto-Pause, Metered Backup Reminder, Share Link Sanitizer, Biometric/PIN App Lock, Recents Shield, MicroG-RE Support, and Side-by-Side Clone.",
+          "description": "Customize Google Photos with Photos X0R (34 focused, zero-bloat non-root patches, Aurora X0R v4.0 · 222 languages + 26 variants, 17 RTL): Auto Pixel XL 4K Unlimited Original Device Profile Engine (with Media3/ExoPlayer/WorkManager codec isolation), 10 GiB 4K Local Video Cap Raise, Hide AI/Gemini/Ask Photos, Hide Google One/Storage/Memories/Print promos, Remove Telemetry, Only DCIM/Camera counts as Camera, DCIM Backup Control, Independent Media Scanner, Clean-Room SQLite Tokenizer Timeline Filter, Local Duplicate Hash Inspector, Dynamic AMOLED Pure Black, 120Hz High Refresh Rate with Cached Thermal Guard, Viewer Brightness Boost, Keep Screen On, OLED Night Dimmer, Disable Haptics, Lossless EXIF/GPS Privacy Scrubber & Preview, Share Link Sanitizer, Double-Back Exit Guard, Safe Cache Cleaner (.nomedia + Low-RAM Trim), Biometric/PIN App Lock, Recents Shield, MicroG-RE Support, and Side-by-Side Clone.",
           "apkFileType": "APK",
           "appIconColor": "#4285F4",
           "signatures": [
@@ -5536,7 +5442,7 @@
         {
           "packageName": "com.google.android.apps.photos",
           "name": "Google Photos",
-          "description": "Customize Google Photos with Photos X0R (55 non-root clean-room patches, Aurora X0R v4.0 · 222 languages + 26 variants, 17 RTL): Generation-Isolated Pixel Device Profile Engine (Pixel XL / Pixel 5 / Pixel 9 Pro XL / Stock), Hide AI/Gemini/Ask Photos, Hide Google One/Storage/Memories/Print promos, Remove Telemetry, Only DCIM/Camera counts as Camera, DCIM Backup Control, Independent Media Scanner, Clean-Room SQLite Tokenizer Timeline Filter, Local Duplicate Hash Inspector, Dynamic AMOLED Pure Black, Grayscale Monochrome Viewing, Custom UI Font Scale, Viewer Brightness Boost, Viewer Orientation Lock, Unified EXIF/GPS Privacy & Display HUD, Video Loudness Normalizer, Gallery Session Timer & Eye-Rest Guard, 120Hz with Thermal/Battery Governor, OLED Night Comfort Dimmer (App & Viewer-Only), WCAG AA High-Contrast Date Headers, Low-Memory Thumbnail Trim Guard, Lossless EXIF/GPS Scrubber, Offline Photo & Album Notes Vault (Search + Export), .nomedia Cache Shield, Per-App Proxy Router, Headphone Auto-Pause, Metered Backup Reminder, Share Link Sanitizer, Biometric/PIN App Lock, Recents Shield, MicroG-RE Support, and Side-by-Side Clone.",
+          "description": "Customize Google Photos with Photos X0R (34 focused, zero-bloat non-root patches, Aurora X0R v4.0 · 222 languages + 26 variants, 17 RTL): Auto Pixel XL 4K Unlimited Original Device Profile Engine (with Media3/ExoPlayer/WorkManager codec isolation), 10 GiB 4K Local Video Cap Raise, Hide AI/Gemini/Ask Photos, Hide Google One/Storage/Memories/Print promos, Remove Telemetry, Only DCIM/Camera counts as Camera, DCIM Backup Control, Independent Media Scanner, Clean-Room SQLite Tokenizer Timeline Filter, Local Duplicate Hash Inspector, Dynamic AMOLED Pure Black, 120Hz High Refresh Rate with Cached Thermal Guard, Viewer Brightness Boost, Keep Screen On, OLED Night Dimmer, Disable Haptics, Lossless EXIF/GPS Privacy Scrubber & Preview, Share Link Sanitizer, Double-Back Exit Guard, Safe Cache Cleaner (.nomedia + Low-RAM Trim), Biometric/PIN App Lock, Recents Shield, MicroG-RE Support, and Side-by-Side Clone.",
           "apkFileType": "APK",
           "appIconColor": "#4285F4",
           "signatures": [
@@ -5639,7 +5545,7 @@
         {
           "packageName": "com.google.android.apps.photos",
           "name": "Google Photos",
-          "description": "Customize Google Photos with Photos X0R (55 non-root clean-room patches, Aurora X0R v4.0 · 222 languages + 26 variants, 17 RTL): Generation-Isolated Pixel Device Profile Engine (Pixel XL / Pixel 5 / Pixel 9 Pro XL / Stock), Hide AI/Gemini/Ask Photos, Hide Google One/Storage/Memories/Print promos, Remove Telemetry, Only DCIM/Camera counts as Camera, DCIM Backup Control, Independent Media Scanner, Clean-Room SQLite Tokenizer Timeline Filter, Local Duplicate Hash Inspector, Dynamic AMOLED Pure Black, Grayscale Monochrome Viewing, Custom UI Font Scale, Viewer Brightness Boost, Viewer Orientation Lock, Unified EXIF/GPS Privacy & Display HUD, Video Loudness Normalizer, Gallery Session Timer & Eye-Rest Guard, 120Hz with Thermal/Battery Governor, OLED Night Comfort Dimmer (App & Viewer-Only), WCAG AA High-Contrast Date Headers, Low-Memory Thumbnail Trim Guard, Lossless EXIF/GPS Scrubber, Offline Photo & Album Notes Vault (Search + Export), .nomedia Cache Shield, Per-App Proxy Router, Headphone Auto-Pause, Metered Backup Reminder, Share Link Sanitizer, Biometric/PIN App Lock, Recents Shield, MicroG-RE Support, and Side-by-Side Clone.",
+          "description": "Customize Google Photos with Photos X0R (34 focused, zero-bloat non-root patches, Aurora X0R v4.0 · 222 languages + 26 variants, 17 RTL): Auto Pixel XL 4K Unlimited Original Device Profile Engine (with Media3/ExoPlayer/WorkManager codec isolation), 10 GiB 4K Local Video Cap Raise, Hide AI/Gemini/Ask Photos, Hide Google One/Storage/Memories/Print promos, Remove Telemetry, Only DCIM/Camera counts as Camera, DCIM Backup Control, Independent Media Scanner, Clean-Room SQLite Tokenizer Timeline Filter, Local Duplicate Hash Inspector, Dynamic AMOLED Pure Black, 120Hz High Refresh Rate with Cached Thermal Guard, Viewer Brightness Boost, Keep Screen On, OLED Night Dimmer, Disable Haptics, Lossless EXIF/GPS Privacy Scrubber & Preview, Share Link Sanitizer, Double-Back Exit Guard, Safe Cache Cleaner (.nomedia + Low-RAM Trim), Biometric/PIN App Lock, Recents Shield, MicroG-RE Support, and Side-by-Side Clone.",
           "apkFileType": "APK",
           "appIconColor": "#4285F4",
           "signatures": [
@@ -6104,46 +6010,6 @@
       "options": []
     },
     {
-      "name": "Exynos video encoder compatibility",
-      "description": "Applies Exynos MediaCodec video encoder compatibility fixes for smoother playback and export without Google One storage spoofing.",
-      "default": false,
-      "category": "Viewer & Display",
-      "compatiblePackages": [
-        {
-          "packageName": "com.google.android.apps.photos",
-          "name": "Google Photos",
-          "description": "Customize Google Photos with Photos X0R (55 non-root clean-room patches, Aurora X0R v4.0 · 222 languages + 26 variants, 17 RTL): Generation-Isolated Pixel Device Profile Engine (Pixel XL / Pixel 5 / Pixel 9 Pro XL / Stock), Hide AI/Gemini/Ask Photos, Hide Google One/Storage/Memories/Print promos, Remove Telemetry, Only DCIM/Camera counts as Camera, DCIM Backup Control, Independent Media Scanner, Clean-Room SQLite Tokenizer Timeline Filter, Local Duplicate Hash Inspector, Dynamic AMOLED Pure Black, Grayscale Monochrome Viewing, Custom UI Font Scale, Viewer Brightness Boost, Viewer Orientation Lock, Unified EXIF/GPS Privacy & Display HUD, Video Loudness Normalizer, Gallery Session Timer & Eye-Rest Guard, 120Hz with Thermal/Battery Governor, OLED Night Comfort Dimmer (App & Viewer-Only), WCAG AA High-Contrast Date Headers, Low-Memory Thumbnail Trim Guard, Lossless EXIF/GPS Scrubber, Offline Photo & Album Notes Vault (Search + Export), .nomedia Cache Shield, Per-App Proxy Router, Headphone Auto-Pause, Metered Backup Reminder, Share Link Sanitizer, Biometric/PIN App Lock, Recents Shield, MicroG-RE Support, and Side-by-Side Clone.",
-          "apkFileType": "APK",
-          "appIconColor": "#4285F4",
-          "signatures": [
-            "5aad2bee6db95d17e05a08d7d1e64c10a1511879154483916b6ae6c7fd9cb0c6",
-            "3d7a1223019aa39d9ea0e3436ab7c0896bfb4fb679f4de5fe7c23f326c8f994a"
-          ],
-          "formFactor": "MOBILE",
-          "targets": [
-            {
-              "version": "8.3.0.1035852144",
-              "versionCodes": {
-                "ARM64_V8A": 52801740,
-                "X86_64": 52801740
-              },
-              "isExperimental": false,
-              "minSdk": 26,
-              "description": null
-            },
-            {
-              "version": null,
-              "versionCodes": null,
-              "isExperimental": true,
-              "minSdk": 26,
-              "description": null
-            }
-          ]
-        }
-      ],
-      "options": []
-    },
-    {
       "name": "Fast notifications",
       "description": "Accelerates Zalo push and message notifications on Non-Root Android: holds a rate-budgeted 8s partial WakeLock on FCM wakeup, clamps chat socket reconnect backoff to 15s max while online, adds an opt-in silent Keep-Alive foreground service with instant network-change reconnect, and provides 1-tap Doze exemption & Messages channel settings in Zaxor Settings.",
       "default": true,
@@ -6312,7 +6178,7 @@
         {
           "packageName": "com.google.android.apps.photos",
           "name": "Google Photos",
-          "description": "Customize Google Photos with Photos X0R (55 non-root clean-room patches, Aurora X0R v4.0 · 222 languages + 26 variants, 17 RTL): Generation-Isolated Pixel Device Profile Engine (Pixel XL / Pixel 5 / Pixel 9 Pro XL / Stock), Hide AI/Gemini/Ask Photos, Hide Google One/Storage/Memories/Print promos, Remove Telemetry, Only DCIM/Camera counts as Camera, DCIM Backup Control, Independent Media Scanner, Clean-Room SQLite Tokenizer Timeline Filter, Local Duplicate Hash Inspector, Dynamic AMOLED Pure Black, Grayscale Monochrome Viewing, Custom UI Font Scale, Viewer Brightness Boost, Viewer Orientation Lock, Unified EXIF/GPS Privacy & Display HUD, Video Loudness Normalizer, Gallery Session Timer & Eye-Rest Guard, 120Hz with Thermal/Battery Governor, OLED Night Comfort Dimmer (App & Viewer-Only), WCAG AA High-Contrast Date Headers, Low-Memory Thumbnail Trim Guard, Lossless EXIF/GPS Scrubber, Offline Photo & Album Notes Vault (Search + Export), .nomedia Cache Shield, Per-App Proxy Router, Headphone Auto-Pause, Metered Backup Reminder, Share Link Sanitizer, Biometric/PIN App Lock, Recents Shield, MicroG-RE Support, and Side-by-Side Clone.",
+          "description": "Customize Google Photos with Photos X0R (34 focused, zero-bloat non-root patches, Aurora X0R v4.0 · 222 languages + 26 variants, 17 RTL): Auto Pixel XL 4K Unlimited Original Device Profile Engine (with Media3/ExoPlayer/WorkManager codec isolation), 10 GiB 4K Local Video Cap Raise, Hide AI/Gemini/Ask Photos, Hide Google One/Storage/Memories/Print promos, Remove Telemetry, Only DCIM/Camera counts as Camera, DCIM Backup Control, Independent Media Scanner, Clean-Room SQLite Tokenizer Timeline Filter, Local Duplicate Hash Inspector, Dynamic AMOLED Pure Black, 120Hz High Refresh Rate with Cached Thermal Guard, Viewer Brightness Boost, Keep Screen On, OLED Night Dimmer, Disable Haptics, Lossless EXIF/GPS Privacy Scrubber & Preview, Share Link Sanitizer, Double-Back Exit Guard, Safe Cache Cleaner (.nomedia + Low-RAM Trim), Biometric/PIN App Lock, Recents Shield, MicroG-RE Support, and Side-by-Side Clone.",
           "apkFileType": "APK",
           "appIconColor": "#4285F4",
           "signatures": [
@@ -6420,7 +6286,7 @@
         {
           "packageName": "com.google.android.apps.photos",
           "name": "Google Photos",
-          "description": "Customize Google Photos with Photos X0R (55 non-root clean-room patches, Aurora X0R v4.0 · 222 languages + 26 variants, 17 RTL): Generation-Isolated Pixel Device Profile Engine (Pixel XL / Pixel 5 / Pixel 9 Pro XL / Stock), Hide AI/Gemini/Ask Photos, Hide Google One/Storage/Memories/Print promos, Remove Telemetry, Only DCIM/Camera counts as Camera, DCIM Backup Control, Independent Media Scanner, Clean-Room SQLite Tokenizer Timeline Filter, Local Duplicate Hash Inspector, Dynamic AMOLED Pure Black, Grayscale Monochrome Viewing, Custom UI Font Scale, Viewer Brightness Boost, Viewer Orientation Lock, Unified EXIF/GPS Privacy & Display HUD, Video Loudness Normalizer, Gallery Session Timer & Eye-Rest Guard, 120Hz with Thermal/Battery Governor, OLED Night Comfort Dimmer (App & Viewer-Only), WCAG AA High-Contrast Date Headers, Low-Memory Thumbnail Trim Guard, Lossless EXIF/GPS Scrubber, Offline Photo & Album Notes Vault (Search + Export), .nomedia Cache Shield, Per-App Proxy Router, Headphone Auto-Pause, Metered Backup Reminder, Share Link Sanitizer, Biometric/PIN App Lock, Recents Shield, MicroG-RE Support, and Side-by-Side Clone.",
+          "description": "Customize Google Photos with Photos X0R (34 focused, zero-bloat non-root patches, Aurora X0R v4.0 · 222 languages + 26 variants, 17 RTL): Auto Pixel XL 4K Unlimited Original Device Profile Engine (with Media3/ExoPlayer/WorkManager codec isolation), 10 GiB 4K Local Video Cap Raise, Hide AI/Gemini/Ask Photos, Hide Google One/Storage/Memories/Print promos, Remove Telemetry, Only DCIM/Camera counts as Camera, DCIM Backup Control, Independent Media Scanner, Clean-Room SQLite Tokenizer Timeline Filter, Local Duplicate Hash Inspector, Dynamic AMOLED Pure Black, 120Hz High Refresh Rate with Cached Thermal Guard, Viewer Brightness Boost, Keep Screen On, OLED Night Dimmer, Disable Haptics, Lossless EXIF/GPS Privacy Scrubber & Preview, Share Link Sanitizer, Double-Back Exit Guard, Safe Cache Cleaner (.nomedia + Low-RAM Trim), Biometric/PIN App Lock, Recents Shield, MicroG-RE Support, and Side-by-Side Clone.",
           "apkFileType": "APK",
           "appIconColor": "#4285F4",
           "signatures": [
@@ -6528,7 +6394,7 @@
         {
           "packageName": "com.google.android.apps.photos",
           "name": "Google Photos",
-          "description": "Customize Google Photos with Photos X0R (55 non-root clean-room patches, Aurora X0R v4.0 · 222 languages + 26 variants, 17 RTL): Generation-Isolated Pixel Device Profile Engine (Pixel XL / Pixel 5 / Pixel 9 Pro XL / Stock), Hide AI/Gemini/Ask Photos, Hide Google One/Storage/Memories/Print promos, Remove Telemetry, Only DCIM/Camera counts as Camera, DCIM Backup Control, Independent Media Scanner, Clean-Room SQLite Tokenizer Timeline Filter, Local Duplicate Hash Inspector, Dynamic AMOLED Pure Black, Grayscale Monochrome Viewing, Custom UI Font Scale, Viewer Brightness Boost, Viewer Orientation Lock, Unified EXIF/GPS Privacy & Display HUD, Video Loudness Normalizer, Gallery Session Timer & Eye-Rest Guard, 120Hz with Thermal/Battery Governor, OLED Night Comfort Dimmer (App & Viewer-Only), WCAG AA High-Contrast Date Headers, Low-Memory Thumbnail Trim Guard, Lossless EXIF/GPS Scrubber, Offline Photo & Album Notes Vault (Search + Export), .nomedia Cache Shield, Per-App Proxy Router, Headphone Auto-Pause, Metered Backup Reminder, Share Link Sanitizer, Biometric/PIN App Lock, Recents Shield, MicroG-RE Support, and Side-by-Side Clone.",
+          "description": "Customize Google Photos with Photos X0R (34 focused, zero-bloat non-root patches, Aurora X0R v4.0 · 222 languages + 26 variants, 17 RTL): Auto Pixel XL 4K Unlimited Original Device Profile Engine (with Media3/ExoPlayer/WorkManager codec isolation), 10 GiB 4K Local Video Cap Raise, Hide AI/Gemini/Ask Photos, Hide Google One/Storage/Memories/Print promos, Remove Telemetry, Only DCIM/Camera counts as Camera, DCIM Backup Control, Independent Media Scanner, Clean-Room SQLite Tokenizer Timeline Filter, Local Duplicate Hash Inspector, Dynamic AMOLED Pure Black, 120Hz High Refresh Rate with Cached Thermal Guard, Viewer Brightness Boost, Keep Screen On, OLED Night Dimmer, Disable Haptics, Lossless EXIF/GPS Privacy Scrubber & Preview, Share Link Sanitizer, Double-Back Exit Guard, Safe Cache Cleaner (.nomedia + Low-RAM Trim), Biometric/PIN App Lock, Recents Shield, MicroG-RE Support, and Side-by-Side Clone.",
           "apkFileType": "APK",
           "appIconColor": "#4285F4",
           "signatures": [
@@ -6558,60 +6424,6 @@
         }
       ],
       "options": []
-    },
-    {
-      "name": "Floating tab bar",
-      "description": "Enables Floating Menu Bar style switching (Stock / Compact / Minimal), adjustable both at patch time and inside Photos X0R.",
-      "default": false,
-      "category": "Viewer & Display",
-      "compatiblePackages": [
-        {
-          "packageName": "com.google.android.apps.photos",
-          "name": "Google Photos",
-          "description": "Customize Google Photos with Photos X0R (55 non-root clean-room patches, Aurora X0R v4.0 · 222 languages + 26 variants, 17 RTL): Generation-Isolated Pixel Device Profile Engine (Pixel XL / Pixel 5 / Pixel 9 Pro XL / Stock), Hide AI/Gemini/Ask Photos, Hide Google One/Storage/Memories/Print promos, Remove Telemetry, Only DCIM/Camera counts as Camera, DCIM Backup Control, Independent Media Scanner, Clean-Room SQLite Tokenizer Timeline Filter, Local Duplicate Hash Inspector, Dynamic AMOLED Pure Black, Grayscale Monochrome Viewing, Custom UI Font Scale, Viewer Brightness Boost, Viewer Orientation Lock, Unified EXIF/GPS Privacy & Display HUD, Video Loudness Normalizer, Gallery Session Timer & Eye-Rest Guard, 120Hz with Thermal/Battery Governor, OLED Night Comfort Dimmer (App & Viewer-Only), WCAG AA High-Contrast Date Headers, Low-Memory Thumbnail Trim Guard, Lossless EXIF/GPS Scrubber, Offline Photo & Album Notes Vault (Search + Export), .nomedia Cache Shield, Per-App Proxy Router, Headphone Auto-Pause, Metered Backup Reminder, Share Link Sanitizer, Biometric/PIN App Lock, Recents Shield, MicroG-RE Support, and Side-by-Side Clone.",
-          "apkFileType": "APK",
-          "appIconColor": "#4285F4",
-          "signatures": [
-            "5aad2bee6db95d17e05a08d7d1e64c10a1511879154483916b6ae6c7fd9cb0c6",
-            "3d7a1223019aa39d9ea0e3436ab7c0896bfb4fb679f4de5fe7c23f326c8f994a"
-          ],
-          "formFactor": "MOBILE",
-          "targets": [
-            {
-              "version": "8.3.0.1035852144",
-              "versionCodes": {
-                "ARM64_V8A": 52801740,
-                "X86_64": 52801740
-              },
-              "isExperimental": false,
-              "minSdk": 26,
-              "description": null
-            },
-            {
-              "version": null,
-              "versionCodes": null,
-              "isExperimental": true,
-              "minSdk": 26,
-              "description": null
-            }
-          ]
-        }
-      ],
-      "options": [
-        {
-          "key": "floatingBarStyle",
-          "title": "Floating tab bar style",
-          "description": "Initial Floating Menu Bar style (Stock / Compact / Minimal), also switchable live in Photos X0R.",
-          "required": true,
-          "type": "java.lang.String (Kotlin reflection is not available)",
-          "default": "compact",
-          "values": {
-            "Stock": "stock",
-            "Compact": "compact",
-            "Minimal (Icons Only)": "minimal"
-          }
-        }
-      ]
     },
     {
       "name": "Force crisp JPEG uploads",
@@ -6818,46 +6630,6 @@
       "options": []
     },
     {
-      "name": "Gallery session timer & eye-rest guard",
-      "description": "Tracks daily offline gallery viewing time on-device and displays gentle 20-second eye-rest reminders at your chosen interval with zero telemetry.",
-      "default": false,
-      "category": "Viewer & Display",
-      "compatiblePackages": [
-        {
-          "packageName": "com.google.android.apps.photos",
-          "name": "Google Photos",
-          "description": "Customize Google Photos with Photos X0R (55 non-root clean-room patches, Aurora X0R v4.0 · 222 languages + 26 variants, 17 RTL): Generation-Isolated Pixel Device Profile Engine (Pixel XL / Pixel 5 / Pixel 9 Pro XL / Stock), Hide AI/Gemini/Ask Photos, Hide Google One/Storage/Memories/Print promos, Remove Telemetry, Only DCIM/Camera counts as Camera, DCIM Backup Control, Independent Media Scanner, Clean-Room SQLite Tokenizer Timeline Filter, Local Duplicate Hash Inspector, Dynamic AMOLED Pure Black, Grayscale Monochrome Viewing, Custom UI Font Scale, Viewer Brightness Boost, Viewer Orientation Lock, Unified EXIF/GPS Privacy & Display HUD, Video Loudness Normalizer, Gallery Session Timer & Eye-Rest Guard, 120Hz with Thermal/Battery Governor, OLED Night Comfort Dimmer (App & Viewer-Only), WCAG AA High-Contrast Date Headers, Low-Memory Thumbnail Trim Guard, Lossless EXIF/GPS Scrubber, Offline Photo & Album Notes Vault (Search + Export), .nomedia Cache Shield, Per-App Proxy Router, Headphone Auto-Pause, Metered Backup Reminder, Share Link Sanitizer, Biometric/PIN App Lock, Recents Shield, MicroG-RE Support, and Side-by-Side Clone.",
-          "apkFileType": "APK",
-          "appIconColor": "#4285F4",
-          "signatures": [
-            "5aad2bee6db95d17e05a08d7d1e64c10a1511879154483916b6ae6c7fd9cb0c6",
-            "3d7a1223019aa39d9ea0e3436ab7c0896bfb4fb679f4de5fe7c23f326c8f994a"
-          ],
-          "formFactor": "MOBILE",
-          "targets": [
-            {
-              "version": "8.3.0.1035852144",
-              "versionCodes": {
-                "ARM64_V8A": 52801740,
-                "X86_64": 52801740
-              },
-              "isExperimental": false,
-              "minSdk": 26,
-              "description": null
-            },
-            {
-              "version": null,
-              "versionCodes": null,
-              "isExperimental": true,
-              "minSdk": 26,
-              "description": null
-            }
-          ]
-        }
-      ],
-      "options": []
-    },
-    {
       "name": "Ghost Friends detector & activity radar",
       "description": "100% offline Friend Activity Radar identifying dormant Ghost friends (configurable 7–180 day threshold), Top Active posters & Night Owls, with 1080×1080 PNG summary card export. [Toggle in Settings: Live]",
       "default": true,
@@ -7004,7 +6776,7 @@
         {
           "packageName": "com.google.android.apps.photos",
           "name": "Google Photos",
-          "description": "Customize Google Photos with Photos X0R (55 non-root clean-room patches, Aurora X0R v4.0 · 222 languages + 26 variants, 17 RTL): Generation-Isolated Pixel Device Profile Engine (Pixel XL / Pixel 5 / Pixel 9 Pro XL / Stock), Hide AI/Gemini/Ask Photos, Hide Google One/Storage/Memories/Print promos, Remove Telemetry, Only DCIM/Camera counts as Camera, DCIM Backup Control, Independent Media Scanner, Clean-Room SQLite Tokenizer Timeline Filter, Local Duplicate Hash Inspector, Dynamic AMOLED Pure Black, Grayscale Monochrome Viewing, Custom UI Font Scale, Viewer Brightness Boost, Viewer Orientation Lock, Unified EXIF/GPS Privacy & Display HUD, Video Loudness Normalizer, Gallery Session Timer & Eye-Rest Guard, 120Hz with Thermal/Battery Governor, OLED Night Comfort Dimmer (App & Viewer-Only), WCAG AA High-Contrast Date Headers, Low-Memory Thumbnail Trim Guard, Lossless EXIF/GPS Scrubber, Offline Photo & Album Notes Vault (Search + Export), .nomedia Cache Shield, Per-App Proxy Router, Headphone Auto-Pause, Metered Backup Reminder, Share Link Sanitizer, Biometric/PIN App Lock, Recents Shield, MicroG-RE Support, and Side-by-Side Clone.",
+          "description": "Customize Google Photos with Photos X0R (34 focused, zero-bloat non-root patches, Aurora X0R v4.0 · 222 languages + 26 variants, 17 RTL): Auto Pixel XL 4K Unlimited Original Device Profile Engine (with Media3/ExoPlayer/WorkManager codec isolation), 10 GiB 4K Local Video Cap Raise, Hide AI/Gemini/Ask Photos, Hide Google One/Storage/Memories/Print promos, Remove Telemetry, Only DCIM/Camera counts as Camera, DCIM Backup Control, Independent Media Scanner, Clean-Room SQLite Tokenizer Timeline Filter, Local Duplicate Hash Inspector, Dynamic AMOLED Pure Black, 120Hz High Refresh Rate with Cached Thermal Guard, Viewer Brightness Boost, Keep Screen On, OLED Night Dimmer, Disable Haptics, Lossless EXIF/GPS Privacy Scrubber & Preview, Share Link Sanitizer, Double-Back Exit Guard, Safe Cache Cleaner (.nomedia + Low-RAM Trim), Biometric/PIN App Lock, Recents Shield, MicroG-RE Support, and Side-by-Side Clone.",
           "apkFileType": "APK",
           "appIconColor": "#4285F4",
           "signatures": [
@@ -7055,46 +6827,6 @@
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": 32,
-              "description": null
-            },
-            {
-              "version": null,
-              "versionCodes": null,
-              "isExperimental": true,
-              "minSdk": 26,
-              "description": null
-            }
-          ]
-        }
-      ],
-      "options": []
-    },
-    {
-      "name": "Google Photos toolkit",
-      "description": "Enables the Native Media Toolkit, local WebView Toolkit bridge, and resumable Batch Export Queue inside Photos X0R.",
-      "default": true,
-      "category": "MicroG & System",
-      "compatiblePackages": [
-        {
-          "packageName": "com.google.android.apps.photos",
-          "name": "Google Photos",
-          "description": "Customize Google Photos with Photos X0R (55 non-root clean-room patches, Aurora X0R v4.0 · 222 languages + 26 variants, 17 RTL): Generation-Isolated Pixel Device Profile Engine (Pixel XL / Pixel 5 / Pixel 9 Pro XL / Stock), Hide AI/Gemini/Ask Photos, Hide Google One/Storage/Memories/Print promos, Remove Telemetry, Only DCIM/Camera counts as Camera, DCIM Backup Control, Independent Media Scanner, Clean-Room SQLite Tokenizer Timeline Filter, Local Duplicate Hash Inspector, Dynamic AMOLED Pure Black, Grayscale Monochrome Viewing, Custom UI Font Scale, Viewer Brightness Boost, Viewer Orientation Lock, Unified EXIF/GPS Privacy & Display HUD, Video Loudness Normalizer, Gallery Session Timer & Eye-Rest Guard, 120Hz with Thermal/Battery Governor, OLED Night Comfort Dimmer (App & Viewer-Only), WCAG AA High-Contrast Date Headers, Low-Memory Thumbnail Trim Guard, Lossless EXIF/GPS Scrubber, Offline Photo & Album Notes Vault (Search + Export), .nomedia Cache Shield, Per-App Proxy Router, Headphone Auto-Pause, Metered Backup Reminder, Share Link Sanitizer, Biometric/PIN App Lock, Recents Shield, MicroG-RE Support, and Side-by-Side Clone.",
-          "apkFileType": "APK",
-          "appIconColor": "#4285F4",
-          "signatures": [
-            "5aad2bee6db95d17e05a08d7d1e64c10a1511879154483916b6ae6c7fd9cb0c6",
-            "3d7a1223019aa39d9ea0e3436ab7c0896bfb4fb679f4de5fe7c23f326c8f994a"
-          ],
-          "formFactor": "MOBILE",
-          "targets": [
-            {
-              "version": "8.3.0.1035852144",
-              "versionCodes": {
-                "ARM64_V8A": 52801740,
-                "X86_64": 52801740
-              },
-              "isExperimental": false,
-              "minSdk": 26,
               "description": null
             },
             {
@@ -7236,86 +6968,6 @@
       "options": []
     },
     {
-      "name": "Grayscale monochrome viewing mode",
-      "description": "Applies a hardware-accelerated B&W grayscale layer across Google Photos for tonal composition checks and eye comfort (live toggleable in Photos X0R).",
-      "default": false,
-      "category": "Viewer & Display",
-      "compatiblePackages": [
-        {
-          "packageName": "com.google.android.apps.photos",
-          "name": "Google Photos",
-          "description": "Customize Google Photos with Photos X0R (55 non-root clean-room patches, Aurora X0R v4.0 · 222 languages + 26 variants, 17 RTL): Generation-Isolated Pixel Device Profile Engine (Pixel XL / Pixel 5 / Pixel 9 Pro XL / Stock), Hide AI/Gemini/Ask Photos, Hide Google One/Storage/Memories/Print promos, Remove Telemetry, Only DCIM/Camera counts as Camera, DCIM Backup Control, Independent Media Scanner, Clean-Room SQLite Tokenizer Timeline Filter, Local Duplicate Hash Inspector, Dynamic AMOLED Pure Black, Grayscale Monochrome Viewing, Custom UI Font Scale, Viewer Brightness Boost, Viewer Orientation Lock, Unified EXIF/GPS Privacy & Display HUD, Video Loudness Normalizer, Gallery Session Timer & Eye-Rest Guard, 120Hz with Thermal/Battery Governor, OLED Night Comfort Dimmer (App & Viewer-Only), WCAG AA High-Contrast Date Headers, Low-Memory Thumbnail Trim Guard, Lossless EXIF/GPS Scrubber, Offline Photo & Album Notes Vault (Search + Export), .nomedia Cache Shield, Per-App Proxy Router, Headphone Auto-Pause, Metered Backup Reminder, Share Link Sanitizer, Biometric/PIN App Lock, Recents Shield, MicroG-RE Support, and Side-by-Side Clone.",
-          "apkFileType": "APK",
-          "appIconColor": "#4285F4",
-          "signatures": [
-            "5aad2bee6db95d17e05a08d7d1e64c10a1511879154483916b6ae6c7fd9cb0c6",
-            "3d7a1223019aa39d9ea0e3436ab7c0896bfb4fb679f4de5fe7c23f326c8f994a"
-          ],
-          "formFactor": "MOBILE",
-          "targets": [
-            {
-              "version": "8.3.0.1035852144",
-              "versionCodes": {
-                "ARM64_V8A": 52801740,
-                "X86_64": 52801740
-              },
-              "isExperimental": false,
-              "minSdk": 26,
-              "description": null
-            },
-            {
-              "version": null,
-              "versionCodes": null,
-              "isExperimental": true,
-              "minSdk": 26,
-              "description": null
-            }
-          ]
-        }
-      ],
-      "options": []
-    },
-    {
-      "name": "Headphone disconnect auto-pause",
-      "description": "Listens for ACTION_AUDIO_BECOMING_NOISY (API 33+ RECEIVER_NOT_EXPORTED) and pauses video playback cleanly when headphones disconnect.",
-      "default": true,
-      "category": "MicroG & System",
-      "compatiblePackages": [
-        {
-          "packageName": "com.google.android.apps.photos",
-          "name": "Google Photos",
-          "description": "Customize Google Photos with Photos X0R (55 non-root clean-room patches, Aurora X0R v4.0 · 222 languages + 26 variants, 17 RTL): Generation-Isolated Pixel Device Profile Engine (Pixel XL / Pixel 5 / Pixel 9 Pro XL / Stock), Hide AI/Gemini/Ask Photos, Hide Google One/Storage/Memories/Print promos, Remove Telemetry, Only DCIM/Camera counts as Camera, DCIM Backup Control, Independent Media Scanner, Clean-Room SQLite Tokenizer Timeline Filter, Local Duplicate Hash Inspector, Dynamic AMOLED Pure Black, Grayscale Monochrome Viewing, Custom UI Font Scale, Viewer Brightness Boost, Viewer Orientation Lock, Unified EXIF/GPS Privacy & Display HUD, Video Loudness Normalizer, Gallery Session Timer & Eye-Rest Guard, 120Hz with Thermal/Battery Governor, OLED Night Comfort Dimmer (App & Viewer-Only), WCAG AA High-Contrast Date Headers, Low-Memory Thumbnail Trim Guard, Lossless EXIF/GPS Scrubber, Offline Photo & Album Notes Vault (Search + Export), .nomedia Cache Shield, Per-App Proxy Router, Headphone Auto-Pause, Metered Backup Reminder, Share Link Sanitizer, Biometric/PIN App Lock, Recents Shield, MicroG-RE Support, and Side-by-Side Clone.",
-          "apkFileType": "APK",
-          "appIconColor": "#4285F4",
-          "signatures": [
-            "5aad2bee6db95d17e05a08d7d1e64c10a1511879154483916b6ae6c7fd9cb0c6",
-            "3d7a1223019aa39d9ea0e3436ab7c0896bfb4fb679f4de5fe7c23f326c8f994a"
-          ],
-          "formFactor": "MOBILE",
-          "targets": [
-            {
-              "version": "8.3.0.1035852144",
-              "versionCodes": {
-                "ARM64_V8A": 52801740,
-                "X86_64": 52801740
-              },
-              "isExperimental": false,
-              "minSdk": 26,
-              "description": null
-            },
-            {
-              "version": null,
-              "versionCodes": null,
-              "isExperimental": true,
-              "minSdk": 26,
-              "description": null
-            }
-          ]
-        }
-      ],
-      "options": []
-    },
-    {
       "name": "Hidden categories & Surprise Me",
       "description": "Bundles KazeXor's curated 260+ categorized Netflix genre catalog (12 genre groups) with multi-token search, favorites, and a Surprise Me launcher shortcut in Netflix X0R Settings.",
       "default": true,
@@ -7361,7 +7013,7 @@
         {
           "packageName": "com.google.android.apps.photos",
           "name": "Google Photos",
-          "description": "Customize Google Photos with Photos X0R (55 non-root clean-room patches, Aurora X0R v4.0 · 222 languages + 26 variants, 17 RTL): Generation-Isolated Pixel Device Profile Engine (Pixel XL / Pixel 5 / Pixel 9 Pro XL / Stock), Hide AI/Gemini/Ask Photos, Hide Google One/Storage/Memories/Print promos, Remove Telemetry, Only DCIM/Camera counts as Camera, DCIM Backup Control, Independent Media Scanner, Clean-Room SQLite Tokenizer Timeline Filter, Local Duplicate Hash Inspector, Dynamic AMOLED Pure Black, Grayscale Monochrome Viewing, Custom UI Font Scale, Viewer Brightness Boost, Viewer Orientation Lock, Unified EXIF/GPS Privacy & Display HUD, Video Loudness Normalizer, Gallery Session Timer & Eye-Rest Guard, 120Hz with Thermal/Battery Governor, OLED Night Comfort Dimmer (App & Viewer-Only), WCAG AA High-Contrast Date Headers, Low-Memory Thumbnail Trim Guard, Lossless EXIF/GPS Scrubber, Offline Photo & Album Notes Vault (Search + Export), .nomedia Cache Shield, Per-App Proxy Router, Headphone Auto-Pause, Metered Backup Reminder, Share Link Sanitizer, Biometric/PIN App Lock, Recents Shield, MicroG-RE Support, and Side-by-Side Clone.",
+          "description": "Customize Google Photos with Photos X0R (34 focused, zero-bloat non-root patches, Aurora X0R v4.0 · 222 languages + 26 variants, 17 RTL): Auto Pixel XL 4K Unlimited Original Device Profile Engine (with Media3/ExoPlayer/WorkManager codec isolation), 10 GiB 4K Local Video Cap Raise, Hide AI/Gemini/Ask Photos, Hide Google One/Storage/Memories/Print promos, Remove Telemetry, Only DCIM/Camera counts as Camera, DCIM Backup Control, Independent Media Scanner, Clean-Room SQLite Tokenizer Timeline Filter, Local Duplicate Hash Inspector, Dynamic AMOLED Pure Black, 120Hz High Refresh Rate with Cached Thermal Guard, Viewer Brightness Boost, Keep Screen On, OLED Night Dimmer, Disable Haptics, Lossless EXIF/GPS Privacy Scrubber & Preview, Share Link Sanitizer, Double-Back Exit Guard, Safe Cache Cleaner (.nomedia + Low-RAM Trim), Biometric/PIN App Lock, Recents Shield, MicroG-RE Support, and Side-by-Side Clone.",
           "apkFileType": "APK",
           "appIconColor": "#4285F4",
           "signatures": [
@@ -7503,7 +7155,7 @@
         {
           "packageName": "com.google.android.apps.photos",
           "name": "Google Photos",
-          "description": "Customize Google Photos with Photos X0R (55 non-root clean-room patches, Aurora X0R v4.0 · 222 languages + 26 variants, 17 RTL): Generation-Isolated Pixel Device Profile Engine (Pixel XL / Pixel 5 / Pixel 9 Pro XL / Stock), Hide AI/Gemini/Ask Photos, Hide Google One/Storage/Memories/Print promos, Remove Telemetry, Only DCIM/Camera counts as Camera, DCIM Backup Control, Independent Media Scanner, Clean-Room SQLite Tokenizer Timeline Filter, Local Duplicate Hash Inspector, Dynamic AMOLED Pure Black, Grayscale Monochrome Viewing, Custom UI Font Scale, Viewer Brightness Boost, Viewer Orientation Lock, Unified EXIF/GPS Privacy & Display HUD, Video Loudness Normalizer, Gallery Session Timer & Eye-Rest Guard, 120Hz with Thermal/Battery Governor, OLED Night Comfort Dimmer (App & Viewer-Only), WCAG AA High-Contrast Date Headers, Low-Memory Thumbnail Trim Guard, Lossless EXIF/GPS Scrubber, Offline Photo & Album Notes Vault (Search + Export), .nomedia Cache Shield, Per-App Proxy Router, Headphone Auto-Pause, Metered Backup Reminder, Share Link Sanitizer, Biometric/PIN App Lock, Recents Shield, MicroG-RE Support, and Side-by-Side Clone.",
+          "description": "Customize Google Photos with Photos X0R (34 focused, zero-bloat non-root patches, Aurora X0R v4.0 · 222 languages + 26 variants, 17 RTL): Auto Pixel XL 4K Unlimited Original Device Profile Engine (with Media3/ExoPlayer/WorkManager codec isolation), 10 GiB 4K Local Video Cap Raise, Hide AI/Gemini/Ask Photos, Hide Google One/Storage/Memories/Print promos, Remove Telemetry, Only DCIM/Camera counts as Camera, DCIM Backup Control, Independent Media Scanner, Clean-Room SQLite Tokenizer Timeline Filter, Local Duplicate Hash Inspector, Dynamic AMOLED Pure Black, 120Hz High Refresh Rate with Cached Thermal Guard, Viewer Brightness Boost, Keep Screen On, OLED Night Dimmer, Disable Haptics, Lossless EXIF/GPS Privacy Scrubber & Preview, Share Link Sanitizer, Double-Back Exit Guard, Safe Cache Cleaner (.nomedia + Low-RAM Trim), Biometric/PIN App Lock, Recents Shield, MicroG-RE Support, and Side-by-Side Clone.",
           "apkFileType": "APK",
           "appIconColor": "#4285F4",
           "signatures": [
@@ -7645,7 +7297,7 @@
         {
           "packageName": "com.google.android.apps.photos",
           "name": "Google Photos",
-          "description": "Customize Google Photos with Photos X0R (55 non-root clean-room patches, Aurora X0R v4.0 · 222 languages + 26 variants, 17 RTL): Generation-Isolated Pixel Device Profile Engine (Pixel XL / Pixel 5 / Pixel 9 Pro XL / Stock), Hide AI/Gemini/Ask Photos, Hide Google One/Storage/Memories/Print promos, Remove Telemetry, Only DCIM/Camera counts as Camera, DCIM Backup Control, Independent Media Scanner, Clean-Room SQLite Tokenizer Timeline Filter, Local Duplicate Hash Inspector, Dynamic AMOLED Pure Black, Grayscale Monochrome Viewing, Custom UI Font Scale, Viewer Brightness Boost, Viewer Orientation Lock, Unified EXIF/GPS Privacy & Display HUD, Video Loudness Normalizer, Gallery Session Timer & Eye-Rest Guard, 120Hz with Thermal/Battery Governor, OLED Night Comfort Dimmer (App & Viewer-Only), WCAG AA High-Contrast Date Headers, Low-Memory Thumbnail Trim Guard, Lossless EXIF/GPS Scrubber, Offline Photo & Album Notes Vault (Search + Export), .nomedia Cache Shield, Per-App Proxy Router, Headphone Auto-Pause, Metered Backup Reminder, Share Link Sanitizer, Biometric/PIN App Lock, Recents Shield, MicroG-RE Support, and Side-by-Side Clone.",
+          "description": "Customize Google Photos with Photos X0R (34 focused, zero-bloat non-root patches, Aurora X0R v4.0 · 222 languages + 26 variants, 17 RTL): Auto Pixel XL 4K Unlimited Original Device Profile Engine (with Media3/ExoPlayer/WorkManager codec isolation), 10 GiB 4K Local Video Cap Raise, Hide AI/Gemini/Ask Photos, Hide Google One/Storage/Memories/Print promos, Remove Telemetry, Only DCIM/Camera counts as Camera, DCIM Backup Control, Independent Media Scanner, Clean-Room SQLite Tokenizer Timeline Filter, Local Duplicate Hash Inspector, Dynamic AMOLED Pure Black, 120Hz High Refresh Rate with Cached Thermal Guard, Viewer Brightness Boost, Keep Screen On, OLED Night Dimmer, Disable Haptics, Lossless EXIF/GPS Privacy Scrubber & Preview, Share Link Sanitizer, Double-Back Exit Guard, Safe Cache Cleaner (.nomedia + Low-RAM Trim), Biometric/PIN App Lock, Recents Shield, MicroG-RE Support, and Side-by-Side Clone.",
           "apkFileType": "APK",
           "appIconColor": "#4285F4",
           "signatures": [
@@ -8484,7 +8136,7 @@
         {
           "packageName": "com.google.android.apps.photos",
           "name": "Google Photos",
-          "description": "Customize Google Photos with Photos X0R (55 non-root clean-room patches, Aurora X0R v4.0 · 222 languages + 26 variants, 17 RTL): Generation-Isolated Pixel Device Profile Engine (Pixel XL / Pixel 5 / Pixel 9 Pro XL / Stock), Hide AI/Gemini/Ask Photos, Hide Google One/Storage/Memories/Print promos, Remove Telemetry, Only DCIM/Camera counts as Camera, DCIM Backup Control, Independent Media Scanner, Clean-Room SQLite Tokenizer Timeline Filter, Local Duplicate Hash Inspector, Dynamic AMOLED Pure Black, Grayscale Monochrome Viewing, Custom UI Font Scale, Viewer Brightness Boost, Viewer Orientation Lock, Unified EXIF/GPS Privacy & Display HUD, Video Loudness Normalizer, Gallery Session Timer & Eye-Rest Guard, 120Hz with Thermal/Battery Governor, OLED Night Comfort Dimmer (App & Viewer-Only), WCAG AA High-Contrast Date Headers, Low-Memory Thumbnail Trim Guard, Lossless EXIF/GPS Scrubber, Offline Photo & Album Notes Vault (Search + Export), .nomedia Cache Shield, Per-App Proxy Router, Headphone Auto-Pause, Metered Backup Reminder, Share Link Sanitizer, Biometric/PIN App Lock, Recents Shield, MicroG-RE Support, and Side-by-Side Clone.",
+          "description": "Customize Google Photos with Photos X0R (34 focused, zero-bloat non-root patches, Aurora X0R v4.0 · 222 languages + 26 variants, 17 RTL): Auto Pixel XL 4K Unlimited Original Device Profile Engine (with Media3/ExoPlayer/WorkManager codec isolation), 10 GiB 4K Local Video Cap Raise, Hide AI/Gemini/Ask Photos, Hide Google One/Storage/Memories/Print promos, Remove Telemetry, Only DCIM/Camera counts as Camera, DCIM Backup Control, Independent Media Scanner, Clean-Room SQLite Tokenizer Timeline Filter, Local Duplicate Hash Inspector, Dynamic AMOLED Pure Black, 120Hz High Refresh Rate with Cached Thermal Guard, Viewer Brightness Boost, Keep Screen On, OLED Night Dimmer, Disable Haptics, Lossless EXIF/GPS Privacy Scrubber & Preview, Share Link Sanitizer, Double-Back Exit Guard, Safe Cache Cleaner (.nomedia + Low-RAM Trim), Biometric/PIN App Lock, Recents Shield, MicroG-RE Support, and Side-by-Side Clone.",
           "apkFileType": "APK",
           "appIconColor": "#4285F4",
           "signatures": [
@@ -8941,46 +8593,6 @@
       "options": []
     },
     {
-      "name": "High-contrast timeline date headers (WCAG AA)",
-      "description": "Boosts timeline date header legibility to WCAG AA/AAA contrast ratios with high-contrast pill surfaces and cleanly restores original styling when toggled OFF.",
-      "default": false,
-      "category": "Viewer & Display",
-      "compatiblePackages": [
-        {
-          "packageName": "com.google.android.apps.photos",
-          "name": "Google Photos",
-          "description": "Customize Google Photos with Photos X0R (55 non-root clean-room patches, Aurora X0R v4.0 · 222 languages + 26 variants, 17 RTL): Generation-Isolated Pixel Device Profile Engine (Pixel XL / Pixel 5 / Pixel 9 Pro XL / Stock), Hide AI/Gemini/Ask Photos, Hide Google One/Storage/Memories/Print promos, Remove Telemetry, Only DCIM/Camera counts as Camera, DCIM Backup Control, Independent Media Scanner, Clean-Room SQLite Tokenizer Timeline Filter, Local Duplicate Hash Inspector, Dynamic AMOLED Pure Black, Grayscale Monochrome Viewing, Custom UI Font Scale, Viewer Brightness Boost, Viewer Orientation Lock, Unified EXIF/GPS Privacy & Display HUD, Video Loudness Normalizer, Gallery Session Timer & Eye-Rest Guard, 120Hz with Thermal/Battery Governor, OLED Night Comfort Dimmer (App & Viewer-Only), WCAG AA High-Contrast Date Headers, Low-Memory Thumbnail Trim Guard, Lossless EXIF/GPS Scrubber, Offline Photo & Album Notes Vault (Search + Export), .nomedia Cache Shield, Per-App Proxy Router, Headphone Auto-Pause, Metered Backup Reminder, Share Link Sanitizer, Biometric/PIN App Lock, Recents Shield, MicroG-RE Support, and Side-by-Side Clone.",
-          "apkFileType": "APK",
-          "appIconColor": "#4285F4",
-          "signatures": [
-            "5aad2bee6db95d17e05a08d7d1e64c10a1511879154483916b6ae6c7fd9cb0c6",
-            "3d7a1223019aa39d9ea0e3436ab7c0896bfb4fb679f4de5fe7c23f326c8f994a"
-          ],
-          "formFactor": "MOBILE",
-          "targets": [
-            {
-              "version": "8.3.0.1035852144",
-              "versionCodes": {
-                "ARM64_V8A": 52801740,
-                "X86_64": 52801740
-              },
-              "isExperimental": false,
-              "minSdk": 26,
-              "description": null
-            },
-            {
-              "version": null,
-              "versionCodes": null,
-              "isExperimental": true,
-              "minSdk": 26,
-              "description": null
-            }
-          ]
-        }
-      ],
-      "options": []
-    },
-    {
       "name": "High-quality media",
       "description": "Uploads high-quality photos (92% WebP/JPEG, 1440px+), unlocks 1080p extended camera video recording, and loads full-res photos in History. [Toggle in Settings: Restart]",
       "default": true,
@@ -9236,7 +8848,7 @@
         {
           "packageName": "com.google.android.apps.photos",
           "name": "Google Photos",
-          "description": "Customize Google Photos with Photos X0R (55 non-root clean-room patches, Aurora X0R v4.0 · 222 languages + 26 variants, 17 RTL): Generation-Isolated Pixel Device Profile Engine (Pixel XL / Pixel 5 / Pixel 9 Pro XL / Stock), Hide AI/Gemini/Ask Photos, Hide Google One/Storage/Memories/Print promos, Remove Telemetry, Only DCIM/Camera counts as Camera, DCIM Backup Control, Independent Media Scanner, Clean-Room SQLite Tokenizer Timeline Filter, Local Duplicate Hash Inspector, Dynamic AMOLED Pure Black, Grayscale Monochrome Viewing, Custom UI Font Scale, Viewer Brightness Boost, Viewer Orientation Lock, Unified EXIF/GPS Privacy & Display HUD, Video Loudness Normalizer, Gallery Session Timer & Eye-Rest Guard, 120Hz with Thermal/Battery Governor, OLED Night Comfort Dimmer (App & Viewer-Only), WCAG AA High-Contrast Date Headers, Low-Memory Thumbnail Trim Guard, Lossless EXIF/GPS Scrubber, Offline Photo & Album Notes Vault (Search + Export), .nomedia Cache Shield, Per-App Proxy Router, Headphone Auto-Pause, Metered Backup Reminder, Share Link Sanitizer, Biometric/PIN App Lock, Recents Shield, MicroG-RE Support, and Side-by-Side Clone.",
+          "description": "Customize Google Photos with Photos X0R (34 focused, zero-bloat non-root patches, Aurora X0R v4.0 · 222 languages + 26 variants, 17 RTL): Auto Pixel XL 4K Unlimited Original Device Profile Engine (with Media3/ExoPlayer/WorkManager codec isolation), 10 GiB 4K Local Video Cap Raise, Hide AI/Gemini/Ask Photos, Hide Google One/Storage/Memories/Print promos, Remove Telemetry, Only DCIM/Camera counts as Camera, DCIM Backup Control, Independent Media Scanner, Clean-Room SQLite Tokenizer Timeline Filter, Local Duplicate Hash Inspector, Dynamic AMOLED Pure Black, 120Hz High Refresh Rate with Cached Thermal Guard, Viewer Brightness Boost, Keep Screen On, OLED Night Dimmer, Disable Haptics, Lossless EXIF/GPS Privacy Scrubber & Preview, Share Link Sanitizer, Double-Back Exit Guard, Safe Cache Cleaner (.nomedia + Low-RAM Trim), Biometric/PIN App Lock, Recents Shield, MicroG-RE Support, and Side-by-Side Clone.",
           "apkFileType": "APK",
           "appIconColor": "#4285F4",
           "signatures": [
@@ -9360,7 +8972,7 @@
         {
           "packageName": "com.google.android.apps.photos",
           "name": "Google Photos",
-          "description": "Customize Google Photos with Photos X0R (55 non-root clean-room patches, Aurora X0R v4.0 · 222 languages + 26 variants, 17 RTL): Generation-Isolated Pixel Device Profile Engine (Pixel XL / Pixel 5 / Pixel 9 Pro XL / Stock), Hide AI/Gemini/Ask Photos, Hide Google One/Storage/Memories/Print promos, Remove Telemetry, Only DCIM/Camera counts as Camera, DCIM Backup Control, Independent Media Scanner, Clean-Room SQLite Tokenizer Timeline Filter, Local Duplicate Hash Inspector, Dynamic AMOLED Pure Black, Grayscale Monochrome Viewing, Custom UI Font Scale, Viewer Brightness Boost, Viewer Orientation Lock, Unified EXIF/GPS Privacy & Display HUD, Video Loudness Normalizer, Gallery Session Timer & Eye-Rest Guard, 120Hz with Thermal/Battery Governor, OLED Night Comfort Dimmer (App & Viewer-Only), WCAG AA High-Contrast Date Headers, Low-Memory Thumbnail Trim Guard, Lossless EXIF/GPS Scrubber, Offline Photo & Album Notes Vault (Search + Export), .nomedia Cache Shield, Per-App Proxy Router, Headphone Auto-Pause, Metered Backup Reminder, Share Link Sanitizer, Biometric/PIN App Lock, Recents Shield, MicroG-RE Support, and Side-by-Side Clone.",
+          "description": "Customize Google Photos with Photos X0R (34 focused, zero-bloat non-root patches, Aurora X0R v4.0 · 222 languages + 26 variants, 17 RTL): Auto Pixel XL 4K Unlimited Original Device Profile Engine (with Media3/ExoPlayer/WorkManager codec isolation), 10 GiB 4K Local Video Cap Raise, Hide AI/Gemini/Ask Photos, Hide Google One/Storage/Memories/Print promos, Remove Telemetry, Only DCIM/Camera counts as Camera, DCIM Backup Control, Independent Media Scanner, Clean-Room SQLite Tokenizer Timeline Filter, Local Duplicate Hash Inspector, Dynamic AMOLED Pure Black, 120Hz High Refresh Rate with Cached Thermal Guard, Viewer Brightness Boost, Keep Screen On, OLED Night Dimmer, Disable Haptics, Lossless EXIF/GPS Privacy Scrubber & Preview, Share Link Sanitizer, Double-Back Exit Guard, Safe Cache Cleaner (.nomedia + Low-RAM Trim), Biometric/PIN App Lock, Recents Shield, MicroG-RE Support, and Side-by-Side Clone.",
           "apkFileType": "APK",
           "appIconColor": "#4285F4",
           "signatures": [
@@ -9787,7 +9399,7 @@
         {
           "packageName": "com.google.android.apps.photos",
           "name": "Google Photos",
-          "description": "Customize Google Photos with Photos X0R (55 non-root clean-room patches, Aurora X0R v4.0 · 222 languages + 26 variants, 17 RTL): Generation-Isolated Pixel Device Profile Engine (Pixel XL / Pixel 5 / Pixel 9 Pro XL / Stock), Hide AI/Gemini/Ask Photos, Hide Google One/Storage/Memories/Print promos, Remove Telemetry, Only DCIM/Camera counts as Camera, DCIM Backup Control, Independent Media Scanner, Clean-Room SQLite Tokenizer Timeline Filter, Local Duplicate Hash Inspector, Dynamic AMOLED Pure Black, Grayscale Monochrome Viewing, Custom UI Font Scale, Viewer Brightness Boost, Viewer Orientation Lock, Unified EXIF/GPS Privacy & Display HUD, Video Loudness Normalizer, Gallery Session Timer & Eye-Rest Guard, 120Hz with Thermal/Battery Governor, OLED Night Comfort Dimmer (App & Viewer-Only), WCAG AA High-Contrast Date Headers, Low-Memory Thumbnail Trim Guard, Lossless EXIF/GPS Scrubber, Offline Photo & Album Notes Vault (Search + Export), .nomedia Cache Shield, Per-App Proxy Router, Headphone Auto-Pause, Metered Backup Reminder, Share Link Sanitizer, Biometric/PIN App Lock, Recents Shield, MicroG-RE Support, and Side-by-Side Clone.",
+          "description": "Customize Google Photos with Photos X0R (34 focused, zero-bloat non-root patches, Aurora X0R v4.0 · 222 languages + 26 variants, 17 RTL): Auto Pixel XL 4K Unlimited Original Device Profile Engine (with Media3/ExoPlayer/WorkManager codec isolation), 10 GiB 4K Local Video Cap Raise, Hide AI/Gemini/Ask Photos, Hide Google One/Storage/Memories/Print promos, Remove Telemetry, Only DCIM/Camera counts as Camera, DCIM Backup Control, Independent Media Scanner, Clean-Room SQLite Tokenizer Timeline Filter, Local Duplicate Hash Inspector, Dynamic AMOLED Pure Black, 120Hz High Refresh Rate with Cached Thermal Guard, Viewer Brightness Boost, Keep Screen On, OLED Night Dimmer, Disable Haptics, Lossless EXIF/GPS Privacy Scrubber & Preview, Share Link Sanitizer, Double-Back Exit Guard, Safe Cache Cleaner (.nomedia + Low-RAM Trim), Biometric/PIN App Lock, Recents Shield, MicroG-RE Support, and Side-by-Side Clone.",
           "apkFileType": "APK",
           "appIconColor": "#4285F4",
           "signatures": [
@@ -9861,7 +9473,7 @@
         {
           "packageName": "com.google.android.apps.photos",
           "name": "Google Photos",
-          "description": "Customize Google Photos with Photos X0R (55 non-root clean-room patches, Aurora X0R v4.0 · 222 languages + 26 variants, 17 RTL): Generation-Isolated Pixel Device Profile Engine (Pixel XL / Pixel 5 / Pixel 9 Pro XL / Stock), Hide AI/Gemini/Ask Photos, Hide Google One/Storage/Memories/Print promos, Remove Telemetry, Only DCIM/Camera counts as Camera, DCIM Backup Control, Independent Media Scanner, Clean-Room SQLite Tokenizer Timeline Filter, Local Duplicate Hash Inspector, Dynamic AMOLED Pure Black, Grayscale Monochrome Viewing, Custom UI Font Scale, Viewer Brightness Boost, Viewer Orientation Lock, Unified EXIF/GPS Privacy & Display HUD, Video Loudness Normalizer, Gallery Session Timer & Eye-Rest Guard, 120Hz with Thermal/Battery Governor, OLED Night Comfort Dimmer (App & Viewer-Only), WCAG AA High-Contrast Date Headers, Low-Memory Thumbnail Trim Guard, Lossless EXIF/GPS Scrubber, Offline Photo & Album Notes Vault (Search + Export), .nomedia Cache Shield, Per-App Proxy Router, Headphone Auto-Pause, Metered Backup Reminder, Share Link Sanitizer, Biometric/PIN App Lock, Recents Shield, MicroG-RE Support, and Side-by-Side Clone.",
+          "description": "Customize Google Photos with Photos X0R (34 focused, zero-bloat non-root patches, Aurora X0R v4.0 · 222 languages + 26 variants, 17 RTL): Auto Pixel XL 4K Unlimited Original Device Profile Engine (with Media3/ExoPlayer/WorkManager codec isolation), 10 GiB 4K Local Video Cap Raise, Hide AI/Gemini/Ask Photos, Hide Google One/Storage/Memories/Print promos, Remove Telemetry, Only DCIM/Camera counts as Camera, DCIM Backup Control, Independent Media Scanner, Clean-Room SQLite Tokenizer Timeline Filter, Local Duplicate Hash Inspector, Dynamic AMOLED Pure Black, 120Hz High Refresh Rate with Cached Thermal Guard, Viewer Brightness Boost, Keep Screen On, OLED Night Dimmer, Disable Haptics, Lossless EXIF/GPS Privacy Scrubber & Preview, Share Link Sanitizer, Double-Back Exit Guard, Safe Cache Cleaner (.nomedia + Low-RAM Trim), Biometric/PIN App Lock, Recents Shield, MicroG-RE Support, and Side-by-Side Clone.",
           "apkFileType": "APK",
           "appIconColor": "#4285F4",
           "signatures": [
@@ -10268,7 +9880,7 @@
         {
           "packageName": "com.google.android.apps.photos",
           "name": "Google Photos",
-          "description": "Customize Google Photos with Photos X0R (55 non-root clean-room patches, Aurora X0R v4.0 · 222 languages + 26 variants, 17 RTL): Generation-Isolated Pixel Device Profile Engine (Pixel XL / Pixel 5 / Pixel 9 Pro XL / Stock), Hide AI/Gemini/Ask Photos, Hide Google One/Storage/Memories/Print promos, Remove Telemetry, Only DCIM/Camera counts as Camera, DCIM Backup Control, Independent Media Scanner, Clean-Room SQLite Tokenizer Timeline Filter, Local Duplicate Hash Inspector, Dynamic AMOLED Pure Black, Grayscale Monochrome Viewing, Custom UI Font Scale, Viewer Brightness Boost, Viewer Orientation Lock, Unified EXIF/GPS Privacy & Display HUD, Video Loudness Normalizer, Gallery Session Timer & Eye-Rest Guard, 120Hz with Thermal/Battery Governor, OLED Night Comfort Dimmer (App & Viewer-Only), WCAG AA High-Contrast Date Headers, Low-Memory Thumbnail Trim Guard, Lossless EXIF/GPS Scrubber, Offline Photo & Album Notes Vault (Search + Export), .nomedia Cache Shield, Per-App Proxy Router, Headphone Auto-Pause, Metered Backup Reminder, Share Link Sanitizer, Biometric/PIN App Lock, Recents Shield, MicroG-RE Support, and Side-by-Side Clone.",
+          "description": "Customize Google Photos with Photos X0R (34 focused, zero-bloat non-root patches, Aurora X0R v4.0 · 222 languages + 26 variants, 17 RTL): Auto Pixel XL 4K Unlimited Original Device Profile Engine (with Media3/ExoPlayer/WorkManager codec isolation), 10 GiB 4K Local Video Cap Raise, Hide AI/Gemini/Ask Photos, Hide Google One/Storage/Memories/Print promos, Remove Telemetry, Only DCIM/Camera counts as Camera, DCIM Backup Control, Independent Media Scanner, Clean-Room SQLite Tokenizer Timeline Filter, Local Duplicate Hash Inspector, Dynamic AMOLED Pure Black, 120Hz High Refresh Rate with Cached Thermal Guard, Viewer Brightness Boost, Keep Screen On, OLED Night Dimmer, Disable Haptics, Lossless EXIF/GPS Privacy Scrubber & Preview, Share Link Sanitizer, Double-Back Exit Guard, Safe Cache Cleaner (.nomedia + Low-RAM Trim), Biometric/PIN App Lock, Recents Shield, MicroG-RE Support, and Side-by-Side Clone.",
           "apkFileType": "APK",
           "appIconColor": "#4285F4",
           "signatures": [
@@ -10560,46 +10172,6 @@
       "options": []
     },
     {
-      "name": "Low-memory gallery thumbnail trim guard",
-      "description": "Listens to Android ComponentCallbacks2 memory-pressure trim signals and safely trims expired temporary thumbnail cache files under app cache without touching user media.",
-      "default": true,
-      "category": "MicroG & System",
-      "compatiblePackages": [
-        {
-          "packageName": "com.google.android.apps.photos",
-          "name": "Google Photos",
-          "description": "Customize Google Photos with Photos X0R (55 non-root clean-room patches, Aurora X0R v4.0 · 222 languages + 26 variants, 17 RTL): Generation-Isolated Pixel Device Profile Engine (Pixel XL / Pixel 5 / Pixel 9 Pro XL / Stock), Hide AI/Gemini/Ask Photos, Hide Google One/Storage/Memories/Print promos, Remove Telemetry, Only DCIM/Camera counts as Camera, DCIM Backup Control, Independent Media Scanner, Clean-Room SQLite Tokenizer Timeline Filter, Local Duplicate Hash Inspector, Dynamic AMOLED Pure Black, Grayscale Monochrome Viewing, Custom UI Font Scale, Viewer Brightness Boost, Viewer Orientation Lock, Unified EXIF/GPS Privacy & Display HUD, Video Loudness Normalizer, Gallery Session Timer & Eye-Rest Guard, 120Hz with Thermal/Battery Governor, OLED Night Comfort Dimmer (App & Viewer-Only), WCAG AA High-Contrast Date Headers, Low-Memory Thumbnail Trim Guard, Lossless EXIF/GPS Scrubber, Offline Photo & Album Notes Vault (Search + Export), .nomedia Cache Shield, Per-App Proxy Router, Headphone Auto-Pause, Metered Backup Reminder, Share Link Sanitizer, Biometric/PIN App Lock, Recents Shield, MicroG-RE Support, and Side-by-Side Clone.",
-          "apkFileType": "APK",
-          "appIconColor": "#4285F4",
-          "signatures": [
-            "5aad2bee6db95d17e05a08d7d1e64c10a1511879154483916b6ae6c7fd9cb0c6",
-            "3d7a1223019aa39d9ea0e3436ab7c0896bfb4fb679f4de5fe7c23f326c8f994a"
-          ],
-          "formFactor": "MOBILE",
-          "targets": [
-            {
-              "version": "8.3.0.1035852144",
-              "versionCodes": {
-                "ARM64_V8A": 52801740,
-                "X86_64": 52801740
-              },
-              "isExperimental": false,
-              "minSdk": 26,
-              "description": null
-            },
-            {
-              "version": null,
-              "versionCodes": null,
-              "isExperimental": true,
-              "minSdk": 26,
-              "description": null
-            }
-          ]
-        }
-      ],
-      "options": []
-    },
-    {
       "name": "Mark as read from notifications",
       "description": "Adds Mark as read to chat, reaction, message error and missed Zalo call notifications, and Mark all as read when two or more conversations have notifications. Read receipts follow the Hide read receipts setting.",
       "default": true,
@@ -10866,46 +10438,6 @@
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": 32,
-              "description": null
-            },
-            {
-              "version": null,
-              "versionCodes": null,
-              "isExperimental": true,
-              "minSdk": 26,
-              "description": null
-            }
-          ]
-        }
-      ],
-      "options": []
-    },
-    {
-      "name": "Metered cellular backup reminder",
-      "description": "Detects active metered cellular connections on startup and surfaces a once-per-session reminder so large video backups never unexpectedly burn mobile data.",
-      "default": true,
-      "category": "MicroG & System",
-      "compatiblePackages": [
-        {
-          "packageName": "com.google.android.apps.photos",
-          "name": "Google Photos",
-          "description": "Customize Google Photos with Photos X0R (55 non-root clean-room patches, Aurora X0R v4.0 · 222 languages + 26 variants, 17 RTL): Generation-Isolated Pixel Device Profile Engine (Pixel XL / Pixel 5 / Pixel 9 Pro XL / Stock), Hide AI/Gemini/Ask Photos, Hide Google One/Storage/Memories/Print promos, Remove Telemetry, Only DCIM/Camera counts as Camera, DCIM Backup Control, Independent Media Scanner, Clean-Room SQLite Tokenizer Timeline Filter, Local Duplicate Hash Inspector, Dynamic AMOLED Pure Black, Grayscale Monochrome Viewing, Custom UI Font Scale, Viewer Brightness Boost, Viewer Orientation Lock, Unified EXIF/GPS Privacy & Display HUD, Video Loudness Normalizer, Gallery Session Timer & Eye-Rest Guard, 120Hz with Thermal/Battery Governor, OLED Night Comfort Dimmer (App & Viewer-Only), WCAG AA High-Contrast Date Headers, Low-Memory Thumbnail Trim Guard, Lossless EXIF/GPS Scrubber, Offline Photo & Album Notes Vault (Search + Export), .nomedia Cache Shield, Per-App Proxy Router, Headphone Auto-Pause, Metered Backup Reminder, Share Link Sanitizer, Biometric/PIN App Lock, Recents Shield, MicroG-RE Support, and Side-by-Side Clone.",
-          "apkFileType": "APK",
-          "appIconColor": "#4285F4",
-          "signatures": [
-            "5aad2bee6db95d17e05a08d7d1e64c10a1511879154483916b6ae6c7fd9cb0c6",
-            "3d7a1223019aa39d9ea0e3436ab7c0896bfb4fb679f4de5fe7c23f326c8f994a"
-          ],
-          "formFactor": "MOBILE",
-          "targets": [
-            {
-              "version": "8.3.0.1035852144",
-              "versionCodes": {
-                "ARM64_V8A": 52801740,
-                "X86_64": 52801740
-              },
-              "isExperimental": false,
-              "minSdk": 26,
               "description": null
             },
             {
@@ -11662,13 +11194,13 @@
     {
       "name": "OLED night comfort dimmer",
       "description": "Adds an adjustable (0-65%) warm-amber or pure-dim touch-passthrough night filter supporting both full-app and viewer-only scope with optional 20:00-06:00 dusk-to-dawn scheduling.",
-      "default": true,
+      "default": false,
       "category": "Viewer & Display",
       "compatiblePackages": [
         {
           "packageName": "com.google.android.apps.photos",
           "name": "Google Photos",
-          "description": "Customize Google Photos with Photos X0R (55 non-root clean-room patches, Aurora X0R v4.0 · 222 languages + 26 variants, 17 RTL): Generation-Isolated Pixel Device Profile Engine (Pixel XL / Pixel 5 / Pixel 9 Pro XL / Stock), Hide AI/Gemini/Ask Photos, Hide Google One/Storage/Memories/Print promos, Remove Telemetry, Only DCIM/Camera counts as Camera, DCIM Backup Control, Independent Media Scanner, Clean-Room SQLite Tokenizer Timeline Filter, Local Duplicate Hash Inspector, Dynamic AMOLED Pure Black, Grayscale Monochrome Viewing, Custom UI Font Scale, Viewer Brightness Boost, Viewer Orientation Lock, Unified EXIF/GPS Privacy & Display HUD, Video Loudness Normalizer, Gallery Session Timer & Eye-Rest Guard, 120Hz with Thermal/Battery Governor, OLED Night Comfort Dimmer (App & Viewer-Only), WCAG AA High-Contrast Date Headers, Low-Memory Thumbnail Trim Guard, Lossless EXIF/GPS Scrubber, Offline Photo & Album Notes Vault (Search + Export), .nomedia Cache Shield, Per-App Proxy Router, Headphone Auto-Pause, Metered Backup Reminder, Share Link Sanitizer, Biometric/PIN App Lock, Recents Shield, MicroG-RE Support, and Side-by-Side Clone.",
+          "description": "Customize Google Photos with Photos X0R (34 focused, zero-bloat non-root patches, Aurora X0R v4.0 · 222 languages + 26 variants, 17 RTL): Auto Pixel XL 4K Unlimited Original Device Profile Engine (with Media3/ExoPlayer/WorkManager codec isolation), 10 GiB 4K Local Video Cap Raise, Hide AI/Gemini/Ask Photos, Hide Google One/Storage/Memories/Print promos, Remove Telemetry, Only DCIM/Camera counts as Camera, DCIM Backup Control, Independent Media Scanner, Clean-Room SQLite Tokenizer Timeline Filter, Local Duplicate Hash Inspector, Dynamic AMOLED Pure Black, 120Hz High Refresh Rate with Cached Thermal Guard, Viewer Brightness Boost, Keep Screen On, OLED Night Dimmer, Disable Haptics, Lossless EXIF/GPS Privacy Scrubber & Preview, Share Link Sanitizer, Double-Back Exit Guard, Safe Cache Cleaner (.nomedia + Low-RAM Trim), Biometric/PIN App Lock, Recents Shield, MicroG-RE Support, and Side-by-Side Clone.",
           "apkFileType": "APK",
           "appIconColor": "#4285F4",
           "signatures": [
@@ -11892,46 +11424,6 @@
       ]
     },
     {
-      "name": "Offline photo & album notes vault",
-      "description": "Adds a 100% offline, sanitized private photo journal & trip notes vault (up to 100 entries with search, timestamps, JSON & plain-text export) inside Photos X0R with zero cloud upload.",
-      "default": true,
-      "category": "Privacy & Security",
-      "compatiblePackages": [
-        {
-          "packageName": "com.google.android.apps.photos",
-          "name": "Google Photos",
-          "description": "Customize Google Photos with Photos X0R (55 non-root clean-room patches, Aurora X0R v4.0 · 222 languages + 26 variants, 17 RTL): Generation-Isolated Pixel Device Profile Engine (Pixel XL / Pixel 5 / Pixel 9 Pro XL / Stock), Hide AI/Gemini/Ask Photos, Hide Google One/Storage/Memories/Print promos, Remove Telemetry, Only DCIM/Camera counts as Camera, DCIM Backup Control, Independent Media Scanner, Clean-Room SQLite Tokenizer Timeline Filter, Local Duplicate Hash Inspector, Dynamic AMOLED Pure Black, Grayscale Monochrome Viewing, Custom UI Font Scale, Viewer Brightness Boost, Viewer Orientation Lock, Unified EXIF/GPS Privacy & Display HUD, Video Loudness Normalizer, Gallery Session Timer & Eye-Rest Guard, 120Hz with Thermal/Battery Governor, OLED Night Comfort Dimmer (App & Viewer-Only), WCAG AA High-Contrast Date Headers, Low-Memory Thumbnail Trim Guard, Lossless EXIF/GPS Scrubber, Offline Photo & Album Notes Vault (Search + Export), .nomedia Cache Shield, Per-App Proxy Router, Headphone Auto-Pause, Metered Backup Reminder, Share Link Sanitizer, Biometric/PIN App Lock, Recents Shield, MicroG-RE Support, and Side-by-Side Clone.",
-          "apkFileType": "APK",
-          "appIconColor": "#4285F4",
-          "signatures": [
-            "5aad2bee6db95d17e05a08d7d1e64c10a1511879154483916b6ae6c7fd9cb0c6",
-            "3d7a1223019aa39d9ea0e3436ab7c0896bfb4fb679f4de5fe7c23f326c8f994a"
-          ],
-          "formFactor": "MOBILE",
-          "targets": [
-            {
-              "version": "8.3.0.1035852144",
-              "versionCodes": {
-                "ARM64_V8A": 52801740,
-                "X86_64": 52801740
-              },
-              "isExperimental": false,
-              "minSdk": 26,
-              "description": null
-            },
-            {
-              "version": null,
-              "versionCodes": null,
-              "isExperimental": true,
-              "minSdk": 26,
-              "description": null
-            }
-          ]
-        }
-      ],
-      "options": []
-    },
-    {
       "name": "On-device image OCR",
       "description": "Zero-bloat on-device text & VietQR bank-account extraction from Zalo photos via message long-press menu and a quick OCR pill inside the full-screen image viewer, with 1-tap copy and Google Lens fallback.",
       "default": true,
@@ -12008,7 +11500,7 @@
         {
           "packageName": "com.google.android.apps.photos",
           "name": "Google Photos",
-          "description": "Customize Google Photos with Photos X0R (55 non-root clean-room patches, Aurora X0R v4.0 · 222 languages + 26 variants, 17 RTL): Generation-Isolated Pixel Device Profile Engine (Pixel XL / Pixel 5 / Pixel 9 Pro XL / Stock), Hide AI/Gemini/Ask Photos, Hide Google One/Storage/Memories/Print promos, Remove Telemetry, Only DCIM/Camera counts as Camera, DCIM Backup Control, Independent Media Scanner, Clean-Room SQLite Tokenizer Timeline Filter, Local Duplicate Hash Inspector, Dynamic AMOLED Pure Black, Grayscale Monochrome Viewing, Custom UI Font Scale, Viewer Brightness Boost, Viewer Orientation Lock, Unified EXIF/GPS Privacy & Display HUD, Video Loudness Normalizer, Gallery Session Timer & Eye-Rest Guard, 120Hz with Thermal/Battery Governor, OLED Night Comfort Dimmer (App & Viewer-Only), WCAG AA High-Contrast Date Headers, Low-Memory Thumbnail Trim Guard, Lossless EXIF/GPS Scrubber, Offline Photo & Album Notes Vault (Search + Export), .nomedia Cache Shield, Per-App Proxy Router, Headphone Auto-Pause, Metered Backup Reminder, Share Link Sanitizer, Biometric/PIN App Lock, Recents Shield, MicroG-RE Support, and Side-by-Side Clone.",
+          "description": "Customize Google Photos with Photos X0R (34 focused, zero-bloat non-root patches, Aurora X0R v4.0 · 222 languages + 26 variants, 17 RTL): Auto Pixel XL 4K Unlimited Original Device Profile Engine (with Media3/ExoPlayer/WorkManager codec isolation), 10 GiB 4K Local Video Cap Raise, Hide AI/Gemini/Ask Photos, Hide Google One/Storage/Memories/Print promos, Remove Telemetry, Only DCIM/Camera counts as Camera, DCIM Backup Control, Independent Media Scanner, Clean-Room SQLite Tokenizer Timeline Filter, Local Duplicate Hash Inspector, Dynamic AMOLED Pure Black, 120Hz High Refresh Rate with Cached Thermal Guard, Viewer Brightness Boost, Keep Screen On, OLED Night Dimmer, Disable Haptics, Lossless EXIF/GPS Privacy Scrubber & Preview, Share Link Sanitizer, Double-Back Exit Guard, Safe Cache Cleaner (.nomedia + Low-RAM Trim), Biometric/PIN App Lock, Recents Shield, MicroG-RE Support, and Side-by-Side Clone.",
           "apkFileType": "APK",
           "appIconColor": "#4285F4",
           "signatures": [
@@ -12225,46 +11717,6 @@
       "options": []
     },
     {
-      "name": "Per-app HTTP & SOCKS5 proxy router",
-      "description": "Routes in-app Java HTTP/HTTPS/SOCKS5 network requests through your configured proxy endpoint while bypassing localhost cleanly without root.",
-      "default": false,
-      "category": "MicroG & System",
-      "compatiblePackages": [
-        {
-          "packageName": "com.google.android.apps.photos",
-          "name": "Google Photos",
-          "description": "Customize Google Photos with Photos X0R (55 non-root clean-room patches, Aurora X0R v4.0 · 222 languages + 26 variants, 17 RTL): Generation-Isolated Pixel Device Profile Engine (Pixel XL / Pixel 5 / Pixel 9 Pro XL / Stock), Hide AI/Gemini/Ask Photos, Hide Google One/Storage/Memories/Print promos, Remove Telemetry, Only DCIM/Camera counts as Camera, DCIM Backup Control, Independent Media Scanner, Clean-Room SQLite Tokenizer Timeline Filter, Local Duplicate Hash Inspector, Dynamic AMOLED Pure Black, Grayscale Monochrome Viewing, Custom UI Font Scale, Viewer Brightness Boost, Viewer Orientation Lock, Unified EXIF/GPS Privacy & Display HUD, Video Loudness Normalizer, Gallery Session Timer & Eye-Rest Guard, 120Hz with Thermal/Battery Governor, OLED Night Comfort Dimmer (App & Viewer-Only), WCAG AA High-Contrast Date Headers, Low-Memory Thumbnail Trim Guard, Lossless EXIF/GPS Scrubber, Offline Photo & Album Notes Vault (Search + Export), .nomedia Cache Shield, Per-App Proxy Router, Headphone Auto-Pause, Metered Backup Reminder, Share Link Sanitizer, Biometric/PIN App Lock, Recents Shield, MicroG-RE Support, and Side-by-Side Clone.",
-          "apkFileType": "APK",
-          "appIconColor": "#4285F4",
-          "signatures": [
-            "5aad2bee6db95d17e05a08d7d1e64c10a1511879154483916b6ae6c7fd9cb0c6",
-            "3d7a1223019aa39d9ea0e3436ab7c0896bfb4fb679f4de5fe7c23f326c8f994a"
-          ],
-          "formFactor": "MOBILE",
-          "targets": [
-            {
-              "version": "8.3.0.1035852144",
-              "versionCodes": {
-                "ARM64_V8A": 52801740,
-                "X86_64": 52801740
-              },
-              "isExperimental": false,
-              "minSdk": 26,
-              "description": null
-            },
-            {
-              "version": null,
-              "versionCodes": null,
-              "isExperimental": true,
-              "minSdk": 26,
-              "description": null
-            }
-          ]
-        }
-      ],
-      "options": []
-    },
-    {
       "name": "Per-app SOCKS5 / HTTP proxy",
       "description": "Routes Netflix's Java/OkHttp & HttpURLConnection traffic through a configurable SOCKS5 or HTTP proxy (with optional auth) live in Settings without system-wide VPN. [Toggle in Settings: Live]",
       "default": false,
@@ -12444,61 +11896,6 @@
           "type": "boolean (Kotlin reflection is not available)",
           "default": false,
           "values": null
-        }
-      ]
-    },
-    {
-      "name": "Phenotype flag manager",
-      "description": "Enables the in-app Phenotype Flag Manager, curated feature flag presets (Ultra Pixel, Modern UI, Editor), and automatic curated flag overrides on startup.",
-      "default": false,
-      "category": "MicroG & System",
-      "compatiblePackages": [
-        {
-          "packageName": "com.google.android.apps.photos",
-          "name": "Google Photos",
-          "description": "Customize Google Photos with Photos X0R (55 non-root clean-room patches, Aurora X0R v4.0 · 222 languages + 26 variants, 17 RTL): Generation-Isolated Pixel Device Profile Engine (Pixel XL / Pixel 5 / Pixel 9 Pro XL / Stock), Hide AI/Gemini/Ask Photos, Hide Google One/Storage/Memories/Print promos, Remove Telemetry, Only DCIM/Camera counts as Camera, DCIM Backup Control, Independent Media Scanner, Clean-Room SQLite Tokenizer Timeline Filter, Local Duplicate Hash Inspector, Dynamic AMOLED Pure Black, Grayscale Monochrome Viewing, Custom UI Font Scale, Viewer Brightness Boost, Viewer Orientation Lock, Unified EXIF/GPS Privacy & Display HUD, Video Loudness Normalizer, Gallery Session Timer & Eye-Rest Guard, 120Hz with Thermal/Battery Governor, OLED Night Comfort Dimmer (App & Viewer-Only), WCAG AA High-Contrast Date Headers, Low-Memory Thumbnail Trim Guard, Lossless EXIF/GPS Scrubber, Offline Photo & Album Notes Vault (Search + Export), .nomedia Cache Shield, Per-App Proxy Router, Headphone Auto-Pause, Metered Backup Reminder, Share Link Sanitizer, Biometric/PIN App Lock, Recents Shield, MicroG-RE Support, and Side-by-Side Clone.",
-          "apkFileType": "APK",
-          "appIconColor": "#4285F4",
-          "signatures": [
-            "5aad2bee6db95d17e05a08d7d1e64c10a1511879154483916b6ae6c7fd9cb0c6",
-            "3d7a1223019aa39d9ea0e3436ab7c0896bfb4fb679f4de5fe7c23f326c8f994a"
-          ],
-          "formFactor": "MOBILE",
-          "targets": [
-            {
-              "version": "8.3.0.1035852144",
-              "versionCodes": {
-                "ARM64_V8A": 52801740,
-                "X86_64": 52801740
-              },
-              "isExperimental": false,
-              "minSdk": 26,
-              "description": null
-            },
-            {
-              "version": null,
-              "versionCodes": null,
-              "isExperimental": true,
-              "minSdk": 26,
-              "description": null
-            }
-          ]
-        }
-      ],
-      "options": [
-        {
-          "key": "phenotypePreset",
-          "title": "Initial Phenotype preset",
-          "description": "Curated feature flag preset applied automatically on startup (also switchable live in Photos X0R).",
-          "required": true,
-          "type": "java.lang.String (Kotlin reflection is not available)",
-          "default": "none",
-          "values": {
-            "None (Manual)": "none",
-            "Ultra Pixel (HDR & RAW)": "ultra_pixel",
-            "Modern UI (Floating Bar & Carousel)": "modern_ui",
-            "Pro Editor (Tone & Depth)": "editor"
-          }
         }
       ]
     },
@@ -12729,46 +12126,6 @@
       "options": []
     },
     {
-      "name": "Prevent temp cache gallery pollution (.nomedia)",
-      "description": "Maintains .nomedia markers inside Photos X0R external cache directories so temporary scrubbed thumbnails never duplicate in Gallery.",
-      "default": true,
-      "category": "Privacy & Security",
-      "compatiblePackages": [
-        {
-          "packageName": "com.google.android.apps.photos",
-          "name": "Google Photos",
-          "description": "Customize Google Photos with Photos X0R (55 non-root clean-room patches, Aurora X0R v4.0 · 222 languages + 26 variants, 17 RTL): Generation-Isolated Pixel Device Profile Engine (Pixel XL / Pixel 5 / Pixel 9 Pro XL / Stock), Hide AI/Gemini/Ask Photos, Hide Google One/Storage/Memories/Print promos, Remove Telemetry, Only DCIM/Camera counts as Camera, DCIM Backup Control, Independent Media Scanner, Clean-Room SQLite Tokenizer Timeline Filter, Local Duplicate Hash Inspector, Dynamic AMOLED Pure Black, Grayscale Monochrome Viewing, Custom UI Font Scale, Viewer Brightness Boost, Viewer Orientation Lock, Unified EXIF/GPS Privacy & Display HUD, Video Loudness Normalizer, Gallery Session Timer & Eye-Rest Guard, 120Hz with Thermal/Battery Governor, OLED Night Comfort Dimmer (App & Viewer-Only), WCAG AA High-Contrast Date Headers, Low-Memory Thumbnail Trim Guard, Lossless EXIF/GPS Scrubber, Offline Photo & Album Notes Vault (Search + Export), .nomedia Cache Shield, Per-App Proxy Router, Headphone Auto-Pause, Metered Backup Reminder, Share Link Sanitizer, Biometric/PIN App Lock, Recents Shield, MicroG-RE Support, and Side-by-Side Clone.",
-          "apkFileType": "APK",
-          "appIconColor": "#4285F4",
-          "signatures": [
-            "5aad2bee6db95d17e05a08d7d1e64c10a1511879154483916b6ae6c7fd9cb0c6",
-            "3d7a1223019aa39d9ea0e3436ab7c0896bfb4fb679f4de5fe7c23f326c8f994a"
-          ],
-          "formFactor": "MOBILE",
-          "targets": [
-            {
-              "version": "8.3.0.1035852144",
-              "versionCodes": {
-                "ARM64_V8A": 52801740,
-                "X86_64": 52801740
-              },
-              "isExperimental": false,
-              "minSdk": 26,
-              "description": null
-            },
-            {
-              "version": null,
-              "versionCodes": null,
-              "isExperimental": true,
-              "minSdk": 26,
-              "description": null
-            }
-          ]
-        }
-      ],
-      "options": []
-    },
-    {
       "name": "Privacy EXIF & GPS scrubber",
       "description": "Losslessly strips GPS location coordinates, serial numbers & private EXIF comments from JPEG uploads before sending while keeping orientation. [Toggle in Settings: Live]",
       "default": true,
@@ -12821,7 +12178,7 @@
         {
           "packageName": "com.google.android.apps.photos",
           "name": "Google Photos",
-          "description": "Customize Google Photos with Photos X0R (55 non-root clean-room patches, Aurora X0R v4.0 · 222 languages + 26 variants, 17 RTL): Generation-Isolated Pixel Device Profile Engine (Pixel XL / Pixel 5 / Pixel 9 Pro XL / Stock), Hide AI/Gemini/Ask Photos, Hide Google One/Storage/Memories/Print promos, Remove Telemetry, Only DCIM/Camera counts as Camera, DCIM Backup Control, Independent Media Scanner, Clean-Room SQLite Tokenizer Timeline Filter, Local Duplicate Hash Inspector, Dynamic AMOLED Pure Black, Grayscale Monochrome Viewing, Custom UI Font Scale, Viewer Brightness Boost, Viewer Orientation Lock, Unified EXIF/GPS Privacy & Display HUD, Video Loudness Normalizer, Gallery Session Timer & Eye-Rest Guard, 120Hz with Thermal/Battery Governor, OLED Night Comfort Dimmer (App & Viewer-Only), WCAG AA High-Contrast Date Headers, Low-Memory Thumbnail Trim Guard, Lossless EXIF/GPS Scrubber, Offline Photo & Album Notes Vault (Search + Export), .nomedia Cache Shield, Per-App Proxy Router, Headphone Auto-Pause, Metered Backup Reminder, Share Link Sanitizer, Biometric/PIN App Lock, Recents Shield, MicroG-RE Support, and Side-by-Side Clone.",
+          "description": "Customize Google Photos with Photos X0R (34 focused, zero-bloat non-root patches, Aurora X0R v4.0 · 222 languages + 26 variants, 17 RTL): Auto Pixel XL 4K Unlimited Original Device Profile Engine (with Media3/ExoPlayer/WorkManager codec isolation), 10 GiB 4K Local Video Cap Raise, Hide AI/Gemini/Ask Photos, Hide Google One/Storage/Memories/Print promos, Remove Telemetry, Only DCIM/Camera counts as Camera, DCIM Backup Control, Independent Media Scanner, Clean-Room SQLite Tokenizer Timeline Filter, Local Duplicate Hash Inspector, Dynamic AMOLED Pure Black, 120Hz High Refresh Rate with Cached Thermal Guard, Viewer Brightness Boost, Keep Screen On, OLED Night Dimmer, Disable Haptics, Lossless EXIF/GPS Privacy Scrubber & Preview, Share Link Sanitizer, Double-Back Exit Guard, Safe Cache Cleaner (.nomedia + Low-RAM Trim), Biometric/PIN App Lock, Recents Shield, MicroG-RE Support, and Side-by-Side Clone.",
           "apkFileType": "APK",
           "appIconColor": "#4285F4",
           "signatures": [
@@ -13535,7 +12892,7 @@
         {
           "packageName": "com.google.android.apps.photos",
           "name": "Google Photos",
-          "description": "Customize Google Photos with Photos X0R (55 non-root clean-room patches, Aurora X0R v4.0 · 222 languages + 26 variants, 17 RTL): Generation-Isolated Pixel Device Profile Engine (Pixel XL / Pixel 5 / Pixel 9 Pro XL / Stock), Hide AI/Gemini/Ask Photos, Hide Google One/Storage/Memories/Print promos, Remove Telemetry, Only DCIM/Camera counts as Camera, DCIM Backup Control, Independent Media Scanner, Clean-Room SQLite Tokenizer Timeline Filter, Local Duplicate Hash Inspector, Dynamic AMOLED Pure Black, Grayscale Monochrome Viewing, Custom UI Font Scale, Viewer Brightness Boost, Viewer Orientation Lock, Unified EXIF/GPS Privacy & Display HUD, Video Loudness Normalizer, Gallery Session Timer & Eye-Rest Guard, 120Hz with Thermal/Battery Governor, OLED Night Comfort Dimmer (App & Viewer-Only), WCAG AA High-Contrast Date Headers, Low-Memory Thumbnail Trim Guard, Lossless EXIF/GPS Scrubber, Offline Photo & Album Notes Vault (Search + Export), .nomedia Cache Shield, Per-App Proxy Router, Headphone Auto-Pause, Metered Backup Reminder, Share Link Sanitizer, Biometric/PIN App Lock, Recents Shield, MicroG-RE Support, and Side-by-Side Clone.",
+          "description": "Customize Google Photos with Photos X0R (34 focused, zero-bloat non-root patches, Aurora X0R v4.0 · 222 languages + 26 variants, 17 RTL): Auto Pixel XL 4K Unlimited Original Device Profile Engine (with Media3/ExoPlayer/WorkManager codec isolation), 10 GiB 4K Local Video Cap Raise, Hide AI/Gemini/Ask Photos, Hide Google One/Storage/Memories/Print promos, Remove Telemetry, Only DCIM/Camera counts as Camera, DCIM Backup Control, Independent Media Scanner, Clean-Room SQLite Tokenizer Timeline Filter, Local Duplicate Hash Inspector, Dynamic AMOLED Pure Black, 120Hz High Refresh Rate with Cached Thermal Guard, Viewer Brightness Boost, Keep Screen On, OLED Night Dimmer, Disable Haptics, Lossless EXIF/GPS Privacy Scrubber & Preview, Share Link Sanitizer, Double-Back Exit Guard, Safe Cache Cleaner (.nomedia + Low-RAM Trim), Biometric/PIN App Lock, Recents Shield, MicroG-RE Support, and Side-by-Side Clone.",
           "apkFileType": "APK",
           "appIconColor": "#4285F4",
           "signatures": [
@@ -13657,46 +13014,6 @@
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": 32,
-              "description": null
-            },
-            {
-              "version": null,
-              "versionCodes": null,
-              "isExperimental": true,
-              "minSdk": 26,
-              "description": null
-            }
-          ]
-        }
-      ],
-      "options": []
-    },
-    {
-      "name": "Restore Made for You & creation downloads",
-      "description": "Restores the Made for You carousel in the Create tab and enables local saving of Creations and Stories without cloud upload.",
-      "default": false,
-      "category": "Clean, AI & Promos",
-      "compatiblePackages": [
-        {
-          "packageName": "com.google.android.apps.photos",
-          "name": "Google Photos",
-          "description": "Customize Google Photos with Photos X0R (55 non-root clean-room patches, Aurora X0R v4.0 · 222 languages + 26 variants, 17 RTL): Generation-Isolated Pixel Device Profile Engine (Pixel XL / Pixel 5 / Pixel 9 Pro XL / Stock), Hide AI/Gemini/Ask Photos, Hide Google One/Storage/Memories/Print promos, Remove Telemetry, Only DCIM/Camera counts as Camera, DCIM Backup Control, Independent Media Scanner, Clean-Room SQLite Tokenizer Timeline Filter, Local Duplicate Hash Inspector, Dynamic AMOLED Pure Black, Grayscale Monochrome Viewing, Custom UI Font Scale, Viewer Brightness Boost, Viewer Orientation Lock, Unified EXIF/GPS Privacy & Display HUD, Video Loudness Normalizer, Gallery Session Timer & Eye-Rest Guard, 120Hz with Thermal/Battery Governor, OLED Night Comfort Dimmer (App & Viewer-Only), WCAG AA High-Contrast Date Headers, Low-Memory Thumbnail Trim Guard, Lossless EXIF/GPS Scrubber, Offline Photo & Album Notes Vault (Search + Export), .nomedia Cache Shield, Per-App Proxy Router, Headphone Auto-Pause, Metered Backup Reminder, Share Link Sanitizer, Biometric/PIN App Lock, Recents Shield, MicroG-RE Support, and Side-by-Side Clone.",
-          "apkFileType": "APK",
-          "appIconColor": "#4285F4",
-          "signatures": [
-            "5aad2bee6db95d17e05a08d7d1e64c10a1511879154483916b6ae6c7fd9cb0c6",
-            "3d7a1223019aa39d9ea0e3436ab7c0896bfb4fb679f4de5fe7c23f326c8f994a"
-          ],
-          "formFactor": "MOBILE",
-          "targets": [
-            {
-              "version": "8.3.0.1035852144",
-              "versionCodes": {
-                "ARM64_V8A": 52801740,
-                "X86_64": 52801740
-              },
-              "isExperimental": false,
-              "minSdk": 26,
               "description": null
             },
             {
@@ -13866,7 +13183,7 @@
         {
           "packageName": "com.google.android.apps.photos",
           "name": "Google Photos",
-          "description": "Customize Google Photos with Photos X0R (55 non-root clean-room patches, Aurora X0R v4.0 · 222 languages + 26 variants, 17 RTL): Generation-Isolated Pixel Device Profile Engine (Pixel XL / Pixel 5 / Pixel 9 Pro XL / Stock), Hide AI/Gemini/Ask Photos, Hide Google One/Storage/Memories/Print promos, Remove Telemetry, Only DCIM/Camera counts as Camera, DCIM Backup Control, Independent Media Scanner, Clean-Room SQLite Tokenizer Timeline Filter, Local Duplicate Hash Inspector, Dynamic AMOLED Pure Black, Grayscale Monochrome Viewing, Custom UI Font Scale, Viewer Brightness Boost, Viewer Orientation Lock, Unified EXIF/GPS Privacy & Display HUD, Video Loudness Normalizer, Gallery Session Timer & Eye-Rest Guard, 120Hz with Thermal/Battery Governor, OLED Night Comfort Dimmer (App & Viewer-Only), WCAG AA High-Contrast Date Headers, Low-Memory Thumbnail Trim Guard, Lossless EXIF/GPS Scrubber, Offline Photo & Album Notes Vault (Search + Export), .nomedia Cache Shield, Per-App Proxy Router, Headphone Auto-Pause, Metered Backup Reminder, Share Link Sanitizer, Biometric/PIN App Lock, Recents Shield, MicroG-RE Support, and Side-by-Side Clone.",
+          "description": "Customize Google Photos with Photos X0R (34 focused, zero-bloat non-root patches, Aurora X0R v4.0 · 222 languages + 26 variants, 17 RTL): Auto Pixel XL 4K Unlimited Original Device Profile Engine (with Media3/ExoPlayer/WorkManager codec isolation), 10 GiB 4K Local Video Cap Raise, Hide AI/Gemini/Ask Photos, Hide Google One/Storage/Memories/Print promos, Remove Telemetry, Only DCIM/Camera counts as Camera, DCIM Backup Control, Independent Media Scanner, Clean-Room SQLite Tokenizer Timeline Filter, Local Duplicate Hash Inspector, Dynamic AMOLED Pure Black, 120Hz High Refresh Rate with Cached Thermal Guard, Viewer Brightness Boost, Keep Screen On, OLED Night Dimmer, Disable Haptics, Lossless EXIF/GPS Privacy Scrubber & Preview, Share Link Sanitizer, Double-Back Exit Guard, Safe Cache Cleaner (.nomedia + Low-RAM Trim), Biometric/PIN App Lock, Recents Shield, MicroG-RE Support, and Side-by-Side Clone.",
           "apkFileType": "APK",
           "appIconColor": "#4285F4",
           "signatures": [
@@ -14386,7 +13703,7 @@
         {
           "packageName": "com.google.android.apps.photos",
           "name": "Google Photos",
-          "description": "Customize Google Photos with Photos X0R (55 non-root clean-room patches, Aurora X0R v4.0 · 222 languages + 26 variants, 17 RTL): Generation-Isolated Pixel Device Profile Engine (Pixel XL / Pixel 5 / Pixel 9 Pro XL / Stock), Hide AI/Gemini/Ask Photos, Hide Google One/Storage/Memories/Print promos, Remove Telemetry, Only DCIM/Camera counts as Camera, DCIM Backup Control, Independent Media Scanner, Clean-Room SQLite Tokenizer Timeline Filter, Local Duplicate Hash Inspector, Dynamic AMOLED Pure Black, Grayscale Monochrome Viewing, Custom UI Font Scale, Viewer Brightness Boost, Viewer Orientation Lock, Unified EXIF/GPS Privacy & Display HUD, Video Loudness Normalizer, Gallery Session Timer & Eye-Rest Guard, 120Hz with Thermal/Battery Governor, OLED Night Comfort Dimmer (App & Viewer-Only), WCAG AA High-Contrast Date Headers, Low-Memory Thumbnail Trim Guard, Lossless EXIF/GPS Scrubber, Offline Photo & Album Notes Vault (Search + Export), .nomedia Cache Shield, Per-App Proxy Router, Headphone Auto-Pause, Metered Backup Reminder, Share Link Sanitizer, Biometric/PIN App Lock, Recents Shield, MicroG-RE Support, and Side-by-Side Clone.",
+          "description": "Customize Google Photos with Photos X0R (34 focused, zero-bloat non-root patches, Aurora X0R v4.0 · 222 languages + 26 variants, 17 RTL): Auto Pixel XL 4K Unlimited Original Device Profile Engine (with Media3/ExoPlayer/WorkManager codec isolation), 10 GiB 4K Local Video Cap Raise, Hide AI/Gemini/Ask Photos, Hide Google One/Storage/Memories/Print promos, Remove Telemetry, Only DCIM/Camera counts as Camera, DCIM Backup Control, Independent Media Scanner, Clean-Room SQLite Tokenizer Timeline Filter, Local Duplicate Hash Inspector, Dynamic AMOLED Pure Black, 120Hz High Refresh Rate with Cached Thermal Guard, Viewer Brightness Boost, Keep Screen On, OLED Night Dimmer, Disable Haptics, Lossless EXIF/GPS Privacy Scrubber & Preview, Share Link Sanitizer, Double-Back Exit Guard, Safe Cache Cleaner (.nomedia + Low-RAM Trim), Biometric/PIN App Lock, Recents Shield, MicroG-RE Support, and Side-by-Side Clone.",
           "apkFileType": "APK",
           "appIconColor": "#4285F4",
           "signatures": [
@@ -14725,14 +14042,14 @@
     },
     {
       "name": "Spoof Pixel device profile",
-      "description": "Auto-locks to generation-isolated Pixel XL (4K Unlimited Original Quality) by default, with optional Pixel 5 (Unlimited Storage Saver) or Pixel 9 Pro XL emulation across android.os.Build and all 3 PackageManager APIs while suppressing conflicting newer Pixel flags.",
+      "description": "Auto-locks to generation-isolated Pixel XL (4K Unlimited Original Quality) by default across android.os.Build and all 3 PackageManager APIs while excluding Media3/ExoPlayer/CameraX/WorkManager so 4K video playback and uploads run at full native hardware speed.",
       "default": true,
       "category": "MicroG & System",
       "compatiblePackages": [
         {
           "packageName": "com.google.android.apps.photos",
           "name": "Google Photos",
-          "description": "Customize Google Photos with Photos X0R (55 non-root clean-room patches, Aurora X0R v4.0 · 222 languages + 26 variants, 17 RTL): Generation-Isolated Pixel Device Profile Engine (Pixel XL / Pixel 5 / Pixel 9 Pro XL / Stock), Hide AI/Gemini/Ask Photos, Hide Google One/Storage/Memories/Print promos, Remove Telemetry, Only DCIM/Camera counts as Camera, DCIM Backup Control, Independent Media Scanner, Clean-Room SQLite Tokenizer Timeline Filter, Local Duplicate Hash Inspector, Dynamic AMOLED Pure Black, Grayscale Monochrome Viewing, Custom UI Font Scale, Viewer Brightness Boost, Viewer Orientation Lock, Unified EXIF/GPS Privacy & Display HUD, Video Loudness Normalizer, Gallery Session Timer & Eye-Rest Guard, 120Hz with Thermal/Battery Governor, OLED Night Comfort Dimmer (App & Viewer-Only), WCAG AA High-Contrast Date Headers, Low-Memory Thumbnail Trim Guard, Lossless EXIF/GPS Scrubber, Offline Photo & Album Notes Vault (Search + Export), .nomedia Cache Shield, Per-App Proxy Router, Headphone Auto-Pause, Metered Backup Reminder, Share Link Sanitizer, Biometric/PIN App Lock, Recents Shield, MicroG-RE Support, and Side-by-Side Clone.",
+          "description": "Customize Google Photos with Photos X0R (34 focused, zero-bloat non-root patches, Aurora X0R v4.0 · 222 languages + 26 variants, 17 RTL): Auto Pixel XL 4K Unlimited Original Device Profile Engine (with Media3/ExoPlayer/WorkManager codec isolation), 10 GiB 4K Local Video Cap Raise, Hide AI/Gemini/Ask Photos, Hide Google One/Storage/Memories/Print promos, Remove Telemetry, Only DCIM/Camera counts as Camera, DCIM Backup Control, Independent Media Scanner, Clean-Room SQLite Tokenizer Timeline Filter, Local Duplicate Hash Inspector, Dynamic AMOLED Pure Black, 120Hz High Refresh Rate with Cached Thermal Guard, Viewer Brightness Boost, Keep Screen On, OLED Night Dimmer, Disable Haptics, Lossless EXIF/GPS Privacy Scrubber & Preview, Share Link Sanitizer, Double-Back Exit Guard, Safe Cache Cleaner (.nomedia + Low-RAM Trim), Biometric/PIN App Lock, Recents Shield, MicroG-RE Support, and Side-by-Side Clone.",
           "apkFileType": "APK",
           "appIconColor": "#4285F4",
           "signatures": [
@@ -14871,54 +14188,14 @@
     },
     {
       "name": "Storage & cache cleaner",
-      "description": "Adds an NIO symlink-safe cache analyzer and cleaner inside Photos X0R that clears temporary cache without ever touching user photos.",
+      "description": "Adds an NIO symlink-safe cache analyzer and cleaner with automatic external-cache .nomedia shield and low-RAM expired thumbnail trim without touching user photos.",
       "default": true,
       "category": "Privacy & Security",
       "compatiblePackages": [
         {
           "packageName": "com.google.android.apps.photos",
           "name": "Google Photos",
-          "description": "Customize Google Photos with Photos X0R (55 non-root clean-room patches, Aurora X0R v4.0 · 222 languages + 26 variants, 17 RTL): Generation-Isolated Pixel Device Profile Engine (Pixel XL / Pixel 5 / Pixel 9 Pro XL / Stock), Hide AI/Gemini/Ask Photos, Hide Google One/Storage/Memories/Print promos, Remove Telemetry, Only DCIM/Camera counts as Camera, DCIM Backup Control, Independent Media Scanner, Clean-Room SQLite Tokenizer Timeline Filter, Local Duplicate Hash Inspector, Dynamic AMOLED Pure Black, Grayscale Monochrome Viewing, Custom UI Font Scale, Viewer Brightness Boost, Viewer Orientation Lock, Unified EXIF/GPS Privacy & Display HUD, Video Loudness Normalizer, Gallery Session Timer & Eye-Rest Guard, 120Hz with Thermal/Battery Governor, OLED Night Comfort Dimmer (App & Viewer-Only), WCAG AA High-Contrast Date Headers, Low-Memory Thumbnail Trim Guard, Lossless EXIF/GPS Scrubber, Offline Photo & Album Notes Vault (Search + Export), .nomedia Cache Shield, Per-App Proxy Router, Headphone Auto-Pause, Metered Backup Reminder, Share Link Sanitizer, Biometric/PIN App Lock, Recents Shield, MicroG-RE Support, and Side-by-Side Clone.",
-          "apkFileType": "APK",
-          "appIconColor": "#4285F4",
-          "signatures": [
-            "5aad2bee6db95d17e05a08d7d1e64c10a1511879154483916b6ae6c7fd9cb0c6",
-            "3d7a1223019aa39d9ea0e3436ab7c0896bfb4fb679f4de5fe7c23f326c8f994a"
-          ],
-          "formFactor": "MOBILE",
-          "targets": [
-            {
-              "version": "8.3.0.1035852144",
-              "versionCodes": {
-                "ARM64_V8A": 52801740,
-                "X86_64": 52801740
-              },
-              "isExperimental": false,
-              "minSdk": 26,
-              "description": null
-            },
-            {
-              "version": null,
-              "versionCodes": null,
-              "isExperimental": true,
-              "minSdk": 26,
-              "description": null
-            }
-          ]
-        }
-      ],
-      "options": []
-    },
-    {
-      "name": "Story fonts & Memory carousel",
-      "description": "Preloads Google Sans story fonts for Skottie rendering and enables the organic scrapbook Memory carousel styling and typography.",
-      "default": false,
-      "category": "Viewer & Display",
-      "compatiblePackages": [
-        {
-          "packageName": "com.google.android.apps.photos",
-          "name": "Google Photos",
-          "description": "Customize Google Photos with Photos X0R (55 non-root clean-room patches, Aurora X0R v4.0 · 222 languages + 26 variants, 17 RTL): Generation-Isolated Pixel Device Profile Engine (Pixel XL / Pixel 5 / Pixel 9 Pro XL / Stock), Hide AI/Gemini/Ask Photos, Hide Google One/Storage/Memories/Print promos, Remove Telemetry, Only DCIM/Camera counts as Camera, DCIM Backup Control, Independent Media Scanner, Clean-Room SQLite Tokenizer Timeline Filter, Local Duplicate Hash Inspector, Dynamic AMOLED Pure Black, Grayscale Monochrome Viewing, Custom UI Font Scale, Viewer Brightness Boost, Viewer Orientation Lock, Unified EXIF/GPS Privacy & Display HUD, Video Loudness Normalizer, Gallery Session Timer & Eye-Rest Guard, 120Hz with Thermal/Battery Governor, OLED Night Comfort Dimmer (App & Viewer-Only), WCAG AA High-Contrast Date Headers, Low-Memory Thumbnail Trim Guard, Lossless EXIF/GPS Scrubber, Offline Photo & Album Notes Vault (Search + Export), .nomedia Cache Shield, Per-App Proxy Router, Headphone Auto-Pause, Metered Backup Reminder, Share Link Sanitizer, Biometric/PIN App Lock, Recents Shield, MicroG-RE Support, and Side-by-Side Clone.",
+          "description": "Customize Google Photos with Photos X0R (34 focused, zero-bloat non-root patches, Aurora X0R v4.0 · 222 languages + 26 variants, 17 RTL): Auto Pixel XL 4K Unlimited Original Device Profile Engine (with Media3/ExoPlayer/WorkManager codec isolation), 10 GiB 4K Local Video Cap Raise, Hide AI/Gemini/Ask Photos, Hide Google One/Storage/Memories/Print promos, Remove Telemetry, Only DCIM/Camera counts as Camera, DCIM Backup Control, Independent Media Scanner, Clean-Room SQLite Tokenizer Timeline Filter, Local Duplicate Hash Inspector, Dynamic AMOLED Pure Black, 120Hz High Refresh Rate with Cached Thermal Guard, Viewer Brightness Boost, Keep Screen On, OLED Night Dimmer, Disable Haptics, Lossless EXIF/GPS Privacy Scrubber & Preview, Share Link Sanitizer, Double-Back Exit Guard, Safe Cache Cleaner (.nomedia + Low-RAM Trim), Biometric/PIN App Lock, Recents Shield, MicroG-RE Support, and Side-by-Side Clone.",
           "apkFileType": "APK",
           "appIconColor": "#4285F4",
           "signatures": [
@@ -15155,46 +14432,6 @@
       ]
     },
     {
-      "name": "Thermal & low-battery refresh governor",
-      "description": "Automatically steps down 120Hz display negotiation to system default when thermal status reaches moderate+ (API 29+) or unplugged battery drops to 15%.",
-      "default": true,
-      "category": "MicroG & System",
-      "compatiblePackages": [
-        {
-          "packageName": "com.google.android.apps.photos",
-          "name": "Google Photos",
-          "description": "Customize Google Photos with Photos X0R (55 non-root clean-room patches, Aurora X0R v4.0 · 222 languages + 26 variants, 17 RTL): Generation-Isolated Pixel Device Profile Engine (Pixel XL / Pixel 5 / Pixel 9 Pro XL / Stock), Hide AI/Gemini/Ask Photos, Hide Google One/Storage/Memories/Print promos, Remove Telemetry, Only DCIM/Camera counts as Camera, DCIM Backup Control, Independent Media Scanner, Clean-Room SQLite Tokenizer Timeline Filter, Local Duplicate Hash Inspector, Dynamic AMOLED Pure Black, Grayscale Monochrome Viewing, Custom UI Font Scale, Viewer Brightness Boost, Viewer Orientation Lock, Unified EXIF/GPS Privacy & Display HUD, Video Loudness Normalizer, Gallery Session Timer & Eye-Rest Guard, 120Hz with Thermal/Battery Governor, OLED Night Comfort Dimmer (App & Viewer-Only), WCAG AA High-Contrast Date Headers, Low-Memory Thumbnail Trim Guard, Lossless EXIF/GPS Scrubber, Offline Photo & Album Notes Vault (Search + Export), .nomedia Cache Shield, Per-App Proxy Router, Headphone Auto-Pause, Metered Backup Reminder, Share Link Sanitizer, Biometric/PIN App Lock, Recents Shield, MicroG-RE Support, and Side-by-Side Clone.",
-          "apkFileType": "APK",
-          "appIconColor": "#4285F4",
-          "signatures": [
-            "5aad2bee6db95d17e05a08d7d1e64c10a1511879154483916b6ae6c7fd9cb0c6",
-            "3d7a1223019aa39d9ea0e3436ab7c0896bfb4fb679f4de5fe7c23f326c8f994a"
-          ],
-          "formFactor": "MOBILE",
-          "targets": [
-            {
-              "version": "8.3.0.1035852144",
-              "versionCodes": {
-                "ARM64_V8A": 52801740,
-                "X86_64": 52801740
-              },
-              "isExperimental": false,
-              "minSdk": 26,
-              "description": null
-            },
-            {
-              "version": null,
-              "versionCodes": null,
-              "isExperimental": true,
-              "minSdk": 26,
-              "description": null
-            }
-          ]
-        }
-      ],
-      "options": []
-    },
-    {
       "name": "Thermal-aware UI refresh governor during playback",
       "description": "Monitors Android thermal status during playback and steps UI display refresh down to 60Hz under moderate+ thermal load to preserve battery and smooth Widevine L1 decoding, restoring automatically when cool or OFF. [Toggle in Settings: Live]",
       "default": true,
@@ -15240,7 +14477,7 @@
         {
           "packageName": "com.google.android.apps.photos",
           "name": "Google Photos",
-          "description": "Customize Google Photos with Photos X0R (55 non-root clean-room patches, Aurora X0R v4.0 · 222 languages + 26 variants, 17 RTL): Generation-Isolated Pixel Device Profile Engine (Pixel XL / Pixel 5 / Pixel 9 Pro XL / Stock), Hide AI/Gemini/Ask Photos, Hide Google One/Storage/Memories/Print promos, Remove Telemetry, Only DCIM/Camera counts as Camera, DCIM Backup Control, Independent Media Scanner, Clean-Room SQLite Tokenizer Timeline Filter, Local Duplicate Hash Inspector, Dynamic AMOLED Pure Black, Grayscale Monochrome Viewing, Custom UI Font Scale, Viewer Brightness Boost, Viewer Orientation Lock, Unified EXIF/GPS Privacy & Display HUD, Video Loudness Normalizer, Gallery Session Timer & Eye-Rest Guard, 120Hz with Thermal/Battery Governor, OLED Night Comfort Dimmer (App & Viewer-Only), WCAG AA High-Contrast Date Headers, Low-Memory Thumbnail Trim Guard, Lossless EXIF/GPS Scrubber, Offline Photo & Album Notes Vault (Search + Export), .nomedia Cache Shield, Per-App Proxy Router, Headphone Auto-Pause, Metered Backup Reminder, Share Link Sanitizer, Biometric/PIN App Lock, Recents Shield, MicroG-RE Support, and Side-by-Side Clone.",
+          "description": "Customize Google Photos with Photos X0R (34 focused, zero-bloat non-root patches, Aurora X0R v4.0 · 222 languages + 26 variants, 17 RTL): Auto Pixel XL 4K Unlimited Original Device Profile Engine (with Media3/ExoPlayer/WorkManager codec isolation), 10 GiB 4K Local Video Cap Raise, Hide AI/Gemini/Ask Photos, Hide Google One/Storage/Memories/Print promos, Remove Telemetry, Only DCIM/Camera counts as Camera, DCIM Backup Control, Independent Media Scanner, Clean-Room SQLite Tokenizer Timeline Filter, Local Duplicate Hash Inspector, Dynamic AMOLED Pure Black, 120Hz High Refresh Rate with Cached Thermal Guard, Viewer Brightness Boost, Keep Screen On, OLED Night Dimmer, Disable Haptics, Lossless EXIF/GPS Privacy Scrubber & Preview, Share Link Sanitizer, Double-Back Exit Guard, Safe Cache Cleaner (.nomedia + Low-RAM Trim), Biometric/PIN App Lock, Recents Shield, MicroG-RE Support, and Side-by-Side Clone.",
           "apkFileType": "APK",
           "appIconColor": "#4285F4",
           "signatures": [
@@ -15841,7 +15078,7 @@
         {
           "packageName": "com.google.android.apps.photos",
           "name": "Google Photos",
-          "description": "Customize Google Photos with Photos X0R (55 non-root clean-room patches, Aurora X0R v4.0 · 222 languages + 26 variants, 17 RTL): Generation-Isolated Pixel Device Profile Engine (Pixel XL / Pixel 5 / Pixel 9 Pro XL / Stock), Hide AI/Gemini/Ask Photos, Hide Google One/Storage/Memories/Print promos, Remove Telemetry, Only DCIM/Camera counts as Camera, DCIM Backup Control, Independent Media Scanner, Clean-Room SQLite Tokenizer Timeline Filter, Local Duplicate Hash Inspector, Dynamic AMOLED Pure Black, Grayscale Monochrome Viewing, Custom UI Font Scale, Viewer Brightness Boost, Viewer Orientation Lock, Unified EXIF/GPS Privacy & Display HUD, Video Loudness Normalizer, Gallery Session Timer & Eye-Rest Guard, 120Hz with Thermal/Battery Governor, OLED Night Comfort Dimmer (App & Viewer-Only), WCAG AA High-Contrast Date Headers, Low-Memory Thumbnail Trim Guard, Lossless EXIF/GPS Scrubber, Offline Photo & Album Notes Vault (Search + Export), .nomedia Cache Shield, Per-App Proxy Router, Headphone Auto-Pause, Metered Backup Reminder, Share Link Sanitizer, Biometric/PIN App Lock, Recents Shield, MicroG-RE Support, and Side-by-Side Clone.",
+          "description": "Customize Google Photos with Photos X0R (34 focused, zero-bloat non-root patches, Aurora X0R v4.0 · 222 languages + 26 variants, 17 RTL): Auto Pixel XL 4K Unlimited Original Device Profile Engine (with Media3/ExoPlayer/WorkManager codec isolation), 10 GiB 4K Local Video Cap Raise, Hide AI/Gemini/Ask Photos, Hide Google One/Storage/Memories/Print promos, Remove Telemetry, Only DCIM/Camera counts as Camera, DCIM Backup Control, Independent Media Scanner, Clean-Room SQLite Tokenizer Timeline Filter, Local Duplicate Hash Inspector, Dynamic AMOLED Pure Black, 120Hz High Refresh Rate with Cached Thermal Guard, Viewer Brightness Boost, Keep Screen On, OLED Night Dimmer, Disable Haptics, Lossless EXIF/GPS Privacy Scrubber & Preview, Share Link Sanitizer, Double-Back Exit Guard, Safe Cache Cleaner (.nomedia + Low-RAM Trim), Biometric/PIN App Lock, Recents Shield, MicroG-RE Support, and Side-by-Side Clone.",
           "apkFileType": "APK",
           "appIconColor": "#4285F4",
           "signatures": [
@@ -16253,46 +15490,6 @@
       ]
     },
     {
-      "name": "Video playback loudness normalizer",
-      "description": "Applies session-local LoudnessEnhancer (+0 to +800 mB) during full-screen video playback so quiet home clips stay audible without modifying source files.",
-      "default": false,
-      "category": "Viewer & Display",
-      "compatiblePackages": [
-        {
-          "packageName": "com.google.android.apps.photos",
-          "name": "Google Photos",
-          "description": "Customize Google Photos with Photos X0R (55 non-root clean-room patches, Aurora X0R v4.0 · 222 languages + 26 variants, 17 RTL): Generation-Isolated Pixel Device Profile Engine (Pixel XL / Pixel 5 / Pixel 9 Pro XL / Stock), Hide AI/Gemini/Ask Photos, Hide Google One/Storage/Memories/Print promos, Remove Telemetry, Only DCIM/Camera counts as Camera, DCIM Backup Control, Independent Media Scanner, Clean-Room SQLite Tokenizer Timeline Filter, Local Duplicate Hash Inspector, Dynamic AMOLED Pure Black, Grayscale Monochrome Viewing, Custom UI Font Scale, Viewer Brightness Boost, Viewer Orientation Lock, Unified EXIF/GPS Privacy & Display HUD, Video Loudness Normalizer, Gallery Session Timer & Eye-Rest Guard, 120Hz with Thermal/Battery Governor, OLED Night Comfort Dimmer (App & Viewer-Only), WCAG AA High-Contrast Date Headers, Low-Memory Thumbnail Trim Guard, Lossless EXIF/GPS Scrubber, Offline Photo & Album Notes Vault (Search + Export), .nomedia Cache Shield, Per-App Proxy Router, Headphone Auto-Pause, Metered Backup Reminder, Share Link Sanitizer, Biometric/PIN App Lock, Recents Shield, MicroG-RE Support, and Side-by-Side Clone.",
-          "apkFileType": "APK",
-          "appIconColor": "#4285F4",
-          "signatures": [
-            "5aad2bee6db95d17e05a08d7d1e64c10a1511879154483916b6ae6c7fd9cb0c6",
-            "3d7a1223019aa39d9ea0e3436ab7c0896bfb4fb679f4de5fe7c23f326c8f994a"
-          ],
-          "formFactor": "MOBILE",
-          "targets": [
-            {
-              "version": "8.3.0.1035852144",
-              "versionCodes": {
-                "ARM64_V8A": 52801740,
-                "X86_64": 52801740
-              },
-              "isExperimental": false,
-              "minSdk": 26,
-              "description": null
-            },
-            {
-              "version": null,
-              "versionCodes": null,
-              "isExperimental": true,
-              "minSdk": 26,
-              "description": null
-            }
-          ]
-        }
-      ],
-      "options": []
-    },
-    {
       "name": "Vietnamese viral caption pack",
       "description": "Adds 12 Vietnamese Gen Z gradient caption cards (🇻🇳 Trend VN) and optional custom gradient caption cards to Locket's caption picker alongside Extra caption presets. [Toggle in Settings: Restart]",
       "default": true,
@@ -16371,95 +15568,15 @@
       "options": []
     },
     {
-      "name": "Viewer EXIF & display HUD badge",
-      "description": "Shows a compact non-blocking corner HUD badge in full-screen viewer with display Hz and 1-tap live JPEG GPS/EXIF/XMP/motion-trailer privacy audit & lossless scrubber.",
-      "default": true,
-      "category": "Viewer & Display",
-      "compatiblePackages": [
-        {
-          "packageName": "com.google.android.apps.photos",
-          "name": "Google Photos",
-          "description": "Customize Google Photos with Photos X0R (55 non-root clean-room patches, Aurora X0R v4.0 · 222 languages + 26 variants, 17 RTL): Generation-Isolated Pixel Device Profile Engine (Pixel XL / Pixel 5 / Pixel 9 Pro XL / Stock), Hide AI/Gemini/Ask Photos, Hide Google One/Storage/Memories/Print promos, Remove Telemetry, Only DCIM/Camera counts as Camera, DCIM Backup Control, Independent Media Scanner, Clean-Room SQLite Tokenizer Timeline Filter, Local Duplicate Hash Inspector, Dynamic AMOLED Pure Black, Grayscale Monochrome Viewing, Custom UI Font Scale, Viewer Brightness Boost, Viewer Orientation Lock, Unified EXIF/GPS Privacy & Display HUD, Video Loudness Normalizer, Gallery Session Timer & Eye-Rest Guard, 120Hz with Thermal/Battery Governor, OLED Night Comfort Dimmer (App & Viewer-Only), WCAG AA High-Contrast Date Headers, Low-Memory Thumbnail Trim Guard, Lossless EXIF/GPS Scrubber, Offline Photo & Album Notes Vault (Search + Export), .nomedia Cache Shield, Per-App Proxy Router, Headphone Auto-Pause, Metered Backup Reminder, Share Link Sanitizer, Biometric/PIN App Lock, Recents Shield, MicroG-RE Support, and Side-by-Side Clone.",
-          "apkFileType": "APK",
-          "appIconColor": "#4285F4",
-          "signatures": [
-            "5aad2bee6db95d17e05a08d7d1e64c10a1511879154483916b6ae6c7fd9cb0c6",
-            "3d7a1223019aa39d9ea0e3436ab7c0896bfb4fb679f4de5fe7c23f326c8f994a"
-          ],
-          "formFactor": "MOBILE",
-          "targets": [
-            {
-              "version": "8.3.0.1035852144",
-              "versionCodes": {
-                "ARM64_V8A": 52801740,
-                "X86_64": 52801740
-              },
-              "isExperimental": false,
-              "minSdk": 26,
-              "description": null
-            },
-            {
-              "version": null,
-              "versionCodes": null,
-              "isExperimental": true,
-              "minSdk": 26,
-              "description": null
-            }
-          ]
-        }
-      ],
-      "options": []
-    },
-    {
       "name": "Viewer brightness boost",
       "description": "Automatically boosts screen brightness (configurable 40-100%) inside Google Photos full-screen photo/video viewer and restores system brightness on exit.",
-      "default": true,
-      "category": "Viewer & Display",
-      "compatiblePackages": [
-        {
-          "packageName": "com.google.android.apps.photos",
-          "name": "Google Photos",
-          "description": "Customize Google Photos with Photos X0R (55 non-root clean-room patches, Aurora X0R v4.0 · 222 languages + 26 variants, 17 RTL): Generation-Isolated Pixel Device Profile Engine (Pixel XL / Pixel 5 / Pixel 9 Pro XL / Stock), Hide AI/Gemini/Ask Photos, Hide Google One/Storage/Memories/Print promos, Remove Telemetry, Only DCIM/Camera counts as Camera, DCIM Backup Control, Independent Media Scanner, Clean-Room SQLite Tokenizer Timeline Filter, Local Duplicate Hash Inspector, Dynamic AMOLED Pure Black, Grayscale Monochrome Viewing, Custom UI Font Scale, Viewer Brightness Boost, Viewer Orientation Lock, Unified EXIF/GPS Privacy & Display HUD, Video Loudness Normalizer, Gallery Session Timer & Eye-Rest Guard, 120Hz with Thermal/Battery Governor, OLED Night Comfort Dimmer (App & Viewer-Only), WCAG AA High-Contrast Date Headers, Low-Memory Thumbnail Trim Guard, Lossless EXIF/GPS Scrubber, Offline Photo & Album Notes Vault (Search + Export), .nomedia Cache Shield, Per-App Proxy Router, Headphone Auto-Pause, Metered Backup Reminder, Share Link Sanitizer, Biometric/PIN App Lock, Recents Shield, MicroG-RE Support, and Side-by-Side Clone.",
-          "apkFileType": "APK",
-          "appIconColor": "#4285F4",
-          "signatures": [
-            "5aad2bee6db95d17e05a08d7d1e64c10a1511879154483916b6ae6c7fd9cb0c6",
-            "3d7a1223019aa39d9ea0e3436ab7c0896bfb4fb679f4de5fe7c23f326c8f994a"
-          ],
-          "formFactor": "MOBILE",
-          "targets": [
-            {
-              "version": "8.3.0.1035852144",
-              "versionCodes": {
-                "ARM64_V8A": 52801740,
-                "X86_64": 52801740
-              },
-              "isExperimental": false,
-              "minSdk": 26,
-              "description": null
-            },
-            {
-              "version": null,
-              "versionCodes": null,
-              "isExperimental": true,
-              "minSdk": 26,
-              "description": null
-            }
-          ]
-        }
-      ],
-      "options": []
-    },
-    {
-      "name": "Viewer orientation lock",
-      "description": "Locks full-screen photo and video viewer screens to Portrait, Landscape, or Sensor Landscape and restores system orientation automatically on exit.",
       "default": false,
       "category": "Viewer & Display",
       "compatiblePackages": [
         {
           "packageName": "com.google.android.apps.photos",
           "name": "Google Photos",
-          "description": "Customize Google Photos with Photos X0R (55 non-root clean-room patches, Aurora X0R v4.0 · 222 languages + 26 variants, 17 RTL): Generation-Isolated Pixel Device Profile Engine (Pixel XL / Pixel 5 / Pixel 9 Pro XL / Stock), Hide AI/Gemini/Ask Photos, Hide Google One/Storage/Memories/Print promos, Remove Telemetry, Only DCIM/Camera counts as Camera, DCIM Backup Control, Independent Media Scanner, Clean-Room SQLite Tokenizer Timeline Filter, Local Duplicate Hash Inspector, Dynamic AMOLED Pure Black, Grayscale Monochrome Viewing, Custom UI Font Scale, Viewer Brightness Boost, Viewer Orientation Lock, Unified EXIF/GPS Privacy & Display HUD, Video Loudness Normalizer, Gallery Session Timer & Eye-Rest Guard, 120Hz with Thermal/Battery Governor, OLED Night Comfort Dimmer (App & Viewer-Only), WCAG AA High-Contrast Date Headers, Low-Memory Thumbnail Trim Guard, Lossless EXIF/GPS Scrubber, Offline Photo & Album Notes Vault (Search + Export), .nomedia Cache Shield, Per-App Proxy Router, Headphone Auto-Pause, Metered Backup Reminder, Share Link Sanitizer, Biometric/PIN App Lock, Recents Shield, MicroG-RE Support, and Side-by-Side Clone.",
+          "description": "Customize Google Photos with Photos X0R (34 focused, zero-bloat non-root patches, Aurora X0R v4.0 · 222 languages + 26 variants, 17 RTL): Auto Pixel XL 4K Unlimited Original Device Profile Engine (with Media3/ExoPlayer/WorkManager codec isolation), 10 GiB 4K Local Video Cap Raise, Hide AI/Gemini/Ask Photos, Hide Google One/Storage/Memories/Print promos, Remove Telemetry, Only DCIM/Camera counts as Camera, DCIM Backup Control, Independent Media Scanner, Clean-Room SQLite Tokenizer Timeline Filter, Local Duplicate Hash Inspector, Dynamic AMOLED Pure Black, 120Hz High Refresh Rate with Cached Thermal Guard, Viewer Brightness Boost, Keep Screen On, OLED Night Dimmer, Disable Haptics, Lossless EXIF/GPS Privacy Scrubber & Preview, Share Link Sanitizer, Double-Back Exit Guard, Safe Cache Cleaner (.nomedia + Low-RAM Trim), Biometric/PIN App Lock, Recents Shield, MicroG-RE Support, and Side-by-Side Clone.",
           "apkFileType": "APK",
           "appIconColor": "#4285F4",
           "signatures": [

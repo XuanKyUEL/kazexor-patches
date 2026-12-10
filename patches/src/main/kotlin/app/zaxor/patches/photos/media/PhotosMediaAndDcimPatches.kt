@@ -272,8 +272,13 @@ val photosUploadPhotosOnlyPatch = patch(
     execute {
         markPhotosFeatureApplied(PhotosFeatureId.UPLOAD_PHOTOS_ONLY)
 
-        val index = photosMethodsUsing(setOf("video/", "BackupQueue"))
-        val videoPredicates = (index["video/"].orEmpty() + index["BackupQueue"].orEmpty())
+        // Strictly scope video-skip guards to backup/upload queue classes so local video playback is never touched.
+        val index = photosMethodsUsing(setOf("BackupQueue", "BackupUpload", "backup_item"))
+        val videoPredicates = (
+            index["BackupQueue"].orEmpty() +
+                index["BackupUpload"].orEmpty() +
+                index["backup_item"].orEmpty()
+            )
             .filter {
                 it.method.returnType == "Z" &&
                     it.method.parameterTypes.map(CharSequence::toString) == listOf("Ljava/lang/String;")
@@ -393,5 +398,24 @@ val photosTimelineFolderFilterPatch = patch(
         if (rewrittenCallSites == 0) {
             throw PatchException("Photos: Zero SQLiteDatabase rawQuery/rawQueryWithFactory call sites matched.")
         }
+    }
+}
+
+// ---------------------------------------------------------------------------
+// 8. Local Duplicate Photo Size/Hash Inspector (Scoped Storage Read-Only)
+// ---------------------------------------------------------------------------
+@Suppress("unused")
+val photosDuplicateHashScannerPatch = patch(
+    name = "Local duplicate photo size/hash inspector",
+    description = "Performs a read-only Scoped Storage MediaStore scan grouping exact byte-size and SHA-256 photo duplicates locally to estimate reclaimable storage without root or broad file permissions.",
+    default = true,
+) {
+    compatibleWith(COMPATIBILITY_PHOTOS)
+    category(CATEGORY_MEDIA_DCIM)
+    dependsOn(photosSettingsMenuPatch)
+    extendWith(EXTENSION_FILE)
+
+    execute {
+        markPhotosFeatureApplied(PhotosFeatureId.PHOTOS_DUPLICATE_HASH_SCANNER)
     }
 }

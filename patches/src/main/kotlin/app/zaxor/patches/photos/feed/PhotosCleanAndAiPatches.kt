@@ -23,7 +23,6 @@ import app.morphe.patcher.patch.document
 import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.patch.resourceFile
-import app.morphe.patcher.patch.stringOption
 import app.morphe.patcher.util.smali.ExternalLabel
 import app.zaxor.patches.photos.settings.photosSettingsMenuPatch
 import app.zaxor.patches.photos.shared.GuardOutcome
@@ -443,85 +442,6 @@ val photosRemoveTelemetryPatch = patch(
                     }
                 }
             }
-        }
-    }
-}
-
-// ---------------------------------------------------------------------------
-// 6. Auto-download AI models (MDD / Gemini Nano / Magic Eraser bypass)
-// ---------------------------------------------------------------------------
-private val photosAiModelsBypassOption = stringOption(
-    key = "aiModelsBypassMode",
-    default = "auto_seed",
-    values = mapOf(
-        "Auto-Seed AI Models" to "auto_seed",
-        "Bypass MDD Wait (Manual Control)" to "bypass_mdd_wait",
-        "Stock On-Demand" to "stock",
-    ),
-    title = "AI model download mode",
-    description = "Auto-seeds Gemini Nano, Magic Eraser and MDD editing models or bypasses Play Store MDD wait.",
-    required = true,
-) { it in setOf("auto_seed", "bypass_mdd_wait", "stock") }
-
-@Suppress("unused")
-val photosAutoDownloadAiModelsPatch = patch(
-    name = "Auto-download AI models",
-    description = "Auto-seeds Gemini Nano, Magic Eraser, and MDD editing models so on-device AI tools work without Play Store MDD waits (toggleable in Photos X0R).",
-    default = false,
-) {
-    compatibleWith(COMPATIBILITY_PHOTOS)
-    category(CATEGORY_CLEAN_AI)
-    dependsOn(photosSettingsMenuPatch)
-    extendWith(EXTENSION_FILE)
-    photosAiModelsBypassOption()
-
-    execute {
-        markPhotosFeatureApplied(PhotosFeatureId.AUTO_DOWNLOAD_AI_MODELS)
-        applyPhotosDefault("photos_ai_models_bypass_mode", photosAiModelsBypassOption.value ?: "auto_seed")
-
-        val index = photosMethodsUsing(setOf("MobileDataDownload", "FileGroupStatus"))
-        val mddProbes = (index["MobileDataDownload"].orEmpty() + index["FileGroupStatus"].orEmpty())
-            .filter { it.method.returnType == "Z" && it.method.parameterTypes.isEmpty() }
-            .distinctBy { it.type to it.method.name }
-        for (hit in mddProbes.take(4)) {
-            PhotosPatchKernel.prependFeatureGuard(
-                photosMutable(hit),
-                "shouldBypassMddWait",
-                GuardOutcome.RETURN_TRUE,
-                "kazexor_photos_stock_mdd",
-            )
-        }
-    }
-}
-
-// ---------------------------------------------------------------------------
-// 7. Restore Made for You & creation downloads
-// ---------------------------------------------------------------------------
-@Suppress("unused")
-val photosRestoreMadeForYouPatch = patch(
-    name = "Restore Made for You & creation downloads",
-    description = "Restores the Made for You carousel in the Create tab and enables local saving of Creations and Stories without cloud upload.",
-    default = false,
-) {
-    compatibleWith(COMPATIBILITY_PHOTOS)
-    category(CATEGORY_CLEAN_AI)
-    dependsOn(photosSettingsMenuPatch)
-    extendWith(EXTENSION_FILE)
-
-    execute {
-        markPhotosFeatureApplied(PhotosFeatureId.RESTORE_MADE_FOR_YOU)
-
-        val index = photosMethodsUsing(setOf("made_for_you", "story_download"))
-        val getters = (index["made_for_you"].orEmpty() + index["story_download"].orEmpty())
-            .filter { it.method.returnType == "Z" && it.method.parameterTypes.isEmpty() }
-            .distinctBy { it.type to it.method.name }
-        for (hit in getters.take(4)) {
-            PhotosPatchKernel.prependFeatureGuard(
-                photosMutable(hit),
-                "shouldRestoreMadeForYou",
-                GuardOutcome.RETURN_TRUE,
-                "kazexor_photos_stock_mfy",
-            )
         }
     }
 }

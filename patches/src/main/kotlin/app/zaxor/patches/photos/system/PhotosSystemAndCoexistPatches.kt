@@ -483,83 +483,7 @@ val photosCrashHandlerLogsPatch = patch(
 }
 
 // ---------------------------------------------------------------------------
-// 8. Google Photos Toolkit
-// ---------------------------------------------------------------------------
-@Suppress("unused")
-val photosToolkitPatch = patch(
-    name = "Google Photos toolkit",
-    description = "Enables the Native Media Toolkit, local WebView Toolkit bridge, and resumable Batch Export Queue inside Photos X0R.",
-    default = true,
-) {
-    compatibleWith(COMPATIBILITY_PHOTOS)
-    category(CATEGORY_SYSTEM)
-    dependsOn(photosSettingsMenuPatch)
-    extendWith(EXTENSION_FILE)
-
-    execute {
-        markPhotosFeatureApplied(PhotosFeatureId.PHOTOS_TOOLKIT)
-    }
-}
-
-// ---------------------------------------------------------------------------
-// 9. Phenotype Flag Manager
-// ---------------------------------------------------------------------------
-private val photosPhenotypePresetOption = stringOption(
-    key = "phenotypePreset",
-    default = "none",
-    values = mapOf(
-        "None (Manual)" to "none",
-        "Ultra Pixel (HDR & RAW)" to "ultra_pixel",
-        "Modern UI (Floating Bar & Carousel)" to "modern_ui",
-        "Pro Editor (Tone & Depth)" to "editor",
-    ),
-    title = "Initial Phenotype preset",
-    description = "Curated feature flag preset applied automatically on startup (also switchable live in Photos X0R).",
-    required = true,
-) { it in setOf("none", "ultra_pixel", "modern_ui", "editor") }
-
-@Suppress("unused")
-val photosPhenotypeFlagManagerPatch = patch(
-    name = "Phenotype flag manager",
-    description = "Enables the in-app Phenotype Flag Manager, curated feature flag presets (Ultra Pixel, Modern UI, Editor), and automatic curated flag overrides on startup.",
-    default = false,
-) {
-    compatibleWith(COMPATIBILITY_PHOTOS)
-    category(CATEGORY_SYSTEM)
-    dependsOn(photosSettingsMenuPatch)
-    extendWith(EXTENSION_FILE)
-    photosPhenotypePresetOption()
-
-    execute {
-        markPhotosFeatureApplied(PhotosFeatureId.PHENOTYPE_FLAG_MANAGER)
-        applyPhotosDefault("photos_phenotype_preset", photosPhenotypePresetOption.value ?: "none")
-
-        val flagAnchors = photosMethodsUsing(setOf("PhenotypeFlag"))
-        val boolGetters = flagAnchors["PhenotypeFlag"].orEmpty()
-            .filter {
-                it.method.returnType == "Z" &&
-                    it.method.parameterTypes.map(CharSequence::toString) == listOf("Ljava/lang/String;", "Z")
-            }
-            .distinctBy { it.type to it.method.name }
-        for (hit in boolGetters.take(4)) {
-            val mut = photosMutable(hit)
-            if (mut.photosLocalRegisterCount() < 1) continue
-            val isStatic = AccessFlags.STATIC.isSet(mut.accessFlags)
-            val keyReg = if (isStatic) "p0" else "p1"
-            val defReg = if (isStatic) "p1" else "p2"
-            mut.addInstructionsWithLabels(
-                0,
-                """
-                    invoke-static { $keyReg, $defReg }, $HOOKS_CLASS->filterPhenotypeBool(Ljava/lang/String;Z)Z
-                    move-result $defReg
-                """.trimIndent(),
-            )
-        }
-    }
-}
-
-// ---------------------------------------------------------------------------
-// 10. Clean-Room Generation-Isolated Pixel Device Profile Engine
+// 8. Clean-Room Generation-Isolated Pixel Device Profile Engine
 // ---------------------------------------------------------------------------
 private val photosDeviceProfileOption = stringOption(
     key = "deviceProfile",
@@ -615,7 +539,7 @@ private val BUILD_IDENTITY_BRIDGES = mapOf(
 @Suppress("unused")
 val photosDeviceProfileSpoofPatch = patch(
     name = "Spoof Pixel device profile",
-    description = "Auto-locks to generation-isolated Pixel XL (4K Unlimited Original Quality) by default, with optional Pixel 5 (Unlimited Storage Saver) or Pixel 9 Pro XL emulation across android.os.Build and all 3 PackageManager APIs while suppressing conflicting newer Pixel flags.",
+    description = "Auto-locks to generation-isolated Pixel XL (4K Unlimited Original Quality) by default across android.os.Build and all 3 PackageManager APIs while excluding Media3/ExoPlayer/CameraX/WorkManager so 4K video playback and uploads run at full native hardware speed.",
     default = true,
 ) {
     compatibleWith(COMPATIBILITY_PHOTOS)
@@ -629,57 +553,10 @@ val photosDeviceProfileSpoofPatch = patch(
         applyPhotosDefault("photos_device_profile", photosDeviceProfileOption.value ?: "auto")
 
         PhotosPatchKernel.redirectVirtualCallsToStatic(PACKAGE_MANAGER_CAPABILITY_REDIRECTS)
-        PhotosPatchKernel.wrapStaticStringFieldReads("Landroid/os/Build;", BUILD_IDENTITY_BRIDGES)
-    }
-}
-
-// ---------------------------------------------------------------------------
-// 11-13. Headphone Auto-Pause, Metered Backup Reminder & Thermal Governor
-// ---------------------------------------------------------------------------
-@Suppress("unused")
-val photosHeadphoneAutopausePatch = patch(
-    name = "Headphone disconnect auto-pause",
-    description = "Listens for ACTION_AUDIO_BECOMING_NOISY (API 33+ RECEIVER_NOT_EXPORTED) and pauses video playback cleanly when headphones disconnect.",
-    default = true,
-) {
-    compatibleWith(COMPATIBILITY_PHOTOS)
-    category(CATEGORY_SYSTEM)
-    dependsOn(photosSettingsMenuPatch)
-    extendWith(EXTENSION_FILE)
-
-    execute {
-        markPhotosFeatureApplied(PhotosFeatureId.HEADPHONE_AUTOPAUSE)
-    }
-}
-
-@Suppress("unused")
-val photosMeteredBackupReminderPatch = patch(
-    name = "Metered cellular backup reminder",
-    description = "Detects active metered cellular connections on startup and surfaces a once-per-session reminder so large video backups never unexpectedly burn mobile data.",
-    default = true,
-) {
-    compatibleWith(COMPATIBILITY_PHOTOS)
-    category(CATEGORY_SYSTEM)
-    dependsOn(photosSettingsMenuPatch)
-    extendWith(EXTENSION_FILE)
-
-    execute {
-        markPhotosFeatureApplied(PhotosFeatureId.METERED_BACKUP_REMINDER)
-    }
-}
-
-@Suppress("unused")
-val photosThermalBatteryGovernorPatch = patch(
-    name = "Thermal & low-battery refresh governor",
-    description = "Automatically steps down 120Hz display negotiation to system default when thermal status reaches moderate+ (API 29+) or unplugged battery drops to 15%.",
-    default = true,
-) {
-    compatibleWith(COMPATIBILITY_PHOTOS)
-    category(CATEGORY_SYSTEM)
-    dependsOn(photosSettingsMenuPatch)
-    extendWith(EXTENSION_FILE)
-
-    execute {
-        markPhotosFeatureApplied(PhotosFeatureId.THERMAL_BATTERY_GOVERNOR)
+        PhotosPatchKernel.wrapStaticStringFieldReads(
+            definingClass = "Landroid/os/Build;",
+            fieldToStaticBridge = BUILD_IDENTITY_BRIDGES,
+            excludePredicate = PhotosPatchKernel::isBuildSpoofExcludedClass,
+        )
     }
 }

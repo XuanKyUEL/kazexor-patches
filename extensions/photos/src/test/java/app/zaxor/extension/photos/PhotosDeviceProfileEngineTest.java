@@ -17,6 +17,11 @@ import java.util.HashMap;
 import java.util.HashSet;
 import java.util.Map;
 import java.util.Set;
+import java.util.concurrent.CountDownLatch;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+import java.util.concurrent.TimeUnit;
+import java.util.concurrent.atomic.AtomicReference;
 
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
@@ -255,6 +260,90 @@ public class PhotosDeviceProfileEngineTest {
         String invalidJson = "{\"schema\":\"kazexor-photos-x0r-v1\",\"strings\":{\"photos_device_profile\":\"malicious_profile\"}}";
         assertTrue(PhotosSettings.importJson(invalidJson));
         assertEquals(PhotosDeviceProfileEngine.PROFILE_AUTO, PhotosSettings.getDeviceProfile());
+    }
+
+    @Test
+    public void testVolatileCacheInvalidatesImmediatelyOnEveryStateTransition() {
+        PhotosSettings.setFeatureToggledOn(PhotosPatchFeature.DEVICE_PROFILE_SPOOF, true);
+        PhotosSettings.setDeviceProfile(PhotosDeviceProfileEngine.PROFILE_AUTO);
+        assertEquals("Pixel XL", PhotosHooks.resolveDeviceModel("SM-S928B"));
+
+        // Switching profile invalidates cached spec immediately
+        PhotosSettings.setDeviceProfile(PhotosDeviceProfileEngine.PROFILE_PIXEL_5);
+        assertEquals("Pixel 5", PhotosHooks.resolveDeviceModel("SM-S928B"));
+
+        // Toggling feature OFF invalidates cache immediately -> stock passthrough
+        PhotosSettings.setFeatureToggledOn(PhotosPatchFeature.DEVICE_PROFILE_SPOOF, false);
+        assertEquals("SM-S928B", PhotosHooks.resolveDeviceModel("SM-S928B"));
+
+        // Toggling back ON + Master Pause ON invalidates cache immediately
+        PhotosSettings.setFeatureToggledOn(PhotosPatchFeature.DEVICE_PROFILE_SPOOF, true);
+        assertEquals("Pixel 5", PhotosHooks.resolveDeviceModel("SM-S928B"));
+        PhotosSettings.setMasterPaused(true);
+        assertEquals("SM-S928B", PhotosHooks.resolveDeviceModel("SM-S928B"));
+        PhotosSettings.setMasterPaused(false);
+        assertEquals("Pixel 5", PhotosHooks.resolveDeviceModel("SM-S928B"));
+
+        // Reset restores Auto Pixel XL 4K immediately
+        PhotosSettings.resetNonSecurityDefaults();
+        assertEquals("Pixel XL", PhotosHooks.resolveDeviceModel("SM-S928B"));
+    }
+
+    @Test
+    public void testConcurrentHotPathStressWithLiveProfileSwitching() throws Exception {
+        PhotosSettings.setFeatureToggledOn(PhotosPatchFeature.DEVICE_PROFILE_SPOOF, true);
+        PhotosSettings.setDeviceProfile(PhotosDeviceProfileEngine.PROFILE_AUTO);
+
+        int threads = 8;
+        int iterationsPerThread = 10_000;
+        ExecutorService pool = Executors.newFixedThreadPool(threads);
+        CountDownLatch startGate = new CountDownLatch(1);
+        CountDownLatch doneGate = new CountDownLatch(threads);
+        AtomicReference<Throwable> failure = new AtomicReference<>();
+
+        String[] profiles = {
+                PhotosDeviceProfileEngine.PROFILE_AUTO,
+                PhotosDeviceProfileEngine.PROFILE_PIXEL_XL,
+                PhotosDeviceProfileEngine.PROFILE_PIXEL_5,
+                PhotosDeviceProfileEngine.PROFILE_PIXEL_9_PRO_XL,
+                PhotosDeviceProfileEngine.PROFILE_STOCK
+        };
+
+        for (int t = 0; t < threads; t++) {
+            final int workerId = t;
+            pool.submit(() -> {
+                try {
+                    startGate.await(5, TimeUnit.SECONDS);
+                    for (int i = 0; i < iterationsPerThread; i++) {
+                        if (workerId == 0 && (i % 250 == 0)) {
+                            PhotosSettings.setDeviceProfile(profiles[(i / 250) % profiles.length]);
+                        }
+                        String model = PhotosHooks.resolveDeviceModel("StockPhone");
+                        if (!"Pixel XL".equals(model)
+                                && !"Pixel 5".equals(model)
+                                && !"Pixel 9 Pro XL".equals(model)
+                                && !"StockPhone".equals(model)) {
+                            throw new AssertionError("Unexpected model under concurrency: " + model);
+                        }
+                        String brand = PhotosHooks.resolveDeviceBrand("oem");
+                        if (!"google".equals(brand) && !"oem".equals(brand)) {
+                            throw new AssertionError("Unexpected brand under concurrency: " + brand);
+                        }
+                        PhotosHooks.evaluateSystemFeature(null, "com.google.android.apps.photos.NEXUS_PRELOAD");
+                        PhotosHooks.evaluateSystemFeature(null, "com.google.android.apps.photos.PIXEL_2025_EXPERIENCE");
+                    }
+                } catch (Throwable err) {
+                    failure.compareAndSet(null, err);
+                } finally {
+                    doneGate.countDown();
+                }
+            });
+        }
+
+        startGate.countDown();
+        assertTrue("Concurrent stress test timed out", doneGate.await(30, TimeUnit.SECONDS));
+        pool.shutdownNow();
+        assertNull("Concurrent hot-path error: " + failure.get(), failure.get());
     }
 
     private static final class MapPrefs implements SharedPreferences {

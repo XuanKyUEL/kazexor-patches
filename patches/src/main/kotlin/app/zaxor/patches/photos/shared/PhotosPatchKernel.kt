@@ -158,8 +158,23 @@ internal object PhotosPatchKernel {
         "Lapp/zaxor/aurora/",
     )
 
+    /**
+     * Media codec, video playback, CameraX, and WorkManager namespaces excluded from `android.os.Build`
+     * spoofing so 4K/60fps HDR hardware decoders/encoders and background upload scheduling always see
+     * the real device SoC instead of 2016 Pixel XL (marlin) legacy codec quirk workarounds.
+     */
+    val MEDIA_AND_RUNTIME_SAFE_PREFIXES: List<String> = listOf(
+        "Landroidx/media3/",
+        "Lcom/google/android/exoplayer2/",
+        "Landroidx/camera/",
+        "Landroidx/work/",
+    )
+
     fun isInternalKazeXorClass(typeDesc: String): Boolean =
         KAZEXOR_INTERNAL_PREFIXES.any { typeDesc.startsWith(it) }
+
+    fun isBuildSpoofExcludedClass(typeDesc: String): Boolean =
+        isInternalKazeXorClass(typeDesc) || MEDIA_AND_RUNTIME_SAFE_PREFIXES.any { typeDesc.startsWith(it) }
 
     data class VirtualCallRedirect(
         val superClass: String,
@@ -235,18 +250,19 @@ internal object PhotosPatchKernel {
 
     /**
      * Instruments static `Ljava/lang/String;` field reads (`sget-object vR, definingClass->field`)
-     * across all non-KazeXor classes using zero-scratch `invoke-static/range { vR .. vR }` +
+     * across non-excluded DEX classes using zero-scratch `invoke-static/range { vR .. vR }` +
      * `move-result-object vR`, supporting all 8-bit registers `v0..v255` without register clobbering.
      */
     fun wrapStaticStringFieldReads(
         definingClass: String,
         fieldToStaticBridge: Map<String, String>,
+        excludePredicate: (String) -> Boolean = ::isInternalKazeXorClass,
     ): Int {
         if (fieldToStaticBridge.isEmpty()) return 0
         val candidateTypes = mutableListOf<String>()
 
         classDefForEach { cls ->
-            if (isInternalKazeXorClass(cls.type)) return@classDefForEach
+            if (excludePredicate(cls.type)) return@classDefForEach
             val hasHit = cls.methods.any { m ->
                 m.implementation?.instructions?.any { insn ->
                     if (insn.opcode != Opcode.SGET_OBJECT) return@any false

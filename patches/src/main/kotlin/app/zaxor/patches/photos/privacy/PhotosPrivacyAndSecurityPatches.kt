@@ -137,12 +137,12 @@ val photosDoubleBackExitPatch = patch(
 }
 
 // ---------------------------------------------------------------------------
-// 6. Storage & Cache Diagnostics Cleaner
+// 6. Storage & Cache Diagnostics Cleaner (includes .nomedia shield & low-RAM trim)
 // ---------------------------------------------------------------------------
 @Suppress("unused")
 val photosCacheDiagnosticsCleanerPatch = patch(
     name = "Storage & cache cleaner",
-    description = "Adds an NIO symlink-safe cache analyzer and cleaner inside Photos X0R that clears temporary cache without ever touching user photos.",
+    description = "Adds an NIO symlink-safe cache analyzer and cleaner with automatic external-cache .nomedia shield and low-RAM expired thumbnail trim without touching user photos.",
     default = true,
 ) {
     compatibleWith(COMPATIBILITY_PHOTOS)
@@ -152,40 +152,5 @@ val photosCacheDiagnosticsCleanerPatch = patch(
 
     execute {
         markPhotosFeatureApplied(PhotosFeatureId.CACHE_DIAGNOSTICS_CLEANER)
-    }
-}
-
-// ---------------------------------------------------------------------------
-// 7-8. Wave P Offline Photo Notes Vault & .nomedia Cache Shield
-// ---------------------------------------------------------------------------
-@Suppress("unused")
-val photosLocalPhotoNotesVaultPatch = patch(
-    name = "Offline photo & album notes vault",
-    description = "Adds a 100% offline, sanitized private photo journal & trip notes vault (up to 100 entries with search, timestamps, JSON & plain-text export) inside Photos X0R with zero cloud upload.",
-    default = true,
-) {
-    compatibleWith(COMPATIBILITY_PHOTOS)
-    category(CATEGORY_PRIVACY)
-    dependsOn(photosSettingsMenuPatch)
-    extendWith(EXTENSION_FILE)
-
-    execute {
-        markPhotosFeatureApplied(PhotosFeatureId.LOCAL_PHOTO_NOTES_VAULT)
-    }
-}
-
-@Suppress("unused")
-val photosNomediaFolderShieldPatch = patch(
-    name = "Prevent temp cache gallery pollution (.nomedia)",
-    description = "Maintains .nomedia markers inside Photos X0R external cache directories so temporary scrubbed thumbnails never duplicate in Gallery.",
-    default = true,
-) {
-    compatibleWith(COMPATIBILITY_PHOTOS)
-    category(CATEGORY_PRIVACY)
-    dependsOn(photosSettingsMenuPatch)
-    extendWith(EXTENSION_FILE)
-
-    execute {
-        markPhotosFeatureApplied(PhotosFeatureId.NOMEDIA_FOLDER_SHIELD)
     }
 }
