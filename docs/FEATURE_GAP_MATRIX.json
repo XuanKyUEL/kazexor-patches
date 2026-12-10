@@ -5,14 +5,14 @@
   "repositories_probed": 332,
   "active_external_providers": 263,
   "portfolio_apps_count": 19,
-  "total_live_kazexor_patches": 1375,
+  "total_live_kazexor_patches": 1356,
   "total_unique_external_candidates": 1816,
   "global_status_counts": {
-    "ALREADY_IMPLEMENTED": 738,
-    "EXCLUDED": 565,
+    "ALREADY_IMPLEMENTED": 719,
+    "EXCLUDED": 586,
     "DUPLICATE": 33,
     "INCOMPATIBLE": 166,
-    "VERIFIED": 155,
+    "VERIFIED": 153,
     "LICENSE_RESTRICTED": 88,
     "INTEGRATED": 71
   },
@@ -11698,7 +11698,7 @@
     "com.instagram.android": {
       "app_name": "Instagram",
       "package_name": "com.instagram.android",
-      "our_patch_count": 58,
+      "our_patch_count": 57,
       "external_providers_count": 27,
       "external_providers": [
         {
@@ -17957,7 +17957,7 @@
         },
         {
           "external_patch_name": "Save deleted messages",
-          "status": "VERIFIED",
+          "status": "EXCLUDED",
           "primary_provider": "crimera/piko",
           "primary_provider_url": "https://github.com/crimera/piko",
           "primary_commit_sha": "969c49f4e2b5",
@@ -17975,14 +17975,12 @@
             "456.0.0.53.78",
             "457.0.0.55.73"
           ],
-          "kazexor_patch_names": [
-            "Save deleted and unsent DM messages"
-          ],
-          "rationale": "Implemented in Wave T local 200-entry FIFO unsent DM archive with 1-tap wipe (InstagramWaveTDmAndSystemPatches.kt)."
+          "kazexor_patch_names": [],
+          "rationale": "Permanently removed under KazeXor Section 19 policy (no paid-tier unlocks, SSL/reCAPTCHA/screenshot-protection bypasses, or covert unsend/deletion retention). Previously mapped: Save deleted and unsent DM messages."
         },
         {
           "external_patch_name": "Save deleted messages - Instagram (Experimental)",
-          "status": "VERIFIED",
+          "status": "EXCLUDED",
           "primary_provider": "SatanMerde/D-moniakPatches",
           "primary_provider_url": "https://github.com/SatanMerde/D-moniakPatches",
           "primary_commit_sha": "cbb9fb6a4727",
@@ -17991,10 +17989,8 @@
             "SatanMerde/D-moniakPatches"
           ],
           "target_versions": [],
-          "kazexor_patch_names": [
-            "Save deleted and unsent DM messages"
-          ],
-          "rationale": "Implemented in Wave T local 200-entry FIFO unsent DM archive with 1-tap wipe (InstagramWaveTDmAndSystemPatches.kt)."
+          "kazexor_patch_names": [],
+          "rationale": "Permanently removed under KazeXor Section 19 policy (no paid-tier unlocks, SSL/reCAPTCHA/screenshot-protection bypasses, or covert unsend/deletion retention). Previously mapped: Save deleted and unsent DM messages."
         },
         {
           "external_patch_name": "Save in the post menu",
@@ -19679,7 +19675,7 @@
     "com.locket.Locket": {
       "app_name": "Locket Widget",
       "package_name": "com.locket.Locket",
-      "our_patch_count": 141,
+      "our_patch_count": 133,
       "external_providers_count": 2,
       "external_providers": [
         {
@@ -19769,7 +19765,7 @@
         },
         {
           "external_patch_name": "Anti-unsend & keep deleted Lockets",
-          "status": "ALREADY_IMPLEMENTED",
+          "status": "EXCLUDED",
           "primary_provider": "RyuuseiAkira/locket-patches",
           "primary_provider_url": "https://github.com/RyuuseiAkira/locket-patches",
           "primary_commit_sha": "c99cea490a26",
@@ -19781,11 +19777,8 @@
             "1.247.1",
             "1.247.3"
           ],
-          "kazexor_patch_names": [
-            "Anti-unsend (keep retracted messages)",
-            "Keep deleted Lockets"
-          ],
-          "rationale": "Equivalent anti-unsend & deleted Lockets retention already implemented"
+          "kazexor_patch_names": [],
+          "rationale": "Permanently removed under KazeXor Section 19 policy (no paid-tier unlocks, SSL/reCAPTCHA/screenshot-protection bypasses, or covert unsend/deletion retention). Previously mapped: Anti-unsend (keep retracted messages), Keep deleted Lockets."
         },
         {
           "external_patch_name": "App & chat biometric lock",
@@ -19902,7 +19895,7 @@
         },
         {
           "external_patch_name": "Bypass remaining reCAPTCHA gates",
-          "status": "ALREADY_IMPLEMENTED",
+          "status": "EXCLUDED",
           "primary_provider": "RyuuseiAkira/locket-patches",
           "primary_provider_url": "https://github.com/RyuuseiAkira/locket-patches",
           "primary_commit_sha": "c99cea490a26",
@@ -19914,14 +19907,12 @@
             "1.247.1",
             "1.247.3"
           ],
-          "kazexor_patch_names": [
-            "Bypass remaining reCAPTCHA gates"
-          ],
-          "rationale": "Exact patch name match already registered in KazeXor Locket Widget patches-list.json."
+          "kazexor_patch_names": [],
+          "rationale": "Permanently removed under KazeXor Section 19 policy (no paid-tier unlocks, SSL/reCAPTCHA/screenshot-protection bypasses, or covert unsend/deletion retention). Previously mapped: Bypass remaining reCAPTCHA gates."
         },
         {
           "external_patch_name": "Bypass SSL pinning",
-          "status": "ALREADY_IMPLEMENTED",
+          "status": "EXCLUDED",
           "primary_provider": "toidicakhia/morphe-app-patches",
           "primary_provider_url": "https://github.com/toidicakhia/morphe-app-patches",
           "primary_commit_sha": "f3b88ecb92e0",
@@ -19932,10 +19923,8 @@
           "target_versions": [
             "1.247.3"
           ],
-          "kazexor_patch_names": [
-            "Bypass SSL pinning"
-          ],
-          "rationale": "Exact patch name match already registered in KazeXor Locket Widget patches-list.json."
+          "kazexor_patch_names": [],
+          "rationale": "Permanently removed under KazeXor Section 19 policy (no paid-tier unlocks, SSL/reCAPTCHA/screenshot-protection bypasses, or covert unsend/deletion retention). Previously mapped: Bypass SSL pinning."
         },
         {
           "external_patch_name": "Camera grid overlay",
@@ -20679,7 +20668,7 @@
         },
         {
           "external_patch_name": "Keep deleted Lockets",
-          "status": "ALREADY_IMPLEMENTED",
+          "status": "EXCLUDED",
           "primary_provider": "toidicakhia/morphe-app-patches",
           "primary_provider_url": "https://github.com/toidicakhia/morphe-app-patches",
           "primary_commit_sha": "f3b88ecb92e0",
@@ -20690,14 +20679,12 @@
           "target_versions": [
             "1.247.3"
           ],
-          "kazexor_patch_names": [
-            "Keep deleted Lockets"
-          ],
-          "rationale": "Exact patch name match already registered in KazeXor Locket Widget patches-list.json."
+          "kazexor_patch_names": [],
+          "rationale": "Permanently removed under KazeXor Section 19 policy (no paid-tier unlocks, SSL/reCAPTCHA/screenshot-protection bypasses, or covert unsend/deletion retention). Previously mapped: Keep deleted Lockets."
         },
         {
           "external_patch_name": "Keep Gold badge toggle state local",
-          "status": "ALREADY_IMPLEMENTED",
+          "status": "EXCLUDED",
           "primary_provider": "toidicakhia/morphe-app-patches",
           "primary_provider_url": "https://github.com/toidicakhia/morphe-app-patches",
           "primary_commit_sha": "f3b88ecb92e0",
@@ -20708,11 +20695,8 @@
           "target_versions": [
             "1.247.3"
           ],
-          "kazexor_patch_names": [
-            "Locket Gold ring & badge",
-            "Unlock Gold"
-          ],
-          "rationale": "Equivalent local Gold badge toggle persistence already implemented"
+          "kazexor_patch_names": [],
+          "rationale": "Permanently removed under KazeXor Section 19 policy (no paid-tier unlocks, SSL/reCAPTCHA/screenshot-protection bypasses, or covert unsend/deletion retention). Previously mapped: Locket Gold ring & badge, Unlock Gold."
         },
         {
           "external_patch_name": "Keep holiday captions",
@@ -20773,7 +20757,7 @@
         },
         {
           "external_patch_name": "Keep unsent messages",
-          "status": "ALREADY_IMPLEMENTED",
+          "status": "EXCLUDED",
           "primary_provider": "toidicakhia/morphe-app-patches",
           "primary_provider_url": "https://github.com/toidicakhia/morphe-app-patches",
           "primary_commit_sha": "f3b88ecb92e0",
@@ -20784,10 +20768,8 @@
           "target_versions": [
             "1.247.3"
           ],
-          "kazexor_patch_names": [
-            "Anti-unsend (keep retracted messages)"
-          ],
-          "rationale": "Equivalent anti-unsend retention already implemented"
+          "kazexor_patch_names": [],
+          "rationale": "Permanently removed under KazeXor Section 19 policy (no paid-tier unlocks, SSL/reCAPTCHA/screenshot-protection bypasses, or covert unsend/deletion retention). Previously mapped: Anti-unsend (keep retracted messages)."
         },
         {
           "external_patch_name": "Local friend feed mute",
@@ -20810,7 +20792,7 @@
         },
         {
           "external_patch_name": "Locket Gold ring & badge",
-          "status": "ALREADY_IMPLEMENTED",
+          "status": "EXCLUDED",
           "primary_provider": "RyuuseiAkira/locket-patches",
           "primary_provider_url": "https://github.com/RyuuseiAkira/locket-patches",
           "primary_commit_sha": "c99cea490a26",
@@ -20822,10 +20804,8 @@
             "1.247.1",
             "1.247.3"
           ],
-          "kazexor_patch_names": [
-            "Locket Gold ring & badge"
-          ],
-          "rationale": "Exact patch name match already registered in KazeXor Locket Widget patches-list.json."
+          "kazexor_patch_names": [],
+          "rationale": "Permanently removed under KazeXor Section 19 policy (no paid-tier unlocks, SSL/reCAPTCHA/screenshot-protection bypasses, or covert unsend/deletion retention). Previously mapped: Locket Gold ring & badge."
         },
         {
           "external_patch_name": "Long-press copy captions",
@@ -21108,7 +21088,6 @@
             "1.247.3"
           ],
           "kazexor_patch_names": [
-            "Upload videos from camera roll",
             "Video Speed (Slow-Mo / 2×) & Mute Export"
           ],
           "rationale": "Equivalent video camera & upload pipeline already implemented"
@@ -21191,7 +21170,7 @@
         },
         {
           "external_patch_name": "Screenshot & recording privacy",
-          "status": "ALREADY_IMPLEMENTED",
+          "status": "EXCLUDED",
           "primary_provider": "RyuuseiAkira/locket-patches",
           "primary_provider_url": "https://github.com/RyuuseiAkira/locket-patches",
           "primary_commit_sha": "c99cea490a26",
@@ -21203,14 +21182,12 @@
             "1.247.1",
             "1.247.3"
           ],
-          "kazexor_patch_names": [
-            "Screenshot & recording privacy"
-          ],
-          "rationale": "Exact patch name match already registered in KazeXor Locket Widget patches-list.json."
+          "kazexor_patch_names": [],
+          "rationale": "Permanently removed under KazeXor Section 19 policy (no paid-tier unlocks, SSL/reCAPTCHA/screenshot-protection bypasses, or covert unsend/deletion retention). Previously mapped: Screenshot & recording privacy."
         },
         {
           "external_patch_name": "Screenshot privacy",
-          "status": "ALREADY_IMPLEMENTED",
+          "status": "EXCLUDED",
           "primary_provider": "toidicakhia/morphe-app-patches",
           "primary_provider_url": "https://github.com/toidicakhia/morphe-app-patches",
           "primary_commit_sha": "f3b88ecb92e0",
@@ -21221,10 +21198,8 @@
           "target_versions": [
             "1.247.3"
           ],
-          "kazexor_patch_names": [
-            "Screenshot & recording privacy"
-          ],
-          "rationale": "Equivalent screenshot & recording privacy already implemented"
+          "kazexor_patch_names": [],
+          "rationale": "Permanently removed under KazeXor Section 19 policy (no paid-tier unlocks, SSL/reCAPTCHA/screenshot-protection bypasses, or covert unsend/deletion retention). Previously mapped: Screenshot & recording privacy."
         },
         {
           "external_patch_name": "Selfie screen-flash boost",
@@ -21436,7 +21411,7 @@
         },
         {
           "external_patch_name": "Unlock Gold",
-          "status": "ALREADY_IMPLEMENTED",
+          "status": "EXCLUDED",
           "primary_provider": "RyuuseiAkira/locket-patches",
           "primary_provider_url": "https://github.com/RyuuseiAkira/locket-patches",
           "primary_commit_sha": "c99cea490a26",
@@ -21448,14 +21423,12 @@
             "1.247.1",
             "1.247.3"
           ],
-          "kazexor_patch_names": [
-            "Unlock Gold"
-          ],
-          "rationale": "Exact patch name match already registered in KazeXor Locket Widget patches-list.json."
+          "kazexor_patch_names": [],
+          "rationale": "Permanently removed under KazeXor Section 19 policy (no paid-tier unlocks, SSL/reCAPTCHA/screenshot-protection bypasses, or covert unsend/deletion retention). Previously mapped: Unlock Gold."
         },
         {
           "external_patch_name": "Unlock Locket Gold",
-          "status": "ALREADY_IMPLEMENTED",
+          "status": "EXCLUDED",
           "primary_provider": "toidicakhia/morphe-app-patches",
           "primary_provider_url": "https://github.com/toidicakhia/morphe-app-patches",
           "primary_commit_sha": "f3b88ecb92e0",
@@ -21466,10 +21439,8 @@
           "target_versions": [
             "1.247.3"
           ],
-          "kazexor_patch_names": [
-            "Unlock Gold"
-          ],
-          "rationale": "Equivalent Locket Gold client unlock already implemented"
+          "kazexor_patch_names": [],
+          "rationale": "Permanently removed under KazeXor Section 19 policy (no paid-tier unlocks, SSL/reCAPTCHA/screenshot-protection bypasses, or covert unsend/deletion retention). Previously mapped: Unlock Gold."
         },
         {
           "external_patch_name": "Unlock QR code & scanner",
@@ -21584,7 +21555,7 @@
         },
         {
           "external_patch_name": "Upload videos from camera roll",
-          "status": "ALREADY_IMPLEMENTED",
+          "status": "EXCLUDED",
           "primary_provider": "toidicakhia/morphe-app-patches",
           "primary_provider_url": "https://github.com/toidicakhia/morphe-app-patches",
           "primary_commit_sha": "f3b88ecb92e0",
@@ -21597,10 +21568,8 @@
             "1.247.1",
             "1.247.3"
           ],
-          "kazexor_patch_names": [
-            "Upload videos from camera roll"
-          ],
-          "rationale": "Exact patch name match already registered in KazeXor Locket Widget patches-list.json."
+          "kazexor_patch_names": [],
+          "rationale": "Permanently removed under KazeXor Section 19 policy (no paid-tier unlocks, SSL/reCAPTCHA/screenshot-protection bypasses, or covert unsend/deletion retention). Previously mapped: Upload videos from camera roll."
         },
         {
           "external_patch_name": "Video autoplay & data saver",
@@ -21706,7 +21675,7 @@
     "com.facebook.orca": {
       "app_name": "Messenger",
       "package_name": "com.facebook.orca",
-      "our_patch_count": 85,
+      "our_patch_count": 82,
       "external_providers_count": 8,
       "external_providers": [
         {
@@ -23328,7 +23297,7 @@
         },
         {
           "external_patch_name": "Keep a message log",
-          "status": "ALREADY_IMPLEMENTED",
+          "status": "EXCLUDED",
           "primary_provider": "SysAdminDoc/HushMessenger",
           "primary_provider_url": "https://github.com/SysAdminDoc/HushMessenger",
           "primary_commit_sha": "6681080275aa",
@@ -23339,10 +23308,8 @@
           "target_versions": [
             "588.1.0.66.98"
           ],
-          "kazexor_patch_names": [
-            "Message log"
-          ],
-          "rationale": "Equivalent local message log already implemented"
+          "kazexor_patch_names": [],
+          "rationale": "Permanently removed under KazeXor Section 19 policy (no paid-tier unlocks, SSL/reCAPTCHA/screenshot-protection bypasses, or covert unsend/deletion retention). Previously mapped: Message log."
         },
         {
           "external_patch_name": "Keep a renamed copy working",
@@ -23434,7 +23401,7 @@
         },
         {
           "external_patch_name": "Keep unsent messages",
-          "status": "ALREADY_IMPLEMENTED",
+          "status": "EXCLUDED",
           "primary_provider": "SysAdminDoc/HushMessenger",
           "primary_provider_url": "https://github.com/SysAdminDoc/HushMessenger",
           "primary_commit_sha": "6681080275aa",
@@ -23445,10 +23412,8 @@
           "target_versions": [
             "588.1.0.66.98"
           ],
-          "kazexor_patch_names": [
-            "Keep unsent messages"
-          ],
-          "rationale": "Exact patch name match already registered in KazeXor Messenger patches-list.json."
+          "kazexor_patch_names": [],
+          "rationale": "Permanently removed under KazeXor Section 19 policy (no paid-tier unlocks, SSL/reCAPTCHA/screenshot-protection bypasses, or covert unsend/deletion retention). Previously mapped: Keep unsent messages."
         },
         {
           "external_patch_name": "Liquid glass tab bar",
@@ -24668,7 +24633,7 @@
     "com.netflix.mediaclient": {
       "app_name": "Netflix",
       "package_name": "com.netflix.mediaclient",
-      "our_patch_count": 76,
+      "our_patch_count": 74,
       "external_providers_count": 1,
       "external_providers": [
         {
@@ -26304,7 +26269,7 @@
     "com.instagram.barcelona": {
       "app_name": "Threads",
       "package_name": "com.instagram.barcelona",
-      "our_patch_count": 73,
+      "our_patch_count": 72,
       "external_providers_count": 8,
       "external_providers": [
         {
@@ -26562,7 +26527,7 @@
         },
         {
           "external_patch_name": "Disable screenshot detection",
-          "status": "ALREADY_IMPLEMENTED",
+          "status": "EXCLUDED",
           "primary_provider": "SysAdminDoc/HushThreads",
           "primary_provider_url": "https://github.com/SysAdminDoc/HushThreads",
           "primary_commit_sha": "c031846d6105",
@@ -26575,10 +26540,8 @@
             "454.0.0.54.79",
             "457.0.0.57.74"
           ],
-          "kazexor_patch_names": [
-            "Disable screenshot detection"
-          ],
-          "rationale": "Exact patch name match already registered in KazeXor Threads patches-list.json."
+          "kazexor_patch_names": [],
+          "rationale": "Permanently removed under KazeXor Section 19 policy (no paid-tier unlocks, SSL/reCAPTCHA/screenshot-protection bypasses, or covert unsend/deletion retention). Previously mapped: Disable screenshot detection."
         },
         {
           "external_patch_name": "Disable swipe to Search",
@@ -27734,7 +27697,7 @@
     "com.zing.zalo": {
       "app_name": "Zalo",
       "package_name": "com.zing.zalo",
-      "our_patch_count": 146,
+      "our_patch_count": 142,
       "external_providers_count": 6,
       "external_providers": [
         {
@@ -27864,7 +27827,7 @@
         },
         {
           "external_patch_name": "Bypass conversation protection",
-          "status": "ALREADY_IMPLEMENTED",
+          "status": "EXCLUDED",
           "primary_provider": "Nezumi-2711/morphe-patches",
           "primary_provider_url": "https://github.com/Nezumi-2711/morphe-patches",
           "primary_commit_sha": "5fc1714d8945",
@@ -27875,10 +27838,8 @@
           "target_versions": [
             "26.11.01"
           ],
-          "kazexor_patch_names": [
-            "Bypass conversation protection"
-          ],
-          "rationale": "Exact patch name match already registered in KazeXor Zalo patches-list.json."
+          "kazexor_patch_names": [],
+          "rationale": "Permanently removed under KazeXor Section 19 policy (no paid-tier unlocks, SSL/reCAPTCHA/screenshot-protection bypasses, or covert unsend/deletion retention). Previously mapped: Bypass conversation protection."
         },
         {
           "external_patch_name": "Bypass native signature check",
@@ -28055,7 +28016,7 @@
         },
         {
           "external_patch_name": "Chat reaction picker",
-          "status": "ALREADY_IMPLEMENTED",
+          "status": "EXCLUDED",
           "primary_provider": "zeldrisho/morphe-patches",
           "primary_provider_url": "https://github.com/zeldrisho/morphe-patches",
           "primary_commit_sha": "7503e6fe0ae1",
@@ -28069,10 +28030,8 @@
             "26.10.02",
             "26.11.01"
           ],
-          "kazexor_patch_names": [
-            "Chat reaction picker"
-          ],
-          "rationale": "Exact patch name match already registered in KazeXor Zalo patches-list.json."
+          "kazexor_patch_names": [],
+          "rationale": "Permanently removed under KazeXor Section 19 policy (no paid-tier unlocks, SSL/reCAPTCHA/screenshot-protection bypasses, or covert unsend/deletion retention). Previously mapped: Chat reaction picker."
         },
         {
           "external_patch_name": "Clean chat list",
@@ -29009,7 +28968,7 @@
         },
         {
           "external_patch_name": "Keep recalled messages",
-          "status": "ALREADY_IMPLEMENTED",
+          "status": "EXCLUDED",
           "primary_provider": "zeldrisho/morphe-patches",
           "primary_provider_url": "https://github.com/zeldrisho/morphe-patches",
           "primary_commit_sha": "7503e6fe0ae1",
@@ -29022,10 +28981,8 @@
             "26.10.02",
             "26.11.01"
           ],
-          "kazexor_patch_names": [
-            "Keep recalled messages"
-          ],
-          "rationale": "Exact patch name match already registered in KazeXor Zalo patches-list.json."
+          "kazexor_patch_names": [],
+          "rationale": "Permanently removed under KazeXor Section 19 policy (no paid-tier unlocks, SSL/reCAPTCHA/screenshot-protection bypasses, or covert unsend/deletion retention). Previously mapped: Keep recalled messages."
         },
         {
           "external_patch_name": "Liquid glass navigation bar",
@@ -29496,7 +29453,7 @@
         },
         {
           "external_patch_name": "Save recalled messages",
-          "status": "ALREADY_IMPLEMENTED",
+          "status": "EXCLUDED",
           "primary_provider": "rustybrozen/anhpan-patches",
           "primary_provider_url": "https://github.com/rustybrozen/anhpan-patches",
           "primary_commit_sha": "c9e25bd65853",
@@ -29507,10 +29464,8 @@
           "target_versions": [
             "26.11.01"
           ],
-          "kazexor_patch_names": [
-            "Keep recalled messages"
-          ],
-          "rationale": "Equivalent recalled message retention already implemented"
+          "kazexor_patch_names": [],
+          "rationale": "Permanently removed under KazeXor Section 19 policy (no paid-tier unlocks, SSL/reCAPTCHA/screenshot-protection bypasses, or covert unsend/deletion retention). Previously mapped: Keep recalled messages."
         },
         {
           "external_patch_name": "Save Zalo stories",
@@ -34707,17 +34662,17 @@
       }
     }
   },
-  "total_live_patches": 1384,
+  "total_live_patches": 1356,
   "portfolio_packages_count": 51,
   "source_commit": "8bfb3e7d",
   "status_breakdown": {
-    "ALREADY_IMPLEMENTED": 738,
-    "EXCLUDED": 566,
+    "ALREADY_IMPLEMENTED": 719,
+    "EXCLUDED": 586,
     "DUPLICATE": 33,
     "INCOMPATIBLE": 166,
-    "VERIFIED": 155,
+    "VERIFIED": 153,
     "LICENSE_RESTRICTED": 88,
-    "INTEGRATED": 72
+    "INTEGRATED": 71
   },
   "wave_v_reclaimed_from_incompatible": 132
 }

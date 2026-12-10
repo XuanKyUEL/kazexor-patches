@@ -31,7 +31,7 @@ val boomerangSlideshowPatch = patch(
     compatibleWith(COMPATIBILITY_LOCKET)
     category(CATEGORY_CAMERA_MEDIA)
 
-    dependsOn(spoofFirebaseCertPatch, locketSettingsMenuPatch, videoUploadPatch)
+    dependsOn(spoofFirebaseCertPatch, locketSettingsMenuPatch)
 
     val defaultMotionStyle by stringOption(
         key = "defaultMotionStyle",

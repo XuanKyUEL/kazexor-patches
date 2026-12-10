@@ -517,19 +517,7 @@ public final class MessengerRuntime {
         return MessengerSettings.isActive(MessengerPatchFeature.ANONYMOUS_STORIES);
     }
 
-    public static boolean shouldKeepUnsent() {
-        return MessengerSettings.isActive(MessengerPatchFeature.KEEP_UNSENT_MESSAGES);
-    }
-
-    public static void recordUnsentMessageId(String messageId) {
-        MessengerMessageLog.recordUnsent(messageId);
-    }
-
-    public static boolean isMessageLogActive() {
-        return MessengerSettings.isActive(MessengerPatchFeature.MESSAGE_LOG);
-    }
-
-    // Policy: View-Once / disappearing-media FLAG_SECURE & screenshot-detection bypasses removed.
+    // Policy: Covert unsend-retention, View-Once, FLAG_SECURE & screenshot-detection bypasses removed.
 
     // ── Ads & Meta AI Bridges ───────────────────────────────────────────────
 

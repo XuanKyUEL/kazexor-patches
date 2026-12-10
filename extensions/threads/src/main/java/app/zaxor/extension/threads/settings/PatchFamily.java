@@ -39,7 +39,6 @@ public enum PatchFamily {
     SANITIZE_SHARING_LINKS(FamilyNames.SANITIZE_SHARING_LINKS, "sanitizeSharingLinks", null, Settings.SANITIZE_SHARING_LINKS),
     EXTERNAL_BROWSER(FamilyNames.EXTERNAL_BROWSER, "openLinksExternally", null, Settings.OPEN_LINKS_EXTERNALLY),
     DISABLE_ANALYTICS(FamilyNames.DISABLE_ANALYTICS, "disableAnalytics", null, Settings.DISABLE_ANALYTICS),
-    SCREENSHOT_DETECTION(FamilyNames.SCREENSHOT_DETECTION, "disableScreenshotDetection", null, Settings.DISABLE_SCREENSHOT_DETECTION),
     SPOOF_SIM_REGION(FamilyNames.SPOOF_SIM_REGION, "spoofSimRegion", null, Settings.SPOOF_SIM_REGION),
     SAVE_MEDIA(FamilyNames.SAVE_MEDIA, "saveMedia", null, Settings.SAVE_MEDIA, Settings.DOWNLOAD_COMPATIBLE),
     PURE_BLACK(FamilyNames.PURE_BLACK, "pureBlack", null, Settings.PURE_BLACK),

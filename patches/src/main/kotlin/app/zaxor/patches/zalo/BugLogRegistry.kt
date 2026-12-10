@@ -35,10 +35,8 @@ internal object PatchId {
     const val CORE = "core"
     const val AMOLED_DARK_THEME = "amoled-dark-theme"
     const val BUG_LOG = "bug-log"
-    const val BYPASS_CONVERSATION_PROTECTION = "bypass-conversation-protection"
     const val CALL_RECORDING = "call-recording"
     const val CHAT_HEADS_INSTEAD_OF_ANDROID_BUBBLES = "chat-heads-instead-of-android-bubbles"
-    const val CHAT_REACTION_PICKER = "chat-reaction-picker"
     const val CLONE_PACKAGE = "clone-package"
     const val CUSTOM_ACCENT_COLOR = "custom-accent-color"
     const val CUSTOM_APP_ICON = "custom-app-icon"
@@ -57,7 +55,6 @@ internal object PatchId {
     const val HIDE_READ_RECEIPTS = "hide-read-receipts"
     const val HIDE_TEXT_TYPING = "hide-text-typing"
     const val HIDE_ZALO_VIDEO_ADS = "hide-zalo-video-ads"
-    const val KEEP_RECALLED_MESSAGES = "keep-recalled-messages"
     const val LIQUID_GLASS_NAVIGATION_BAR = "liquid-glass-navigation-bar"
     const val MARK_AS_READ_FROM_NOTIFICATIONS = "mark-as-read-from-notifications"
     const val MESSAGE_INPUT_LINES = "message-input-lines"
@@ -128,7 +125,6 @@ internal object PatchId {
     const val DISABLE_TIMELINE_PRECACHE_AND_RELOAD = "disable-timeline-precache-and-reload"
     const val ENHANCE_VIDEO_CALLS = "enhance-video-calls"
     const val UNLOCK_MY_CLOUD_HIDE_AND_PINNING = "unlock-my-cloud-hide-and-pinning"
-    const val KEEP_DISAPPEARING_MESSAGES = "keep-disappearing-messages"
     const val ENABLE_E2EE_EVERYWHERE = "enable-e2ee-everywhere"
     const val SHARE_HIDDEN_STICKER_PACKS = "share-hidden-sticker-packs"
     const val ONE_TAP_GHOST_MODE = "one-tap-ghost-mode"
@@ -284,13 +280,13 @@ private fun Label.isScratch(): Boolean {
     return target == null || target.location !== location
 }
 
-/** `keep-recalled-messages` to `keepRecalledMessages`, the breadcrumb method in `buglog/Hits`. */
+/** `hide-read-receipts` to `hideReadReceipts`, the breadcrumb method in `buglog/Hits`. */
 internal fun hitMethodName(patchId: String): String {
     val parts = patchId.split('-')
     return parts.first() + parts.drop(1).joinToString("") { part -> part.replaceFirstChar(Char::uppercaseChar) }
 }
 
-/** `keep-recalled-messages` to `KEEP_RECALLED_MESSAGES`, the constant in `buglog/Patch`. */
+/** `hide-read-receipts` to `HIDE_READ_RECEIPTS`, the constant in `buglog/Patch`. */
 private fun enumConstantName(patchId: String) = patchId.uppercase().replace('-', '_')
 
 /** Escapes [value] for a smali string literal; non-ASCII as \u escapes. */

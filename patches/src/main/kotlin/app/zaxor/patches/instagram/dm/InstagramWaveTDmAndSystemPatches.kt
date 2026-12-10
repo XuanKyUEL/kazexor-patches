@@ -115,25 +115,7 @@ val runWithoutPlayServicesPatch = bytecodePatch(
 
 // ── 3. Hide DM Audio & Video Call Buttons (Piko GPL-3.0) ─────────────────────
 
-// ── 4. Save Deleted & Unsent DM Messages (Piko GPL-3.0) ──────────────────────
-
-@Suppress("unused")
-val saveDeletedDmMessagesPatch = bytecodePatch(
-    name = "Save deleted and unsent DM messages",
-    description = "Locally archives received Direct Messages on your device so unsent messages stay readable in your X0R Hub with one-tap wipe (Piko GPL-3.0). [Toggle in Settings: Live]",
-    default = true,
-) {
-    category(CATEGORY_DM)
-    dependsOn(instagramSettingsMenuPatch)
-    extendWith(EXTENSION_FILE)
-    compatibleWith(COMPATIBILITY_INSTAGRAM)
-
-    execute {
-        ensureWaveODirectThreadHooks()
-        ensureTigonNetworkBlockedHook()
-        markInstagramFeatureApplied(InstagramFeatureId.SAVE_DELETED_DM_MESSAGES)
-    }
-}
+// ── 4. Save Deleted & Unsent DM Messages — REMOVED (Section 19 policy: no covert retention) ──
 
 // ── 5. Hide Hidden Requests (Spam) Row (Piko GPL-3.0) ────────────────────────
 

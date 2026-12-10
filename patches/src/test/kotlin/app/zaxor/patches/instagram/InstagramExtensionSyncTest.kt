@@ -70,8 +70,7 @@ class InstagramExtensionSyncTest {
         stripUploadExifGpsPatch,
         preservePostCaptionPatch,
         backgroundPlayAndPipPatch,
-        // 6. DM, Feed, Reels & Stories UX Essentials (13)
-        saveDeletedDmMessagesPatch,
+        // 6. DM, Feed, Reels & Stories UX Essentials (12)
         keepDmScrollPositionPatch,
         disableDisappearingSwipePatch,
         hideNotesTrayPatch,
@@ -105,8 +104,8 @@ class InstagramExtensionSyncTest {
     }
 
     @Test
-    fun `patch catalog has exactly 58 unique valid Instagram patches with verified Meta certs`() {
-        assertEquals(58, allInstagramPatches.size)
+    fun `patch catalog has exactly 57 unique valid Instagram patches with verified Meta certs`() {
+        assertEquals(57, allInstagramPatches.size)
         val names = LinkedHashSet<String>()
         for (p in allInstagramPatches) {
             val name = p.name
@@ -138,7 +137,7 @@ class InstagramExtensionSyncTest {
                 it.get(null) as String
             }
             .toSet()
-        assertEquals(57, kotlinIds.size)
+        assertEquals(56, kotlinIds.size)
 
         val javaEnumFile = File(
             repoRoot(),
@@ -231,6 +230,8 @@ class InstagramExtensionSyncTest {
             "rewriteVisualMediaViewMode",
             "shouldLiftScreenshotBlock",
             "noteInstantMedia",
+            "saveDeletedDmMessagesPatch",
+            "SAVE_DELETED_DM_MESSAGES",
         )
         val hardcodedLxRegex = Regex("""LX/[A-Za-z0-9_]+;""")
         val hardcodedResHexRegex = Regex("""0x7f[0-9a-fA-F]{6}""")

@@ -33,8 +33,8 @@ public class InstagramExtensionTest {
     }
 
     @Test
-    public void localizationPurityZeroLeaksAcrossAll57CuratedFeatures() {
-        assertEquals(57, InstagramPatchFeature.values().length);
+    public void localizationPurityZeroLeaksAcrossAll56CuratedFeatures() {
+        assertEquals(56, InstagramPatchFeature.values().length);
         Set<String> ids = new HashSet<>();
         Set<String> prefKeys = new HashSet<>();
         for (InstagramPatchFeature f : InstagramPatchFeature.values()) {
@@ -322,18 +322,7 @@ public class InstagramExtensionTest {
         assertEquals("Follows you", InstagramAppearanceAndSystemHelpers.computeFriendshipLabel(Boolean.TRUE, Boolean.FALSE));
         assertEquals("Mutual", InstagramAppearanceAndSystemHelpers.computeFriendshipLabel(Boolean.TRUE, Boolean.TRUE));
 
-        // Anti-revoke DM archival strictly excludes vanish/ephemeral messages
-        InstagramSettings.setFeatureEnabled(InstagramPatchFeature.SAVE_DELETED_DM_MESSAGES, true);
-        InstagramWaveTSupersetHelpers.clearSavedDeletedMessages();
-        InstagramWaveTSupersetHelpers.archiveIncomingDmMessage("t1", "item_vanish", "alice", "secret", true);
-        assertFalse(InstagramWaveTSupersetHelpers.onDmUnsendEvent("t1", "item_vanish"));
-        InstagramWaveTSupersetHelpers.archiveIncomingDmMessage("t1", "item_99", "alice", "hello world");
-        InstagramWaveTSupersetHelpers.observeDmUnsendNetworkPath("/api/v1/direct_v2/threads/t1/items/item_99/delete/");
-        assertEquals(1, InstagramWaveTSupersetHelpers.getSavedDeletedMessages().size());
-        assertTrue(InstagramWaveTSupersetHelpers.getSavedDeletedMessagesSummary().contains("alice"));
-        InstagramWaveTSupersetHelpers.clearSavedDeletedMessages();
-
-        // Presets work cleanly with curated 57 features
+        // Presets work cleanly with curated 56 features
         InstagramSettings.applyPreset("ghost");
         assertTrue(InstagramSettings.isFeatureEnabled(InstagramPatchFeature.HIDE_GALLERY_LOCATIONS));
         InstagramSettings.applyPreset("clean");

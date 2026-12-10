@@ -1425,7 +1425,7 @@
         {
           "packageName": "com.facebook.orca",
           "name": "Messenger",
-          "description": "Meta Messenger with Zaxor X0R 85-patch curated flagship suite: GPU AGSL iOS 27.3 RC Liquid Glass, Mini Chat & Chat Heads, Ghost Mode (590 ModularSync/E2EE read receipts), Anti-Unsend & Message Log, Biometric App Lock, Ad/Meta AI removal, HD Media/Voice, and Aurora X0R v4.0 control hub.",
+          "description": "Meta Messenger with Zaxor X0R 82-patch curated flagship suite: GPU AGSL iOS 27.3 RC Liquid Glass, Mini Chat & Chat Heads, Ghost Mode (590 ModularSync/E2EE read receipts), Biometric App Lock, Ad/Meta AI removal, HD Media/Voice, and Aurora X0R v4.0 control hub.",
           "apkFileType": "APK",
           "appIconColor": "#0A66FF",
           "signatures": [
@@ -2272,162 +2272,6 @@
       ]
     },
     {
-      "name": "Allow UI screenshots",
-      "description": "Strips Window FLAG_SECURE on Netflix UI screens (note: hardware-protected Widevine L1 video surfaces remain OS-enforced). [Toggle in Settings: Live]",
-      "default": false,
-      "category": "Privacy & Network",
-      "compatiblePackages": [
-        {
-          "packageName": "com.netflix.mediaclient",
-          "name": "Netflix",
-          "description": "Stream TV shows, movies, and documentaries with Zaxor non-root playback, declutter, privacy, and customization enhancements.",
-          "apkFileType": "APKM",
-          "appIconColor": "#E50914",
-          "signatures": [
-            "86e17577ebe94bd64ff61590651863fb5a2d125f405fcbbf76ba0fe483a31d91",
-            "363863596ea99241eb71b1a985553aa604de3ea3c5f0c546742390e682164e6b"
-          ],
-          "formFactor": "MOBILE",
-          "targets": [
-            {
-              "version": "9.96.0 build 10 74962",
-              "versionCodes": null,
-              "isExperimental": true,
-              "minSdk": 28,
-              "description": null
-            },
-            {
-              "version": "9.96.0 build 7 74946",
-              "versionCodes": null,
-              "isExperimental": true,
-              "minSdk": 28,
-              "description": null
-            },
-            {
-              "version": "9.95.0 build 3 74918",
-              "versionCodes": null,
-              "isExperimental": false,
-              "minSdk": 28,
-              "description": null
-            },
-            {
-              "version": "9.95.0 build 3 74917",
-              "versionCodes": null,
-              "isExperimental": false,
-              "minSdk": 28,
-              "description": null
-            },
-            {
-              "version": "9.95.0 build 3 74836",
-              "versionCodes": null,
-              "isExperimental": false,
-              "minSdk": 28,
-              "description": null
-            },
-            {
-              "version": "9.94.0 build 2 74898",
-              "versionCodes": null,
-              "isExperimental": false,
-              "minSdk": 28,
-              "description": null
-            },
-            {
-              "version": "9.94.0 build 2 74816",
-              "versionCodes": null,
-              "isExperimental": false,
-              "minSdk": 28,
-              "description": null
-            },
-            {
-              "version": "9.93.0 build 8 74889",
-              "versionCodes": null,
-              "isExperimental": false,
-              "minSdk": 28,
-              "description": null
-            },
-            {
-              "version": "9.93.0 build 8 74808",
-              "versionCodes": null,
-              "isExperimental": false,
-              "minSdk": 28,
-              "description": null
-            },
-            {
-              "version": "9.93.0 build 7 74878",
-              "versionCodes": null,
-              "isExperimental": true,
-              "minSdk": 28,
-              "description": null
-            },
-            {
-              "version": "9.92.0 build 9 74772",
-              "versionCodes": null,
-              "isExperimental": false,
-              "minSdk": 28,
-              "description": null
-            },
-            {
-              "version": "9.91.0 build 10 74833",
-              "versionCodes": null,
-              "isExperimental": false,
-              "minSdk": 28,
-              "description": null
-            },
-            {
-              "version": "9.91.0 build 10 74752",
-              "versionCodes": null,
-              "isExperimental": false,
-              "minSdk": 28,
-              "description": null
-            },
-            {
-              "version": "9.90.1 build 12 74736",
-              "versionCodes": null,
-              "isExperimental": false,
-              "minSdk": 28,
-              "description": null
-            },
-            {
-              "version": "9.90.0 build 10 74793",
-              "versionCodes": null,
-              "isExperimental": false,
-              "minSdk": 28,
-              "description": null
-            },
-            {
-              "version": "9.90.0 build 10 74712",
-              "versionCodes": null,
-              "isExperimental": false,
-              "minSdk": 28,
-              "description": null
-            },
-            {
-              "version": "9.89.0 build 14 74684",
-              "versionCodes": null,
-              "isExperimental": false,
-              "minSdk": 28,
-              "description": null
-            },
-            {
-              "version": "9.88.0 build 7 74729",
-              "versionCodes": null,
-              "isExperimental": false,
-              "minSdk": 28,
-              "description": null
-            },
-            {
-              "version": null,
-              "versionCodes": null,
-              "isExperimental": true,
-              "minSdk": 28,
-              "description": null
-            }
-          ]
-        }
-      ],
-      "options": []
-    },
-    {
       "name": "Allow functional network hosts",
       "description": "Allowlists official capcutapi.com, ibyteimg.com, and tiktokcdn-us.com domains inside Helios ValidDomainManager to prevent false HTTP 410 drops (GPL-3.0 upstream credit: durgesh0505/chiggi_morphe_patches).",
       "default": true,
@@ -2664,7 +2508,7 @@
         {
           "packageName": "com.instagram.android",
           "name": "Instagram",
-          "description": "Instagram X0R — 58 curated high-utility non-root patches: Ad & Meta AI removal, Full Ghost Mode & Privacy, HD Media & DM Voice Downloads, Full-Quality Uploads, Anti-Revoke DMs, Background Play & PiP, AMOLED Dark, Coexistence & Restore Trust, and Aurora X0R Control Hub.",
+          "description": "Instagram X0R — 57 curated high-utility non-root patches: Ad & Meta AI removal, Full Ghost Mode & Privacy, HD Media & DM Voice Downloads, Full-Quality Uploads, Background Play & PiP, AMOLED Dark, Coexistence & Restore Trust, and Aurora X0R Control Hub.",
           "apkFileType": "APKM",
           "appIconColor": "#E1306C",
           "signatures": [
@@ -3310,93 +3154,6 @@
       "options": []
     },
     {
-      "name": "Anti-unsend (keep retracted messages)",
-      "description": "Keeps DM and Group Chat messages visible when the other person unsends them, with persistent 1-on-1 DM storage across restarts, configurable auto-delete interval, and optional [unsent] badge. [Toggle in Settings: Restart]",
-      "default": true,
-      "category": "Feed & Privacy",
-      "compatiblePackages": [
-        {
-          "packageName": "com.locket.Locket",
-          "name": "Locket Widget",
-          "description": "Share live photos from your best friends right to your home screen.",
-          "apkFileType": "APKM",
-          "appIconColor": "#FFB000",
-          "signatures": null,
-          "formFactor": "MOBILE",
-          "targets": [
-            {
-              "version": "1.247.3",
-              "versionCodes": null,
-              "isExperimental": false,
-              "minSdk": 27,
-              "description": null
-            },
-            {
-              "version": "1.247.2",
-              "versionCodes": null,
-              "isExperimental": false,
-              "minSdk": 27,
-              "description": null
-            },
-            {
-              "version": "1.247.1",
-              "versionCodes": null,
-              "isExperimental": false,
-              "minSdk": 27,
-              "description": null
-            },
-            {
-              "version": null,
-              "versionCodes": null,
-              "isExperimental": true,
-              "minSdk": 27,
-              "description": null
-            }
-          ]
-        }
-      ],
-      "options": [
-        {
-          "key": "dmPersistenceMode",
-          "title": "1-on-1 DM persistence mode",
-          "description": "Full vault caches incoming friend DMs to catch offline unsends across restarts; Live unsends saves caught unsends to disk; Session only stays in memory.",
-          "required": false,
-          "type": "java.lang.String (Kotlin reflection is not available)",
-          "default": "vault",
-          "values": {
-            "Full vault (offline + restart)": "vault",
-            "Live unsends (keep on restart)": "live_unsent",
-            "Session only (RAM)": "memory"
-          }
-        },
-        {
-          "key": "autoDeleteHours",
-          "title": "Auto-delete kept messages (hours)",
-          "description": "Automatically expire saved 1-on-1 & Group unsent messages after N hours (0 = Never, up to 8760 hours).",
-          "required": false,
-          "type": "int (Kotlin reflection is not available)",
-          "default": 168,
-          "values": {
-            "Never (keep forever)": 0,
-            "1 hour": 1,
-            "24 hours": 24,
-            "3 days": 72,
-            "7 days (Default)": 168,
-            "30 days": 720
-          }
-        },
-        {
-          "key": "showUnsentBadge",
-          "title": "Mark kept messages as [unsent]",
-          "description": "Prepends an [unsent] prefix to text messages the other person retracted.",
-          "required": false,
-          "type": "boolean (Kotlin reflection is not available)",
-          "default": true,
-          "values": null
-        }
-      ]
-    },
-    {
       "name": "Any media app",
       "description": "Navigation's Default media app (Settings > Navigation) offers every music and podcast app that works with Android Auto, such as Poweramp, also where Google switches media controls off. YouTube Music and Spotify only connect to Google's own Maps.",
       "default": true,
@@ -3873,7 +3630,7 @@
         {
           "packageName": "com.facebook.orca",
           "name": "Messenger",
-          "description": "Meta Messenger with Zaxor X0R 85-patch curated flagship suite: GPU AGSL iOS 27.3 RC Liquid Glass, Mini Chat & Chat Heads, Ghost Mode (590 ModularSync/E2EE read receipts), Anti-Unsend & Message Log, Biometric App Lock, Ad/Meta AI removal, HD Media/Voice, and Aurora X0R v4.0 control hub.",
+          "description": "Meta Messenger with Zaxor X0R 82-patch curated flagship suite: GPU AGSL iOS 27.3 RC Liquid Glass, Mini Chat & Chat Heads, Ghost Mode (590 ModularSync/E2EE read receipts), Biometric App Lock, Ad/Meta AI removal, HD Media/Voice, and Aurora X0R v4.0 control hub.",
           "apkFileType": "APK",
           "appIconColor": "#0A66FF",
           "signatures": [
@@ -4032,7 +3789,7 @@
         {
           "packageName": "com.facebook.orca",
           "name": "Messenger",
-          "description": "Meta Messenger with Zaxor X0R 85-patch curated flagship suite: GPU AGSL iOS 27.3 RC Liquid Glass, Mini Chat & Chat Heads, Ghost Mode (590 ModularSync/E2EE read receipts), Anti-Unsend & Message Log, Biometric App Lock, Ad/Meta AI removal, HD Media/Voice, and Aurora X0R v4.0 control hub.",
+          "description": "Meta Messenger with Zaxor X0R 82-patch curated flagship suite: GPU AGSL iOS 27.3 RC Liquid Glass, Mini Chat & Chat Heads, Ghost Mode (590 ModularSync/E2EE read receipts), Biometric App Lock, Ad/Meta AI removal, HD Media/Voice, and Aurora X0R v4.0 control hub.",
           "apkFileType": "APK",
           "appIconColor": "#0A66FF",
           "signatures": [
@@ -4840,7 +4597,7 @@
         {
           "packageName": "com.instagram.android",
           "name": "Instagram",
-          "description": "Instagram X0R — 58 curated high-utility non-root patches: Ad & Meta AI removal, Full Ghost Mode & Privacy, HD Media & DM Voice Downloads, Full-Quality Uploads, Anti-Revoke DMs, Background Play & PiP, AMOLED Dark, Coexistence & Restore Trust, and Aurora X0R Control Hub.",
+          "description": "Instagram X0R — 57 curated high-utility non-root patches: Ad & Meta AI removal, Full Ghost Mode & Privacy, HD Media & DM Voice Downloads, Full-Quality Uploads, Background Play & PiP, AMOLED Dark, Coexistence & Restore Trust, and Aurora X0R Control Hub.",
           "apkFileType": "APKM",
           "appIconColor": "#E1306C",
           "signatures": [
@@ -6380,7 +6137,7 @@
         {
           "packageName": "com.instagram.android",
           "name": "Instagram",
-          "description": "Instagram X0R — 58 curated high-utility non-root patches: Ad & Meta AI removal, Full Ghost Mode & Privacy, HD Media & DM Voice Downloads, Full-Quality Uploads, Anti-Revoke DMs, Background Play & PiP, AMOLED Dark, Coexistence & Restore Trust, and Aurora X0R Control Hub.",
+          "description": "Instagram X0R — 57 curated high-utility non-root patches: Ad & Meta AI removal, Full Ghost Mode & Privacy, HD Media & DM Voice Downloads, Full-Quality Uploads, Background Play & PiP, AMOLED Dark, Coexistence & Restore Trust, and Aurora X0R Control Hub.",
           "apkFileType": "APKM",
           "appIconColor": "#E1306C",
           "signatures": [
@@ -6720,7 +6477,7 @@
         {
           "packageName": "com.facebook.orca",
           "name": "Messenger",
-          "description": "Meta Messenger with Zaxor X0R 85-patch curated flagship suite: GPU AGSL iOS 27.3 RC Liquid Glass, Mini Chat & Chat Heads, Ghost Mode (590 ModularSync/E2EE read receipts), Anti-Unsend & Message Log, Biometric App Lock, Ad/Meta AI removal, HD Media/Voice, and Aurora X0R v4.0 control hub.",
+          "description": "Meta Messenger with Zaxor X0R 82-patch curated flagship suite: GPU AGSL iOS 27.3 RC Liquid Glass, Mini Chat & Chat Heads, Ghost Mode (590 ModularSync/E2EE read receipts), Biometric App Lock, Ad/Meta AI removal, HD Media/Voice, and Aurora X0R v4.0 control hub.",
           "apkFileType": "APK",
           "appIconColor": "#0A66FF",
           "signatures": [
@@ -7121,7 +6878,7 @@
         {
           "packageName": "com.facebook.orca",
           "name": "Messenger",
-          "description": "Meta Messenger with Zaxor X0R 85-patch curated flagship suite: GPU AGSL iOS 27.3 RC Liquid Glass, Mini Chat & Chat Heads, Ghost Mode (590 ModularSync/E2EE read receipts), Anti-Unsend & Message Log, Biometric App Lock, Ad/Meta AI removal, HD Media/Voice, and Aurora X0R v4.0 control hub.",
+          "description": "Meta Messenger with Zaxor X0R 82-patch curated flagship suite: GPU AGSL iOS 27.3 RC Liquid Glass, Mini Chat & Chat Heads, Ghost Mode (590 ModularSync/E2EE read receipts), Biometric App Lock, Ad/Meta AI removal, HD Media/Voice, and Aurora X0R v4.0 control hub.",
           "apkFileType": "APK",
           "appIconColor": "#0A66FF",
           "signatures": [
@@ -7800,7 +7557,7 @@
         {
           "packageName": "com.instagram.android",
           "name": "Instagram",
-          "description": "Instagram X0R — 58 curated high-utility non-root patches: Ad & Meta AI removal, Full Ghost Mode & Privacy, HD Media & DM Voice Downloads, Full-Quality Uploads, Anti-Revoke DMs, Background Play & PiP, AMOLED Dark, Coexistence & Restore Trust, and Aurora X0R Control Hub.",
+          "description": "Instagram X0R — 57 curated high-utility non-root patches: Ad & Meta AI removal, Full Ghost Mode & Privacy, HD Media & DM Voice Downloads, Full-Quality Uploads, Background Play & PiP, AMOLED Dark, Coexistence & Restore Trust, and Aurora X0R Control Hub.",
           "apkFileType": "APKM",
           "appIconColor": "#E1306C",
           "signatures": [
@@ -7959,7 +7716,7 @@
         {
           "packageName": "com.facebook.orca",
           "name": "Messenger",
-          "description": "Meta Messenger with Zaxor X0R 85-patch curated flagship suite: GPU AGSL iOS 27.3 RC Liquid Glass, Mini Chat & Chat Heads, Ghost Mode (590 ModularSync/E2EE read receipts), Anti-Unsend & Message Log, Biometric App Lock, Ad/Meta AI removal, HD Media/Voice, and Aurora X0R v4.0 control hub.",
+          "description": "Meta Messenger with Zaxor X0R 82-patch curated flagship suite: GPU AGSL iOS 27.3 RC Liquid Glass, Mini Chat & Chat Heads, Ghost Mode (590 ModularSync/E2EE read receipts), Biometric App Lock, Ad/Meta AI removal, HD Media/Voice, and Aurora X0R v4.0 control hub.",
           "apkFileType": "APK",
           "appIconColor": "#0A66FF",
           "signatures": [
@@ -8609,7 +8366,7 @@
         {
           "packageName": "com.instagram.android",
           "name": "Instagram",
-          "description": "Instagram X0R — 58 curated high-utility non-root patches: Ad & Meta AI removal, Full Ghost Mode & Privacy, HD Media & DM Voice Downloads, Full-Quality Uploads, Anti-Revoke DMs, Background Play & PiP, AMOLED Dark, Coexistence & Restore Trust, and Aurora X0R Control Hub.",
+          "description": "Instagram X0R — 57 curated high-utility non-root patches: Ad & Meta AI removal, Full Ghost Mode & Privacy, HD Media & DM Voice Downloads, Full-Quality Uploads, Background Play & PiP, AMOLED Dark, Coexistence & Restore Trust, and Aurora X0R Control Hub.",
           "apkFileType": "APKM",
           "appIconColor": "#E1306C",
           "signatures": [
@@ -9592,7 +9349,7 @@
         {
           "packageName": "com.facebook.orca",
           "name": "Messenger",
-          "description": "Meta Messenger with Zaxor X0R 85-patch curated flagship suite: GPU AGSL iOS 27.3 RC Liquid Glass, Mini Chat & Chat Heads, Ghost Mode (590 ModularSync/E2EE read receipts), Anti-Unsend & Message Log, Biometric App Lock, Ad/Meta AI removal, HD Media/Voice, and Aurora X0R v4.0 control hub.",
+          "description": "Meta Messenger with Zaxor X0R 82-patch curated flagship suite: GPU AGSL iOS 27.3 RC Liquid Glass, Mini Chat & Chat Heads, Ghost Mode (590 ModularSync/E2EE read receipts), Biometric App Lock, Ad/Meta AI removal, HD Media/Voice, and Aurora X0R v4.0 control hub.",
           "apkFileType": "APK",
           "appIconColor": "#0A66FF",
           "signatures": [
@@ -9679,7 +9436,7 @@
         {
           "packageName": "com.facebook.orca",
           "name": "Messenger",
-          "description": "Meta Messenger with Zaxor X0R 85-patch curated flagship suite: GPU AGSL iOS 27.3 RC Liquid Glass, Mini Chat & Chat Heads, Ghost Mode (590 ModularSync/E2EE read receipts), Anti-Unsend & Message Log, Biometric App Lock, Ad/Meta AI removal, HD Media/Voice, and Aurora X0R v4.0 control hub.",
+          "description": "Meta Messenger with Zaxor X0R 82-patch curated flagship suite: GPU AGSL iOS 27.3 RC Liquid Glass, Mini Chat & Chat Heads, Ghost Mode (590 ModularSync/E2EE read receipts), Biometric App Lock, Ad/Meta AI removal, HD Media/Voice, and Aurora X0R v4.0 control hub.",
           "apkFileType": "APK",
           "appIconColor": "#0A66FF",
           "signatures": [
@@ -10150,244 +9907,6 @@
       "options": []
     },
     {
-      "name": "Bypass SSL pinning",
-      "description": "Trusts user-installed CA certificates and disables OkHttp certificate pinning and hostname checks for HTTPS proxy inspection. [Patch-time opt-in]",
-      "default": false,
-      "category": "Widgets & Tools",
-      "compatiblePackages": [
-        {
-          "packageName": "com.locket.Locket",
-          "name": "Locket Widget",
-          "description": "Share live photos from your best friends right to your home screen.",
-          "apkFileType": "APKM",
-          "appIconColor": "#FFB000",
-          "signatures": null,
-          "formFactor": "MOBILE",
-          "targets": [
-            {
-              "version": "1.247.3",
-              "versionCodes": null,
-              "isExperimental": false,
-              "minSdk": 27,
-              "description": null
-            },
-            {
-              "version": "1.247.2",
-              "versionCodes": null,
-              "isExperimental": false,
-              "minSdk": 27,
-              "description": null
-            },
-            {
-              "version": "1.247.1",
-              "versionCodes": null,
-              "isExperimental": false,
-              "minSdk": 27,
-              "description": null
-            },
-            {
-              "version": null,
-              "versionCodes": null,
-              "isExperimental": true,
-              "minSdk": 27,
-              "description": null
-            }
-          ]
-        }
-      ],
-      "options": []
-    },
-    {
-      "name": "Bypass SSL pinning",
-      "description": "Trusts user-installed CA certificates via network_security_config and neutralizes OkHttp CertificatePinner / HostnameVerifier for HTTPS inspection proxies. [Patch-time opt-in]",
-      "default": false,
-      "category": "Privacy & Network",
-      "compatiblePackages": [
-        {
-          "packageName": "com.netflix.mediaclient",
-          "name": "Netflix",
-          "description": "Stream TV shows, movies, and documentaries with Zaxor non-root playback, declutter, privacy, and customization enhancements.",
-          "apkFileType": "APKM",
-          "appIconColor": "#E50914",
-          "signatures": [
-            "86e17577ebe94bd64ff61590651863fb5a2d125f405fcbbf76ba0fe483a31d91",
-            "363863596ea99241eb71b1a985553aa604de3ea3c5f0c546742390e682164e6b"
-          ],
-          "formFactor": "MOBILE",
-          "targets": [
-            {
-              "version": "9.96.0 build 10 74962",
-              "versionCodes": null,
-              "isExperimental": true,
-              "minSdk": 28,
-              "description": null
-            },
-            {
-              "version": "9.96.0 build 7 74946",
-              "versionCodes": null,
-              "isExperimental": true,
-              "minSdk": 28,
-              "description": null
-            },
-            {
-              "version": "9.95.0 build 3 74918",
-              "versionCodes": null,
-              "isExperimental": false,
-              "minSdk": 28,
-              "description": null
-            },
-            {
-              "version": "9.95.0 build 3 74917",
-              "versionCodes": null,
-              "isExperimental": false,
-              "minSdk": 28,
-              "description": null
-            },
-            {
-              "version": "9.95.0 build 3 74836",
-              "versionCodes": null,
-              "isExperimental": false,
-              "minSdk": 28,
-              "description": null
-            },
-            {
-              "version": "9.94.0 build 2 74898",
-              "versionCodes": null,
-              "isExperimental": false,
-              "minSdk": 28,
-              "description": null
-            },
-            {
-              "version": "9.94.0 build 2 74816",
-              "versionCodes": null,
-              "isExperimental": false,
-              "minSdk": 28,
-              "description": null
-            },
-            {
-              "version": "9.93.0 build 8 74889",
-              "versionCodes": null,
-              "isExperimental": false,
-              "minSdk": 28,
-              "description": null
-            },
-            {
-              "version": "9.93.0 build 8 74808",
-              "versionCodes": null,
-              "isExperimental": false,
-              "minSdk": 28,
-              "description": null
-            },
-            {
-              "version": "9.93.0 build 7 74878",
-              "versionCodes": null,
-              "isExperimental": true,
-              "minSdk": 28,
-              "description": null
-            },
-            {
-              "version": "9.92.0 build 9 74772",
-              "versionCodes": null,
-              "isExperimental": false,
-              "minSdk": 28,
-              "description": null
-            },
-            {
-              "version": "9.91.0 build 10 74833",
-              "versionCodes": null,
-              "isExperimental": false,
-              "minSdk": 28,
-              "description": null
-            },
-            {
-              "version": "9.91.0 build 10 74752",
-              "versionCodes": null,
-              "isExperimental": false,
-              "minSdk": 28,
-              "description": null
-            },
-            {
-              "version": "9.90.1 build 12 74736",
-              "versionCodes": null,
-              "isExperimental": false,
-              "minSdk": 28,
-              "description": null
-            },
-            {
-              "version": "9.90.0 build 10 74793",
-              "versionCodes": null,
-              "isExperimental": false,
-              "minSdk": 28,
-              "description": null
-            },
-            {
-              "version": "9.90.0 build 10 74712",
-              "versionCodes": null,
-              "isExperimental": false,
-              "minSdk": 28,
-              "description": null
-            },
-            {
-              "version": "9.89.0 build 14 74684",
-              "versionCodes": null,
-              "isExperimental": false,
-              "minSdk": 28,
-              "description": null
-            },
-            {
-              "version": "9.88.0 build 7 74729",
-              "versionCodes": null,
-              "isExperimental": false,
-              "minSdk": 28,
-              "description": null
-            },
-            {
-              "version": null,
-              "versionCodes": null,
-              "isExperimental": true,
-              "minSdk": 28,
-              "description": null
-            }
-          ]
-        }
-      ],
-      "options": []
-    },
-    {
-      "name": "Bypass conversation protection",
-      "description": "Unblock screenshots, screen recording, forwarding, copying and saving media in protected conversations when enabled in Zaxor Settings.",
-      "default": true,
-      "category": null,
-      "compatiblePackages": [
-        {
-          "packageName": "com.zing.zalo",
-          "name": "Zalo",
-          "description": "Fast and reliable messaging, HD voice and video calls, file sharing, and social moments.",
-          "apkFileType": "APKM",
-          "appIconColor": "#0068FF",
-          "signatures": null,
-          "formFactor": "MOBILE",
-          "targets": [
-            {
-              "version": "26.12.01",
-              "versionCodes": null,
-              "isExperimental": false,
-              "minSdk": 32,
-              "description": null
-            },
-            {
-              "version": null,
-              "versionCodes": null,
-              "isExperimental": true,
-              "minSdk": 26,
-              "description": null
-            }
-          ]
-        }
-      ],
-      "options": []
-    },
-    {
       "name": "Bypass forced update",
       "description": "Prevents Netflix from blocking playback or forcing an app upgrade via DeviceConfigData appMinVersion / maxAppLifeDays. [Toggle in Settings: Live]",
       "default": true,
@@ -10643,54 +10162,6 @@
               },
               "isExperimental": false,
               "minSdk": 29,
-              "description": null
-            }
-          ]
-        }
-      ],
-      "options": []
-    },
-    {
-      "name": "Bypass remaining reCAPTCHA gates",
-      "description": "Disables broken Android reCAPTCHA checks on friending, group joins, username edits, data export, and signup that otherwise fail signature attestation on patched APKs. [Toggle in Settings: Restart]",
-      "default": true,
-      "category": "Widgets & Tools",
-      "compatiblePackages": [
-        {
-          "packageName": "com.locket.Locket",
-          "name": "Locket Widget",
-          "description": "Share live photos from your best friends right to your home screen.",
-          "apkFileType": "APKM",
-          "appIconColor": "#FFB000",
-          "signatures": null,
-          "formFactor": "MOBILE",
-          "targets": [
-            {
-              "version": "1.247.3",
-              "versionCodes": null,
-              "isExperimental": false,
-              "minSdk": 27,
-              "description": null
-            },
-            {
-              "version": "1.247.2",
-              "versionCodes": null,
-              "isExperimental": false,
-              "minSdk": 27,
-              "description": null
-            },
-            {
-              "version": "1.247.1",
-              "versionCodes": null,
-              "isExperimental": false,
-              "minSdk": 27,
-              "description": null
-            },
-            {
-              "version": null,
-              "versionCodes": null,
-              "isExperimental": true,
-              "minSdk": 27,
               "description": null
             }
           ]
@@ -12684,40 +12155,6 @@
       "options": []
     },
     {
-      "name": "Chat reaction picker",
-      "description": "Allow the enabled chat reaction UI without a matching subscription package.",
-      "default": true,
-      "category": null,
-      "compatiblePackages": [
-        {
-          "packageName": "com.zing.zalo",
-          "name": "Zalo",
-          "description": "Fast and reliable messaging, HD voice and video calls, file sharing, and social moments.",
-          "apkFileType": "APKM",
-          "appIconColor": "#0068FF",
-          "signatures": null,
-          "formFactor": "MOBILE",
-          "targets": [
-            {
-              "version": "26.12.01",
-              "versionCodes": null,
-              "isExperimental": false,
-              "minSdk": 32,
-              "description": null
-            },
-            {
-              "version": null,
-              "versionCodes": null,
-              "isExperimental": true,
-              "minSdk": 26,
-              "description": null
-            }
-          ]
-        }
-      ],
-      "options": []
-    },
-    {
       "name": "Chat screen glass",
       "description": "Full Liquid Glass & Soft Blur engine for Chat header/composer, Global Search bar, Main top bar, and Glass dialogs plus pulsing Unread Glow halo on dock tabs, while preserving all native buttons.",
       "default": true,
@@ -13456,7 +12893,7 @@
         {
           "packageName": "com.facebook.orca",
           "name": "Messenger",
-          "description": "Meta Messenger with Zaxor X0R 85-patch curated flagship suite: GPU AGSL iOS 27.3 RC Liquid Glass, Mini Chat & Chat Heads, Ghost Mode (590 ModularSync/E2EE read receipts), Anti-Unsend & Message Log, Biometric App Lock, Ad/Meta AI removal, HD Media/Voice, and Aurora X0R v4.0 control hub.",
+          "description": "Meta Messenger with Zaxor X0R 82-patch curated flagship suite: GPU AGSL iOS 27.3 RC Liquid Glass, Mini Chat & Chat Heads, Ghost Mode (590 ModularSync/E2EE read receipts), Biometric App Lock, Ad/Meta AI removal, HD Media/Voice, and Aurora X0R v4.0 control hub.",
           "apkFileType": "APK",
           "appIconColor": "#0A66FF",
           "signatures": [
@@ -13736,7 +13173,7 @@
         {
           "packageName": "com.instagram.android",
           "name": "Instagram",
-          "description": "Instagram X0R — 58 curated high-utility non-root patches: Ad & Meta AI removal, Full Ghost Mode & Privacy, HD Media & DM Voice Downloads, Full-Quality Uploads, Anti-Revoke DMs, Background Play & PiP, AMOLED Dark, Coexistence & Restore Trust, and Aurora X0R Control Hub.",
+          "description": "Instagram X0R — 57 curated high-utility non-root patches: Ad & Meta AI removal, Full Ghost Mode & Privacy, HD Media & DM Voice Downloads, Full-Quality Uploads, Background Play & PiP, AMOLED Dark, Coexistence & Restore Trust, and Aurora X0R Control Hub.",
           "apkFileType": "APKM",
           "appIconColor": "#E1306C",
           "signatures": [
@@ -13799,7 +13236,7 @@
         {
           "packageName": "com.facebook.orca",
           "name": "Messenger",
-          "description": "Meta Messenger with Zaxor X0R 85-patch curated flagship suite: GPU AGSL iOS 27.3 RC Liquid Glass, Mini Chat & Chat Heads, Ghost Mode (590 ModularSync/E2EE read receipts), Anti-Unsend & Message Log, Biometric App Lock, Ad/Meta AI removal, HD Media/Voice, and Aurora X0R v4.0 control hub.",
+          "description": "Meta Messenger with Zaxor X0R 82-patch curated flagship suite: GPU AGSL iOS 27.3 RC Liquid Glass, Mini Chat & Chat Heads, Ghost Mode (590 ModularSync/E2EE read receipts), Biometric App Lock, Ad/Meta AI removal, HD Media/Voice, and Aurora X0R v4.0 control hub.",
           "apkFileType": "APK",
           "appIconColor": "#0A66FF",
           "signatures": [
@@ -15082,7 +14519,7 @@
         {
           "packageName": "com.instagram.android",
           "name": "Instagram",
-          "description": "Instagram X0R — 58 curated high-utility non-root patches: Ad & Meta AI removal, Full Ghost Mode & Privacy, HD Media & DM Voice Downloads, Full-Quality Uploads, Anti-Revoke DMs, Background Play & PiP, AMOLED Dark, Coexistence & Restore Trust, and Aurora X0R Control Hub.",
+          "description": "Instagram X0R — 57 curated high-utility non-root patches: Ad & Meta AI removal, Full Ghost Mode & Privacy, HD Media & DM Voice Downloads, Full-Quality Uploads, Background Play & PiP, AMOLED Dark, Coexistence & Restore Trust, and Aurora X0R Control Hub.",
           "apkFileType": "APKM",
           "appIconColor": "#E1306C",
           "signatures": [
@@ -17585,7 +17022,7 @@
         {
           "packageName": "com.facebook.orca",
           "name": "Messenger",
-          "description": "Meta Messenger with Zaxor X0R 85-patch curated flagship suite: GPU AGSL iOS 27.3 RC Liquid Glass, Mini Chat & Chat Heads, Ghost Mode (590 ModularSync/E2EE read receipts), Anti-Unsend & Message Log, Biometric App Lock, Ad/Meta AI removal, HD Media/Voice, and Aurora X0R v4.0 control hub.",
+          "description": "Meta Messenger with Zaxor X0R 82-patch curated flagship suite: GPU AGSL iOS 27.3 RC Liquid Glass, Mini Chat & Chat Heads, Ghost Mode (590 ModularSync/E2EE read receipts), Biometric App Lock, Ad/Meta AI removal, HD Media/Voice, and Aurora X0R v4.0 control hub.",
           "apkFileType": "APK",
           "appIconColor": "#0A66FF",
           "signatures": [
@@ -18878,7 +18315,7 @@
         {
           "packageName": "com.instagram.android",
           "name": "Instagram",
-          "description": "Instagram X0R — 58 curated high-utility non-root patches: Ad & Meta AI removal, Full Ghost Mode & Privacy, HD Media & DM Voice Downloads, Full-Quality Uploads, Anti-Revoke DMs, Background Play & PiP, AMOLED Dark, Coexistence & Restore Trust, and Aurora X0R Control Hub.",
+          "description": "Instagram X0R — 57 curated high-utility non-root patches: Ad & Meta AI removal, Full Ghost Mode & Privacy, HD Media & DM Voice Downloads, Full-Quality Uploads, Background Play & PiP, AMOLED Dark, Coexistence & Restore Trust, and Aurora X0R Control Hub.",
           "apkFileType": "APKM",
           "appIconColor": "#E1306C",
           "signatures": [
@@ -20401,7 +19838,7 @@
         {
           "packageName": "com.facebook.orca",
           "name": "Messenger",
-          "description": "Meta Messenger with Zaxor X0R 85-patch curated flagship suite: GPU AGSL iOS 27.3 RC Liquid Glass, Mini Chat & Chat Heads, Ghost Mode (590 ModularSync/E2EE read receipts), Anti-Unsend & Message Log, Biometric App Lock, Ad/Meta AI removal, HD Media/Voice, and Aurora X0R v4.0 control hub.",
+          "description": "Meta Messenger with Zaxor X0R 82-patch curated flagship suite: GPU AGSL iOS 27.3 RC Liquid Glass, Mini Chat & Chat Heads, Ghost Mode (590 ModularSync/E2EE read receipts), Biometric App Lock, Ad/Meta AI removal, HD Media/Voice, and Aurora X0R v4.0 control hub.",
           "apkFileType": "APK",
           "appIconColor": "#0A66FF",
           "signatures": [
@@ -20758,7 +20195,7 @@
         {
           "packageName": "com.instagram.android",
           "name": "Instagram",
-          "description": "Instagram X0R — 58 curated high-utility non-root patches: Ad & Meta AI removal, Full Ghost Mode & Privacy, HD Media & DM Voice Downloads, Full-Quality Uploads, Anti-Revoke DMs, Background Play & PiP, AMOLED Dark, Coexistence & Restore Trust, and Aurora X0R Control Hub.",
+          "description": "Instagram X0R — 57 curated high-utility non-root patches: Ad & Meta AI removal, Full Ghost Mode & Privacy, HD Media & DM Voice Downloads, Full-Quality Uploads, Background Play & PiP, AMOLED Dark, Coexistence & Restore Trust, and Aurora X0R Control Hub.",
           "apkFileType": "APKM",
           "appIconColor": "#E1306C",
           "signatures": [
@@ -21356,7 +20793,7 @@
         {
           "packageName": "com.instagram.android",
           "name": "Instagram",
-          "description": "Instagram X0R — 58 curated high-utility non-root patches: Ad & Meta AI removal, Full Ghost Mode & Privacy, HD Media & DM Voice Downloads, Full-Quality Uploads, Anti-Revoke DMs, Background Play & PiP, AMOLED Dark, Coexistence & Restore Trust, and Aurora X0R Control Hub.",
+          "description": "Instagram X0R — 57 curated high-utility non-root patches: Ad & Meta AI removal, Full Ghost Mode & Privacy, HD Media & DM Voice Downloads, Full-Quality Uploads, Background Play & PiP, AMOLED Dark, Coexistence & Restore Trust, and Aurora X0R Control Hub.",
           "apkFileType": "APKM",
           "appIconColor": "#E1306C",
           "signatures": [
@@ -21737,7 +21174,7 @@
         {
           "packageName": "com.instagram.android",
           "name": "Instagram",
-          "description": "Instagram X0R — 58 curated high-utility non-root patches: Ad & Meta AI removal, Full Ghost Mode & Privacy, HD Media & DM Voice Downloads, Full-Quality Uploads, Anti-Revoke DMs, Background Play & PiP, AMOLED Dark, Coexistence & Restore Trust, and Aurora X0R Control Hub.",
+          "description": "Instagram X0R — 57 curated high-utility non-root patches: Ad & Meta AI removal, Full Ghost Mode & Privacy, HD Media & DM Voice Downloads, Full-Quality Uploads, Background Play & PiP, AMOLED Dark, Coexistence & Restore Trust, and Aurora X0R Control Hub.",
           "apkFileType": "APKM",
           "appIconColor": "#E1306C",
           "signatures": [
@@ -22223,7 +21660,7 @@
         {
           "packageName": "com.facebook.orca",
           "name": "Messenger",
-          "description": "Meta Messenger with Zaxor X0R 85-patch curated flagship suite: GPU AGSL iOS 27.3 RC Liquid Glass, Mini Chat & Chat Heads, Ghost Mode (590 ModularSync/E2EE read receipts), Anti-Unsend & Message Log, Biometric App Lock, Ad/Meta AI removal, HD Media/Voice, and Aurora X0R v4.0 control hub.",
+          "description": "Meta Messenger with Zaxor X0R 82-patch curated flagship suite: GPU AGSL iOS 27.3 RC Liquid Glass, Mini Chat & Chat Heads, Ghost Mode (590 ModularSync/E2EE read receipts), Biometric App Lock, Ad/Meta AI removal, HD Media/Voice, and Aurora X0R v4.0 control hub.",
           "apkFileType": "APK",
           "appIconColor": "#0A66FF",
           "signatures": [
@@ -22274,7 +21711,7 @@
         {
           "packageName": "com.instagram.android",
           "name": "Instagram",
-          "description": "Instagram X0R — 58 curated high-utility non-root patches: Ad & Meta AI removal, Full Ghost Mode & Privacy, HD Media & DM Voice Downloads, Full-Quality Uploads, Anti-Revoke DMs, Background Play & PiP, AMOLED Dark, Coexistence & Restore Trust, and Aurora X0R Control Hub.",
+          "description": "Instagram X0R — 57 curated high-utility non-root patches: Ad & Meta AI removal, Full Ghost Mode & Privacy, HD Media & DM Voice Downloads, Full-Quality Uploads, Background Play & PiP, AMOLED Dark, Coexistence & Restore Trust, and Aurora X0R Control Hub.",
           "apkFileType": "APKM",
           "appIconColor": "#E1306C",
           "signatures": [
@@ -23125,43 +22562,6 @@
       "options": []
     },
     {
-      "name": "Disable screenshot detection",
-      "description": "Threads isn't told when you take a screenshot. It stops watching your photos for new screenshots. Good if you want to screenshot without Threads noticing. Starts off. Turn it on in Threads X0R settings > Privacy.",
-      "default": true,
-      "category": "Privacy",
-      "compatiblePackages": [
-        {
-          "packageName": "com.instagram.barcelona",
-          "name": "Threads",
-          "description": null,
-          "apkFileType": "APKM",
-          "appIconColor": "#000000",
-          "signatures": [
-            "5367570bad488d8da6a0fab78d9766a1a4c23c3c70fac0ad2e91c8f0bd58b432",
-            "8f38da6b4dc34b1900353bde4630043198cbe3ef7214151f86679cd000c90500"
-          ],
-          "formFactor": "MOBILE",
-          "targets": [
-            {
-              "version": "457.0.0.57.74",
-              "versionCodes": null,
-              "isExperimental": false,
-              "minSdk": 28,
-              "description": null
-            },
-            {
-              "version": null,
-              "versionCodes": null,
-              "isExperimental": true,
-              "minSdk": 28,
-              "description": null
-            }
-          ]
-        }
-      ],
-      "options": []
-    },
-    {
       "name": "Disable screenshot share sheet",
       "description": "Disables Android 14+ screenshot capture callbacks and the pop-up 'Share screenshot' sheet.",
       "default": true,
@@ -23590,7 +22990,7 @@
         {
           "packageName": "com.instagram.android",
           "name": "Instagram",
-          "description": "Instagram X0R — 58 curated high-utility non-root patches: Ad & Meta AI removal, Full Ghost Mode & Privacy, HD Media & DM Voice Downloads, Full-Quality Uploads, Anti-Revoke DMs, Background Play & PiP, AMOLED Dark, Coexistence & Restore Trust, and Aurora X0R Control Hub.",
+          "description": "Instagram X0R — 57 curated high-utility non-root patches: Ad & Meta AI removal, Full Ghost Mode & Privacy, HD Media & DM Voice Downloads, Full-Quality Uploads, Background Play & PiP, AMOLED Dark, Coexistence & Restore Trust, and Aurora X0R Control Hub.",
           "apkFileType": "APKM",
           "appIconColor": "#E1306C",
           "signatures": [
@@ -24805,7 +24205,7 @@
         {
           "packageName": "com.instagram.android",
           "name": "Instagram",
-          "description": "Instagram X0R — 58 curated high-utility non-root patches: Ad & Meta AI removal, Full Ghost Mode & Privacy, HD Media & DM Voice Downloads, Full-Quality Uploads, Anti-Revoke DMs, Background Play & PiP, AMOLED Dark, Coexistence & Restore Trust, and Aurora X0R Control Hub.",
+          "description": "Instagram X0R — 57 curated high-utility non-root patches: Ad & Meta AI removal, Full Ghost Mode & Privacy, HD Media & DM Voice Downloads, Full-Quality Uploads, Background Play & PiP, AMOLED Dark, Coexistence & Restore Trust, and Aurora X0R Control Hub.",
           "apkFileType": "APKM",
           "appIconColor": "#E1306C",
           "signatures": [
@@ -24849,7 +24249,7 @@
         {
           "packageName": "com.instagram.android",
           "name": "Instagram",
-          "description": "Instagram X0R — 58 curated high-utility non-root patches: Ad & Meta AI removal, Full Ghost Mode & Privacy, HD Media & DM Voice Downloads, Full-Quality Uploads, Anti-Revoke DMs, Background Play & PiP, AMOLED Dark, Coexistence & Restore Trust, and Aurora X0R Control Hub.",
+          "description": "Instagram X0R — 57 curated high-utility non-root patches: Ad & Meta AI removal, Full Ghost Mode & Privacy, HD Media & DM Voice Downloads, Full-Quality Uploads, Background Play & PiP, AMOLED Dark, Coexistence & Restore Trust, and Aurora X0R Control Hub.",
           "apkFileType": "APKM",
           "appIconColor": "#E1306C",
           "signatures": [
@@ -26245,7 +25645,7 @@
         {
           "packageName": "com.facebook.orca",
           "name": "Messenger",
-          "description": "Meta Messenger with Zaxor X0R 85-patch curated flagship suite: GPU AGSL iOS 27.3 RC Liquid Glass, Mini Chat & Chat Heads, Ghost Mode (590 ModularSync/E2EE read receipts), Anti-Unsend & Message Log, Biometric App Lock, Ad/Meta AI removal, HD Media/Voice, and Aurora X0R v4.0 control hub.",
+          "description": "Meta Messenger with Zaxor X0R 82-patch curated flagship suite: GPU AGSL iOS 27.3 RC Liquid Glass, Mini Chat & Chat Heads, Ghost Mode (590 ModularSync/E2EE read receipts), Biometric App Lock, Ad/Meta AI removal, HD Media/Voice, and Aurora X0R v4.0 control hub.",
           "apkFileType": "APK",
           "appIconColor": "#0A66FF",
           "signatures": [
@@ -26966,57 +26366,6 @@
           }
         }
       ]
-    },
-    {
-      "name": "Export message log (TXT & JSON)",
-      "description": "Adds 1-tap TXT and JSON archive export inside the local Message & Unsent Log modal with Android 13+ sensitive clipboard protection. [Toggle in Settings: Live]",
-      "default": true,
-      "category": "Conversations & UX",
-      "compatiblePackages": [
-        {
-          "packageName": "com.facebook.orca",
-          "name": "Messenger",
-          "description": "Meta Messenger with Zaxor X0R 85-patch curated flagship suite: GPU AGSL iOS 27.3 RC Liquid Glass, Mini Chat & Chat Heads, Ghost Mode (590 ModularSync/E2EE read receipts), Anti-Unsend & Message Log, Biometric App Lock, Ad/Meta AI removal, HD Media/Voice, and Aurora X0R v4.0 control hub.",
-          "apkFileType": "APK",
-          "appIconColor": "#0A66FF",
-          "signatures": [
-            "911d604446084ca7f4760b775bfc160fa8702441240a7258645d7a72c4312d27",
-            "e3f9e1e0cf99d0e56a055ba65e241b3399f7cea524326b0cdd6ec1327ed0fdc1"
-          ],
-          "formFactor": "MOBILE",
-          "targets": [
-            {
-              "version": "590.0.0.12.199",
-              "versionCodes": null,
-              "isExperimental": false,
-              "minSdk": 28,
-              "description": null
-            },
-            {
-              "version": "589.0.0.118.98",
-              "versionCodes": null,
-              "isExperimental": false,
-              "minSdk": 28,
-              "description": null
-            },
-            {
-              "version": "588.1.0.66.98",
-              "versionCodes": null,
-              "isExperimental": false,
-              "minSdk": 28,
-              "description": null
-            },
-            {
-              "version": null,
-              "versionCodes": null,
-              "isExperimental": true,
-              "minSdk": 28,
-              "description": null
-            }
-          ]
-        }
-      ],
-      "options": []
     },
     {
       "name": "Export wake-lock & completion chime",
@@ -28250,7 +27599,7 @@
         {
           "packageName": "com.facebook.orca",
           "name": "Messenger",
-          "description": "Meta Messenger with Zaxor X0R 85-patch curated flagship suite: GPU AGSL iOS 27.3 RC Liquid Glass, Mini Chat & Chat Heads, Ghost Mode (590 ModularSync/E2EE read receipts), Anti-Unsend & Message Log, Biometric App Lock, Ad/Meta AI removal, HD Media/Voice, and Aurora X0R v4.0 control hub.",
+          "description": "Meta Messenger with Zaxor X0R 82-patch curated flagship suite: GPU AGSL iOS 27.3 RC Liquid Glass, Mini Chat & Chat Heads, Ghost Mode (590 ModularSync/E2EE read receipts), Biometric App Lock, Ad/Meta AI removal, HD Media/Voice, and Aurora X0R v4.0 control hub.",
           "apkFileType": "APK",
           "appIconColor": "#0A66FF",
           "signatures": [
@@ -28459,7 +27808,7 @@
         {
           "packageName": "com.instagram.android",
           "name": "Instagram",
-          "description": "Instagram X0R — 58 curated high-utility non-root patches: Ad & Meta AI removal, Full Ghost Mode & Privacy, HD Media & DM Voice Downloads, Full-Quality Uploads, Anti-Revoke DMs, Background Play & PiP, AMOLED Dark, Coexistence & Restore Trust, and Aurora X0R Control Hub.",
+          "description": "Instagram X0R — 57 curated high-utility non-root patches: Ad & Meta AI removal, Full Ghost Mode & Privacy, HD Media & DM Voice Downloads, Full-Quality Uploads, Background Play & PiP, AMOLED Dark, Coexistence & Restore Trust, and Aurora X0R Control Hub.",
           "apkFileType": "APKM",
           "appIconColor": "#E1306C",
           "signatures": [
@@ -28717,7 +28066,7 @@
         {
           "packageName": "com.facebook.orca",
           "name": "Messenger",
-          "description": "Meta Messenger with Zaxor X0R 85-patch curated flagship suite: GPU AGSL iOS 27.3 RC Liquid Glass, Mini Chat & Chat Heads, Ghost Mode (590 ModularSync/E2EE read receipts), Anti-Unsend & Message Log, Biometric App Lock, Ad/Meta AI removal, HD Media/Voice, and Aurora X0R v4.0 control hub.",
+          "description": "Meta Messenger with Zaxor X0R 82-patch curated flagship suite: GPU AGSL iOS 27.3 RC Liquid Glass, Mini Chat & Chat Heads, Ghost Mode (590 ModularSync/E2EE read receipts), Biometric App Lock, Ad/Meta AI removal, HD Media/Voice, and Aurora X0R v4.0 control hub.",
           "apkFileType": "APK",
           "appIconColor": "#0A66FF",
           "signatures": [
@@ -28768,7 +28117,7 @@
         {
           "packageName": "com.facebook.orca",
           "name": "Messenger",
-          "description": "Meta Messenger with Zaxor X0R 85-patch curated flagship suite: GPU AGSL iOS 27.3 RC Liquid Glass, Mini Chat & Chat Heads, Ghost Mode (590 ModularSync/E2EE read receipts), Anti-Unsend & Message Log, Biometric App Lock, Ad/Meta AI removal, HD Media/Voice, and Aurora X0R v4.0 control hub.",
+          "description": "Meta Messenger with Zaxor X0R 82-patch curated flagship suite: GPU AGSL iOS 27.3 RC Liquid Glass, Mini Chat & Chat Heads, Ghost Mode (590 ModularSync/E2EE read receipts), Biometric App Lock, Ad/Meta AI removal, HD Media/Voice, and Aurora X0R v4.0 control hub.",
           "apkFileType": "APK",
           "appIconColor": "#0A66FF",
           "signatures": [
@@ -32009,7 +31358,7 @@
         {
           "packageName": "com.facebook.orca",
           "name": "Messenger",
-          "description": "Meta Messenger with Zaxor X0R 85-patch curated flagship suite: GPU AGSL iOS 27.3 RC Liquid Glass, Mini Chat & Chat Heads, Ghost Mode (590 ModularSync/E2EE read receipts), Anti-Unsend & Message Log, Biometric App Lock, Ad/Meta AI removal, HD Media/Voice, and Aurora X0R v4.0 control hub.",
+          "description": "Meta Messenger with Zaxor X0R 82-patch curated flagship suite: GPU AGSL iOS 27.3 RC Liquid Glass, Mini Chat & Chat Heads, Ghost Mode (590 ModularSync/E2EE read receipts), Biometric App Lock, Ad/Meta AI removal, HD Media/Voice, and Aurora X0R v4.0 control hub.",
           "apkFileType": "APK",
           "appIconColor": "#0A66FF",
           "signatures": [
@@ -32060,7 +31409,7 @@
         {
           "packageName": "com.facebook.orca",
           "name": "Messenger",
-          "description": "Meta Messenger with Zaxor X0R 85-patch curated flagship suite: GPU AGSL iOS 27.3 RC Liquid Glass, Mini Chat & Chat Heads, Ghost Mode (590 ModularSync/E2EE read receipts), Anti-Unsend & Message Log, Biometric App Lock, Ad/Meta AI removal, HD Media/Voice, and Aurora X0R v4.0 control hub.",
+          "description": "Meta Messenger with Zaxor X0R 82-patch curated flagship suite: GPU AGSL iOS 27.3 RC Liquid Glass, Mini Chat & Chat Heads, Ghost Mode (590 ModularSync/E2EE read receipts), Biometric App Lock, Ad/Meta AI removal, HD Media/Voice, and Aurora X0R v4.0 control hub.",
           "apkFileType": "APK",
           "appIconColor": "#0A66FF",
           "signatures": [
@@ -32298,7 +31647,7 @@
         {
           "packageName": "com.instagram.android",
           "name": "Instagram",
-          "description": "Instagram X0R — 58 curated high-utility non-root patches: Ad & Meta AI removal, Full Ghost Mode & Privacy, HD Media & DM Voice Downloads, Full-Quality Uploads, Anti-Revoke DMs, Background Play & PiP, AMOLED Dark, Coexistence & Restore Trust, and Aurora X0R Control Hub.",
+          "description": "Instagram X0R — 57 curated high-utility non-root patches: Ad & Meta AI removal, Full Ghost Mode & Privacy, HD Media & DM Voice Downloads, Full-Quality Uploads, Background Play & PiP, AMOLED Dark, Coexistence & Restore Trust, and Aurora X0R Control Hub.",
           "apkFileType": "APKM",
           "appIconColor": "#E1306C",
           "signatures": [
@@ -32594,7 +31943,7 @@
         {
           "packageName": "com.facebook.orca",
           "name": "Messenger",
-          "description": "Meta Messenger with Zaxor X0R 85-patch curated flagship suite: GPU AGSL iOS 27.3 RC Liquid Glass, Mini Chat & Chat Heads, Ghost Mode (590 ModularSync/E2EE read receipts), Anti-Unsend & Message Log, Biometric App Lock, Ad/Meta AI removal, HD Media/Voice, and Aurora X0R v4.0 control hub.",
+          "description": "Meta Messenger with Zaxor X0R 82-patch curated flagship suite: GPU AGSL iOS 27.3 RC Liquid Glass, Mini Chat & Chat Heads, Ghost Mode (590 ModularSync/E2EE read receipts), Biometric App Lock, Ad/Meta AI removal, HD Media/Voice, and Aurora X0R v4.0 control hub.",
           "apkFileType": "APK",
           "appIconColor": "#0A66FF",
           "signatures": [
@@ -32645,7 +31994,7 @@
         {
           "packageName": "com.instagram.android",
           "name": "Instagram",
-          "description": "Instagram X0R — 58 curated high-utility non-root patches: Ad & Meta AI removal, Full Ghost Mode & Privacy, HD Media & DM Voice Downloads, Full-Quality Uploads, Anti-Revoke DMs, Background Play & PiP, AMOLED Dark, Coexistence & Restore Trust, and Aurora X0R Control Hub.",
+          "description": "Instagram X0R — 57 curated high-utility non-root patches: Ad & Meta AI removal, Full Ghost Mode & Privacy, HD Media & DM Voice Downloads, Full-Quality Uploads, Background Play & PiP, AMOLED Dark, Coexistence & Restore Trust, and Aurora X0R Control Hub.",
           "apkFileType": "APKM",
           "appIconColor": "#E1306C",
           "signatures": [
@@ -32723,7 +32072,7 @@
         {
           "packageName": "com.facebook.orca",
           "name": "Messenger",
-          "description": "Meta Messenger with Zaxor X0R 85-patch curated flagship suite: GPU AGSL iOS 27.3 RC Liquid Glass, Mini Chat & Chat Heads, Ghost Mode (590 ModularSync/E2EE read receipts), Anti-Unsend & Message Log, Biometric App Lock, Ad/Meta AI removal, HD Media/Voice, and Aurora X0R v4.0 control hub.",
+          "description": "Meta Messenger with Zaxor X0R 82-patch curated flagship suite: GPU AGSL iOS 27.3 RC Liquid Glass, Mini Chat & Chat Heads, Ghost Mode (590 ModularSync/E2EE read receipts), Biometric App Lock, Ad/Meta AI removal, HD Media/Voice, and Aurora X0R v4.0 control hub.",
           "apkFileType": "APK",
           "appIconColor": "#0A66FF",
           "signatures": [
@@ -32774,7 +32123,7 @@
         {
           "packageName": "com.instagram.android",
           "name": "Instagram",
-          "description": "Instagram X0R — 58 curated high-utility non-root patches: Ad & Meta AI removal, Full Ghost Mode & Privacy, HD Media & DM Voice Downloads, Full-Quality Uploads, Anti-Revoke DMs, Background Play & PiP, AMOLED Dark, Coexistence & Restore Trust, and Aurora X0R Control Hub.",
+          "description": "Instagram X0R — 57 curated high-utility non-root patches: Ad & Meta AI removal, Full Ghost Mode & Privacy, HD Media & DM Voice Downloads, Full-Quality Uploads, Background Play & PiP, AMOLED Dark, Coexistence & Restore Trust, and Aurora X0R Control Hub.",
           "apkFileType": "APKM",
           "appIconColor": "#E1306C",
           "signatures": [
@@ -32818,7 +32167,7 @@
         {
           "packageName": "com.facebook.orca",
           "name": "Messenger",
-          "description": "Meta Messenger with Zaxor X0R 85-patch curated flagship suite: GPU AGSL iOS 27.3 RC Liquid Glass, Mini Chat & Chat Heads, Ghost Mode (590 ModularSync/E2EE read receipts), Anti-Unsend & Message Log, Biometric App Lock, Ad/Meta AI removal, HD Media/Voice, and Aurora X0R v4.0 control hub.",
+          "description": "Meta Messenger with Zaxor X0R 82-patch curated flagship suite: GPU AGSL iOS 27.3 RC Liquid Glass, Mini Chat & Chat Heads, Ghost Mode (590 ModularSync/E2EE read receipts), Biometric App Lock, Ad/Meta AI removal, HD Media/Voice, and Aurora X0R v4.0 control hub.",
           "apkFileType": "APK",
           "appIconColor": "#0A66FF",
           "signatures": [
@@ -32957,7 +32306,7 @@
         {
           "packageName": "com.facebook.orca",
           "name": "Messenger",
-          "description": "Meta Messenger with Zaxor X0R 85-patch curated flagship suite: GPU AGSL iOS 27.3 RC Liquid Glass, Mini Chat & Chat Heads, Ghost Mode (590 ModularSync/E2EE read receipts), Anti-Unsend & Message Log, Biometric App Lock, Ad/Meta AI removal, HD Media/Voice, and Aurora X0R v4.0 control hub.",
+          "description": "Meta Messenger with Zaxor X0R 82-patch curated flagship suite: GPU AGSL iOS 27.3 RC Liquid Glass, Mini Chat & Chat Heads, Ghost Mode (590 ModularSync/E2EE read receipts), Biometric App Lock, Ad/Meta AI removal, HD Media/Voice, and Aurora X0R v4.0 control hub.",
           "apkFileType": "APK",
           "appIconColor": "#0A66FF",
           "signatures": [
@@ -33647,7 +32996,7 @@
         {
           "packageName": "com.instagram.android",
           "name": "Instagram",
-          "description": "Instagram X0R — 58 curated high-utility non-root patches: Ad & Meta AI removal, Full Ghost Mode & Privacy, HD Media & DM Voice Downloads, Full-Quality Uploads, Anti-Revoke DMs, Background Play & PiP, AMOLED Dark, Coexistence & Restore Trust, and Aurora X0R Control Hub.",
+          "description": "Instagram X0R — 57 curated high-utility non-root patches: Ad & Meta AI removal, Full Ghost Mode & Privacy, HD Media & DM Voice Downloads, Full-Quality Uploads, Background Play & PiP, AMOLED Dark, Coexistence & Restore Trust, and Aurora X0R Control Hub.",
           "apkFileType": "APKM",
           "appIconColor": "#E1306C",
           "signatures": [
@@ -33834,7 +33183,7 @@
         {
           "packageName": "com.facebook.orca",
           "name": "Messenger",
-          "description": "Meta Messenger with Zaxor X0R 85-patch curated flagship suite: GPU AGSL iOS 27.3 RC Liquid Glass, Mini Chat & Chat Heads, Ghost Mode (590 ModularSync/E2EE read receipts), Anti-Unsend & Message Log, Biometric App Lock, Ad/Meta AI removal, HD Media/Voice, and Aurora X0R v4.0 control hub.",
+          "description": "Meta Messenger with Zaxor X0R 82-patch curated flagship suite: GPU AGSL iOS 27.3 RC Liquid Glass, Mini Chat & Chat Heads, Ghost Mode (590 ModularSync/E2EE read receipts), Biometric App Lock, Ad/Meta AI removal, HD Media/Voice, and Aurora X0R v4.0 control hub.",
           "apkFileType": "APK",
           "appIconColor": "#0A66FF",
           "signatures": [
@@ -34303,7 +33652,7 @@
         {
           "packageName": "com.instagram.android",
           "name": "Instagram",
-          "description": "Instagram X0R — 58 curated high-utility non-root patches: Ad & Meta AI removal, Full Ghost Mode & Privacy, HD Media & DM Voice Downloads, Full-Quality Uploads, Anti-Revoke DMs, Background Play & PiP, AMOLED Dark, Coexistence & Restore Trust, and Aurora X0R Control Hub.",
+          "description": "Instagram X0R — 57 curated high-utility non-root patches: Ad & Meta AI removal, Full Ghost Mode & Privacy, HD Media & DM Voice Downloads, Full-Quality Uploads, Background Play & PiP, AMOLED Dark, Coexistence & Restore Trust, and Aurora X0R Control Hub.",
           "apkFileType": "APKM",
           "appIconColor": "#E1306C",
           "signatures": [
@@ -34523,7 +33872,7 @@
         {
           "packageName": "com.facebook.orca",
           "name": "Messenger",
-          "description": "Meta Messenger with Zaxor X0R 85-patch curated flagship suite: GPU AGSL iOS 27.3 RC Liquid Glass, Mini Chat & Chat Heads, Ghost Mode (590 ModularSync/E2EE read receipts), Anti-Unsend & Message Log, Biometric App Lock, Ad/Meta AI removal, HD Media/Voice, and Aurora X0R v4.0 control hub.",
+          "description": "Meta Messenger with Zaxor X0R 82-patch curated flagship suite: GPU AGSL iOS 27.3 RC Liquid Glass, Mini Chat & Chat Heads, Ghost Mode (590 ModularSync/E2EE read receipts), Biometric App Lock, Ad/Meta AI removal, HD Media/Voice, and Aurora X0R v4.0 control hub.",
           "apkFileType": "APK",
           "appIconColor": "#0A66FF",
           "signatures": [
@@ -34613,7 +33962,7 @@
         {
           "packageName": "com.facebook.orca",
           "name": "Messenger",
-          "description": "Meta Messenger with Zaxor X0R 85-patch curated flagship suite: GPU AGSL iOS 27.3 RC Liquid Glass, Mini Chat & Chat Heads, Ghost Mode (590 ModularSync/E2EE read receipts), Anti-Unsend & Message Log, Biometric App Lock, Ad/Meta AI removal, HD Media/Voice, and Aurora X0R v4.0 control hub.",
+          "description": "Meta Messenger with Zaxor X0R 82-patch curated flagship suite: GPU AGSL iOS 27.3 RC Liquid Glass, Mini Chat & Chat Heads, Ghost Mode (590 ModularSync/E2EE read receipts), Biometric App Lock, Ad/Meta AI removal, HD Media/Voice, and Aurora X0R v4.0 control hub.",
           "apkFileType": "APK",
           "appIconColor": "#0A66FF",
           "signatures": [
@@ -34664,7 +34013,7 @@
         {
           "packageName": "com.instagram.android",
           "name": "Instagram",
-          "description": "Instagram X0R — 58 curated high-utility non-root patches: Ad & Meta AI removal, Full Ghost Mode & Privacy, HD Media & DM Voice Downloads, Full-Quality Uploads, Anti-Revoke DMs, Background Play & PiP, AMOLED Dark, Coexistence & Restore Trust, and Aurora X0R Control Hub.",
+          "description": "Instagram X0R — 57 curated high-utility non-root patches: Ad & Meta AI removal, Full Ghost Mode & Privacy, HD Media & DM Voice Downloads, Full-Quality Uploads, Background Play & PiP, AMOLED Dark, Coexistence & Restore Trust, and Aurora X0R Control Hub.",
           "apkFileType": "APKM",
           "appIconColor": "#E1306C",
           "signatures": [
@@ -34708,7 +34057,7 @@
         {
           "packageName": "com.instagram.android",
           "name": "Instagram",
-          "description": "Instagram X0R — 58 curated high-utility non-root patches: Ad & Meta AI removal, Full Ghost Mode & Privacy, HD Media & DM Voice Downloads, Full-Quality Uploads, Anti-Revoke DMs, Background Play & PiP, AMOLED Dark, Coexistence & Restore Trust, and Aurora X0R Control Hub.",
+          "description": "Instagram X0R — 57 curated high-utility non-root patches: Ad & Meta AI removal, Full Ghost Mode & Privacy, HD Media & DM Voice Downloads, Full-Quality Uploads, Background Play & PiP, AMOLED Dark, Coexistence & Restore Trust, and Aurora X0R Control Hub.",
           "apkFileType": "APKM",
           "appIconColor": "#E1306C",
           "signatures": [
@@ -34925,7 +34274,7 @@
         {
           "packageName": "com.instagram.android",
           "name": "Instagram",
-          "description": "Instagram X0R — 58 curated high-utility non-root patches: Ad & Meta AI removal, Full Ghost Mode & Privacy, HD Media & DM Voice Downloads, Full-Quality Uploads, Anti-Revoke DMs, Background Play & PiP, AMOLED Dark, Coexistence & Restore Trust, and Aurora X0R Control Hub.",
+          "description": "Instagram X0R — 57 curated high-utility non-root patches: Ad & Meta AI removal, Full Ghost Mode & Privacy, HD Media & DM Voice Downloads, Full-Quality Uploads, Background Play & PiP, AMOLED Dark, Coexistence & Restore Trust, and Aurora X0R Control Hub.",
           "apkFileType": "APKM",
           "appIconColor": "#E1306C",
           "signatures": [
@@ -35412,7 +34761,7 @@
         {
           "packageName": "com.facebook.orca",
           "name": "Messenger",
-          "description": "Meta Messenger with Zaxor X0R 85-patch curated flagship suite: GPU AGSL iOS 27.3 RC Liquid Glass, Mini Chat & Chat Heads, Ghost Mode (590 ModularSync/E2EE read receipts), Anti-Unsend & Message Log, Biometric App Lock, Ad/Meta AI removal, HD Media/Voice, and Aurora X0R v4.0 control hub.",
+          "description": "Meta Messenger with Zaxor X0R 82-patch curated flagship suite: GPU AGSL iOS 27.3 RC Liquid Glass, Mini Chat & Chat Heads, Ghost Mode (590 ModularSync/E2EE read receipts), Biometric App Lock, Ad/Meta AI removal, HD Media/Voice, and Aurora X0R v4.0 control hub.",
           "apkFileType": "APK",
           "appIconColor": "#0A66FF",
           "signatures": [
@@ -35536,7 +34885,7 @@
         {
           "packageName": "com.facebook.orca",
           "name": "Messenger",
-          "description": "Meta Messenger with Zaxor X0R 85-patch curated flagship suite: GPU AGSL iOS 27.3 RC Liquid Glass, Mini Chat & Chat Heads, Ghost Mode (590 ModularSync/E2EE read receipts), Anti-Unsend & Message Log, Biometric App Lock, Ad/Meta AI removal, HD Media/Voice, and Aurora X0R v4.0 control hub.",
+          "description": "Meta Messenger with Zaxor X0R 82-patch curated flagship suite: GPU AGSL iOS 27.3 RC Liquid Glass, Mini Chat & Chat Heads, Ghost Mode (590 ModularSync/E2EE read receipts), Biometric App Lock, Ad/Meta AI removal, HD Media/Voice, and Aurora X0R v4.0 control hub.",
           "apkFileType": "APK",
           "appIconColor": "#0A66FF",
           "signatures": [
@@ -35781,7 +35130,7 @@
         {
           "packageName": "com.facebook.orca",
           "name": "Messenger",
-          "description": "Meta Messenger with Zaxor X0R 85-patch curated flagship suite: GPU AGSL iOS 27.3 RC Liquid Glass, Mini Chat & Chat Heads, Ghost Mode (590 ModularSync/E2EE read receipts), Anti-Unsend & Message Log, Biometric App Lock, Ad/Meta AI removal, HD Media/Voice, and Aurora X0R v4.0 control hub.",
+          "description": "Meta Messenger with Zaxor X0R 82-patch curated flagship suite: GPU AGSL iOS 27.3 RC Liquid Glass, Mini Chat & Chat Heads, Ghost Mode (590 ModularSync/E2EE read receipts), Biometric App Lock, Ad/Meta AI removal, HD Media/Voice, and Aurora X0R v4.0 control hub.",
           "apkFileType": "APK",
           "appIconColor": "#0A66FF",
           "signatures": [
@@ -36492,7 +35841,7 @@
         {
           "packageName": "com.facebook.orca",
           "name": "Messenger",
-          "description": "Meta Messenger with Zaxor X0R 85-patch curated flagship suite: GPU AGSL iOS 27.3 RC Liquid Glass, Mini Chat & Chat Heads, Ghost Mode (590 ModularSync/E2EE read receipts), Anti-Unsend & Message Log, Biometric App Lock, Ad/Meta AI removal, HD Media/Voice, and Aurora X0R v4.0 control hub.",
+          "description": "Meta Messenger with Zaxor X0R 82-patch curated flagship suite: GPU AGSL iOS 27.3 RC Liquid Glass, Mini Chat & Chat Heads, Ghost Mode (590 ModularSync/E2EE read receipts), Biometric App Lock, Ad/Meta AI removal, HD Media/Voice, and Aurora X0R v4.0 control hub.",
           "apkFileType": "APK",
           "appIconColor": "#0A66FF",
           "signatures": [
@@ -36543,7 +35892,7 @@
         {
           "packageName": "com.facebook.orca",
           "name": "Messenger",
-          "description": "Meta Messenger with Zaxor X0R 85-patch curated flagship suite: GPU AGSL iOS 27.3 RC Liquid Glass, Mini Chat & Chat Heads, Ghost Mode (590 ModularSync/E2EE read receipts), Anti-Unsend & Message Log, Biometric App Lock, Ad/Meta AI removal, HD Media/Voice, and Aurora X0R v4.0 control hub.",
+          "description": "Meta Messenger with Zaxor X0R 82-patch curated flagship suite: GPU AGSL iOS 27.3 RC Liquid Glass, Mini Chat & Chat Heads, Ghost Mode (590 ModularSync/E2EE read receipts), Biometric App Lock, Ad/Meta AI removal, HD Media/Voice, and Aurora X0R v4.0 control hub.",
           "apkFileType": "APK",
           "appIconColor": "#0A66FF",
           "signatures": [
@@ -36594,7 +35943,7 @@
         {
           "packageName": "com.facebook.orca",
           "name": "Messenger",
-          "description": "Meta Messenger with Zaxor X0R 85-patch curated flagship suite: GPU AGSL iOS 27.3 RC Liquid Glass, Mini Chat & Chat Heads, Ghost Mode (590 ModularSync/E2EE read receipts), Anti-Unsend & Message Log, Biometric App Lock, Ad/Meta AI removal, HD Media/Voice, and Aurora X0R v4.0 control hub.",
+          "description": "Meta Messenger with Zaxor X0R 82-patch curated flagship suite: GPU AGSL iOS 27.3 RC Liquid Glass, Mini Chat & Chat Heads, Ghost Mode (590 ModularSync/E2EE read receipts), Biometric App Lock, Ad/Meta AI removal, HD Media/Voice, and Aurora X0R v4.0 control hub.",
           "apkFileType": "APK",
           "appIconColor": "#0A66FF",
           "signatures": [
@@ -36942,7 +36291,7 @@
         {
           "packageName": "com.instagram.android",
           "name": "Instagram",
-          "description": "Instagram X0R — 58 curated high-utility non-root patches: Ad & Meta AI removal, Full Ghost Mode & Privacy, HD Media & DM Voice Downloads, Full-Quality Uploads, Anti-Revoke DMs, Background Play & PiP, AMOLED Dark, Coexistence & Restore Trust, and Aurora X0R Control Hub.",
+          "description": "Instagram X0R — 57 curated high-utility non-root patches: Ad & Meta AI removal, Full Ghost Mode & Privacy, HD Media & DM Voice Downloads, Full-Quality Uploads, Background Play & PiP, AMOLED Dark, Coexistence & Restore Trust, and Aurora X0R Control Hub.",
           "apkFileType": "APKM",
           "appIconColor": "#E1306C",
           "signatures": [
@@ -37759,7 +37108,7 @@
         {
           "packageName": "com.facebook.orca",
           "name": "Messenger",
-          "description": "Meta Messenger with Zaxor X0R 85-patch curated flagship suite: GPU AGSL iOS 27.3 RC Liquid Glass, Mini Chat & Chat Heads, Ghost Mode (590 ModularSync/E2EE read receipts), Anti-Unsend & Message Log, Biometric App Lock, Ad/Meta AI removal, HD Media/Voice, and Aurora X0R v4.0 control hub.",
+          "description": "Meta Messenger with Zaxor X0R 82-patch curated flagship suite: GPU AGSL iOS 27.3 RC Liquid Glass, Mini Chat & Chat Heads, Ghost Mode (590 ModularSync/E2EE read receipts), Biometric App Lock, Ad/Meta AI removal, HD Media/Voice, and Aurora X0R v4.0 control hub.",
           "apkFileType": "APK",
           "appIconColor": "#0A66FF",
           "signatures": [
@@ -38052,7 +37401,7 @@
         {
           "packageName": "com.instagram.android",
           "name": "Instagram",
-          "description": "Instagram X0R — 58 curated high-utility non-root patches: Ad & Meta AI removal, Full Ghost Mode & Privacy, HD Media & DM Voice Downloads, Full-Quality Uploads, Anti-Revoke DMs, Background Play & PiP, AMOLED Dark, Coexistence & Restore Trust, and Aurora X0R Control Hub.",
+          "description": "Instagram X0R — 57 curated high-utility non-root patches: Ad & Meta AI removal, Full Ghost Mode & Privacy, HD Media & DM Voice Downloads, Full-Quality Uploads, Background Play & PiP, AMOLED Dark, Coexistence & Restore Trust, and Aurora X0R Control Hub.",
           "apkFileType": "APKM",
           "appIconColor": "#E1306C",
           "signatures": [
@@ -38474,7 +37823,7 @@
         {
           "packageName": "com.facebook.orca",
           "name": "Messenger",
-          "description": "Meta Messenger with Zaxor X0R 85-patch curated flagship suite: GPU AGSL iOS 27.3 RC Liquid Glass, Mini Chat & Chat Heads, Ghost Mode (590 ModularSync/E2EE read receipts), Anti-Unsend & Message Log, Biometric App Lock, Ad/Meta AI removal, HD Media/Voice, and Aurora X0R v4.0 control hub.",
+          "description": "Meta Messenger with Zaxor X0R 82-patch curated flagship suite: GPU AGSL iOS 27.3 RC Liquid Glass, Mini Chat & Chat Heads, Ghost Mode (590 ModularSync/E2EE read receipts), Biometric App Lock, Ad/Meta AI removal, HD Media/Voice, and Aurora X0R v4.0 control hub.",
           "apkFileType": "APK",
           "appIconColor": "#0A66FF",
           "signatures": [
@@ -38598,7 +37947,7 @@
         {
           "packageName": "com.facebook.orca",
           "name": "Messenger",
-          "description": "Meta Messenger with Zaxor X0R 85-patch curated flagship suite: GPU AGSL iOS 27.3 RC Liquid Glass, Mini Chat & Chat Heads, Ghost Mode (590 ModularSync/E2EE read receipts), Anti-Unsend & Message Log, Biometric App Lock, Ad/Meta AI removal, HD Media/Voice, and Aurora X0R v4.0 control hub.",
+          "description": "Meta Messenger with Zaxor X0R 82-patch curated flagship suite: GPU AGSL iOS 27.3 RC Liquid Glass, Mini Chat & Chat Heads, Ghost Mode (590 ModularSync/E2EE read receipts), Biometric App Lock, Ad/Meta AI removal, HD Media/Voice, and Aurora X0R v4.0 control hub.",
           "apkFileType": "APK",
           "appIconColor": "#0A66FF",
           "signatures": [
@@ -38688,7 +38037,7 @@
         {
           "packageName": "com.instagram.android",
           "name": "Instagram",
-          "description": "Instagram X0R — 58 curated high-utility non-root patches: Ad & Meta AI removal, Full Ghost Mode & Privacy, HD Media & DM Voice Downloads, Full-Quality Uploads, Anti-Revoke DMs, Background Play & PiP, AMOLED Dark, Coexistence & Restore Trust, and Aurora X0R Control Hub.",
+          "description": "Instagram X0R — 57 curated high-utility non-root patches: Ad & Meta AI removal, Full Ghost Mode & Privacy, HD Media & DM Voice Downloads, Full-Quality Uploads, Background Play & PiP, AMOLED Dark, Coexistence & Restore Trust, and Aurora X0R Control Hub.",
           "apkFileType": "APKM",
           "appIconColor": "#E1306C",
           "signatures": [
@@ -38885,7 +38234,7 @@
         {
           "packageName": "com.facebook.orca",
           "name": "Messenger",
-          "description": "Meta Messenger with Zaxor X0R 85-patch curated flagship suite: GPU AGSL iOS 27.3 RC Liquid Glass, Mini Chat & Chat Heads, Ghost Mode (590 ModularSync/E2EE read receipts), Anti-Unsend & Message Log, Biometric App Lock, Ad/Meta AI removal, HD Media/Voice, and Aurora X0R v4.0 control hub.",
+          "description": "Meta Messenger with Zaxor X0R 82-patch curated flagship suite: GPU AGSL iOS 27.3 RC Liquid Glass, Mini Chat & Chat Heads, Ghost Mode (590 ModularSync/E2EE read receipts), Biometric App Lock, Ad/Meta AI removal, HD Media/Voice, and Aurora X0R v4.0 control hub.",
           "apkFileType": "APK",
           "appIconColor": "#0A66FF",
           "signatures": [
@@ -38936,7 +38285,7 @@
         {
           "packageName": "com.facebook.orca",
           "name": "Messenger",
-          "description": "Meta Messenger with Zaxor X0R 85-patch curated flagship suite: GPU AGSL iOS 27.3 RC Liquid Glass, Mini Chat & Chat Heads, Ghost Mode (590 ModularSync/E2EE read receipts), Anti-Unsend & Message Log, Biometric App Lock, Ad/Meta AI removal, HD Media/Voice, and Aurora X0R v4.0 control hub.",
+          "description": "Meta Messenger with Zaxor X0R 82-patch curated flagship suite: GPU AGSL iOS 27.3 RC Liquid Glass, Mini Chat & Chat Heads, Ghost Mode (590 ModularSync/E2EE read receipts), Biometric App Lock, Ad/Meta AI removal, HD Media/Voice, and Aurora X0R v4.0 control hub.",
           "apkFileType": "APK",
           "appIconColor": "#0A66FF",
           "signatures": [
@@ -38987,7 +38336,7 @@
         {
           "packageName": "com.facebook.orca",
           "name": "Messenger",
-          "description": "Meta Messenger with Zaxor X0R 85-patch curated flagship suite: GPU AGSL iOS 27.3 RC Liquid Glass, Mini Chat & Chat Heads, Ghost Mode (590 ModularSync/E2EE read receipts), Anti-Unsend & Message Log, Biometric App Lock, Ad/Meta AI removal, HD Media/Voice, and Aurora X0R v4.0 control hub.",
+          "description": "Meta Messenger with Zaxor X0R 82-patch curated flagship suite: GPU AGSL iOS 27.3 RC Liquid Glass, Mini Chat & Chat Heads, Ghost Mode (590 ModularSync/E2EE read receipts), Biometric App Lock, Ad/Meta AI removal, HD Media/Voice, and Aurora X0R v4.0 control hub.",
           "apkFileType": "APK",
           "appIconColor": "#0A66FF",
           "signatures": [
@@ -39378,7 +38727,7 @@
         {
           "packageName": "com.instagram.android",
           "name": "Instagram",
-          "description": "Instagram X0R — 58 curated high-utility non-root patches: Ad & Meta AI removal, Full Ghost Mode & Privacy, HD Media & DM Voice Downloads, Full-Quality Uploads, Anti-Revoke DMs, Background Play & PiP, AMOLED Dark, Coexistence & Restore Trust, and Aurora X0R Control Hub.",
+          "description": "Instagram X0R — 57 curated high-utility non-root patches: Ad & Meta AI removal, Full Ghost Mode & Privacy, HD Media & DM Voice Downloads, Full-Quality Uploads, Background Play & PiP, AMOLED Dark, Coexistence & Restore Trust, and Aurora X0R Control Hub.",
           "apkFileType": "APKM",
           "appIconColor": "#E1306C",
           "signatures": [
@@ -39422,7 +38771,7 @@
         {
           "packageName": "com.facebook.orca",
           "name": "Messenger",
-          "description": "Meta Messenger with Zaxor X0R 85-patch curated flagship suite: GPU AGSL iOS 27.3 RC Liquid Glass, Mini Chat & Chat Heads, Ghost Mode (590 ModularSync/E2EE read receipts), Anti-Unsend & Message Log, Biometric App Lock, Ad/Meta AI removal, HD Media/Voice, and Aurora X0R v4.0 control hub.",
+          "description": "Meta Messenger with Zaxor X0R 82-patch curated flagship suite: GPU AGSL iOS 27.3 RC Liquid Glass, Mini Chat & Chat Heads, Ghost Mode (590 ModularSync/E2EE read receipts), Biometric App Lock, Ad/Meta AI removal, HD Media/Voice, and Aurora X0R v4.0 control hub.",
           "apkFileType": "APK",
           "appIconColor": "#0A66FF",
           "signatures": [
@@ -40736,7 +40085,7 @@
         {
           "packageName": "com.instagram.android",
           "name": "Instagram",
-          "description": "Instagram X0R — 58 curated high-utility non-root patches: Ad & Meta AI removal, Full Ghost Mode & Privacy, HD Media & DM Voice Downloads, Full-Quality Uploads, Anti-Revoke DMs, Background Play & PiP, AMOLED Dark, Coexistence & Restore Trust, and Aurora X0R Control Hub.",
+          "description": "Instagram X0R — 57 curated high-utility non-root patches: Ad & Meta AI removal, Full Ghost Mode & Privacy, HD Media & DM Voice Downloads, Full-Quality Uploads, Background Play & PiP, AMOLED Dark, Coexistence & Restore Trust, and Aurora X0R Control Hub.",
           "apkFileType": "APKM",
           "appIconColor": "#E1306C",
           "signatures": [
@@ -41576,7 +40925,7 @@
         {
           "packageName": "com.instagram.android",
           "name": "Instagram",
-          "description": "Instagram X0R — 58 curated high-utility non-root patches: Ad & Meta AI removal, Full Ghost Mode & Privacy, HD Media & DM Voice Downloads, Full-Quality Uploads, Anti-Revoke DMs, Background Play & PiP, AMOLED Dark, Coexistence & Restore Trust, and Aurora X0R Control Hub.",
+          "description": "Instagram X0R — 57 curated high-utility non-root patches: Ad & Meta AI removal, Full Ghost Mode & Privacy, HD Media & DM Voice Downloads, Full-Quality Uploads, Background Play & PiP, AMOLED Dark, Coexistence & Restore Trust, and Aurora X0R Control Hub.",
           "apkFileType": "APKM",
           "appIconColor": "#E1306C",
           "signatures": [
@@ -41718,7 +41067,7 @@
         {
           "packageName": "com.instagram.android",
           "name": "Instagram",
-          "description": "Instagram X0R — 58 curated high-utility non-root patches: Ad & Meta AI removal, Full Ghost Mode & Privacy, HD Media & DM Voice Downloads, Full-Quality Uploads, Anti-Revoke DMs, Background Play & PiP, AMOLED Dark, Coexistence & Restore Trust, and Aurora X0R Control Hub.",
+          "description": "Instagram X0R — 57 curated high-utility non-root patches: Ad & Meta AI removal, Full Ghost Mode & Privacy, HD Media & DM Voice Downloads, Full-Quality Uploads, Background Play & PiP, AMOLED Dark, Coexistence & Restore Trust, and Aurora X0R Control Hub.",
           "apkFileType": "APKM",
           "appIconColor": "#E1306C",
           "signatures": [
@@ -41762,7 +41111,7 @@
         {
           "packageName": "com.facebook.orca",
           "name": "Messenger",
-          "description": "Meta Messenger with Zaxor X0R 85-patch curated flagship suite: GPU AGSL iOS 27.3 RC Liquid Glass, Mini Chat & Chat Heads, Ghost Mode (590 ModularSync/E2EE read receipts), Anti-Unsend & Message Log, Biometric App Lock, Ad/Meta AI removal, HD Media/Voice, and Aurora X0R v4.0 control hub.",
+          "description": "Meta Messenger with Zaxor X0R 82-patch curated flagship suite: GPU AGSL iOS 27.3 RC Liquid Glass, Mini Chat & Chat Heads, Ghost Mode (590 ModularSync/E2EE read receipts), Biometric App Lock, Ad/Meta AI removal, HD Media/Voice, and Aurora X0R v4.0 control hub.",
           "apkFileType": "APK",
           "appIconColor": "#0A66FF",
           "signatures": [
@@ -42165,7 +41514,7 @@
         {
           "packageName": "com.instagram.android",
           "name": "Instagram",
-          "description": "Instagram X0R — 58 curated high-utility non-root patches: Ad & Meta AI removal, Full Ghost Mode & Privacy, HD Media & DM Voice Downloads, Full-Quality Uploads, Anti-Revoke DMs, Background Play & PiP, AMOLED Dark, Coexistence & Restore Trust, and Aurora X0R Control Hub.",
+          "description": "Instagram X0R — 57 curated high-utility non-root patches: Ad & Meta AI removal, Full Ghost Mode & Privacy, HD Media & DM Voice Downloads, Full-Quality Uploads, Background Play & PiP, AMOLED Dark, Coexistence & Restore Trust, and Aurora X0R Control Hub.",
           "apkFileType": "APKM",
           "appIconColor": "#E1306C",
           "signatures": [
@@ -42263,7 +41612,7 @@
         {
           "packageName": "com.facebook.orca",
           "name": "Messenger",
-          "description": "Meta Messenger with Zaxor X0R 85-patch curated flagship suite: GPU AGSL iOS 27.3 RC Liquid Glass, Mini Chat & Chat Heads, Ghost Mode (590 ModularSync/E2EE read receipts), Anti-Unsend & Message Log, Biometric App Lock, Ad/Meta AI removal, HD Media/Voice, and Aurora X0R v4.0 control hub.",
+          "description": "Meta Messenger with Zaxor X0R 82-patch curated flagship suite: GPU AGSL iOS 27.3 RC Liquid Glass, Mini Chat & Chat Heads, Ghost Mode (590 ModularSync/E2EE read receipts), Biometric App Lock, Ad/Meta AI removal, HD Media/Voice, and Aurora X0R v4.0 control hub.",
           "apkFileType": "APK",
           "appIconColor": "#0A66FF",
           "signatures": [
@@ -42314,7 +41663,7 @@
         {
           "packageName": "com.facebook.orca",
           "name": "Messenger",
-          "description": "Meta Messenger with Zaxor X0R 85-patch curated flagship suite: GPU AGSL iOS 27.3 RC Liquid Glass, Mini Chat & Chat Heads, Ghost Mode (590 ModularSync/E2EE read receipts), Anti-Unsend & Message Log, Biometric App Lock, Ad/Meta AI removal, HD Media/Voice, and Aurora X0R v4.0 control hub.",
+          "description": "Meta Messenger with Zaxor X0R 82-patch curated flagship suite: GPU AGSL iOS 27.3 RC Liquid Glass, Mini Chat & Chat Heads, Ghost Mode (590 ModularSync/E2EE read receipts), Biometric App Lock, Ad/Meta AI removal, HD Media/Voice, and Aurora X0R v4.0 control hub.",
           "apkFileType": "APK",
           "appIconColor": "#0A66FF",
           "signatures": [
@@ -42349,88 +41698,6 @@
               "versionCodes": null,
               "isExperimental": true,
               "minSdk": 28,
-              "description": null
-            }
-          ]
-        }
-      ],
-      "options": []
-    },
-    {
-      "name": "Keep deleted Lockets",
-      "description": "Prevents History from removing cached Moments when senders delete them (Anti-Delete Moments). [Toggle in Settings: Restart]",
-      "default": true,
-      "category": "Feed & Privacy",
-      "compatiblePackages": [
-        {
-          "packageName": "com.locket.Locket",
-          "name": "Locket Widget",
-          "description": "Share live photos from your best friends right to your home screen.",
-          "apkFileType": "APKM",
-          "appIconColor": "#FFB000",
-          "signatures": null,
-          "formFactor": "MOBILE",
-          "targets": [
-            {
-              "version": "1.247.3",
-              "versionCodes": null,
-              "isExperimental": false,
-              "minSdk": 27,
-              "description": null
-            },
-            {
-              "version": "1.247.2",
-              "versionCodes": null,
-              "isExperimental": false,
-              "minSdk": 27,
-              "description": null
-            },
-            {
-              "version": "1.247.1",
-              "versionCodes": null,
-              "isExperimental": false,
-              "minSdk": 27,
-              "description": null
-            },
-            {
-              "version": null,
-              "versionCodes": null,
-              "isExperimental": true,
-              "minSdk": 27,
-              "description": null
-            }
-          ]
-        }
-      ],
-      "options": []
-    },
-    {
-      "name": "Keep disappearing messages",
-      "description": "Opt-in toggle in Zaxor Settings to stop Zalo's local TTL expiry worker and message-expiry check from deleting disappearing messages on your device.",
-      "default": true,
-      "category": null,
-      "compatiblePackages": [
-        {
-          "packageName": "com.zing.zalo",
-          "name": "Zalo",
-          "description": "Fast and reliable messaging, HD voice and video calls, file sharing, and social moments.",
-          "apkFileType": "APKM",
-          "appIconColor": "#0068FF",
-          "signatures": null,
-          "formFactor": "MOBILE",
-          "targets": [
-            {
-              "version": "26.12.01",
-              "versionCodes": null,
-              "isExperimental": false,
-              "minSdk": 32,
-              "description": null
-            },
-            {
-              "version": null,
-              "versionCodes": null,
-              "isExperimental": true,
-              "minSdk": 26,
               "description": null
             }
           ]
@@ -42558,7 +41825,7 @@
         {
           "packageName": "com.instagram.android",
           "name": "Instagram",
-          "description": "Instagram X0R — 58 curated high-utility non-root patches: Ad & Meta AI removal, Full Ghost Mode & Privacy, HD Media & DM Voice Downloads, Full-Quality Uploads, Anti-Revoke DMs, Background Play & PiP, AMOLED Dark, Coexistence & Restore Trust, and Aurora X0R Control Hub.",
+          "description": "Instagram X0R — 57 curated high-utility non-root patches: Ad & Meta AI removal, Full Ghost Mode & Privacy, HD Media & DM Voice Downloads, Full-Quality Uploads, Background Play & PiP, AMOLED Dark, Coexistence & Restore Trust, and Aurora X0R Control Hub.",
           "apkFileType": "APKM",
           "appIconColor": "#E1306C",
           "signatures": [
@@ -42907,40 +42174,6 @@
               "versionCodes": null,
               "isExperimental": true,
               "minSdk": 27,
-              "description": null
-            }
-          ]
-        }
-      ],
-      "options": []
-    },
-    {
-      "name": "Keep recalled messages",
-      "description": "Keep received messages and locally available photos after another user recalls them, when enabled in Zaxor Settings.",
-      "default": true,
-      "category": null,
-      "compatiblePackages": [
-        {
-          "packageName": "com.zing.zalo",
-          "name": "Zalo",
-          "description": "Fast and reliable messaging, HD voice and video calls, file sharing, and social moments.",
-          "apkFileType": "APKM",
-          "appIconColor": "#0068FF",
-          "signatures": null,
-          "formFactor": "MOBILE",
-          "targets": [
-            {
-              "version": "26.12.01",
-              "versionCodes": null,
-              "isExperimental": false,
-              "minSdk": 32,
-              "description": null
-            },
-            {
-              "version": null,
-              "versionCodes": null,
-              "isExperimental": true,
-              "minSdk": 26,
               "description": null
             }
           ]
@@ -43886,7 +43119,7 @@
         {
           "packageName": "com.instagram.android",
           "name": "Instagram",
-          "description": "Instagram X0R — 58 curated high-utility non-root patches: Ad & Meta AI removal, Full Ghost Mode & Privacy, HD Media & DM Voice Downloads, Full-Quality Uploads, Anti-Revoke DMs, Background Play & PiP, AMOLED Dark, Coexistence & Restore Trust, and Aurora X0R Control Hub.",
+          "description": "Instagram X0R — 57 curated high-utility non-root patches: Ad & Meta AI removal, Full Ghost Mode & Privacy, HD Media & DM Voice Downloads, Full-Quality Uploads, Background Play & PiP, AMOLED Dark, Coexistence & Restore Trust, and Aurora X0R Control Hub.",
           "apkFileType": "APKM",
           "appIconColor": "#E1306C",
           "signatures": [
@@ -43930,7 +43163,7 @@
         {
           "packageName": "com.facebook.orca",
           "name": "Messenger",
-          "description": "Meta Messenger with Zaxor X0R 85-patch curated flagship suite: GPU AGSL iOS 27.3 RC Liquid Glass, Mini Chat & Chat Heads, Ghost Mode (590 ModularSync/E2EE read receipts), Anti-Unsend & Message Log, Biometric App Lock, Ad/Meta AI removal, HD Media/Voice, and Aurora X0R v4.0 control hub.",
+          "description": "Meta Messenger with Zaxor X0R 82-patch curated flagship suite: GPU AGSL iOS 27.3 RC Liquid Glass, Mini Chat & Chat Heads, Ghost Mode (590 ModularSync/E2EE read receipts), Biometric App Lock, Ad/Meta AI removal, HD Media/Voice, and Aurora X0R v4.0 control hub.",
           "apkFileType": "APK",
           "appIconColor": "#0A66FF",
           "signatures": [
@@ -43981,58 +43214,7 @@
         {
           "packageName": "com.facebook.orca",
           "name": "Messenger",
-          "description": "Meta Messenger with Zaxor X0R 85-patch curated flagship suite: GPU AGSL iOS 27.3 RC Liquid Glass, Mini Chat & Chat Heads, Ghost Mode (590 ModularSync/E2EE read receipts), Anti-Unsend & Message Log, Biometric App Lock, Ad/Meta AI removal, HD Media/Voice, and Aurora X0R v4.0 control hub.",
-          "apkFileType": "APK",
-          "appIconColor": "#0A66FF",
-          "signatures": [
-            "911d604446084ca7f4760b775bfc160fa8702441240a7258645d7a72c4312d27",
-            "e3f9e1e0cf99d0e56a055ba65e241b3399f7cea524326b0cdd6ec1327ed0fdc1"
-          ],
-          "formFactor": "MOBILE",
-          "targets": [
-            {
-              "version": "590.0.0.12.199",
-              "versionCodes": null,
-              "isExperimental": false,
-              "minSdk": 28,
-              "description": null
-            },
-            {
-              "version": "589.0.0.118.98",
-              "versionCodes": null,
-              "isExperimental": false,
-              "minSdk": 28,
-              "description": null
-            },
-            {
-              "version": "588.1.0.66.98",
-              "versionCodes": null,
-              "isExperimental": false,
-              "minSdk": 28,
-              "description": null
-            },
-            {
-              "version": null,
-              "versionCodes": null,
-              "isExperimental": true,
-              "minSdk": 28,
-              "description": null
-            }
-          ]
-        }
-      ],
-      "options": []
-    },
-    {
-      "name": "Keep unsent messages",
-      "description": "Intercepts ACTION_REVOKE_MESSAGE intents to prevent message removal and flags recalled message IDs in the Messenger X0R Message Log. [Toggle in Settings: Live]",
-      "default": true,
-      "category": "Privacy & Ghost Mode",
-      "compatiblePackages": [
-        {
-          "packageName": "com.facebook.orca",
-          "name": "Messenger",
-          "description": "Meta Messenger with Zaxor X0R 85-patch curated flagship suite: GPU AGSL iOS 27.3 RC Liquid Glass, Mini Chat & Chat Heads, Ghost Mode (590 ModularSync/E2EE read receipts), Anti-Unsend & Message Log, Biometric App Lock, Ad/Meta AI removal, HD Media/Voice, and Aurora X0R v4.0 control hub.",
+          "description": "Meta Messenger with Zaxor X0R 82-patch curated flagship suite: GPU AGSL iOS 27.3 RC Liquid Glass, Mini Chat & Chat Heads, Ghost Mode (590 ModularSync/E2EE read receipts), Biometric App Lock, Ad/Meta AI removal, HD Media/Voice, and Aurora X0R v4.0 control hub.",
           "apkFileType": "APK",
           "appIconColor": "#0A66FF",
           "signatures": [
@@ -46548,54 +45730,6 @@
       ]
     },
     {
-      "name": "Locket Gold ring & badge",
-      "description": "Shows the client-side Locket Gold avatar ring and self-only Gold heart badge locally. [Toggle in Settings: Restart (badge defaults OFF)]",
-      "default": true,
-      "category": "Gold & Appearance",
-      "compatiblePackages": [
-        {
-          "packageName": "com.locket.Locket",
-          "name": "Locket Widget",
-          "description": "Share live photos from your best friends right to your home screen.",
-          "apkFileType": "APKM",
-          "appIconColor": "#FFB000",
-          "signatures": null,
-          "formFactor": "MOBILE",
-          "targets": [
-            {
-              "version": "1.247.3",
-              "versionCodes": null,
-              "isExperimental": false,
-              "minSdk": 27,
-              "description": null
-            },
-            {
-              "version": "1.247.2",
-              "versionCodes": null,
-              "isExperimental": false,
-              "minSdk": 27,
-              "description": null
-            },
-            {
-              "version": "1.247.1",
-              "versionCodes": null,
-              "isExperimental": false,
-              "minSdk": 27,
-              "description": null
-            },
-            {
-              "version": null,
-              "versionCodes": null,
-              "isExperimental": true,
-              "minSdk": 27,
-              "description": null
-            }
-          ]
-        }
-      ],
-      "options": []
-    },
-    {
       "name": "Locket Wrapped & activity analytics",
       "description": "Adds an offline Locket Wrapped dashboard inside Settings (Top 10 Friends leaderboard, longest streak, photo/video ratio, peak hour) with 1-tap 1080x1080 Wrapped card export. [Toggle in Settings: Live]",
       "default": true,
@@ -47311,7 +46445,7 @@
         {
           "packageName": "com.facebook.orca",
           "name": "Messenger",
-          "description": "Meta Messenger with Zaxor X0R 85-patch curated flagship suite: GPU AGSL iOS 27.3 RC Liquid Glass, Mini Chat & Chat Heads, Ghost Mode (590 ModularSync/E2EE read receipts), Anti-Unsend & Message Log, Biometric App Lock, Ad/Meta AI removal, HD Media/Voice, and Aurora X0R v4.0 control hub.",
+          "description": "Meta Messenger with Zaxor X0R 82-patch curated flagship suite: GPU AGSL iOS 27.3 RC Liquid Glass, Mini Chat & Chat Heads, Ghost Mode (590 ModularSync/E2EE read receipts), Biometric App Lock, Ad/Meta AI removal, HD Media/Voice, and Aurora X0R v4.0 control hub.",
           "apkFileType": "APK",
           "appIconColor": "#0A66FF",
           "signatures": [
@@ -47437,7 +46571,7 @@
         {
           "packageName": "com.facebook.orca",
           "name": "Messenger",
-          "description": "Meta Messenger with Zaxor X0R 85-patch curated flagship suite: GPU AGSL iOS 27.3 RC Liquid Glass, Mini Chat & Chat Heads, Ghost Mode (590 ModularSync/E2EE read receipts), Anti-Unsend & Message Log, Biometric App Lock, Ad/Meta AI removal, HD Media/Voice, and Aurora X0R v4.0 control hub.",
+          "description": "Meta Messenger with Zaxor X0R 82-patch curated flagship suite: GPU AGSL iOS 27.3 RC Liquid Glass, Mini Chat & Chat Heads, Ghost Mode (590 ModularSync/E2EE read receipts), Biometric App Lock, Ad/Meta AI removal, HD Media/Voice, and Aurora X0R v4.0 control hub.",
           "apkFileType": "APK",
           "appIconColor": "#0A66FF",
           "signatures": [
@@ -47488,7 +46622,7 @@
         {
           "packageName": "com.facebook.orca",
           "name": "Messenger",
-          "description": "Meta Messenger with Zaxor X0R 85-patch curated flagship suite: GPU AGSL iOS 27.3 RC Liquid Glass, Mini Chat & Chat Heads, Ghost Mode (590 ModularSync/E2EE read receipts), Anti-Unsend & Message Log, Biometric App Lock, Ad/Meta AI removal, HD Media/Voice, and Aurora X0R v4.0 control hub.",
+          "description": "Meta Messenger with Zaxor X0R 82-patch curated flagship suite: GPU AGSL iOS 27.3 RC Liquid Glass, Mini Chat & Chat Heads, Ghost Mode (590 ModularSync/E2EE read receipts), Biometric App Lock, Ad/Meta AI removal, HD Media/Voice, and Aurora X0R v4.0 control hub.",
           "apkFileType": "APK",
           "appIconColor": "#0A66FF",
           "signatures": [
@@ -47702,7 +46836,7 @@
         {
           "packageName": "com.facebook.orca",
           "name": "Messenger",
-          "description": "Meta Messenger with Zaxor X0R 85-patch curated flagship suite: GPU AGSL iOS 27.3 RC Liquid Glass, Mini Chat & Chat Heads, Ghost Mode (590 ModularSync/E2EE read receipts), Anti-Unsend & Message Log, Biometric App Lock, Ad/Meta AI removal, HD Media/Voice, and Aurora X0R v4.0 control hub.",
+          "description": "Meta Messenger with Zaxor X0R 82-patch curated flagship suite: GPU AGSL iOS 27.3 RC Liquid Glass, Mini Chat & Chat Heads, Ghost Mode (590 ModularSync/E2EE read receipts), Biometric App Lock, Ad/Meta AI removal, HD Media/Voice, and Aurora X0R v4.0 control hub.",
           "apkFileType": "APK",
           "appIconColor": "#0A66FF",
           "signatures": [
@@ -48286,57 +47420,6 @@
       "options": []
     },
     {
-      "name": "Message log",
-      "description": "Captures incoming messages (including muted chats) locally inside app-private storage with searchable viewer & unsent badges inside Messenger X0R. [Toggle in Settings: Live]",
-      "default": true,
-      "category": "Privacy & Ghost Mode",
-      "compatiblePackages": [
-        {
-          "packageName": "com.facebook.orca",
-          "name": "Messenger",
-          "description": "Meta Messenger with Zaxor X0R 85-patch curated flagship suite: GPU AGSL iOS 27.3 RC Liquid Glass, Mini Chat & Chat Heads, Ghost Mode (590 ModularSync/E2EE read receipts), Anti-Unsend & Message Log, Biometric App Lock, Ad/Meta AI removal, HD Media/Voice, and Aurora X0R v4.0 control hub.",
-          "apkFileType": "APK",
-          "appIconColor": "#0A66FF",
-          "signatures": [
-            "911d604446084ca7f4760b775bfc160fa8702441240a7258645d7a72c4312d27",
-            "e3f9e1e0cf99d0e56a055ba65e241b3399f7cea524326b0cdd6ec1327ed0fdc1"
-          ],
-          "formFactor": "MOBILE",
-          "targets": [
-            {
-              "version": "590.0.0.12.199",
-              "versionCodes": null,
-              "isExperimental": false,
-              "minSdk": 28,
-              "description": null
-            },
-            {
-              "version": "589.0.0.118.98",
-              "versionCodes": null,
-              "isExperimental": false,
-              "minSdk": 28,
-              "description": null
-            },
-            {
-              "version": "588.1.0.66.98",
-              "versionCodes": null,
-              "isExperimental": false,
-              "minSdk": 28,
-              "description": null
-            },
-            {
-              "version": null,
-              "versionCodes": null,
-              "isExperimental": true,
-              "minSdk": 28,
-              "description": null
-            }
-          ]
-        }
-      ],
-      "options": []
-    },
-    {
       "name": "Message shield",
       "description": "Opt-in anti-snooping privacy blur for the Messages list and chat conversations with a 1-tap floating toggle button.",
       "default": true,
@@ -48663,7 +47746,7 @@
         {
           "packageName": "com.facebook.orca",
           "name": "Messenger",
-          "description": "Meta Messenger with Zaxor X0R 85-patch curated flagship suite: GPU AGSL iOS 27.3 RC Liquid Glass, Mini Chat & Chat Heads, Ghost Mode (590 ModularSync/E2EE read receipts), Anti-Unsend & Message Log, Biometric App Lock, Ad/Meta AI removal, HD Media/Voice, and Aurora X0R v4.0 control hub.",
+          "description": "Meta Messenger with Zaxor X0R 82-patch curated flagship suite: GPU AGSL iOS 27.3 RC Liquid Glass, Mini Chat & Chat Heads, Ghost Mode (590 ModularSync/E2EE read receipts), Biometric App Lock, Ad/Meta AI removal, HD Media/Voice, and Aurora X0R v4.0 control hub.",
           "apkFileType": "APK",
           "appIconColor": "#0A66FF",
           "signatures": [
@@ -49310,7 +48393,7 @@
         {
           "packageName": "com.facebook.orca",
           "name": "Messenger",
-          "description": "Meta Messenger with Zaxor X0R 85-patch curated flagship suite: GPU AGSL iOS 27.3 RC Liquid Glass, Mini Chat & Chat Heads, Ghost Mode (590 ModularSync/E2EE read receipts), Anti-Unsend & Message Log, Biometric App Lock, Ad/Meta AI removal, HD Media/Voice, and Aurora X0R v4.0 control hub.",
+          "description": "Meta Messenger with Zaxor X0R 82-patch curated flagship suite: GPU AGSL iOS 27.3 RC Liquid Glass, Mini Chat & Chat Heads, Ghost Mode (590 ModularSync/E2EE read receipts), Biometric App Lock, Ad/Meta AI removal, HD Media/Voice, and Aurora X0R v4.0 control hub.",
           "apkFileType": "APK",
           "appIconColor": "#0A66FF",
           "signatures": [
@@ -52397,7 +51480,7 @@
         {
           "packageName": "com.facebook.orca",
           "name": "Messenger",
-          "description": "Meta Messenger with Zaxor X0R 85-patch curated flagship suite: GPU AGSL iOS 27.3 RC Liquid Glass, Mini Chat & Chat Heads, Ghost Mode (590 ModularSync/E2EE read receipts), Anti-Unsend & Message Log, Biometric App Lock, Ad/Meta AI removal, HD Media/Voice, and Aurora X0R v4.0 control hub.",
+          "description": "Meta Messenger with Zaxor X0R 82-patch curated flagship suite: GPU AGSL iOS 27.3 RC Liquid Glass, Mini Chat & Chat Heads, Ghost Mode (590 ModularSync/E2EE read receipts), Biometric App Lock, Ad/Meta AI removal, HD Media/Voice, and Aurora X0R v4.0 control hub.",
           "apkFileType": "APK",
           "appIconColor": "#0A66FF",
           "signatures": [
@@ -52485,7 +51568,7 @@
         {
           "packageName": "com.instagram.android",
           "name": "Instagram",
-          "description": "Instagram X0R — 58 curated high-utility non-root patches: Ad & Meta AI removal, Full Ghost Mode & Privacy, HD Media & DM Voice Downloads, Full-Quality Uploads, Anti-Revoke DMs, Background Play & PiP, AMOLED Dark, Coexistence & Restore Trust, and Aurora X0R Control Hub.",
+          "description": "Instagram X0R — 57 curated high-utility non-root patches: Ad & Meta AI removal, Full Ghost Mode & Privacy, HD Media & DM Voice Downloads, Full-Quality Uploads, Background Play & PiP, AMOLED Dark, Coexistence & Restore Trust, and Aurora X0R Control Hub.",
           "apkFileType": "APKM",
           "appIconColor": "#E1306C",
           "signatures": [
@@ -52602,7 +51685,7 @@
         {
           "packageName": "com.facebook.orca",
           "name": "Messenger",
-          "description": "Meta Messenger with Zaxor X0R 85-patch curated flagship suite: GPU AGSL iOS 27.3 RC Liquid Glass, Mini Chat & Chat Heads, Ghost Mode (590 ModularSync/E2EE read receipts), Anti-Unsend & Message Log, Biometric App Lock, Ad/Meta AI removal, HD Media/Voice, and Aurora X0R v4.0 control hub.",
+          "description": "Meta Messenger with Zaxor X0R 82-patch curated flagship suite: GPU AGSL iOS 27.3 RC Liquid Glass, Mini Chat & Chat Heads, Ghost Mode (590 ModularSync/E2EE read receipts), Biometric App Lock, Ad/Meta AI removal, HD Media/Voice, and Aurora X0R v4.0 control hub.",
           "apkFileType": "APK",
           "appIconColor": "#0A66FF",
           "signatures": [
@@ -54718,7 +53801,7 @@
         {
           "packageName": "com.facebook.orca",
           "name": "Messenger",
-          "description": "Meta Messenger with Zaxor X0R 85-patch curated flagship suite: GPU AGSL iOS 27.3 RC Liquid Glass, Mini Chat & Chat Heads, Ghost Mode (590 ModularSync/E2EE read receipts), Anti-Unsend & Message Log, Biometric App Lock, Ad/Meta AI removal, HD Media/Voice, and Aurora X0R v4.0 control hub.",
+          "description": "Meta Messenger with Zaxor X0R 82-patch curated flagship suite: GPU AGSL iOS 27.3 RC Liquid Glass, Mini Chat & Chat Heads, Ghost Mode (590 ModularSync/E2EE read receipts), Biometric App Lock, Ad/Meta AI removal, HD Media/Voice, and Aurora X0R v4.0 control hub.",
           "apkFileType": "APK",
           "appIconColor": "#0A66FF",
           "signatures": [
@@ -56355,7 +55438,7 @@
         {
           "packageName": "com.instagram.android",
           "name": "Instagram",
-          "description": "Instagram X0R — 58 curated high-utility non-root patches: Ad & Meta AI removal, Full Ghost Mode & Privacy, HD Media & DM Voice Downloads, Full-Quality Uploads, Anti-Revoke DMs, Background Play & PiP, AMOLED Dark, Coexistence & Restore Trust, and Aurora X0R Control Hub.",
+          "description": "Instagram X0R — 57 curated high-utility non-root patches: Ad & Meta AI removal, Full Ghost Mode & Privacy, HD Media & DM Voice Downloads, Full-Quality Uploads, Background Play & PiP, AMOLED Dark, Coexistence & Restore Trust, and Aurora X0R Control Hub.",
           "apkFileType": "APKM",
           "appIconColor": "#E1306C",
           "signatures": [
@@ -56693,7 +55776,7 @@
         {
           "packageName": "com.facebook.orca",
           "name": "Messenger",
-          "description": "Meta Messenger with Zaxor X0R 85-patch curated flagship suite: GPU AGSL iOS 27.3 RC Liquid Glass, Mini Chat & Chat Heads, Ghost Mode (590 ModularSync/E2EE read receipts), Anti-Unsend & Message Log, Biometric App Lock, Ad/Meta AI removal, HD Media/Voice, and Aurora X0R v4.0 control hub.",
+          "description": "Meta Messenger with Zaxor X0R 82-patch curated flagship suite: GPU AGSL iOS 27.3 RC Liquid Glass, Mini Chat & Chat Heads, Ghost Mode (590 ModularSync/E2EE read receipts), Biometric App Lock, Ad/Meta AI removal, HD Media/Voice, and Aurora X0R v4.0 control hub.",
           "apkFileType": "APK",
           "appIconColor": "#0A66FF",
           "signatures": [
@@ -58175,7 +57258,7 @@
         {
           "packageName": "com.facebook.orca",
           "name": "Messenger",
-          "description": "Meta Messenger with Zaxor X0R 85-patch curated flagship suite: GPU AGSL iOS 27.3 RC Liquid Glass, Mini Chat & Chat Heads, Ghost Mode (590 ModularSync/E2EE read receipts), Anti-Unsend & Message Log, Biometric App Lock, Ad/Meta AI removal, HD Media/Voice, and Aurora X0R v4.0 control hub.",
+          "description": "Meta Messenger with Zaxor X0R 82-patch curated flagship suite: GPU AGSL iOS 27.3 RC Liquid Glass, Mini Chat & Chat Heads, Ghost Mode (590 ModularSync/E2EE read receipts), Biometric App Lock, Ad/Meta AI removal, HD Media/Voice, and Aurora X0R v4.0 control hub.",
           "apkFileType": "APK",
           "appIconColor": "#0A66FF",
           "signatures": [
@@ -58411,7 +57494,7 @@
         {
           "packageName": "com.facebook.orca",
           "name": "Messenger",
-          "description": "Meta Messenger with Zaxor X0R 85-patch curated flagship suite: GPU AGSL iOS 27.3 RC Liquid Glass, Mini Chat & Chat Heads, Ghost Mode (590 ModularSync/E2EE read receipts), Anti-Unsend & Message Log, Biometric App Lock, Ad/Meta AI removal, HD Media/Voice, and Aurora X0R v4.0 control hub.",
+          "description": "Meta Messenger with Zaxor X0R 82-patch curated flagship suite: GPU AGSL iOS 27.3 RC Liquid Glass, Mini Chat & Chat Heads, Ghost Mode (590 ModularSync/E2EE read receipts), Biometric App Lock, Ad/Meta AI removal, HD Media/Voice, and Aurora X0R v4.0 control hub.",
           "apkFileType": "APK",
           "appIconColor": "#0A66FF",
           "signatures": [
@@ -58462,7 +57545,7 @@
         {
           "packageName": "com.instagram.android",
           "name": "Instagram",
-          "description": "Instagram X0R — 58 curated high-utility non-root patches: Ad & Meta AI removal, Full Ghost Mode & Privacy, HD Media & DM Voice Downloads, Full-Quality Uploads, Anti-Revoke DMs, Background Play & PiP, AMOLED Dark, Coexistence & Restore Trust, and Aurora X0R Control Hub.",
+          "description": "Instagram X0R — 57 curated high-utility non-root patches: Ad & Meta AI removal, Full Ghost Mode & Privacy, HD Media & DM Voice Downloads, Full-Quality Uploads, Background Play & PiP, AMOLED Dark, Coexistence & Restore Trust, and Aurora X0R Control Hub.",
           "apkFileType": "APKM",
           "appIconColor": "#E1306C",
           "signatures": [
@@ -58827,7 +57910,7 @@
         {
           "packageName": "com.instagram.android",
           "name": "Instagram",
-          "description": "Instagram X0R — 58 curated high-utility non-root patches: Ad & Meta AI removal, Full Ghost Mode & Privacy, HD Media & DM Voice Downloads, Full-Quality Uploads, Anti-Revoke DMs, Background Play & PiP, AMOLED Dark, Coexistence & Restore Trust, and Aurora X0R Control Hub.",
+          "description": "Instagram X0R — 57 curated high-utility non-root patches: Ad & Meta AI removal, Full Ghost Mode & Privacy, HD Media & DM Voice Downloads, Full-Quality Uploads, Background Play & PiP, AMOLED Dark, Coexistence & Restore Trust, and Aurora X0R Control Hub.",
           "apkFileType": "APKM",
           "appIconColor": "#E1306C",
           "signatures": [
@@ -59027,7 +58110,7 @@
         {
           "packageName": "com.instagram.android",
           "name": "Instagram",
-          "description": "Instagram X0R — 58 curated high-utility non-root patches: Ad & Meta AI removal, Full Ghost Mode & Privacy, HD Media & DM Voice Downloads, Full-Quality Uploads, Anti-Revoke DMs, Background Play & PiP, AMOLED Dark, Coexistence & Restore Trust, and Aurora X0R Control Hub.",
+          "description": "Instagram X0R — 57 curated high-utility non-root patches: Ad & Meta AI removal, Full Ghost Mode & Privacy, HD Media & DM Voice Downloads, Full-Quality Uploads, Background Play & PiP, AMOLED Dark, Coexistence & Restore Trust, and Aurora X0R Control Hub.",
           "apkFileType": "APKM",
           "appIconColor": "#E1306C",
           "signatures": [
@@ -60280,7 +59363,7 @@
         {
           "packageName": "com.facebook.orca",
           "name": "Messenger",
-          "description": "Meta Messenger with Zaxor X0R 85-patch curated flagship suite: GPU AGSL iOS 27.3 RC Liquid Glass, Mini Chat & Chat Heads, Ghost Mode (590 ModularSync/E2EE read receipts), Anti-Unsend & Message Log, Biometric App Lock, Ad/Meta AI removal, HD Media/Voice, and Aurora X0R v4.0 control hub.",
+          "description": "Meta Messenger with Zaxor X0R 82-patch curated flagship suite: GPU AGSL iOS 27.3 RC Liquid Glass, Mini Chat & Chat Heads, Ghost Mode (590 ModularSync/E2EE read receipts), Biometric App Lock, Ad/Meta AI removal, HD Media/Voice, and Aurora X0R v4.0 control hub.",
           "apkFileType": "APK",
           "appIconColor": "#0A66FF",
           "signatures": [
@@ -60368,7 +59451,7 @@
         {
           "packageName": "com.instagram.android",
           "name": "Instagram",
-          "description": "Instagram X0R — 58 curated high-utility non-root patches: Ad & Meta AI removal, Full Ghost Mode & Privacy, HD Media & DM Voice Downloads, Full-Quality Uploads, Anti-Revoke DMs, Background Play & PiP, AMOLED Dark, Coexistence & Restore Trust, and Aurora X0R Control Hub.",
+          "description": "Instagram X0R — 57 curated high-utility non-root patches: Ad & Meta AI removal, Full Ghost Mode & Privacy, HD Media & DM Voice Downloads, Full-Quality Uploads, Background Play & PiP, AMOLED Dark, Coexistence & Restore Trust, and Aurora X0R Control Hub.",
           "apkFileType": "APKM",
           "appIconColor": "#E1306C",
           "signatures": [
@@ -60823,7 +59906,7 @@
         {
           "packageName": "com.instagram.android",
           "name": "Instagram",
-          "description": "Instagram X0R — 58 curated high-utility non-root patches: Ad & Meta AI removal, Full Ghost Mode & Privacy, HD Media & DM Voice Downloads, Full-Quality Uploads, Anti-Revoke DMs, Background Play & PiP, AMOLED Dark, Coexistence & Restore Trust, and Aurora X0R Control Hub.",
+          "description": "Instagram X0R — 57 curated high-utility non-root patches: Ad & Meta AI removal, Full Ghost Mode & Privacy, HD Media & DM Voice Downloads, Full-Quality Uploads, Background Play & PiP, AMOLED Dark, Coexistence & Restore Trust, and Aurora X0R Control Hub.",
           "apkFileType": "APKM",
           "appIconColor": "#E1306C",
           "signatures": [
@@ -60867,7 +59950,7 @@
         {
           "packageName": "com.instagram.android",
           "name": "Instagram",
-          "description": "Instagram X0R — 58 curated high-utility non-root patches: Ad & Meta AI removal, Full Ghost Mode & Privacy, HD Media & DM Voice Downloads, Full-Quality Uploads, Anti-Revoke DMs, Background Play & PiP, AMOLED Dark, Coexistence & Restore Trust, and Aurora X0R Control Hub.",
+          "description": "Instagram X0R — 57 curated high-utility non-root patches: Ad & Meta AI removal, Full Ghost Mode & Privacy, HD Media & DM Voice Downloads, Full-Quality Uploads, Background Play & PiP, AMOLED Dark, Coexistence & Restore Trust, and Aurora X0R Control Hub.",
           "apkFileType": "APKM",
           "appIconColor": "#E1306C",
           "signatures": [
@@ -61239,7 +60322,7 @@
         {
           "packageName": "com.instagram.android",
           "name": "Instagram",
-          "description": "Instagram X0R — 58 curated high-utility non-root patches: Ad & Meta AI removal, Full Ghost Mode & Privacy, HD Media & DM Voice Downloads, Full-Quality Uploads, Anti-Revoke DMs, Background Play & PiP, AMOLED Dark, Coexistence & Restore Trust, and Aurora X0R Control Hub.",
+          "description": "Instagram X0R — 57 curated high-utility non-root patches: Ad & Meta AI removal, Full Ghost Mode & Privacy, HD Media & DM Voice Downloads, Full-Quality Uploads, Background Play & PiP, AMOLED Dark, Coexistence & Restore Trust, and Aurora X0R Control Hub.",
           "apkFileType": "APKM",
           "appIconColor": "#E1306C",
           "signatures": [
@@ -61589,7 +60672,7 @@
         {
           "packageName": "com.facebook.orca",
           "name": "Messenger",
-          "description": "Meta Messenger with Zaxor X0R 85-patch curated flagship suite: GPU AGSL iOS 27.3 RC Liquid Glass, Mini Chat & Chat Heads, Ghost Mode (590 ModularSync/E2EE read receipts), Anti-Unsend & Message Log, Biometric App Lock, Ad/Meta AI removal, HD Media/Voice, and Aurora X0R v4.0 control hub.",
+          "description": "Meta Messenger with Zaxor X0R 82-patch curated flagship suite: GPU AGSL iOS 27.3 RC Liquid Glass, Mini Chat & Chat Heads, Ghost Mode (590 ModularSync/E2EE read receipts), Biometric App Lock, Ad/Meta AI removal, HD Media/Voice, and Aurora X0R v4.0 control hub.",
           "apkFileType": "APK",
           "appIconColor": "#0A66FF",
           "signatures": [
@@ -61640,7 +60723,7 @@
         {
           "packageName": "com.facebook.orca",
           "name": "Messenger",
-          "description": "Meta Messenger with Zaxor X0R 85-patch curated flagship suite: GPU AGSL iOS 27.3 RC Liquid Glass, Mini Chat & Chat Heads, Ghost Mode (590 ModularSync/E2EE read receipts), Anti-Unsend & Message Log, Biometric App Lock, Ad/Meta AI removal, HD Media/Voice, and Aurora X0R v4.0 control hub.",
+          "description": "Meta Messenger with Zaxor X0R 82-patch curated flagship suite: GPU AGSL iOS 27.3 RC Liquid Glass, Mini Chat & Chat Heads, Ghost Mode (590 ModularSync/E2EE read receipts), Biometric App Lock, Ad/Meta AI removal, HD Media/Voice, and Aurora X0R v4.0 control hub.",
           "apkFileType": "APK",
           "appIconColor": "#0A66FF",
           "signatures": [
@@ -61665,50 +60748,6 @@
             },
             {
               "version": "588.1.0.66.98",
-              "versionCodes": null,
-              "isExperimental": false,
-              "minSdk": 28,
-              "description": null
-            },
-            {
-              "version": null,
-              "versionCodes": null,
-              "isExperimental": true,
-              "minSdk": 28,
-              "description": null
-            }
-          ]
-        }
-      ],
-      "options": []
-    },
-    {
-      "name": "Save deleted and unsent DM messages",
-      "description": "Locally archives received Direct Messages on your device so unsent messages stay readable in your X0R Hub with one-tap wipe (Piko GPL-3.0). [Toggle in Settings: Live]",
-      "default": true,
-      "category": "Direct Messages",
-      "compatiblePackages": [
-        {
-          "packageName": "com.instagram.android",
-          "name": "Instagram",
-          "description": "Instagram X0R — 58 curated high-utility non-root patches: Ad & Meta AI removal, Full Ghost Mode & Privacy, HD Media & DM Voice Downloads, Full-Quality Uploads, Anti-Revoke DMs, Background Play & PiP, AMOLED Dark, Coexistence & Restore Trust, and Aurora X0R Control Hub.",
-          "apkFileType": "APKM",
-          "appIconColor": "#E1306C",
-          "signatures": [
-            "3a10c50c18ba937506c2875e9047be74f8fd8b86fae2ff9feaa50a81fcb4c014",
-            "5f3e50f435583c9ae626302a71f7340044087a7e2c60adacfc254205a993e305"
-          ],
-          "formFactor": "MOBILE",
-          "targets": [
-            {
-              "version": "458.0.0.58.163",
-              "versionCodes": null,
-              "isExperimental": false,
-              "minSdk": 28,
-              "description": null
-            },
-            {
-              "version": "457.0.0.55.73",
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": 28,
@@ -61879,7 +60918,7 @@
         {
           "packageName": "com.facebook.orca",
           "name": "Messenger",
-          "description": "Meta Messenger with Zaxor X0R 85-patch curated flagship suite: GPU AGSL iOS 27.3 RC Liquid Glass, Mini Chat & Chat Heads, Ghost Mode (590 ModularSync/E2EE read receipts), Anti-Unsend & Message Log, Biometric App Lock, Ad/Meta AI removal, HD Media/Voice, and Aurora X0R v4.0 control hub.",
+          "description": "Meta Messenger with Zaxor X0R 82-patch curated flagship suite: GPU AGSL iOS 27.3 RC Liquid Glass, Mini Chat & Chat Heads, Ghost Mode (590 ModularSync/E2EE read receipts), Biometric App Lock, Ad/Meta AI removal, HD Media/Voice, and Aurora X0R v4.0 control hub.",
           "apkFileType": "APK",
           "appIconColor": "#0A66FF",
           "signatures": [
@@ -62280,7 +61319,7 @@
         {
           "packageName": "com.facebook.orca",
           "name": "Messenger",
-          "description": "Meta Messenger with Zaxor X0R 85-patch curated flagship suite: GPU AGSL iOS 27.3 RC Liquid Glass, Mini Chat & Chat Heads, Ghost Mode (590 ModularSync/E2EE read receipts), Anti-Unsend & Message Log, Biometric App Lock, Ad/Meta AI removal, HD Media/Voice, and Aurora X0R v4.0 control hub.",
+          "description": "Meta Messenger with Zaxor X0R 82-patch curated flagship suite: GPU AGSL iOS 27.3 RC Liquid Glass, Mini Chat & Chat Heads, Ghost Mode (590 ModularSync/E2EE read receipts), Biometric App Lock, Ad/Meta AI removal, HD Media/Voice, and Aurora X0R v4.0 control hub.",
           "apkFileType": "APK",
           "appIconColor": "#0A66FF",
           "signatures": [
@@ -62315,54 +61354,6 @@
               "versionCodes": null,
               "isExperimental": true,
               "minSdk": 28,
-              "description": null
-            }
-          ]
-        }
-      ],
-      "options": []
-    },
-    {
-      "name": "Screenshot & recording privacy",
-      "description": "Blocks Android 14+ screenshot detection callbacks, strips FLAG_SECURE restrictions, and disables Sentry UI screenshot capture. [Toggle in Settings: Live]",
-      "default": true,
-      "category": "Feed & Privacy",
-      "compatiblePackages": [
-        {
-          "packageName": "com.locket.Locket",
-          "name": "Locket Widget",
-          "description": "Share live photos from your best friends right to your home screen.",
-          "apkFileType": "APKM",
-          "appIconColor": "#FFB000",
-          "signatures": null,
-          "formFactor": "MOBILE",
-          "targets": [
-            {
-              "version": "1.247.3",
-              "versionCodes": null,
-              "isExperimental": false,
-              "minSdk": 27,
-              "description": null
-            },
-            {
-              "version": "1.247.2",
-              "versionCodes": null,
-              "isExperimental": false,
-              "minSdk": 27,
-              "description": null
-            },
-            {
-              "version": "1.247.1",
-              "versionCodes": null,
-              "isExperimental": false,
-              "minSdk": 27,
-              "description": null
-            },
-            {
-              "version": null,
-              "versionCodes": null,
-              "isExperimental": true,
-              "minSdk": 27,
               "description": null
             }
           ]
@@ -62601,7 +61592,7 @@
         {
           "packageName": "com.facebook.orca",
           "name": "Messenger",
-          "description": "Meta Messenger with Zaxor X0R 85-patch curated flagship suite: GPU AGSL iOS 27.3 RC Liquid Glass, Mini Chat & Chat Heads, Ghost Mode (590 ModularSync/E2EE read receipts), Anti-Unsend & Message Log, Biometric App Lock, Ad/Meta AI removal, HD Media/Voice, and Aurora X0R v4.0 control hub.",
+          "description": "Meta Messenger with Zaxor X0R 82-patch curated flagship suite: GPU AGSL iOS 27.3 RC Liquid Glass, Mini Chat & Chat Heads, Ghost Mode (590 ModularSync/E2EE read receipts), Biometric App Lock, Ad/Meta AI removal, HD Media/Voice, and Aurora X0R v4.0 control hub.",
           "apkFileType": "APK",
           "appIconColor": "#0A66FF",
           "signatures": [
@@ -62691,7 +61682,7 @@
         {
           "packageName": "com.facebook.orca",
           "name": "Messenger",
-          "description": "Meta Messenger with Zaxor X0R 85-patch curated flagship suite: GPU AGSL iOS 27.3 RC Liquid Glass, Mini Chat & Chat Heads, Ghost Mode (590 ModularSync/E2EE read receipts), Anti-Unsend & Message Log, Biometric App Lock, Ad/Meta AI removal, HD Media/Voice, and Aurora X0R v4.0 control hub.",
+          "description": "Meta Messenger with Zaxor X0R 82-patch curated flagship suite: GPU AGSL iOS 27.3 RC Liquid Glass, Mini Chat & Chat Heads, Ghost Mode (590 ModularSync/E2EE read receipts), Biometric App Lock, Ad/Meta AI removal, HD Media/Voice, and Aurora X0R v4.0 control hub.",
           "apkFileType": "APK",
           "appIconColor": "#0A66FF",
           "signatures": [
@@ -62885,7 +61876,7 @@
         {
           "packageName": "com.facebook.orca",
           "name": "Messenger",
-          "description": "Meta Messenger with Zaxor X0R 85-patch curated flagship suite: GPU AGSL iOS 27.3 RC Liquid Glass, Mini Chat & Chat Heads, Ghost Mode (590 ModularSync/E2EE read receipts), Anti-Unsend & Message Log, Biometric App Lock, Ad/Meta AI removal, HD Media/Voice, and Aurora X0R v4.0 control hub.",
+          "description": "Meta Messenger with Zaxor X0R 82-patch curated flagship suite: GPU AGSL iOS 27.3 RC Liquid Glass, Mini Chat & Chat Heads, Ghost Mode (590 ModularSync/E2EE read receipts), Biometric App Lock, Ad/Meta AI removal, HD Media/Voice, and Aurora X0R v4.0 control hub.",
           "apkFileType": "APK",
           "appIconColor": "#0A66FF",
           "signatures": [
@@ -63008,7 +61999,7 @@
         {
           "packageName": "com.facebook.orca",
           "name": "Messenger",
-          "description": "Meta Messenger with Zaxor X0R 85-patch curated flagship suite: GPU AGSL iOS 27.3 RC Liquid Glass, Mini Chat & Chat Heads, Ghost Mode (590 ModularSync/E2EE read receipts), Anti-Unsend & Message Log, Biometric App Lock, Ad/Meta AI removal, HD Media/Voice, and Aurora X0R v4.0 control hub.",
+          "description": "Meta Messenger with Zaxor X0R 82-patch curated flagship suite: GPU AGSL iOS 27.3 RC Liquid Glass, Mini Chat & Chat Heads, Ghost Mode (590 ModularSync/E2EE read receipts), Biometric App Lock, Ad/Meta AI removal, HD Media/Voice, and Aurora X0R v4.0 control hub.",
           "apkFileType": "APK",
           "appIconColor": "#0A66FF",
           "signatures": [
@@ -63355,7 +62346,7 @@
         {
           "packageName": "com.instagram.android",
           "name": "Instagram",
-          "description": "Instagram X0R — 58 curated high-utility non-root patches: Ad & Meta AI removal, Full Ghost Mode & Privacy, HD Media & DM Voice Downloads, Full-Quality Uploads, Anti-Revoke DMs, Background Play & PiP, AMOLED Dark, Coexistence & Restore Trust, and Aurora X0R Control Hub.",
+          "description": "Instagram X0R — 57 curated high-utility non-root patches: Ad & Meta AI removal, Full Ghost Mode & Privacy, HD Media & DM Voice Downloads, Full-Quality Uploads, Background Play & PiP, AMOLED Dark, Coexistence & Restore Trust, and Aurora X0R Control Hub.",
           "apkFileType": "APKM",
           "appIconColor": "#E1306C",
           "signatures": [
@@ -63476,7 +62467,7 @@
         {
           "packageName": "com.facebook.orca",
           "name": "Messenger",
-          "description": "Meta Messenger with Zaxor X0R 85-patch curated flagship suite: GPU AGSL iOS 27.3 RC Liquid Glass, Mini Chat & Chat Heads, Ghost Mode (590 ModularSync/E2EE read receipts), Anti-Unsend & Message Log, Biometric App Lock, Ad/Meta AI removal, HD Media/Voice, and Aurora X0R v4.0 control hub.",
+          "description": "Meta Messenger with Zaxor X0R 82-patch curated flagship suite: GPU AGSL iOS 27.3 RC Liquid Glass, Mini Chat & Chat Heads, Ghost Mode (590 ModularSync/E2EE read receipts), Biometric App Lock, Ad/Meta AI removal, HD Media/Voice, and Aurora X0R v4.0 control hub.",
           "apkFileType": "APK",
           "appIconColor": "#0A66FF",
           "signatures": [
@@ -64259,7 +63250,7 @@
         {
           "packageName": "com.facebook.orca",
           "name": "Messenger",
-          "description": "Meta Messenger with Zaxor X0R 85-patch curated flagship suite: GPU AGSL iOS 27.3 RC Liquid Glass, Mini Chat & Chat Heads, Ghost Mode (590 ModularSync/E2EE read receipts), Anti-Unsend & Message Log, Biometric App Lock, Ad/Meta AI removal, HD Media/Voice, and Aurora X0R v4.0 control hub.",
+          "description": "Meta Messenger with Zaxor X0R 82-patch curated flagship suite: GPU AGSL iOS 27.3 RC Liquid Glass, Mini Chat & Chat Heads, Ghost Mode (590 ModularSync/E2EE read receipts), Biometric App Lock, Ad/Meta AI removal, HD Media/Voice, and Aurora X0R v4.0 control hub.",
           "apkFileType": "APK",
           "appIconColor": "#0A66FF",
           "signatures": [
@@ -64539,7 +63530,7 @@
         {
           "packageName": "com.instagram.android",
           "name": "Instagram",
-          "description": "Instagram X0R — 58 curated high-utility non-root patches: Ad & Meta AI removal, Full Ghost Mode & Privacy, HD Media & DM Voice Downloads, Full-Quality Uploads, Anti-Revoke DMs, Background Play & PiP, AMOLED Dark, Coexistence & Restore Trust, and Aurora X0R Control Hub.",
+          "description": "Instagram X0R — 57 curated high-utility non-root patches: Ad & Meta AI removal, Full Ghost Mode & Privacy, HD Media & DM Voice Downloads, Full-Quality Uploads, Background Play & PiP, AMOLED Dark, Coexistence & Restore Trust, and Aurora X0R Control Hub.",
           "apkFileType": "APKM",
           "appIconColor": "#E1306C",
           "signatures": [
@@ -65024,7 +64015,7 @@
         {
           "packageName": "com.facebook.orca",
           "name": "Messenger",
-          "description": "Meta Messenger with Zaxor X0R 85-patch curated flagship suite: GPU AGSL iOS 27.3 RC Liquid Glass, Mini Chat & Chat Heads, Ghost Mode (590 ModularSync/E2EE read receipts), Anti-Unsend & Message Log, Biometric App Lock, Ad/Meta AI removal, HD Media/Voice, and Aurora X0R v4.0 control hub.",
+          "description": "Meta Messenger with Zaxor X0R 82-patch curated flagship suite: GPU AGSL iOS 27.3 RC Liquid Glass, Mini Chat & Chat Heads, Ghost Mode (590 ModularSync/E2EE read receipts), Biometric App Lock, Ad/Meta AI removal, HD Media/Voice, and Aurora X0R v4.0 control hub.",
           "apkFileType": "APK",
           "appIconColor": "#0A66FF",
           "signatures": [
@@ -65785,7 +64776,7 @@
         {
           "packageName": "com.facebook.orca",
           "name": "Messenger",
-          "description": "Meta Messenger with Zaxor X0R 85-patch curated flagship suite: GPU AGSL iOS 27.3 RC Liquid Glass, Mini Chat & Chat Heads, Ghost Mode (590 ModularSync/E2EE read receipts), Anti-Unsend & Message Log, Biometric App Lock, Ad/Meta AI removal, HD Media/Voice, and Aurora X0R v4.0 control hub.",
+          "description": "Meta Messenger with Zaxor X0R 82-patch curated flagship suite: GPU AGSL iOS 27.3 RC Liquid Glass, Mini Chat & Chat Heads, Ghost Mode (590 ModularSync/E2EE read receipts), Biometric App Lock, Ad/Meta AI removal, HD Media/Voice, and Aurora X0R v4.0 control hub.",
           "apkFileType": "APK",
           "appIconColor": "#0A66FF",
           "signatures": [
@@ -66697,7 +65688,7 @@
         {
           "packageName": "com.facebook.orca",
           "name": "Messenger",
-          "description": "Meta Messenger with Zaxor X0R 85-patch curated flagship suite: GPU AGSL iOS 27.3 RC Liquid Glass, Mini Chat & Chat Heads, Ghost Mode (590 ModularSync/E2EE read receipts), Anti-Unsend & Message Log, Biometric App Lock, Ad/Meta AI removal, HD Media/Voice, and Aurora X0R v4.0 control hub.",
+          "description": "Meta Messenger with Zaxor X0R 82-patch curated flagship suite: GPU AGSL iOS 27.3 RC Liquid Glass, Mini Chat & Chat Heads, Ghost Mode (590 ModularSync/E2EE read receipts), Biometric App Lock, Ad/Meta AI removal, HD Media/Voice, and Aurora X0R v4.0 control hub.",
           "apkFileType": "APK",
           "appIconColor": "#0A66FF",
           "signatures": [
@@ -66805,7 +65796,7 @@
         {
           "packageName": "com.instagram.android",
           "name": "Instagram",
-          "description": "Instagram X0R — 58 curated high-utility non-root patches: Ad & Meta AI removal, Full Ghost Mode & Privacy, HD Media & DM Voice Downloads, Full-Quality Uploads, Anti-Revoke DMs, Background Play & PiP, AMOLED Dark, Coexistence & Restore Trust, and Aurora X0R Control Hub.",
+          "description": "Instagram X0R — 57 curated high-utility non-root patches: Ad & Meta AI removal, Full Ghost Mode & Privacy, HD Media & DM Voice Downloads, Full-Quality Uploads, Background Play & PiP, AMOLED Dark, Coexistence & Restore Trust, and Aurora X0R Control Hub.",
           "apkFileType": "APKM",
           "appIconColor": "#E1306C",
           "signatures": [
@@ -66849,7 +65840,7 @@
         {
           "packageName": "com.instagram.android",
           "name": "Instagram",
-          "description": "Instagram X0R — 58 curated high-utility non-root patches: Ad & Meta AI removal, Full Ghost Mode & Privacy, HD Media & DM Voice Downloads, Full-Quality Uploads, Anti-Revoke DMs, Background Play & PiP, AMOLED Dark, Coexistence & Restore Trust, and Aurora X0R Control Hub.",
+          "description": "Instagram X0R — 57 curated high-utility non-root patches: Ad & Meta AI removal, Full Ghost Mode & Privacy, HD Media & DM Voice Downloads, Full-Quality Uploads, Background Play & PiP, AMOLED Dark, Coexistence & Restore Trust, and Aurora X0R Control Hub.",
           "apkFileType": "APKM",
           "appIconColor": "#E1306C",
           "signatures": [
@@ -67163,7 +66154,7 @@
         {
           "packageName": "com.facebook.orca",
           "name": "Messenger",
-          "description": "Meta Messenger with Zaxor X0R 85-patch curated flagship suite: GPU AGSL iOS 27.3 RC Liquid Glass, Mini Chat & Chat Heads, Ghost Mode (590 ModularSync/E2EE read receipts), Anti-Unsend & Message Log, Biometric App Lock, Ad/Meta AI removal, HD Media/Voice, and Aurora X0R v4.0 control hub.",
+          "description": "Meta Messenger with Zaxor X0R 82-patch curated flagship suite: GPU AGSL iOS 27.3 RC Liquid Glass, Mini Chat & Chat Heads, Ghost Mode (590 ModularSync/E2EE read receipts), Biometric App Lock, Ad/Meta AI removal, HD Media/Voice, and Aurora X0R v4.0 control hub.",
           "apkFileType": "APK",
           "appIconColor": "#0A66FF",
           "signatures": [
@@ -67214,7 +66205,7 @@
         {
           "packageName": "com.facebook.orca",
           "name": "Messenger",
-          "description": "Meta Messenger with Zaxor X0R 85-patch curated flagship suite: GPU AGSL iOS 27.3 RC Liquid Glass, Mini Chat & Chat Heads, Ghost Mode (590 ModularSync/E2EE read receipts), Anti-Unsend & Message Log, Biometric App Lock, Ad/Meta AI removal, HD Media/Voice, and Aurora X0R v4.0 control hub.",
+          "description": "Meta Messenger with Zaxor X0R 82-patch curated flagship suite: GPU AGSL iOS 27.3 RC Liquid Glass, Mini Chat & Chat Heads, Ghost Mode (590 ModularSync/E2EE read receipts), Biometric App Lock, Ad/Meta AI removal, HD Media/Voice, and Aurora X0R v4.0 control hub.",
           "apkFileType": "APK",
           "appIconColor": "#0A66FF",
           "signatures": [
@@ -67265,7 +66256,7 @@
         {
           "packageName": "com.instagram.android",
           "name": "Instagram",
-          "description": "Instagram X0R — 58 curated high-utility non-root patches: Ad & Meta AI removal, Full Ghost Mode & Privacy, HD Media & DM Voice Downloads, Full-Quality Uploads, Anti-Revoke DMs, Background Play & PiP, AMOLED Dark, Coexistence & Restore Trust, and Aurora X0R Control Hub.",
+          "description": "Instagram X0R — 57 curated high-utility non-root patches: Ad & Meta AI removal, Full Ghost Mode & Privacy, HD Media & DM Voice Downloads, Full-Quality Uploads, Background Play & PiP, AMOLED Dark, Coexistence & Restore Trust, and Aurora X0R Control Hub.",
           "apkFileType": "APKM",
           "appIconColor": "#E1306C",
           "signatures": [
@@ -67309,7 +66300,7 @@
         {
           "packageName": "com.facebook.orca",
           "name": "Messenger",
-          "description": "Meta Messenger with Zaxor X0R 85-patch curated flagship suite: GPU AGSL iOS 27.3 RC Liquid Glass, Mini Chat & Chat Heads, Ghost Mode (590 ModularSync/E2EE read receipts), Anti-Unsend & Message Log, Biometric App Lock, Ad/Meta AI removal, HD Media/Voice, and Aurora X0R v4.0 control hub.",
+          "description": "Meta Messenger with Zaxor X0R 82-patch curated flagship suite: GPU AGSL iOS 27.3 RC Liquid Glass, Mini Chat & Chat Heads, Ghost Mode (590 ModularSync/E2EE read receipts), Biometric App Lock, Ad/Meta AI removal, HD Media/Voice, and Aurora X0R v4.0 control hub.",
           "apkFileType": "APK",
           "appIconColor": "#0A66FF",
           "signatures": [
@@ -67509,7 +66500,7 @@
         {
           "packageName": "com.instagram.android",
           "name": "Instagram",
-          "description": "Instagram X0R — 58 curated high-utility non-root patches: Ad & Meta AI removal, Full Ghost Mode & Privacy, HD Media & DM Voice Downloads, Full-Quality Uploads, Anti-Revoke DMs, Background Play & PiP, AMOLED Dark, Coexistence & Restore Trust, and Aurora X0R Control Hub.",
+          "description": "Instagram X0R — 57 curated high-utility non-root patches: Ad & Meta AI removal, Full Ghost Mode & Privacy, HD Media & DM Voice Downloads, Full-Quality Uploads, Background Play & PiP, AMOLED Dark, Coexistence & Restore Trust, and Aurora X0R Control Hub.",
           "apkFileType": "APKM",
           "appIconColor": "#E1306C",
           "signatures": [
@@ -68389,7 +67380,7 @@
         {
           "packageName": "com.instagram.android",
           "name": "Instagram",
-          "description": "Instagram X0R — 58 curated high-utility non-root patches: Ad & Meta AI removal, Full Ghost Mode & Privacy, HD Media & DM Voice Downloads, Full-Quality Uploads, Anti-Revoke DMs, Background Play & PiP, AMOLED Dark, Coexistence & Restore Trust, and Aurora X0R Control Hub.",
+          "description": "Instagram X0R — 57 curated high-utility non-root patches: Ad & Meta AI removal, Full Ghost Mode & Privacy, HD Media & DM Voice Downloads, Full-Quality Uploads, Background Play & PiP, AMOLED Dark, Coexistence & Restore Trust, and Aurora X0R Control Hub.",
           "apkFileType": "APKM",
           "appIconColor": "#E1306C",
           "signatures": [
@@ -68433,7 +67424,7 @@
         {
           "packageName": "com.facebook.orca",
           "name": "Messenger",
-          "description": "Meta Messenger with Zaxor X0R 85-patch curated flagship suite: GPU AGSL iOS 27.3 RC Liquid Glass, Mini Chat & Chat Heads, Ghost Mode (590 ModularSync/E2EE read receipts), Anti-Unsend & Message Log, Biometric App Lock, Ad/Meta AI removal, HD Media/Voice, and Aurora X0R v4.0 control hub.",
+          "description": "Meta Messenger with Zaxor X0R 82-patch curated flagship suite: GPU AGSL iOS 27.3 RC Liquid Glass, Mini Chat & Chat Heads, Ghost Mode (590 ModularSync/E2EE read receipts), Biometric App Lock, Ad/Meta AI removal, HD Media/Voice, and Aurora X0R v4.0 control hub.",
           "apkFileType": "APK",
           "appIconColor": "#0A66FF",
           "signatures": [
@@ -68777,7 +67768,7 @@
         {
           "packageName": "com.facebook.orca",
           "name": "Messenger",
-          "description": "Meta Messenger with Zaxor X0R 85-patch curated flagship suite: GPU AGSL iOS 27.3 RC Liquid Glass, Mini Chat & Chat Heads, Ghost Mode (590 ModularSync/E2EE read receipts), Anti-Unsend & Message Log, Biometric App Lock, Ad/Meta AI removal, HD Media/Voice, and Aurora X0R v4.0 control hub.",
+          "description": "Meta Messenger with Zaxor X0R 82-patch curated flagship suite: GPU AGSL iOS 27.3 RC Liquid Glass, Mini Chat & Chat Heads, Ghost Mode (590 ModularSync/E2EE read receipts), Biometric App Lock, Ad/Meta AI removal, HD Media/Voice, and Aurora X0R v4.0 control hub.",
           "apkFileType": "APK",
           "appIconColor": "#0A66FF",
           "signatures": [
@@ -70397,7 +69388,7 @@
         {
           "packageName": "com.facebook.orca",
           "name": "Messenger",
-          "description": "Meta Messenger with Zaxor X0R 85-patch curated flagship suite: GPU AGSL iOS 27.3 RC Liquid Glass, Mini Chat & Chat Heads, Ghost Mode (590 ModularSync/E2EE read receipts), Anti-Unsend & Message Log, Biometric App Lock, Ad/Meta AI removal, HD Media/Voice, and Aurora X0R v4.0 control hub.",
+          "description": "Meta Messenger with Zaxor X0R 82-patch curated flagship suite: GPU AGSL iOS 27.3 RC Liquid Glass, Mini Chat & Chat Heads, Ghost Mode (590 ModularSync/E2EE read receipts), Biometric App Lock, Ad/Meta AI removal, HD Media/Voice, and Aurora X0R v4.0 control hub.",
           "apkFileType": "APK",
           "appIconColor": "#0A66FF",
           "signatures": [
@@ -70691,7 +69682,7 @@
         {
           "packageName": "com.instagram.android",
           "name": "Instagram",
-          "description": "Instagram X0R — 58 curated high-utility non-root patches: Ad & Meta AI removal, Full Ghost Mode & Privacy, HD Media & DM Voice Downloads, Full-Quality Uploads, Anti-Revoke DMs, Background Play & PiP, AMOLED Dark, Coexistence & Restore Trust, and Aurora X0R Control Hub.",
+          "description": "Instagram X0R — 57 curated high-utility non-root patches: Ad & Meta AI removal, Full Ghost Mode & Privacy, HD Media & DM Voice Downloads, Full-Quality Uploads, Background Play & PiP, AMOLED Dark, Coexistence & Restore Trust, and Aurora X0R Control Hub.",
           "apkFileType": "APKM",
           "appIconColor": "#E1306C",
           "signatures": [
@@ -71067,7 +70058,7 @@
         {
           "packageName": "com.facebook.orca",
           "name": "Messenger",
-          "description": "Meta Messenger with Zaxor X0R 85-patch curated flagship suite: GPU AGSL iOS 27.3 RC Liquid Glass, Mini Chat & Chat Heads, Ghost Mode (590 ModularSync/E2EE read receipts), Anti-Unsend & Message Log, Biometric App Lock, Ad/Meta AI removal, HD Media/Voice, and Aurora X0R v4.0 control hub.",
+          "description": "Meta Messenger with Zaxor X0R 82-patch curated flagship suite: GPU AGSL iOS 27.3 RC Liquid Glass, Mini Chat & Chat Heads, Ghost Mode (590 ModularSync/E2EE read receipts), Biometric App Lock, Ad/Meta AI removal, HD Media/Voice, and Aurora X0R v4.0 control hub.",
           "apkFileType": "APK",
           "appIconColor": "#0A66FF",
           "signatures": [
@@ -71599,54 +70590,6 @@
       ]
     },
     {
-      "name": "Unlock Gold",
-      "description": "Unlocks client-side Locket Gold features and preserves custom Gold app icons, widget frames, and camera themes across launches. [Toggle in Settings: Restart]",
-      "default": true,
-      "category": "Gold & Appearance",
-      "compatiblePackages": [
-        {
-          "packageName": "com.locket.Locket",
-          "name": "Locket Widget",
-          "description": "Share live photos from your best friends right to your home screen.",
-          "apkFileType": "APKM",
-          "appIconColor": "#FFB000",
-          "signatures": null,
-          "formFactor": "MOBILE",
-          "targets": [
-            {
-              "version": "1.247.3",
-              "versionCodes": null,
-              "isExperimental": false,
-              "minSdk": 27,
-              "description": null
-            },
-            {
-              "version": "1.247.2",
-              "versionCodes": null,
-              "isExperimental": false,
-              "minSdk": 27,
-              "description": null
-            },
-            {
-              "version": "1.247.1",
-              "versionCodes": null,
-              "isExperimental": false,
-              "minSdk": 27,
-              "description": null
-            },
-            {
-              "version": null,
-              "versionCodes": null,
-              "isExperimental": true,
-              "minSdk": 27,
-              "description": null
-            }
-          ]
-        }
-      ],
-      "options": []
-    },
-    {
       "name": "Unlock Groups chat, creation & Rollcall",
       "description": "Unlocks Locket Group Chat & Group Creation (groups_feature_mode=enabled), raises the client group member cap, and enables Weekly Rollcall, Privacy Choices settings, and upload-failure alerts. [Toggle in Settings: Restart]",
       "default": true,
@@ -72052,7 +70995,7 @@
         {
           "packageName": "com.instagram.android",
           "name": "Instagram",
-          "description": "Instagram X0R — 58 curated high-utility non-root patches: Ad & Meta AI removal, Full Ghost Mode & Privacy, HD Media & DM Voice Downloads, Full-Quality Uploads, Anti-Revoke DMs, Background Play & PiP, AMOLED Dark, Coexistence & Restore Trust, and Aurora X0R Control Hub.",
+          "description": "Instagram X0R — 57 curated high-utility non-root patches: Ad & Meta AI removal, Full Ghost Mode & Privacy, HD Media & DM Voice Downloads, Full-Quality Uploads, Background Play & PiP, AMOLED Dark, Coexistence & Restore Trust, and Aurora X0R Control Hub.",
           "apkFileType": "APKM",
           "appIconColor": "#E1306C",
           "signatures": [
@@ -72320,7 +71263,7 @@
         {
           "packageName": "com.facebook.orca",
           "name": "Messenger",
-          "description": "Meta Messenger with Zaxor X0R 85-patch curated flagship suite: GPU AGSL iOS 27.3 RC Liquid Glass, Mini Chat & Chat Heads, Ghost Mode (590 ModularSync/E2EE read receipts), Anti-Unsend & Message Log, Biometric App Lock, Ad/Meta AI removal, HD Media/Voice, and Aurora X0R v4.0 control hub.",
+          "description": "Meta Messenger with Zaxor X0R 82-patch curated flagship suite: GPU AGSL iOS 27.3 RC Liquid Glass, Mini Chat & Chat Heads, Ghost Mode (590 ModularSync/E2EE read receipts), Biometric App Lock, Ad/Meta AI removal, HD Media/Voice, and Aurora X0R v4.0 control hub.",
           "apkFileType": "APK",
           "appIconColor": "#0A66FF",
           "signatures": [
@@ -72371,7 +71314,7 @@
         {
           "packageName": "com.instagram.android",
           "name": "Instagram",
-          "description": "Instagram X0R — 58 curated high-utility non-root patches: Ad & Meta AI removal, Full Ghost Mode & Privacy, HD Media & DM Voice Downloads, Full-Quality Uploads, Anti-Revoke DMs, Background Play & PiP, AMOLED Dark, Coexistence & Restore Trust, and Aurora X0R Control Hub.",
+          "description": "Instagram X0R — 57 curated high-utility non-root patches: Ad & Meta AI removal, Full Ghost Mode & Privacy, HD Media & DM Voice Downloads, Full-Quality Uploads, Background Play & PiP, AMOLED Dark, Coexistence & Restore Trust, and Aurora X0R Control Hub.",
           "apkFileType": "APKM",
           "appIconColor": "#E1306C",
           "signatures": [
@@ -72534,69 +71477,6 @@
       "options": []
     },
     {
-      "name": "Upload videos from camera roll",
-      "description": "Allows selecting and uploading videos from the device gallery alongside photos. [Patch-time only; requires Unlock Gold]",
-      "default": true,
-      "category": "Camera & Media",
-      "compatiblePackages": [
-        {
-          "packageName": "com.locket.Locket",
-          "name": "Locket Widget",
-          "description": "Share live photos from your best friends right to your home screen.",
-          "apkFileType": "APKM",
-          "appIconColor": "#FFB000",
-          "signatures": null,
-          "formFactor": "MOBILE",
-          "targets": [
-            {
-              "version": "1.247.3",
-              "versionCodes": null,
-              "isExperimental": false,
-              "minSdk": 27,
-              "description": null
-            },
-            {
-              "version": "1.247.2",
-              "versionCodes": null,
-              "isExperimental": false,
-              "minSdk": 27,
-              "description": null
-            },
-            {
-              "version": "1.247.1",
-              "versionCodes": null,
-              "isExperimental": false,
-              "minSdk": 27,
-              "description": null
-            },
-            {
-              "version": null,
-              "versionCodes": null,
-              "isExperimental": true,
-              "minSdk": 27,
-              "description": null
-            }
-          ]
-        }
-      ],
-      "options": [
-        {
-          "key": "maxVideoSizeMiB",
-          "title": "Max video file size (MiB)",
-          "description": "Pre-transcode file-size limit for videos picked from the gallery (16–2047 MiB).",
-          "required": true,
-          "type": "int (Kotlin reflection is not available)",
-          "default": 512,
-          "values": {
-            "100 MiB (Stock)": 100,
-            "256 MiB": 256,
-            "512 MiB (Default)": 512,
-            "1024 MiB (1 GiB)": 1024
-          }
-        }
-      ]
-    },
-    {
       "name": "Use alternate API endpoints (v2-boot)",
       "description": "Routes CapCut's 4 official functional hosts (editor/feed/commerce/passport-api.capcutapi.com) to -v2-boot.capcutapi.com for congested networks while excluding all telemetry hosts (GPL-3.0 upstream credit: kveld9/kveld-extra-morphe-patches & durgesh0505/chiggi_morphe_patches).",
       "default": false,
@@ -72661,7 +71541,7 @@
         {
           "packageName": "com.facebook.orca",
           "name": "Messenger",
-          "description": "Meta Messenger with Zaxor X0R 85-patch curated flagship suite: GPU AGSL iOS 27.3 RC Liquid Glass, Mini Chat & Chat Heads, Ghost Mode (590 ModularSync/E2EE read receipts), Anti-Unsend & Message Log, Biometric App Lock, Ad/Meta AI removal, HD Media/Voice, and Aurora X0R v4.0 control hub.",
+          "description": "Meta Messenger with Zaxor X0R 82-patch curated flagship suite: GPU AGSL iOS 27.3 RC Liquid Glass, Mini Chat & Chat Heads, Ghost Mode (590 ModularSync/E2EE read receipts), Biometric App Lock, Ad/Meta AI removal, HD Media/Voice, and Aurora X0R v4.0 control hub.",
           "apkFileType": "APK",
           "appIconColor": "#0A66FF",
           "signatures": [
@@ -72785,7 +71665,7 @@
         {
           "packageName": "com.facebook.orca",
           "name": "Messenger",
-          "description": "Meta Messenger with Zaxor X0R 85-patch curated flagship suite: GPU AGSL iOS 27.3 RC Liquid Glass, Mini Chat & Chat Heads, Ghost Mode (590 ModularSync/E2EE read receipts), Anti-Unsend & Message Log, Biometric App Lock, Ad/Meta AI removal, HD Media/Voice, and Aurora X0R v4.0 control hub.",
+          "description": "Meta Messenger with Zaxor X0R 82-patch curated flagship suite: GPU AGSL iOS 27.3 RC Liquid Glass, Mini Chat & Chat Heads, Ghost Mode (590 ModularSync/E2EE read receipts), Biometric App Lock, Ad/Meta AI removal, HD Media/Voice, and Aurora X0R v4.0 control hub.",
           "apkFileType": "APK",
           "appIconColor": "#0A66FF",
           "signatures": [
@@ -73887,7 +72767,7 @@
         {
           "packageName": "com.instagram.android",
           "name": "Instagram",
-          "description": "Instagram X0R — 58 curated high-utility non-root patches: Ad & Meta AI removal, Full Ghost Mode & Privacy, HD Media & DM Voice Downloads, Full-Quality Uploads, Anti-Revoke DMs, Background Play & PiP, AMOLED Dark, Coexistence & Restore Trust, and Aurora X0R Control Hub.",
+          "description": "Instagram X0R — 57 curated high-utility non-root patches: Ad & Meta AI removal, Full Ghost Mode & Privacy, HD Media & DM Voice Downloads, Full-Quality Uploads, Background Play & PiP, AMOLED Dark, Coexistence & Restore Trust, and Aurora X0R Control Hub.",
           "apkFileType": "APKM",
           "appIconColor": "#E1306C",
           "signatures": [
@@ -73931,7 +72811,7 @@
         {
           "packageName": "com.instagram.android",
           "name": "Instagram",
-          "description": "Instagram X0R — 58 curated high-utility non-root patches: Ad & Meta AI removal, Full Ghost Mode & Privacy, HD Media & DM Voice Downloads, Full-Quality Uploads, Anti-Revoke DMs, Background Play & PiP, AMOLED Dark, Coexistence & Restore Trust, and Aurora X0R Control Hub.",
+          "description": "Instagram X0R — 57 curated high-utility non-root patches: Ad & Meta AI removal, Full Ghost Mode & Privacy, HD Media & DM Voice Downloads, Full-Quality Uploads, Background Play & PiP, AMOLED Dark, Coexistence & Restore Trust, and Aurora X0R Control Hub.",
           "apkFileType": "APKM",
           "appIconColor": "#E1306C",
           "signatures": [
@@ -74048,7 +72928,7 @@
         {
           "packageName": "com.instagram.android",
           "name": "Instagram",
-          "description": "Instagram X0R — 58 curated high-utility non-root patches: Ad & Meta AI removal, Full Ghost Mode & Privacy, HD Media & DM Voice Downloads, Full-Quality Uploads, Anti-Revoke DMs, Background Play & PiP, AMOLED Dark, Coexistence & Restore Trust, and Aurora X0R Control Hub.",
+          "description": "Instagram X0R — 57 curated high-utility non-root patches: Ad & Meta AI removal, Full Ghost Mode & Privacy, HD Media & DM Voice Downloads, Full-Quality Uploads, Background Play & PiP, AMOLED Dark, Coexistence & Restore Trust, and Aurora X0R Control Hub.",
           "apkFileType": "APKM",
           "appIconColor": "#E1306C",
           "signatures": [
@@ -74092,7 +72972,7 @@
         {
           "packageName": "com.facebook.orca",
           "name": "Messenger",
-          "description": "Meta Messenger with Zaxor X0R 85-patch curated flagship suite: GPU AGSL iOS 27.3 RC Liquid Glass, Mini Chat & Chat Heads, Ghost Mode (590 ModularSync/E2EE read receipts), Anti-Unsend & Message Log, Biometric App Lock, Ad/Meta AI removal, HD Media/Voice, and Aurora X0R v4.0 control hub.",
+          "description": "Meta Messenger with Zaxor X0R 82-patch curated flagship suite: GPU AGSL iOS 27.3 RC Liquid Glass, Mini Chat & Chat Heads, Ghost Mode (590 ModularSync/E2EE read receipts), Biometric App Lock, Ad/Meta AI removal, HD Media/Voice, and Aurora X0R v4.0 control hub.",
           "apkFileType": "APK",
           "appIconColor": "#0A66FF",
           "signatures": [
@@ -75308,7 +74188,7 @@
         {
           "packageName": "com.facebook.orca",
           "name": "Messenger",
-          "description": "Meta Messenger with Zaxor X0R 85-patch curated flagship suite: GPU AGSL iOS 27.3 RC Liquid Glass, Mini Chat & Chat Heads, Ghost Mode (590 ModularSync/E2EE read receipts), Anti-Unsend & Message Log, Biometric App Lock, Ad/Meta AI removal, HD Media/Voice, and Aurora X0R v4.0 control hub.",
+          "description": "Meta Messenger with Zaxor X0R 82-patch curated flagship suite: GPU AGSL iOS 27.3 RC Liquid Glass, Mini Chat & Chat Heads, Ghost Mode (590 ModularSync/E2EE read receipts), Biometric App Lock, Ad/Meta AI removal, HD Media/Voice, and Aurora X0R v4.0 control hub.",
           "apkFileType": "APK",
           "appIconColor": "#0A66FF",
           "signatures": [
@@ -75512,7 +74392,7 @@
         {
           "packageName": "com.instagram.android",
           "name": "Instagram",
-          "description": "Instagram X0R — 58 curated high-utility non-root patches: Ad & Meta AI removal, Full Ghost Mode & Privacy, HD Media & DM Voice Downloads, Full-Quality Uploads, Anti-Revoke DMs, Background Play & PiP, AMOLED Dark, Coexistence & Restore Trust, and Aurora X0R Control Hub.",
+          "description": "Instagram X0R — 57 curated high-utility non-root patches: Ad & Meta AI removal, Full Ghost Mode & Privacy, HD Media & DM Voice Downloads, Full-Quality Uploads, Background Play & PiP, AMOLED Dark, Coexistence & Restore Trust, and Aurora X0R Control Hub.",
           "apkFileType": "APKM",
           "appIconColor": "#E1306C",
           "signatures": [

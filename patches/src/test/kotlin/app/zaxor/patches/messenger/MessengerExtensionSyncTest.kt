@@ -1,5 +1,5 @@
 // patches/src/test/kotlin/app/zaxor/patches/messenger/MessengerExtensionSyncTest.kt
-// Kotlin / kotlin.test + JUnit 5 (JVM 11) / Strict 85-patch curated flagship contract & non-root hygiene tests for Messenger X0R
+// Kotlin / kotlin.test + JUnit 5 (JVM 11) / Strict 82-patch curated flagship contract & non-root hygiene tests for Messenger X0R
 
 package app.zaxor.patches.messenger
 
@@ -33,7 +33,6 @@ import app.zaxor.patches.messenger.conversations.boldItalicTextPatch
 import app.zaxor.patches.messenger.conversations.chatPreviewLongPressPatch
 import app.zaxor.patches.messenger.conversations.disableDisappearingSwipePatch
 import app.zaxor.patches.messenger.conversations.keepTapsInChatPreviewPatch
-import app.zaxor.patches.messenger.conversations.messageLogExportPatch
 import app.zaxor.patches.messenger.conversations.miniChatBoundsRotationGuardPatch
 import app.zaxor.patches.messenger.conversations.openLinksExternallyPatch
 import app.zaxor.patches.messenger.conversations.pinMoreChatsPatch
@@ -67,11 +66,9 @@ import app.zaxor.patches.messenger.privacy.confirmBeforeCallPatch
 import app.zaxor.patches.messenger.privacy.hideDeliveryReceiptsPatch
 import app.zaxor.patches.messenger.privacy.hideReadReceiptsPatch
 import app.zaxor.patches.messenger.privacy.hideTypingIndicatorPatch
-import app.zaxor.patches.messenger.privacy.keepUnsentMessagesPatch
 import app.zaxor.patches.messenger.privacy.localReadStatePatch
 import app.zaxor.patches.messenger.privacy.markChatsReadLocallyPatch
 import app.zaxor.patches.messenger.privacy.markReadButtonPatch
-import app.zaxor.patches.messenger.privacy.messageLogPatch
 import app.zaxor.patches.messenger.privacy.messengerAppLockPatch
 import app.zaxor.patches.messenger.privacy.recordCallsPatch
 import app.zaxor.patches.messenger.privacy.secureChatPatch
@@ -108,7 +105,7 @@ class MessengerExtensionSyncTest {
         cloneInstallPatch,
         openSettingsFromMenuPatch,
         messengerSettingsMenuPatch,
-        // 2. Privacy, Ghost Mode & Security (19)
+        // 2. Privacy, Ghost Mode & Security (16)
         hideReadReceiptsPatch,
         localReadStatePatch,
         markChatsReadLocallyPatch,
@@ -117,9 +114,6 @@ class MessengerExtensionSyncTest {
         hideDeliveryReceiptsPatch,
         appearOfflinePatch,
         anonymousStoriesPatch,
-        keepUnsentMessagesPatch,
-        messageLogPatch,
-        messageLogExportPatch,
         messengerAppLockPatch,
         secureChatPatch,
         confirmBeforeCallPatch,
@@ -204,8 +198,8 @@ class MessengerExtensionSyncTest {
     }
 
     @Test
-    fun `all 85 curated Messenger patches have unique names and target com_facebook_orca`() {
-        assertEquals(85, allPatches.size)
+    fun `all 82 curated Messenger patches have unique names and target com_facebook_orca`() {
+        assertEquals(82, allPatches.size)
         val names = allPatches.mapNotNull { it.name }
         assertEquals(allPatches.size, names.size)
         assertEquals(allPatches.size, names.toSet().size)
@@ -236,7 +230,7 @@ class MessengerExtensionSyncTest {
             MessengerFeatureId.CLONE_COMPAT,
             MessengerFeatureId.CLONE_INSTALL,
             MessengerFeatureId.OPEN_SETTINGS_FROM_MENU,
-            // Privacy (19)
+            // Privacy (16)
             MessengerFeatureId.HIDE_READ_RECEIPTS,
             MessengerFeatureId.LOCAL_READ_STATE,
             MessengerFeatureId.MARK_CHATS_READ_LOCALLY,
@@ -245,9 +239,6 @@ class MessengerExtensionSyncTest {
             MessengerFeatureId.HIDE_DELIVERY_RECEIPTS,
             MessengerFeatureId.APPEAR_OFFLINE,
             MessengerFeatureId.ANONYMOUS_STORIES,
-            MessengerFeatureId.KEEP_UNSENT_MESSAGES,
-            MessengerFeatureId.MESSAGE_LOG,
-            MessengerFeatureId.MESSAGE_LOG_EXPORT,
             MessengerFeatureId.MESSENGER_APP_LOCK,
             MessengerFeatureId.SECURE_CHAT,
             MessengerFeatureId.CONFIRM_BEFORE_CALL,
@@ -322,7 +313,7 @@ class MessengerExtensionSyncTest {
             MessengerFeatureId.STOP_PHONEID_SYNC,
             MessengerFeatureId.SPOOF_PACKAGE_VERSION,
         )
-        assertEquals(85, kotlinIds.size)
+        assertEquals(82, kotlinIds.size)
 
         val root = resolveRepoRoot()
         val featureFile = File(root, "extensions/messenger/src/main/java/app/zaxor/extension/messenger/MessengerPatchFeature.java")
@@ -342,7 +333,6 @@ class MessengerExtensionSyncTest {
             "MessengerPatchFeature.java",
             "MessengerSettings.java",
             "MessengerSignature.java",
-            "MessengerMessageLog.java",
             "MessengerMediaHelpers.java",
             "MessengerCloneCompat.java",
             "MessengerVoiceAndStoryHelpers.java",
@@ -478,11 +468,18 @@ class MessengerExtensionSyncTest {
             "meteredMediaPreloadGuardPatch",
             "doubleBackExitGuardPatch",
             "voiceSpeedMemoryPatch",
+            "keepUnsentMessagesPatch",
+            "messageLogPatch",
+            "messageLogExportPatch",
+            "KEEP_UNSENT_MESSAGES",
+            "MESSAGE_LOG",
+            "MESSAGE_LOG_EXPORT",
+            "MessengerMessageLog",
         )
         val ktDir = File(root, "patches/src/main/kotlin/app/zaxor/patches/messenger")
         val allSources = javaDir.walkTopDown().filter { it.extension == "java" }.toList() +
             ktDir.walkTopDown().filter { it.extension == "kt" }.toList()
-        assertTrue(allSources.size >= 105, "Expected >= 105 curated Messenger source files, found ${allSources.size}")
+        assertTrue(allSources.size >= 100, "Expected >= 100 curated Messenger source files, found ${allSources.size}")
         for (file in allSources) {
             val raw = file.readText()
             val contentLower = raw.lowercase()

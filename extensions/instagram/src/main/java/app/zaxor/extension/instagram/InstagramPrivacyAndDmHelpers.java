@@ -322,22 +322,6 @@ public final class InstagramPrivacyAndDmHelpers {
                     isMine = true;
                 }
             }
-            if (!isMine) {
-                if (visualMedia(message) == null && InstagramSettings.isActive(InstagramPatchFeature.SAVE_DELETED_DM_MESSAGES)) {
-                    String sender = senderId(message);
-                    String msgDump = message.toString();
-                    if (msgDump != null && !msgDump.isEmpty()) {
-                        String low = msgDump.toLowerCase(Locale.ROOT);
-                        boolean ephemeral = low.contains("view_once") || low.contains("vanish") || low.contains("ephemeral");
-                        InstagramWaveTSupersetHelpers.archiveIncomingDmMessage(
-                                InstagramWaveODmProfileHelpers.getActiveThreadKey(),
-                                "dm_" + Integer.toHexString(msgDump.hashCode()),
-                                sender != null ? sender : "dm",
-                                msgDump,
-                                ephemeral);
-                    }
-                }
-            }
         } catch (Throwable ignored) {
         }
     }

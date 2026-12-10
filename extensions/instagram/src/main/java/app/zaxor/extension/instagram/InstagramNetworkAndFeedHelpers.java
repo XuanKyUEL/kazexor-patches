@@ -120,8 +120,6 @@ public final class InstagramNetworkAndFeedHelpers {
         if (lowerPath == null || lowerPath.isEmpty()) {
             return false;
         }
-        // Passive observer for DM unsend events (never blocks delivery)
-        InstagramWaveTSupersetHelpers.observeDmUnsendNetworkPath(lowerPath);
 
         // Privacy & Ghost Mode
         if (InstagramSettings.isActive(InstagramPatchFeature.GHOST_STORIES)) {

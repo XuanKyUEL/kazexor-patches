@@ -1,5 +1,5 @@
 // patches/src/main/kotlin/app/zaxor/patches/messenger/shared/MessengerConstants.kt
-// Kotlin / Morphe Patcher 2.7 (JVM 11, Android API 26) / Messenger curated 85-patch flagship metadata & feature IDs
+// Kotlin / Morphe Patcher 2.7 (JVM 11, Android API 26) / Messenger curated 82-patch flagship metadata & feature IDs
 
 package app.zaxor.patches.messenger.shared
 
@@ -26,7 +26,6 @@ object MessengerConstants {
     const val RUNTIME_CLASS = "${EXTENSION_PREFIX}MessengerRuntime;"
     const val SETTINGS_CLASS = "${EXTENSION_PREFIX}MessengerSettings;"
     const val SIGNATURE_CLASS = "${EXTENSION_PREFIX}MessengerSignature;"
-    const val MESSAGE_LOG_CLASS = "${EXTENSION_PREFIX}MessengerMessageLog;"
     const val MEDIA_CLASS = "${EXTENSION_PREFIX}MessengerMediaHelpers;"
     const val CLONE_COMPAT_CLASS = "${EXTENSION_PREFIX}MessengerCloneCompat;"
     const val VOICE_STORY_CLASS = "${EXTENSION_PREFIX}MessengerVoiceAndStoryHelpers;"
@@ -64,7 +63,7 @@ object MessengerConstants {
     val COMPATIBILITY_MESSENGER = Compatibility(
         name = "Messenger",
         packageName = PACKAGE_NAME,
-        description = "Meta Messenger with Zaxor X0R 85-patch curated flagship suite: GPU AGSL iOS 27.3 RC Liquid Glass, Mini Chat & Chat Heads, Ghost Mode (590 ModularSync/E2EE read receipts), Anti-Unsend & Message Log, Biometric App Lock, Ad/Meta AI removal, HD Media/Voice, and Aurora X0R v4.0 control hub.",
+        description = "Meta Messenger with Zaxor X0R 82-patch curated flagship suite: GPU AGSL iOS 27.3 RC Liquid Glass, Mini Chat & Chat Heads, Ghost Mode (590 ModularSync/E2EE read receipts), Biometric App Lock, Ad/Meta AI removal, HD Media/Voice, and Aurora X0R v4.0 control hub.",
         apkFileType = ApkFileType.APK,
         appIconColor = 0x0A66FF,
         formFactor = FormFactor.MOBILE,
@@ -79,7 +78,7 @@ object MessengerConstants {
 }
 
 /**
- * All 85 curated flagship Feature IDs synced 1:1 with Java {@code MessengerPatchFeature}
+ * All 82 curated flagship Feature IDs synced 1:1 with Java {@code MessengerPatchFeature}
  * (enforced strictly by {@code MessengerExtensionSyncTest}).
  */
 internal object MessengerFeatureId {
@@ -93,7 +92,7 @@ internal object MessengerFeatureId {
     const val OPEN_SETTINGS_FROM_MENU = "open_settings_from_menu"
     const val SPOOF_PACKAGE_VERSION = "spoof_package_version"
 
-    // 2. Privacy, Ghost Mode & Security (19)
+    // 2. Privacy, Ghost Mode & Security (16)
     const val HIDE_READ_RECEIPTS = "hide_read_receipts"
     const val LOCAL_READ_STATE = "local_read_state"
     const val MARK_CHATS_READ_LOCALLY = "mark_chats_read_locally"
@@ -102,9 +101,6 @@ internal object MessengerFeatureId {
     const val HIDE_DELIVERY_RECEIPTS = "hide_delivery_receipts"
     const val APPEAR_OFFLINE = "appear_offline"
     const val ANONYMOUS_STORIES = "anonymous_stories"
-    const val KEEP_UNSENT_MESSAGES = "keep_unsent_messages"
-    const val MESSAGE_LOG = "message_log"
-    const val MESSAGE_LOG_EXPORT = "message_log_export"
     const val MESSENGER_APP_LOCK = "messenger_app_lock"
     const val SECURE_CHAT = "secure_chat"
     const val CONFIRM_BEFORE_CALL = "confirm_before_call"

@@ -389,13 +389,6 @@ public enum InstagramPatchFeature {
             "Gắn cờ bất biến cho PendingIntent Firebase để Instagram không văng khi đăng nhập trên máy không cài Google Play hoặc dùng microG.",
             "Marks Firebase token PendingIntents immutable so Instagram stays stable on Android 12+ devices without Google Play Services."
     ),
-    SAVE_DELETED_DM_MESSAGES(
-            "save_deleted_dm_messages", "ig_wt_save_deleted_dm", false, Section.DM, false,
-            "Lưu cục bộ tin nhắn trực tiếp bị thu hồi",
-            "Save deleted and unsent DM messages",
-            "Ghi lại cục bộ trên máy nội dung tin nhắn đã nhận trước khi người gửi thu hồi, có thể xem và xóa bất cứ lúc nào.",
-            "Archives received Direct Messages locally on-device when a sender unsends them, with one-tap clear in X0R Hub."
-    ),
     HIDE_THREADS_CROSSPOSTS(
             "hide_threads_crossposts", "ig_wt_hide_threads_crossposts", true, Section.FEED, false,
             "Ẩn bài chéo Threads và thẻ Barcelona trên Bảng tin",

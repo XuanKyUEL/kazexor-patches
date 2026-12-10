@@ -28,6 +28,10 @@ class ThreadsExtensionSyncTest {
             "allowScreenshotsPatch",
             "ALLOW_SCREENSHOTS",
             "WindowSecurityHook",
+            "disableScreenshotDetectionPatch",
+            "disableScreenshotDetection",
+            "DISABLE_SCREENSHOT_DETECTION",
+            "ScreenshotDetection",
         )
 
         val javaFiles = extRoot.walkTopDown().filter { it.isFile && it.extension == "java" }.toList()

@@ -478,7 +478,7 @@ public final class HushThreadsPreferenceFragment extends AbstractPreferenceFragm
 
         if (build.contains(PatchFamily.SANITIZE_SHARING_LINKS) || build.contains(PatchFamily.CUSTOM_SHARE_DOMAIN)
                 || build.contains(PatchFamily.EXTERNAL_BROWSER) || build.contains(PatchFamily.DISABLE_ANALYTICS)
-                || build.contains(PatchFamily.SCREENSHOT_DETECTION) || build.contains(PatchFamily.SPOOF_SIM_REGION)
+                || build.contains(PatchFamily.SPOOF_SIM_REGION)
                 || build.contains(PatchFamily.DM_HIDE_TYPING) || build.contains(PatchFamily.DM_HIDE_READ_RECEIPTS)
                 || build.contains(PatchFamily.STRIP_UPLOAD_EXIF_GPS)) {
             PreferenceCategory privacy = category(screen, L10n.t("Privacy"));
@@ -541,11 +541,6 @@ public final class HushThreadsPreferenceFragment extends AbstractPreferenceFragm
                     coverage = L10n.f("Blocked: %1$s. Not found in this build: %2$s.", found, absent);
                 }
                 privacy.addPreference(info(context, L10n.t("Analytics address coverage"), coverage));
-            }
-            if (build.contains(PatchFamily.SCREENSHOT_DETECTION)) {
-                privacy.addPreference(toggle(context, Settings.DISABLE_SCREENSHOT_DETECTION,
-                        L10n.t("Hide screenshots from Threads"),
-                        L10n.t("Threads isn't told when you take a screenshot, so it can't log it or react to it.")));
             }
             if (build.contains(PatchFamily.SPOOF_SIM_REGION)) {
                 privacy.addPreference(toggle(context, Settings.SPOOF_SIM_REGION, L10n.t("Spoof SIM region"),
@@ -1579,7 +1574,6 @@ public final class HushThreadsPreferenceFragment extends AbstractPreferenceFragm
         else if (setting == Settings.SANITIZE_SHARING_LINKS) icon = SettingsIcons.LINKS;
         else if (setting == Settings.OPEN_LINKS_EXTERNALLY) icon = SettingsIcons.OPENING;
         else if (setting == Settings.DISABLE_ANALYTICS) icon = SettingsIcons.ANALYTICS;
-        else if (setting == Settings.DISABLE_SCREENSHOT_DETECTION) icon = SettingsIcons.SCREENSHOT;
         else if (setting == Settings.SPOOF_SIM_REGION) icon = SettingsIcons.SIM_CARD;
         else if (setting == Settings.SAVE_MEDIA) icon = SettingsIcons.DOWNLOADS;
         else if (setting == Settings.PURE_BLACK) icon = SettingsIcons.MOON;

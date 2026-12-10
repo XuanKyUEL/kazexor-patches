@@ -531,12 +531,6 @@ public final class InstagramWaveODmProfileHelpers {
 
     public static void recordChatHistoryLine(String threadId, String sender, String text) {
         if (threadId == null || text == null || text.isEmpty()) return;
-        InstagramWaveTSupersetHelpers.archiveIncomingDmMessage(
-                threadId,
-                "hist_" + Integer.toHexString((threadId + ":" + sender + ":" + text).hashCode()),
-                sender,
-                text,
-                false);
         if (!isWaveOActive("chat_history_tools")) return;
         List<String> lines = LOCAL_THREAD_TRANSCRIPT.get(threadId);
         if (lines == null) {

@@ -1,5 +1,5 @@
 // patches/src/main/kotlin/app/zaxor/patches/instagram/shared/InstagramConstants.kt
-// Kotlin / Morphe Patcher 2.7 (JVM 11, Android API 26) / Instagram X0R compatibility metadata & 57 curated feature IDs
+// Kotlin / Morphe Patcher 2.7 (JVM 11, Android API 26) / Instagram X0R compatibility metadata & 56 curated feature IDs
 
 package app.zaxor.patches.instagram.shared
 
@@ -66,7 +66,7 @@ object InstagramConstants {
     val COMPATIBILITY_INSTAGRAM = Compatibility(
         name = "Instagram",
         packageName = PACKAGE_NAME,
-        description = "Instagram X0R — 58 curated high-utility non-root patches: Ad & Meta AI removal, Full Ghost Mode & Privacy, HD Media & DM Voice Downloads, Full-Quality Uploads, Anti-Revoke DMs, Background Play & PiP, AMOLED Dark, Coexistence & Restore Trust, and Aurora X0R Control Hub.",
+        description = "Instagram X0R — 57 curated high-utility non-root patches: Ad & Meta AI removal, Full Ghost Mode & Privacy, HD Media & DM Voice Downloads, Full-Quality Uploads, Background Play & PiP, AMOLED Dark, Coexistence & Restore Trust, and Aurora X0R Control Hub.",
         apkFileType = ApkFileType.APKM,
         appIconColor = 0xE1306C,
         formFactor = FormFactor.MOBILE,
@@ -80,7 +80,7 @@ object InstagramConstants {
 }
 
 /**
- * All 57 curated Feature IDs synced 1:1 with Java {@code InstagramPatchFeature}
+ * All 56 curated Feature IDs synced 1:1 with Java {@code InstagramPatchFeature}
  * (enforced strictly by {@code InstagramExtensionSyncTest}).
  */
 internal object InstagramFeatureId {
@@ -138,7 +138,6 @@ internal object InstagramFeatureId {
     const val BACKGROUND_PLAY_AND_PIP = "background_play_and_pip"
     const val UPLOAD_FULL_QUALITY_VIDEO = "upload_full_quality_video"
     const val RUN_WITHOUT_PLAY_SERVICES = "run_without_play_services"
-    const val SAVE_DELETED_DM_MESSAGES = "save_deleted_dm_messages"
     const val HIDE_THREADS_CROSSPOSTS = "hide_threads_crossposts"
     const val HIDE_BOOST_PROMOTE_UPSELLS = "hide_boost_promote_upsells"
 }

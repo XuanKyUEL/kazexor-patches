@@ -32,7 +32,6 @@ public class Settings extends BaseSettings {
     public static final BooleanSetting SANITIZE_SHARING_LINKS = new BooleanSetting("hushthreads_sanitize_sharing_links", TRUE);
     public static final BooleanSetting OPEN_LINKS_EXTERNALLY = new BooleanSetting("hushthreads_open_links_externally", TRUE);
     public static final BooleanSetting DISABLE_ANALYTICS = new BooleanSetting("hushthreads_disable_analytics", TRUE);
-    public static final BooleanSetting DISABLE_SCREENSHOT_DETECTION = new BooleanSetting("hushthreads_disable_screenshot_detection", FALSE);
     public static final BooleanSetting SPOOF_SIM_REGION = new BooleanSetting("hushthreads_spoof_sim_region", FALSE, true);
 
     // Core Appearance & Interface

@@ -8,7 +8,6 @@ public final class ZaxorPrefs {
     private ZaxorPrefs() { }
 
     private static final String NAME = "zaxor_settings";
-    public static final String REACTION = "unlock_icon_react";
     public static final String HIDE_TYPING = "hide_text_typing";
     /** Hide outgoing voice recording ("Recording voice...") indicator; default off. */
     public static final String HIDE_VOICE_RECORDING = "hide_voice_recording";
@@ -16,7 +15,6 @@ public final class ZaxorPrefs {
     /** Child of {@link #HIDE_READ_RECEIPTS}: whether the chat toolbar shows the Mark as read button. */
     public static final String SHOW_MARK_AS_READ_BUTTON = "show_mark_as_read_button";
     public static final String HIDE_DELIVERY_RECEIPTS = "hide_delivery_receipts";
-    public static final String BYPASS_CONVERSATION_PROTECTION = "bypass_conversation_protection";
     public static final String RICH_TEXT = "rich_text_toolbar";
     /** Whether the formatting toolbar above the composer is open; global, remembered across chats. */
     public static final String RICH_TEXT_TOOLBAR_OPEN = "rich_text_toolbar_open";
@@ -36,7 +34,6 @@ public final class ZaxorPrefs {
     public static final String HIDE_FEED_ADS = "hide_feed_ads";
     /** Hide Zalo Video ads; default on. */
     public static final String HIDE_ZALO_VIDEO_ADS = "hide_zalo_video_ads";
-    public static final String KEEP_RECALLED_MESSAGES = "keep_recalled_messages";
     public static final String HIDE_ONLINE_STATUS = "hide_online_status";
     /* Customize navigation tabs: which hideable tabs are hidden and the tab order. Applied on Settings dismiss. */
     /** Hide the Contacts (PHONEBOOK) tab; default off. */
@@ -183,8 +180,6 @@ public final class ZaxorPrefs {
     public static final String HIDE_ME_BUSINESS_TOOLS = "hide_me_business_tools";
     /** Suppress Zalo's native in-app update reminders and red warning dots; default on. */
     public static final String HIDE_ZALO_UPDATE_PROMPTS = "hide_zalo_update_prompts";
-    /** Strip FLAG_SECURE globally across Zalo windows, media viewers, and chat heads; default on. */
-    public static final String BYPASS_GLOBAL_FLAG_SECURE = "bypass_global_flag_secure";
     /** Show native confirmation dialog before placing outgoing voice/video/group calls; default on. */
     public static final String CONFIRM_BEFORE_CALL = "confirm_before_call";
     /** Strip tracking parameters (utm_*, fbclid, gclid, zarsrc...) from opened links; default on. */
@@ -283,8 +278,6 @@ public final class ZaxorPrefs {
     public static final String ENHANCE_VIDEO_CALLS = "enhance_video_calls";
     /** Unlock hiding My Cloud chat behind PIN and extra OA/stranger pinning gates (opt-in); default off. */
     public static final String UNLOCK_MY_CLOUD_PINNING = "unlock_my_cloud_pinning";
-    /** Prevent self-destructing (TTL) messages from expiring locally by returning 0 TTL (opt-in); default off. */
-    public static final String KEEP_DISAPPEARING_MESSAGES = "keep_disappearing_messages";
     /** Unlock End-to-End Encryption entry points for groups and stranger conversations (opt-in); default off. */
     public static final String ENABLE_E2EE_EVERYWHERE = "enable_e2ee_everywhere";
     /** Allow sharing hidden/event sticker packs by bypassing the is_hidden share gate (opt-in); default off. */

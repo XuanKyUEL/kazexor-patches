@@ -46,8 +46,6 @@ final class MetaSees {
     static final Set<String> KEYS = keys(
             // Holds back the usage reports Threads would upload.
             Settings.DISABLE_ANALYTICS,
-            // Threads isn't told about screenshots, so it sends no record of them.
-            Settings.DISABLE_SCREENSHOT_DETECTION,
             // A made-up SIM and network region in what Threads sends.
             Settings.SPOOF_SIM_REGION,
             // Asks Meta's servers for larger photos than the screen would.

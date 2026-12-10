@@ -254,7 +254,7 @@ public class LocketWave13EnginesTest {
     @Test
     public void zaxorArchiveAes256GcmRoundTripAndTamperRejection() throws Exception {
         byte[] zip = LocketZaxorArchive.packZipEntries(
-                "{\"schema\":1,\"features\":{\"unlock_gold\":true}}",
+                "{\"schema\":1,\"features\":{\"background_blur\":true}}",
                 "LUT_3D_SIZE 2\n0 0 0\n".getBytes(StandardCharsets.UTF_8),
                 new byte[]{0, 1, 0, 0, 1, 2, 3, 4}
         );

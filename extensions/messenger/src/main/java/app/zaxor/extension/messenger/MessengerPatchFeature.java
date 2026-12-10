@@ -101,24 +101,6 @@ public enum MessengerPatchFeature {
             "Xem Tin mà không gửi lượt đã xem về máy chủ Meta.",
             "Prevents Messenger from marking stories as seen on Meta servers."
     ),
-    KEEP_UNSENT_MESSAGES(
-            "keep_unsent_messages", "msg_keep_unsent", true, Section.PRIVACY, false,
-            "Chống thu hồi tin nhắn", "Keep unsent messages",
-            "Chặn lệnh xóa tin nhắn thu hồi và tự động đánh dấu tin bị gỡ trong Nhật ký tin nhắn.",
-            "Blocks message revocation intents and flags recalled messages in Message Log."
-    ),
-    MESSAGE_LOG(
-            "message_log", "msg_message_log", true, Section.PRIVACY, false,
-            "Nhật ký tin nhắn (Cả chat tắt thông báo)", "Message log (Including muted chats)",
-            "Lưu bản sao cục bộ tin nhắn đến (kể cả cuộc trò chuyện đã tắt chuông) để xem lại trong Messenger X0R.",
-            "Records incoming messages locally (including muted chats) for viewing inside Messenger X0R."
-    ),
-    MESSAGE_LOG_EXPORT(
-            "message_log_export", "msg_message_log_export", true, Section.PRIVACY, false,
-            "Xuất Nhật ký tin nhắn & Tin thu hồi (TXT / JSON)", "Export message log (TXT & JSON)",
-            "Thêm nút xuất nhanh toàn bộ hoặc kết quả lọc Nhật ký tin nhắn ra định dạng văn bản TXT và lưu trữ JSON ngoại tuyến.",
-            "Adds 1-tap TXT and JSON archive export buttons inside the local Message & Unsent Log modal."
-    ),
     MESSENGER_APP_LOCK(
             "messenger_app_lock", "msg_app_lock", false, Section.PRIVACY, false,
             "Khóa ứng dụng Sinh trắc học & Mã PIN", "Biometric & PIN app lock",

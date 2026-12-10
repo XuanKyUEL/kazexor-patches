@@ -9,10 +9,6 @@ import android.view.View;
 public final class ZaxorSettings {
     private ZaxorSettings() { }
 
-    public static void attachReaction(View root, View anchor) {
-        ZaxorSettingsPage.attach(root, anchor, ZaxorSettingsPage.FEATURE_REACTION);
-    }
-
     public static void attachTyping(View root, View anchor) {
         ZaxorSettingsPage.attach(root, anchor, ZaxorSettingsPage.FEATURE_TYPING);
     }
@@ -23,10 +19,6 @@ public final class ZaxorSettings {
 
     public static void attachDeliveryReceipts(View root, View anchor) {
         ZaxorSettingsPage.attach(root, anchor, ZaxorSettingsPage.FEATURE_DELIVERY_RECEIPTS);
-    }
-
-    public static void attachConversationProtection(View root, View anchor) {
-        ZaxorSettingsPage.attach(root, anchor, ZaxorSettingsPage.FEATURE_CONVERSATION_PROTECTION);
     }
 
     public static void attachRichText(View root, View anchor) {
@@ -63,10 +55,6 @@ public final class ZaxorSettings {
 
     public static void attachVideoAds(View root, View anchor) {
         ZaxorSettingsPage.attach(root, anchor, ZaxorSettingsPage.FEATURE_VIDEO_ADS);
-    }
-
-    public static void attachRecalledMessages(View root, View anchor) {
-        ZaxorSettingsPage.attach(root, anchor, ZaxorSettingsPage.FEATURE_RECALLED_MESSAGES);
     }
 
     public static void attachOnlineStatus(View root, View anchor) {
@@ -319,10 +307,6 @@ public final class ZaxorSettings {
 
     public static void attachUnlockMyCloudPinning(View root, View anchor) {
         ZaxorSettingsPage.attach2(root, anchor, ZaxorSettingsPage.FEATURE2_UNLOCK_MY_CLOUD_PINNING);
-    }
-
-    public static void attachKeepDisappearingMessages(View root, View anchor) {
-        ZaxorSettingsPage.attach2(root, anchor, ZaxorSettingsPage.FEATURE2_KEEP_DISAPPEARING_MESSAGES);
     }
 
     public static void attachEnableE2eeEverywhere(View root, View anchor) {

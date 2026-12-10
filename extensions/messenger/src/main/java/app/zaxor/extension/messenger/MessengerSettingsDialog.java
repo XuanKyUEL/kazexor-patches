@@ -1054,23 +1054,8 @@ public final class MessengerSettingsDialog {
 
         ui.add(parent, heroWrap, 0);
 
-        // 3. 2-Column Sculpted Quick-Action Bento Row (Message Log Vault + Restart Messenger)
+        // 3. Sculpted Quick-Action Bento Row (Restart Messenger)
         LinearLayout quickGrid = ui.row();
-        boolean hasLog = MessengerSettings.isApplied(MessengerPatchFeature.MESSAGE_LOG)
-                || MessengerSettings.isApplied(MessengerPatchFeature.KEEP_UNSENT_MESSAGES);
-
-        if (hasLog) {
-            LinearLayout logTile = buildQuickBentoTile(
-                    activity, ui,
-                    MessengerVectorIcons.HISTORY,
-                    ui.light ? 0xFFE11D48 : 0xFFFB7185,
-                    MessengerI18n.t("Nhật ký thu hồi", "Message log"),
-                    MessengerMessageLog.size() + " " + MessengerI18n.t("bản ghi", "entries"),
-                    () -> showMessageLogDialog(activity, ui, onFullRebuild));
-            LinearLayout.LayoutParams lLp = new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f);
-            lLp.setMarginEnd(ui.dp(10));
-            quickGrid.addView(logTile, lLp);
-        }
 
         LinearLayout restartTile = buildQuickBentoTile(
                 activity, ui,
@@ -1595,19 +1580,6 @@ public final class MessengerSettingsDialog {
             final MessengerPatchFeature f,
             final Runnable onFullRebuild
     ) {
-        if (f == MessengerPatchFeature.MESSAGE_LOG || f == MessengerPatchFeature.KEEP_UNSENT_MESSAGES) {
-            if (f == MessengerPatchFeature.KEEP_UNSENT_MESSAGES
-                    && MessengerSettings.isApplied(MessengerPatchFeature.MESSAGE_LOG)) {
-                return null;
-            }
-            LinearLayout box = ui.column();
-            Button btn = ui.tonalButton(MessengerI18n.t("Mở Nhật ký tin nhắn & Tin thu hồi (", "Open Message & Unsent Log (")
-                    + MessengerMessageLog.size() + ")");
-            btn.setOnClickListener(v -> { hapticTick(v); showMessageLogDialog(activity, ui, onFullRebuild); });
-            ui.add(box, btn, 2);
-            return box;
-        }
-
         if (f == MessengerPatchFeature.WRITE_LONGER_NOTES) {
             LinearLayout box = ui.column();
             ui.add(box, ui.text(MessengerI18n.t("Giới hạn ký tự Ghi chú", "Notes character limit"), 12f, ui.muted, true), 0);
@@ -1931,15 +1903,6 @@ public final class MessengerSettingsDialog {
         vaultCard.setPadding(0, ui.dp(6), 0, ui.dp(6));
         boolean firstV = true;
 
-        if (MessengerSettings.isApplied(MessengerPatchFeature.MESSAGE_LOG)
-                || MessengerSettings.isApplied(MessengerPatchFeature.KEEP_UNSENT_MESSAGES)) {
-            firstV = false;
-            ui.add(vaultCard, buildSystemActionRow(
-                    activity, ui, MessengerVectorIcons.HISTORY, ui.light ? 0xFFE11D48 : 0xFFFB7185,
-                    MessengerI18n.t("Nhật ký tin nhắn & Tin thu hồi (", "Message & Unsent Log (") + MessengerMessageLog.size() + ")",
-                    MessengerI18n.t("Đọc lại tin nhắn đã bị thu hồi và lịch sử đến.", "Read captured incoming and unsent messages."),
-                    false, () -> showMessageLogDialog(activity, ui, onFullRebuild)), 0);
-        }
         if (MessengerSettings.isApplied(MessengerPatchFeature.HIDE_CHOSEN_CHATS)
                 || MessengerSettings.isApplied(MessengerPatchFeature.PIN_MORE_CHATS)) {
             if (!firstV) ui.insetRule(vaultCard, 66);
@@ -2188,171 +2151,6 @@ public final class MessengerSettingsDialog {
         showTrackedChildDialog(dlgRef[0]);
     }
 
-    private static void showMessageLogDialog(final Activity activity, final MessengerSettingsUi ui, final Runnable onReload) {
-        if (activity == null || activity.isFinishing() || activity.isDestroyed()) return;
-        LinearLayout body = ui.column();
-
-        // Studio v5 soft pill search bar with leading vector icon (matches Features Explorer!)
-        LinearLayout filterPill = ui.row();
-        filterPill.setBackground(ui.shape(ui.surfaceElevated, ui.rimBorder, 22, 1, true));
-        filterPill.setPadding(ui.dp(14), ui.dp(2), ui.dp(12), ui.dp(2));
-
-        ImageView searchIv = new ImageView(activity);
-        searchIv.setImageDrawable(MessengerVectorIcons.icon(activity, MessengerVectorIcons.SEARCH, ui.muted));
-        searchIv.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
-        LinearLayout.LayoutParams sIvLp = new LinearLayout.LayoutParams(ui.dp(16), ui.dp(16));
-        sIvLp.setMarginEnd(ui.dp(10));
-        filterPill.addView(searchIv, sIvLp);
-
-        final EditText filterEt = new EditText(activity);
-        filterEt.setId(View.generateViewId());
-        filterEt.setHint(MessengerI18n.t("Tìm tin nhắn hoặc gõ \"thu hồi\"...", "Search messages or \"unsent\"..."));
-        filterEt.setHintTextColor(ui.hint);
-        filterEt.setTextColor(ui.text);
-        filterEt.setTextSize(TypedValue.COMPLEX_UNIT_SP, 14.5f);
-        filterEt.setSingleLine(true);
-        filterEt.setBackground(null);
-        filterEt.setMinHeight(ui.dp(42));
-        filterPill.addView(filterEt, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
-        ui.add(body, filterPill, 0);
-
-        // Vault container holding either scrollable log entries OR a sculpted centered empty state
-        FrameLayout vaultBox = new FrameLayout(activity);
-        LinearLayout.LayoutParams vbLp = new LinearLayout.LayoutParams(
-                ViewGroup.LayoutParams.MATCH_PARENT, ui.modalScrollMaxHeight(activity));
-        vbLp.topMargin = ui.dp(12);
-        vaultBox.setLayoutParams(vbLp);
-        vaultBox.setBackground(ui.shape(ui.surfaceElevated, ui.rimBorder, 18, 1, true));
-
-        final ScrollView sv = new ScrollView(activity);
-        sv.setVerticalScrollBarEnabled(false);
-        sv.setPadding(ui.dp(14), ui.dp(12), ui.dp(14), ui.dp(12));
-        final TextView logTv = ui.text("", 12.5f, ui.text, false);
-        logTv.setTextIsSelectable(true);
-        sv.addView(logTv);
-        vaultBox.addView(sv, new FrameLayout.LayoutParams(
-                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
-
-        final LinearLayout emptyState = ui.column();
-        emptyState.setGravity(Gravity.CENTER);
-        emptyState.setPadding(ui.dp(24), ui.dp(20), ui.dp(24), ui.dp(20));
-        int roseJewel = ui.light ? 0xFFE11D48 : 0xFFFB7185;
-        FrameLayout emptyHalo = new FrameLayout(activity);
-        emptyHalo.setBackground(ui.shape(MessengerSettingsUi.withAlpha(roseJewel, ui.light ? 0x18 : 0x22), 0, 23));
-        ImageView emptyIv = new ImageView(activity);
-        emptyIv.setImageDrawable(MessengerVectorIcons.icon(activity, MessengerVectorIcons.HISTORY, roseJewel));
-        emptyIv.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
-        FrameLayout.LayoutParams eIvLp = new FrameLayout.LayoutParams(ui.dp(22), ui.dp(22));
-        eIvLp.gravity = Gravity.CENTER;
-        emptyHalo.addView(emptyIv, eIvLp);
-        emptyState.addView(emptyHalo, new LinearLayout.LayoutParams(ui.dp(46), ui.dp(46)));
-
-        TextView emptyTitle = ui.text(
-                MessengerI18n.t("Chưa có tin nhắn nào", "No logged messages yet"),
-                14.5f, ui.text, true);
-        emptyTitle.setGravity(Gravity.CENTER);
-        LinearLayout.LayoutParams etLp = new LinearLayout.LayoutParams(
-                ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-        etLp.topMargin = ui.dp(10);
-        emptyState.addView(emptyTitle, etLp);
-
-        TextView emptySub = ui.text(
-                MessengerI18n.t("Tin nhắn đến và tin bị thu hồi sẽ tự động lưu tại đây.",
-                        "Incoming and unsent messages are saved here automatically."),
-                12.5f, ui.muted, false);
-        emptySub.setGravity(Gravity.CENTER);
-        LinearLayout.LayoutParams esLp = new LinearLayout.LayoutParams(
-                ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-        esLp.topMargin = ui.dp(4);
-        emptyState.addView(emptySub, esLp);
-        vaultBox.addView(emptyState, new FrameLayout.LayoutParams(
-                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
-        body.addView(vaultBox);
-
-        final Dialog[] dlgRef = new Dialog[1];
-        // Responsive wrapping footer so 4 buttons ([Clear], [JSON], [TXT], [Close]) never clip on compact 320-360dp screens
-        MessengerSettingsUi.WrapFlowLayout actions = new MessengerSettingsUi.WrapFlowLayout(activity, ui.dp(6), ui.dp(6), true);
-        final Button clearBtn = ui.destructiveButton(MessengerI18n.t("Xóa sạch", "Clear"));
-        final boolean canExport = MessengerSettings.isActive(MessengerPatchFeature.MESSAGE_LOG_EXPORT);
-        final Button jsonBtn = canExport ? ui.tonalButton("JSON") : null;
-        final Button copyBtn = ui.tonalButton(canExport ? "TXT" : MessengerI18n.t("Sao chép", "Copy"));
-        final Button closeBtn = ui.primaryButton(MessengerI18n.t("Đóng", "Close"));
-
-        final Runnable refresh = () -> {
-            List<MessengerMessageLog.Entry> entries = MessengerMessageLog.snapshotNewestFirst(filterEt.getText().toString());
-            boolean empty = entries.isEmpty();
-            emptyState.setVisibility(empty ? View.VISIBLE : View.GONE);
-            sv.setVisibility(empty ? View.GONE : View.VISIBLE);
-            clearBtn.setEnabled(!empty);
-            clearBtn.setAlpha(empty ? 0.38f : 1f);
-            copyBtn.setEnabled(!empty);
-            copyBtn.setAlpha(empty ? 0.38f : 1f);
-            if (jsonBtn != null) {
-                jsonBtn.setEnabled(!empty);
-                jsonBtn.setAlpha(empty ? 0.38f : 1f);
-            }
-            if (empty) {
-                logTv.setText("");
-                return;
-            }
-            StringBuilder sb = new StringBuilder();
-            int limit = Math.min(entries.size(), 150);
-            for (int i = 0; i < limit; i++) {
-                sb.append(MessengerMessageLog.formatEntry(entries.get(i))).append("\n──────────────\n");
-            }
-            logTv.setText(sb.toString());
-        };
-        filterEt.addTextChangedListener(new TextWatcher() {
-            @Override public void beforeTextChanged(CharSequence s, int start, int count, int after) {}
-            @Override public void onTextChanged(CharSequence s, int start, int before, int count) {}
-            @Override public void afterTextChanged(Editable s) { refresh.run(); }
-        });
-
-        clearBtn.setOnClickListener(v -> {
-            hapticTick(v);
-            MessengerMessageLog.clear();
-            Toast.makeText(activity, MessengerI18n.t("Đã xóa nhật ký tin nhắn!", "Cleared!"), Toast.LENGTH_SHORT).show();
-            refresh.run();
-            if (onReload != null) onReload.run();
-        });
-        if (jsonBtn != null) {
-            jsonBtn.setOnClickListener(v -> {
-                hapticTick(v);
-                String payload = MessengerMessageLog.exportAsJson(filterEt.getText().toString());
-                if (copyText(activity, MessengerI18n.t("Nhật ký Messenger X0R (JSON)", "Messenger X0R Log (JSON)"), payload, true)) {
-                    Toast.makeText(activity, MessengerI18n.t("Đã xuất nhật ký JSON vào khay nhớ tạm!", "Exported JSON log to clipboard!"), Toast.LENGTH_SHORT).show();
-                } else {
-                    Toast.makeText(activity, MessengerI18n.t("Không thể sao chép nhật ký!", "Could not copy log!"), Toast.LENGTH_SHORT).show();
-                }
-            });
-        }
-        copyBtn.setOnClickListener(v -> {
-            hapticTick(v);
-            String payload = canExport
-                    ? MessengerMessageLog.exportAsText(filterEt.getText().toString())
-                    : logTv.getText().toString();
-            if (copyText(activity, MessengerI18n.t("Nhật ký Messenger X0R (TXT)", "Messenger X0R Log (TXT)"), payload, true)) {
-                Toast.makeText(activity, MessengerI18n.t("Đã sao chép nhật ký!", "Copied!"), Toast.LENGTH_SHORT).show();
-            } else {
-                Toast.makeText(activity, MessengerI18n.t("Không thể sao chép nhật ký!", "Could not copy log!"), Toast.LENGTH_SHORT).show();
-            }
-        });
-        closeBtn.setOnClickListener(v -> { hapticTick(v); if (dlgRef[0] != null) dlgRef[0].dismiss(); });
-
-        actions.addView(clearBtn);
-        if (jsonBtn != null) {
-            actions.addView(jsonBtn);
-        }
-        actions.addView(copyBtn);
-        actions.addView(closeBtn);
-
-        refresh.run();
-
-        dlgRef[0] = ui.createStyledDialog(activity,
-                MessengerI18n.t("Nhật ký tin nhắn & Tin thu hồi", "Message & Unsent Log"), body, actions);
-        showTrackedChildDialog(dlgRef[0]);
-    }
-
     private static void showImportDialog(final Activity activity, final MessengerSettingsUi ui, final Runnable onReload) {
         if (activity == null || activity.isFinishing() || activity.isDestroyed()) return;
         LinearLayout body = ui.column();
@@ -2488,26 +2286,12 @@ public final class MessengerSettingsDialog {
     private static void showAddHiddenChatDialog(final Activity activity, final MessengerSettingsUi ui, final Runnable onAdded) {
         LinearLayout body = ui.column();
         ui.add(body, ui.text(MessengerI18n.t(
-                "Nhập mã đoạn chat (ThreadKey) hoặc chọn nhanh từ đoạn chat gần đây trong Nhật ký tin nhắn:",
-                "Enter a ThreadKey or quick-pick from recent conversations in Message Log:"), 12.5f, ui.muted, false), 0);
+                "Nhập mã đoạn chat (ThreadKey) cần ẩn cục bộ:",
+                "Enter a ThreadKey to hide locally:"), 12.5f, ui.muted, false), 0);
         final EditText keyInput = ui.pillField("ONE_TO_ONE:123456:789012", 128, true);
         final EditText titleInput = ui.pillField(MessengerI18n.t("Tên hiển thị (tùy chọn)", "Display label (optional)"), 64, true);
         ui.add(body, keyInput, 8);
         ui.add(body, titleInput, 6);
-
-        List<MessengerMessageLog.Entry> recent = MessengerMessageLog.snapshotNewestFirst("");
-        java.util.LinkedHashSet<String> seenKeys = new java.util.LinkedHashSet<>();
-        MessengerSettingsUi.WrapFlowLayout picks = new MessengerSettingsUi.WrapFlowLayout(activity, ui.dp(6), ui.dp(6));
-        for (MessengerMessageLog.Entry e : recent) {
-            if (e.threadKey != null && !e.threadKey.isEmpty() && !"unknown".equals(e.threadKey) && seenKeys.add(e.threadKey)) {
-                final String tk = e.threadKey;
-                Button chip = ui.pillChip(tk.length() > 24 ? tk.substring(0, 24) + "…" : tk, false);
-                chip.setOnClickListener(v -> { hapticTick(v); keyInput.setText(tk); });
-                picks.addView(chip);
-                if (seenKeys.size() >= 6) break;
-            }
-        }
-        if (!seenKeys.isEmpty()) ui.add(body, picks, 8);
 
         final Dialog[] dlgRef = new Dialog[1];
         MessengerSettingsUi.WrapFlowLayout actions = new MessengerSettingsUi.WrapFlowLayout(activity, ui.dp(8), ui.dp(8), true);

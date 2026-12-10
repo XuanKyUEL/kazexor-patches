@@ -462,8 +462,6 @@ public final class MessengerSettings {
                     MessengerPatchFeature.HIDE_TYPING_INDICATOR,
                     MessengerPatchFeature.APPEAR_OFFLINE,
                     MessengerPatchFeature.ANONYMOUS_STORIES,
-                    MessengerPatchFeature.KEEP_UNSENT_MESSAGES,
-                    MessengerPatchFeature.MESSAGE_LOG,
                     MessengerPatchFeature.LOCAL_READ_STATE,
                     MessengerPatchFeature.MARK_CHATS_READ_LOCALLY,
                     MessengerPatchFeature.MARK_READ_BUTTON,

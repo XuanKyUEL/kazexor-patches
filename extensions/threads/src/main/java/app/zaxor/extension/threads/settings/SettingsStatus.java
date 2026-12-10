@@ -25,7 +25,6 @@ public final class SettingsStatus {
     public static boolean openLinksExternally() { return false; }
     public static boolean disableAnalytics() { return false; }
     public static int analyticsAddressMask() { return 0; }
-    public static boolean disableScreenshotDetection() { return false; }
     public static boolean spoofSimRegion() { return false; }
     public static boolean pureBlack() { return false; }
     public static boolean headerLogo() { return false; }

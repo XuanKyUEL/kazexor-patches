@@ -15,7 +15,6 @@ public class SettingsBackupTest {
     @Test
     public void roundTripAllowlistedTypesAndFiltersPrivateOrDeviceLocalKeys() {
         Map<String, Object> input = new LinkedHashMap<>();
-        input.put(ZaxorPrefs.KEEP_RECALLED_MESSAGES, Boolean.TRUE);
         input.put(ZaxorPrefs.HIDE_READ_RECEIPTS, Boolean.FALSE);
         input.put(ZaxorPrefs.HIDE_VOICE_RECORDING, Boolean.TRUE);
         input.put(ZaxorPrefs.HIDE_FRIEND_SUGGESTIONS, Boolean.TRUE);
@@ -53,7 +52,6 @@ public class SettingsBackupTest {
         input.put(ZaxorPrefs.DISABLE_TIMELINE_PRECACHE_RELOAD, Boolean.TRUE);
         input.put(ZaxorPrefs.ENHANCE_VIDEO_CALLS, Boolean.TRUE);
         input.put(ZaxorPrefs.UNLOCK_MY_CLOUD_PINNING, Boolean.TRUE);
-        input.put(ZaxorPrefs.KEEP_DISAPPEARING_MESSAGES, Boolean.TRUE);
         input.put(ZaxorPrefs.ENABLE_E2EE_EVERYWHERE, Boolean.TRUE);
         input.put(ZaxorPrefs.SHARE_HIDDEN_STICKER_PACKS, Boolean.TRUE);
         input.put(ZaxorPrefs.HIGH_REFRESH_RATE_MODE, 1);
@@ -159,8 +157,7 @@ public class SettingsBackupTest {
         SettingsBackup.ParseResult parsed = SettingsBackup.parseBackupJson(json);
         assertTrue(parsed.isOk());
         assertEquals(0, parsed.skippedCount);
-        assertEquals(84, parsed.entries.size());
-        assertEquals(Boolean.TRUE, parsed.entries.get(ZaxorPrefs.KEEP_RECALLED_MESSAGES));
+        assertEquals(82, parsed.entries.size());
         assertEquals(Boolean.FALSE, parsed.entries.get(ZaxorPrefs.HIDE_READ_RECEIPTS));
         assertEquals(Boolean.TRUE, parsed.entries.get(ZaxorPrefs.HIDE_VOICE_RECORDING));
         assertEquals(Boolean.TRUE, parsed.entries.get(ZaxorPrefs.HIDE_FRIEND_SUGGESTIONS));
@@ -198,7 +195,6 @@ public class SettingsBackupTest {
         assertEquals(Boolean.TRUE, parsed.entries.get(ZaxorPrefs.DISABLE_TIMELINE_PRECACHE_RELOAD));
         assertEquals(Boolean.TRUE, parsed.entries.get(ZaxorPrefs.ENHANCE_VIDEO_CALLS));
         assertEquals(Boolean.TRUE, parsed.entries.get(ZaxorPrefs.UNLOCK_MY_CLOUD_PINNING));
-        assertEquals(Boolean.TRUE, parsed.entries.get(ZaxorPrefs.KEEP_DISAPPEARING_MESSAGES));
         assertEquals(Boolean.TRUE, parsed.entries.get(ZaxorPrefs.ENABLE_E2EE_EVERYWHERE));
         assertEquals(Boolean.TRUE, parsed.entries.get(ZaxorPrefs.SHARE_HIDDEN_STICKER_PACKS));
         assertEquals(1, parsed.entries.get(ZaxorPrefs.HIGH_REFRESH_RATE_MODE));

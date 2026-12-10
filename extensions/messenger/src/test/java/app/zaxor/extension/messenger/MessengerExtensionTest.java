@@ -16,7 +16,6 @@ public class MessengerExtensionTest {
     @Before
     public void setUp() {
         MessengerSettings.clearTestState();
-        MessengerMessageLog.clearTestState();
         MessengerPrivacySafetyHelpers.clearTestState();
         MessengerPrivacyAndContactsHelpers.clearTestState();
         MessengerInboxAndChatHelpers.clearTestState();
@@ -138,22 +137,6 @@ public class MessengerExtensionTest {
     }
 
     @Test
-    public void messageLogCapturesIncomingAndFlagsUnsentMessages() {
-        MessengerSettings.markApplied(MessengerPatchFeature.MESSAGE_LOG.id);
-        MessengerSettings.markApplied(MessengerPatchFeature.KEEP_UNSENT_MESSAGES.id);
-
-        MessengerMessageLog.stageMessageId("mid.1001");
-        MessengerMessageLog.recordIncoming("ONE_TO_ONE:42", "Xin chào Đại Ca Tú");
-        MessengerMessageLog.recordUnsent("mid.1001");
-
-        assertTrue(MessengerMessageLog.isUnsent("mid.1001"));
-        List<MessengerMessageLog.Entry> hits = MessengerMessageLog.snapshotNewestFirst("dai ca");
-        assertEquals(1, hits.size());
-        assertTrue(hits.get(0).unsent);
-        assertEquals("Xin chào Đại Ca Tú", hits.get(0).text);
-    }
-
-    @Test
     public void mediaVideoPassthroughRespects25MbCapAndToggle() {
         MessengerSettings.markApplied(MessengerPatchFeature.ORIGINAL_VIDEO_PASSTHROUGH.id);
         assertEquals(-1, MessengerMediaHelpers.videoPassthrough(1, 18_000_000L));
@@ -217,25 +200,10 @@ public class MessengerExtensionTest {
                     f.descEn.toLowerCase(java.util.Locale.US), MessengerI18n.fold(f.descEn));
         }
 
-        MessengerMessageLog.Entry mediaEntry = new MessengerMessageLog.Entry("m1", "unknown", "__ZAXOR_MEDIA__", 1700000000000L, false);
-        MessengerMessageLog.Entry unsentEntry = new MessengerMessageLog.Entry("m2", "recalled", "__ZAXOR_UNSENT__:m2", 1700000000000L, true);
-
         MessengerSettings.setLanguage("vi");
         assertTrue(MessengerI18n.isVietnamese());
-        String viMedia = MessengerMessageLog.formatEntry(mediaEntry);
-        String viUnsent = MessengerMessageLog.formatEntry(unsentEntry);
-        assertTrue(viMedia.contains("[Ảnh / Video / Tệp đính kèm]"));
-        assertTrue(viMedia.contains("Cuộc trò chuyện: Không rõ"));
-        assertTrue(viUnsent.contains("[ĐÃ THU HỒI]"));
-        assertTrue(viUnsent.contains("Tin nhắn đã bị thu hồi"));
-
         MessengerSettings.setLanguage("en");
         assertFalse(MessengerI18n.isVietnamese());
-        String enMedia = MessengerMessageLog.formatEntry(mediaEntry);
-        String enUnsent = MessengerMessageLog.formatEntry(unsentEntry);
-        assertTrue(enMedia.contains("[Media / Attachment]"));
-        assertTrue(enMedia.contains("Thread: Unknown"));
-        assertTrue(enUnsent.contains("[UNSENT]"));
     }
 
     @Test
@@ -308,12 +276,6 @@ public class MessengerExtensionTest {
         MessengerSettings.setFeatureEnabled(MessengerPatchFeature.USE_SYSTEM_EMOJI, true);
         assertEquals("\uD83D\uDC4D", MessengerAppearanceNavHelpers.filterEmojiSnippet("\uDB80\uDC00").toString());
 
-        // MessageLog active state follows MESSAGE_LOG toggle cleanly
-        MessengerSettings.markApplied(MessengerPatchFeature.MESSAGE_LOG.id);
-        assertTrue(MessengerRuntime.isMessageLogActive());
-        MessengerSettings.setFeatureEnabled(MessengerPatchFeature.MESSAGE_LOG, false);
-        assertFalse(MessengerRuntime.isMessageLogActive());
-
         // Typed settings JSON backup/restore round-trip
         MessengerSettings.setBubblesMode("bubbles");
         MessengerSettings.setRefreshRateHz(120);
@@ -329,8 +291,8 @@ public class MessengerExtensionTest {
     }
 
     @Test
-    public void curatedFlagship85FeaturesPureViEnAndHelpersWorkCorrectly() {
-        assertEquals(85, MessengerPatchFeature.values().length);
+    public void curatedFlagship82FeaturesPureViEnAndHelpersWorkCorrectly() {
+        assertEquals(82, MessengerPatchFeature.values().length);
         assertTrue(MessengerPatchFeature.LIQUID_GLASS_TAB_BAR.defaultEnabled);
         assertTrue(MessengerPatchFeature.TRANSLUCENT_CHAT_BARS.defaultEnabled);
         assertTrue(MessengerPatchFeature.FLOATING_TAB_BAR.defaultEnabled);
@@ -442,16 +404,7 @@ public class MessengerExtensionTest {
     }
 
     @Test
-    public void wave4MessageLogExportQuickProfileUndoAndAppLockDecision() {
-        MessengerSettings.markApplied(MessengerPatchFeature.MESSAGE_LOG.id);
-        MessengerMessageLog.recordDirect("m1", "T42", "Chào Đại Ca Tú", 1700000000000L);
-        MessengerMessageLog.recordUnsent("m1");
-        String txt = MessengerMessageLog.exportAsText("");
-        assertTrue(txt.contains("Chào Đại Ca Tú"));
-        String js = MessengerMessageLog.exportAsJson("");
-        assertTrue(js.contains("zaxor-messenger-log-export"));
-        assertTrue(js.contains("\"unsent\": true"));
-
+    public void wave4QuickProfileUndoAndAppLockDecision() {
         // Reversible Quick Profile undo
         MessengerSettings.markApplied(MessengerPatchFeature.APPEAR_OFFLINE.id);
         MessengerSettings.setFeatureEnabled(MessengerPatchFeature.APPEAR_OFFLINE, false);

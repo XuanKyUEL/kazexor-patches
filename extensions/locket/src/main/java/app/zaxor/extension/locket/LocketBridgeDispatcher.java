@@ -188,17 +188,6 @@ public final class LocketBridgeDispatcher {
             }
             return true;
         }
-        if (raw.startsWith(TAG_UNSEND)) {
-            if (!LocketPatchesSettings.isApplied(LocketPatchFeature.ANTI_UNSEND)
-                    || !LocketPatchesSettings.isActive(LocketPatchFeature.ANTI_UNSEND)) {
-                return true;
-            }
-            String payload = raw.substring(TAG_UNSEND.length());
-            if (!payload.isEmpty()) {
-                LocketUnsentStore.handleBridgePayload(payload);
-            }
-            return true;
-        }
         if (raw.startsWith(TAG_FLASH)) {
             String state = raw.substring(TAG_FLASH.length()).trim();
             LocketScreenFlash.onFlashSignal("1".equals(state));

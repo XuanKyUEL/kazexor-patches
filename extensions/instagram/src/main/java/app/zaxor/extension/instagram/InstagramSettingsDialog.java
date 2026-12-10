@@ -1180,19 +1180,16 @@ public final class InstagramSettingsDialog {
         String activeTid = InstagramWaveODmProfileHelpers.getActiveThreadKey();
         int playlistCount = activeTid != null ? InstagramWaveTSupersetHelpers.getChatMediaPlaylist(activeTid).size() : 0;
         int hiddenCount = InstagramWaveTSupersetHelpers.getHiddenThreadIds().size();
-        String msg = InstagramI18n.t("— Tin nhắn thu hồi cục bộ —\n", "--- Archived Unsent DMs ---\n")
-                + InstagramWaveTSupersetHelpers.getSavedDeletedMessagesSummary()
-                + "\n\n" + InstagramI18n.t("• Đoạn chat trong két ẩn: ", "• Hidden Vault Threads: ") + hiddenCount
+        String msg = InstagramI18n.t("• Đoạn chat trong két ẩn: ", "• Hidden Vault Threads: ") + hiddenCount
                 + "\n" + InstagramI18n.t("• Ảnh/bài vĩnh viễn trong luồng lướt chat: ", "• Chat Media Walk items (active thread): ") + playlistCount;
         showChildDialog(activity, new AlertDialog.Builder(activity, android.R.style.Theme_Material_Dialog_Alert)
                 .setTitle(InstagramI18n.t("Két DM riêng tư X0R", "Private X0R DM Vault"))
                 .setMessage(msg)
-                .setPositiveButton(InstagramI18n.t("Xóa sạch tin thu hồi", "Clear Unsent DMs"), new DialogInterface.OnClickListener() {
+                .setPositiveButton(InstagramI18n.t("Xóa luồng ảnh chat", "Clear Chat Media Walk"), new DialogInterface.OnClickListener() {
                     @Override
                     public void onClick(DialogInterface d, int w) {
-                        InstagramWaveTSupersetHelpers.clearSavedDeletedMessages();
                         InstagramWaveTSupersetHelpers.clearChatMediaPlaylists();
-                        toast(activity, InstagramI18n.t("Đã xóa sạch két DM cục bộ.", "Cleared local DM archive & media playlist."));
+                        toast(activity, InstagramI18n.t("Đã xóa sạch danh sách ảnh chat cục bộ.", "Cleared local chat media playlist."));
                     }
                 })
                 .setNegativeButton(InstagramI18n.t("Đóng", "Close"), null)

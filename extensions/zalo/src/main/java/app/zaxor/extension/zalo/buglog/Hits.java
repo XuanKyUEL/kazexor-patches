@@ -5,7 +5,7 @@ package app.zaxor.extension.zalo.buglog;
  * start of every Zalo method a patch hooks; a call with no arguments needs no free register, so it
  * cannot clobber Zalo's. Each logs {@code I/<id>/Hook hook fired} once per process, which tells the
  * developer whether a patch's hook ran at all. One method per {@link Patch} except {@link Patch#CORE};
- * the name is the id in camelCase ({@code keep-recalled-messages} is {@code keepRecalledMessages}).
+ * the name is the id in camelCase ({@code hide-read-receipts} is {@code hideReadReceipts}).
  */
 public final class Hits {
     private Hits() { }
@@ -18,20 +18,12 @@ public final class Hits {
         ZaxorLog.hit(Patch.BUG_LOG);
     }
 
-    public static void bypassConversationProtection() {
-        ZaxorLog.hit(Patch.BYPASS_CONVERSATION_PROTECTION);
-    }
-
     public static void callRecording() {
         ZaxorLog.hit(Patch.CALL_RECORDING);
     }
 
     public static void chatHeadsInsteadOfAndroidBubbles() {
         ZaxorLog.hit(Patch.CHAT_HEADS_INSTEAD_OF_ANDROID_BUBBLES);
-    }
-
-    public static void chatReactionPicker() {
-        ZaxorLog.hit(Patch.CHAT_REACTION_PICKER);
     }
 
     public static void clonePackage() {
@@ -104,10 +96,6 @@ public final class Hits {
 
     public static void hideZaloVideoAds() {
         ZaxorLog.hit(Patch.HIDE_ZALO_VIDEO_ADS);
-    }
-
-    public static void keepRecalledMessages() {
-        ZaxorLog.hit(Patch.KEEP_RECALLED_MESSAGES);
     }
 
     public static void liquidGlassNavigationBar() {
@@ -388,10 +376,6 @@ public final class Hits {
 
     public static void unlockMyCloudHideAndPinning() {
         ZaxorLog.hit(Patch.UNLOCK_MY_CLOUD_HIDE_AND_PINNING);
-    }
-
-    public static void keepDisappearingMessages() {
-        ZaxorLog.hit(Patch.KEEP_DISAPPEARING_MESSAGES);
     }
 
     public static void enableE2eeEverywhere() {

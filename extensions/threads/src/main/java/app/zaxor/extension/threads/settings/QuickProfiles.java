@@ -48,7 +48,6 @@ public final class QuickProfiles {
             putIfBuilt(map, inBuild, PatchFamily.DM_HIDE_TYPING, Settings.DM_HIDE_TYPING, true);
             putIfBuilt(map, inBuild, PatchFamily.DM_HIDE_READ_RECEIPTS, Settings.DM_HIDE_READ_RECEIPTS, true);
             putIfBuilt(map, inBuild, PatchFamily.DISABLE_ANALYTICS, Settings.DISABLE_ANALYTICS, true);
-            putIfBuilt(map, inBuild, PatchFamily.SCREENSHOT_DETECTION, Settings.DISABLE_SCREENSHOT_DETECTION, true);
             putIfBuilt(map, inBuild, PatchFamily.SANITIZE_SHARING_LINKS, Settings.SANITIZE_SHARING_LINKS, true);
             putIfBuilt(map, inBuild, PatchFamily.EXTERNAL_BROWSER, Settings.OPEN_LINKS_EXTERNALLY, true);
             putIfBuilt(map, inBuild, PatchFamily.STRIP_UPLOAD_EXIF_GPS, Settings.STRIP_UPLOAD_EXIF_GPS, true);

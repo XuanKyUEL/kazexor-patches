@@ -21,10 +21,10 @@ public class FeedbackReporterTest {
 
     @Test
     public void truncateKeepingTailPreservesHeaderAndLatestError() {
-        String header = "Zaxor bug log export\nSummary: keep-recalled-messages: 1 error\n";
+        String header = "Zaxor bug log export\nSummary: hide-read-receipts: 1 error\n";
         StringBuilder middle = new StringBuilder();
         for (int i = 0; i < 500; i++) middle.append("I/core/noise line ").append(i).append('\n');
-        String tail = "E/keep-recalled-messages/RecalledMessages LATEST_CRITICAL_ERROR\n";
+        String tail = "E/hide-read-receipts/MarkAsRead LATEST_CRITICAL_ERROR\n";
         String combined = header + middle + tail;
 
         String truncated = BugLogExport.truncateKeepingTail(combined, 1024);

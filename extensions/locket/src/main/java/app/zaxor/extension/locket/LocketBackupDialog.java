@@ -62,7 +62,6 @@ final class LocketBackupDialog extends Dialog {
     private View sheetContainer;
     private float dragStartRawY;
     private boolean isDraggingSheet;
-    private boolean includeUnsentVault;
 
     LocketBackupDialog(Activity activity, Runnable onRestored) {
         super(activity, android.R.style.Theme_Translucent_NoTitleBar);
@@ -149,7 +148,6 @@ final class LocketBackupDialog extends Dialog {
 
         // 1. Export section
         LinearLayout exportCard = ui.buildCard();
-        addVaultToggleRow(exportCard);
         ui.addActionRow(
                 exportCard,
                 "ic_save",
@@ -243,43 +241,6 @@ final class LocketBackupDialog extends Dialog {
         super.onStop();
     }
 
-    private void addVaultToggleRow(LinearLayout card) {
-        LinearLayout row = new LinearLayout(hostActivity);
-        row.setOrientation(LinearLayout.HORIZONTAL);
-        row.setGravity(Gravity.CENTER_VERTICAL);
-        row.setPadding(theme.dp(14), theme.dp(12), theme.dp(14), theme.dp(12));
-
-        LinearLayout textCol = new LinearLayout(hostActivity);
-        textCol.setOrientation(LinearLayout.VERTICAL);
-        textCol.setLayoutParams(new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
-
-        TextView title = new TextView(hostActivity);
-        title.setText(LocketI18n.tr("Kèm kho tin nhắn thu hồi đã lưu", "Include saved unsent messages"));
-        title.setTextColor(LocketTheme.COLOR_WHITE);
-        title.setTextSize(TypedValue.COMPLEX_UNIT_SP, 14.5f);
-        title.setTypeface(theme.fontSemibold);
-        textCol.addView(title);
-
-        LocketUnsentStore.Stats stats = LocketUnsentStore.getStats();
-        TextView sub = new TextView(hostActivity);
-        sub.setText(LocketI18n.isVietnamese()
-                ? (stats.unsentCount + " tin thu hồi, " + stats.cachedCount + " bộ đệm (mặc định tắt để bảo mật)")
-                : (stats.unsentCount + " unsent, " + stats.cachedCount + " cached (off by default for privacy)"));
-        sub.setTextColor(LocketTheme.COLOR_WHITE_50);
-        sub.setTextSize(TypedValue.COMPLEX_UNIT_SP, 12);
-        sub.setTypeface(theme.fontMedium);
-        sub.setPadding(0, theme.dp(2), theme.dp(8), 0);
-        textCol.addView(sub);
-        row.addView(textCol);
-
-        LocketToggleView toggle = new LocketToggleView(hostActivity, includeUnsentVault, true);
-        toggle.setOnToggleListener(checked -> includeUnsentVault = checked);
-        row.setOnClickListener(v -> toggle.toggle());
-        row.addView(toggle);
-
-        card.addView(row);
-    }
-
     private void runWithOptionalVaultAuth(boolean withVault, Runnable action) {
         if (!withVault) {
             action.run();
@@ -294,7 +255,7 @@ final class LocketBackupDialog extends Dialog {
     }
 
     private void exportToSafFile() {
-        final boolean withVault = includeUnsentVault;
+        final boolean withVault = false;
         runWithOptionalVaultAuth(withVault, () -> {
             Intent intent = new Intent(Intent.ACTION_CREATE_DOCUMENT);
             intent.addCategory(Intent.CATEGORY_OPENABLE);
@@ -343,7 +304,7 @@ final class LocketBackupDialog extends Dialog {
     }
 
     private void shareBackupText() {
-        final boolean withVault = includeUnsentVault;
+        final boolean withVault = false;
         runWithOptionalVaultAuth(withVault, () -> {
             String json = LocketBackupManager.exportBackupJson(hostActivity, withVault);
             Intent share = new Intent(Intent.ACTION_SEND);
@@ -360,7 +321,7 @@ final class LocketBackupDialog extends Dialog {
     }
 
     private void copyBackupToClipboard() {
-        final boolean withVault = includeUnsentVault;
+        final boolean withVault = false;
         runWithOptionalVaultAuth(withVault, () -> {
             String json = LocketBackupManager.exportBackupJson(hostActivity, withVault);
             try {
@@ -585,7 +546,7 @@ final class LocketBackupDialog extends Dialog {
     }
 
     private void exportEncryptedZaxorArchive() {
-        final boolean withVault = includeUnsentVault;
+        final boolean withVault = false;
         runWithOptionalVaultAuth(withVault, () -> promptPassphrase(
                 LocketI18n.tr("Đặt mật khẩu mã hóa .zaxor", "Set .zaxor Encryption Passphrase"),
                 true,

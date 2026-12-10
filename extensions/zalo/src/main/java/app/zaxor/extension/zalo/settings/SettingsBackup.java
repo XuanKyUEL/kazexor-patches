@@ -104,13 +104,11 @@ public final class SettingsBackup extends Fragment {
     private static Map<String, String> buildPortablePrefTypes() {
         Map<String, String> map = new HashMap<>();
         String[] boolKeys = {
-            ZaxorPrefs.REACTION,
             ZaxorPrefs.HIDE_TYPING,
             ZaxorPrefs.HIDE_VOICE_RECORDING,
             ZaxorPrefs.HIDE_READ_RECEIPTS,
             ZaxorPrefs.SHOW_MARK_AS_READ_BUTTON,
             ZaxorPrefs.HIDE_DELIVERY_RECEIPTS,
-            ZaxorPrefs.BYPASS_CONVERSATION_PROTECTION,
             ZaxorPrefs.RICH_TEXT,
             ZaxorPrefs.RICH_TEXT_TOOLBAR_OPEN,
             ZaxorPrefs.HIDE_MEDIA_BOX,
@@ -121,7 +119,6 @@ public final class SettingsBackup extends Fragment {
             ZaxorPrefs.HIDE_MESSAGE_ADS,
             ZaxorPrefs.HIDE_FEED_ADS,
             ZaxorPrefs.HIDE_ZALO_VIDEO_ADS,
-            ZaxorPrefs.KEEP_RECALLED_MESSAGES,
             ZaxorPrefs.HIDE_ONLINE_STATUS,
             ZaxorPrefs.HIDE_CONTACTS,
             ZaxorPrefs.HIDE_DISCOVERY,
@@ -167,7 +164,6 @@ public final class SettingsBackup extends Fragment {
             ZaxorPrefs.HIDE_ME_ZCLOUD,
             ZaxorPrefs.HIDE_ME_BUSINESS_TOOLS,
             ZaxorPrefs.HIDE_ZALO_UPDATE_PROMPTS,
-            ZaxorPrefs.BYPASS_GLOBAL_FLAG_SECURE,
             ZaxorPrefs.CONFIRM_BEFORE_CALL,
             ZaxorPrefs.CLEAN_TRACKING_URLS,
             ZaxorPrefs.NOTIFICATION_HISTORY,
@@ -209,7 +205,6 @@ public final class SettingsBackup extends Fragment {
             ZaxorPrefs.DISABLE_TIMELINE_PRECACHE_RELOAD,
             ZaxorPrefs.ENHANCE_VIDEO_CALLS,
             ZaxorPrefs.UNLOCK_MY_CLOUD_PINNING,
-            ZaxorPrefs.KEEP_DISAPPEARING_MESSAGES,
             ZaxorPrefs.ENABLE_E2EE_EVERYWHERE,
             ZaxorPrefs.SHARE_HIDDEN_STICKER_PACKS,
             ZaxorPrefs.BLOCK_ZALO_TRACKING_ENDPOINTS,

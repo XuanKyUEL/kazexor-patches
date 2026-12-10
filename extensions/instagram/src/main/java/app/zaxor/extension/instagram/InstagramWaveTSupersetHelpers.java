@@ -82,15 +82,6 @@ public final class InstagramWaveTSupersetHelpers {
                 "about_this_account", "manage_interested_content");
     }
 
-    private static final Object DM_ARCHIVE_LOCK = new Object();
-    private static final Map<String, SavedDmEntry> DM_BUFFER_BY_KEY = new LinkedHashMap<String, SavedDmEntry>(64, 0.75f, true) {
-        @Override
-        protected boolean removeEldestEntry(Map.Entry<String, SavedDmEntry> eldest) {
-            return size() > MAX_SAVED_DM_ARCHIVE * 2;
-        }
-    };
-    private static final Deque<SavedDmEntry> DELETED_DM_LOG = new ArrayDeque<>();
-
     private static final Object HIDDEN_THREADS_LOCK = new Object();
     private static final Set<String> HIDDEN_THREAD_IDS = new LinkedHashSet<>();
     private static volatile boolean hiddenThreadsHydrated = false;
@@ -137,23 +128,6 @@ public final class InstagramWaveTSupersetHelpers {
     private static volatile int activeNowThresholdSeconds = 180;
 
     private InstagramWaveTSupersetHelpers() {
-    }
-
-    public static final class SavedDmEntry {
-        public final String threadId;
-        public final String itemId;
-        public final String sender;
-        public final String preview;
-        public final long capturedAtMs;
-        public volatile boolean markedDeleted;
-
-        public SavedDmEntry(String threadId, String itemId, String sender, String preview, long capturedAtMs) {
-            this.threadId = threadId;
-            this.itemId = itemId;
-            this.sender = sender;
-            this.preview = preview;
-            this.capturedAtMs = capturedAtMs;
-        }
     }
 
     private static boolean isActive(String id) {
@@ -239,137 +213,7 @@ public final class InstagramWaveTSupersetHelpers {
         return !shouldHideChatCallButtons();
     }
 
-    // ── 4. Save Deleted & Unsent DM Messages (Local FIFO Archive) ──────────────
-
-    public static void archiveIncomingDmMessage(String threadId, String itemId, String sender, String preview) {
-        archiveIncomingDmMessage(threadId, itemId, sender, preview, false);
-    }
-
-    public static void archiveIncomingDmMessage(
-            String threadId, String itemId, String sender, String preview, boolean isEphemeralOrVanish) {
-        if (!isActive("save_deleted_dm_messages") || isEphemeralOrVanish) {
-            return;
-        }
-        if (itemId == null || itemId.isEmpty()) {
-            return;
-        }
-        String rawPreview = preview != null ? preview : "";
-        String lowerPrev = rawPreview.toLowerCase(Locale.ROOT);
-        if (lowerPrev.contains("vanish_mode") || lowerPrev.contains("view_once")
-                || lowerPrev.contains("is_ephemeral=true") || lowerPrev.contains("disappearing_mode")) {
-            return;
-        }
-        String safeThread = threadId != null && !threadId.isEmpty() ? stripControlChars(threadId, 96) : "unknown";
-        String safeSender = sender != null && !sender.isEmpty() ? stripControlChars(sender, 64) : "sender";
-        String safePreview = stripControlChars(rawPreview, 360);
-        if (rawPreview.length() > 360) {
-            safePreview = safePreview + "...";
-        }
-        String key = safeThread + ":" + itemId;
-        synchronized (DM_ARCHIVE_LOCK) {
-            DM_BUFFER_BY_KEY.put(key, new SavedDmEntry(safeThread, itemId, safeSender, safePreview, System.currentTimeMillis()));
-        }
-    }
-
-    public static boolean onDmUnsendEvent(String threadId, String itemId) {
-        if (!isActive("save_deleted_dm_messages") || itemId == null || itemId.isEmpty()) {
-            return false;
-        }
-        String safeThread = threadId != null ? threadId : "unknown";
-        String key = safeThread + ":" + itemId;
-        synchronized (DM_ARCHIVE_LOCK) {
-            SavedDmEntry entry = DM_BUFFER_BY_KEY.get(key);
-            if (entry == null) {
-                for (SavedDmEntry cand : DM_BUFFER_BY_KEY.values()) {
-                    if (itemId.equals(cand.itemId)) {
-                        entry = cand;
-                        break;
-                    }
-                }
-            }
-            if (entry == null) {
-                return false;
-            }
-            if (!entry.markedDeleted) {
-                entry.markedDeleted = true;
-                while (DELETED_DM_LOG.size() >= MAX_SAVED_DM_ARCHIVE) {
-                    DELETED_DM_LOG.pollFirst();
-                }
-                DELETED_DM_LOG.addLast(entry);
-            }
-            return true;
-        }
-    }
-
-    /**
-     * Passive observer wired into Tigon request routing: detects DM item delete/unsend endpoints
-     * without blocking network delivery and marks matching buffered DM items as unsent locally.
-     */
-    public static void observeDmUnsendNetworkPath(String lowerPath) {
-        if (lowerPath == null || !isActive("save_deleted_dm_messages")) {
-            return;
-        }
-        if (!lowerPath.contains("direct_v2/threads/") || (!lowerPath.contains("/delete") && !lowerPath.contains("/unsend"))) {
-            return;
-        }
-        try {
-            int tIdx = lowerPath.indexOf("direct_v2/threads/");
-            if (tIdx < 0) return;
-            int tStart = tIdx + "direct_v2/threads/".length();
-            int tEnd = lowerPath.indexOf('/', tStart);
-            String threadId = tEnd > tStart ? lowerPath.substring(tStart, tEnd) : "unknown";
-            int iIdx = lowerPath.indexOf("/items/", tStart);
-            if (iIdx < 0) return;
-            int iStart = iIdx + "/items/".length();
-            int iEnd = lowerPath.indexOf('/', iStart);
-            String itemId = iEnd > iStart ? lowerPath.substring(iStart, iEnd) : lowerPath.substring(iStart);
-            if (!itemId.isEmpty()) {
-                onDmUnsendEvent(threadId, itemId);
-            }
-        } catch (Throwable ignored) {
-        }
-    }
-
-    private static boolean canReadSensitiveDmVault() {
-        return isActive("save_deleted_dm_messages")
-                && (!InstagramSettings.isAppLockEnforced() || InstagramSettings.isCurrentlyUnlocked());
-    }
-
-    public static List<SavedDmEntry> getSavedDeletedMessages() {
-        if (!canReadSensitiveDmVault()) {
-            return Collections.emptyList();
-        }
-        synchronized (DM_ARCHIVE_LOCK) {
-            return new ArrayList<>(DELETED_DM_LOG);
-        }
-    }
-
-    public static void clearSavedDeletedMessages() {
-        synchronized (DM_ARCHIVE_LOCK) {
-            DELETED_DM_LOG.clear();
-            DM_BUFFER_BY_KEY.clear();
-        }
-    }
-
-    public static String getSavedDeletedMessagesSummary() {
-        if (!isActive("save_deleted_dm_messages")) {
-            return InstagramI18n.t("Lưu tin nhắn thu hồi đang tắt trong X0R Settings.", "Unsent DM archive is disabled in X0R Settings.");
-        }
-        if (InstagramSettings.isAppLockEnforced() && !InstagramSettings.isCurrentlyUnlocked()) {
-            return InstagramI18n.t("Kho tin nhắn thu hồi đang được khóa bởi mã PIN X0R.", "Unsent DM archive is locked by X0R App PIN.");
-        }
-        List<SavedDmEntry> entries = getSavedDeletedMessages();
-        if (entries.isEmpty()) {
-            return InstagramI18n.t("Chưa có tin nhắn thu hồi nào được lưu.", "No unsent DMs archived yet.");
-        }
-        StringBuilder sb = new StringBuilder();
-        int start = Math.max(0, entries.size() - 8);
-        for (int i = entries.size() - 1; i >= start; i--) {
-            SavedDmEntry e = entries.get(i);
-            sb.append("• ").append(e.sender).append(": ").append(e.preview).append('\n');
-        }
-        return sb.toString().trim();
-    }
+    // ── 4. Save Deleted & Unsent DM Messages removed (Section 19 policy compliance) ──
 
     // ── 5. Hide Hidden Requests (Spam) Row ─────────────────────────────────────
 
