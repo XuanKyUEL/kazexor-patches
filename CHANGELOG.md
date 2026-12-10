@@ -1,3 +1,9 @@
+## [1.96.0-dev.1](https://github.com/k4z3x0r/kazexor-patches/compare/v1.95.1-dev.2...v1.96.0-dev.1) (2026-12-10)
+
+### ✨ New Features
+
+* **portfolio:** remove 15 overlapping third-party apps and focus bundle on 4 apps (408 patches) ([0783a47](https://github.com/k4z3x0r/kazexor-patches/commit/0783a47a65f561ec4d2d2ee12ac7c924c0355653)), closes [#58](https://github.com/k4z3x0r/kazexor-patches/issues/58)
+
 ## [1.95.1-dev.2](https://github.com/k4z3x0r/kazexor-patches/compare/v1.95.1-dev.1...v1.95.1-dev.2) (2026-12-10)
 
 ### 🐛 Bug Fixes
