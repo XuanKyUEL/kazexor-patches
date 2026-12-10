@@ -1,3 +1,9 @@
+## [1.95.0](https://github.com/k4z3x0r/kazexor-patches/compare/v1.94.0...v1.95.0) (2026-12-10)
+
+### ✨ New Features
+
+* **portfolio:** remove InShot suite and consolidate to 19 apps (1,375 patches) ([1d30613](https://github.com/k4z3x0r/kazexor-patches/commit/1d30613d32993525944466f7ec546641c3aa0486))
+
 ## [1.94.0](https://github.com/k4z3x0r/kazexor-patches/compare/v1.93.0...v1.94.0) (2026-12-10)
 
 ### ✨ New Features

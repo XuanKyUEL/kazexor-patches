@@ -112,7 +112,7 @@ gh attestation verify patches-<version>.mpp --repo k4z3x0r/kazexor-patches
 <summary><strong>Click to expand / collapse the live 19-app index (auto-synced from <code>patches-list.json</code> on every release)</strong></summary>
 
 <!-- PATCHES_START -->
-> **[v1.94.0](https://github.com/k4z3x0r/kazexor-patches/releases/tag/v1.94.0)**&nbsp;&nbsp;&middot;&nbsp;&nbsp;`main`&nbsp;&nbsp;&middot;&nbsp;&nbsp;**1375 patches** across **19 apps**&nbsp;&nbsp;&middot;&nbsp;&nbsp;[Full details](PATCHES.md)
+> **[v1.95.0](https://github.com/k4z3x0r/kazexor-patches/releases/tag/v1.95.0)**&nbsp;&nbsp;&middot;&nbsp;&nbsp;`main`&nbsp;&nbsp;&middot;&nbsp;&nbsp;**1375 patches** across **19 apps**&nbsp;&nbsp;&middot;&nbsp;&nbsp;[Full details](PATCHES.md)
 
 | # | App | Patches | Version | Package |
 |---|---|---|---|---|
