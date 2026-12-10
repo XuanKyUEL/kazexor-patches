@@ -56,6 +56,18 @@ import app.zaxor.extension.zalo.ui.ZaloUi;
  * button) sampling the live scrolling chat message list via nearest-edge clamping, while older
  * API levels or non-standard layouts gracefully fall back to a multi-layer specular
  * {@link LiquidGlassSurfaceDrawable}.
+ *
+ * <p>When the Chat screen's header and composer are styled directly instead of with the glass
+ * strips (below Android 12, or when the strips cannot be installed, for example when Zalo's view
+ * ids do not resolve: a Clone package build keeps {@code com.zing.zalo} as its resource package,
+ * and {@code find} looks ids up under {@code getPackageName()}), this class sets no elevation on
+ * them. The composer is a direct child of Zalo's {@code ChatFrameLayout}, which inserts its
+ * children by a fixed ranking of their ids: the compose panel with the gallery picker, the in-chat
+ * search bar and some banners rank after the composer, and the bottom search toolbar is added
+ * after it when a search starts. Android draws a child with a higher elevation above its siblings
+ * with a lower one, whatever that order says, so a raised composer stayed on top of the
+ * full-screen gallery. The header sits in a wrapper of its own, and Zalo gives it its own elevation
+ * there, which this class leaves alone.
  */
 public final class ChatScreenGlass {
     private static final String TAG = "ChatScreenGlass";
@@ -236,7 +248,7 @@ public final class ChatScreenGlass {
                 if (mainFrame.findViewWithTag(LiquidGlassNav.TAG_SEARCH_GLASS) == null) {
                     View actionBar = findViewByClassSuffix(mainFrame, "ZdsActionBar");
                     if (actionBar != null) {
-                        applyGlassToTarget(actionBar, pager, false);
+                        applyGlassToTarget(actionBar, pager, false, true);
                     }
                 }
                 applyTransparentStatusBar(mainFrame);
@@ -273,7 +285,7 @@ public final class ChatScreenGlass {
                         revertSurface(target, record);
                     } else {
                         View backdrop = record.backdrop != null ? record.backdrop.get() : null;
-                        applyGlassToTarget(target, backdrop, record.rounded);
+                        applyGlassToTarget(target, backdrop, record.rounded, record.raised);
                         applyTransparentStatusBar(target);
                     }
                 } catch (Throwable failure) {
@@ -380,11 +392,11 @@ public final class ChatScreenGlass {
                 if (composer == null) composer = findViewByClassSuffix(root, "ChatInputBar");
                 if (actionBar != null) {
                     View backdrop = isValidBackdrop(actionBar, scroller) ? scroller : null;
-                    applyGlassToTarget(actionBar, backdrop, false);
+                    applyGlassToTarget(actionBar, backdrop, false, false);
                 }
                 if (composer != null) {
                     View backdrop = isValidBackdrop(composer, scroller) ? scroller : null;
-                    applyGlassToTarget(composer, backdrop, true);
+                    applyGlassToTarget(composer, backdrop, true, false);
                 }
             }
             applyTransparentStatusBar(root);
@@ -927,11 +939,12 @@ public final class ChatScreenGlass {
         if (bar != null) {
             View scroller = findFirstScroller(root);
             View backdrop = isValidBackdrop(bar, scroller) ? scroller : null;
-            applyGlassToTarget(bar, backdrop, true);
+            applyGlassToTarget(bar, backdrop, true, true);
         }
     }
 
-    private static void applyGlassToTarget(View target, View backdropSource, boolean rounded) {
+    private static void applyGlassToTarget(View target, View backdropSource, boolean rounded,
+            boolean raised) {
         if (target == null) return;
         Context context = target.getContext();
         if (context == null) return;
@@ -943,7 +956,7 @@ public final class ChatScreenGlass {
         synchronized (LOCK) {
             record = SURFACES.get(target);
             if (record == null) {
-                record = new SurfaceRecord(target, backdropSource, target.getBackground(), rounded);
+                record = new SurfaceRecord(target, backdropSource, target.getBackground(), rounded, raised);
                 SURFACES.put(target, record);
             } else if (backdropSource != null && (record.backdrop == null || record.backdrop.get() == null)) {
                 record.backdrop = new WeakReference<>(backdropSource);
@@ -977,7 +990,7 @@ public final class ChatScreenGlass {
             underlay.setDynamicBackground(true);
             LiquidGlassNav.styleSurface(underlay, context, dark, softBlur);
             target.setBackground(null);
-            if (Build.VERSION.SDK_INT >= 21) {
+            if (raised && Build.VERSION.SDK_INT >= 21) {
                 target.setElevation(ZaloUi.px(context, softBlur ? 6 : 3));
             }
             return;
@@ -987,7 +1000,7 @@ public final class ChatScreenGlass {
         removeUnderlayIfPresent(target);
         Drawable surface = createSurfaceDrawable(context, dark, softBlur, config, rounded ? 18f : 0f, false);
         target.setBackground(surface);
-        if (Build.VERSION.SDK_INT >= 21) {
+        if (raised && Build.VERSION.SDK_INT >= 21) {
             target.setElevation(ZaloUi.px(context, softBlur ? 6 : 3));
         }
     }
@@ -995,7 +1008,8 @@ public final class ChatScreenGlass {
     private static void revertSurface(View target, SurfaceRecord record) {
         removeUnderlayIfPresent(target);
         target.setBackground(record.originalBackground);
-        if (Build.VERSION.SDK_INT >= 21) {
+        // An unraised target keeps its own elevation (Zalo raises the chat header itself).
+        if (record.raised && Build.VERSION.SDK_INT >= 21) {
             target.setElevation(0f);
         }
     }
@@ -1088,12 +1102,15 @@ public final class ChatScreenGlass {
         WeakReference<View> backdrop;
         final Drawable originalBackground;
         final boolean rounded;
+        final boolean raised;
 
-        SurfaceRecord(View target, View backdrop, Drawable originalBackground, boolean rounded) {
+        SurfaceRecord(View target, View backdrop, Drawable originalBackground, boolean rounded,
+                boolean raised) {
             this.target = new WeakReference<>(target);
             this.backdrop = backdrop != null ? new WeakReference<>(backdrop) : null;
             this.originalBackground = originalBackground;
             this.rounded = rounded;
+            this.raised = raised;
         }
     }
 
