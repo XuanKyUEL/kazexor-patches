@@ -1,6 +1,6 @@
 # Patches
 
-> Generated from `patches-list.json` — **v1.85.2** (`main`) · **2004 patches** across **52 apps** · back to [README](README.md)
+> Generated from `patches-list.json` — **v1.85.2** (`main`) · **2008 patches** across **52 apps** · back to [README](README.md)
 
 ---
 
@@ -2452,6 +2452,7 @@
 | **Change app name** | Changes Zalo's launcher display name (for example 'Zalo X0R') without cloning the package.<br><sub>Options: Launcher app name</sub> |
 | **Chat File Keeper** | Experimental: this patch is still being tested and may not work correctly yet. Backs up chat photos, videos, voice messages and files, encrypted, to your own S3 server and shows them again in the chat after Zalo deletes them from its servers. Set up in Zaxor Settings. |
 | **Chat avatar comet** | Draws a customizable animated glowing comet border around avatars in chats and the conversation list. |
+| **Chat entity extractor** | 100% offline extractor in Chat Info and Conversation menu that scans local messages to collect and 1-tap copy Vietnamese bank accounts (STK), phone numbers, links (with phishing alerts), and courier tracking codes. |
 | **Chat focus reader** | Opt-in compact floating pill inside ChatView to hide the composer (and optionally header) for distraction-free reading and jump quickly to the top or latest message. |
 | **Chat heads instead of Android bubbles** | Use Zalo's overlay chat heads rather than native Android bubbles on Android 11 and newer. |
 | **Chat media cache breakdown** | Computes a categorized storage breakdown (Images, Videos, Voice, Stickers, Other) of Zalo's app-private cache in Zaxor Settings. |
@@ -2548,11 +2549,14 @@
 | **Notification history** | Opt-in local notification log (up to 500 entries per account) with search, category filters, copy, and JSON export in Zaxor Settings. |
 | **Notification privacy shield** | Opt-in privacy shield in Zaxor Settings to hide Zalo message previews on the lock screen or rebuild stealth notifications everywhere (stripping avatars, shortcuts, MessagingStyle, actions, and RemoteViews) while keeping active calls untouched. |
 | **Notification rules** | Opt-in keyword and sender allow/block notification filter engine with Vietnamese diacritic-insensitive matching. Allow rules override block rules and active calls are never muted. |
+| **OLED night dimmer** | Per-app OLED ultra-dimmer &amp; warm amber blue-light filter scoped strictly to Zalo Activities with zero overlay permissions, safety-capped dim intensity (max 75%), optional 22:00-06:00 night schedule, and instant live preview. |
 | **Offline chat exporter** | Adds Export chat history (styled offline HTML or plain TXT) to Chat Info and Conversation long-press menu, reading directly from Zalo's local database with zero cloud uploads. |
+| **On-device image OCR** | Zero-bloat on-device text &amp; VietQR bank-account extraction from Zalo photos via message long-press menu and a quick OCR pill inside the full-screen image viewer, with 1-tap copy and Google Lens fallback. |
 | **One-tap Ghost Mode** | Master 1-tap stealth toggle in Zaxor Settings that enables all 6 privacy shields (read receipts, delivery receipts, typing, voice recording, story views, and online status) and restores your prior settings cleanly when turned off. |
 | **Open links in external browser** | Applies Zalo's "Mở bằng trình duyệt web" choice (Settings &gt; Privacy &gt; Chọn cách mở link) to all links, including link-preview video cards, feed and comment links, group board/My Cloud links and scanned QR links. Zalo's own links (zalo.me) still open in Zalo. You must select "Mở bằng trình duyệt web" in that setting; with the default "Mở bằng Zalo" nothing changes. |
 | **Passcode relock grace** | Adds 5, 10 and 30 minute options to Zalo's passcode lock timeout, plus a "When app closes or screen turns off" option that keeps Zalo unlocked while you switch apps and locks it when the screen turns off or Zalo is closed. |
 | **Per-contact sounds** | Assign unique notification alert sounds per contact or VIP group via Chat Info, Conversation long-press menu, and Zaxor Settings. |
+| **Phishing and punycode link guard** | 100% client-side anti-phishing shield that intercepts Punycode/IDN homoglyphs, '@' spoofing, direct .apk downloads, Vietnamese bank/VNeID/Zalo lookalikes, and shortened URLs (with SSRF-hardened HEAD-only destination preview) before opening. |
 | **Quick jump pinned messages** | Enhances the chat pinned-message banner for faster jumping to pinned conversation messages. |
 | **Quick rename in chat header** | Opt-in toggle in Zaxor Settings so long-pressing a 1:1 conversation's title header opens Zalo's native nickname sheet directly. |
 | **Reaction controls** | Opt-in toggles in Zaxor Settings to either hide the chat reaction bar &amp; suppress accidental heart gestures, or add a custom arbitrary Unicode emoji reaction picker button. |

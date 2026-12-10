@@ -27753,7 +27753,7 @@
     "com.zing.zalo": {
       "app_name": "Zalo",
       "package_name": "com.zing.zalo",
-      "our_patch_count": 142,
+      "our_patch_count": 146,
       "external_providers_count": 6,
       "external_providers": [
         {
@@ -55982,7 +55982,7 @@
       ]
     }
   },
-  "total_live_patches": 1936,
+  "total_live_patches": 1940,
   "portfolio_packages_count": 51,
   "source_commit": "8bfb3e7d",
   "status_breakdown": {

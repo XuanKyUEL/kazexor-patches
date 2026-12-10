@@ -434,6 +434,24 @@ public final class ZaxorPrefs {
     public static final String WAVE_V_HIGH_CONTRAST_TIMESTAMPS = "wave_v_high_contrast_timestamps";
     /** Wave V: Clamp floating Mini Chat coordinates inside display bounds after rotation; default on. */
     public static final String WAVE_V_MINICHAT_BOUNDS_GUARD = "wave_v_minichat_bounds_guard";
+    /** Phishing & Punycode link guard master toggle; default on. */
+    public static final String PHISHING_LINK_GUARD = "phishing_link_guard";
+    /** Child of {@link #PHISHING_LINK_GUARD}: resolve shortened URLs via SSRF-hardened HEAD-only check; default on. */
+    public static final String PHISHING_UNSHORTEN_PREVIEW = "phishing_unshorten_preview";
+    /** Offline chat entity extractor (Bank STK, Phone, Links, Tracking) in Chat Info & Conversation menu; default on. */
+    public static final String CHAT_ENTITY_EXTRACTOR = "chat_entity_extractor";
+    /** On-device Image OCR & VietQR decoder in message menu & full-screen viewer; default on. */
+    public static final String IMAGE_OCR_ENABLED = "image_ocr_enabled";
+    /** Child of {@link #IMAGE_OCR_ENABLED}: show quick OCR pill inside full-screen image viewer; default on. */
+    public static final String IMAGE_OCR_VIEWER_BUTTON = "image_ocr_viewer_button";
+    /** Per-app OLED night dimmer & warm amber blue-light filter (opt-in); default off. */
+    public static final String OLED_DIMMER_ENABLED = "oled_dimmer_enabled";
+    /** OLED dimmer black-veil opacity percentage (0-75); default 35. */
+    public static final String OLED_DIMMER_INTENSITY = "oled_dimmer_intensity";
+    /** OLED dimmer warm amber blue-light filter percentage (0-60); default 20. */
+    public static final String OLED_DIMMER_WARMTH = "oled_dimmer_warmth";
+    /** Optional auto-night schedule (22:00-06:00) for OLED night dimmer; default off. */
+    public static final String OLED_DIMMER_AUTO_NIGHT = "oled_dimmer_auto_night";
     /** Global Master Pause: temporarily pauses non-security Zalo X0R tweaks (Biometric Lock stays immune). */
     public static final String MASTER_PAUSE = "zaxor_master_pause";
     /** In-app UI language override for Zalo X0R: "" (Auto), "vi" (Tiếng Việt), "tr" (Türkçe), or "en" (English). */
@@ -472,6 +490,9 @@ public final class ZaxorPrefs {
         } catch (Throwable ignored) { }
         try {
             app.zaxor.extension.zalo.messages.CleanChatList.invalidateCache();
+        } catch (Throwable ignored) { }
+        try {
+            app.zaxor.extension.zalo.ui.OledNightDimmer.refreshAll();
         } catch (Throwable ignored) { }
     }
 

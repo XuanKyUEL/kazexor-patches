@@ -16498,6 +16498,40 @@
       ]
     },
     {
+      "name": "Chat entity extractor",
+      "description": "100% offline extractor in Chat Info and Conversation menu that scans local messages to collect and 1-tap copy Vietnamese bank accounts (STK), phone numbers, links (with phishing alerts), and courier tracking codes.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.zing.zalo",
+          "name": "Zalo",
+          "description": "Fast and reliable messaging, HD voice and video calls, file sharing, and social moments.",
+          "apkFileType": "APKM",
+          "appIconColor": "#0068FF",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "26.12.01",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 32,
+              "description": null
+            },
+            {
+              "version": null,
+              "versionCodes": null,
+              "isExperimental": true,
+              "minSdk": 26,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
       "name": "Chat focus reader",
       "description": "Opt-in compact floating pill inside ChatView to hide the composer (and optionally header) for distraction-free reading and jump quickly to the top or latest message.",
       "default": true,
@@ -69845,6 +69879,40 @@
       "options": []
     },
     {
+      "name": "OLED night dimmer",
+      "description": "Per-app OLED ultra-dimmer & warm amber blue-light filter scoped strictly to Zalo Activities with zero overlay permissions, safety-capped dim intensity (max 75%), optional 22:00-06:00 night schedule, and instant live preview.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.zing.zalo",
+          "name": "Zalo",
+          "description": "Fast and reliable messaging, HD voice and video calls, file sharing, and social moments.",
+          "apkFileType": "APKM",
+          "appIconColor": "#0068FF",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "26.12.01",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 32,
+              "description": null
+            },
+            {
+              "version": null,
+              "versionCodes": null,
+              "isExperimental": true,
+              "minSdk": 26,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
       "name": "OLED night dimmer & 120Hz refresh",
       "description": "Adds an in-window warm/dim OLED comfort filter (with optional dusk-to-dawn auto-night, zero overlay permission) plus 120Hz display refresh selection.",
       "default": true,
@@ -71313,6 +71381,40 @@
               },
               "isExperimental": false,
               "minSdk": 26,
+              "description": null
+            },
+            {
+              "version": null,
+              "versionCodes": null,
+              "isExperimental": true,
+              "minSdk": 26,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "On-device image OCR",
+      "description": "Zero-bloat on-device text & VietQR bank-account extraction from Zalo photos via message long-press menu and a quick OCR pill inside the full-screen image viewer, with 1-tap copy and Google Lens fallback.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.zing.zalo",
+          "name": "Zalo",
+          "description": "Fast and reliable messaging, HD voice and video calls, file sharing, and social moments.",
+          "apkFileType": "APKM",
+          "appIconColor": "#0068FF",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "26.12.01",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 32,
               "description": null
             },
             {
@@ -73879,6 +73981,40 @@
           }
         }
       ]
+    },
+    {
+      "name": "Phishing and punycode link guard",
+      "description": "100% client-side anti-phishing shield that intercepts Punycode/IDN homoglyphs, '@' spoofing, direct .apk downloads, Vietnamese bank/VNeID/Zalo lookalikes, and shortened URLs (with SSRF-hardened HEAD-only destination preview) before opening.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.zing.zalo",
+          "name": "Zalo",
+          "description": "Fast and reliable messaging, HD voice and video calls, file sharing, and social moments.",
+          "apkFileType": "APKM",
+          "appIconColor": "#0068FF",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "26.12.01",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 32,
+              "description": null
+            },
+            {
+              "version": null,
+              "versionCodes": null,
+              "isExperimental": true,
+              "minSdk": 26,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
     },
     {
       "name": "Photo carousel in feed",

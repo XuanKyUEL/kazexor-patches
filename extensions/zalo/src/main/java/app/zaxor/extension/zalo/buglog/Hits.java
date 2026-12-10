@@ -577,4 +577,20 @@ public final class Hits {
     public static void miniChatBoundsRotationGuard() {
         ZaxorLog.hit(Patch.MINI_CHAT_BOUNDS_ROTATION_GUARD);
     }
+
+    public static void phishingAndPunycodeLinkGuard() {
+        ZaxorLog.hit(Patch.PHISHING_AND_PUNYCODE_LINK_GUARD);
+    }
+
+    public static void chatEntityExtractor() {
+        ZaxorLog.hit(Patch.CHAT_ENTITY_EXTRACTOR);
+    }
+
+    public static void onDeviceImageOcr() {
+        ZaxorLog.hit(Patch.ON_DEVICE_IMAGE_OCR);
+    }
+
+    public static void oledNightDimmer() {
+        ZaxorLog.hit(Patch.OLED_NIGHT_DIMMER);
+    }
 }

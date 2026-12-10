@@ -67,6 +67,9 @@ public final class ExternalLinks {
             Activity activity = ZaloEnv.activityOf(contextOf(host));
             if (activity == null) return false;
             String target = UrlCleaner.cleanIfEnabled(activity, trimmed);
+            if (PhishingLinkGuard.isPatchApplied() && PhishingLinkGuard.shouldInterceptLink(activity, target)) {
+                return true;
+            }
             // Handled even when every opener fails: Browser.open then copies the link and says so,
             // which beats silently falling back to Zalo's in-app browser.
             Browser.open(activity, target, Patch.OPEN_LINKS_IN_EXTERNAL_BROWSER);

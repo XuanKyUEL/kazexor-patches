@@ -162,12 +162,17 @@ public class PatchTest {
         }
         assertEquals(Patch.AUTO_SAVE_CHAT_DRAFTS, Patch.ownerOf(waveVClass, "resolveDraftConversationKey"));
         assertEquals(Patch.CLEAN_TEXT_QUICK_COPY, Patch.ownerOf(waveVClass, "isSensitiveClipboardText"));
+        assertEquals(Patch.PHISHING_AND_PUNYCODE_LINK_GUARD, Patch.ownerOf("app.zaxor.extension.zalo.chat.PhishingLinkGuard", "analyzeUrl"));
+        assertEquals(Patch.CHAT_ENTITY_EXTRACTOR, Patch.ownerOf("app.zaxor.extension.zalo.chat.ChatEntityExtractor", "extractEntities"));
+        assertEquals(Patch.ON_DEVICE_IMAGE_OCR, Patch.ownerOf("app.zaxor.extension.zalo.media.ImageOcrTool", "parseVietQrPayload"));
+        assertEquals(Patch.OLED_NIGHT_DIMMER, Patch.ownerOf("app.zaxor.extension.zalo.ui.OledNightDimmer", "computeOverlayColor"));
     }
 
     @Test
     public void settingsPageFeatureMasksAreDistinctSingleBits() throws IllegalAccessException {
         Set<Long> bank1 = new HashSet<>();
         Set<Long> bank2 = new HashSet<>();
+        Set<Long> bank3 = new HashSet<>();
         for (java.lang.reflect.Field f : app.zaxor.extension.zalo.settings.ZaxorSettingsPage.class.getDeclaredFields()) {
             int mods = f.getModifiers();
             if (!Modifier.isStatic(mods) || !Modifier.isFinal(mods) || f.getType() != long.class) continue;
@@ -179,9 +184,13 @@ public class PatchTest {
             } else if (f.getName().startsWith("FEATURE2_")) {
                 assertEquals("not single bit: " + f.getName(), 1, Long.bitCount(bit));
                 assertTrue("duplicate FEATURE2_ bit: " + f.getName(), bank2.add(bit));
+            } else if (f.getName().startsWith("FEATURE3_")) {
+                assertEquals("not single bit: " + f.getName(), 1, Long.bitCount(bit));
+                assertTrue("duplicate FEATURE3_ bit: " + f.getName(), bank3.add(bit));
             }
         }
         assertTrue("expected FEATURE_ bits", bank1.size() >= 50);
         assertTrue("expected FEATURE2_ bits", bank2.size() >= 42);
+        assertTrue("expected FEATURE3_ bits", bank3.size() >= 4);
     }
 }

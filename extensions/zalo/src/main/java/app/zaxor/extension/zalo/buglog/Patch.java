@@ -296,7 +296,11 @@ public enum Patch {
         "chat.WaveVZaloSuite#isTimestampCandidate"),
     MINI_CHAT_BOUNDS_ROTATION_GUARD("mini-chat-bounds-rotation-guard",
         "chat.WaveVZaloSuite#isMiniChatBoundsGuardEnabled",
-        "chat.WaveVZaloSuite#clampOverlayCoordinates");
+        "chat.WaveVZaloSuite#clampOverlayCoordinates"),
+    PHISHING_AND_PUNYCODE_LINK_GUARD("phishing-and-punycode-link-guard", "chat.PhishingLinkGuard"),
+    CHAT_ENTITY_EXTRACTOR("chat-entity-extractor", "chat.ChatEntityExtractor"),
+    ON_DEVICE_IMAGE_OCR("on-device-image-ocr", "media.ImageOcrTool"),
+    OLED_NIGHT_DIMMER("oled-night-dimmer", "ui.OledNightDimmer");
 
     static final String EXTENSION_PACKAGE = "app.zaxor.extension.zalo.";
 
