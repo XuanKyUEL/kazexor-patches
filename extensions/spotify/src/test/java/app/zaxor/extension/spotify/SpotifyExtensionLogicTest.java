@@ -1141,10 +1141,14 @@ public class SpotifyExtensionLogicTest {
     public void waveMClientDiagnosticsIsReadOnlyAndRedactsRawUrlsAndMessages() {
         assertEquals("http response=200; host=api; service=home",
                 SpotifyClientDiagnostics.describeHttpResponse(200, "https://api.spotify.com/home/feed?token=secret123"));
-        assertEquals("http response=401; host=clienttoken; service=v1",
+        assertEquals("http response=200; host=api; service=home",
+                SpotifyClientDiagnostics.describeHttpResponse(200, "https://api.spotify.com/v1/home/feed?token=secret123"));
+        assertEquals("http response=401; host=clienttoken; service=clienttoken",
                 SpotifyClientDiagnostics.describeHttpResponse(401, "https://clienttoken.spotify.com/v1/clienttoken"));
         assertEquals("http response=500; host=other; service=other",
                 SpotifyClientDiagnostics.describeHttpResponse(500, "https://private.internal.tld/secret-path?key=abc"));
+        assertEquals("http response=403; host=other; service=other",
+                SpotifyClientDiagnostics.describeHttpResponse(403, "https://private.internal.tld/home/feed?key=abc"));
         String fail = SpotifyClientDiagnostics.describeHomeFailure(new IllegalStateException("SECRET_TOKEN_XYZ"));
         assertTrue(fail.contains("java.lang.IllegalStateException"));
         assertFalse("Must never leak exception message text", fail.contains("SECRET_TOKEN_XYZ"));
