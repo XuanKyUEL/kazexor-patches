@@ -1,5 +1,5 @@
 # KazeXor Sovereign Work Queue
-updated_at_utc: "2026-12-10T12:52:54Z"
+updated_at_utc: "2026-12-10T13:00:55Z"
 tasks:
   - id: "SOV-01"
     title: "Baseline discovery, recovery refs, and environment audit"

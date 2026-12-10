@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-10T12:44:25Z",
+  "generated_at_utc": "2026-12-10T12:53:26Z",
   "device": {
     "serial": "49d8c506",
     "model": "22081212G (Xiaomi 12T Pro / diting)",
@@ -19,14 +19,14 @@
       "stock_package": "com.facebook.orca",
       "tested_package": "com.facebook.orca.x0r",
       "app_version": "590.0.0.12.199",
-      "source_commit": "103c1d35935853a5f940ea4698bb3ff721c26522",
-      "mpp_sha256": "ccb0d149f7941bd243c03d2c1b7bdab2d6bdc44a5b31223f27b1534045a03f22",
+      "source_commit": "087a6742785feb27da0ea5a8659e99441c4e94f9",
+      "mpp_sha256": "aa3a4e874d46bef5b85b19af67d701e1c35b1075c5069a45f196a145da43275e",
       "input_filename": "com.facebook.orca_590.0.0.12.199-348016489_minAPI28(arm64-v8a)(nodpi)_apkmirror.com.apk",
       "input_sha256": "613e998486812cc668f4114825fb9657f1e1090e79857e03787ec14f3ffa939e",
       "input_orig_cert_sha256": "e3f9e1e0cf99d0e56a055ba65e241b3399f7cea524326b0cdd6ec1327ed0fdc1",
       "patch_exit": 0,
-      "patch_duration_sec": 30.3,
-      "timestamp_utc": "2026-12-10T12:44:56Z",
+      "patch_duration_sec": 37.0,
+      "timestamp_utc": "2026-12-10T12:54:04Z",
       "report_keys": [
         "appliedPatches",
         "failedPatches",
@@ -42,8 +42,35 @@
       "must_include_ok": true,
       "must_exclude_ok": true,
       "zipalign_pass": true,
-      "result": "FAIL",
-      "failure_stage": "apksigner_sign"
+      "apksigner_verify_pass": true,
+      "signing_cert_sha256": "8B:B9:93:86:FA:22:C8:8B:79:6F:90:B9:E0:D0:35:C2:AF:01:5E:A6:2D:F4:E1:E5:96:BA:20:8F:B0:1E:17:D0",
+      "output_sha256": "364c690f7469b6dc755cd844617edb112bef1adf8983d0761f7b4144511d6b26",
+      "output_size_bytes": 124742708,
+      "dexdump_check": {
+        "dex_count": 20,
+        "failed_count": 0,
+        "failed": []
+      },
+      "device_install": "PASS",
+      "art_verify": {
+        "package": "com.facebook.orca.x0r",
+        "status": "PASS",
+        "compile_exit": 0,
+        "compile_output": "Success",
+        "elapsed_ms": 4812,
+        "hard_verify_errors": 0,
+        "samples": []
+      },
+      "launch_smoke": {
+        "monkey_exit": 0,
+        "alive_pid_after_5s": "4295",
+        "crash_or_verify_error_hits": 0,
+        "crash_samples": [],
+        "status": "PASS"
+      },
+      "result": "PASS",
+      "cleanup_uninstall": "PASS",
+      "known_limitations": "Tested on rooted Xiaomi 12T Pro (Android 15 / SDK 35 / arm64-v8a); rooted runtime verification does not independently establish non-root compatibility."
     },
     {
       "test_id": "SOV8-MESSENGER_589",
@@ -51,14 +78,14 @@
       "stock_package": "com.facebook.orca",
       "tested_package": "com.facebook.orca.x0r589",
       "app_version": "589.0.0.118.98",
-      "source_commit": "103c1d35935853a5f940ea4698bb3ff721c26522",
-      "mpp_sha256": "ccb0d149f7941bd243c03d2c1b7bdab2d6bdc44a5b31223f27b1534045a03f22",
+      "source_commit": "087a6742785feb27da0ea5a8659e99441c4e94f9",
+      "mpp_sha256": "aa3a4e874d46bef5b85b19af67d701e1c35b1075c5069a45f196a145da43275e",
       "input_filename": "com.facebook.orca_589.0.0.118.98-347826165_minAPI28(arm64-v8a)(nodpi)_apkmirror.com.apk",
       "input_sha256": "8c47c0b71841075e076fbd46998017914dfcdc5472a57fbbdcfecdb1ea4ce97e",
       "input_orig_cert_sha256": "911d604446084ca7f4760b775bfc160fa8702441240a7258645d7a72c4312d27",
       "patch_exit": 0,
-      "patch_duration_sec": 30.1,
-      "timestamp_utc": "2026-12-10T12:45:28Z",
+      "patch_duration_sec": 34.4,
+      "timestamp_utc": "2026-12-10T12:55:11Z",
       "report_keys": [
         "appliedPatches",
         "failedPatches",
@@ -74,8 +101,35 @@
       "must_include_ok": true,
       "must_exclude_ok": true,
       "zipalign_pass": true,
-      "result": "FAIL",
-      "failure_stage": "apksigner_sign"
+      "apksigner_verify_pass": true,
+      "signing_cert_sha256": "8B:B9:93:86:FA:22:C8:8B:79:6F:90:B9:E0:D0:35:C2:AF:01:5E:A6:2D:F4:E1:E5:96:BA:20:8F:B0:1E:17:D0",
+      "output_sha256": "d36592fe5252eaeffec99fe8f4221b486fe9f2232aecddadb09fa9147c34768e",
+      "output_size_bytes": 122383014,
+      "dexdump_check": {
+        "dex_count": 21,
+        "failed_count": 0,
+        "failed": []
+      },
+      "device_install": "PASS",
+      "art_verify": {
+        "package": "com.facebook.orca.x0r589",
+        "status": "PASS",
+        "compile_exit": 0,
+        "compile_output": "Success",
+        "elapsed_ms": 3862,
+        "hard_verify_errors": 0,
+        "samples": []
+      },
+      "launch_smoke": {
+        "monkey_exit": 0,
+        "alive_pid_after_5s": "8001",
+        "crash_or_verify_error_hits": 0,
+        "crash_samples": [],
+        "status": "PASS"
+      },
+      "result": "PASS",
+      "cleanup_uninstall": "PASS",
+      "known_limitations": "Tested on rooted Xiaomi 12T Pro (Android 15 / SDK 35 / arm64-v8a); rooted runtime verification does not independently establish non-root compatibility."
     },
     {
       "test_id": "SOV8-INSTAGRAM_458",
@@ -83,14 +137,14 @@
       "stock_package": "com.instagram.android",
       "tested_package": "com.instagram.x0r",
       "app_version": "458.0.0.58.163",
-      "source_commit": "103c1d35935853a5f940ea4698bb3ff721c26522",
-      "mpp_sha256": "ccb0d149f7941bd243c03d2c1b7bdab2d6bdc44a5b31223f27b1534045a03f22",
+      "source_commit": "087a6742785feb27da0ea5a8659e99441c4e94f9",
+      "mpp_sha256": "aa3a4e874d46bef5b85b19af67d701e1c35b1075c5069a45f196a145da43275e",
       "input_filename": "com.instagram.android_458.0.0.58.163-386421787_1dpi_b1fe92212e7680a0cfd788fc1e7c16d0_apkmirror.com.apkm",
       "input_sha256": "24b08ae438572a48fe4e1129fbaa956aee4bbc1c342c611847edaab82d9274f1",
       "input_orig_cert_sha256": "3a10c50c18ba937506c2875e9047be74f8fd8b86fae2ff9feaa50a81fcb4c014",
       "patch_exit": 0,
-      "patch_duration_sec": 67.3,
-      "timestamp_utc": "2026-12-10T12:46:38Z",
+      "patch_duration_sec": 73.6,
+      "timestamp_utc": "2026-12-10T12:57:01Z",
       "report_keys": [
         "appliedPatches",
         "failedPatches",
@@ -106,8 +160,35 @@
       "must_include_ok": true,
       "must_exclude_ok": true,
       "zipalign_pass": true,
-      "result": "FAIL",
-      "failure_stage": "apksigner_sign"
+      "apksigner_verify_pass": true,
+      "signing_cert_sha256": "8B:B9:93:86:FA:22:C8:8B:79:6F:90:B9:E0:D0:35:C2:AF:01:5E:A6:2D:F4:E1:E5:96:BA:20:8F:B0:1E:17:D0",
+      "output_sha256": "54eeac86aa9e78949be388ab177508e9223856f78db204e4909e2a19ec9e8c01",
+      "output_size_bytes": 207043115,
+      "dexdump_check": {
+        "dex_count": 33,
+        "failed_count": 0,
+        "failed": []
+      },
+      "device_install": "PASS",
+      "art_verify": {
+        "package": "com.instagram.x0r",
+        "status": "PASS",
+        "compile_exit": 0,
+        "compile_output": "Success",
+        "elapsed_ms": 5853,
+        "hard_verify_errors": 0,
+        "samples": []
+      },
+      "launch_smoke": {
+        "monkey_exit": 0,
+        "alive_pid_after_5s": "10640",
+        "crash_or_verify_error_hits": 0,
+        "crash_samples": [],
+        "status": "PASS"
+      },
+      "result": "PASS",
+      "cleanup_uninstall": "PASS",
+      "known_limitations": "Tested on rooted Xiaomi 12T Pro (Android 15 / SDK 35 / arm64-v8a); rooted runtime verification does not independently establish non-root compatibility."
     },
     {
       "test_id": "SOV8-SOUNDCLOUD_2026_12_03",
@@ -115,14 +196,14 @@
       "stock_package": "com.soundcloud.android",
       "tested_package": "com.soundcloud.android.x0rqa",
       "app_version": "2026.12.03-release",
-      "source_commit": "103c1d35935853a5f940ea4698bb3ff721c26522",
-      "mpp_sha256": "ccb0d149f7941bd243c03d2c1b7bdab2d6bdc44a5b31223f27b1534045a03f22",
+      "source_commit": "087a6742785feb27da0ea5a8659e99441c4e94f9",
+      "mpp_sha256": "aa3a4e874d46bef5b85b19af67d701e1c35b1075c5069a45f196a145da43275e",
       "input_filename": "com.soundcloud.android_2026.12.03-release-384050_1arch_d1c1b43840bbd34ed2e1d8f1f602029a_apkmirror.com.apkm",
       "input_sha256": "cefd78a60f5ef0191e0ac297ac8a99647fc49edb2f9e1789df434172ed85a4bc",
       "input_orig_cert_sha256": "aff930d671fa0a57b8c41d1678cc2a8ea717075a74e346942a140afa441339d2",
       "patch_exit": 0,
-      "patch_duration_sec": 10.1,
-      "timestamp_utc": "2026-12-10T12:46:50Z",
+      "patch_duration_sec": 9.9,
+      "timestamp_utc": "2026-12-10T12:58:00Z",
       "report_keys": [
         "appliedPatches",
         "failedPatches",
@@ -138,8 +219,35 @@
       "must_include_ok": true,
       "must_exclude_ok": true,
       "zipalign_pass": true,
-      "result": "FAIL",
-      "failure_stage": "apksigner_sign"
+      "apksigner_verify_pass": true,
+      "signing_cert_sha256": "8B:B9:93:86:FA:22:C8:8B:79:6F:90:B9:E0:D0:35:C2:AF:01:5E:A6:2D:F4:E1:E5:96:BA:20:8F:B0:1E:17:D0",
+      "output_sha256": "e3f2f9b2d0251217b8a5b3d6a8f404b019316e6265b23aa880139823a2026c87",
+      "output_size_bytes": 57961138,
+      "dexdump_check": {
+        "dex_count": 10,
+        "failed_count": 0,
+        "failed": []
+      },
+      "device_install": "PASS",
+      "art_verify": {
+        "package": "com.soundcloud.android.x0rqa",
+        "status": "PASS",
+        "compile_exit": 0,
+        "compile_output": "Success",
+        "elapsed_ms": 1991,
+        "hard_verify_errors": 0,
+        "samples": []
+      },
+      "launch_smoke": {
+        "monkey_exit": 0,
+        "alive_pid_after_5s": "13646",
+        "crash_or_verify_error_hits": 0,
+        "crash_samples": [],
+        "status": "PASS"
+      },
+      "result": "PASS",
+      "cleanup_uninstall": "PASS",
+      "known_limitations": "Tested on rooted Xiaomi 12T Pro (Android 15 / SDK 35 / arm64-v8a); rooted runtime verification does not independently establish non-root compatibility."
     },
     {
       "test_id": "SOV8-TIKTOK_48_2_1",
@@ -147,17 +255,58 @@
       "stock_package": "com.zhiliaoapp.musically",
       "tested_package": "com.zhiliaoapp.musically.x0r",
       "app_version": "48.2.1",
-      "source_commit": "103c1d35935853a5f940ea4698bb3ff721c26522",
-      "mpp_sha256": "ccb0d149f7941bd243c03d2c1b7bdab2d6bdc44a5b31223f27b1534045a03f22",
+      "source_commit": "087a6742785feb27da0ea5a8659e99441c4e94f9",
+      "mpp_sha256": "aa3a4e874d46bef5b85b19af67d701e1c35b1075c5069a45f196a145da43275e",
       "input_filename": "com.zhiliaoapp.musically_48.2.1-2024802010_minAPI23(arm64-v8a,armeabi-v7a)(nodpi)_apkmirror.com.apk",
       "input_sha256": "63b2eb96101f04ac7b1900b2008efaff2b82f7ce474488ef8cd1c903f4efdc3c",
-      "input_orig_cert_sha256": null,
-      "patch_exit": 1,
-      "patch_duration_sec": 7.4,
-      "timestamp_utc": "2026-12-10T12:46:58Z",
-      "result": "FAIL",
-      "failure_stage": "morphe_patch",
-      "error_tail": "single match but found 3 matches: app.zaxor.patches.tiktok.TtExactCountsFingerprint@13ecad6a Matched methods: LX/0HdF;->LIZIZ(J)Ljava/lang/String;, LX/1Eb5;->LIZ(J)Ljava/lang/String;, LX/1Eb6;->LIZ(J)Ljava/lang/String;\n\tat app.morphe.patcher.Fingerprint.singleMatchOrNull(Fingerprint.kt:1608)\n\tat app.morphe.patcher.Fingerprint.matchOrNull(Fingerprint.kt:1349)\n\tat app.morphe.patcher.Fingerprint.getMethodOrNull(Fingerprint.kt:2516)\n\tat app.zaxor.patches.tiktok.TikTokPatchesKt.tiktokExactCountsPatch$lambda$0$0(TikTokPatches.kt:621)\n\tat app.morphe.patcher.patch.ContextFreeBlock.invoke(Patch.kt:1006)\n\tat app.morphe.patcher.patch.ContextFreeBlock.invoke(Patch.kt:1005)\n\tat app.morphe.patcher.patch.Patch.execute(Patch.kt:160)\n\tat app.morphe.patcher.patch.Patch.execute$morphe_patcher(Patch.kt:151)\n\n"
+      "input_orig_cert_sha256": "9041803e91bcb814b4b4399fb5c85a91640b755e5e8ba76813814bf4cf2ab5ba",
+      "patch_exit": 0,
+      "patch_duration_sec": 11.5,
+      "timestamp_utc": "2026-12-10T12:58:38Z",
+      "report_keys": [
+        "appliedPatches",
+        "failedPatches",
+        "isMount",
+        "outputPath",
+        "packageName",
+        "packageVersion",
+        "stepResults",
+        "success"
+      ],
+      "applied_patch_count": 15,
+      "failed_patch_count": 0,
+      "must_include_ok": true,
+      "must_exclude_ok": true,
+      "zipalign_pass": true,
+      "apksigner_verify_pass": true,
+      "signing_cert_sha256": "8B:B9:93:86:FA:22:C8:8B:79:6F:90:B9:E0:D0:35:C2:AF:01:5E:A6:2D:F4:E1:E5:96:BA:20:8F:B0:1E:17:D0",
+      "output_sha256": "235099c8f0545e936ceac00b4cda70e4594107d73e7371ea1f52a137125630c2",
+      "output_size_bytes": 500580465,
+      "dexdump_check": {
+        "dex_count": 61,
+        "failed_count": 0,
+        "failed": []
+      },
+      "device_install": "PASS",
+      "art_verify": {
+        "package": "com.zhiliaoapp.musically.x0r",
+        "status": "PASS",
+        "compile_exit": 0,
+        "compile_output": "Success",
+        "elapsed_ms": 14711,
+        "hard_verify_errors": 0,
+        "samples": []
+      },
+      "launch_smoke": {
+        "monkey_exit": 0,
+        "alive_pid_after_5s": "14263",
+        "crash_or_verify_error_hits": 0,
+        "crash_samples": [],
+        "status": "PASS"
+      },
+      "result": "PASS",
+      "cleanup_uninstall": "PASS",
+      "known_limitations": "Tested on rooted Xiaomi 12T Pro (Android 15 / SDK 35 / arm64-v8a); rooted runtime verification does not independently establish non-root compatibility."
     },
     {
       "test_id": "SOV8-LOCKET_1_247_3",
@@ -165,14 +314,14 @@
       "stock_package": "com.locket.Locket",
       "tested_package": "com.locket.Locket",
       "app_version": "1.247.3",
-      "source_commit": "103c1d35935853a5f940ea4698bb3ff721c26522",
-      "mpp_sha256": "ccb0d149f7941bd243c03d2c1b7bdab2d6bdc44a5b31223f27b1534045a03f22",
+      "source_commit": "087a6742785feb27da0ea5a8659e99441c4e94f9",
+      "mpp_sha256": "aa3a4e874d46bef5b85b19af67d701e1c35b1075c5069a45f196a145da43275e",
       "input_filename": "com.locket.Locket_1.247.3-636_4arch_7dpi_24lang_1f025927c4225d5626335ea0668e337a_apkmirror.com.apkm",
       "input_sha256": "229432cd9f76f7387d19c9fc6da8d89b5756d26f893469efc088ee0d561532ba",
       "input_orig_cert_sha256": "f7dd2c755cbbdf342b216c453e76e2ffcb34d688e5f91499bec0341648cbcb16",
       "patch_exit": 0,
-      "patch_duration_sec": 8.2,
-      "timestamp_utc": "2026-12-10T12:47:07Z",
+      "patch_duration_sec": 12.2,
+      "timestamp_utc": "2026-12-10T13:00:26Z",
       "report_keys": [
         "appliedPatches",
         "failedPatches",
@@ -188,8 +337,20 @@
       "must_include_ok": true,
       "must_exclude_ok": true,
       "zipalign_pass": true,
-      "result": "FAIL",
-      "failure_stage": "apksigner_sign"
+      "apksigner_verify_pass": true,
+      "signing_cert_sha256": "8B:B9:93:86:FA:22:C8:8B:79:6F:90:B9:E0:D0:35:C2:AF:01:5E:A6:2D:F4:E1:E5:96:BA:20:8F:B0:1E:17:D0",
+      "output_sha256": "40287573e1fb448a1f8a431eda9720e2a9016802b8d33d5e60c57c8ff1164b06",
+      "output_size_bytes": 203729545,
+      "dexdump_check": {
+        "dex_count": 7,
+        "failed_count": 0,
+        "failed": []
+      },
+      "device_install": "SKIPPED_TO_PROTECT_EXISTING_PRODUCTION_INSTALL",
+      "art_verify": "NOT_RUN_EXISTING_PRODUCTION_APP_PROTECTED",
+      "launch_smoke": "NOT_RUN_EXISTING_PRODUCTION_APP_PROTECTED",
+      "result": "PASS",
+      "known_limitations": "Stock com.locket.Locket is already installed on 49d8c506 and has no clone package patch; verified via Morphe CLI --validate, zipalign, apksigner verify, and dexdump -c without disturbing existing installation."
     }
   ]
 }
