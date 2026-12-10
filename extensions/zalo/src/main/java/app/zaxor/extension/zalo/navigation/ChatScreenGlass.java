@@ -163,6 +163,17 @@ public final class ChatScreenGlass {
         return new int[] { left, Math.max(left, right) };
     }
 
+    /**
+     * Pure horizontal shift for the composer's right action (exposed for unit tests): the
+     * {@code alignShift} that puts it under the header's right button, unless that is more than
+     * about one composer button (48dp) either way. Then the header anchor is not above the
+     * composer's right slot (a wrong anchor, for example after a Zalo update), and following it
+     * would drag the button over its neighbours, so {@code defaultShift} is kept instead.
+     */
+    static float resolveComposerActionShift(float alignShift, float defaultShift, float density) {
+        return Math.abs(alignShift) > 48f * density ? defaultShift : alignShift;
+    }
+
     /** Creates a multi-layer specular Liquid Glass drawable usable on bars, chips, and sheets. */
     public static Drawable createSurfaceDrawable(Context context, boolean dark, boolean softBlur,
             GlassConfig config, float cornerRadiusDp, boolean highLegibility) {
@@ -359,8 +370,12 @@ public final class ChatScreenGlass {
 
     static View find(View root, String idName) {
         if (root == null || idName == null) return null;
-        int id = root.getResources().getIdentifier(idName, "id", root.getContext().getPackageName());
+        int id = resolveId(root, idName);
         return id == 0 ? null : root.findViewById(id);
+    }
+
+    static int resolveId(View root, String idName) {
+        return root.getResources().getIdentifier(idName, "id", root.getContext().getPackageName());
     }
 
     static void clearBackground(View view) {
@@ -459,6 +474,7 @@ public final class ChatScreenGlass {
         final View attachBtn = find(composerView, "new_chat_input_btn_attach");
         final View voiceBtn = find(composerView, "new_chat_input_btn_show_voice");
         final View headerRef = header;
+        final int trailingButtonId = resolveId(header, "actionbar_btn_trailing_1");
         final View initialBack = headerButton(header, "getLeadingButton");
         final View initialTitle = headerButton(header, "getMiddleTitleItem");
         final View initialSubtitle = headerButton(header, "getMiddleSubTitleItem");
@@ -475,7 +491,7 @@ public final class ChatScreenGlass {
                 return true;
             }
             boolean dark = ZaloUi.isDarkMode(ctx, root);
-            View rightHeaderBtn = findHeaderRightButton(headerRef);
+            View rightHeaderBtn = findHeaderRightButton(headerRef, trailingButtonId);
 
             if (headerRef.isShown() && headerRef.getWidth() > 0 && headerRef.getHeight() > 0) {
                 View backBtn = initialBack != null && initialBack.isShown()
@@ -526,7 +542,8 @@ public final class ChatScreenGlass {
                         int headerCenterX = rightBtnLoc[0] + rightHeaderBtn.getWidth() / 2;
                         int baseActionCenterX = actionBtnLoc[0] + rightAction.getWidth() / 2
                             - Math.round(rightAction.getTranslationX());
-                        shiftX = headerCenterX - baseActionCenterX;
+                        shiftX = resolveComposerActionShift(
+                            headerCenterX - baseActionCenterX, shiftX, density);
                     }
                     if (rightAction.getTranslationX() != shiftX) {
                         rightAction.setTranslationX(shiftX);
@@ -599,18 +616,32 @@ public final class ChatScreenGlass {
     /**
      * Resolves the rightmost trailing action button in Zalo's chat {@code ZdsActionBar} without
      * relying on version-specific obfuscated {@code ChatView} field names.
+     *
+     * <p>This must never call {@code ZdsActionBar.getTrailingButton()}. That getter is lazy: its
+     * first call creates an empty button ({@code actionbar_btn_trailing_1}) and inserts it first
+     * in the header's trailing row. The chat screen never uses that button; it appends its own
+     * {@code ChatViewActionBarButton}s instead. Once laid out, the empty button would become the
+     * anchor, leaving the right circle empty beside the real actions and pulling the composer's
+     * right button onto its neighbours. So the chat actions are scanned first, and trailing
+     * button 1 is only used if Zalo itself already created and shows it.
      */
-    private static View findHeaderRightButton(View header) {
-        View trailing = headerButton(header, "getTrailingButton");
-        if (trailing != null && trailing.isShown() && trailing.getWidth() > 0) {
-            return trailing;
-        }
+    static View findHeaderRightButton(View header) {
+        return findHeaderRightButton(header, header == null ? 0 : resolveId(header, "actionbar_btn_trailing_1"));
+    }
+
+    /**
+     * Same as {@link #findHeaderRightButton(View)}, with trailing button 1's id already resolved:
+     * the pre-draw runs every frame, and resolving an id by name each time is wasted work.
+     */
+    static View findHeaderRightButton(View header, int trailingButtonId) {
         if (!(header instanceof ViewGroup)) return null;
         int[] bestRight = new int[] { Integer.MIN_VALUE };
         View[] bestView = new View[1];
         int[] loc = new int[2];
         findRightmostChatAction((ViewGroup) header, loc, bestRight, bestView);
-        return bestView[0];
+        if (bestView[0] != null) return bestView[0];
+        View trailing = trailingButtonId == 0 ? null : header.findViewById(trailingButtonId);
+        return trailing != null && trailing.isShown() && trailing.getWidth() > 0 ? trailing : null;
     }
 
     private static void findRightmostChatAction(ViewGroup group, int[] loc, int[] bestRight, View[] bestView) {
@@ -753,6 +784,27 @@ public final class ChatScreenGlass {
             int circleSize = dp(40);
             circle(0, back, circleSize);
             circle(2, rightBtn, circleSize);
+            if (rightBtn == null && titleAnchor != null && titleAnchor.isShown()) {
+                // A chat with no header action keeps its title pill. With no right circle to stop
+                // at, it ends a small margin before the header's right edge (the header fills the
+                // wrapper this strip covers). It is centred on the back circle, or else on the
+                // title's column: Zalo stacks the subtitle under the title, so the title alone sits
+                // above the header's centre whenever a subtitle shows.
+                titleAnchor.getLocationInWindow(position);
+                int left = (position[0] - origin[0]) - dp(6);
+                int centerY = (position[1] - origin[1]) + titleAnchor.getHeight() / 2;
+                View column = titleAnchor.getParent() instanceof View ? (View) titleAnchor.getParent() : null;
+                if (back != null && back.isShown()) {
+                    left = pieces[0].getRight() + dp(5);
+                    centerY = pieces[0].getTop() + pieces[0].getHeight() / 2;
+                } else if (column != null && column.getHeight() > 0) {
+                    column.getLocationInWindow(position);
+                    centerY = (position[1] - origin[1]) + column.getHeight() / 2;
+                }
+                int pillHeight = Math.round(circleSize * 1.15f);
+                place(1, left, centerY - pillHeight / 2, getWidth() - dp(8) - left, pillHeight);
+                return;
+            }
             if (titleAnchor == null || !titleAnchor.isShown() || rightBtn == null || !rightBtn.isShown()
                     || !(rightBtn.getParent() instanceof ViewGroup)) {
                 place(1, 0, 0, 0, 0);

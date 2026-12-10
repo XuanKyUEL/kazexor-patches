@@ -71,4 +71,17 @@ public class ChatScreenGlassTest {
         int[] collapsed = ChatScreenGlass.computeComposerPillBounds(100, 120, 108, 12);
         assertEquals(collapsed[0], collapsed[1]);
     }
+
+    @Test
+    public void composerActionFollowsTheHeaderOnlyWithinAboutOneButton() {
+        float density = 3f;
+        float fallback = 12f;
+        // Up to 48dp either way the action lines up under the header's right button.
+        assertEquals(-30f, ChatScreenGlass.resolveComposerActionShift(-30f, fallback, density), 0f);
+        assertEquals(-144f, ChatScreenGlass.resolveComposerActionShift(-144f, fallback, density), 0f);
+        assertEquals(144f, ChatScreenGlass.resolveComposerActionShift(144f, fallback, density), 0f);
+        // Further than that the anchor is not above the composer's right slot: keep the default.
+        assertEquals(fallback, ChatScreenGlass.resolveComposerActionShift(-145f, fallback, density), 0f);
+        assertEquals(fallback, ChatScreenGlass.resolveComposerActionShift(180f, fallback, density), 0f);
+    }
 }
