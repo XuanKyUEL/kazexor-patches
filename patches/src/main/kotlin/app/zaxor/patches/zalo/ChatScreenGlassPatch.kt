@@ -31,7 +31,7 @@ private object SearchGlobalV3CreateViewFingerprint : Fingerprint(
 @Suppress("unused")
 val chatScreenGlassPatch = patch(
     name = "Chat screen glass",
-    description = "Opt-in Liquid Glass & Soft Blur styling for Chat screen header/composer and Global Search bar plus pulsing Unread Glow halo on dock tabs, while preserving all native buttons.",
+    description = "Full Liquid Glass & Soft Blur engine for Chat header/composer, Global Search bar, Main top bar, and Glass dialogs plus pulsing Unread Glow halo on dock tabs, while preserving all native buttons.",
     default = true,
 ) {
     compatibleWith(Compatibility(

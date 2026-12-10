@@ -193,6 +193,11 @@ public final class ConversationMenuRegistry {
         return false;
     }
 
+    /** Baked to {@code true} by {@code InboxFilterChipsPatch} when applied. */
+    public static boolean isChatTagsPatchApplied() {
+        return false;
+    }
+
     private static volatile boolean defaultsRegistered;
 
     /** Best-effort display title extractor from a Zalo conversation row model, falling back to convId. */
@@ -228,6 +233,7 @@ public final class ConversationMenuRegistry {
                 if (isPerContactSoundPatchApplied()) tryRegister("app.zaxor.extension.zalo.sound.PerContactSounds", "registerConversationMenu");
                 if (isRemindersPatchApplied()) tryRegister("app.zaxor.extension.zalo.chat.MessageReminders", "registerConversationMenu");
                 if (isChatEntityExtractorPatchApplied()) tryRegister("app.zaxor.extension.zalo.chat.ChatEntityExtractor", "registerConversationMenu");
+                if (isChatTagsPatchApplied()) tryRegister("app.zaxor.extension.zalo.messages.ChatTags", "registerMenuContributor");
             } finally {
                 defaultsRegistered = true;
             }

@@ -55,6 +55,7 @@ import app.zaxor.extension.zalo.chat.RecallHistory;
 import app.zaxor.extension.zalo.chat.RecallHistoryPage;
 import app.zaxor.extension.zalo.chat.StickerSendGuard;
 import app.zaxor.extension.zalo.extras.ZaxorExtras;
+import app.zaxor.extension.zalo.messages.ChatTags;
 import app.zaxor.extension.zalo.messages.CleanChatList;
 import app.zaxor.extension.zalo.chat.ChatOptions;
 import app.zaxor.extension.zalo.messages.FastNotifications;
@@ -67,6 +68,7 @@ import app.zaxor.extension.zalo.messages.NotificationPrivacyShield;
 import app.zaxor.extension.zalo.messages.NotificationRules;
 import app.zaxor.extension.zalo.messages.NotificationRulesPage;
 import app.zaxor.extension.zalo.messages.OfficialAccounts;
+import app.zaxor.extension.zalo.navigation.ChatBubbleGlass;
 import app.zaxor.extension.zalo.navigation.ChatScreenGlass;
 import app.zaxor.extension.zalo.navigation.NavigationTabs;
 import app.zaxor.extension.zalo.navigation.NavigationTabsPage;
@@ -81,6 +83,7 @@ import app.zaxor.extension.zalo.ui.ChatAvatarComet;
 import app.zaxor.extension.zalo.ui.HighRefreshRate;
 import app.zaxor.extension.zalo.ui.MessageShield;
 import app.zaxor.extension.zalo.ui.RecentsPrivacy;
+import app.zaxor.extension.zalo.ui.VietnameseLunarCalendar;
 import app.zaxor.extension.zalo.ui.ZaloForm;
 import app.zaxor.extension.zalo.ui.ZaloUi;
 import app.zaxor.extension.zalo.update.UpdateChecker;
@@ -1461,13 +1464,17 @@ public final class ZaxorSettingsPage {
             String liquidGlassLabel = vietnamese ? "Thanh điều hướng kính lỏng" : "Liquid glass navigation bar";
             LinearLayout glassGroup = ZaloUi.linkedRows(list, context, darkMode);
             View[] customizeItem = { null };
-            View[] screenGlassChildren = { null, null, null };
+            View[] screenGlassChildren = { null, null, null, null, null, null };
             boolean glassOn = prefs.getBoolean(ZaxorPrefs.LIQUID_GLASS_NAV, true);
             ZaloUi.toggleRow(glassGroup, context, liquidGlassLabel, "magic_stick",
                 glassOn, darkMode, (button, checked) -> {
                 if (customizeItem[0] != null) ZaloUi.setChildRowVisible(list, customizeItem[0], checked, true);
-                for (View child : screenGlassChildren) {
-                    if (child != null) ZaloUi.setChildRowVisible(list, child, checked, true);
+                boolean chatGlassCur = prefs.getBoolean(ZaxorPrefs.CHAT_SCREEN_GLASS, true);
+                for (int idx = 0; idx < screenGlassChildren.length; idx++) {
+                    View child = screenGlassChildren[idx];
+                    if (child == null) continue;
+                    boolean show = checked && ((idx != 1 && idx != 5) || chatGlassCur);
+                    ZaloUi.setChildRowVisible(list, child, show, true);
                 }
                 if (prefs.getBoolean(ZaxorPrefs.LIQUID_GLASS_NAV, true) == checked) return;
                 prefs.edit().putBoolean(ZaxorPrefs.LIQUID_GLASS_NAV, checked).apply();
@@ -1475,31 +1482,77 @@ public final class ZaxorSettingsPage {
             });
             customizeItem[0] = addLiquidGlassCustomizeRow(glassGroup, context, darkMode, vietnamese);
             customizeItem[0].setVisibility(glassOn ? View.VISIBLE : View.GONE);
+
+            String stretchLabel = vietnamese ? "Kính dock co giãn đàn hồi khi chạm" : "Elastic glass stretch on dock touch";
+            String stretchNote = vietnamese
+                ? "Lớp kính bên dưới thanh dock giãn mềm và nảy nhẹ khi chạm (giữ nguyên độ nét biểu tượng tab)"
+                : "Tactile capsule stretch & spring bounce behind dock tabs on touch while icons stay crisp";
+            screenGlassChildren[3] = ZaloUi.toggleRow(glassGroup, context, stretchLabel, "magic_stick",
+                prefs.getBoolean(ZaxorPrefs.LIQUID_GLASS_DOCK_STRETCH, true), darkMode,
+                (button, checked) -> prefs.edit().putBoolean(ZaxorPrefs.LIQUID_GLASS_DOCK_STRETCH, checked).apply());
+            ZaloUi.setRowNote(ZaloUi.rowTitle(screenGlassChildren[3]), stretchLabel, stretchNote, darkMode);
+            SettingsSearch.tagKeywords(screenGlassChildren[3], "dock glass stretch bounce elastic co gian dan hoi kinh dock");
+            screenGlassChildren[3].setVisibility(glassOn ? View.VISIBLE : View.GONE);
+
             if ((features2 & FEATURE2_CHAT_SCREEN_GLASS) != 0) {
-                boolean chatGlassOn = prefs.getBoolean(ZaxorPrefs.CHAT_SCREEN_GLASS, false);
-                String chatGlassLabel = vietnamese ? "Kính lỏng cho màn hình Chat & Tìm kiếm" : "Liquid glass on Chat & Global Search";
+                boolean chatGlassOn = prefs.getBoolean(ZaxorPrefs.CHAT_SCREEN_GLASS, true);
+                String chatGlassLabel = vietnamese ? "Kính lỏng toàn diện (Chat, Tìm kiếm & Thanh đầu)" : "Full Liquid Glass (Chat, Search & Top bar)";
                 String chatGlassNote = vietnamese
-                    ? "Phủ kính trong suốt lên thanh tiêu đề, khung soạn tin và thanh tìm kiếm (giữ nguyên nút Quay lại)"
-                    : "Applies liquid glass to Chat header/composer and Global Search bar (preserves native Back button)";
+                    ? "Phủ kính lỏng khúc xạ & viền sáng lên thanh tiêu đề, khung soạn tin, thanh tìm kiếm và hộp thoại (giữ nguyên nút Quay lại)"
+                    : "Applies live refractive Liquid Glass & specular sheen to Chat header/composer, Global Search, Top bar, and dialogs (preserves Back button)";
                 screenGlassChildren[0] = ZaloUi.toggleRow(glassGroup, context, chatGlassLabel, "magic_stick",
                     chatGlassOn, darkMode, (button, checked) -> {
                         prefs.edit().putBoolean(ZaxorPrefs.CHAT_SCREEN_GLASS, checked).apply();
+                        ChatScreenGlass.refreshAll(context);
                         if (screenGlassChildren[1] != null) {
                             ZaloUi.setChildRowVisible(list, screenGlassChildren[1], checked, true);
                         }
+                        if (screenGlassChildren[5] != null) {
+                            ZaloUi.setChildRowVisible(list, screenGlassChildren[5], checked, true);
+                        }
                     });
                 ZaloUi.setRowNote(ZaloUi.rowTitle(screenGlassChildren[0]), chatGlassLabel, chatGlassNote, darkMode);
-                SettingsSearch.tagKeywords(screenGlassChildren[0], "liquid glass chat search header composer kinh long tim kiem");
+                SettingsSearch.tagKeywords(screenGlassChildren[0], "liquid glass chat search header composer top bar dialog kinh long toan dien tim kiem");
 
                 String softBlurLabel = vietnamese ? "Hiệu ứng kính mờ nhẹ (Soft Blur)" : "Soft Blur glass preset";
                 String softBlurNote = vietnamese
-                    ? "Tăng độ trong suốt và viền sáng nhẹ cho các thanh kính lỏng ở Chat & Tìm kiếm"
-                    : "Softer translucent surface and refined hairline border on Chat & Search glass bars";
+                    ? "Tăng độ mờ nền êm và độ trong suốt cho toàn bộ thanh kính lỏng (Chat, Tìm kiếm, Thanh lọc & Hộp thoại)"
+                    : "Softer translucent surface, deeper blur, and refined specular rim across Chat, Search, Filter bar & dialogs";
                 screenGlassChildren[1] = ZaloUi.toggleRow(glassGroup, context, softBlurLabel, "magic_stick",
                     ChatScreenGlass.isSoftBlurEnabled(context), darkMode,
-                    (button, checked) -> prefs.edit().putBoolean(ZaxorPrefs.LIQUID_GLASS_SOFT_BLUR, checked).apply());
+                    (button, checked) -> {
+                        prefs.edit().putBoolean(ZaxorPrefs.LIQUID_GLASS_SOFT_BLUR, checked).apply();
+                        ChatScreenGlass.refreshAll(context);
+                        InboxFilter.refreshGlassTheme(context);
+                    });
                 ZaloUi.setRowNote(ZaloUi.rowTitle(screenGlassChildren[1]), softBlurLabel, softBlurNote, darkMode);
                 SettingsSearch.tagKeywords(screenGlassChildren[1], "soft blur glass blur nhe kinh mo");
+
+                String statusBarLabel = vietnamese ? "Thanh trạng thái trong suốt (Status Bar Glass)" : "Transparent glass status bar";
+                String statusBarNote = vietnamese
+                    ? "Đồng bộ thanh trạng thái trong suốt không nháy icon trên đầu màn hình Kính lỏng"
+                    : "Edge-to-edge transparent status bar with flicker-free Light/Dark icon contrast";
+                screenGlassChildren[5] = ZaloUi.toggleRow(glassGroup, context, statusBarLabel, "magic_stick",
+                    prefs.getBoolean(ZaxorPrefs.LIQUID_GLASS_STATUS_BAR, true), darkMode,
+                    (button, checked) -> {
+                        prefs.edit().putBoolean(ZaxorPrefs.LIQUID_GLASS_STATUS_BAR, checked).apply();
+                        ChatScreenGlass.refreshAll(context);
+                    });
+                ZaloUi.setRowNote(ZaloUi.rowTitle(screenGlassChildren[5]), statusBarLabel, statusBarNote, darkMode);
+                SettingsSearch.tagKeywords(screenGlassChildren[5], "status bar transparent glass thanh trang thai trong suot");
+
+                String bubbleGlassLabel = vietnamese ? "Bong bóng tin nhắn kính mờ (Bubble Glass)" : "Frosted glass chat bubbles";
+                String bubbleGlassNote = vietnamese
+                    ? "Biến khung tin nhắn thành kính mờ viền sáng để hình nền chat xuyên qua dịu mắt (áp dụng tức thì)"
+                    : "Translucent frosted-glass message bubbles with specular rim so custom chat wallpapers shine through";
+                screenGlassChildren[4] = ZaloUi.toggleRow(glassGroup, context, bubbleGlassLabel, "chat",
+                    ChatBubbleGlass.isEnabled(context), darkMode,
+                    (button, checked) -> {
+                        prefs.edit().putBoolean(ZaxorPrefs.CHAT_BUBBLE_GLASS, checked).apply();
+                        ChatScreenGlass.refreshAll(context);
+                    });
+                ZaloUi.setRowNote(ZaloUi.rowTitle(screenGlassChildren[4]), bubbleGlassLabel, bubbleGlassNote, darkMode);
+                SettingsSearch.tagKeywords(screenGlassChildren[4], "bubble glass chat frosted nen glass bong bong kinh mo hinh nen");
 
                 String glowLabel = vietnamese ? "Hào quang nhấp nháy tab có tin chưa đọc" : "Pulsing unread glow on glass dock";
                 String glowNote = vietnamese
@@ -1517,6 +1570,8 @@ public final class ZaxorSettingsPage {
                 screenGlassChildren[0].setVisibility(glassOn ? View.VISIBLE : View.GONE);
                 screenGlassChildren[1].setVisibility((glassOn && chatGlassOn) ? View.VISIBLE : View.GONE);
                 screenGlassChildren[2].setVisibility(glassOn ? View.VISIBLE : View.GONE);
+                screenGlassChildren[4].setVisibility(glassOn ? View.VISIBLE : View.GONE);
+                screenGlassChildren[5].setVisibility((glassOn && chatGlassOn) ? View.VISIBLE : View.GONE);
             }
         }
         if ((features & FEATURE_SEARCH_CONTACTS_GRID) != 0) {
@@ -1744,20 +1799,94 @@ public final class ZaxorSettingsPage {
         }
         if ((features & FEATURE_INBOX_FILTER_CHIPS) != 0) {
             LinearLayout chipGroup = ZaloUi.linkedRows(list, context, darkMode);
-            String chipLabel = vietnamese ? "Thanh lọc nhanh Tin nhắn" : "Inbox filter chips";
+            String chipLabel = vietnamese ? "Tab phân loại chat & Tem chat" : "Chat filter tabs & Custom tags";
             String chipNote = vietnamese
-                ? "Hiện thanh lọc Tất cả · Chưa đọc · Cá nhân · Nhóm · Người lạ · OA ở đầu danh sách Tin nhắn"
-                : "Show All · Unread · Direct · Groups · Strangers · OA filter chips at top of Messages";
-            View[] defFilterRowRef = { null };
+                ? "Thanh lọc kính lỏng (Tất cả · Chưa đọc · Cá nhân · Nhóm · Người lạ · OA) + Tem chat tùy chỉnh & đếm tin chưa đọc"
+                : "Liquid Glass filter tabs (All · Unread · Direct · Groups · Strangers · OA) + custom colored Chat Tags & live unread counts";
+            boolean chipMasterOn = prefs.getBoolean(ZaxorPrefs.INBOX_FILTER_CHIPS, true);
+            boolean tagsOn = prefs.getBoolean(ZaxorPrefs.CHAT_TAGS_ENABLED, true);
+            View[] chipChildren = new View[6];
             View chipRow = ZaloUi.toggleRow(chipGroup, context, chipLabel, "grid_view",
-                prefs.getBoolean(ZaxorPrefs.INBOX_FILTER_CHIPS, true), darkMode,
+                chipMasterOn, darkMode,
                 (button, checked) -> {
                     InboxFilter.setEnabled(context, checked);
-                    if (defFilterRowRef[0] != null) ZaloUi.setChildRowVisible(list, defFilterRowRef[0], checked, true);
+                    boolean curTags = prefs.getBoolean(ZaxorPrefs.CHAT_TAGS_ENABLED, true);
+                    for (int idx = 0; idx < chipChildren.length; idx++) {
+                        View child = chipChildren[idx];
+                        if (child == null) continue;
+                        boolean show = checked && (idx < 4 || curTags);
+                        ZaloUi.setChildRowVisible(list, child, show, true);
+                    }
                 });
             ZaloUi.setRowNote(ZaloUi.rowTitle(chipRow), chipLabel, chipNote, darkMode);
-            defFilterRowRef[0] = addDefaultInboxFilterRow(chipGroup, context, darkMode, vietnamese);
-            defFilterRowRef[0].setVisibility(prefs.getBoolean(ZaxorPrefs.INBOX_FILTER_CHIPS, true) ? View.VISIBLE : View.GONE);
+            SettingsSearch.tagKeywords(chipRow, "inbox filter tab phan loai chat tem chat tag badge unread kinh long");
+
+            chipChildren[0] = addDefaultInboxFilterRow(chipGroup, context, darkMode, vietnamese);
+
+            String countLabel = vietnamese ? "Đếm số tin chưa đọc trên từng tab" : "Show unread counts on filter tabs";
+            String countNote = vietnamese
+                ? "Hiển thị số lượng hội thoại chưa đọc ngay cạnh tên tab và tem chat (VD: Nhóm · 3)"
+                : "Displays live unread conversation counts next to each tab and chat tag (e.g. Groups · 3)";
+            chipChildren[1] = ZaloUi.toggleRow(chipGroup, context, countLabel, "notif",
+                prefs.getBoolean(ZaxorPrefs.INBOX_FILTER_SHOW_COUNTS, true), darkMode,
+                (button, checked) -> InboxFilter.setShowCountsEnabled(context, checked));
+            ZaloUi.setRowNote(ZaloUi.rowTitle(chipChildren[1]), countLabel, countNote, darkMode);
+            SettingsSearch.tagKeywords(chipChildren[1], "inbox filter count unread badge dem so chua doc tab");
+
+            String filterGlassLabel = vietnamese ? "Kính lỏng cho thanh lọc tin nhắn" : "Liquid Glass inbox filter bar";
+            String filterGlassNote = vietnamese
+                ? "Phủ kính lỏng khúc xạ trực tiếp khi cuộn danh sách hội thoại phía sau thanh tab phân loại"
+                : "Renders live refractive Liquid Glass behind the filter bar as conversations scroll beneath it";
+            chipChildren[2] = ZaloUi.toggleRow(chipGroup, context, filterGlassLabel, "magic_stick",
+                prefs.getBoolean(ZaxorPrefs.INBOX_FILTER_GLASS, true), darkMode,
+                (button, checked) -> InboxFilter.setGlassBarEnabled(context, checked));
+            ZaloUi.setRowNote(ZaloUi.rowTitle(chipChildren[2]), filterGlassLabel, filterGlassNote, darkMode);
+            SettingsSearch.tagKeywords(chipChildren[2], "liquid glass inbox filter bar kinh long thanh loc");
+
+            String tagLabel = vietnamese ? "Tem chat tùy chỉnh (Chạy 100% nội bộ)" : "Local custom Chat Tags";
+            String tagNote = vietnamese
+                ? "Tự tạo tem màu (VIP, Công việc, Khách hàng...) gắn khi nhấn giữ hội thoại & lọc ngay trên thanh tab — không cần Zalo Business"
+                : "Create custom colored tags, assign on chat long-press, and filter on the tab bar — works offline on any account";
+            chipChildren[3] = ZaloUi.toggleRow(chipGroup, context, tagLabel, "grid_view",
+                tagsOn, darkMode,
+                (button, checked) -> {
+                    ChatTags.setEnabled(context, checked);
+                    if (chipChildren[4] != null) ZaloUi.setChildRowVisible(list, chipChildren[4], checked, true);
+                    if (chipChildren[5] != null) ZaloUi.setChildRowVisible(list, chipChildren[5], checked, true);
+                });
+            ZaloUi.setRowNote(ZaloUi.rowTitle(chipChildren[3]), tagLabel, tagNote, darkMode);
+            SettingsSearch.tagKeywords(chipChildren[3], "chat tag tem chat phan loai nhan mau custom local business");
+
+            String badgeLabel = vietnamese ? "Hiện tem màu ngay trên dòng hội thoại" : "Show colored tag pills on chat rows";
+            String badgeNote = vietnamese
+                ? "Gắn viên thuốc tem màu nhỏ gọn đầu dòng xem trước tin nhắn trong danh sách hội thoại"
+                : "Displays compact colored tag pills at the start of each tagged conversation preview row";
+            chipChildren[4] = ZaloUi.toggleRow(chipGroup, context, badgeLabel, "chat",
+                prefs.getBoolean(ZaxorPrefs.CHAT_TAGS_SHOW_ROW_BADGE, true), darkMode,
+                (button, checked) -> ChatTags.setRowBadgeEnabled(context, checked));
+            ZaloUi.setRowNote(ZaloUi.rowTitle(chipChildren[4]), badgeLabel, badgeNote, darkMode);
+            SettingsSearch.tagKeywords(chipChildren[4], "tem chat badge pill row preview nhan mau dong chat");
+
+            String manageTitle = vietnamese ? "Quản lý tem chat (Tạo / Sửa màu tem)" : "Manage chat tags (Create / Recolor)";
+            View manageRow = ZaloUi.row(context, manageTitle, ZaloUi.zdsIcon(context, "setting", darkMode), true, darkMode, null);
+            TextView manageLabel = ZaloUi.rowTitle(manageRow);
+            Runnable updateTagCountNote = () -> {
+                int count = ChatTags.getTags(context).size();
+                String note = vietnamese
+                    ? count + " tem đang bật · Nhấn giữ hội thoại để gắn tem"
+                    : count + " active tag(s) · Long-press any chat to assign";
+                ZaloUi.setRowNote(manageLabel, manageTitle, note, ZaloUi.secondaryText(darkMode));
+            };
+            updateTagCountNote.run();
+            manageRow.setOnClickListener(view -> ChatTags.showManagerDialog(context, darkMode, vietnamese, updateTagCountNote));
+            SettingsSearch.tagKeywords(manageRow, "manage chat tags tem chat tao sua xoa mau phan loai");
+            chipGroup.addView(manageRow);
+            chipChildren[5] = manageRow;
+
+            for (int idx = 0; idx < chipChildren.length; idx++) {
+                boolean show = chipMasterOn && (idx < 4 || tagsOn);
+                chipChildren[idx].setVisibility(show ? View.VISIBLE : View.GONE);
+            }
         }
         if ((features2 & FEATURE2_UNLOCK_CHAT_LABELS) != 0) {
             String labelTitle = vietnamese ? "Mở khóa thẻ phân loại hội thoại (Nhãn chat)" : "Unlock conversation labels & filter";
@@ -2032,6 +2161,17 @@ public final class ZaxorSettingsPage {
                     | FEATURE2_CUSTOM_CHAT_WALLPAPER | FEATURE2_FORCE_HIGH_REFRESH_RATE)) != 0
                 || (features3 & FEATURE3_OLED_NIGHT_DIMMER) != 0) {
             ZaloUi.addGroup(list, context, vietnamese ? "Giao diện" : "Appearance", darkMode);
+        }
+        try {
+            String lunarTitle = vietnamese ? "Lịch Âm Việt Nam (Xem lịch tháng)" : "Vietnamese Lunar Calendar";
+            String lunarNote = VietnameseLunarCalendar.today().fullLabel(vietnamese);
+            View lunarRow = ZaloUi.row(context, lunarTitle, ZaloUi.zdsIcon(context, "auto_clockwise", darkMode), true, darkMode, null);
+            ZaloUi.setRowNote(ZaloUi.rowTitle(lunarRow), lunarTitle, lunarNote, ZaloUi.secondaryText(darkMode));
+            lunarRow.setOnClickListener(view -> VietnameseLunarCalendar.showCalendarDialog(context, darkMode, vietnamese));
+            SettingsSearch.tagKeywords(lunarRow, "am lich viet nam lunar calendar tet mung 1 ram can chi lich thang");
+            list.addView(lunarRow);
+        } catch (RuntimeException | LinkageError failure) {
+            ZaxorLog.swallowedOnce(Patch.CORE, "ZaxorSettingsPage", "lunar calendar row failed", failure);
         }
         if ((features2 & FEATURE2_CUSTOM_CHAT_TEXT_COLOR) != 0) {
             try {

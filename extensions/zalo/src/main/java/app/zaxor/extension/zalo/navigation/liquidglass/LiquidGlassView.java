@@ -87,7 +87,7 @@ public class LiquidGlassView extends FrameLayout {
     private float specStrength = 1f;
     private boolean adaptiveLens = true;
     private boolean lensHairline;
-    private OnTouchListener touchObserver;
+    private final java.util.List<OnTouchListener> touchObservers = new java.util.ArrayList<>(2);
     /** Straight-alpha ARGB over the glass on API 31+. */
     private int glassTint = 0x24FFFFFF;
     /** Straight-alpha ARGB fill below API 31. */
@@ -209,7 +209,15 @@ public class LiquidGlassView extends FrameLayout {
 
     /** Sees every touch on the glass before its children do (the tab bar consumes them). */
     public void setTouchObserver(OnTouchListener observer) {
-        touchObserver = observer;
+        touchObservers.clear();
+        if (observer != null) touchObservers.add(observer);
+    }
+
+    /** Registers an additional touch observer without replacing existing observers (e.g. tab indicator + dock stretch). */
+    public void addTouchObserver(OnTouchListener observer) {
+        if (observer != null && !touchObservers.contains(observer)) {
+            touchObservers.add(observer);
+        }
     }
 
     public void setBlurRadius(float radiusPx) {
@@ -400,7 +408,9 @@ public class LiquidGlassView extends FrameLayout {
 
     @Override
     public boolean dispatchTouchEvent(MotionEvent event) {
-        if (touchObserver != null) touchObserver.onTouch(this, event);
+        for (int i = 0; i < touchObservers.size(); i++) {
+            touchObservers.get(i).onTouch(this, event);
+        }
         if (pressEffect && isEnabled()) {
             switch (event.getActionMasked()) {
                 case MotionEvent.ACTION_DOWN:

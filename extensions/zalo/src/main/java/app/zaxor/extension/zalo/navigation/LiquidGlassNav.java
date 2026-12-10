@@ -94,6 +94,35 @@ public final class LiquidGlassNav {
         }
     }
 
+    /**
+     * Applies the user's current Liquid Glass configuration to an auxiliary bar surface
+     * (Chat header/composer, Global Search bar, or Inbox Filter bar), honoring Soft Blur mode.
+     */
+    public static void styleSurface(LiquidGlassView view, Context context, boolean dark, boolean softBlur) {
+        if (view == null || context == null) return;
+        try {
+            GlassConfig config = GlassConfig.fromPrefs(context);
+            if (softBlur) {
+                GlassConfig soft = config.copy();
+                soft.blurDp = Math.min(GlassConfig.MAX_BLUR_DP + 4, soft.blurDp + 4);
+                soft.refractDp = Math.max(4, Math.round(soft.refractDp * 0.72f));
+                soft.tintLight = Math.max(12, Math.round(soft.tintLight * 0.84f));
+                soft.tintDark = Math.max(10, Math.round(soft.tintDark * 0.84f));
+                applyLook(view, context, soft, dark);
+            } else {
+                applyLook(view, context, config, dark);
+            }
+            applyThemeEdge(view, dark);
+        } catch (RuntimeException | LinkageError failure) {
+            ZaxorLog.swallowedOnce(Patch.CHAT_SCREEN_GLASS, TAG, "surface glass styling failed", failure);
+        }
+    }
+
+    /** Resolves the theme-aligned opaque base colour behind glass surfaces for backdrop capture. */
+    public static int resolveBackdropBaseColor(View anchor, Context context) {
+        return baseColor(anchor, context);
+    }
+
     /** Recreates the Activity so the main screen is inflated again with the new setting. */
     public static void recreateAfterChange(Context context) {
         Activity activity = ZaloEnv.activityOf(context);
@@ -116,6 +145,12 @@ public final class LiquidGlassNav {
                     ZaxorLog.swallowedOnce(Patch.LIQUID_GLASS_NAVIGATION_BAR, TAG, "live config update failed", failure);
                 }
             }
+            try {
+                ChatScreenGlass.refreshAll(context);
+            } catch (RuntimeException | LinkageError ignored) { }
+            try {
+                app.zaxor.extension.zalo.messages.InboxFilter.refreshGlassTheme(context);
+            } catch (RuntimeException | LinkageError ignored) { }
         } catch (RuntimeException | LinkageError failure) {
             ZaxorLog.e(Patch.LIQUID_GLASS_NAVIGATION_BAR, TAG, "applyConfig failed", failure);
         }
@@ -397,6 +432,11 @@ public final class LiquidGlassNav {
                         ZaxorLog.swallowedOnce(Patch.LIQUID_GLASS_NAVIGATION_BAR, TAG, "tab indicator failed", failure);
                     }
                 }
+                try {
+                    DockGlassStretch.install(view);
+                } catch (RuntimeException | LinkageError failure) {
+                    ZaxorLog.swallowedOnce(Patch.LIQUID_GLASS_NAVIGATION_BAR, TAG, "dock stretch failed", failure);
+                }
                 frame.addView(view, index, glassParams);
             } catch (RuntimeException failure) {
                 // Put the original bar back where it was before giving up.
@@ -406,6 +446,9 @@ public final class LiquidGlassNav {
                 throw failure;
             }
             glass = view;
+            try {
+                ChatScreenGlass.attachMainTopBar(frame, pager);
+            } catch (RuntimeException | LinkageError ignored) { }
             view.addOnAttachStateChangeListener(new View.OnAttachStateChangeListener() {
                 @Override
                 public void onViewAttachedToWindow(View attached) {
@@ -430,6 +473,7 @@ public final class LiquidGlassNav {
             if (glass == null) return;
             applyLook(glass, tab.getContext(), config, ZaloUi.isDarkMode(tab.getContext()));
             if (indicator != null) indicator.applyConfig(config);
+            DockGlassStretch.refreshTheme(glass);
         }
 
         void applyInset(int bottomInset) {

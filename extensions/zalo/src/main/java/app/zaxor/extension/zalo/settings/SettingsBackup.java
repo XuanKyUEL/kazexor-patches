@@ -159,6 +159,10 @@ public final class SettingsBackup extends Fragment {
             ZaxorPrefs.SEARCH_RECENT_CONTACTS_GRID,
             ZaxorPrefs.READ_ONLY_CHATS,
             ZaxorPrefs.INBOX_FILTER_CHIPS,
+            ZaxorPrefs.INBOX_FILTER_SHOW_COUNTS,
+            ZaxorPrefs.INBOX_FILTER_GLASS,
+            ZaxorPrefs.CHAT_TAGS_ENABLED,
+            ZaxorPrefs.CHAT_TAGS_SHOW_ROW_BADGE,
             ZaxorPrefs.HIDE_ME_QR_WALLET,
             ZaxorPrefs.HIDE_ME_ZCLOUD,
             ZaxorPrefs.HIDE_ME_BUSINESS_TOOLS,
@@ -223,6 +227,10 @@ public final class SettingsBackup extends Fragment {
             ZaxorPrefs.INSTANT_DELETE_FOR_ME,
             ZaxorPrefs.THANOS_DELETE_EFFECT,
             ZaxorPrefs.CHAT_SCREEN_GLASS,
+            ZaxorPrefs.LIQUID_GLASS_DOCK_STRETCH,
+            ZaxorPrefs.CHAT_BUBBLE_GLASS,
+            ZaxorPrefs.LIQUID_GLASS_STATUS_BAR,
+            ZaxorPrefs.VIETNAMESE_LUNAR_CALENDAR,
             ZaxorPrefs.LIQUID_GLASS_SOFT_BLUR,
             ZaxorPrefs.LIQUID_GLASS_UNREAD_GLOW,
             ZaxorPrefs.HIDE_REACTION_BAR,
@@ -309,6 +317,7 @@ public final class SettingsBackup extends Fragment {
             ZaxorPrefs.CALL_RECORDING_AUDIO_CODEC,
             ZaxorPrefs.SETTINGS_LABEL,
             ZaxorPrefs.DEFAULT_INBOX_FILTER,
+            ZaxorPrefs.CHAT_TAGS_DEFINITIONS_JSON,
             ZaxorPrefs.DEFAULT_PHOTO_QUALITY,
             ZaxorPrefs.INLINE_TRANSLATOR_LANG,
             ZaxorPrefs.AUTO_REPLY_MESSAGE,
@@ -462,6 +471,9 @@ public final class SettingsBackup extends Fragment {
                 }
                 if (ZaxorPrefs.LANGUAGE_OVERRIDE.equals(key)) {
                     return ZaxorPrefs.normalizeLanguageOverride(s);
+                }
+                if (ZaxorPrefs.CHAT_TAGS_DEFINITIONS_JSON.equals(key)) {
+                    return app.zaxor.extension.zalo.messages.ChatTags.sanitizeDefinitionsJson(s);
                 }
                 String safeStr = stripUnsafeChars(s);
                 return safeStr.length() <= 512 ? safeStr : safeStr.substring(0, 512);
@@ -814,6 +826,8 @@ public final class SettingsBackup extends Fragment {
                             app.zaxor.extension.zalo.ui.OledNightDimmer.refreshAll();
                             app.zaxor.extension.zalo.ui.ChatFocusReader.refreshAll();
                             app.zaxor.extension.zalo.appearance.ChatWallpaper.refreshAll();
+                            app.zaxor.extension.zalo.messages.ChatTags.invalidateCache();
+                            app.zaxor.extension.zalo.navigation.LiquidGlassNav.applyConfig(activity);
                             app.zaxor.extension.zalo.messages.InboxFilter.resetSessionDefault();
                             app.zaxor.extension.zalo.chat.StickerSendGuard.reset();
                             app.zaxor.extension.zalo.messages.NotificationCooldown.reset();

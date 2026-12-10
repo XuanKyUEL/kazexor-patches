@@ -39,7 +39,7 @@ private object InboxMessagesListFingerprint : Fingerprint(
 @Suppress("unused")
 val inboxFilterChipsPatch = patch(
     name = "Inbox filter chips",
-    description = "Adds a quick horizontal filter bar (All, Unread, Direct, Groups, Strangers, OA) at the top of the Messages tab, toggleable in Zaxor Settings.",
+    description = "Adds a Liquid Glass horizontal filter bar (All, Unread, Direct, Groups, Strangers, OA) with live unread counters and local custom Chat Tags (Tem chat) at the top of Messages and in conversation long-press menus.",
     default = true,
 ) {
     compatibleWith(Compatibility(
@@ -56,6 +56,8 @@ val inboxFilterChipsPatch = patch(
 
     execute {
         registerApplied(PatchId.INBOX_FILTER_CHIPS)
+        installSharedConversationMenuHook(PatchId.INBOX_FILTER_CHIPS)
+        enableConversationMenuContributor("isChatTagsPatchApplied")
         check(MessagesViewCreateViewFingerprint.matchAll(1..1).size == 1)
         check(InboxMessagesListFingerprint.matchAll(1..1).size == 1)
 

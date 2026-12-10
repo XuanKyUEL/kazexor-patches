@@ -161,6 +161,18 @@ public final class ZaxorPrefs {
     public static final String SETTINGS_LABEL = "settings_label";
     /** Show horizontal filter chips bar at top of Messages tab; default on. */
     public static final String INBOX_FILTER_CHIPS = "inbox_filter_chips";
+    /** Show live unread counters on Inbox filter chips & custom tag tabs; default on. */
+    public static final String INBOX_FILTER_SHOW_COUNTS = "inbox_filter_show_counts";
+    /** Apply Liquid Glass lens/blur styling to the Inbox filter bar when Liquid Glass is active; default on. */
+    public static final String INBOX_FILTER_GLASS = "inbox_filter_glass";
+    /** Enable local custom Chat Tags ("Tem chat") in filter tabs, long-press menu, and chat list; default on. */
+    public static final String CHAT_TAGS_ENABLED = "chat_tags_enabled";
+    /** Show colored Tem chat pill badges directly on conversation rows in Messages list; default on. */
+    public static final String CHAT_TAGS_SHOW_ROW_BADGE = "chat_tags_show_row_badge";
+    /** Portable JSON array of user-defined custom chat tags (id, name, color). */
+    public static final String CHAT_TAGS_DEFINITIONS_JSON = "chat_tags_definitions_json";
+    /** Per-account prefix storing conversation -> tag-id list mappings (device-local, excluded from backup). */
+    public static final String CHAT_TAGS_ASSIGNMENTS_PREFIX = "chat_tags_assign:";
     /** Hide QR Wallet row in Personal tab (TabMeView); default off. */
     public static final String HIDE_ME_QR_WALLET = "hide_me_qr_wallet";
     /** Hide zCloud row in Personal tab (TabMeView); default off. */
@@ -342,8 +354,16 @@ public final class ZaxorPrefs {
     public static final String INSTANT_DELETE_FOR_ME = "instant_delete_for_me";
     /** Play Thanos dust particle disintegration effect when deleting chat messages; opt-in default off. */
     public static final String THANOS_DELETE_EFFECT = "thanos_delete_effect";
-    /** Apply Liquid Glass lens to Chat header/composer & Global Search screens; opt-in default off. */
+    /** Apply Liquid Glass lens to Chat header/composer & Global Search screens; default on when Liquid Glass is enabled. */
     public static final String CHAT_SCREEN_GLASS = "chat_screen_glass";
+    /** Elastic touch-stretch capsule on the Liquid Glass navigation dock (icons stay sharp); default on. */
+    public static final String LIQUID_GLASS_DOCK_STRETCH = "liquid_glass_dock_stretch";
+    /** Translucent frosted-glass message bubbles over custom chat wallpapers; opt-in default off. */
+    public static final String CHAT_BUBBLE_GLASS = "chat_bubble_glass";
+    /** Transparent edge-to-edge status bar synced to Light/Dark icons when Liquid Glass is active; default on. */
+    public static final String LIQUID_GLASS_STATUS_BAR = "liquid_glass_status_bar";
+    /** Offline Vietnamese Lunar Calendar display & modal toggle; default on in Vietnamese locale. */
+    public static final String VIETNAMESE_LUNAR_CALENDAR = "vietnamese_lunar_calendar";
     /** Soft blur preset ("Blur nhẹ") for Liquid Glass bars; opt-in default off. */
     public static final String LIQUID_GLASS_SOFT_BLUR = "liquid_glass_soft_blur";
     /** Pulsing radial glow halo behind unread tab badges in Liquid Glass dock; opt-in default off. */
@@ -493,6 +513,15 @@ public final class ZaxorPrefs {
         } catch (Throwable ignored) { }
         try {
             app.zaxor.extension.zalo.ui.OledNightDimmer.refreshAll();
+        } catch (Throwable ignored) { }
+        try {
+            app.zaxor.extension.zalo.messages.ChatTags.invalidateCache();
+        } catch (Throwable ignored) { }
+        try {
+            app.zaxor.extension.zalo.navigation.ChatScreenGlass.refreshAll(context);
+        } catch (Throwable ignored) { }
+        try {
+            app.zaxor.extension.zalo.messages.InboxFilter.refreshGlassTheme(context);
         } catch (Throwable ignored) { }
     }
 

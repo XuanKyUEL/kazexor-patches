@@ -54,4 +54,58 @@ public class InboxFilterTest {
         assertEquals(InboxFilter.Mode.GROUPS, InboxFilter.parseMode(" GROUPS "));
         assertEquals(InboxFilter.Mode.OA, InboxFilter.parseMode("oa"));
     }
+
+    @Test
+    public void formatsChipLabelsWithLiveUnreadCounts() {
+        assertEquals("Nh\u00f3m", InboxFilter.formatChipLabel("Nh\u00f3m", 0, true));
+        assertEquals("Nh\u00f3m", InboxFilter.formatChipLabel("Nh\u00f3m", 5, false));
+        assertEquals("Nh\u00f3m \u00b7 5", InboxFilter.formatChipLabel("Nh\u00f3m", 5, true));
+        assertEquals("Ch\u01b0a \u0111\u1ecdc \u00b7 99+", InboxFilter.formatChipLabel("Ch\u01b0a \u0111\u1ecdc", 120, true));
+    }
+
+    @Test
+    public void accumulatesUnreadCountsAcrossBuiltInModesAndCustomTags() {
+        int[] modeUnread = new int[InboxFilter.Mode.values().length];
+        java.util.Map<String, Integer> tagUnread = new java.util.LinkedHashMap<>();
+
+        // Unread direct with 2 tags
+        InboxFilter.recordUnreadRow(modeUnread, tagUnread, true, false, false, false,
+            java.util.Arrays.asList("vip", "work"));
+        // Read group with tag (must NOT increment unread counts)
+        InboxFilter.recordUnreadRow(modeUnread, tagUnread, false, true, false, false,
+            java.util.Collections.singletonList("vip"));
+        // Unread group with work tag
+        InboxFilter.recordUnreadRow(modeUnread, tagUnread, true, true, false, false,
+            java.util.Collections.singletonList("work"));
+        // Unread stranger
+        InboxFilter.recordUnreadRow(modeUnread, tagUnread, true, false, true, false,
+            java.util.Collections.emptyList());
+        // Unread OA
+        InboxFilter.recordUnreadRow(modeUnread, tagUnread, true, false, false, true,
+            java.util.Collections.emptyList());
+
+        InboxFilter.CountSnapshot snap = new InboxFilter.CountSnapshot(modeUnread, tagUnread);
+        assertEquals(0, snap.unreadFor(InboxFilter.Mode.ALL));
+        assertEquals(4, snap.unreadFor(InboxFilter.Mode.UNREAD));
+        assertEquals(1, snap.unreadFor(InboxFilter.Mode.DIRECT));
+        assertEquals(1, snap.unreadFor(InboxFilter.Mode.GROUPS));
+        assertEquals(1, snap.unreadFor(InboxFilter.Mode.STRANGERS));
+        assertEquals(1, snap.unreadFor(InboxFilter.Mode.OA));
+        assertEquals(1, snap.unreadForTag("vip"));
+        assertEquals(2, snap.unreadForTag("work"));
+        assertEquals(0, snap.unreadForTag("family"));
+    }
+
+    @Test
+    public void sortsFilteredRowsPinnedFirstThenNewestThenStableIndex() {
+        // Pinned older chat beats unpinned newer chat
+        assertTrue(InboxFilter.compareRowEntries(true, 1000L, 5, false, 9000L, 0) < 0);
+        assertTrue(InboxFilter.compareRowEntries(false, 9000L, 0, true, 1000L, 5) > 0);
+        // Same pin status: newer timestamp wins
+        assertTrue(InboxFilter.compareRowEntries(true, 5000L, 3, true, 2000L, 1) < 0);
+        assertTrue(InboxFilter.compareRowEntries(false, 5000L, 3, false, 8000L, 1) > 0);
+        // Tie on pin & timestamp: preserves original index order
+        assertTrue(InboxFilter.compareRowEntries(false, 5000L, 1, false, 5000L, 4) < 0);
+        assertEquals(0, InboxFilter.compareRowEntries(true, 5000L, 2, true, 5000L, 2));
+    }
 }

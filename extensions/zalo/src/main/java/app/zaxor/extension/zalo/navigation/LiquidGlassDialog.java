@@ -171,6 +171,7 @@ public final class LiquidGlassDialog {
         dialog.setOnDismissListener(view -> backdrop.stop());
         Window window = dialog.getWindow();
         if (window != null) window.setBackgroundDrawable(new ColorDrawable(0x00000000));
+        ChatScreenGlass.applyDialogGlass(dialog, box, context, dark);
         refresh(true);
         dialog.show();
         if (window != null) {
@@ -212,6 +213,9 @@ public final class LiquidGlassDialog {
         } catch (RuntimeException | LinkageError failure) {
             ZaxorLog.swallowedOnce(Patch.LIQUID_GLASS_NAVIGATION_BAR, TAG, "preview indicator failed", failure);
         }
+        try {
+            DockGlassStretch.install(pill);
+        } catch (RuntimeException | LinkageError ignored) { }
 
         FrameLayout.LayoutParams pillParams = new FrameLayout.LayoutParams(
             ViewGroup.LayoutParams.MATCH_PARENT, dp(46), Gravity.BOTTOM);
@@ -642,8 +646,8 @@ public final class LiquidGlassDialog {
             drag = vi ? "Kéo giọt kính để chuyển mục" : "Drag the drop to switch tabs";
             dragNote = vi ? "Cần bật giọt kính" : "Needs the glass drop";
             press = vi ? "Hiệu ứng khi nhấn" : "Press effect";
-            note = vi ? "Thay đổi áp dụng ngay cho thanh điều hướng, không cần khởi động lại."
-                : "Changes apply to the navigation bar right away, no restart needed.";
+            note = vi ? "Thay đổi áp dụng ngay cho thanh điều hướng, kính lỏng Chat/Tìm kiếm & thanh lọc tin nhắn."
+                : "Changes apply immediately to the navigation bar, Chat/Search glass, and inbox filter bar.";
             defaults = vi ? "Mặc định" : "Default";
             cancel = vi ? "Huỷ" : "Cancel";
             apply = vi ? "Áp dụng" : "Apply";

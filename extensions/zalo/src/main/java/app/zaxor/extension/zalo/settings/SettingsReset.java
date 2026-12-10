@@ -66,6 +66,9 @@ public final class SettingsReset {
         app.zaxor.extension.zalo.messages.FastNotifications.onSettingsReset(context);
         app.zaxor.extension.zalo.messages.SmartAutoReply.resetState();
         app.zaxor.extension.zalo.messages.NotificationRules.invalidateCache();
+        app.zaxor.extension.zalo.messages.ChatTags.invalidateCache();
+        app.zaxor.extension.zalo.navigation.LiquidGlassNav.applyConfig(context);
+        app.zaxor.extension.zalo.messages.InboxFilter.resetSessionDefault();
         app.zaxor.extension.zalo.ui.ChatFocusReader.refreshAll();
         app.zaxor.extension.zalo.ui.OledNightDimmer.refreshAll();
 
