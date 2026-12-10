@@ -1,7 +1,7 @@
 {
-  "created_at": "2026-12-10T19:37:23",
-  "description": "## [1.97.0-dev.3](https://github.com/k4z3x0r/kazexor-patches/compare/v1.97.0-dev.2...v1.97.0-dev.3) (2026-12-10)\n\n### ✨ New Features\n\n* **netflix:** replace libnfkill.so with clean-room W^X BTI/PAC libkxguard.so & PatchCatalogExporter ([0e73cd3](https://github.com/k4z3x0r/kazexor-patches/commit/0e73cd3496cdcf0f50bb5ec28a6443f05e5624de))",
-  "download_url": "https://github.com/k4z3x0r/kazexor-patches/releases/download/v1.97.0-dev.3/patches-1.97.0-dev.3.mpp",
+  "created_at": "2026-12-10T19:45:23",
+  "description": "## [1.98.0](https://github.com/k4z3x0r/kazexor-patches/compare/v1.97.0...v1.98.0) (2026-12-10)\n\n### ✨ New Features\n\n* **netflix:** replace libnfkill.so with clean-room W^X BTI/PAC libkxguard.so & PatchCatalogExporter ([0e73cd3](https://github.com/k4z3x0r/kazexor-patches/commit/0e73cd3496cdcf0f50bb5ec28a6443f05e5624de))",
+  "download_url": "https://github.com/k4z3x0r/kazexor-patches/releases/download/v1.98.0/patches-1.98.0.mpp",
   "signature_download_url": "",
-  "version": "1.97.0-dev.3"
+  "version": "1.98.0"
 }
