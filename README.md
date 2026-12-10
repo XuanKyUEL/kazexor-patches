@@ -9,7 +9,7 @@
     <img src="https://img.shields.io/github/v/release/k4z3x0r/kazexor-patches?style=for-the-badge&logo=github&color=6366F1&label=Release" alt="Latest Release">
   </a>
   <a href="https://github.com/k4z3x0r/kazexor-patches/actions/workflows/ci.yml">
-    <img src="https://img.shields.io/github/actions/workflow/status/k4z3x0r/kazexor-patches/ci.yml?branch=main&style=for-the-badge&logo=githubactions&label=CI%20%E2%80%A2%2014%20Gates" alt="CI Status">
+    <img src="https://img.shields.io/github/actions/workflow/status/k4z3x0r/kazexor-patches/ci.yml?branch=main&style=for-the-badge&logo=githubactions&label=CI%20%E2%80%A2%2018%20Gates" alt="CI Status">
   </a>
   <a href="LICENSE">
     <img src="https://img.shields.io/github/license/k4z3x0r/kazexor-patches?style=for-the-badge&color=10B981&label=License" alt="GPL-3.0 License">
@@ -68,7 +68,7 @@
 | **Adaptive UI Engine** | **Aurora X0R v4.0** across all 49 apps &middot; `0.25×` AGSL GPU shader &middot; **14 Themes** &middot; **WCAG 2.2 AA** &middot; `AuroraPerformanceGovernor` &middot; `X0R1` CRC32 share codes |
 | **Global Localization** | **222 Genuinely Distinct Languages** (+ **26 regional/script variants** = **248 locales**) including **17 full RTL locales** &middot; **50,592** validated strings (`248 × 204`) &middot; Pinned 1-tap `Tiếng Việt`/`English` &middot; Offline ranked search |
 | **Privacy & Diagnostics** | Zero telemetry &middot; In-app **Smart Support Center** &middot; Linear $O(N)$ **`AuroraRedactor`** PII scrubber &middot; TXT/JSON/ZIP exports &middot; Safe Recovery |
-| **Verification & Trust** | **Parallel automated CI gates** (static, compatibility, localization, security & performance) &middot; `AnimalSniffer` API 26 (`0` violations) &middot; D8 `RETURN_VOID` safety &middot; Dual-device ART (`0` `VerifyError`) &middot; **GitHub Build Attestation** |
+| **Verification & Trust** | **18 automated CI gates** (static, compatibility, localization, security, overlay & performance) &middot; `AnimalSniffer` API 26 (`0` violations) &middot; D8 `RETURN_VOID` safety &middot; Real-device ART (`0` `VerifyError`) &middot; **GitHub Build Attestation** |
 
 > [!IMPORTANT]
 > **100% Non-Root & Policy-Compliant by Design:** Every stable patch runs natively on ordinary non-root Android devices (`su = NO_SU`, zero Magisk/KernelSU/LSPosed/Xposed). KazeXor strictly preserves paid subscriptions, Widevine DRM, Play Billing, Play Integrity, licensed watermarks, View-Once privacy boundaries, and Chess.com live-match fair play.
@@ -313,17 +313,20 @@ Requires **JDK 21**, **Python 3.10+**, and **Node.js 20+**:
 # 1. Compile all 49 app suites, run unit tests, verify Android API 26+ & generate patches-list.json
 ./gradlew test :patches:buildAndroid :patches:checkAndroidApi :patches:generatePatchesList --no-daemon
 
-# 2. Run all automated CI quality, security, compatibility, bytecode & localization gates
+# 2. Run all 18 automated CI quality, security, compatibility, bytecode & localization gates
 python3 scripts/portfolio_quality_gate.py --root . --strict-warnings
 python3 scripts/feature_gap_gate.py --root . --strict
 python3 scripts/localization_quality_gate.py --root . --strict
 python3 scripts/translation_review_gate.py --root .
 python3 scripts/portfolio_compatibility_report.py --root .
 python3 scripts/patch_health_report.py --root . --out build/patch-health-report.json
+python3 scripts/test_patch_health_report.py
 python3 scripts/aurora_performance_gate.py --root .
 python3 scripts/support_center_gate.py --root . --strict
 python3 scripts/verify_return_hooks_audit.py --root . --strict
+python3 scripts/audit_overlays.py --root .
 node scripts/test_discord_bootstrap.mjs
+node --check scripts/upstream_version_watch.mjs
 python3 scripts/test_device_coordinator.py
 python3 scripts/test_crash_triage_engine.py
 python3 scripts/test_diagnostic_processor.py
@@ -343,6 +346,7 @@ The compiled Morphe bundle is emitted to `patches/build/libs/patches-*.mpp`.
 | [**Code of Conduct**](.github/CODE_OF_CONDUCT.md) | Contributor Covenant v2.1 standards, engineering honesty, and 4-level transparent enforcement ladder |
 | [**Security Policy**](.github/SECURITY.md) | Supported versions, in-scope vulnerability matrix, private disclosure SLA, and `gh attestation verify` guide |
 | [**Support & Troubleshooting**](.github/SUPPORT.md) | In-app Aurora Support Center workflow, Issue forms, and official contact (`nguyenngocanhtuwork@gmail.com`) |
+| [**App, Issue & Release Registries**](docs/APP_REGISTRY.md) | Live 49-app inventory ([`APP_REGISTRY.md`](docs/APP_REGISTRY.md)), verified GitHub issue tracker ([`ISSUE_REGISTRY.md`](docs/ISSUE_REGISTRY.md)), release checklist ([`RELEASE_CHECKLIST.md`](docs/RELEASE_CHECKLIST.md)), and machine-readable audit ledgers ([`docs/omega/`](docs/omega/CHECKPOINT.md)) |
 | [**GNU GPL v3.0 License**](LICENSE) & [**NOTICE**](NOTICE) | Full copyleft license text, Morphe GPL-3.0 §7(c) branding compliance, and complete third-party commit attributions |
 
 <div align="center">
