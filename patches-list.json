@@ -4,7 +4,7 @@
   "patches": [
     {
       "name": "4K video upload cap & smart backup filter",
-      "description": "Raises legacy 200 MiB (209,715,200 B) client-side file size limits to 10 GiB for smooth 4K/60fps uploads and adds a live Smart Video Backup Cap (Unlimited, <50 MB, <200 MB, <500 MB, or Photos-Only) scoped strictly to backup queues.",
+      "description": "[2 Features] • Raises 200 MiB Client Video Upload Limit to 10 GiB for 4K/60fps • Live Smart Video Backup Cap (Unlimited, <50 MB, <200 MB, <500 MB, Photos-Only) scoped strictly to backup queues",
       "default": true,
       "category": "Camera & Local Media",
       "compatiblePackages": [
@@ -60,7 +60,7 @@
     },
     {
       "name": "AMOLED pure black dark theme",
-      "description": "Dynamically converts dark-theme surfaces, bars, and gallery viewer backdrops to pure #000000 via KazeXor's semantic luminance classifier while keeping Light Mode untouched.",
+      "description": "[1 Feature] • Dynamic Semantic-Luminance Pure #000000 Dark Surfaces, Bars & Gallery Backdrops while leaving Light Mode untouched",
       "default": true,
       "category": "Viewer & Display",
       "compatiblePackages": [
@@ -100,7 +100,7 @@
     },
     {
       "name": "Accidental-Tap Safety Guards",
-      "description": "Multi-layer protection against costly mis-taps: confirmation dialogs before voice/video/group calls, per-chat Confirm Send Guard for sensitive work groups (with 60s grace unlock), double-tap sticker send guard, two-tap unfriend/leave-group protection, and hiding accidental call-back buttons in the chat list.",
+      "description": "[5 Features] • Confirm Before Voice/Video/Group Call • Per-Chat Confirm Send Guard (60s grace unlock for work groups) • Double-Tap Sticker Send Guard • Two-Tap Unfriend & Leave-Group Protection • Hide Accidental Call-Back Buttons in Chat List",
       "default": true,
       "category": null,
       "compatiblePackages": [
@@ -134,7 +134,7 @@
     },
     {
       "name": "Ad-Free & Clean Home Feed Shield",
-      "description": "Skips pre/mid/post-roll video ads and pause ads, blocks UMA upsell popups, declutters Home feed rows, hides Games rows & Play Store rating prompts, mutes browse trailers, removes unwanted bottom navigation tabs, disables Smart Downloads & blocks promo notifications.",
+      "description": "[10 Features] • Skip Pre/Mid/Post-Roll Video Ads • Hide Pause Ads • Block UMA Promo & Upsell Popups • Declutter Home Feed Rows • Hide Games Rows • Hide Play Store Rating Prompts • Mute Browse & Feed Trailers • Remove Bottom Navigation Tabs • Disable Smart Downloads • Block Promo Notifications & Permission Nags",
       "default": true,
       "category": "Ads & Declutter",
       "compatiblePackages": [
@@ -171,7 +171,7 @@
     },
     {
       "name": "Ad-Free & Zero-Telemetry Shield",
-      "description": "Eliminates inline inbox ZInstant ads, Timeline sponsored cards, Story/Community/Adtima offline ads, ZVideo feed ads, Global Search OA promos, rating & update nags, Ad ID/Crashlytics telemetry, passive background trackers, QoS tracking endpoints, and bypasses Zalo built-in DoH so Android Private DNS / AdGuard works cleanly.",
+      "description": "[10 Features] • Hide Inbox ZInstant Ads • Hide Timeline Sponsored Cards • Disable Story/Community/Adtima Offline Ads • Hide ZVideo Feed Ads • Clean Global Search OA Promos • Block Rating & Update Nags • Strip Ad ID & Firebase Crashlytics • Block Background Trackers • Block QoS Telemetry Endpoints • Bypass Built-In DoH for Private DNS / AdGuard",
       "default": true,
       "category": null,
       "compatiblePackages": [
@@ -205,7 +205,7 @@
     },
     {
       "name": "Ad-Free, Zero-Telemetry & Clean Feed",
-      "description": "Disables History & feed ads, blocks AppsFlyer/Amplitude/Sentry/Firebase/Nimbus analytics & telemetry SDKs, hides Gold upsell, referral, Rollcall & friend-recommendation banners, and silences daily streak nudge prompts.",
+      "description": "[6 Features] • Ad-Free History & Feed (Nimbus Blocker) • Block AppsFlyer, Amplitude, Sentry & Firebase Telemetry • Hide Gold Upsell & Referral Banners • Hide Rollcall Prompt Banners • Hide Friend Recommendation Cards • Mute Daily Streak & Nudge Prompts",
       "default": true,
       "category": "Feed & Privacy",
       "compatiblePackages": [
@@ -239,7 +239,7 @@
     },
     {
       "name": "Adaptive Launcher Icon Studio",
-      "description": "Adds 9 launcher icon presets (Original, Nature, Glitch, Pixel, AMOLED Black, Cyberpunk Neon, Gold VIP, Minimal White, Stealth Notes, and an optional Custom icon from your own images) switchable live in Zaxor Settings. The splash screen and Zalo notifications follow the selected icon.",
+      "description": "[10 Presets] • 9 Built-In Adaptive Launcher Icons (Original, Nature, Glitch, Pixel, AMOLED Black, Cyberpunk Neon, Gold VIP, Minimal White, Stealth Notes) + Custom User Icon Import • Live switching in Aurora v5.0 Hub with synced splash & notification icons",
       "default": true,
       "category": null,
       "compatiblePackages": [
@@ -319,7 +319,7 @@
     },
     {
       "name": "Analog Film, 3D LUT & Optical FX Studio",
-      "description": "15 real-time GPU iOS/Film filters, live viewfinder Pro Color Tone & .cube 3D LUT cinema grading, CineStill 800T Halation & Light Leaks, 0.5x Fisheye/Bokeh/Auto-HDR, Pro-Mist glow & Leica frames, retro film date stamp & real EXIF camera signature.",
+      "description": "[8 Features] • 15 Real-Time GPU iOS/Film Filters • Live Viewfinder Pro Color Tone & LUT Preview • Custom .cube 3D LUT Cinema Grading • CineStill 800T Halation, Light Leaks & RGB FX • 0.5x Fisheye, Bokeh & Auto-HDR • Pro-Mist Glow & Leica Frames • Retro Film Date Stamp • Real EXIF Camera Metadata & Signature",
       "default": true,
       "category": "Camera & Media",
       "compatiblePackages": [
@@ -353,7 +353,7 @@
     },
     {
       "name": "App icon studio (35 icons)",
-      "description": "Adds a visual 35-icon launcher picker (Gold, 3D Pastel, Neon, Waves, Flowers, Gems & Year of the Horse) inside Settings and prevents automatic icon resets. [Toggle in Settings: Live]",
+      "description": "[35 Icons] • Visual 35-Icon Launcher Picker (Gold, 3D Pastel, Neon, Waves, Flowers, Gems & Year of the Horse) live inside Settings + prevents auto icon reset",
       "default": true,
       "category": "Gold & Appearance",
       "compatiblePackages": [
@@ -387,7 +387,7 @@
     },
     {
       "name": "App lock & recents privacy shield",
-      "description": "Protects Google Photos with fail-closed BiometricPrompt (BIOMETRIC_STRONG) + salted PBKDF2-100k PIN lock (exponential lockout, opaque veil, Android 13+ Predictive Back trap) and optional owned per-window FLAG_SECURE Recents thumbnail blanking (both independently toggleable in Photos X0R).",
+      "description": "[2 Features] • Fail-Closed BiometricPrompt (BIOMETRIC_STRONG) + Salted PBKDF2-100k PIN Lock (exponential lockout, opaque veil, Predictive Back trap) • Independent per-window FLAG_SECURE Recents Thumbnail Blanking",
       "default": true,
       "category": "Privacy & Security",
       "compatiblePackages": [
@@ -427,7 +427,7 @@
     },
     {
       "name": "Biometric Lock & Anti-Tracking Shield",
-      "description": "Fail-closed Biometric & PIN app lock, telemetry & analytics blocker, device identifier & VPN privacy masking, and tracking-free sharing link sanitizer.",
+      "description": "[4 Features] • Fail-Closed Biometric & PIN App Lock • Block Telemetry & Analytics • Hide Device Identifiers & VPN Status • Sanitize Sharing Links (strip trkid/shareUuid/vlang)",
       "default": true,
       "category": "Privacy & Network",
       "compatiblePackages": [
@@ -464,7 +464,7 @@
     },
     {
       "name": "Cinema Codecs, HDR & Bitrate Suite",
-      "description": "Unlocks AV1, HDR10, Dolby Vision & AV1 HDR10+, removes cellular 600 kbps bitrate caps, enables offline surround download tweaks, background playback, always-available Picture-in-Picture, split-screen multi-window, auto-profile selection & fast startup splash/Tudum skip.",
+      "description": "[8 Features] • Unlock AV1, HDR10, Dolby Vision & AV1 HDR10+ • Remove Cellular 600 kbps Bitrate Cap • Offline Download & Surround Tweaks • Background Playback • Always-Available Picture-in-Picture • Split-Screen Multi-Window • Auto-Select Profile • Skip Startup Splash & Tudum Sound",
       "default": true,
       "category": "Playback & Controls",
       "compatiblePackages": [
@@ -501,7 +501,7 @@
     },
     {
       "name": "Clean share & EXIF privacy guard",
-      "description": "Automatically strips GPS coordinates, camera EXIF, XMP, IPTC and Motion trailers losslessly whenever you share JPEG photos (preserving Orientation & ICC color via owned read-only PhotosCleanShareProvider), strips tracking parameters (utm_*, fbclid, gclid, si, igsh) from shared links, and adds the manual SAF EXIF Privacy Lab inside Photos X0R.",
+      "description": "[3 Features] • Lossless Auto-Scrub GPS/EXIF/XMP/IPTC & Motion trailers on JPEG Share (preserves Orientation & ICC via owned PhotosCleanShareProvider) • Tracking Param Link Stripper (utm_*, fbclid, gclid, si, igsh) • Manual SAF EXIF Privacy Lab",
       "default": true,
       "category": "Privacy & Security",
       "compatiblePackages": [
@@ -541,7 +541,7 @@
     },
     {
       "name": "Custom App Name",
-      "description": "Changes Zalo's launcher display name (for example 'Zalo X0R') without cloning the package.",
+      "description": "[Opt-In] • Customizes Zalo's home-screen launcher display name (e.g. Zalo X0R) without cloning the package",
       "default": false,
       "category": null,
       "compatiblePackages": [
@@ -585,7 +585,7 @@
     },
     {
       "name": "Custom app name",
-      "description": "Changes Locket's home-screen launcher name (for example 'Locket X0R' or 'Locket Gold') without changing the package ID. [Patch-time opt-in]",
+      "description": "[Opt-In] • Changes Locket's home-screen launcher label (e.g. Locket X0R / Locket Gold) without changing package ID",
       "default": false,
       "category": "Gold & Appearance",
       "compatiblePackages": [
@@ -629,7 +629,7 @@
     },
     {
       "name": "Custom app name",
-      "description": "Changes the Netflix launcher app name (default: Netflix X0R). [Patch-time]",
+      "description": "[Opt-In] • Changes Netflix's launcher display label (default: Netflix X0R) at patch time",
       "default": false,
       "category": "Appearance & Categories",
       "compatiblePackages": [
@@ -676,7 +676,7 @@
     },
     {
       "name": "Custom app name & launcher icons",
-      "description": "Customizes Google Photos' launcher display label (default: Photos X0R) and bundles 6 clean-room Vector Adaptive Launcher Icons (Stock, KazeXor Prism, AMOLED Pure Black, Emerald Optical, Cyber Indigo, Stealth Gallery) with Material You monochrome layers and live icon switching inside Photos X0R.",
+      "description": "[Opt-In • 6 Icons] • Custom Launcher Display Label (default: Photos X0R) • 6 Clean-Room Vector Adaptive Icons (Stock, Prism, AMOLED Black, Emerald, Cyber Indigo, Stealth) with Material You monochrome & live switching",
       "default": false,
       "category": "MicroG & System",
       "compatiblePackages": [
@@ -742,7 +742,7 @@
     },
     {
       "name": "Customize bottom navigation tabs",
-      "description": "Selectively hides unwanted bottom navigation tabs (Ask, Create, Updates, Collections, Search) on HomeActivity with live toggling in Photos X0R while always keeping the primary Photos tab accessible.",
+      "description": "[5 Tabs] • Selectively Hide Ask, Create, Updates, Collections, or Search Tabs on HomeActivity with live toggling while keeping primary Photos tab intact",
       "default": true,
       "category": "Clean, AI & Promos",
       "compatiblePackages": [
@@ -810,7 +810,7 @@
     },
     {
       "name": "DCIM & camera backup control",
-      "description": "Unified DCIM folder backup control: restricts automatic Camera-roll classification to DCIM/Camera by default and unlocks opt-in per-subfolder DCIM backup toggles & accurate LocalMedia classification live inside Photos X0R.",
+      "description": "[3 Features] • Restricts Auto Camera-Roll Backup to DCIM/Camera by Default • Per-Subfolder DCIM Backup Toggles • Accurate LocalMedia Folder Classification live in Photos X0R",
       "default": true,
       "category": "Camera & Local Media",
       "compatiblePackages": [
@@ -850,7 +850,7 @@
     },
     {
       "name": "Disable Play Store auto-updates",
-      "description": "Sets manifest versionCode to Int.MAX_VALUE so Google Play never overwrites patched Locket, while returning the genuine versionCode inside the app. [Patch-time opt-in]",
+      "description": "[Opt-In] • Sets manifest versionCode to Int.MAX_VALUE so Google Play never overwrites patched Locket while returning real versionCode in-app",
       "default": false,
       "category": "Widgets & Tools",
       "compatiblePackages": [
@@ -884,7 +884,7 @@
     },
     {
       "name": "Disable Play Store auto-updates",
-      "description": "Bumps AndroidManifest versionCode by +10,000,000 so Google Play Store never silently overwrites your patched Netflix APK. [Patch-time]",
+      "description": "[Opt-In] • Bumps AndroidManifest versionCode by +10,000,000 so Google Play never silently overwrites your patched Netflix APK",
       "default": false,
       "category": "Setup",
       "compatiblePackages": [
@@ -935,7 +935,7 @@
     },
     {
       "name": "Disable Play Store auto-updates",
-      "description": "Sets versionCode to Int.MAX_VALUE so Google Play never overwrites non-Clone patched Photos X0R builds.",
+      "description": "[Opt-In] • Sets versionCode to Int.MAX_VALUE so Google Play never overwrites non-Clone patched Photos X0R builds",
       "default": false,
       "category": "MicroG & System",
       "compatiblePackages": [
@@ -975,7 +975,7 @@
     },
     {
       "name": "Doodle, Mosaic & Sticker Cutout Editor",
-      "description": "Built-in touch photo editor for freehand drawing & privacy mosaic blur, interactive transparent PNG sticker cutout editor, and local offline drafts vault.",
+      "description": "[3 Features] • Freehand Doodle & Privacy Mosaic Blur Photo Editor • Interactive Sticker & Transparent PNG Cutout Editor (drag/pinch/rotate) • Local Offline Drafts Vault",
       "default": true,
       "category": "Camera & Media",
       "compatiblePackages": [
@@ -1009,7 +1009,7 @@
     },
     {
       "name": "Dual-Cam, Half-Frame & Photobooth Studio",
-      "description": "BeReal-style Dual-Camera PiP, Olympus Pen F 35mm Half-Frame Diptych, Live 4-Shot Burst Photobooth, hardware H.264 Boomerang & Photo-to-Video Reels, No-Crop gallery blur & Polaroid frames, 9:16 Story Card Studio & Aesthetic Text Status Studio.",
+      "description": "[7 Features] • BeReal-Style Dual-Camera PiP • Olympus Pen F 35mm Half-Frame Diptych • Live 4-Shot Burst Photobooth • Hardware H.264 Boomerang & Photo-to-Video Reels • No-Crop Gallery Blur Fit & Polaroid • 9:16 Instagram/TikTok Story Card Studio • Aesthetic Text-Only Status Studio",
       "default": true,
       "category": "Camera & Media",
       "compatiblePackages": [
@@ -1043,7 +1043,7 @@
     },
     {
       "name": "Fast Push & Smart Notification Engine",
-      "description": "Non-root push accelerator (rate-budgeted FCM WakeLock, 15s socket reconnect cap, optional Keep-Alive), Work-Hours Quiet Schedule & VIP Bypass (silences evening/weekend work groups while letting Family & Calls through), Vietnamese diacritic-insensitive Notification Rules, Notification History Log (500 entries), Burst Cooldown, Quick Mark-Read actions, Promo Mute, Stranger Alerts, Group @All Silence, and Custom / Per-Contact Ringtones.",
+      "description": "[10 Features] • Non-Root Fast Push Accelerator (rate-budgeted FCM WakeLock, 15s reconnect cap, Keep-Alive) • Work-Hours Quiet Schedule & VIP Bypass (overnight + weekends, calls immune) • Vietnamese Diacritic-Insensitive Notification Rules • 500-Entry Notification History Log • Burst Notification Cooldown • Quick Mark-Read Action • Promo OA Mute • Stranger Alert Filter • Group @All Silence • Custom & Per-Contact Ringtones",
       "default": true,
       "category": null,
       "compatiblePackages": [
@@ -1077,7 +1077,7 @@
     },
     {
       "name": "Friend Radar, Wrapped & Memories Studio",
-      "description": "100% offline Ghost Friends activity radar, Locket Wrapped stats & charts, Memories calendar with Favorites & Streak Guard, Scheduled Locket Queue & reminders, 3D QR friend code & scanner, Groups chat & Rollcall unlock, @handles in friend lists & cached @username lookup fallback.",
+      "description": "[8 Features] • Offline Ghost Friends Activity Radar • Locket Wrapped Stats & Charts • Memories Calendar, Favorites & Streak Guard • Scheduled Locket Queue & Reminders • 3D QR Friend Code & Scanner • Unlock Groups Chat & Rollcall • Display @Handles in Friend Lists • Cached @Username Lookup Fallback",
       "default": true,
       "category": "Widgets & Tools",
       "compatiblePackages": [
@@ -1111,7 +1111,7 @@
     },
     {
       "name": "Ghost Mode & Stealth Privacy Suite",
-      "description": "Master 1-tap Ghost Mode toggle plus independent live switches for Read Receipts (with on-demand Mark as Read button), Delivery Receipts, Typing & Voice-Recording Indicators, Anonymous Story Views, Private Online Presence, Per-Chat Read-Only Composer Lock, Custom Disappearing TTL (10s–7d), and E2EE Everywhere.",
+      "description": "[9 Features] • Master 1-Tap Ghost Mode (6 shields) • Hide Read Receipts (+ on-demand Mark as Read btn) • Hide Delivery Receipts • Hide Typing Indicator • Hide Voice-Recording Indicator • Anonymous Story Views • Private Online Presence • Per-Chat Read-Only Composer Lock • Custom Disappearing TTL (10s–7d) & E2EE Everywhere",
       "default": true,
       "category": null,
       "compatiblePackages": [
@@ -1145,7 +1145,7 @@
     },
     {
       "name": "GmsCore / MicroG-RE support",
-      "description": "Routes Google Play Services bindings, permissions, push actions, and signature checks through MicroG-RE (app.revanced.android.gms) for non-root installs, and preserves the active MicroG Google account across cold restarts.",
+      "description": "[Opt-In] • Routes Google Play Services bindings, permissions, push actions & signature checks through MicroG-RE for non-root installs and preserves active MicroG account across cold restarts",
       "default": false,
       "category": "MicroG & System",
       "compatiblePackages": [
@@ -1185,7 +1185,7 @@
     },
     {
       "name": "Google Photos Picker Redirect",
-      "description": "Redirects Zalo's built-in Google Photos media picker and provider checks to a patched Google Photos package (e.g. Morphe Photos) and adds it to AndroidManifest <queries>.",
+      "description": "[Opt-In] • Redirects Zalo's built-in Google Photos media picker & queries manifest to a patched/cloned Google Photos package",
       "default": false,
       "category": null,
       "compatiblePackages": [
@@ -1229,7 +1229,7 @@
     },
     {
       "name": "Hidden Categories & Watchlist Studio",
-      "description": "Unlocks Netflix's hidden secret genre codes browser with Surprise Me randomizer, plus local offline Watchlist & Episode Notes Vault.",
+      "description": "[2 Features] • 263 Secret Netflix Genre Codes Browser + Surprise Me Randomizer • Local Offline Watchlist & Episode Notes Vault (TXT/JSON export)",
       "default": true,
       "category": "Appearance & Categories",
       "compatiblePackages": [
@@ -1266,7 +1266,7 @@
     },
     {
       "name": "Hide AI & Gemini tools",
-      "description": "Hides Ask Photos, Gemini, Help me edit, Magic Editor, Remix, Photo-to-Video, and generative Create tools with live runtime toggling in Photos X0R.",
+      "description": "[6 Features] • Live Toggleable Hiding of Ask Photos • Gemini Integration • Help Me Edit • Magic Editor • Remix & Photo-to-Video • Generative Create Tools",
       "default": true,
       "category": "Clean, AI & Promos",
       "compatiblePackages": [
@@ -1306,7 +1306,7 @@
     },
     {
       "name": "Hide promos, upsells & nags",
-      "description": "Hides Google One storage upgrade banners, account storage upsell cards, Memories/Creations 'Try this' nags, and photo-book/print shop offers with 3 independent live toggles in Photos X0R while preserving legal and storage-full alerts.",
+      "description": "[4 Features] • Hide Google One Storage Upgrade Banners • Hide Account Storage Upsells • Hide Memories/Creations 'Try This' Nags • Hide Photo-Book/Print Shop Offers (preserves legal & storage-full alerts)",
       "default": true,
       "category": "Clean, AI & Promos",
       "compatiblePackages": [
@@ -1346,7 +1346,7 @@
     },
     {
       "name": "History Archive, Catch Up & Reactions",
-      "description": "iOS-smooth 120Hz FlashList gallery & archive boost, 60-month History cache & Birthday config, precise clock/date timestamps, restored & customizable quick-react emoji bar with smooth particle motion, Catch Up recap deck, 24/7 Monthly Rewind, hold-to-copy captions & keep screen awake.",
+      "description": "[11 Features] • iOS-Smooth History & Archive Boost • 120Hz FlashList Fast Gallery • 60-Month History Cache, Birthday & Client Friend Cap • Precise Clock & Date Timestamps • Restore History Emoji Reactions • Smooth Reaction Particle Motion • Custom Quick-React Emoji Bar • Catch Up Recap Deck • 24/7 Monthly Rewind • Hold Caption to Copy • Keep Screen Awake",
       "default": true,
       "category": "Feed & Privacy",
       "compatiblePackages": [
@@ -1380,7 +1380,7 @@
     },
     {
       "name": "Home Widget Pro, Slideshow & Backup",
-      "description": "Configurable home-screen widget sync scheduler, clean frameless minimal widget layout, VIP home widget slideshow & frames, battery-aware widget refresh throttle, widget shuffle & privacy blur tile, .zaxor encrypted backup, plus Quick Settings tile & launcher shortcuts.",
+      "description": "[6 Features] • Configurable Widget Sync Scheduler (Manual / 1–720m) • Clean Frameless Minimal Widget Layout • VIP Home Widget, Slideshow & Frames • Battery-Aware Widget Refresh Throttle • Widget Shuffle, Privacy Blur Tile & .zaxor Encrypted Backup • Quick Settings Tile & Launcher Shortcuts",
       "default": true,
       "category": "Widgets & Tools",
       "compatiblePackages": [
@@ -1414,7 +1414,7 @@
     },
     {
       "name": "Inbox, Timeline & Navigation Declutter",
-      "description": "Full workspace declutter studio: Hide & reorder bottom navigation tabs, Minimal Top Bar, Per-chat inbox privacy declutter, Hide Media/Business/OA/zStyle/zCloud/Birthday/Stories/ZVideo/Friend-Suggestion/Tooltips/Discovery red dots, Disable Timeline video autoplay & background precache, Hold Stories at end, Disable auto-share profile edits, 5×2 Recent Contacts Grid, Chat Focus Reader, and Restore Profile MP3 Music.",
+      "description": "[14 Features] • Hide & Reorder Bottom Navigation Tabs • Minimal Top Bar • Per-Chat Inbox Privacy Declutter • Hide Media Box, Business Box & OA Messages • Hide zStyle, zCloud & Birthday Banners • Hide Stories, ZVideo & Friend Suggestions • Hide Tooltips & Discovery Red Dots • Disable Timeline Video Autoplay & Background Precache • Hold Stories at End • Disable Auto-Share Profile Edits • 5x2 Recent Contacts Grid • Chat Focus Reader • Restore Profile MP3 Music",
       "default": true,
       "category": null,
       "compatiblePackages": [
@@ -1448,7 +1448,7 @@
     },
     {
       "name": "Independent local media scanner",
-      "description": "Relaxes ContentResolverWrapper local read permission bottlenecks so Google Photos reliably indexes local media folders without root (live toggleable in Photos X0R).",
+      "description": "[1 Feature] • Relaxes ContentResolverWrapper local read permission bottlenecks so Google Photos reliably indexes local folders without root (live toggleable)",
       "default": true,
       "category": "Camera & Local Media",
       "compatiblePackages": [
@@ -1488,7 +1488,7 @@
     },
     {
       "name": "Install beside stock Photos (Clone)",
-      "description": "Renames package name, all provider authorities (including Samsung media-sync, Locked Folder & CleanShare), permissions, task affinities, and internal DEX literals so Photos X0R installs side-by-side with system Google Photos.",
+      "description": "[Opt-In] • Renames package, all provider authorities (Samsung media-sync, Locked Folder, CleanShare), permissions, task affinities & DEX literals for side-by-side install",
       "default": false,
       "category": "MicroG & System",
       "compatiblePackages": [
@@ -1538,7 +1538,7 @@
     },
     {
       "name": "Interactive Captions, Spoofers & Packs",
-      "description": "Unlocks all interactive camera overlays 24/7 with granular filters, unlimited multi-line captions, curated seasonal/holiday & Vietnamese viral packs, quick caption templates, Poll/Streak/Zodiac cards, Live Battery/Love/Music photo badges, Music/Weather/Location/Zodiac spoofers & offline caption history.",
+      "description": "[14 Features] • Unlock All Camera Overlays 24/7 • Granular Overlay Filters • Unlimited Multi-Line Captions • Curated & Holiday/Seasonal Packs • Vietnamese Viral Caption Pack • Quick Caption Templates • Interactive Poll, Streak & Zodiac Cards • Live Battery/Love/Music Photo Badges • Now Playing Music Spoofer • Custom Weather & Location Spoofer • Reliable Weather/Location Fix • 12-Zodiac Spoofer • Offline Caption & Music History",
       "default": true,
       "category": "Camera & Media",
       "compatiblePackages": [
@@ -1572,7 +1572,7 @@
     },
     {
       "name": "Locket X0R Core & Aurora Hub",
-      "description": "Core Firebase signature compatibility, Aurora X0R v5.0 Spatial Glass Settings Hub (222+ languages, Dual When ON / When OFF cards, Safe Mode, Hook Health & .kxprof backup), Live Remote Config Inspector, Native UI Polish, Forced-Update Skip, Email Sign-In & Upload Size HUD.",
+      "description": "[8 Features] • Firebase Release Signature Compatibility • Aurora X0R v5.0 Spatial Glass Hub (222+ langs, Dual When ON/OFF cards) • 1-Tap Safe Mode • Live Hook Health & CrashGuard • Portable .kxprof Backup • Live Remote Config Flag Inspector • Native UI Polish & Upload Size HUD • Forced-Update Skip & Always Show Email Sign-In",
       "default": true,
       "category": "Settings",
       "compatiblePackages": [
@@ -1606,7 +1606,7 @@
     },
     {
       "name": "MicroG Drive, Backup & Maps Suite",
-      "description": "Complete non-root Google ecosystem bridge for Zalo: restores hidden Google Drive backup UI, routes OAuth consent recovery & Drive token binding via MicroG-RE, bypasses Drive Contacts permission, unlocks configurable 1/3/6/12h backup intervals, removes cloud media backup age cutoff, and restores location-sharing Google Maps via leak-safe MicroG Dynamite bridge.",
+      "description": "[6 Features] • Restore Hidden Google Drive Backup UI • MicroG-RE OAuth Consent Recovery & Drive Token Bridge • Bypass Drive Contacts Permission • Configurable 1/3/6/12h Backup Intervals • Remove Cloud Media Backup Age Cutoff • Leak-Safe MicroG Dynamite Google Maps Location Bridge",
       "default": true,
       "category": null,
       "compatiblePackages": [
@@ -1640,7 +1640,7 @@
     },
     {
       "name": "Netflix X0R Core & Aurora Hub",
-      "description": "Widevine-L1 safe KazeXor native launch guard, Aurora X0R v5.0 Spatial Glass Settings Hub (222+ languages, Dual When ON / When OFF cards, Safe Mode, Hook Health & .kxprof backup), Forced-Update Skip & symlink-safe Artwork Cache Cleaner.",
+      "description": "[7 Features] • Widevine-L1 Safe Clean-Room Native Launch Guard (libkxguard.so 16 KB BTI/PAC) • Aurora X0R v5.0 Spatial Glass Fullscreen Hub (222+ langs, Dual When ON/OFF cards) • 1-Tap Safe Mode • Live Hook Health & CrashGuard • Portable .kxprof Backup • Bypass Forced Update • Symlink-Safe Storage & Artwork Cache Cleaner",
       "default": true,
       "category": "Settings",
       "compatiblePackages": [
@@ -1677,7 +1677,7 @@
     },
     {
       "name": "OLED Cinema, Night Filter & 120Hz",
-      "description": "True-black OLED cinema theme, Cinema Night Filter / Extra-Dim / OLED Blackout, Grayscale late-night browse mode, 60/90/120Hz refresh rate lock with Thermal Playback Governor, browse card font scale, player haptic silence & Double-Back to exit.",
+      "description": "[8 Features] • True-Black #000000 OLED Cinema Theme • Cinema Night Filter, Extra-Dim & OLED Blackout • Grayscale Late-Night Browse Mode • 60/90/120Hz App Refresh Rate Lock • Thermal-Aware Playback Refresh Governor • Custom Browse Card Font Scale • Silence Player Haptics • Double-Back to Exit",
       "default": true,
       "category": "Appearance & Categories",
       "compatiblePackages": [
@@ -1714,7 +1714,7 @@
     },
     {
       "name": "Offline VietQR, OCR & Entity Studio",
-      "description": "Zero-bloat on-device image OCR & VietQR scanner, Offline VietQR Quick-Card Generator & 45+ VN Bank EMVCo CRC-16 Verifier, offline Chat Entity Extractor (Vietnamese bank STK, phone numbers, courier tracking codes, suspicious links), and live Media Info inspector (EXIF/GPS, dimensions, Original/HD verdict).",
+      "description": "[6 Features] • Offline VietQR Quick-Card Generator & 45+ VN NAPAS Bank EMVCo CRC-16 Verifier • Group Bill Splitter + Auto VietQR Studio • 1-Tap Zero-Permission Calendar Meeting Extractor (Meet/Zoom/VN dates) • On-Device Image OCR & QR Scanner • Chat Entity Extractor (VN Bank STK, Phones, Courier Tracking, Links) • Live Media Info Inspector (EXIF/GPS, HD Verdict)",
       "default": true,
       "category": null,
       "compatiblePackages": [
@@ -1748,7 +1748,7 @@
     },
     {
       "name": "Optical Pro, Zoom & Hardware Controls",
-      "description": "Always-visible zoom button, interactive 0.5x–5x zoom picker bar, optical zoom tap stops, Pro EV exposure & focus ring, Night Low-Light Boost, screen brightness boost, selfie fill-light, continuous hold-to-torch LED, composition grid, virtual horizon HUD, high-contrast outdoor HUD, volume-key zoom/timer, Bluetooth/shake shutter & video mic mute.",
+      "description": "[14 Features] • Always-Visible Zoom Button • Interactive 0.5x–5x Zoom Bar • Optical Zoom Tap Stops • Pro EV Exposure & Focus Ring • Night Low-Light Boost • Camera Brightness Boost • Soft-Box Selfie Screen Flash • Continuous Hold-to-Torch LED • Composition Grid • Virtual Horizon & Sensor HUD • High-Contrast Outdoor HUD • Volume-Key Zoom & 1–60s Self-Timer • Bluetooth/Shake Shutter • On-Viewfinder Video Mic Mute",
       "default": true,
       "category": "Camera & Media",
       "compatiblePackages": [
@@ -1782,7 +1782,7 @@
     },
     {
       "name": "Per-app SOCKS5 / HTTP proxy",
-      "description": "Routes Netflix's Java/OkHttp & HttpURLConnection traffic through a configurable SOCKS5 or HTTP proxy (with optional auth) live in Settings without system-wide VPN. [Toggle in Settings: Live]",
+      "description": "[1 Feature] • Routes Netflix OkHttp & HttpURLConnection traffic through a live-configurable SOCKS5 or HTTP proxy (with optional auth) without system-wide VPN",
       "default": true,
       "category": "Privacy & Network",
       "compatiblePackages": [
@@ -1850,7 +1850,7 @@
     },
     {
       "name": "Personal CRM, Notes & Chat Exporter",
-      "description": "Turn Zalo into a private offline workspace: searchable Per-Contact Notes Vault, unlimited local Message Bookmarks, per-chat Local Message Reminders, Liquid Glass Inbox Filter Chips & custom Chat Tags, Comm4Work Chat Labels, My Cloud PIN hide & 10-chat pinning, Group Nicknames, Quick Header Rename, Offline HTML/TXT Chat History Exporter, and Auto-Save Chat Drafts.",
+      "description": "[11 Features] • Searchable Per-Contact Notes Vault • Unlimited Local Message Bookmarks • Per-Chat Local Message Reminders • Liquid Glass Inbox Filter Chips & Custom Chat Tags • Comm4Work Chat Labels • My Cloud PIN Hide & 10-Chat Pinning • Group Nicknames • Quick Chat Header Rename • Offline HTML/TXT Chat History Exporter • Auto-Save Chat Drafts • Zero Cloud Sync",
       "default": true,
       "category": null,
       "compatiblePackages": [
@@ -1884,7 +1884,7 @@
     },
     {
       "name": "Photos X0R settings hub",
-      "description": "Adds the Aurora X0R v4.0 control hub (222 languages / 17 RTL, 26 Quick Studios) with draggable X0R pill, CrashGuard + PII-redacted diagnostics, Safe Cache Cleaner, Storage Hygiene & System Trash (3-zone SHA-256 duplicates, offline dHash similar/blur detector, corrupt/0-byte sweeper, heavy videos >=100 MB, aging screenshots), Privacy Mosaic & CCCD Anti-Fraud Watermark Studio, RAW .dng Sidecar Manager (Orphan Guard), Offline Photos Wrapped Analytics, 4-Corner Document Scanner & Multi-Page PDF Studio, A/B 8x Sync Loupe Comparator, Target-KB Compressor & Vertical Screenshot Stitcher, Google Takeout JSON->EXIF Restorer & Offline GPS Home-Leak Auditor (Lossless GPS-Only Strip + GPX), SAF .nomedia Shield & Batch Renamer, Motion Photo & Ultra HDR Lab, Batch EXIF Date Fixer & Film Frame Studio, Portable AES-256-GCM Vault (.kxv + Decoy PIN), HEIC->JPEG Converter / Lossless Video Mute / .m4a Audio Extract / 4K Frame Grabber, and 4K Backup Dry-Run & MicroG Health Monitor.",
+      "description": "[26 Quick Studios] • Aurora X0R v5.0 Spatial Glass Hub (222+ langs/17 RTL, Dual When ON/OFF cards, Safe Mode, Hook Health, .kxprof Backup) • Storage Hygiene (3-Zone SHA-256 Duplicates, dHash Blur/Similar, Corrupt Sweeper, Heavy Videos, System Trash) • Privacy Mosaic & CCCD Watermark • RAW .dng Orphan Guard • Photos Wrapped • 4-Corner PDF Doc Scanner • 8x A/B Loupe • Target-KB Compressor & Stitcher • Takeout JSON->EXIF & GPS Home-Leak Auditor • .nomedia Shield & Batch Renamer • Motion & Ultra HDR Lab • Batch EXIF Date Fixer & Film Frames • Local AES-256 .kxv Vault + Decoy PIN • HEIC->JPEG / Mute / .m4a / 4K Frame Grabber • Backup Dry-Run & MicroG Health Monitor",
       "default": true,
       "category": "Settings",
       "compatiblePackages": [
@@ -1939,7 +1939,7 @@
     },
     {
       "name": "Player X0R Toolbox, Speed & Bookmarks",
-      "description": "Draggable in-player X0R Quick Toolbox with precision A-B dialogue loop, 32 scene bookmarks, expanded & persistent playback speed, custom hold-to-speedup rate, custom double-tap seek step, player controls auto-hide timeout, Sleep Timer & customizable player overlay buttons.",
+      "description": "[8 Features] • Draggable Spatial Glass In-Player X0R Quick Toolbox • Precision A-B Dialogue Loop • 32 Timestamped Scene Bookmarks • Expanded & Persistent Playback Speed • Custom Hold-to-Speedup Rate • Custom Double-Tap Seek Step • Custom Player Controls Auto-Hide Timeout • Keep Screen Awake, Sleep Timer & Hide Player Overlay Buttons",
       "default": true,
       "category": "Playback & Controls",
       "compatiblePackages": [
@@ -1976,7 +1976,7 @@
     },
     {
       "name": "Power Composer, Translator & Auto-Reply",
-      "description": "Markdown & Rich Text formatting toolbar (Aa), Inline 8-Language Message Translator, Smart Away/Driving Auto-Reply via Android RemoteInput, Uncapped Quick-Reply Templates, Expandable Composer Height, External Browser Link Routing, Partial Substring & Zero-Width-Free Copy, Exact HH:mm:ss Timestamps, Auto-Hide Keyboard, Keep Screen Awake, 200-Msg/100-Photo Multi-Select, Pinned-Message Jump, Custom Reactions, and Thanos Delete.",
+      "description": "[14 Features] • Markdown & Rich Text Toolbar (Aa) • Inline 8-Language Message Translator • Schedule-Linked Context Auto-Reply Profiles (Driving/After-Work/Meeting/Weekend + VIP Skip) • Uncapped Quick-Reply Templates • Expandable Composer Height • External Browser Link Routing • Partial Substring & Zero-Width-Free Copy • Exact HH:mm:ss Timestamps • Auto-Hide Keyboard • Keep Screen Awake • 200-Msg / 100-Photo Multi-Select • Pinned-Message Jump • Custom Reactions • Thanos Delete",
       "default": true,
       "category": null,
       "compatiblePackages": [
@@ -2010,7 +2010,7 @@
     },
     {
       "name": "PrismGlass AGSL & Visual Theme Studio",
-      "description": "Clean-room KazeXor PrismGlass Cauchy-dispersion AGSL renderer across the Navigation Dock, Chat Screen, and Context Menu, plus Dynamic Accent Colors, 5-target Chat Text Color Studio, Custom Wallpaper Studio, Custom Typeface & App Font Scale (89%–160%), Animated Avatar Comet, WCAG High-Contrast Timestamps, Zero-Overlay OLED Night Dimmer & Warm Filter, and 90/120/144Hz High Refresh Rate lock.",
+      "description": "[10 Features] • Clean-Room PrismGlass Cauchy-Dispersion AGSL (Nav Dock, Chat Screen & Context Menu) • Dynamic Accent Colors & Header Gradient • 5-Target Chat Text & Bubble Color Studio • Custom Chat Wallpaper Studio • Custom Typeface & App Font Scale (89%–160%) • Animated Avatar Comet • WCAG High-Contrast Timestamps • Zero-Overlay OLED Night Dimmer & Warm Filter • 90/120/144Hz High Refresh Rate Lock • Live Aurora v5.0 Theme Sync",
       "default": true,
       "category": null,
       "compatiblePackages": [
@@ -2044,7 +2044,7 @@
     },
     {
       "name": "Pro Audio Boost, Balance & Ear Guard",
-      "description": "Hardware Loudness Enhancer audio boost, Left/Right stereo channel balance, Safe Listening Ear Health Guard, Per-Device audio profiles (headphones/speaker/Bluetooth) & auto-pause on headphone disconnect (Widevine-L1 safe).",
+      "description": "[5 Features] • Hardware Loudness Enhancer Volume Boost • Left/Right Stereo Channel Balance (-100% to +100%) • Safe Listening Ear Health Guard • Per-Device Audio Profiles (Headphones/Speaker/BT) • Auto-Pause on Headphone Disconnect (Widevine-L1 safe)",
       "default": true,
       "category": "Playback & Controls",
       "compatiblePackages": [
@@ -2081,7 +2081,7 @@
     },
     {
       "name": "Pro Camera Engine & Shutter Lab",
-      "description": "Low-latency instant camera shutter, 92% high-clarity JPEG & 1080p capture, preview snapshot fallback, accidental double-shutter debounce, high-fluidity UI rendering, rear-lens launch, unmirrored selfie, landscape rotation, home gallery preview, silent mode & mechanical shutter sounds.",
+      "description": "[13 Features] • Low-Latency Instant Shutter • 92% High-Clarity JPEG & 1080p Video Capture • Preview Snapshot Fallback • Double-Shutter Debounce • High-Fluidity Camera UI • Configurable Photo Cap • Rear-Lens Default • Unmirrored Selfie • Landscape Viewfinder Rotation • Home Gallery Thumbnail • Silent Shutter • Mechanical Shutter Sounds • Auto-Save Sent Moments",
       "default": true,
       "category": "Camera & Media",
       "compatiblePackages": [
@@ -2115,7 +2115,7 @@
     },
     {
       "name": "Pro Gestures, Zoom & Touch Lock",
-      "description": "MX-style vertical brightness & volume swipe gestures, horizontal swipe-to-seek, volume-key long-press seek, 1-tap Player Child Touch Lock, default fill-screen zoom, custom player orientation & system rotation lock, plus system brightness preservation.",
+      "description": "[8 Features] • MX-Style Vertical Brightness & Volume Swipe Gestures • Horizontal Swipe-to-Seek Gesture • Volume-Key Long-Press Seek (works under Touch Lock) • 1-Tap Player Child Touch Lock • Default Fill-Screen Video Zoom • Custom Player Orientation Lock • Enforce System Landscape Rotation Lock • Preserve System Screen Brightness",
       "default": true,
       "category": "Playback & Controls",
       "compatiblePackages": [
@@ -2152,7 +2152,7 @@
     },
     {
       "name": "Pro Media, Voice & Sticker Studio",
-      "description": "Lossless full-resolution photo sender, uncompressed 1080p/60fps video uploads, 1-tap Avatar/Cover/Story/ZVideo/HLS saver, expired media access preservation, 44.1kHz studio voice notes + persistent playback speed & .m4a downloader, Sticker/GIF saver, hidden sticker sharing, anti-autoplay & compact sticker tray, and 4-surface Wall/Comment Google Photos Picker.",
+      "description": "[10 Features] • Lossless Full-Resolution Photo Sender • Uncompressed 1080p/60fps Video Uploads • 1-Tap Avatar/Cover/Story/ZVideo/HLS Saver • Expired Media Access Preservation • 44.1kHz Studio Voice Notes • Persistent Voice Playback Speed & .m4a Downloader • Sticker & GIF Saver • Hidden Sticker Pack Sharing • Anti-Autoplay & Compact Sticker Tray • 4-Surface Wall/Comment Google Photos Picker",
       "default": true,
       "category": null,
       "compatiblePackages": [
@@ -2186,7 +2186,7 @@
     },
     {
       "name": "Pro Video Speed, BGM & Playback Studio",
-      "description": "Zero-recrop square video passthrough, GPU video filters & date stamps, Slow-Mo/2x speed & mute export, Video Voice FX & custom MP3/M4A BGM mixer, plus Wi-Fi / tap-to-play adaptive autoplay & bandwidth saver.",
+      "description": "[5 Features] • Zero-Recrop Square Video Passthrough • GPU Video Filters, Date Stamp & No-Crop • Video Speed (Slow-Mo / 2x) & Mute Export • Video Voice FX & Custom MP3/M4A BGM Mixer • Adaptive Wi-Fi / Tap-to-Play Autoplay & Bandwidth Saver",
       "default": true,
       "category": "Camera & Media",
       "compatiblePackages": [
@@ -2220,7 +2220,7 @@
     },
     {
       "name": "Pure-Java Call Studio & Quality HUD",
-      "description": "100% Pure-Java 1:1 & group voice/video call recorder (AAC/Opus/H.264/HEVC, zero native JNI hooks), live Wi-Fi/4G-5G Call Network Quality HUD pill, Native Call Volume Boost, Video Call Rotation & Beauty Unlock, Call-Ended Toast Suppressor, Floating Mini Chat Heads, and Foldable/Rotation Bounds Guard.",
+      "description": "[7 Features] • 100% Pure-Java 1:1 & Group Voice/Video Call Recorder (AAC/Opus/H.264/HEVC, zero native JNI hooks) • Live Wi-Fi/4G/5G Call Network Quality HUD • Native Call Volume Boost • Video Call Rotation & Beauty Unlock • Call-Ended Toast Suppressor • Floating Mini Chat Heads (Touch-Safe) • Foldable & Rotation Bounds Guard",
       "default": true,
       "category": null,
       "compatiblePackages": [
@@ -2254,7 +2254,7 @@
     },
     {
       "name": "Remove telemetry & analytics",
-      "description": "Deregisters Clearcut/Primes/Surveys Phenotype packages, disables Cronet & Firebase Analytics, removes AD_ID permission, null-routes HaTS survey hosts, and neutralizes GrowthKit startup.",
+      "description": "[5 Features] • Deregister Clearcut/Primes/Surveys Phenotype • Disable Cronet & Firebase Analytics • Remove AD_ID Permission • Null-Route HaTS Survey Hosts • Neutralize GrowthKit Startup",
       "default": true,
       "category": "Clean, AI & Promos",
       "compatiblePackages": [
@@ -2294,7 +2294,7 @@
     },
     {
       "name": "Side-by-side app clone",
-      "description": "Install an ARM64 Zalo clone alongside the original with a custom package and app name. Separate accounts are required.",
+      "description": "[Opt-In] • Isolated ARM64 Zalo clone package (com.zing.zalo.clone) with custom label so you can run a second account beside stock Zalo",
       "default": false,
       "category": null,
       "compatiblePackages": [
@@ -2347,7 +2347,7 @@
     },
     {
       "name": "Smart Skip, Autoplay & Binge Controls",
-      "description": "Auto-skips intros, recaps & credits, controls trailer and next-episode autoplay, disables pause timeout, post-play credit shrink & 'Are you still watching?' prompts, hides content advisory badges & adds a local Watch-Time Binge Guard.",
+      "description": "[7 Features] • Auto-Skip Intros, Recaps & Credits • Control Trailer & Next-Episode Autoplay • Disable Pause Timeout • Disable Post-Play Credit Shrink • Skip 'Are you still watching?' Prompt • Hide Content Advisory & Rating Badge • Local Watch-Time Binge Guard",
       "default": true,
       "category": "Playback & Controls",
       "compatiblePackages": [
@@ -2384,7 +2384,7 @@
     },
     {
       "name": "Spoof Pixel device profile",
-      "description": "Auto-locks to generation-isolated Pixel XL (4K Unlimited Original Quality) by default across android.os.Build and all 3 PackageManager APIs, with Single-App Hybrid 4K+Pixel 10 AI split-identity routing for AI Editor/ML callers while excluding Media3/ExoPlayer/CameraX/WorkManager.",
+      "description": "[3 Features] • Generation-Isolated Pixel XL (4K Unlimited Original Quality) default across Build & all 3 PackageManager APIs • Single-App Hybrid 4K + Pixel 10 AI split-identity routing • Strict Media3/ExoPlayer/CameraX/WorkManager exclusion for native 4K speed",
       "default": true,
       "category": "MicroG & System",
       "compatiblePackages": [
@@ -2442,7 +2442,7 @@
     },
     {
       "name": "Stealth Ghost Mode & Privacy Shield",
-      "description": "Stealth moment & chat ghost mode, EXIF/GPS privacy scrubber, Biometric Vault Lock for app & chats, shake-to-lock Panic Privacy Blur, Recents thumbnail shield, lockscreen notification redactor, selective per-friend feed & alert mutes, retract/delete sent items & offline Moment Search / Secret Vault.",
+      "description": "[11 Features] • Stealth Moment Ghost Mode • Chat Ghost Mode (Manual Mark-Read) • EXIF & GPS Privacy Scrubber • Biometric App & Chat Vault Lock • Shake-to-Lock Panic Privacy Blur • Recents Thumbnail Shield • Lockscreen Push Notification Redactor • Hide Selected Friends from Feed • Per-Friend Alert Mute • Retract & Delete Sent Items • Offline Moment Search & Biometric Secret Vault",
       "default": true,
       "category": "Feed & Privacy",
       "compatiblePackages": [
@@ -2476,7 +2476,7 @@
     },
     {
       "name": "Subtitles, Catalog & Language Lab",
-      "description": "Persistent default audio & subtitle language preference, Catalog Language Unlocker (browse titles in other locales without VPN), Custom Subtitle Styling & High-Contrast WCAG AA subtitle backdrop enhancer.",
+      "description": "[4 Features] • Persistent Default Audio & Subtitle Language • Unlock Catalog Languages Across Regions Without VPN • Custom Subtitle Styling • High-Contrast WCAG AA Subtitle Backdrop Enhancer",
       "default": true,
       "category": "Playback & Controls",
       "compatiblePackages": [
@@ -2513,7 +2513,7 @@
     },
     {
       "name": "Timeline folder filter",
-      "description": "Auto-discovers real device MediaStore folders and filters the main Photos timeline in BOTH Blocklist (NOT IN) and Allowlist (IN) modes powered by KazeXor's SQLite lexical tokenizer rewriter.",
+      "description": "[3 Features] • Live Device MediaStore Folder Auto-Discovery • Both Blocklist (NOT IN) & Allowlist (IN) Timeline Modes • Clean-Room Finite-State SQLite Lexical Tokenizer Rewriter",
       "default": true,
       "category": "Camera & Local Media",
       "compatiblePackages": [
@@ -2553,7 +2553,7 @@
     },
     {
       "name": "True-Black OLED Static Theme",
-      "description": "Use true-black backgrounds in Zalo's dark mode, with slightly lifted popups, sheets and chat bubbles, and a dimmed call screen that can be made true black in Zaxor Settings.",
+      "description": "[Opt-In] • Static resource-level True-Black #000000 dark mode backgrounds with subtly lifted sheets/bubbles and optional pure-black call screen",
       "default": false,
       "category": null,
       "compatiblePackages": [
@@ -2587,7 +2587,7 @@
     },
     {
       "name": "VIP Downloads, Bulk Export & Transcripts",
-      "description": "Direct watermark-free moment & MP4 downloads, automatic local backup of sent moments & incoming VIP friend moments, batch gallery exporter with original timestamps, HD profile avatar inspector/saver, offline chat transcript exporter & account data export / profile link copy.",
+      "description": "[8 Features] • Direct Watermark-Free Moment & MP4 Downloads • Clean Share-Card Exports • Automatic Backup of Sent Moments • VIP Friends Incoming Auto-Save • Batch Moment Gallery Exporter (Original Timestamps) • HD Profile Avatar Inspector & Saver • Offline Chat Transcript Exporter • Account Data Export & Profile Link Copy",
       "default": true,
       "category": "Feed & Privacy",
       "compatiblePackages": [
@@ -2621,7 +2621,7 @@
     },
     {
       "name": "Video Call Speaker Volume Fix",
-      "description": "Fixes very low incoming voice volume on video calls by re-applying the speaker route after the call connects. Only enable this if your video calls are too quiet on speaker.",
+      "description": "[Opt-In] • Hardware workaround re-applying speaker audio routing after video call connect for devices with low speaker volume",
       "default": false,
       "category": null,
       "compatiblePackages": [
@@ -2655,7 +2655,7 @@
     },
     {
       "name": "Video playback speed, loop & autoplay guard",
-      "description": "Adds persistent video playback speed presets (0.5x–2.0x), outer-edge long-press 2x boost, auto-loop, start-muted playback, and Disable Grid Video Autoplay using structural Media3/ExoPlayer + Android MediaPlayer hooks.",
+      "description": "[5 Features] • Persistent Video Speed Presets (0.5x–2.0x) • Outer-Edge Long-Press 2x Boost • Auto-Loop Videos • Start Videos Muted • Disable Grid Video Autoplay (structural Media3/ExoPlayer + MediaPlayer hooks)",
       "default": true,
       "category": "Viewer & Display",
       "compatiblePackages": [
@@ -2730,7 +2730,7 @@
     },
     {
       "name": "Vietnam Anti-Scam & Security Shield",
-      "description": "100% client-side anti-phishing shield (Punycode/IDN homoglyphs, VNeID/VN-bank lookalikes, SSRF-hardened HEAD preview), lossless EXIF/GPS photo scrubber, Privacy Mosaic & CCCD Watermark Studio, Local Offline AES-256-GCM (.kxv) Vault with Decoy PIN, Biometric App/Chat Lock, Passcode Relock Delay, Recents Privacy Shield, 1-Tap Message Privacy Blur, and Lockscreen Notification Stealth. All live-toggleable in Aurora X0R v5.0.",
+      "description": "[10 Features] • Anti-Phishing Shield (Punycode/IDN/VNeID/VN-Bank lookalikes, SSRF-safe HEAD preview) • Lossless EXIF/GPS Photo Scrubber • Privacy Mosaic & CCCD Anti-Fraud Watermark Studio • Local Offline AES-256-GCM (.kxv) Vault + Decoy PIN • Biometric App & Per-Chat Lock • Passcode Relock Delay • Recents Thumbnail Shield • 1-Tap Message Privacy Blur • Lockscreen Notification Stealth • All live-toggleable in Aurora v5.0",
       "default": true,
       "category": null,
       "compatiblePackages": [
@@ -2764,7 +2764,7 @@
     },
     {
       "name": "Viewer controls, MX gestures & EXIF HUD",
-      "description": "Unified full-screen viewer & display suite: 120Hz High Refresh Rate (30s thermal/battery guard), Keep Screen On, MX-style outer-edge vertical brightness & volume swipe gestures, Live EXIF/Camera Info HUD chip, Double-Back Exit Guard (API 33+ Predictive Back), plus opt-in Viewer Brightness Boost and OLED Night Comfort Dimmer.",
+      "description": "[7 Features] • 120Hz High Refresh Rate (30s thermal/battery guard) • Keep Screen On • MX-Style Outer-Edge Vertical Brightness & Volume Swipes • Live EXIF/Camera Info HUD Chip • Double-Back Exit Guard (API 33+) • Viewer Brightness Boost • OLED Night Comfort Dimmer",
       "default": true,
       "category": "Viewer & Display",
       "compatiblePackages": [
@@ -2804,7 +2804,7 @@
     },
     {
       "name": "Visual Themes, Gold Accent & 120Hz Studio",
-      "description": "Custom Gold accent & 8-color WCAG palette studio, true-black AMOLED & curated backdrop themes, translucent frosted backdrop blur, global custom .ttf/.otf font studio, 120Hz high refresh rate lock, custom initial startup screen, tactile haptics mute & local self Celebrity Star badge.",
+      "description": "[8 Features] • Custom Gold Theme & 8-Color WCAG Accent Palette • True-Black AMOLED & Curated Backdrops • Translucent Frosted Backdrop Blur • Global Custom .ttf/.otf Font Studio • 120Hz High Refresh Rate Lock • Custom Initial Startup Screen • Silence Haptic Feedback • Local Self Celebrity Star Badge",
       "default": true,
       "category": "Gold & Appearance",
       "compatiblePackages": [
@@ -2838,7 +2838,7 @@
     },
     {
       "name": "Zalo X0R Core & Aurora Hub",
-      "description": "Core ARM64 ELF64 native signature fix, Aurora X0R v5.0 Spatial Glass Settings Hub (222+ languages, Dual When ON / When OFF cards, Tabbed Command Studios, Redacted Support Center), local crash/ANR diagnostic logger with 1-tap feedback reporting, Chat Media Cache Breakdown, and optional Dev Tools menu.",
+      "description": "[8 Features] • ARM64 ELF64 Native Signature Fix • Aurora X0R v5.0 Spatial Glass Hub (222+ langs, Dual When ON/OFF cards) • 1-Tap Safe Mode • Live Hook Health & CrashGuard • Portable .kxprof Backup • Safe Category-Scoped Cache Sweeper • Chat Media Cache Breakdown • Optional Dev Tools Menu",
       "default": true,
       "category": null,
       "compatiblePackages": [

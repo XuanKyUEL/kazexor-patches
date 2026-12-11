@@ -26,7 +26,7 @@ import app.zaxor.patches.netflix.shared.markNetflixFeatureApplied
 @Suppress("unused")
 val networkProxyPatch = patch(
     name = "Per-app SOCKS5 / HTTP proxy",
-    description = "Routes Netflix's Java/OkHttp & HttpURLConnection traffic through a configurable SOCKS5 or HTTP proxy (with optional auth) live in Settings without system-wide VPN. [Toggle in Settings: Live]",
+    description = "[1 Feature] • Routes Netflix OkHttp & HttpURLConnection traffic through a live-configurable SOCKS5 or HTTP proxy (with optional auth) without system-wide VPN",
     default = true,
 ) {
     category(CATEGORY_PRIVACY)

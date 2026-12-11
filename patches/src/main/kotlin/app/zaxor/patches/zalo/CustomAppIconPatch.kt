@@ -150,9 +150,7 @@ private class CustomImages(
 @Suppress("unused")
 val customAppIconPatch = patch(
     name = "Adaptive Launcher Icon Studio",
-    description = "Adds 9 launcher icon presets (Original, Nature, Glitch, Pixel, AMOLED Black, Cyberpunk Neon, Gold VIP, " +
-        "Minimal White, Stealth Notes, and an optional Custom icon from your own images) switchable live in Zaxor Settings. " +
-        "The splash screen and Zalo notifications follow the selected icon.",
+    description = "[10 Presets] • 9 Built-In Adaptive Launcher Icons (Original, Nature, Glitch, Pixel, AMOLED Black, Cyberpunk Neon, Gold VIP, Minimal White, Stealth Notes) + Custom User Icon Import • Live switching in Aurora v5.0 Hub with synced splash & notification icons",
     default = true,
 ) {
     compatibleWith(ZALO_COMPATIBILITY)

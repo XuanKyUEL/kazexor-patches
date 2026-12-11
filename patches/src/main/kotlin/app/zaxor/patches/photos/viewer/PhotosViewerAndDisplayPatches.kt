@@ -47,7 +47,7 @@ private const val ANCHOR_EXO_PLAYER_IMPL = "ExoPlayerImpl"
 @Suppress("unused")
 val photosAmoledDarkThemePatch = patch(
     name = "AMOLED pure black dark theme",
-    description = "Dynamically converts dark-theme surfaces, bars, and gallery viewer backdrops to pure #000000 via KazeXor's semantic luminance classifier while keeping Light Mode untouched.",
+    description = "[1 Feature] • Dynamic Semantic-Luminance Pure #000000 Dark Surfaces, Bars & Gallery Backdrops while leaving Light Mode untouched",
     default = true,
 ) {
     compatibleWith(COMPATIBILITY_PHOTOS)
@@ -88,7 +88,7 @@ val photosAmoledDarkThemePatch = patch(
 @Suppress("unused")
 val photosViewerControlsPatch = patch(
     name = "Viewer controls, MX gestures & EXIF HUD",
-    description = "Unified full-screen viewer & display suite: 120Hz High Refresh Rate (30s thermal/battery guard), Keep Screen On, MX-style outer-edge vertical brightness & volume swipe gestures, Live EXIF/Camera Info HUD chip, Double-Back Exit Guard (API 33+ Predictive Back), plus opt-in Viewer Brightness Boost and OLED Night Comfort Dimmer.",
+    description = "[7 Features] • 120Hz High Refresh Rate (30s thermal/battery guard) • Keep Screen On • MX-Style Outer-Edge Vertical Brightness & Volume Swipes • Live EXIF/Camera Info HUD Chip • Double-Back Exit Guard (API 33+) • Viewer Brightness Boost • OLED Night Comfort Dimmer",
     default = true,
 ) {
     compatibleWith(COMPATIBILITY_PHOTOS)
@@ -154,7 +154,7 @@ private val photosStartMutedOption = booleanOption(
 @Suppress("unused")
 val photosVideoPlaybackControlsPatch = patch(
     name = "Video playback speed, loop & autoplay guard",
-    description = "Adds persistent video playback speed presets (0.5x–2.0x), outer-edge long-press 2x boost, auto-loop, start-muted playback, and Disable Grid Video Autoplay using structural Media3/ExoPlayer + Android MediaPlayer hooks.",
+    description = "[5 Features] • Persistent Video Speed Presets (0.5x–2.0x) • Outer-Edge Long-Press 2x Boost • Auto-Loop Videos • Start Videos Muted • Disable Grid Video Autoplay (structural Media3/ExoPlayer + MediaPlayer hooks)",
     default = true,
 ) {
     compatibleWith(COMPATIBILITY_PHOTOS)

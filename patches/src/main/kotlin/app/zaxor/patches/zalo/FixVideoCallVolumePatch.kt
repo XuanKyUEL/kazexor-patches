@@ -84,8 +84,7 @@ private fun Method.reference() = "$definingClass->$name(${parameterTypes.joinToS
 @Suppress("unused")
 val fixVideoCallVolumePatch = patch(
     name = "Video Call Speaker Volume Fix",
-    description = "Fixes very low incoming voice volume on video calls by re-applying the speaker route " +
-        "after the call connects. Only enable this if your video calls are too quiet on speaker.",
+    description = "[Opt-In] • Hardware workaround re-applying speaker audio routing after video call connect for devices with low speaker volume",
     default = false,
 ) {
     compatibleWith(ZALO_COMPATIBILITY)

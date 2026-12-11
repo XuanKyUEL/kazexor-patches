@@ -196,7 +196,7 @@ private val HYBRID_AI_ALLOWLIST_MARKERS = listOf(
 @Suppress("unused")
 val photosDeviceProfileSpoofPatch = patch(
     name = "Spoof Pixel device profile",
-    description = "Auto-locks to generation-isolated Pixel XL (4K Unlimited Original Quality) by default across android.os.Build and all 3 PackageManager APIs, with Single-App Hybrid 4K+Pixel 10 AI split-identity routing for AI Editor/ML callers while excluding Media3/ExoPlayer/CameraX/WorkManager.",
+    description = "[3 Features] • Generation-Isolated Pixel XL (4K Unlimited Original Quality) default across Build & all 3 PackageManager APIs • Single-App Hybrid 4K + Pixel 10 AI split-identity routing • Strict Media3/ExoPlayer/CameraX/WorkManager exclusion for native 4K speed",
     default = true,
 ) {
     compatibleWith(COMPATIBILITY_PHOTOS)
@@ -384,7 +384,7 @@ val photosDeviceProfileSpoofPatch = patch(
 @Suppress("unused")
 val photosGmsCoreSupportPatch = patch(
     name = "GmsCore / MicroG-RE support",
-    description = "Routes Google Play Services bindings, permissions, push actions, and signature checks through MicroG-RE (app.revanced.android.gms) for non-root installs, and preserves the active MicroG Google account across cold restarts.",
+    description = "[Opt-In] • Routes Google Play Services bindings, permissions, push actions & signature checks through MicroG-RE for non-root installs and preserves active MicroG account across cold restarts",
     default = false,
 ) {
     compatibleWith(COMPATIBILITY_PHOTOS)
@@ -564,7 +564,7 @@ private val photosClonePackageOption = stringOption(
 @Suppress("unused")
 val photosChangePackageNamePatch = patch(
     name = "Install beside stock Photos (Clone)",
-    description = "Renames package name, all provider authorities (including Samsung media-sync, Locked Folder & CleanShare), permissions, task affinities, and internal DEX literals so Photos X0R installs side-by-side with system Google Photos.",
+    description = "[Opt-In] • Renames package, all provider authorities (Samsung media-sync, Locked Folder, CleanShare), permissions, task affinities & DEX literals for side-by-side install",
     default = false,
 ) {
     compatibleWith(COMPATIBILITY_PHOTOS)
@@ -804,7 +804,7 @@ private fun buildLegacyIconXml(base: String) = """
 @Suppress("unused")
 val photosCustomAppNameAndIconsPatch = patch(
     name = "Custom app name & launcher icons",
-    description = "Customizes Google Photos' launcher display label (default: Photos X0R) and bundles 6 clean-room Vector Adaptive Launcher Icons (Stock, KazeXor Prism, AMOLED Pure Black, Emerald Optical, Cyber Indigo, Stealth Gallery) with Material You monochrome layers and live icon switching inside Photos X0R.",
+    description = "[Opt-In • 6 Icons] • Custom Launcher Display Label (default: Photos X0R) • 6 Clean-Room Vector Adaptive Icons (Stock, Prism, AMOLED Black, Emerald, Cyber Indigo, Stealth) with Material You monochrome & live switching",
     default = false,
 ) {
     compatibleWith(COMPATIBILITY_PHOTOS)
@@ -931,7 +931,7 @@ val photosCustomAppNameAndIconsPatch = patch(
 @Suppress("unused")
 val photosDisablePlayAutoUpdatesPatch = patch(
     name = "Disable Play Store auto-updates",
-    description = "Sets versionCode to Int.MAX_VALUE so Google Play never overwrites non-Clone patched Photos X0R builds.",
+    description = "[Opt-In] • Sets versionCode to Int.MAX_VALUE so Google Play never overwrites non-Clone patched Photos X0R builds",
     default = false,
 ) {
     compatibleWith(COMPATIBILITY_PHOTOS)
