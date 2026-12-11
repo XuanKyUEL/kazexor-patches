@@ -1,3 +1,9 @@
+## [1.101.0](https://github.com/k4z3x0r/kazexor-patches/compare/v1.100.0...v1.101.0) (2026-12-11)
+
+### ✨ New Features
+
+* consolidate 4-app portfolio to 71 flagship suites, Aurora X0R v5.0 Spatial Glass, 3 Pro Weapons & 8 Zalo VN studios ([7c3ba67](https://github.com/k4z3x0r/kazexor-patches/commit/7c3ba67b326ab9a076ae29a896f8b8ce63c1c799))
+
 ## [1.101.0-dev.1](https://github.com/k4z3x0r/kazexor-patches/compare/v1.100.0...v1.101.0-dev.1) (2026-12-11)
 
 ### ✨ New Features
