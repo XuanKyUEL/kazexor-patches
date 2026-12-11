@@ -16,10 +16,7 @@ import app.morphe.patcher.patch.patch
 @Suppress("unused")
 val vietnamAntiScamSecurityShieldPatch = patch(
     name = "Vietnam Anti-Scam & Security Shield",
-    description = "100% client-side anti-phishing shield (Punycode/IDN homoglyphs, VNeID/VN-bank lookalikes, " +
-        "SSRF-hardened HEAD preview), lossless EXIF/GPS photo scrubber, Privacy Mosaic & CCCD Watermark Studio, " +
-        "Local Offline AES-256-GCM (.kxv) Vault with Decoy PIN, Biometric App/Chat Lock, Passcode Relock Delay, " +
-        "Recents Privacy Shield, 1-Tap Message Privacy Blur, and Lockscreen Notification Stealth. All live-toggleable in Aurora X0R v5.0.",
+    description = "[10 Features] • Anti-Phishing Shield (Punycode/IDN/VNeID/VN-Bank lookalikes, SSRF-safe HEAD preview) • Lossless EXIF/GPS Photo Scrubber • Privacy Mosaic & CCCD Anti-Fraud Watermark Studio • Local Offline AES-256-GCM (.kxv) Vault + Decoy PIN • Biometric App & Per-Chat Lock • Passcode Relock Delay • Recents Thumbnail Shield • 1-Tap Message Privacy Blur • Lockscreen Notification Stealth • All live-toggleable in Aurora v5.0",
     default = true,
 ) {
     compatibleWith(ZALO_COMPATIBILITY)
@@ -39,9 +36,7 @@ val vietnamAntiScamSecurityShieldPatch = patch(
 @Suppress("unused")
 val ghostModeStealthPrivacySuitePatch = patch(
     name = "Ghost Mode & Stealth Privacy Suite",
-    description = "Master 1-tap Ghost Mode toggle plus independent live switches for Read Receipts (with on-demand " +
-        "Mark as Read button), Delivery Receipts, Typing & Voice-Recording Indicators, Anonymous Story Views, " +
-        "Private Online Presence, Per-Chat Read-Only Composer Lock, Custom Disappearing TTL (10s–7d), and E2EE Everywhere.",
+    description = "[9 Features] • Master 1-Tap Ghost Mode (6 shields) • Hide Read Receipts (+ on-demand Mark as Read btn) • Hide Delivery Receipts • Hide Typing Indicator • Hide Voice-Recording Indicator • Anonymous Story Views • Private Online Presence • Per-Chat Read-Only Composer Lock • Custom Disappearing TTL (10s–7d) & E2EE Everywhere",
     default = true,
 ) {
     compatibleWith(ZALO_COMPATIBILITY)
@@ -63,9 +58,7 @@ val ghostModeStealthPrivacySuitePatch = patch(
 @Suppress("unused")
 val adFreeZeroTelemetryShieldPatch = patch(
     name = "Ad-Free & Zero-Telemetry Shield",
-    description = "Eliminates inline inbox ZInstant ads, Timeline sponsored cards, Story/Community/Adtima offline ads, " +
-        "ZVideo feed ads, Global Search OA promos, rating & update nags, Ad ID/Crashlytics telemetry, passive background " +
-        "trackers, QoS tracking endpoints, and bypasses Zalo built-in DoH so Android Private DNS / AdGuard works cleanly.",
+    description = "[10 Features] • Hide Inbox ZInstant Ads • Hide Timeline Sponsored Cards • Disable Story/Community/Adtima Offline Ads • Hide ZVideo Feed Ads • Clean Global Search OA Promos • Block Rating & Update Nags • Strip Ad ID & Firebase Crashlytics • Block Background Trackers • Block QoS Telemetry Endpoints • Bypass Built-In DoH for Private DNS / AdGuard",
     default = true,
 ) {
     compatibleWith(ZALO_COMPATIBILITY)
@@ -89,9 +82,7 @@ val adFreeZeroTelemetryShieldPatch = patch(
 @Suppress("unused")
 val accidentalTapSafetyGuardsPatch = patch(
     name = "Accidental-Tap Safety Guards",
-    description = "Multi-layer protection against costly mis-taps: confirmation dialogs before voice/video/group calls, " +
-        "per-chat Confirm Send Guard for sensitive work groups (with 60s grace unlock), double-tap sticker send guard, " +
-        "two-tap unfriend/leave-group protection, and hiding accidental call-back buttons in the chat list.",
+    description = "[5 Features] • Confirm Before Voice/Video/Group Call • Per-Chat Confirm Send Guard (60s grace unlock for work groups) • Double-Tap Sticker Send Guard • Two-Tap Unfriend & Leave-Group Protection • Hide Accidental Call-Back Buttons in Chat List",
     default = true,
 ) {
     compatibleWith(ZALO_COMPATIBILITY)
@@ -109,9 +100,7 @@ val accidentalTapSafetyGuardsPatch = patch(
 @Suppress("unused")
 val offlineVietQrOcrEntityStudioPatch = patch(
     name = "Offline VietQR, OCR & Entity Studio",
-    description = "Zero-bloat on-device image OCR & VietQR scanner, Offline VietQR Quick-Card Generator & 45+ VN Bank " +
-        "EMVCo CRC-16 Verifier, offline Chat Entity Extractor (Vietnamese bank STK, phone numbers, courier tracking codes, " +
-        "suspicious links), and live Media Info inspector (EXIF/GPS, dimensions, Original/HD verdict).",
+    description = "[6 Features] • Offline VietQR Quick-Card Generator & 45+ VN NAPAS Bank EMVCo CRC-16 Verifier • Group Bill Splitter + Auto VietQR Studio • 1-Tap Zero-Permission Calendar Meeting Extractor (Meet/Zoom/VN dates) • On-Device Image OCR & QR Scanner • Chat Entity Extractor (VN Bank STK, Phones, Courier Tracking, Links) • Live Media Info Inspector (EXIF/GPS, HD Verdict)",
     default = true,
 ) {
     compatibleWith(ZALO_COMPATIBILITY)
@@ -127,10 +116,7 @@ val offlineVietQrOcrEntityStudioPatch = patch(
 @Suppress("unused")
 val personalCrmNotesChatExporterPatch = patch(
     name = "Personal CRM, Notes & Chat Exporter",
-    description = "Turn Zalo into a private offline workspace: searchable Per-Contact Notes Vault, unlimited local " +
-        "Message Bookmarks, per-chat Local Message Reminders, Liquid Glass Inbox Filter Chips & custom Chat Tags, " +
-        "Comm4Work Chat Labels, My Cloud PIN hide & 10-chat pinning, Group Nicknames, Quick Header Rename, " +
-        "Offline HTML/TXT Chat History Exporter, and Auto-Save Chat Drafts.",
+    description = "[11 Features] • Searchable Per-Contact Notes Vault • Unlimited Local Message Bookmarks • Per-Chat Local Message Reminders • Liquid Glass Inbox Filter Chips & Custom Chat Tags • Comm4Work Chat Labels • My Cloud PIN Hide & 10-Chat Pinning • Group Nicknames • Quick Chat Header Rename • Offline HTML/TXT Chat History Exporter • Auto-Save Chat Drafts • Zero Cloud Sync",
     default = true,
 ) {
     compatibleWith(ZALO_COMPATIBILITY)
@@ -153,10 +139,7 @@ val personalCrmNotesChatExporterPatch = patch(
 @Suppress("unused")
 val fastPushSmartNotificationEnginePatch = patch(
     name = "Fast Push & Smart Notification Engine",
-    description = "Non-root push accelerator (rate-budgeted FCM WakeLock, 15s socket reconnect cap, optional Keep-Alive), " +
-        "Work-Hours Quiet Schedule & VIP Bypass (silences evening/weekend work groups while letting Family & Calls through), " +
-        "Vietnamese diacritic-insensitive Notification Rules, Notification History Log (500 entries), Burst Cooldown, " +
-        "Quick Mark-Read actions, Promo Mute, Stranger Alerts, Group @All Silence, and Custom / Per-Contact Ringtones.",
+    description = "[10 Features] • Non-Root Fast Push Accelerator (rate-budgeted FCM WakeLock, 15s reconnect cap, Keep-Alive) • Work-Hours Quiet Schedule & VIP Bypass (overnight + weekends, calls immune) • Vietnamese Diacritic-Insensitive Notification Rules • 500-Entry Notification History Log • Burst Notification Cooldown • Quick Mark-Read Action • Promo OA Mute • Stranger Alert Filter • Group @All Silence • Custom & Per-Contact Ringtones",
     default = true,
 ) {
     compatibleWith(ZALO_COMPATIBILITY)
@@ -179,10 +162,7 @@ val fastPushSmartNotificationEnginePatch = patch(
 @Suppress("unused")
 val prismGlassVisualThemeStudioPatch = patch(
     name = "PrismGlass AGSL & Visual Theme Studio",
-    description = "Clean-room KazeXor PrismGlass Cauchy-dispersion AGSL renderer across the Navigation Dock, Chat Screen, " +
-        "and Context Menu, plus Dynamic Accent Colors, 5-target Chat Text Color Studio, Custom Wallpaper Studio, " +
-        "Custom Typeface & App Font Scale (89%–160%), Animated Avatar Comet, WCAG High-Contrast Timestamps, " +
-        "Zero-Overlay OLED Night Dimmer & Warm Filter, and 90/120/144Hz High Refresh Rate lock.",
+    description = "[10 Features] • Clean-Room PrismGlass Cauchy-Dispersion AGSL (Nav Dock, Chat Screen & Context Menu) • Dynamic Accent Colors & Header Gradient • 5-Target Chat Text & Bubble Color Studio • Custom Chat Wallpaper Studio • Custom Typeface & App Font Scale (89%–160%) • Animated Avatar Comet • WCAG High-Contrast Timestamps • Zero-Overlay OLED Night Dimmer & Warm Filter • 90/120/144Hz High Refresh Rate Lock • Live Aurora v5.0 Theme Sync",
     default = true,
 ) {
     compatibleWith(ZALO_COMPATIBILITY)
@@ -207,10 +187,7 @@ val prismGlassVisualThemeStudioPatch = patch(
 @Suppress("unused")
 val inboxTimelineNavigationDeclutterPatch = patch(
     name = "Inbox, Timeline & Navigation Declutter",
-    description = "Full workspace declutter studio: Hide & reorder bottom navigation tabs, Minimal Top Bar, " +
-        "Per-chat inbox privacy declutter, Hide Media/Business/OA/zStyle/zCloud/Birthday/Stories/ZVideo/Friend-Suggestion/" +
-        "Tooltips/Discovery red dots, Disable Timeline video autoplay & background precache, Hold Stories at end, " +
-        "Disable auto-share profile edits, 5×2 Recent Contacts Grid, Chat Focus Reader, and Restore Profile MP3 Music.",
+    description = "[14 Features] • Hide & Reorder Bottom Navigation Tabs • Minimal Top Bar • Per-Chat Inbox Privacy Declutter • Hide Media Box, Business Box & OA Messages • Hide zStyle, zCloud & Birthday Banners • Hide Stories, ZVideo & Friend Suggestions • Hide Tooltips & Discovery Red Dots • Disable Timeline Video Autoplay & Background Precache • Hold Stories at End • Disable Auto-Share Profile Edits • 5x2 Recent Contacts Grid • Chat Focus Reader • Restore Profile MP3 Music",
     default = true,
 ) {
     compatibleWith(ZALO_COMPATIBILITY)
@@ -245,9 +222,7 @@ val inboxTimelineNavigationDeclutterPatch = patch(
 @Suppress("unused")
 val pureJavaCallStudioHudPatch = patch(
     name = "Pure-Java Call Studio & Quality HUD",
-    description = "100% Pure-Java 1:1 & group voice/video call recorder (AAC/Opus/H.264/HEVC, zero native JNI hooks), " +
-        "live Wi-Fi/4G-5G Call Network Quality HUD pill, Native Call Volume Boost, Video Call Rotation & Beauty Unlock, " +
-        "Call-Ended Toast Suppressor, Floating Mini Chat Heads, and Foldable/Rotation Bounds Guard.",
+    description = "[7 Features] • 100% Pure-Java 1:1 & Group Voice/Video Call Recorder (AAC/Opus/H.264/HEVC, zero native JNI hooks) • Live Wi-Fi/4G/5G Call Network Quality HUD • Native Call Volume Boost • Video Call Rotation & Beauty Unlock • Call-Ended Toast Suppressor • Floating Mini Chat Heads (Touch-Safe) • Foldable & Rotation Bounds Guard",
     default = true,
 ) {
     compatibleWith(ZALO_COMPATIBILITY)
@@ -267,10 +242,7 @@ val pureJavaCallStudioHudPatch = patch(
 @Suppress("unused")
 val proMediaVoiceStickerStudioPatch = patch(
     name = "Pro Media, Voice & Sticker Studio",
-    description = "Lossless full-resolution photo sender, uncompressed 1080p/60fps video uploads, 1-tap Avatar/Cover/" +
-        "Story/ZVideo/HLS saver, expired media access preservation, 44.1kHz studio voice notes + persistent playback " +
-        "speed & .m4a downloader, Sticker/GIF saver, hidden sticker sharing, anti-autoplay & compact sticker tray, " +
-        "and 4-surface Wall/Comment Google Photos Picker.",
+    description = "[10 Features] • Lossless Full-Resolution Photo Sender • Uncompressed 1080p/60fps Video Uploads • 1-Tap Avatar/Cover/Story/ZVideo/HLS Saver • Expired Media Access Preservation • 44.1kHz Studio Voice Notes • Persistent Voice Playback Speed & .m4a Downloader • Sticker & GIF Saver • Hidden Sticker Pack Sharing • Anti-Autoplay & Compact Sticker Tray • 4-Surface Wall/Comment Google Photos Picker",
     default = true,
 ) {
     compatibleWith(ZALO_COMPATIBILITY)
@@ -295,10 +267,7 @@ val proMediaVoiceStickerStudioPatch = patch(
 @Suppress("unused")
 val powerComposerTranslatorAutoReplyPatch = patch(
     name = "Power Composer, Translator & Auto-Reply",
-    description = "Markdown & Rich Text formatting toolbar (Aa), Inline 8-Language Message Translator, Smart Away/Driving " +
-        "Auto-Reply via Android RemoteInput, Uncapped Quick-Reply Templates, Expandable Composer Height, External Browser " +
-        "Link Routing, Partial Substring & Zero-Width-Free Copy, Exact HH:mm:ss Timestamps, Auto-Hide Keyboard, " +
-        "Keep Screen Awake, 200-Msg/100-Photo Multi-Select, Pinned-Message Jump, Custom Reactions, and Thanos Delete.",
+    description = "[14 Features] • Markdown & Rich Text Toolbar (Aa) • Inline 8-Language Message Translator • Schedule-Linked Context Auto-Reply Profiles (Driving/After-Work/Meeting/Weekend + VIP Skip) • Uncapped Quick-Reply Templates • Expandable Composer Height • External Browser Link Routing • Partial Substring & Zero-Width-Free Copy • Exact HH:mm:ss Timestamps • Auto-Hide Keyboard • Keep Screen Awake • 200-Msg / 100-Photo Multi-Select • Pinned-Message Jump • Custom Reactions • Thanos Delete",
     default = true,
 ) {
     compatibleWith(ZALO_COMPATIBILITY)
@@ -327,10 +296,7 @@ val powerComposerTranslatorAutoReplyPatch = patch(
 @Suppress("unused")
 val microGDriveBackupMapsSuitePatch = patch(
     name = "MicroG Drive, Backup & Maps Suite",
-    description = "Complete non-root Google ecosystem bridge for Zalo: restores hidden Google Drive backup UI, " +
-        "routes OAuth consent recovery & Drive token binding via MicroG-RE, bypasses Drive Contacts permission, " +
-        "unlocks configurable 1/3/6/12h backup intervals, removes cloud media backup age cutoff, and restores " +
-        "location-sharing Google Maps via leak-safe MicroG Dynamite bridge.",
+    description = "[6 Features] • Restore Hidden Google Drive Backup UI • MicroG-RE OAuth Consent Recovery & Drive Token Bridge • Bypass Drive Contacts Permission • Configurable 1/3/6/12h Backup Intervals • Remove Cloud Media Backup Age Cutoff • Leak-Safe MicroG Dynamite Google Maps Location Bridge",
     default = true,
 ) {
     compatibleWith(ZALO_COMPATIBILITY)

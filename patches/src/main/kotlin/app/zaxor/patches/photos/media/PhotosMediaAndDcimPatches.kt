@@ -70,7 +70,7 @@ private val SQLITE_RAW_QUERY_OVERLOADS = setOf(
 @Suppress("unused")
 val photosDcimBackupControlPatch = patch(
     name = "DCIM & camera backup control",
-    description = "Unified DCIM folder backup control: restricts automatic Camera-roll classification to DCIM/Camera by default and unlocks opt-in per-subfolder DCIM backup toggles & accurate LocalMedia classification live inside Photos X0R.",
+    description = "[3 Features] • Restricts Auto Camera-Roll Backup to DCIM/Camera by Default • Per-Subfolder DCIM Backup Toggles • Accurate LocalMedia Folder Classification live in Photos X0R",
     default = true,
 ) {
     compatibleWith(COMPATIBILITY_PHOTOS)
@@ -123,7 +123,7 @@ val photosDcimBackupControlPatch = patch(
 @Suppress("unused")
 val photosIndependentMediaScannerPatch = patch(
     name = "Independent local media scanner",
-    description = "Relaxes ContentResolverWrapper local read permission bottlenecks so Google Photos reliably indexes local media folders without root (live toggleable in Photos X0R).",
+    description = "[1 Feature] • Relaxes ContentResolverWrapper local read permission bottlenecks so Google Photos reliably indexes local folders without root (live toggleable)",
     default = true,
 ) {
     compatibleWith(COMPATIBILITY_PHOTOS)
@@ -190,7 +190,7 @@ private val photosVideoBackupCapOption = stringOption(
 @Suppress("unused")
 val photosVideoUploadCapAndFilterPatch = patch(
     name = "4K video upload cap & smart backup filter",
-    description = "Raises legacy 200 MiB (209,715,200 B) client-side file size limits to 10 GiB for smooth 4K/60fps uploads and adds a live Smart Video Backup Cap (Unlimited, <50 MB, <200 MB, <500 MB, or Photos-Only) scoped strictly to backup queues.",
+    description = "[2 Features] • Raises 200 MiB Client Video Upload Limit to 10 GiB for 4K/60fps • Live Smart Video Backup Cap (Unlimited, <50 MB, <200 MB, <500 MB, Photos-Only) scoped strictly to backup queues",
     default = true,
 ) {
     compatibleWith(COMPATIBILITY_PHOTOS)
@@ -279,7 +279,7 @@ val photosVideoUploadCapAndFilterPatch = patch(
 @Suppress("unused")
 val photosTimelineFolderFilterPatch = patch(
     name = "Timeline folder filter",
-    description = "Auto-discovers real device MediaStore folders and filters the main Photos timeline in BOTH Blocklist (NOT IN) and Allowlist (IN) modes powered by KazeXor's SQLite lexical tokenizer rewriter.",
+    description = "[3 Features] • Live Device MediaStore Folder Auto-Discovery • Both Blocklist (NOT IN) & Allowlist (IN) Timeline Modes • Clean-Room Finite-State SQLite Lexical Tokenizer Rewriter",
     default = true,
 ) {
     compatibleWith(COMPATIBILITY_PHOTOS)

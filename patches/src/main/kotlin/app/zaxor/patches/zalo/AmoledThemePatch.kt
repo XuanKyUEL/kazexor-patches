@@ -191,7 +191,7 @@ private object GroupCallOnCreateFingerprint : Fingerprint(
 @Suppress("unused")
 val amoledThemePatch = patch(
     name = "True-Black OLED Static Theme",
-    description = "Use true-black backgrounds in Zalo's dark mode, with slightly lifted popups, sheets and chat bubbles, and a dimmed call screen that can be made true black in Zaxor Settings.",
+    description = "[Opt-In] • Static resource-level True-Black #000000 dark mode backgrounds with subtly lifted sheets/bubbles and optional pure-black call screen",
     default = false,
 ) {
     compatibleWith(ZALO_COMPATIBILITY)

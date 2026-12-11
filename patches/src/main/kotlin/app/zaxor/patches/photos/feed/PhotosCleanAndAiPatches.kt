@@ -110,7 +110,7 @@ private const val ANCHOR_IMMEDIATE_FUTURE = "com.google.common.util.concurrent.I
 @Suppress("unused")
 val photosHideAiToolsPatch = patch(
     name = "Hide AI & Gemini tools",
-    description = "Hides Ask Photos, Gemini, Help me edit, Magic Editor, Remix, Photo-to-Video, and generative Create tools with live runtime toggling in Photos X0R.",
+    description = "[6 Features] • Live Toggleable Hiding of Ask Photos • Gemini Integration • Help Me Edit • Magic Editor • Remix & Photo-to-Video • Generative Create Tools",
     default = true,
 ) {
     compatibleWith(COMPATIBILITY_PHOTOS)
@@ -253,7 +253,7 @@ val photosHideAiToolsPatch = patch(
 @Suppress("unused")
 val photosHidePromosPatch = patch(
     name = "Hide promos, upsells & nags",
-    description = "Hides Google One storage upgrade banners, account storage upsell cards, Memories/Creations 'Try this' nags, and photo-book/print shop offers with 3 independent live toggles in Photos X0R while preserving legal and storage-full alerts.",
+    description = "[4 Features] • Hide Google One Storage Upgrade Banners • Hide Account Storage Upsells • Hide Memories/Creations 'Try This' Nags • Hide Photo-Book/Print Shop Offers (preserves legal & storage-full alerts)",
     default = true,
 ) {
     compatibleWith(COMPATIBILITY_PHOTOS)
@@ -324,7 +324,7 @@ private val hideUpdatesTabOption = booleanOption(
 @Suppress("unused")
 val photosCustomizeBottomNavPatch = patch(
     name = "Customize bottom navigation tabs",
-    description = "Selectively hides unwanted bottom navigation tabs (Ask, Create, Updates, Collections, Search) on HomeActivity with live toggling in Photos X0R while always keeping the primary Photos tab accessible.",
+    description = "[5 Tabs] • Selectively Hide Ask, Create, Updates, Collections, or Search Tabs on HomeActivity with live toggling while keeping primary Photos tab intact",
     default = true,
 ) {
     compatibleWith(COMPATIBILITY_PHOTOS)
@@ -360,7 +360,7 @@ val photosCustomizeBottomNavPatch = patch(
 @Suppress("unused")
 val photosRemoveTelemetryPatch = patch(
     name = "Remove telemetry & analytics",
-    description = "Deregisters Clearcut/Primes/Surveys Phenotype packages, disables Cronet & Firebase Analytics, removes AD_ID permission, null-routes HaTS survey hosts, and neutralizes GrowthKit startup.",
+    description = "[5 Features] • Deregister Clearcut/Primes/Surveys Phenotype • Disable Cronet & Firebase Analytics • Remove AD_ID Permission • Null-Route HaTS Survey Hosts • Neutralize GrowthKit Startup",
     default = true,
 ) {
     compatibleWith(COMPATIBILITY_PHOTOS)

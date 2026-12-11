@@ -33,7 +33,7 @@ import org.w3c.dom.Element
 @Suppress("unused")
 val photosCleanSharePrivacyPatch = patch(
     name = "Clean share & EXIF privacy guard",
-    description = "Automatically strips GPS coordinates, camera EXIF, XMP, IPTC and Motion trailers losslessly whenever you share JPEG photos (preserving Orientation & ICC color via owned read-only PhotosCleanShareProvider), strips tracking parameters (utm_*, fbclid, gclid, si, igsh) from shared links, and adds the manual SAF EXIF Privacy Lab inside Photos X0R.",
+    description = "[3 Features] • Lossless Auto-Scrub GPS/EXIF/XMP/IPTC & Motion trailers on JPEG Share (preserves Orientation & ICC via owned PhotosCleanShareProvider) • Tracking Param Link Stripper (utm_*, fbclid, gclid, si, igsh) • Manual SAF EXIF Privacy Lab",
     default = true,
 ) {
     compatibleWith(COMPATIBILITY_PHOTOS)
@@ -92,7 +92,7 @@ val photosCleanSharePrivacyPatch = patch(
 @Suppress("unused")
 val photosAppLockPrivacyShieldPatch = patch(
     name = "App lock & recents privacy shield",
-    description = "Protects Google Photos with fail-closed BiometricPrompt (BIOMETRIC_STRONG) + salted PBKDF2-100k PIN lock (exponential lockout, opaque veil, Android 13+ Predictive Back trap) and optional owned per-window FLAG_SECURE Recents thumbnail blanking (both independently toggleable in Photos X0R).",
+    description = "[2 Features] • Fail-Closed BiometricPrompt (BIOMETRIC_STRONG) + Salted PBKDF2-100k PIN Lock (exponential lockout, opaque veil, Predictive Back trap) • Independent per-window FLAG_SECURE Recents Thumbnail Blanking",
     default = true,
 ) {
     compatibleWith(COMPATIBILITY_PHOTOS)

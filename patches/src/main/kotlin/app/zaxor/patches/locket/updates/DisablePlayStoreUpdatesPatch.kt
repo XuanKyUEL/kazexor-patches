@@ -48,7 +48,7 @@ private const val PACKAGE_INFO_TYPE = "Landroid/content/pm/PackageInfo;"
 @Suppress("unused")
 val disablePlayStoreUpdatesPatch = patch(
     name = "Disable Play Store auto-updates",
-    description = "Sets manifest versionCode to Int.MAX_VALUE so Google Play never overwrites patched Locket, while returning the genuine versionCode inside the app. [Patch-time opt-in]",
+    description = "[Opt-In] • Sets manifest versionCode to Int.MAX_VALUE so Google Play never overwrites patched Locket while returning real versionCode in-app",
     default = false,
 ) {
     compatibleWith(COMPATIBILITY_LOCKET)
