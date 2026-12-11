@@ -1,3 +1,9 @@
+## [1.101.1-dev.1](https://github.com/k4z3x0r/kazexor-patches/compare/v1.101.0...v1.101.1-dev.1) (2026-12-11)
+
+### 🐛 Bug Fixes
+
+* **catalog:** format all 71 flagship suite descriptions with [N Features] bullet breakdown ([fe5643e](https://github.com/k4z3x0r/kazexor-patches/commit/fe5643e6c38bc7936985cffc064d1fcb1ae09a33))
+
 ## [1.101.0](https://github.com/k4z3x0r/kazexor-patches/compare/v1.100.0...v1.101.0) (2026-12-11)
 
 ### ✨ New Features
