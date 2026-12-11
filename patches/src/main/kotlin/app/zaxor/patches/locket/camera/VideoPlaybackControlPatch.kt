@@ -40,12 +40,7 @@ internal val VALID_VIDEO_AUTOPLAY_MODES = setOf("always", "wifi_only", "off")
  * Constraint: Reads `RNFBConfigModule` (`videoPlaybackEnabled`, `autoPlay`, `VOLUME_MUTED`, `cellular`)
  * on mount (`Restart` to apply setting changes); live Wi-Fi/cellular switches update `globalThis.cellular`.
  */
-@Suppress("unused")
-val videoPlaybackControlPatch = patch(
-    name = "Adaptive video autoplay & bandwidth saver",
-    description = "Controls video moment autoplay (Always, Wi-Fi / unmetered only, or Tap to play), gates cellular video prefetching until tapped, and optionally starts videos muted with tap-to-unmute. [Toggle in Settings: Restart]",
-    default = true,
-) {
+internal val videoPlaybackControlPatch = patch {
     compatibleWith(COMPATIBILITY_LOCKET)
     category(CATEGORY_CAMERA_MEDIA)
 

@@ -51,12 +51,7 @@ private object ExportSendTextFingerprint : Fingerprint(
     ),
 )
 
-@Suppress("unused")
-val offlineChatExporterPatch = patch(
-    name = "Offline chat exporter",
-    description = "Adds Export chat history (styled offline HTML or plain TXT) to Chat Info and Conversation long-press menu, reading directly from Zalo's local database with zero cloud uploads.",
-    default = true,
-) {
+internal val offlineChatExporterPatch = patch {
     compatibleWith(ZALO_COMPATIBILITY)
 
     dependsOn(nativeSignaturePatch, chatInfoRowsPatch)

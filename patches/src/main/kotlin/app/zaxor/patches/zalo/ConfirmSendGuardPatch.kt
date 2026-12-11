@@ -47,12 +47,7 @@ private fun methodParamSlots(isStatic: Boolean, paramTypes: List<CharSequence>):
         if (s == "J" || s == "D") 2 else 1
     }
 
-@Suppress("unused")
-val confirmSendGuardPatch = patch(
-    name = "Confirm send guard",
-    description = "Mark sensitive chats or work groups in Chat Info or Conversation long-press menu to require a 1-tap confirmation dialog before sending text messages, photos, videos, files, or voice messages (with optional 60-second temporary unlock).",
-    default = true,
-) {
+internal val confirmSendGuardPatch = patch {
     compatibleWith(ZALO_COMPATIBILITY)
 
     dependsOn(nativeSignaturePatch, chatInfoRowsPatch)

@@ -36,12 +36,7 @@ private object UseSuggestStickerOnFeedFingerprint : Fingerprint(
     filters = listOf(string("useSuggestStickerOnFeed")),
 )
 
-@Suppress("unused")
-val hideStickerSuggestionsPatch = patch(
-    name = "Hide sticker suggestions",
-    description = "Opt-in toggle in Zaxor Settings to disable floating sticker auto-suggestion popups while typing in chats and feed.",
-    default = true,
-) {
+internal val hideStickerSuggestionsPatch = patch {
     compatibleWith(ZALO_COMPATIBILITY)
 
     dependsOn(nativeSignaturePatch)

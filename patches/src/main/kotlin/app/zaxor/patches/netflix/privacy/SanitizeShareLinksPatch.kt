@@ -22,12 +22,7 @@ import app.zaxor.patches.netflix.shared.NetflixPolicyBinder
 import app.zaxor.patches.netflix.shared.applyNetflixDefault
 import app.zaxor.patches.netflix.shared.markNetflixFeatureApplied
 
-@Suppress("unused")
-val sanitizeShareLinksPatch = patch(
-    name = "Sanitize sharing links",
-    description = "Strips tracking query parameters (trkid, shareUuid, shareType, trg, unifiedEntityIdEncoded, vlang) and optionally the 2-letter locale prefix from shared Netflix URLs while preserving clip timestamps. [Toggle in Settings: Live]",
-    default = false,
-) {
+internal val sanitizeShareLinksPatch = patch {
     category(CATEGORY_PRIVACY)
     compatibleWith(COMPATIBILITY_NETFLIX)
     dependsOn(netflixSettingsMenuPatch)

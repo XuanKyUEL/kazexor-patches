@@ -25,12 +25,7 @@ import app.zaxor.patches.locket.shared.LocketPolicyKernel
  * Unlocks `androidOrientationRotationEnabled` so camera controls and captured photo orientation
  * adapt smoothly when holding the phone sideways in landscape orientation.
  */
-@Suppress("unused")
-val cameraOrientationRotationPatch = patch(
-    name = "Landscape & portrait viewfinder rotation",
-    description = "Unlocks automatic camera control rotation and orientation handling when holding the phone sideways. [Toggle in Settings: Restart]",
-    default = true,
-) {
+internal val cameraOrientationRotationPatch = patch {
     compatibleWith(COMPATIBILITY_LOCKET)
     category(CATEGORY_CAMERA_MEDIA)
 

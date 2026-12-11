@@ -33,12 +33,7 @@ private object SearchGlobalV3CreateViewFingerprint : Fingerprint(
     returnType = "Landroid/view/View;",
 )
 
-@Suppress("unused")
-val chatScreenGlassPatch = patch(
-    name = "Chat screen glass",
-    description = "Full Liquid Glass & Soft Blur engine for Chat header/composer, Global Search bar, Main top bar, and Glass dialogs plus pulsing Unread Glow halo on dock tabs, while preserving all native buttons.",
-    default = true,
-) {
+internal val chatScreenGlassPatch = patch {
     compatibleWith(ZALO_COMPATIBILITY)
 
     dependsOn(nativeSignaturePatch, liquidGlassNavigationBarPatch)

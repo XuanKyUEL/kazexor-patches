@@ -29,12 +29,7 @@ private object ExpiredMediaStatusFingerprint : Fingerprint(
     ),
 )
 
-@Suppress("unused")
-val keepExpiredMediaPatch = patch(
-    name = "Preserve access to expired media",
-    description = "Prevents Zalo from marking old chat files and media as expired when still locally or remotely readable.",
-    default = true,
-) {
+internal val keepExpiredMediaPatch = patch {
     compatibleWith(ZALO_COMPATIBILITY)
 
     dependsOn(nativeSignaturePatch)

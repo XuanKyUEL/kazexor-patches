@@ -27,12 +27,7 @@ import app.zaxor.patches.locket.shared.LocketPolicyKernel
  * raw `.mp4` video without photo watermarking.
  * Constraint: Toggleable via `Locket Patches` Settings (Restart).
  */
-@Suppress("unused")
-val saveMomentsPatch = patch(
-    name = "Direct moment download & share",
-    description = "Unlocks History sharing on restricted/celebrity accounts, exports raw video Memories as MP4, and removes Rewind watermarks. [Toggle in Settings: Restart]",
-    default = true,
-) {
+internal val saveMomentsPatch = patch {
     compatibleWith(COMPATIBILITY_LOCKET)
     category(CATEGORY_CAMERA_MEDIA)
 

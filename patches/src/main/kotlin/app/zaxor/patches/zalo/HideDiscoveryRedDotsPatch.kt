@@ -60,12 +60,7 @@ private object CustomMainTabBadgeDotFingerprint : Fingerprint(
     ),
 )
 
-@Suppress("unused")
-val hideDiscoveryRedDotsPatch = patch(
-    name = "Hide Discovery red dots",
-    description = "Opt-in toggle in Zaxor Settings to hide Discovery red notification dots and 'N' badges on bottom navigation tabs while keeping numeric unread message counts untouched.",
-    default = true,
-) {
+internal val hideDiscoveryRedDotsPatch = patch {
     compatibleWith(ZALO_COMPATIBILITY)
 
     dependsOn(nativeSignaturePatch)

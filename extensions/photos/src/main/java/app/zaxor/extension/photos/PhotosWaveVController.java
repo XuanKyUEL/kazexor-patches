@@ -107,7 +107,7 @@ public final class PhotosWaveVController {
     }
 
     public static DuplicateScanResult scanDuplicateCandidates(List<MediaItem> items) {
-        if (!PhotosSettings.isFeatureActive(PhotosPatchFeature.PHOTOS_DUPLICATE_HASH_SCANNER)) {
+        if (!PhotosSettings.isFeatureActive(PhotosPatchFeature.STORAGE_HYGIENE_CLEANER)) {
             return new DuplicateScanResult(false, 0, Collections.emptyList(), 0L);
         }
         if (items == null || items.isEmpty()) {
@@ -167,7 +167,7 @@ public final class PhotosWaveVController {
      * Read-only Scoped Storage MediaStore duplicate scan (zero broad storage permissions).
      */
     public static DuplicateScanResult scanMediaStoreDuplicates(Context ctx, int maxItems) {
-        if (ctx == null || !PhotosSettings.isFeatureActive(PhotosPatchFeature.PHOTOS_DUPLICATE_HASH_SCANNER)) {
+        if (ctx == null || !PhotosSettings.isFeatureActive(PhotosPatchFeature.STORAGE_HYGIENE_CLEANER)) {
             return new DuplicateScanResult(false, 0, Collections.emptyList(), 0L);
         }
         int cap = Math.max(10, Math.min(2000, maxItems));
@@ -277,8 +277,12 @@ public final class PhotosWaveVController {
      * and presents a read-only Duplicate Photo Hash report dialog on the UI thread.
      */
     public static void openDuplicateScannerDialog(Activity activity) {
+        PhotosStorageHygieneEngine.openHygieneStudioMenu(activity);
+    }
+
+    public static void openLegacyDuplicateScannerDialog(Activity activity) {
         if (activity == null || activity.isFinishing() || activity.isDestroyed()) return;
-        if (!PhotosSettings.isFeatureActive(PhotosPatchFeature.PHOTOS_DUPLICATE_HASH_SCANNER)) {
+        if (!PhotosSettings.isFeatureActive(PhotosPatchFeature.STORAGE_HYGIENE_CLEANER)) {
             Toast.makeText(activity, PhotosI18n.t(
                     "Enable 'Local duplicate photo hash inspector' first",
                     "Hãy bật 'Quét ảnh trùng lặp bằng mã băm cục bộ' trước"),
@@ -306,19 +310,16 @@ public final class PhotosWaveVController {
             activity.runOnUiThread(() -> {
                 if (activity.isFinishing() || activity.isDestroyed()) return;
                 final String report = formatDuplicateScanReport(finalRes, PhotosI18n.isVietnamese());
-                AlertDialog dlg = new AlertDialog.Builder(activity)
-                        .setTitle(PhotosI18n.t("Duplicate Photo Hash Inspector", "Báo cáo Quét ảnh trùng lặp"))
-                        .setMessage(report)
-                        .setPositiveButton(PhotosI18n.t("Copy Report", "Sao chép báo cáo"), (d, w) -> {
+                PhotosAuroraModal.showMessage(activity,
+                        PhotosI18n.t("Duplicate Photo Inspector", "Báo cáo quét ảnh trùng"),
+                        PhotosI18n.t("Partial SHA-256 duplicate audit", "Kiểm tra ảnh trùng bằng SHA-256"),
+                        report, false,
+                        PhotosI18n.t("Copy Report", "Chép báo cáo"), () -> {
                             PhotosRuntime.copySensitiveToClipboard(activity, "Photos X0R Duplicates", report);
                             Toast.makeText(activity, PhotosI18n.t("Report copied", "Đã sao chép báo cáo"),
                                     Toast.LENGTH_SHORT).show();
-                        })
-                        .setNegativeButton(PhotosI18n.t("Close", "Đóng"), null)
-                        .create();
-                PhotosAppLock.secureDialog(dlg);
-                PhotosAppLock.trackOwnedDialog(dlg);
-                dlg.show();
+                        },
+                        PhotosI18n.t("Close", "Đóng"), null, null, null);
             });
         }, "PhotosX0R-DupScan");
         worker.setDaemon(true);
@@ -605,23 +606,19 @@ public final class PhotosWaveVController {
                         : (finalRes != null && !finalRes.errorMessage.isEmpty()
                         ? finalRes.errorMessage
                         : PhotosI18n.t("No JPEG image available to audit.", "Không có ảnh JPEG nào để kiểm tra."));
-                AlertDialog.Builder b = new AlertDialog.Builder(activity)
-                        .setTitle(PhotosI18n.t("Live EXIF/GPS Privacy Preview", "Kiểm tra Quyền riêng tư EXIF/GPS"))
-                        .setMessage(msg)
-                        .setNeutralButton(PhotosI18n.t("Copy Report", "Chép báo cáo"), (d, w) -> {
+                boolean canScrub = (activity instanceof PhotosSettingsActivity);
+                PhotosAuroraModal.showMessage(activity,
+                        PhotosI18n.t("EXIF/GPS Privacy Audit", "Kiểm tra quyền riêng tư EXIF"),
+                        PhotosI18n.t("Latest gallery JPEG inspection", "Soi nhanh ảnh JPEG mới nhất"),
+                        msg, false,
+                        canScrub ? PhotosI18n.t("Scrub JPEG", "Xóa sạch EXIF") : PhotosI18n.t("Close", "Đóng"),
+                        canScrub ? () -> ((PhotosSettingsActivity) activity).launchSafPickExifJpeg() : null,
+                        canScrub ? PhotosI18n.t("Close", "Đóng") : null, null,
+                        PhotosI18n.t("Copy", "Chép"), () -> {
                             PhotosRuntime.copySensitiveToClipboard(activity, "Photos X0R EXIF Audit", msg);
                             Toast.makeText(activity, PhotosI18n.t("Copied securely", "Đã chép an toàn"),
                                     Toast.LENGTH_SHORT).show();
-                        })
-                        .setNegativeButton(PhotosI18n.t("Close", "Đóng"), null);
-                if (activity instanceof PhotosSettingsActivity) {
-                    b.setPositiveButton(PhotosI18n.t("Scrub JPEG…", "Xóa sạch EXIF…"), (d, w) ->
-                            ((PhotosSettingsActivity) activity).launchSafPickExifJpeg());
-                }
-                AlertDialog dlg = b.create();
-                PhotosAppLock.secureDialog(dlg);
-                PhotosAppLock.trackOwnedDialog(dlg);
-                dlg.show();
+                        });
             });
         }, "PhotosX0R-ExifAudit");
         worker.setDaemon(true);

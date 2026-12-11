@@ -22,12 +22,7 @@ import app.zaxor.patches.netflix.shared.NetflixFeatureId
 import app.zaxor.patches.netflix.shared.NetflixPolicyBinder
 import app.zaxor.patches.netflix.shared.markNetflixFeatureApplied
 
-@Suppress("unused")
-val bypassForcedUpdatePatch = patch(
-    name = "Bypass forced update",
-    description = "Prevents Netflix from blocking playback or forcing an app upgrade via DeviceConfigData appMinVersion / maxAppLifeDays. [Toggle in Settings: Live]",
-    default = true,
-) {
+internal val bypassForcedUpdatePatch = patch {
     category(CATEGORY_PRIVACY)
     compatibleWith(COMPATIBILITY_NETFLIX)
     dependsOn(netflixSettingsMenuPatch)

@@ -30,12 +30,7 @@ private object BackupSchedulerFingerprint : Fingerprint(
     ),
 )
 
-@Suppress("unused")
-val configurableBackupIntervalPatch = patch(
-    name = "Configurable backup interval",
-    description = "Lets you customize Zalo's automatic Drive backup interval (default 24h, or 1 / 3 / 6 / 12 hours) live in Zaxor Settings.",
-    default = true,
-) {
+internal val configurableBackupIntervalPatch = patch {
     compatibleWith(ZALO_COMPATIBILITY)
 
     dependsOn(nativeSignaturePatch)

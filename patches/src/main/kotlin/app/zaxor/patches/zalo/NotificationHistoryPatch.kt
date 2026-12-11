@@ -28,12 +28,7 @@ private object NotificationHistoryPostFingerprint : Fingerprint(
     ),
 )
 
-@Suppress("unused")
-val notificationHistoryPatch = patch(
-    name = "Notification history",
-    description = "Opt-in local notification log (up to 500 entries per account) with search, category filters, copy, and JSON export in Zaxor Settings.",
-    default = true,
-) {
+internal val notificationHistoryPatch = patch {
     compatibleWith(ZALO_COMPATIBILITY)
 
     dependsOn(nativeSignaturePatch)

@@ -257,15 +257,7 @@ private fun MutableMethod.insertExternalOpen(
 private fun MutableMethod.registersWrittenBetween(from: Int, until: Int) =
     code.toList().subList(from, until).flatMap { it.registerAccess().second }.toSet()
 
-@Suppress("unused")
-val openLinksExternallyPatch = patch(
-    name = "Route chat links to external browser",
-    description = "Applies Zalo's \"Mở bằng trình duyệt web\" choice (Settings > Privacy > Chọn cách mở link) to all " +
-        "links, including link-preview video cards, feed and comment links, group board/My Cloud links and " +
-        "scanned QR links. Zalo's own links (zalo.me) still open in Zalo. You must select " +
-        "\"Mở bằng trình duyệt web\" in that setting; with the default \"Mở bằng Zalo\" nothing changes.",
-    default = true,
-) {
+internal val openLinksExternallyPatch = patch {
     compatibleWith(ZALO_COMPATIBILITY)
 
     dependsOn(nativeSignaturePatch, browserQueriesPatch)

@@ -58,12 +58,7 @@ private object SocialDataSharingFingerprint : Fingerprint(
     filters = listOf(string(SOCIAL_DATA_SHARING_KEY)),
 )
 
-@Suppress("unused")
-val blockBackgroundTrackersPatch = patch(
-    name = "Block background trackers",
-    description = "Opt-in toggle in Zaxor Settings to disable startup/gallery passive GPS location, CPU/RAM telemetry trackers, and social data sharing.",
-    default = true,
-) {
+internal val blockBackgroundTrackersPatch = patch {
     compatibleWith(ZALO_COMPATIBILITY)
 
     dependsOn(nativeSignaturePatch)

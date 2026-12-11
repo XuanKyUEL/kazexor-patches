@@ -72,12 +72,7 @@ private object PartialCopyHandlerFingerprint : Fingerprint(
     ),
 )
 
-@Suppress("unused")
-val copyMessagePartPatch = patch(
-    name = "Selectable partial text copy",
-    description = "Opt-in toggle in Zaxor Settings to open a selectable text dialog when tapping Copy on a chat message, letting you highlight and copy any exact substring plus a 1-tap Copy all button.",
-    default = true,
-) {
+internal val copyMessagePartPatch = patch {
     compatibleWith(ZALO_COMPATIBILITY)
 
     dependsOn(nativeSignaturePatch)

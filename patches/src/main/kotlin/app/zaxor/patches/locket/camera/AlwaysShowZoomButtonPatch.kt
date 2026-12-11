@@ -21,12 +21,7 @@ import app.zaxor.patches.locket.shared.hermes.HermesMutation
 import app.zaxor.patches.locket.shared.markFeatureAppliedInMainApplication
 import app.zaxor.patches.locket.shared.queueBundleMutations
 
-@Suppress("unused")
-val alwaysShowZoomButtonPatch = patch(
-    name = "Always show camera zoom button",
-    description = "Shows Locket's camera zoom button on every Android device, even without an ultra-wide lens (pairs with Extended zoom tap stops). [Toggle in Settings: Restart]",
-    default = true,
-) {
+internal val alwaysShowZoomButtonPatch = patch {
     compatibleWith(COMPATIBILITY_LOCKET)
     category(CATEGORY_CAMERA_MEDIA)
 

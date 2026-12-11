@@ -21,12 +21,7 @@ import app.zaxor.patches.locket.shared.hermes.HbcOpcodes
 import app.zaxor.patches.locket.shared.hermes.HermesMutation
 import app.zaxor.patches.locket.shared.LocketPolicyKernel
 
-@Suppress("unused")
-val backgroundBlurPatch = patch(
-    name = "Translucent frosted backdrop blur",
-    description = "Enables Locket's frosted glass background blur across navigation bars, reply bars, and sheets. [Toggle in Settings: Restart]",
-    default = true,
-) {
+internal val backgroundBlurPatch = patch {
     compatibleWith(COMPATIBILITY_LOCKET)
     category(CATEGORY_GOLD_APPEARANCE)
 

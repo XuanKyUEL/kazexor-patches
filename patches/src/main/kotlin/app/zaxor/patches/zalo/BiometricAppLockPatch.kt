@@ -14,12 +14,7 @@ import app.morphe.patcher.patch.patch
 import com.android.tools.smali.dexlib2.iface.instruction.ReferenceInstruction
 import org.w3c.dom.Element
 
-@Suppress("unused")
-val biometricAppLockPatch = patch(
-    name = "Biometric app lock",
-    description = "Opt-in fingerprint, face, and device PIN lock for Zalo app launch/resume and/or individual conversations with configurable grace timeout. Starts OFF in Zaxor Settings.",
-    default = true,
-) {
+internal val biometricAppLockPatch = patch {
     compatibleWith(ZALO_COMPATIBILITY)
 
     dependsOn(nativeSignaturePatch, chatInfoRowsPatch, notificationPrivacyShieldPatch)

@@ -76,12 +76,7 @@ private object EmbeddedMapMyLocationFingerprint : Fingerprint(
     ),
 )
 
-@Suppress("unused")
-val googleMapsMicroGPatch = patch(
-    name = "Google Maps via microG",
-    description = "Routes Zalo's location-sharing Google Maps Dynamite module to verified MicroG-RE with a leak-safe LocationManager bridge so maps render cleanly without ANRs on non-root builds.",
-    default = true,
-) {
+internal val googleMapsMicroGPatch = patch {
     compatibleWith(ZALO_COMPATIBILITY)
     dependsOn(nativeSignaturePatch, driveMicroGManifest)
     extendWith(ZALO_EXTENSION_FILE)

@@ -15,7 +15,7 @@ class FullResAvatarSavePatchTest {
 
     @Test
     fun `patch declares metadata and defaults enabled`() {
-        assertEquals("HD profile avatar inspector & saver", fullResAvatarSavePatch.name)
+        assertEquals(null, fullResAvatarSavePatch.name)
         assertEquals(Constants.CATEGORY_FEED_PRIVACY, fullResAvatarSavePatch.category)
         assertTrue(fullResAvatarSavePatch.default)
     }

@@ -60,12 +60,7 @@ private fun ensureActivitiesRegistered(manifest: Document, decls: List<ActivityD
     }
 }
 
-@Suppress("unused")
-val hiddenCategoriesPatch = patch(
-    name = "Hidden categories & Surprise Me",
-    description = "Bundles KazeXor's curated 260+ categorized Netflix genre catalog (12 genre groups) with multi-token search, favorites, and a Surprise Me launcher shortcut in Netflix X0R Settings.",
-    default = true,
-) {
+internal val hiddenCategoriesPatch = patch {
     category(CATEGORY_APPEARANCE)
     compatibleWith(COMPATIBILITY_NETFLIX)
     dependsOn(netflixSettingsMenuPatch)

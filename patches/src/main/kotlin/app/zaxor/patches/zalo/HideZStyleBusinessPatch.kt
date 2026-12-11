@@ -36,12 +36,7 @@ private object TabMeRowsFingerprint : Fingerprint(
     ),
 )
 
-@Suppress("unused")
-val hideZStyleBusinessPatch = patch(
-    name = "Hide zStyle and zBusiness",
-    description = "Hides the promotional zStyle conversation in Messages and zBusiness/zStyle banners in the Personal tab, toggleable in Zaxor Settings.",
-    default = true,
-) {
+internal val hideZStyleBusinessPatch = patch {
     compatibleWith(ZALO_COMPATIBILITY)
 
     dependsOn(nativeSignaturePatch)

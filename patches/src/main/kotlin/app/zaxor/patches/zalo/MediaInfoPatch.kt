@@ -10,12 +10,7 @@ package app.zaxor.patches.zalo
 
 import app.morphe.patcher.patch.patch
 
-@Suppress("unused")
-val mediaInfoPatch = patch(
-    name = "Media info",
-    description = "Inspect real file size, pixel dimensions (MP), video duration/bitrate, JPEG EXIF/GPS status, and Original/HD quality verdict from the message long-press menu and a live badge inside the full-screen media viewer.",
-    default = true,
-) {
+internal val mediaInfoPatch = patch {
     compatibleWith(ZALO_COMPATIBILITY)
 
     dependsOn(nativeSignaturePatch)

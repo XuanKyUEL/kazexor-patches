@@ -10,12 +10,7 @@ package app.zaxor.patches.zalo
 
 import app.morphe.patcher.patch.patch
 
-@Suppress("unused")
-val hideMessageAdsPatch = patch(
-    name = "Remove inline inbox ads",
-    description = "Hide Z Instant Ads rows in Zalo's Messages page when enabled in Zaxor Settings.",
-    default = true,
-) {
+internal val hideMessageAdsPatch = patch {
     compatibleWith(ZALO_COMPATIBILITY)
 
     dependsOn(nativeSignaturePatch)

@@ -31,12 +31,7 @@ import app.zaxor.patches.locket.shared.LocketPolicyKernel
  * Constraint: Dormant until launched from `Locket Patches`; gated live via `LocketPatchesSettings.isActive`
  * with paired `cancelCurrentJob()` cleanup on dialog cancel or teardown.
  */
-@Suppress("unused")
-val bulkSaveMomentsPatch = patch(
-    name = "Batch moment gallery exporter",
-    description = "Batch-downloads loaded History photos and videos in full quality to DCIM/Locket with original capture timestamps, friend/scope filters, and duplicate skip tracking. [Toggle in Settings: Live]",
-    default = true,
-) {
+internal val bulkSaveMomentsPatch = patch {
     compatibleWith(COMPATIBILITY_LOCKET)
     category(CATEGORY_CAMERA_MEDIA)
 

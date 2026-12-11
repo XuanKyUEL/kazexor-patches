@@ -29,12 +29,7 @@ import com.android.tools.smali.dexlib2.AccessFlags
 
 private const val BOTTOM_TAB_INTERFACE = "Lcom/netflix/android/widgetry/widget/tabs/BottomTab;"
 
-@Suppress("unused")
-val removeNavTabsPatch = patch(
-    name = "Remove bottom navigation tabs",
-    description = "Selectively hide Clips (Fast Laughs), New & Hot (Up Next), Search, or My Netflix tabs from the bottom bar. [Toggle in Settings: Live (restart for bar redraw)]",
-    default = false,
-) {
+internal val removeNavTabsPatch = patch {
     category(CATEGORY_ADS)
     compatibleWith(COMPATIBILITY_NETFLIX)
     dependsOn(netflixSettingsMenuPatch)

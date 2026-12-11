@@ -23,12 +23,7 @@ import app.zaxor.patches.netflix.shared.NetflixPolicyBinder.bindBooleanParameter
 import app.zaxor.patches.netflix.shared.markNetflixFeatureApplied
 import app.morphe.patcher.patch.patch
 
-@Suppress("unused")
-val enablePictureInPicturePatch = patch(
-    name = "Always-available Picture-in-Picture",
-    description = "Keeps Picture-in-Picture available even when Netflix disables it for your device via server config. [Toggle in Settings: Live]",
-    default = false,
-) {
+internal val enablePictureInPicturePatch = patch {
     category(CATEGORY_PLAYBACK)
     compatibleWith(COMPATIBILITY_NETFLIX)
     dependsOn(netflixSettingsMenuPatch)

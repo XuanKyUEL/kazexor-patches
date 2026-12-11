@@ -215,8 +215,7 @@ public final class ZaloEnv {
             } catch (RuntimeException ignored) { }
         }
         app.zaxor.aurora.AuroraI18n.syncActiveLanguageMode(override.isEmpty() ? app.zaxor.aurora.AuroraI18n.LANG_AUTO : override);
-        if ("tr".equals(override)) return true;
-        if ("vi".equals(override) || "en".equals(override)) return false;
+        if (!override.isEmpty()) return app.zaxor.aurora.AuroraI18n.isTurkish(override);
         // Keep Auto mode mutually exclusive with Zalo's explicit in-app language (x8s.b).
         try {
             Class<?> langCls = ZaloReflectCache.findClass("x8s");
@@ -246,8 +245,7 @@ public final class ZaloEnv {
                 String override = app.zaxor.extension.zalo.settings.ZaxorPrefs.languageOverride(context);
                 app.zaxor.aurora.AuroraI18n.syncActiveLanguageMode(
                     override.isEmpty() ? app.zaxor.aurora.AuroraI18n.LANG_AUTO : override);
-                if ("vi".equals(override)) return true;
-                if ("en".equals(override) || "tr".equals(override)) return false;
+                if (!override.isEmpty()) return app.zaxor.aurora.AuroraI18n.isVietnamese(override);
             } catch (RuntimeException ignored) { }
         }
         try {

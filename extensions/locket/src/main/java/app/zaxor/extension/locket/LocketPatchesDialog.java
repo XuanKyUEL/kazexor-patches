@@ -201,6 +201,7 @@ final class LocketPatchesDialog extends Dialog {
                                     | android.view.WindowInsetsController.APPEARANCE_LIGHT_NAVIGATION_BARS);
                 }
             }
+            AuroraMotion.applyWindowBlurIfSupported(window, theme.aurora, theme.dp(24));
             AuroraMotion.applyHighRefreshRate(window, theme.auroraConfig);
         }
         if (sheetContainer != null) {
@@ -256,13 +257,18 @@ final class LocketPatchesDialog extends Dialog {
         sheet.setOrientation(LinearLayout.VERTICAL);
         if (AuroraConfig.hasLanguageModeStored(hostActivity)) {
             String globalLang = AuroraConfig.getLanguageMode(hostActivity);
-            LocketI18n.Language mapped = LocketI18n.Language.fromId(globalLang);
+            LocketI18n.Language mapped = LocketI18n.Language.fromGlobalMode(globalLang);
             if (mapped != LocketPatchesSettings.getLanguage()) {
                 LocketPatchesSettings.setLanguage(hostActivity, mapped);
+                LocketPatchesEntry.refreshLauncherShortcuts(hostActivity);
             }
-            // Restore the full 38-locale Aurora language mode so non-Locket locales (e.g. ar/ja/de)
-            // are not clobbered when LocketI18n.Language falls back to AUTO.
+            // Preserve the exact chosen 222+ BCP-47 Aurora locale so shared dialogs render in full native language.
             app.zaxor.aurora.AuroraI18n.syncActiveLanguageMode(globalLang);
+        } else {
+            LocketI18n.Language cur = LocketPatchesSettings.getLanguage();
+            if (cur != null && cur != LocketI18n.Language.AUTO) {
+                AuroraConfig.setLanguageMode(hostActivity, cur.id);
+            }
         }
         app.zaxor.aurora.AuroraI18n.applyLayoutDirection(sheet,
                 app.zaxor.aurora.AuroraI18n.resolveForAurora(hostActivity, LocketI18n.isVietnamese()));
@@ -327,40 +333,8 @@ final class LocketPatchesDialog extends Dialog {
         content.setOrientation(LinearLayout.VERTICAL);
         content.setPadding(theme.dp(16), theme.dp(4), theme.dp(16), theme.dp(28));
 
-        // 1. Master control
+        // 1. Master control (unified Language control lives in the Hero Bento Dock)
         LinearLayout masterCard = ui.buildCard();
-        TextView langChip = ui.addModeChoiceRow(
-                masterCard,
-                "ic_text",
-                LocketTheme.COLOR_GOLD,
-                LocketTheme.COLOR_GOLD_TINT,
-                LocketI18n.tr("Ngôn ngữ giao diện", "Interface language"),
-                LocketI18n.tr(
-                        "Tự động theo máy hoặc chọn ngôn ngữ toàn cầu (Universal Language Center)",
-                        "Follow system or choose any supported global language & region"
-                ),
-                LocketPatchFeature.ToggleMode.LIVE,
-                app.zaxor.aurora.AuroraI18n.chipLabel(app.zaxor.aurora.AuroraConfig.getLanguageMode(hostActivity)),
-                () -> app.zaxor.aurora.AuroraLanguagePickerDialog.show(
-                        hostActivity,
-                        LocketTheme.brandSpec(hostActivity),
-                        app.zaxor.aurora.AuroraConfig.getLanguageMode(hostActivity),
-                        chosen -> {
-                            LocketI18n.Language mapped = LocketI18n.Language.fromId(chosen);
-                            LocketPatchesSettings.setLanguage(hostActivity, mapped);
-                            app.zaxor.aurora.AuroraI18n.syncActiveLanguageMode(chosen);
-                            LocketPatchesEntry.refreshLauncherShortcuts(hostActivity);
-                            dismiss();
-                            LocketPatchesEntry.show(hostActivity);
-                        }
-                )
-        );
-        registerSearchEntry(
-                (View) langChip.getParent(),
-                null,
-                "master chung ngon ngu giao dien interface language tieng viet english auto live",
-                ""
-        );
         final View[] pauseRowRef = new View[1];
         View pauseRow = ui.addToggleRow(
                 masterCard,
@@ -2264,9 +2238,32 @@ final class LocketPatchesDialog extends Dialog {
         wrap.setOrientation(LinearLayout.VERTICAL);
         wrap.setPadding(theme.dp(16), theme.dp(6), theme.dp(16), theme.dp(10));
 
+        AuroraTokens.BrandSpec brand = LocketTheme.brandSpec(hostActivity);
+        app.zaxor.aurora.AuroraSafeMode.registerAppHandler(brand.appName,
+                (ctx, safe) -> LocketPatchesSettings.setPaused(ctx, safe));
+        app.zaxor.aurora.AuroraProfileBackup.registerAppAdapter(brand.appName,
+                app.zaxor.aurora.AuroraProfileBackup.sharedPrefsAdapter("locket_patches_prefs"));
+        app.zaxor.aurora.AuroraSupportCenterDialog.registerDiagnosticsProvider(
+                brand.appName,
+                new app.zaxor.aurora.AuroraSupportCenterDialog.SupportDiagnosticsProvider() {
+                    @Override
+                    public String getNonSensitiveFlagsSummary() {
+                        return "paused=" + LocketPatchesSettings.isPaused()
+                                + ", active=" + countActiveFeatures()
+                                + "/" + LocketPatchesSettings.getAppliedPatchCount()
+                                + ", logMode=" + LocketPatchesLogger.getMode().id
+                                + ", vfIcons=" + LocketPatchesSettings.isViewfinderIconsVisible();
+                    }
+
+                    @Override
+                    public String getLastErrorExcerpt() {
+                        return LocketPatchesLogger.getRecentRedactedExcerpt(3000);
+                    }
+                });
+
         View hero = AuroraHubChrome.buildHeroDashboard(
                 hostActivity,
-                LocketTheme.brandSpec(hostActivity),
+                brand,
                 theme.auroraConfig,
                 theme.aurora,
                 countActiveFeatures(),
@@ -2632,16 +2629,17 @@ final class LocketPatchesDialog extends Dialog {
         wrap.setPadding(pad, theme.dp(8), pad, 0);
         wrap.addView(input);
 
-        new AlertDialog.Builder(hostActivity, android.R.style.Theme_Material_Dialog_Alert)
-                .setTitle(LocketI18n.tr("Tìm hồ sơ công khai / người nổi tiếng", "Find public profile / celebrity"))
-                .setMessage(LocketI18n.tr(
-                        "Nhập @username Locket để tra cứu trang công khai trên locket.cam và lấy link mời.",
-                        "Enter a Locket username to fetch its public locket.cam invite link."
-                ))
-                .setView(wrap)
-                .setNegativeButton(LocketI18n.tr("Hủy", "Cancel"), null)
-                .setPositiveButton(LocketI18n.tr("Tìm kiếm", "Search"), (d, which) -> {
-                    String query = input.getText() == null ? "" : input.getText().toString();
+        AuroraComponents.showGlassInputModal(
+                hostActivity, LocketTheme.brandSpec(hostActivity),
+                LocketI18n.tr("Tìm hồ sơ công khai / người nổi tiếng", "Find public profile / celebrity"),
+                LocketI18n.tr(
+                        "Nhập @username Locket để lấy trang công khai & link mời.",
+                        "Enter a Locket username to fetch its public invite link."
+                ),
+                "@username", "", InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS, 64,
+                LocketI18n.tr("Tìm kiếm", "Search"),
+                raw -> {
+                    String query = raw == null ? "" : raw;
                     Toast.makeText(
                             hostActivity,
                             LocketI18n.tr("Đang tra cứu ", "Looking up ") + query.trim() + "...",
@@ -2666,10 +2664,27 @@ final class LocketPatchesDialog extends Dialog {
                                 : LocketI18n.tr("Hồ sơ công khai", "Public profile");
                         String body = result.name + " (@" + result.username + ")\n"
                                 + badge + "\n\n" + result.inviteUrl;
-                        new AlertDialog.Builder(hostActivity, android.R.style.Theme_Material_Dialog_Alert)
-                                .setTitle(LocketI18n.tr("Đã tìm thấy trên Locket", "Found on Locket"))
-                                .setMessage(body)
-                                .setNeutralButton(LocketI18n.tr("Sao chép link", "Copy link"), (resDlg, btn) -> {
+                        AuroraComponents.showGlassMessageModal(
+                                hostActivity, LocketTheme.brandSpec(hostActivity),
+                                LocketI18n.tr("Đã tìm thấy trên Locket", "Found on Locket"),
+                                "@" + result.username,
+                                body, false,
+                                LocketI18n.tr("Mở Locket", "Open"), () -> {
+                                    if (result.inviteUrl != null) {
+                                        try {
+                                            Intent open = new Intent(Intent.ACTION_VIEW, Uri.parse(result.inviteUrl));
+                                            hostActivity.startActivity(open);
+                                        } catch (RuntimeException ex) {
+                                            Toast.makeText(
+                                                    hostActivity,
+                                                    LocketI18n.tr("Không mở được link mời", "Could not open invite link"),
+                                                    Toast.LENGTH_SHORT
+                                            ).show();
+                                        }
+                                    }
+                                },
+                                LocketI18n.tr("Đóng", "Close"), null,
+                                LocketI18n.tr("Chép link", "Copy"), () -> {
                                     try {
                                         ClipboardManager cm = (ClipboardManager) hostActivity
                                                 .getSystemService(Context.CLIPBOARD_SERVICE);
@@ -2690,26 +2705,9 @@ final class LocketPatchesDialog extends Dialog {
                                     } catch (RuntimeException ignored) {
                                         // Clipboard unavailable.
                                     }
-                                })
-                                .setPositiveButton(LocketI18n.tr("Mở trong Locket", "Open in Locket"), (resDlg, btn) -> {
-                                    if (result.inviteUrl != null) {
-                                        try {
-                                            Intent open = new Intent(Intent.ACTION_VIEW, Uri.parse(result.inviteUrl));
-                                            hostActivity.startActivity(open);
-                                        } catch (RuntimeException ex) {
-                                            Toast.makeText(
-                                                    hostActivity,
-                                                    LocketI18n.tr("Không mở được link mời", "Could not open invite link"),
-                                                    Toast.LENGTH_SHORT
-                                            ).show();
-                                        }
-                                    }
-                                })
-                                .setNegativeButton(LocketI18n.tr("Đóng", "Close"), null)
-                                .show();
+                                });
                     });
-                })
-                .show();
+                });
     }
 
     private void copyDebugInfo() {

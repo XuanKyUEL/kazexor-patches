@@ -156,12 +156,7 @@ private fun bindPostPlayNextEpisodeCtas() {
     }
 }
 
-@Suppress("unused")
-val autoSkipPatch = patch(
-    name = "Auto-skip intros & recaps",
-    description = "Automatically taps Skip Intro, Skip Recap, and optional immediate Next Episode in Netflix's Compose player via KazeXor's cached-reflection CTA skipper. [Toggle in Settings: Live]",
-    default = false,
-) {
+internal val autoSkipPatch = patch {
     category(CATEGORY_PLAYBACK)
     compatibleWith(COMPATIBILITY_NETFLIX)
     dependsOn(netflixSettingsMenuPatch)

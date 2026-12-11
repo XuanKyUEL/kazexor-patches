@@ -191,12 +191,7 @@ private fun MutableMethod.registersLiveAt(start: Int, registers: Set<Int>): Stri
     return null
 }
 
-@Suppress("unused")
-val muteAllNotificationsPatch = patch(
-    name = "Silence group @All mentions",
-    description = "Block @All and forced notifications in muted group chats. Configurable in Zaxor Settings and per group in the group options.",
-    default = true,
-) {
+internal val muteAllNotificationsPatch = patch {
     compatibleWith(ZALO_COMPATIBILITY)
 
     dependsOn(nativeSignaturePatch)

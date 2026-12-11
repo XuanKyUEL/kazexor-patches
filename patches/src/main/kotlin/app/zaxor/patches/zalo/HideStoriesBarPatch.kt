@@ -22,12 +22,7 @@ private object EnableStoryFeatureFingerprint : Fingerprint(
     filters = listOf(string("ENABLE_STORY")),
 )
 
-@Suppress("unused")
-val hideStoriesBarPatch = patch(
-    name = "Hide Stories bar",
-    description = "Opt-in toggle in Zaxor Settings to hide the Stories bar and story rings across Timeline, Contacts, and Profiles.",
-    default = true,
-) {
+internal val hideStoriesBarPatch = patch {
     compatibleWith(ZALO_COMPATIBILITY)
 
     dependsOn(nativeSignaturePatch)

@@ -58,12 +58,7 @@ import app.zaxor.patches.locket.shared.smaliRegisterName
  * all dependent patches' queued Hermes mutations in a single `finalize` bundle write.
  * Constraint: Base dependency of all toggleable patches; requires `spoofFirebaseCertPatch`.
  */
-@Suppress("unused")
-val locketSettingsMenuPatch = patch(
-    name = "Aurora X0R settings hub",
-    description = "Adds a Locket-styled 'Locket Patches' bottom sheet inside Locket's Support settings to toggle patches live or on restart, plus a master Pause all patches switch.",
-    default = true,
-) {
+internal val locketSettingsMenuPatch = patch {
     compatibleWith(COMPATIBILITY_LOCKET)
     category(CATEGORY_SETTINGS)
 

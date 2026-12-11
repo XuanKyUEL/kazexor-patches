@@ -53,12 +53,7 @@ private object VoipRbtCallFinishFingerprint : Fingerprint(
     filters = listOf(string(VOIP_RBT_FINISH_KEY)),
 )
 
-@Suppress("unused")
-val enhanceVideoCallsPatch = patch(
-    name = "Enhance video calls",
-    description = "Opt-in toggle in Zaxor Settings to unlock video call screen rotation & beauty filters and suppress post-call RBT upsell banners.",
-    default = true,
-) {
+internal val enhanceVideoCallsPatch = patch {
     compatibleWith(ZALO_COMPATIBILITY)
 
     dependsOn(nativeSignaturePatch)

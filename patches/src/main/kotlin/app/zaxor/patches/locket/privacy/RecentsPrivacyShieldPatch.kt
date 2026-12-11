@@ -27,12 +27,7 @@ import app.zaxor.patches.locket.shared.LocketPolicyKernel
  * applies a pause-time `FLAG_SECURE` snapshot shield cleanly coordinated with `LocketAppLock`.
  * Constraint: Standalone live toggle in Zaxor Locket Settings (default OFF).
  */
-@Suppress("unused")
-val recentsPrivacyShieldPatch = patch(
-    name = "Blur app preview in Recents switcher",
-    description = "Blanks Locket's thumbnail in Android's Recent Apps switcher without requiring biometric lock and without breaking in-app screenshots on Android 13+. [Toggle in Settings: Live, default OFF]",
-    default = true,
-) {
+internal val recentsPrivacyShieldPatch = patch {
     compatibleWith(COMPATIBILITY_LOCKET)
     category(CATEGORY_FEED_PRIVACY)
 

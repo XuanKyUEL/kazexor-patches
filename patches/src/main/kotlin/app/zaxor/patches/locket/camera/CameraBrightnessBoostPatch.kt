@@ -19,12 +19,7 @@ import app.zaxor.patches.locket.shared.Constants.COMPATIBILITY_LOCKET
 import app.zaxor.patches.locket.shared.LocketPolicyKernel.bindViewfinderSurfacePolicy
 import app.zaxor.patches.locket.shared.PatchFeatureId
 
-@Suppress("unused")
-val cameraBrightnessBoostPatch = patch(
-    name = "Camera brightness boost",
-    description = "Adds a 1-tap max screen brightness boost (selfie fill-light / QR helper) in Settings and the camera viewfinder drawer. [Toggle in Settings: Live, default OFF]",
-    default = true,
-) {
+internal val cameraBrightnessBoostPatch = patch {
     compatibleWith(COMPATIBILITY_LOCKET)
     category(CATEGORY_CAMERA_MEDIA)
 

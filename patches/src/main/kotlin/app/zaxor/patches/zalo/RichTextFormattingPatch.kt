@@ -137,15 +137,7 @@ private object MessageCopyFingerprint : Fingerprint(
 private val Instruction.methodReference get() = (this as? ReferenceInstruction)?.reference as? MethodReference
 private val Instruction.fieldReference get() = (this as? ReferenceInstruction)?.reference as? FieldReference
 
-@Suppress("unused")
-val richTextFormattingPatch = patch(
-    name = "Markdown & rich text message toolbar",
-    description = "Adds a formatting toolbar (Aa) to the message composer and sends bold, italic, underline, " +
-        "strikethrough, size, color, lists and indent as rich text that the Zalo app and Zalo Web display. " +
-        "Copying a formatted message or composer text and pasting it into the composer keeps the formatting. " +
-        "Toggle in Zaxor Settings.",
-    default = true,
-) {
+internal val richTextFormattingPatch = patch {
     compatibleWith(ZALO_COMPATIBILITY)
 
     dependsOn(nativeSignaturePatch)

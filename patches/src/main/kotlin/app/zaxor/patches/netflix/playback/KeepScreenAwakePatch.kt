@@ -26,12 +26,7 @@ internal object PlayerActivityFingerprint : Fingerprint(
     name = "onCreate",
 )
 
-@Suppress("unused")
-val keepScreenAwakePatch = patch(
-    name = "Keep screen awake & Sleep timer",
-    description = "Applies FLAG_KEEP_SCREEN_ON during playback and connects the in-app Sleep Timer to PlayerActivity. [Toggle in Settings: Live]",
-    default = false,
-) {
+internal val keepScreenAwakePatch = patch {
     category(CATEGORY_PLAYBACK)
     compatibleWith(COMPATIBILITY_NETFLIX)
     dependsOn(netflixSettingsMenuPatch)

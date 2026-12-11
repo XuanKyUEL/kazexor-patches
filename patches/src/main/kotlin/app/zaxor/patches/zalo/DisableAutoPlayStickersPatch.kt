@@ -50,12 +50,7 @@ private object StickerPopupEnableFingerprint : Fingerprint(
     filters = listOf(string("ENABLE_STICKER_POPUP")),
 )
 
-@Suppress("unused")
-val disableAutoPlayStickersPatch = patch(
-    name = "Disable animated sticker autoplay",
-    description = "Opt-in toggle in Zaxor Settings to stop animated stickers from auto-playing in bubbles, banners, replies, and the sticker panel, and to suppress full-screen sticker popups.",
-    default = true,
-) {
+internal val disableAutoPlayStickersPatch = patch {
     compatibleWith(ZALO_COMPATIBILITY)
 
     dependsOn(nativeSignaturePatch)

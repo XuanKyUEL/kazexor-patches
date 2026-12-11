@@ -20,12 +20,7 @@ import app.zaxor.patches.netflix.shared.ensureApplicationOnCreateHooked
 import app.zaxor.patches.netflix.shared.markNetflixFeatureApplied
 import app.morphe.patcher.patch.patch
 
-@Suppress("unused")
-val watchlistNotesPatch = patch(
-    name = "Local watchlist & episode notes",
-    description = "Stores offline show/episode notes, 1-5 star ratings, rewatch reminders, and HH:MM:SS scene timecode JSON vaults locally in Netflix X0R Settings with instant search and 1-tap TXT/JSON export. [Toggle in Settings: Live]",
-    default = false,
-) {
+internal val watchlistNotesPatch = patch {
     category(CATEGORY_APPEARANCE)
     compatibleWith(COMPATIBILITY_NETFLIX)
     dependsOn(netflixSettingsMenuPatch)

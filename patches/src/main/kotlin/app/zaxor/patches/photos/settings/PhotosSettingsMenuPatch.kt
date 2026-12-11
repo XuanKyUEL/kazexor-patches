@@ -7,7 +7,7 @@
  * and visibly credit https://github.com/k4z3x0r/kazexor-patches.
  */
 // patches/src/main/kotlin/app/zaxor/patches/photos/settings/PhotosSettingsMenuPatch.kt
-// Kotlin / Morphe Patcher 2.7 (JVM 11, Android API 26) / Base Photos X0R Aurora Hub + Deep Link + Dynamic Shortcut
+// Kotlin / Morphe Patcher 2.7 (JVM 11, Android API 26) / Base Photos X0R Aurora Hub + Pill + CrashGuard + Storage Hygiene & Cache Cleaner
 
 package app.zaxor.patches.photos.settings
 
@@ -19,8 +19,10 @@ import app.zaxor.patches.photos.shared.PhotosConstants.CATEGORY_SETTINGS
 import app.zaxor.patches.photos.shared.PhotosConstants.COMPATIBILITY_PHOTOS
 import app.zaxor.patches.photos.shared.PhotosConstants.EXTENSION_FILE
 import app.zaxor.patches.photos.shared.PhotosConstants.SETTINGS_ACTIVITY_NAME
+import app.zaxor.patches.photos.shared.PhotosFeatureId
 import app.zaxor.patches.photos.shared.applyPhotosDefault
 import app.zaxor.patches.photos.shared.ensurePhotosLifecycleHooked
+import app.zaxor.patches.photos.shared.markPhotosFeatureApplied
 import app.zaxor.patches.photos.shared.photosEl
 import org.w3c.dom.Element
 
@@ -34,14 +36,14 @@ private val photosDefaultLanguageOption = stringOption(
         "English" to "en",
     ),
     title = "Default settings language",
-    description = "Initial language for the Photos X0R in-app Aurora X0R v2 control hub (switchable live anytime).",
+    description = "Initial language for the Photos X0R in-app Aurora X0R v4 control hub (switchable live anytime).",
     required = true,
 ) { it in setOf("auto", "vi", "tr", "en") }
 
 @Suppress("unused")
 val photosSettingsMenuPatch = patch(
     name = "Photos X0R settings hub",
-    description = "Adds the bilingual (Vietnamese/English) 'Photos X0R' Aurora X0R v2 control hub accessible via the floating X0R pill, launcher shortcut, and zaxor-photos://settings deep link with live ON/OFF switches, search, Quick Profiles, EXIF Privacy Lab, MicroG-RE Guide, Cache Cleaner, Diagnostics, and JSON Backup.",
+    description = "Adds the Aurora X0R v4.0 control hub (222 languages / 17 RTL, 26 Quick Studios) with draggable X0R pill, CrashGuard + PII-redacted diagnostics, Safe Cache Cleaner, Storage Hygiene & System Trash (3-zone SHA-256 duplicates, offline dHash similar/blur detector, corrupt/0-byte sweeper, heavy videos >=100 MB, aging screenshots), Privacy Mosaic & CCCD Anti-Fraud Watermark Studio, RAW .dng Sidecar Manager (Orphan Guard), Offline Photos Wrapped Analytics, 4-Corner Document Scanner & Multi-Page PDF Studio, A/B 8x Sync Loupe Comparator, Target-KB Compressor & Vertical Screenshot Stitcher, Google Takeout JSON->EXIF Restorer & Offline GPS Home-Leak Auditor (Lossless GPS-Only Strip + GPX), SAF .nomedia Shield & Batch Renamer, Motion Photo & Ultra HDR Lab, Batch EXIF Date Fixer & Film Frame Studio, Portable AES-256-GCM Vault (.kxv + Decoy PIN), HEIC->JPEG Converter / Lossless Video Mute / .m4a Audio Extract / 4K Frame Grabber, and 4K Backup Dry-Run & MicroG Health Monitor.",
     default = true,
 ) {
     compatibleWith(COMPATIBILITY_PHOTOS)
@@ -52,6 +54,12 @@ val photosSettingsMenuPatch = patch(
     execute {
         ensurePhotosLifecycleHooked()
         applyPhotosDefault("photos_language", photosDefaultLanguageOption.value ?: "auto")
+
+        // Built-in core utilities owned directly by Photos X0R Hub (zero redundant checkboxes, live-toggleable inside Hub)
+        markPhotosFeatureApplied(PhotosFeatureId.FLOATING_SETTINGS_PILL)
+        markPhotosFeatureApplied(PhotosFeatureId.CRASH_HANDLER_LOGS)
+        markPhotosFeatureApplied(PhotosFeatureId.CACHE_DIAGNOSTICS_CLEANER)
+        markPhotosFeatureApplied(PhotosFeatureId.STORAGE_HYGIENE_CLEANER)
 
         document("AndroidManifest.xml").use { manifest ->
             val application = manifest.getElementsByTagName("application").item(0) as? Element

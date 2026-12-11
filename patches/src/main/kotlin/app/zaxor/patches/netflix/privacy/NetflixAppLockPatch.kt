@@ -37,12 +37,7 @@ private val appLockTimeoutOption = intOption(
     required = true,
 ) { it in 0..3600 }
 
-@Suppress("unused")
-val netflixAppLockPatch = patch(
-    name = "Biometric & PIN app lock",
-    description = "Protects Netflix with Android BiometricPrompt / Device PIN authentication after leaving the app (100% non-root, API 28+). [Toggle in Settings: Live]",
-    default = false,
-) {
+internal val netflixAppLockPatch = patch {
     category(CATEGORY_PRIVACY)
     compatibleWith(COMPATIBILITY_NETFLIX)
     dependsOn(netflixSettingsMenuPatch)

@@ -27,7 +27,7 @@ import app.zaxor.patches.netflix.shared.markNetflixFeatureApplied
 val networkProxyPatch = patch(
     name = "Per-app SOCKS5 / HTTP proxy",
     description = "Routes Netflix's Java/OkHttp & HttpURLConnection traffic through a configurable SOCKS5 or HTTP proxy (with optional auth) live in Settings without system-wide VPN. [Toggle in Settings: Live]",
-    default = false,
+    default = true,
 ) {
     category(CATEGORY_PRIVACY)
     compatibleWith(COMPATIBILITY_NETFLIX)

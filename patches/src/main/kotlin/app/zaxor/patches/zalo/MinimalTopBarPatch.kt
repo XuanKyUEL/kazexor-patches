@@ -38,12 +38,7 @@ private object MainTabSwitchRefreshFingerprint : Fingerprint(
     ),
 )
 
-@Suppress("unused")
-val minimalTopBarPatch = patch(
-    name = "Minimal top bar",
-    description = "Opt-in toggles in Zaxor Settings (Navigation) to independently hide the QR scanner icon and '+' add button on Zalo's main top action bar across all tabs.",
-    default = true,
-) {
+internal val minimalTopBarPatch = patch {
     compatibleWith(ZALO_COMPATIBILITY)
 
     dependsOn(nativeSignaturePatch)

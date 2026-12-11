@@ -21,12 +21,7 @@ import app.zaxor.patches.locket.shared.hermes.HbcOpcodes
 import app.zaxor.patches.locket.shared.hermes.HermesMutation
 import app.zaxor.patches.locket.shared.LocketPolicyKernel
 
-@Suppress("unused")
-val disableHapticsPatch = patch(
-    name = "Silence tactile vibration feedback",
-    description = "Disables vibration and haptic feedback across camera, tabs, and buttons. [Toggle in Settings: Restart (defaults OFF)]",
-    default = true,
-) {
+internal val disableHapticsPatch = patch {
     compatibleWith(COMPATIBILITY_LOCKET)
     category(CATEGORY_GOLD_APPEARANCE)
 

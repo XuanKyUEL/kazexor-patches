@@ -11,7 +11,7 @@ import kotlin.test.assertTrue
 class BypassForcedUpdatesPatchTest {
     @Test
     fun `patch metadata, compatibility, and spoof dependency are configured properly`() {
-        assertEquals("Skip mandatory version upgrade gates", bypassForcedUpdatesPatch.name)
+        assertEquals(null, bypassForcedUpdatesPatch.name)
         assertTrue(bypassForcedUpdatesPatch.default)
         assertEquals(1, bypassForcedUpdatesPatch.compatibility?.size)
         assertEquals("com.locket.Locket", bypassForcedUpdatesPatch.compatibility?.single()?.packageName)

@@ -31,12 +31,7 @@ import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.ReferenceInstruction
 import com.android.tools.smali.dexlib2.iface.reference.FieldReference
 
-@Suppress("unused")
-val muteFeedTrailersPatch = patch(
-    name = "Mute browse & feed trailers",
-    description = "Forces Home, Billboard, and Coming Soon mini-player preview trailers to stay muted even when preview autoplay is enabled. [Toggle in Settings: Live]",
-    default = false,
-) {
+internal val muteFeedTrailersPatch = patch {
     category(CATEGORY_ADS)
     compatibleWith(COMPATIBILITY_NETFLIX)
     dependsOn(netflixSettingsMenuPatch)

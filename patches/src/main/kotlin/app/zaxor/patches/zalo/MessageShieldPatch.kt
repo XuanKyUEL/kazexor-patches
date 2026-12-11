@@ -10,12 +10,7 @@ package app.zaxor.patches.zalo
 
 import app.morphe.patcher.patch.patch
 
-@Suppress("unused")
-val messageShieldPatch = patch(
-    name = "Message shield",
-    description = "Opt-in anti-snooping privacy blur for the Messages list and chat conversations with a 1-tap floating toggle button.",
-    default = true,
-) {
+internal val messageShieldPatch = patch {
     compatibleWith(ZALO_COMPATIBILITY)
 
     dependsOn(nativeSignaturePatch)

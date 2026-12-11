@@ -62,12 +62,7 @@ private object LaunchRatingCallViewFingerprint : Fingerprint(
     ),
 )
 
-@Suppress("unused")
-val blockRatingPromptsPatch = patch(
-    name = "Block rating prompts",
-    description = "Opt-in toggle in Zaxor Settings to suppress post-call quality rating screens and Google Play in-app review prompts.",
-    default = true,
-) {
+internal val blockRatingPromptsPatch = patch {
     compatibleWith(ZALO_COMPATIBILITY)
 
     dependsOn(nativeSignaturePatch)

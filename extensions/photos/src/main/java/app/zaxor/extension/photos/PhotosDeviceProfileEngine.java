@@ -45,9 +45,11 @@ import java.util.concurrent.atomic.AtomicLong;
 public final class PhotosDeviceProfileEngine {
 
     public static final String PROFILE_AUTO = "auto";
+    public static final String PROFILE_HYBRID_4K_AI = "hybrid_4k_ai";
     public static final String PROFILE_PIXEL_XL = "pixel_xl";
     public static final String PROFILE_PIXEL_5 = "pixel_5";
     public static final String PROFILE_PIXEL_9_PRO_XL = "pixel_9_pro_xl";
+    public static final String PROFILE_PIXEL_10_PRO_XL = "pixel_10_pro_xl";
     public static final String PROFILE_STOCK = "stock";
 
     public static final int SLOT_MANUFACTURER = 0;
@@ -94,6 +96,7 @@ public final class PhotosDeviceProfileEngine {
         public final int minPixelYear;
         public final int maxPixelYear;
         public final boolean legacyNexusPreload;
+        public final boolean aiHybrid;
         public final List<String> advertisedFeatures;
 
         ProfileSpec(
@@ -115,6 +118,31 @@ public final class PhotosDeviceProfileEngine {
                 boolean legacyNexusPreload,
                 List<String> advertisedFeatures
         ) {
+            this(id, labelEn, labelVi, passthrough, manufacturer, brand, model, device, product,
+                    fingerprint, buildId, tags, type, minPixelYear, maxPixelYear, legacyNexusPreload,
+                    false, advertisedFeatures);
+        }
+
+        ProfileSpec(
+                String id,
+                String labelEn,
+                String labelVi,
+                boolean passthrough,
+                String manufacturer,
+                String brand,
+                String model,
+                String device,
+                String product,
+                String fingerprint,
+                String buildId,
+                String tags,
+                String type,
+                int minPixelYear,
+                int maxPixelYear,
+                boolean legacyNexusPreload,
+                boolean aiHybrid,
+                List<String> advertisedFeatures
+        ) {
             this.id = id;
             this.buildHitKey = "device_profile_build_" + id;
             this.labelEn = labelEn;
@@ -132,6 +160,7 @@ public final class PhotosDeviceProfileEngine {
             this.minPixelYear = minPixelYear;
             this.maxPixelYear = maxPixelYear;
             this.legacyNexusPreload = legacyNexusPreload;
+            this.aiHybrid = aiHybrid;
             this.advertisedFeatures = Collections.unmodifiableList(advertisedFeatures);
         }
 
@@ -173,8 +202,8 @@ public final class PhotosDeviceProfileEngine {
 
     public static final ProfileSpec SPEC_AUTO_PIXEL_XL_4K = new ProfileSpec(
             PROFILE_AUTO,
-            "Auto — Pixel XL 4K Unlimited Original (Recommended)",
-            "Tự động — Pixel XL 4K gốc không giới hạn (Khuyên dùng)",
+            "Auto \u2014 Pixel XL 4K\nOriginal 4K Unlimited \u2022 Recommended",
+            "T\u1ef1 \u0111\u1ed9ng \u2014 Pixel XL 4K\nG\u1ed1c 4K kh\u00f4ng gi\u1edbi h\u1ea1n \u2022 Khuy\u00ean d\u00f9ng",
             false,
             "Google",
             "google",
@@ -191,10 +220,40 @@ public final class PhotosDeviceProfileEngine {
             PIXEL_XL_4K_ADVERTISED_FEATURES
     );
 
+    /**
+     * Single-app split-identity Hybrid engine:
+     * <ul>
+     *   <li>Backup / Upload / Storage / Offer / GMS / PackageManager see pure 2016 Pixel XL
+     *       ({@code marlin} + {@code NEXUS_PRELOAD}, suppressing 2017..2099) for Unlimited 4K Original backup.</li>
+     *   <li>Allowlisted AI Editor &amp; on-device ML callers receive Pixel 10 Pro XL ({@code mustang} /
+     *       {@code PIXEL_2025}) without ever touching backup or storage eligibility.</li>
+     * </ul>
+     */
+    public static final ProfileSpec SPEC_HYBRID_4K_AI = new ProfileSpec(
+            PROFILE_HYBRID_4K_AI,
+            "Hybrid \u2014 Pixel XL 4K + Pixel 10 AI\n4K Original Unlimited + Pixel 10 Pro XL AI (1 App)",
+            "Hybrid \u2014 Pixel XL 4K + Pixel 10 AI\nSao l\u01b0u 4K g\u1ed1c + Full AI Pixel 10 Pro XL (1 App)",
+            false,
+            "Google",
+            "google",
+            "Pixel XL",
+            "marlin",
+            "marlin",
+            "google/marlin/marlin:10/QP1A.191005.007.A3/5972272:user/release-keys",
+            "QP1A.191005.007.A3",
+            "release-keys",
+            "user",
+            2016,
+            2016,
+            true,
+            true,
+            PIXEL_XL_4K_ADVERTISED_FEATURES
+    );
+
     public static final ProfileSpec SPEC_PIXEL_XL = new ProfileSpec(
             PROFILE_PIXEL_XL,
-            "Pixel XL (4K Unlimited Original Quality)",
-            "Pixel XL (Chất lượng gốc 4K không giới hạn)",
+            "Pixel XL\nUnlimited 4K Original Quality backup",
+            "Pixel XL\nSao l\u01b0u ch\u1ea5t l\u01b0\u1ee3ng g\u1ed1c 4K kh\u00f4ng gi\u1edbi h\u1ea1n",
             false,
             "Google",
             "google",
@@ -213,8 +272,8 @@ public final class PhotosDeviceProfileEngine {
 
     public static final ProfileSpec SPEC_PIXEL_5 = new ProfileSpec(
             PROFILE_PIXEL_5,
-            "Pixel 5 (Unlimited Storage Saver)",
-            "Pixel 5 (Tiết kiệm dung lượng không giới hạn)",
+            "Pixel 5\nUnlimited Storage Saver backup",
+            "Pixel 5\nTi\u1ebft ki\u1ec7m dung l\u01b0\u1ee3ng kh\u00f4ng gi\u1edbi h\u1ea1n",
             false,
             "Google",
             "google",
@@ -249,8 +308,8 @@ public final class PhotosDeviceProfileEngine {
 
     public static final ProfileSpec SPEC_PIXEL_9_PRO_XL = new ProfileSpec(
             PROFILE_PIXEL_9_PRO_XL,
-            "Pixel 9 Pro XL (Modern Pixel Editor & AI)",
-            "Pixel 9 Pro XL (Tính năng chỉnh sửa & AI mới)",
+            "Pixel 9 Pro XL\nModern Pixel Editor & AI features",
+            "Pixel 9 Pro XL\nM\u1edf t\u00ednh n\u0103ng ch\u1ec9nh s\u1eeda & AI m\u1edbi",
             false,
             "Google",
             "google",
@@ -271,26 +330,102 @@ public final class PhotosDeviceProfileEngine {
                     "com.google.android.apps.photos.PIXEL_2017_PRELOAD",
                     "com.google.android.apps.photos.PIXEL_2018_PRELOAD",
                     "com.google.android.apps.photos.PIXEL_2019_PRELOAD",
+                    "com.google.android.apps.photos.PIXEL_2019_MIDYEAR_PRELOAD",
                     "com.google.android.apps.photos.PIXEL_2020_EXPERIENCE",
+                    "com.google.android.apps.photos.PIXEL_2020_MIDYEAR_EXPERIENCE",
                     "com.google.android.apps.photos.PIXEL_2021_EXPERIENCE",
+                    "com.google.android.apps.photos.PIXEL_2021_MIDYEAR_EXPERIENCE",
                     "com.google.android.apps.photos.PIXEL_2022_EXPERIENCE",
+                    "com.google.android.apps.photos.PIXEL_2022_MIDYEAR_EXPERIENCE",
                     "com.google.android.apps.photos.PIXEL_2023_EXPERIENCE",
+                    "com.google.android.apps.photos.PIXEL_2023_MIDYEAR_EXPERIENCE",
                     "com.google.android.apps.photos.PIXEL_2024_EXPERIENCE",
+                    "com.google.android.apps.photos.PIXEL_2024_MIDYEAR_EXPERIENCE",
                     "com.google.android.feature.PIXEL_2017_EXPERIENCE",
                     "com.google.android.feature.PIXEL_2018_EXPERIENCE",
                     "com.google.android.feature.PIXEL_2019_EXPERIENCE",
+                    "com.google.android.feature.PIXEL_2019_MIDYEAR_EXPERIENCE",
                     "com.google.android.feature.PIXEL_2020_EXPERIENCE",
+                    "com.google.android.feature.PIXEL_2020_MIDYEAR_EXPERIENCE",
                     "com.google.android.feature.PIXEL_2021_EXPERIENCE",
+                    "com.google.android.feature.PIXEL_2021_MIDYEAR_EXPERIENCE",
                     "com.google.android.feature.PIXEL_2022_EXPERIENCE",
+                    "com.google.android.feature.PIXEL_2022_MIDYEAR_EXPERIENCE",
                     "com.google.android.feature.PIXEL_2023_EXPERIENCE",
-                    "com.google.android.feature.PIXEL_2024_EXPERIENCE"
+                    "com.google.android.feature.PIXEL_2023_MIDYEAR_EXPERIENCE",
+                    "com.google.android.feature.PIXEL_2024_EXPERIENCE",
+                    "com.google.android.feature.PIXEL_2024_MIDYEAR_EXPERIENCE"
+            )
+    );
+
+    public static final ProfileSpec SPEC_PIXEL_10_PRO_XL = new ProfileSpec(
+            PROFILE_PIXEL_10_PRO_XL,
+            "Pixel 10 Pro XL (Max AI Studio)\nAll 2025\u20132027 Pixel AI flags \u2022 Keep Backup OFF",
+            "Pixel 10 Pro XL (X\u01b0\u1edfng AI T\u1ed1i T\u00e2n)\nFull c\u1edd Pixel AI 2025\u20132027 \u2022 T\u1eaft Sao l\u01b0u",
+            false,
+            "Google",
+            "google",
+            "Pixel 10 Pro XL",
+            "mustang",
+            "mustang",
+            "google/mustang/mustang:16/BD3A.250721.001/13712650:user/release-keys",
+            "BD3A.250721.001",
+            "release-keys",
+            "user",
+            2017,
+            2027,
+            false,
+            Arrays.asList(
+                    FEATURE_GOOGLE_BUILD,
+                    FEATURE_GOOGLE_EXPERIENCE,
+                    FEATURE_PIXEL_EXPERIENCE,
+                    "com.google.android.apps.photos.PIXEL_2017_PRELOAD",
+                    "com.google.android.apps.photos.PIXEL_2018_PRELOAD",
+                    "com.google.android.apps.photos.PIXEL_2019_PRELOAD",
+                    "com.google.android.apps.photos.PIXEL_2019_MIDYEAR_PRELOAD",
+                    "com.google.android.apps.photos.PIXEL_2020_EXPERIENCE",
+                    "com.google.android.apps.photos.PIXEL_2020_MIDYEAR_EXPERIENCE",
+                    "com.google.android.apps.photos.PIXEL_2021_EXPERIENCE",
+                    "com.google.android.apps.photos.PIXEL_2021_MIDYEAR_EXPERIENCE",
+                    "com.google.android.apps.photos.PIXEL_2022_EXPERIENCE",
+                    "com.google.android.apps.photos.PIXEL_2022_MIDYEAR_EXPERIENCE",
+                    "com.google.android.apps.photos.PIXEL_2023_EXPERIENCE",
+                    "com.google.android.apps.photos.PIXEL_2023_MIDYEAR_EXPERIENCE",
+                    "com.google.android.apps.photos.PIXEL_2024_EXPERIENCE",
+                    "com.google.android.apps.photos.PIXEL_2024_MIDYEAR_EXPERIENCE",
+                    "com.google.android.apps.photos.PIXEL_2025_EXPERIENCE",
+                    "com.google.android.apps.photos.PIXEL_2025_MIDYEAR_EXPERIENCE",
+                    "com.google.android.apps.photos.PIXEL_2026_EXPERIENCE",
+                    "com.google.android.apps.photos.PIXEL_2026_MIDYEAR_EXPERIENCE",
+                    "com.google.android.apps.photos.PIXEL_2027_EXPERIENCE",
+                    "com.google.android.apps.photos.PIXEL_2027_MIDYEAR_EXPERIENCE",
+                    "com.google.android.feature.PIXEL_2017_EXPERIENCE",
+                    "com.google.android.feature.PIXEL_2018_EXPERIENCE",
+                    "com.google.android.feature.PIXEL_2019_EXPERIENCE",
+                    "com.google.android.feature.PIXEL_2019_MIDYEAR_EXPERIENCE",
+                    "com.google.android.feature.PIXEL_2020_EXPERIENCE",
+                    "com.google.android.feature.PIXEL_2020_MIDYEAR_EXPERIENCE",
+                    "com.google.android.feature.PIXEL_2021_EXPERIENCE",
+                    "com.google.android.feature.PIXEL_2021_MIDYEAR_EXPERIENCE",
+                    "com.google.android.feature.PIXEL_2022_EXPERIENCE",
+                    "com.google.android.feature.PIXEL_2022_MIDYEAR_EXPERIENCE",
+                    "com.google.android.feature.PIXEL_2023_EXPERIENCE",
+                    "com.google.android.feature.PIXEL_2023_MIDYEAR_EXPERIENCE",
+                    "com.google.android.feature.PIXEL_2024_EXPERIENCE",
+                    "com.google.android.feature.PIXEL_2024_MIDYEAR_EXPERIENCE",
+                    "com.google.android.feature.PIXEL_2025_EXPERIENCE",
+                    "com.google.android.feature.PIXEL_2025_MIDYEAR_EXPERIENCE",
+                    "com.google.android.feature.PIXEL_2026_EXPERIENCE",
+                    "com.google.android.feature.PIXEL_2026_MIDYEAR_EXPERIENCE",
+                    "com.google.android.feature.PIXEL_2027_EXPERIENCE",
+                    "com.google.android.feature.PIXEL_2027_MIDYEAR_EXPERIENCE"
             )
     );
 
     public static final ProfileSpec SPEC_STOCK = new ProfileSpec(
             PROFILE_STOCK,
-            "Stock (Real Device — Passthrough)",
-            "Gốc (Thiết bị thật — Không giả lập)",
+            "Stock Device\nReal hardware \u2022 No Pixel spoofing",
+            "Thi\u1ebft b\u1ecb g\u1ed1c\nD\u00f9ng th\u00f4ng s\u1ed1 m\u00e1y th\u1eadt \u2022 Kh\u00f4ng gi\u1ea3 l\u1eadp",
             true,
             "",
             "",
@@ -311,6 +446,8 @@ public final class PhotosDeviceProfileEngine {
     private static final AtomicLong FEATURE_GRANT_COUNT = new AtomicLong(0L);
     private static final AtomicLong FEATURE_SUPPRESS_COUNT = new AtomicLong(0L);
     private static final AtomicLong FEATURE_ARRAY_FILTER_COUNT = new AtomicLong(0L);
+    private static final AtomicLong AI_HYBRID_GEN_UPGRADE_COUNT = new AtomicLong(0L);
+    private static final AtomicLong AI_HYBRID_BUILD_COUNT = new AtomicLong(0L);
 
     /**
      * Wait-free hot-path cache for the active profile so thousands of {@code Build.*} and
@@ -319,6 +456,8 @@ public final class PhotosDeviceProfileEngine {
      */
     private static volatile ProfileSpec cachedActiveSpec;
     private static volatile boolean cacheValid;
+    private static volatile Class<?> cachedHybridAiEnumClass;
+    private static volatile Object cachedHybridAiEnumValue;
 
     private PhotosDeviceProfileEngine() {
     }
@@ -334,6 +473,9 @@ public final class PhotosDeviceProfileEngine {
         if (PROFILE_AUTO.equals(norm) || "auto_4k".equals(norm) || "pixel_xl_4k".equals(norm)) {
             return PROFILE_AUTO;
         }
+        if (PROFILE_HYBRID_4K_AI.equals(norm) || "hybrid".equals(norm) || "4k_ai".equals(norm) || "pixel_xl_ai".equals(norm)) {
+            return PROFILE_HYBRID_4K_AI;
+        }
         if (PROFILE_PIXEL_XL.equals(norm) || "marlin".equals(norm)) {
             return PROFILE_PIXEL_XL;
         }
@@ -343,6 +485,9 @@ public final class PhotosDeviceProfileEngine {
         if (PROFILE_PIXEL_9_PRO_XL.equals(norm) || "komodo".equals(norm)) {
             return PROFILE_PIXEL_9_PRO_XL;
         }
+        if (PROFILE_PIXEL_10_PRO_XL.equals(norm) || "mustang".equals(norm) || "pixel_10".equals(norm) || "max_ai".equals(norm)) {
+            return PROFILE_PIXEL_10_PRO_XL;
+        }
         if (PROFILE_STOCK.equals(norm) || "off".equals(norm) || "none".equals(norm) || "disabled".equals(norm)) {
             return PROFILE_STOCK;
         }
@@ -351,11 +496,93 @@ public final class PhotosDeviceProfileEngine {
 
     public static ProfileSpec specForId(String rawId) {
         String id = normalizeProfileId(rawId);
+        if (PROFILE_HYBRID_4K_AI.equals(id)) return SPEC_HYBRID_4K_AI;
         if (PROFILE_PIXEL_XL.equals(id)) return SPEC_PIXEL_XL;
         if (PROFILE_PIXEL_5.equals(id)) return SPEC_PIXEL_5;
         if (PROFILE_PIXEL_9_PRO_XL.equals(id)) return SPEC_PIXEL_9_PRO_XL;
+        if (PROFILE_PIXEL_10_PRO_XL.equals(id)) return SPEC_PIXEL_10_PRO_XL;
         if (PROFILE_STOCK.equals(id)) return SPEC_STOCK;
         return SPEC_AUTO_PIXEL_XL_4K;
+    }
+
+    public static boolean isHybridAiEnabled() {
+        ProfileSpec spec = activeSpecOrNull();
+        return spec != null && spec.aiHybrid;
+    }
+
+    /**
+     * AI-editor-only {@code android.os.Build} identity bridge:
+     * in {@link #PROFILE_HYBRID_4K_AI}, presents Pixel 10 Pro XL ({@code mustang}) to allowlisted
+     * Pixel Pro AI capability checks while keeping all backup/upload/storage classes on Pixel XL ({@code marlin}).
+     */
+    public static String resolveAiBuildIdentity(int slot, String original) {
+        try {
+            ProfileSpec spec = activeSpecOrNull();
+            if (spec == null) {
+                return original;
+            }
+            if (spec.aiHybrid) {
+                String resolved = SPEC_PIXEL_10_PRO_XL.resolveField(slot, original);
+                AI_HYBRID_BUILD_COUNT.incrementAndGet();
+                PhotosHooks.recordHit("device_profile_hybrid_ai_build");
+                return resolved;
+            }
+            return resolveBuildIdentity(slot, original);
+        } catch (Throwable ignored) {
+            return original;
+        }
+    }
+
+    /**
+     * Wait-free AI-editor-only PixelGeneration enum upgrader for {@link #PROFILE_HYBRID_4K_AI}:
+     * upgrades allowlisted AI/ML callers from {@code PIXEL_2016} (kept for 4K Unlimited backup) to
+     * {@code PIXEL_2025} (Pixel 10 Pro XL — satisfies {@code [PIXEL_2023..PIXEL_2026_MIDYEAR]},
+     * {@code [PIXEL_2025..PIXEL_2027_MIDYEAR]}, exact {@code PIXEL_2025} Best Take / Pixel Pro checks,
+     * {@code hasTensorPixelAi=true}, and {@code ordinal() >= threshold} ML gates).
+     */
+    public static Object resolveAiPixelGeneration(Object currentGen) {
+        if (currentGen == null) return null;
+        try {
+            if (!isHybridAiEnabled() || !(currentGen instanceof Enum)) {
+                return currentGen;
+            }
+            Class<?> enumClass = ((Enum<?>) currentGen).getDeclaringClass();
+            Object target = cachedHybridAiEnumValue;
+            if (target == null || cachedHybridAiEnumClass != enumClass) {
+                target = pickHybridAiEnumConstant(enumClass, currentGen);
+                cachedHybridAiEnumClass = enumClass;
+                cachedHybridAiEnumValue = target;
+            }
+            if (target != null && target != currentGen) {
+                AI_HYBRID_GEN_UPGRADE_COUNT.incrementAndGet();
+                PhotosHooks.recordHit("device_profile_hybrid_ai_gen");
+                return target;
+            }
+            return currentGen;
+        } catch (Throwable ignored) {
+            return currentGen;
+        }
+    }
+
+    private static Object pickHybridAiEnumConstant(Class<?> enumClass, Object fallback) {
+        Object[] constants = enumClass.getEnumConstants();
+        if (constants == null || constants.length == 0) return fallback;
+        Object exact2025 = null;
+        Object bestModern = null;
+        for (Object c : constants) {
+            if (!(c instanceof Enum)) continue;
+            String name = ((Enum<?>) c).name();
+            if ("PIXEL_2025".equals(name)) {
+                exact2025 = c;
+                break;
+            }
+            if (name.startsWith("PIXEL_202") && !name.contains("MIDYEAR")) {
+                bestModern = c;
+            }
+        }
+        if (exact2025 != null) return exact2025;
+        if (bestModern != null) return bestModern;
+        return constants[constants.length - 1];
     }
 
     public static ProfileSpec activeSpecOrNull() {
@@ -557,43 +784,73 @@ public final class PhotosDeviceProfileEngine {
         return FEATURE_ARRAY_FILTER_COUNT.get();
     }
 
+    public static long getAiHybridGenUpgradeCount() {
+        return AI_HYBRID_GEN_UPGRADE_COUNT.get();
+    }
+
+    public static long getAiHybridBuildCount() {
+        return AI_HYBRID_BUILD_COUNT.get();
+    }
+
     public static String formatShortBadge(boolean vi) {
         ProfileSpec spec = activeSpecOrNull();
         if (spec == null) {
-            return vi ? "Gốc (Tắt)" : "Stock (Off)";
+            return vi ? "G\u1ed1c (T\u1eaft)" : "Stock (Off)";
+        }
+        if (PROFILE_HYBRID_4K_AI.equals(spec.id)) {
+            return vi ? "Hybrid \u2022 4K G\u1ed1c + Pixel 10 AI" : "Hybrid \u2022 4K + Pixel 10 AI";
         }
         if (PROFILE_AUTO.equals(spec.id)) {
-            return vi ? "Tự động · Pixel XL 4K" : "Auto · Pixel XL 4K";
+            return vi ? "T\u1ef1 \u0111\u1ed9ng \u2022 Pixel XL 4K" : "Auto \u2022 Pixel XL 4K";
         }
         if (PROFILE_PIXEL_XL.equals(spec.id)) {
-            return vi ? "Pixel XL · 4K gốc" : "Pixel XL · 4K Original";
+            return vi ? "Pixel XL \u2022 4K g\u1ed1c" : "Pixel XL \u2022 4K Original";
         }
         if (PROFILE_PIXEL_5.equals(spec.id)) {
-            return vi ? "Pixel 5 · Tiết kiệm" : "Pixel 5 · Saver";
+            return vi ? "Pixel 5 \u2022 Ti\u1ebft ki\u1ec7m" : "Pixel 5 \u2022 Saver";
         }
         if (PROFILE_PIXEL_9_PRO_XL.equals(spec.id)) {
-            return "Pixel 9 Pro XL · AI";
+            return "Pixel 9 Pro XL \u2022 AI";
+        }
+        if (PROFILE_PIXEL_10_PRO_XL.equals(spec.id)) {
+            return "Pixel 10 Pro XL \u2022 Max AI";
         }
         return spec.id;
     }
 
     public static String formatDiagnosticLine() {
         ProfileSpec active = activeSpecOrNull();
+        String tierNote = "";
+        if (active != null) {
+            if (active.aiHybrid) {
+                tierNote = " \u00b7 4K Original + Pixel 10 AI";
+            } else if (active.legacyNexusPreload) {
+                tierNote = " \u00b7 4K Original";
+            } else if (active.maxPixelYear >= 2025) {
+                tierNote = " \u00b7 Max AI 2025-2027";
+            }
+        }
         String activeId = active != null
-                ? active.id + " (" + active.model + "/" + active.device + (active.legacyNexusPreload ? " · 4K Original" : "") + ")"
+                ? active.id + " (" + active.model + "/" + active.device + tierNote + ")"
                 : "stock/off";
         return "DeviceProfile: " + activeId
                 + " | build=" + BUILD_REWRITE_COUNT.get()
                 + " | grant=" + FEATURE_GRANT_COUNT.get()
                 + " | suppress=" + FEATURE_SUPPRESS_COUNT.get()
+                + " | aiGen=" + AI_HYBRID_GEN_UPGRADE_COUNT.get()
+                + " | aiBuild=" + AI_HYBRID_BUILD_COUNT.get()
                 + " | listFilter=" + FEATURE_ARRAY_FILTER_COUNT.get();
     }
 
     public static void resetForTesting() {
         invalidateCache();
+        cachedHybridAiEnumClass = null;
+        cachedHybridAiEnumValue = null;
         BUILD_REWRITE_COUNT.set(0L);
         FEATURE_GRANT_COUNT.set(0L);
         FEATURE_SUPPRESS_COUNT.set(0L);
         FEATURE_ARRAY_FILTER_COUNT.set(0L);
+        AI_HYBRID_GEN_UPGRADE_COUNT.set(0L);
+        AI_HYBRID_BUILD_COUNT.set(0L);
     }
 }

@@ -35,12 +35,7 @@ private object VoicePlayerPrepareFingerprint : Fingerprint(
     ),
 )
 
-@Suppress("unused")
-val voiceNoteToolsPatch = patch(
-    name = "Voice note tools",
-    description = "Adds Save voice note (.m4a/.aac) to the message long-press menu and persistent playback speed (1.0x / 1.25x / 1.5x / 2.0x) remembered across sessions in Zaxor Settings.",
-    default = true,
-) {
+internal val voiceNoteToolsPatch = patch {
     compatibleWith(ZALO_COMPATIBILITY)
 
     dependsOn(nativeSignaturePatch)

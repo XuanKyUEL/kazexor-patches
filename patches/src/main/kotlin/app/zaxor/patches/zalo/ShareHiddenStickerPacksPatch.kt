@@ -54,12 +54,7 @@ private object ChatStickerBubbleShareFingerprint : Fingerprint(
     },
 )
 
-@Suppress("unused")
-val shareHiddenStickerPacksPatch = patch(
-    name = "Share hidden sticker packs",
-    description = "Opt-in toggle in Zaxor Settings to bypass the hidden-pack share restriction in both the sticker panel and chat sticker bubbles.",
-    default = true,
-) {
+internal val shareHiddenStickerPacksPatch = patch {
     compatibleWith(ZALO_COMPATIBILITY)
 
     dependsOn(nativeSignaturePatch)

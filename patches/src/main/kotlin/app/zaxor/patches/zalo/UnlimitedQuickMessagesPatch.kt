@@ -83,12 +83,7 @@ private data class QuickMessageSite(
     val register: Int = -1,
 )
 
-@Suppress("unused")
-val unlimitedQuickMessagesPatch = patch(
-    name = "Uncapped quick-reply templates",
-    description = "Remove the client-side limit on the number of quick messages, ignoring the server-provided cap.",
-    default = true,
-) {
+internal val unlimitedQuickMessagesPatch = patch {
     compatibleWith(ZALO_COMPATIBILITY)
 
     dependsOn(nativeSignaturePatch)

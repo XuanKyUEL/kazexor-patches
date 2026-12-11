@@ -30,12 +30,7 @@ private object NativeSocketSetDohFingerprint : Fingerprint(
     ),
 )
 
-@Suppress("unused")
-val disableBuiltInDohPatch = patch(
-    name = "Disable built-in DoH",
-    description = "Opt-in toggle in Zaxor Settings to skip Zalo's built-in DoH setup so Android Private DNS, AdGuard, or NextDNS takes effect.",
-    default = true,
-) {
+internal val disableBuiltInDohPatch = patch {
     compatibleWith(ZALO_COMPATIBILITY)
 
     dependsOn(nativeSignaturePatch)

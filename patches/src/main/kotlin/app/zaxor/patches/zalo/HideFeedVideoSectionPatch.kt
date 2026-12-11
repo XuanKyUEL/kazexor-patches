@@ -22,12 +22,7 @@ private object FeedVideoEnableFingerprint : Fingerprint(
     filters = listOf(string("feedVideoEnable")),
 )
 
-@Suppress("unused")
-val hideFeedVideoSectionPatch = patch(
-    name = "Hide video section in Timeline",
-    description = "Opt-in toggle in Zaxor Settings to hide injected video and Zalo Video cards in the Timeline feed.",
-    default = true,
-) {
+internal val hideFeedVideoSectionPatch = patch {
     compatibleWith(ZALO_COMPATIBILITY)
 
     dependsOn(nativeSignaturePatch)

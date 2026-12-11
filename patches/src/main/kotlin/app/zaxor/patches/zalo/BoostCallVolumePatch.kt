@@ -32,12 +32,7 @@ private object InCallBoostVolumeFingerprint : Fingerprint(
     filters = listOf(string(BOOST_CALL_VOLUME_KEY)),
 )
 
-@Suppress("unused")
-val boostCallVolumePatch = patch(
-    name = "Boost call volume",
-    description = "Opt-in toggle in Zaxor Settings to unlock Zalo's native in-call volume boost control during voice and video calls.",
-    default = true,
-) {
+internal val boostCallVolumePatch = patch {
     compatibleWith(ZALO_COMPATIBILITY)
 
     dependsOn(nativeSignaturePatch)

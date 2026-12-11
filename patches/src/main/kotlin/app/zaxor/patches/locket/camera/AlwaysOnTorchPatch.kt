@@ -41,12 +41,7 @@ internal const val TORCH_HOLD_DELAY_DEFAULT_MS = 350
  * Constraint: Reads startup `RNFBConfigModule` snapshot (`torchMode`, `delayLongPress`, `enableTorch`);
  * toggleable in `Locket Patches` Settings (Restart).
  */
-@Suppress("unused")
-val alwaysOnTorchPatch = patch(
-    name = "Continuous hold-to-torch LED",
-    description = "Hold the camera flash icon to latch continuous hardware LED torch on across live preview, photo capture, and video recording, with automatic pause on review/background and 1-tap off. [Toggle in Settings: Restart]",
-    default = true,
-) {
+internal val alwaysOnTorchPatch = patch {
     compatibleWith(COMPATIBILITY_LOCKET)
     category(CATEGORY_CAMERA_MEDIA)
 

@@ -24,12 +24,7 @@ private const val DRIVE_RESTORE_VIEW = "Lcom/zing/zalo/ui/backuprestore/drive/Sy
 private const val DRIVE_ZCLOUD_BS = "Lcom/zing/zalo/ui/zalocloud/migration/ZCloudDriveLoginBS;"
 private val PERMISSION_CALLBACK_PARAMS = listOf("I", "[Ljava/lang/String;", "[I")
 
-@Suppress("unused")
-val bypassDriveContactsPermissionPatch = patch(
-    name = "Bypass Drive Contacts permission",
-    description = "Allows Google Drive backup and restore account selection without requiring the Contacts permission.",
-    default = true,
-) {
+internal val bypassDriveContactsPermissionPatch = patch {
     compatibleWith(ZALO_COMPATIBILITY)
 
     dependsOn(nativeSignaturePatch)

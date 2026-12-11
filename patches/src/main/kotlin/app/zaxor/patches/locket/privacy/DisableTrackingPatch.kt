@@ -203,12 +203,7 @@ internal val MANIFEST_TRACKING_META_DATA: List<Pair<String, String>> = listOf(
     "firebase_sessions_enabled" to "false",
 )
 
-@Suppress("unused")
-val disableTrackingPatch = patch(
-    name = "Block telemetry & analytics SDKs",
-    description = "Disables AppsFlyer, Amplitude, Sentry crash/tracing, Firebase Analytics/Performance/Crashlytics/Sessions, and native telemetry. [Toggle in Settings: Live (native dispatchers & Promise hooks; manifest flags stay disabled)]",
-    default = true,
-) {
+internal val disableTrackingPatch = patch {
     compatibleWith(COMPATIBILITY_LOCKET)
     category(CATEGORY_FEED_PRIVACY)
 

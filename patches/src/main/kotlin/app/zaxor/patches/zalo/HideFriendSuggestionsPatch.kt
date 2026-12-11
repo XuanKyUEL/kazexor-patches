@@ -29,12 +29,7 @@ private object SuggestFriendInboxInjectFingerprint : Fingerprint(
     ),
 )
 
-@Suppress("unused")
-val hideFriendSuggestionsPatch = patch(
-    name = "Hide friend suggestions in Messages",
-    description = "Opt-in toggle in Zaxor Settings to hide \"People you may know\" friend suggestion cards from the Messages tab.",
-    default = true,
-) {
+internal val hideFriendSuggestionsPatch = patch {
     compatibleWith(ZALO_COMPATIBILITY)
 
     dependsOn(nativeSignaturePatch)

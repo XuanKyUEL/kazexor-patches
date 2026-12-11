@@ -39,12 +39,7 @@ import app.zaxor.patches.locket.shared.LocketPolicyKernel
  * never triggers tap-to-focus or double-tap flip.
  * Constraint: Detaches cleanly on `onDropViewInstance`; live toggleable via `Locket Patches` Settings.
  */
-@Suppress("unused")
-val cameraGridOverlayPatch = patch(
-    name = "Viewfinder composition guide grid",
-    description = "Draws a live composition grid (Rule of Thirds, 4x4, Golden Ratio, or Crosshair) and a quick toggle button on the viewfinder without appearing in captured photos. [Toggle in Settings: Live, default OFF]",
-    default = true,
-) {
+internal val cameraGridOverlayPatch = patch {
     compatibleWith(COMPATIBILITY_LOCKET)
     category(CATEGORY_CAMERA_MEDIA)
 

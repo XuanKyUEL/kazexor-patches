@@ -20,12 +20,7 @@ import app.zaxor.patches.netflix.shared.ensureHomeRowsFiltered
 import app.zaxor.patches.netflix.shared.markNetflixFeatureApplied
 import app.morphe.patcher.patch.patch
 
-@Suppress("unused")
-val hideGamesRowsPatch = patch(
-    name = "Hide games rows",
-    description = "Removes Netflix Games carousels and billboards from the Home feed. [Toggle in Settings: Live (pull-to-refresh)]",
-    default = false,
-) {
+internal val hideGamesRowsPatch = patch {
     category(CATEGORY_ADS)
     compatibleWith(COMPATIBILITY_NETFLIX)
     dependsOn(netflixSettingsMenuPatch)

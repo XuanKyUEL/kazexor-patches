@@ -23,12 +23,7 @@ private object ReadOnlyActionBarButtonFingerprint : Fingerprint(
     returnType = "V",
 )
 
-@Suppress("unused")
-val readOnlyChatsPatch = patch(
-    name = "Per-chat read-only composer lock",
-    description = "Long-press a conversation in the Messages list to lock it read-only, preventing accidental messages, reactions, or calls.",
-    default = true,
-) {
+internal val readOnlyChatsPatch = patch {
     compatibleWith(ZALO_COMPATIBILITY)
 
     dependsOn(nativeSignaturePatch)

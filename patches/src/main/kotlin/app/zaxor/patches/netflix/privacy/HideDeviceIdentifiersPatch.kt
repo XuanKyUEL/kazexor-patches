@@ -152,12 +152,7 @@ private fun staticRewriteTarget(ref: MethodReference): ImmutableMethodReference?
     }
 }
 
-@Suppress("unused")
-val hideDeviceIdentifiersPatch = patch(
-    name = "Hide device identifiers & VPN",
-    description = "Spoofs Settings.Secure android_id, zeroes Google Advertising ID (GAID), minimizes local network fingerprint (LAN IP/gateway/SSID), optionally hides carrier/SIM metadata, hides VPN transport, and optionally reports unmetered Wi-Fi. [Toggle in Settings: Live]",
-    default = false,
-) {
+internal val hideDeviceIdentifiersPatch = patch {
     category(CATEGORY_PRIVACY)
     compatibleWith(COMPATIBILITY_NETFLIX)
     dependsOn(netflixSettingsMenuPatch)

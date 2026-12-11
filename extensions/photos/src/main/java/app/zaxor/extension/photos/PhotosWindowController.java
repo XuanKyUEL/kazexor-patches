@@ -16,6 +16,7 @@ import android.app.Dialog;
 import android.content.Context;
 import android.content.Intent;
 import android.content.IntentFilter;
+import android.content.pm.ActivityInfo;
 import android.content.res.Configuration;
 import android.graphics.Color;
 import android.graphics.Typeface;
@@ -33,6 +34,7 @@ import android.view.MotionEvent;
 import android.view.View;
 import android.view.ViewConfiguration;
 import android.view.ViewGroup;
+import android.view.ViewTreeObserver;
 import android.view.Window;
 import android.view.WindowManager;
 import android.widget.FrameLayout;
@@ -47,29 +49,45 @@ import java.nio.file.Path;
 import java.nio.file.attribute.BasicFileAttributes;
 import java.util.Calendar;
 import java.util.Collections;
+import java.util.Locale;
 import java.util.Set;
 import java.util.WeakHashMap;
 
 import app.zaxor.aurora.AuroraBackGuard;
 import app.zaxor.aurora.AuroraComponents;
+import app.zaxor.aurora.AuroraReflectCache;
 
 @SuppressWarnings("unused")
 public final class PhotosWindowController {
 
     private static final String DIMMER_TAG = "zaxor_photos_night_dimmer";
     private static final String PILL_TAG = "zaxor_photos_floating_pill";
+    private static final int TAG_CAST_CONFIRM_GUARD = 0x58305201;
+    private static final int TAG_SAFE_DELETE_GUARD = 0x58305202;
     private static final long DOUBLE_BACK_WINDOW_MS = 2_000L;
+    private static final long CAST_CONFIRM_WINDOW_MS = 3_000L;
+    private static final long DELETE_CONFIRM_WINDOW_MS = 4_000L;
     private static final long THERMAL_CACHE_TTL_MS = 30_000L;
 
     private static final Set<Window> OWNED_KEEP_SCREEN_ON = Collections.newSetFromMap(new WeakHashMap<>());
     private static final Set<Window> OWNED_AMOLED_WINDOWS = Collections.newSetFromMap(new WeakHashMap<>());
+    private static final Set<Window> OWNED_SDR_WINDOWS = Collections.newSetFromMap(new WeakHashMap<>());
     private static final WeakHashMap<Window, Float> OWNED_BRIGHTNESS_ORIG = new WeakHashMap<>();
+    private static final WeakHashMap<View, Integer> OWNED_HIDDEN_MEMORIES = new WeakHashMap<>();
+    private static final WeakHashMap<View, Integer> OWNED_HIDDEN_CAST_VIEWS = new WeakHashMap<>();
     private static final WeakHashMap<Activity, Object> API33_DOUBLE_BACK = new WeakHashMap<>();
+    private static final WeakHashMap<Activity, ViewTreeObserver.OnGlobalLayoutListener> HOME_PAGER_OBSERVERS = new WeakHashMap<>();
+    private static final WeakHashMap<Activity, Boolean> LAST_VIEWER_OPEN_STATE = new WeakHashMap<>();
 
     private static volatile long lastBackPressMs;
     private static volatile long lastViewerBackPressMs;
+    private static volatile long lastCastTapMs;
+    private static volatile long lastDeleteTapMs;
     private static volatile long lastThermalCheckElapsedMs;
     private static volatile boolean cachedThermalConstrained;
+    private static volatile int cachedPhotoPagerId = Integer.MIN_VALUE;
+    private static volatile int cachedPhotoViewPagerId = Integer.MIN_VALUE;
+    private static volatile boolean embeddedViewerOpen;
 
     private PhotosWindowController() {
     }
@@ -80,32 +98,147 @@ public final class PhotosWindowController {
         PhotosAppLock.applyRecentsShield(activity);
 
         boolean isSettings = activity instanceof PhotosSettingsActivity;
-        boolean isViewer = isPhotoViewerActivity(activity);
         boolean isHome = isHomeActivity(activity);
+        boolean isViewer = isPhotoViewerCurrentlyOpen(activity);
+        if (isHome) {
+            embeddedViewerOpen = isViewer;
+            attachHomePagerObserverIfNeeded(activity);
+        } else {
+            embeddedViewerOpen = false;
+        }
 
         if (!isSettings) {
             applyAmoledWindow(activity);
             applyHighRefreshRate(activity);
+            applyUltraHdrGuard(activity, isViewer);
             applyViewerBrightness(activity, isViewer);
             applyKeepScreenOn(activity, isViewer);
-            applyFloatingPill(activity, isHome);
-            syncDoubleBackExit(activity, isViewer);
+            applyFloatingPill(activity, isHome && !isViewer);
+            applyMemoriesCarouselGuard(activity, isHome && !isViewer);
+            applyCastButtonGuard(activity, isViewer);
+            applySafeDeleteGuard(activity, isViewer || isHome);
+            syncDoubleBackExit(activity, isPhotoViewerActivity(activity));
+            PhotosViewerGesturesController.attachIfViewer(activity, isViewer);
+            PhotosVideoPlaybackController.syncViewerMiniBar(activity, isViewer);
+            PhotosExifHudController.syncViewerHudChip(activity, isViewer);
+            PhotosBottomNavController.applyToHomeActivity(activity, isHome && !isViewer);
         }
         applyNightDimmer(activity, isViewer);
+    }
+
+    public static boolean isEmbeddedPhotoViewerOpen() {
+        return embeddedViewerOpen;
+    }
+
+    public static boolean isPhotoViewerCurrentlyOpen(Activity activity) {
+        if (activity == null || activity.isFinishing() || activity.isDestroyed()) return false;
+        if (isPhotoViewerActivity(activity)) return true;
+        if (!isHomeActivity(activity)) return false;
+        return detectEmbeddedPhotoPager(activity);
+    }
+
+    private static boolean detectEmbeddedPhotoPager(Activity activity) {
+        try {
+            if (cachedPhotoViewPagerId == Integer.MIN_VALUE) {
+                String pkg = activity.getPackageName();
+                cachedPhotoViewPagerId = activity.getResources().getIdentifier("photo_view_pager", "id", pkg);
+                cachedPhotoPagerId = activity.getResources().getIdentifier("photo_pager", "id", pkg);
+            }
+            View v = cachedPhotoViewPagerId > 0 ? activity.findViewById(cachedPhotoViewPagerId) : null;
+            if (v == null && cachedPhotoPagerId > 0) {
+                v = activity.findViewById(cachedPhotoPagerId);
+            }
+            return v != null && v.isShown() && v.getWidth() > 0 && v.getHeight() > 0;
+        } catch (Throwable ignored) {
+            return false;
+        }
+    }
+
+    private static void attachHomePagerObserverIfNeeded(Activity activity) {
+        if (activity == null) return;
+        Window w = activity.getWindow();
+        if (w == null) return;
+        View decor = w.getDecorView();
+        if (decor == null) return;
+        synchronized (HOME_PAGER_OBSERVERS) {
+            if (HOME_PAGER_OBSERVERS.containsKey(activity)) return;
+            final java.lang.ref.WeakReference<Activity> ref = new java.lang.ref.WeakReference<>(activity);
+            final long[] lastCheckMs = {0L};
+            ViewTreeObserver.OnGlobalLayoutListener listener = () -> {
+                long now = SystemClock.uptimeMillis();
+                if (now - lastCheckMs[0] < 160L) return;
+                lastCheckMs[0] = now;
+                Activity a = ref.get();
+                if (a == null || a.isFinishing() || a.isDestroyed()) return;
+                boolean open = detectEmbeddedPhotoPager(a);
+                applyMemoriesCarouselGuard(a, !open);
+                applyCastButtonGuard(a, open);
+                applySafeDeleteGuard(a, true);
+                Boolean prev;
+                synchronized (LAST_VIEWER_OPEN_STATE) {
+                    prev = LAST_VIEWER_OPEN_STATE.get(a);
+                    if (prev != null && prev == open) return;
+                    LAST_VIEWER_OPEN_STATE.put(a, open);
+                }
+                embeddedViewerOpen = open;
+                applyUltraHdrGuard(a, open);
+                applyViewerBrightness(a, open);
+                applyKeepScreenOn(a, open);
+                applyFloatingPill(a, !open);
+                PhotosViewerGesturesController.attachIfViewer(a, open);
+                PhotosVideoPlaybackController.syncViewerMiniBar(a, open);
+                PhotosExifHudController.syncViewerHudChip(a, open);
+                applyNightDimmer(a, open);
+                if (!open) {
+                    PhotosVideoPlaybackController.restoreOrientationIfOwned(a);
+                }
+            };
+            decor.getViewTreeObserver().addOnGlobalLayoutListener(listener);
+            HOME_PAGER_OBSERVERS.put(activity, listener);
+            synchronized (LAST_VIEWER_OPEN_STATE) {
+                LAST_VIEWER_OPEN_STATE.put(activity, detectEmbeddedPhotoPager(activity));
+            }
+        }
     }
 
     public static void onActivityPaused(Activity activity) {
         if (activity == null) return;
         restoreBrightnessIfOwned(activity.getWindow());
+        PhotosVideoPlaybackController.restoreOrientationIfOwned(activity);
     }
 
     public static void onActivityDestroyed(Activity activity) {
         if (activity == null) return;
         unregisterApi33DoubleBack(activity);
+        ViewTreeObserver.OnGlobalLayoutListener obs;
+        synchronized (HOME_PAGER_OBSERVERS) {
+            obs = HOME_PAGER_OBSERVERS.remove(activity);
+        }
+        synchronized (LAST_VIEWER_OPEN_STATE) {
+            LAST_VIEWER_OPEN_STATE.remove(activity);
+        }
+        if (obs != null) {
+            try {
+                Window wObs = activity.getWindow();
+                if (wObs != null && wObs.getDecorView() != null) {
+                    wObs.getDecorView().getViewTreeObserver().removeOnGlobalLayoutListener(obs);
+                }
+            } catch (Throwable ignored) {
+            }
+        }
+        if (isHomeActivity(activity)) {
+            embeddedViewerOpen = false;
+        }
+        PhotosViewerGesturesController.detach(activity);
+        PhotosVideoPlaybackController.restoreOrientationIfOwned(activity);
+        PhotosBottomNavController.onActivityDestroyed(activity);
         Window w = activity.getWindow();
         if (w != null) {
             synchronized (OWNED_AMOLED_WINDOWS) {
                 OWNED_AMOLED_WINDOWS.remove(w);
+            }
+            synchronized (OWNED_SDR_WINDOWS) {
+                OWNED_SDR_WINDOWS.remove(w);
             }
             synchronized (OWNED_KEEP_SCREEN_ON) {
                 OWNED_KEEP_SCREEN_ON.remove(w);
@@ -245,6 +378,300 @@ public final class PhotosWindowController {
             } catch (Throwable ignored) {
                 return false;
             }
+        }
+    }
+
+    // ---- Disable Ultra HDR Brightness Spike (#1) ----
+
+    public static boolean isUltraHdrGuardActive() {
+        return PhotosSettings.isFeatureActive(PhotosPatchFeature.DISABLE_ULTRA_HDR_BOOST);
+    }
+
+    private static void applyUltraHdrGuard(Activity activity, boolean isViewer) {
+        if (activity == null) return;
+        Window w = activity.getWindow();
+        if (w == null) return;
+        boolean wantSdr = isViewer && isUltraHdrGuardActive();
+        try {
+            if (wantSdr) {
+                synchronized (OWNED_SDR_WINDOWS) {
+                    OWNED_SDR_WINDOWS.add(w);
+                }
+                w.setColorMode(ActivityInfo.COLOR_MODE_DEFAULT);
+                if (Build.VERSION.SDK_INT >= 34) {
+                    WindowManager.LayoutParams lp = w.getAttributes();
+                    if (lp != null) {
+                        AuroraReflectCache.invoke(lp, "setDesiredHdrHeadroom", new Class<?>[]{float.class}, 1.0f);
+                        w.setAttributes(lp);
+                    }
+                }
+                PhotosHooks.recordHit("ultra_hdr_sdr_lock");
+            } else {
+                boolean owned;
+                synchronized (OWNED_SDR_WINDOWS) {
+                    owned = OWNED_SDR_WINDOWS.remove(w);
+                }
+                if (owned && Build.VERSION.SDK_INT >= 34) {
+                    WindowManager.LayoutParams lp = w.getAttributes();
+                    if (lp != null) {
+                        AuroraReflectCache.invoke(lp, "setDesiredHdrHeadroom", new Class<?>[]{float.class}, 0.0f);
+                        w.setAttributes(lp);
+                    }
+                }
+            }
+        } catch (Throwable ignored) {
+        }
+    }
+
+    // ---- Hide Top Memories Stories Carousel (#2) ----
+
+    /** Pure deterministic classifier for Google Photos top Memories/Stories carousel views. */
+    public static boolean isMemoriesCarouselCandidate(String resEntryName, String contentDesc, String className) {
+        String r = resEntryName != null ? resEntryName.toLowerCase(Locale.ROOT) : "";
+        String d = contentDesc != null ? contentDesc.toLowerCase(Locale.ROOT) : "";
+        if (r.contains("photo_view_pager") || r.contains("bottom_nav") || r.contains("search")) {
+            return false;
+        }
+        if (r.contains("memories_carousel")
+                || r.contains("story_carousel")
+                || r.contains("featured_memories")
+                || r.contains("stories_carousel")
+                || r.contains("memories_bar")
+                || r.contains("memory_carousel")) {
+            return true;
+        }
+        return (d.contains("memories carousel")
+                || d.contains("memories spotlight")
+                || d.contains("featured memories")
+                || d.contains("kỷ niệm nổi bật"))
+                && (className == null || !className.contains("TextView"));
+    }
+
+    private static void applyMemoriesCarouselGuard(Activity activity, boolean isHomeGrid) {
+        if (activity == null) return;
+        boolean hide = isHomeGrid && PhotosSettings.isFeatureActive(PhotosPatchFeature.HIDE_MEMORIES_CAROUSEL);
+        if (!hide) {
+            restoreOwnedVisibility(OWNED_HIDDEN_MEMORIES);
+            return;
+        }
+        Window w = activity.getWindow();
+        View decor = w != null ? w.getDecorView() : null;
+        if (!(decor instanceof ViewGroup)) return;
+        scanMemoriesCarousel(activity, (ViewGroup) decor, 0);
+    }
+
+    private static void scanMemoriesCarousel(Activity activity, ViewGroup parent, int depth) {
+        if (parent == null || depth > 14) return;
+        int count = Math.min(parent.getChildCount(), 48);
+        for (int i = 0; i < count; i++) {
+            View child = parent.getChildAt(i);
+            if (child == null) continue;
+            String resName = safeResourceEntryName(activity, child.getId());
+            CharSequence cd = child.getContentDescription();
+            if (isMemoriesCarouselCandidate(resName, cd != null ? cd.toString() : null, child.getClass().getName())) {
+                if (child.getVisibility() != View.GONE) {
+                    synchronized (OWNED_HIDDEN_MEMORIES) {
+                        if (!OWNED_HIDDEN_MEMORIES.containsKey(child)) {
+                            OWNED_HIDDEN_MEMORIES.put(child, child.getVisibility());
+                        }
+                    }
+                    child.setVisibility(View.GONE);
+                    PhotosHooks.recordHit("hide_memories_carousel");
+                }
+                continue;
+            }
+            if (child instanceof ViewGroup) {
+                scanMemoriesCarousel(activity, (ViewGroup) child, depth + 1);
+            }
+        }
+    }
+
+    // ---- Hide or 2-Tap Confirm TV Cast Button (#12) ----
+
+    /** Pure deterministic classifier for Chromecast / MediaRoute Cast buttons. */
+    public static boolean isCastButtonCandidate(String resEntryName, String contentDesc, String className) {
+        String c = className != null ? className.toLowerCase(Locale.ROOT) : "";
+        if (c.contains("mediaroutebutton") || c.contains("castbutton")) {
+            return true;
+        }
+        String r = resEntryName != null ? resEntryName.toLowerCase(Locale.ROOT) : "";
+        String d = contentDesc != null ? contentDesc.toLowerCase(Locale.ROOT) : "";
+        if (r.contains("podcast") || r.contains("forecast") || d.contains("podcast") || d.contains("forecast")) {
+            return false;
+        }
+        return r.contains("media_route")
+                || r.contains("cast_button")
+                || r.contains("action_cast")
+                || r.equals("cast")
+                || d.equals("cast")
+                || d.contains("cast to")
+                || d.contains("chromecast")
+                || d.contains("truyền tới")
+                || d.contains("truyền lên")
+                || d.contains("truyền phát")
+                || d.contains("truyền màn hình");
+    }
+
+    /** Pure two-tap confirmation decision (returns true if tap should be blocked & warned). */
+    public static boolean shouldInterceptTwoTapGuard(long nowMs, long lastTapMs, long windowMs) {
+        return lastTapMs <= 0L || nowMs < lastTapMs || (nowMs - lastTapMs) > windowMs;
+    }
+
+    private static void applyCastButtonGuard(Activity activity, boolean isViewer) {
+        if (activity == null) return;
+        boolean active = PhotosSettings.isFeatureActive(PhotosPatchFeature.HIDE_CONFIRM_CAST_BUTTON);
+        int mode = PhotosSettings.getCastGuardMode();
+        if (!active || mode == 0) {
+            restoreOwnedVisibility(OWNED_HIDDEN_CAST_VIEWS);
+        }
+        if (!active) return;
+        Window w = activity.getWindow();
+        View decor = w != null ? w.getDecorView() : null;
+        if (!(decor instanceof ViewGroup)) return;
+        scanCastButtons(activity, (ViewGroup) decor, mode, 0);
+    }
+
+    private static void scanCastButtons(Activity activity, ViewGroup parent, int mode, int depth) {
+        if (parent == null || depth > 14) return;
+        int count = Math.min(parent.getChildCount(), 48);
+        for (int i = 0; i < count; i++) {
+            View child = parent.getChildAt(i);
+            if (child == null) continue;
+            String resName = safeResourceEntryName(activity, child.getId());
+            CharSequence cd = child.getContentDescription();
+            if (isCastButtonCandidate(resName, cd != null ? cd.toString() : null, child.getClass().getName())) {
+                if (mode == 1) {
+                    if (child.getVisibility() != View.GONE) {
+                        synchronized (OWNED_HIDDEN_CAST_VIEWS) {
+                            if (!OWNED_HIDDEN_CAST_VIEWS.containsKey(child)) {
+                                OWNED_HIDDEN_CAST_VIEWS.put(child, child.getVisibility());
+                            }
+                        }
+                        child.setVisibility(View.GONE);
+                        PhotosHooks.recordHit("cast_button_hidden");
+                    }
+                } else if (child.getTag(TAG_CAST_CONFIRM_GUARD) == null) {
+                    child.setTag(TAG_CAST_CONFIRM_GUARD, Boolean.TRUE);
+                    child.setOnTouchListener((v, ev) -> {
+                        if (!PhotosSettings.isFeatureActive(PhotosPatchFeature.HIDE_CONFIRM_CAST_BUTTON)
+                                || PhotosSettings.getCastGuardMode() != 0) {
+                            return false;
+                        }
+                        if (ev.getActionMasked() == MotionEvent.ACTION_UP) {
+                            long now = SystemClock.elapsedRealtime();
+                            if (shouldInterceptTwoTapGuard(now, lastCastTapMs, CAST_CONFIRM_WINDOW_MS)) {
+                                lastCastTapMs = now;
+                                PhotosHooks.recordHit("cast_button_2tap_blocked");
+                                Toast.makeText(activity,
+                                        PhotosI18n.t("TV Cast Guard: tap Cast again within 3s to confirm",
+                                                "Khiên Cast TV: bấm lại trong 3 giây để xác nhận truyền lên TV"),
+                                        Toast.LENGTH_SHORT).show();
+                                return true;
+                            }
+                            lastCastTapMs = 0L;
+                        }
+                        return false;
+                    });
+                }
+                continue;
+            }
+            if (child instanceof ViewGroup) {
+                scanCastButtons(activity, (ViewGroup) child, mode, depth + 1);
+            }
+        }
+    }
+
+    // ---- Safe Delete & Cloud-Sync 2-Tap Confirm Guard (#13) ----
+
+    /** Pure deterministic classifier for Google Photos primary Delete/Trash toolbar icons. */
+    public static boolean isDeleteButtonCandidate(String resEntryName, String contentDesc) {
+        String r = resEntryName != null ? resEntryName.toLowerCase(Locale.ROOT) : "";
+        String d = contentDesc != null ? contentDesc.toLowerCase(Locale.ROOT) : "";
+        if (r.contains("delete_from_device") || d.contains("from device") || d.contains("khỏi thiết bị")) {
+            return false;
+        }
+        return r.equals("trash")
+                || r.equals("delete")
+                || r.contains("action_trash")
+                || r.contains("move_to_trash")
+                || r.contains("photos_trash")
+                || d.equals("delete")
+                || d.equals("move to trash")
+                || d.equals("trash")
+                || d.equals("xóa")
+                || d.contains("chuyển vào thùng rác");
+    }
+
+    private static void applySafeDeleteGuard(Activity activity, boolean eligible) {
+        if (activity == null || !eligible) return;
+        if (!PhotosSettings.isFeatureActive(PhotosPatchFeature.SAFE_DELETE_CLOUD_GUARD)) return;
+        Window w = activity.getWindow();
+        View decor = w != null ? w.getDecorView() : null;
+        if (!(decor instanceof ViewGroup)) return;
+        scanDeleteButtons(activity, (ViewGroup) decor, 0);
+    }
+
+    private static void scanDeleteButtons(Activity activity, ViewGroup parent, int depth) {
+        if (parent == null || depth > 14) return;
+        int count = Math.min(parent.getChildCount(), 48);
+        for (int i = 0; i < count; i++) {
+            View child = parent.getChildAt(i);
+            if (child == null) continue;
+            String resName = safeResourceEntryName(activity, child.getId());
+            CharSequence cd = child.getContentDescription();
+            if (child.isClickable()
+                    && isDeleteButtonCandidate(resName, cd != null ? cd.toString() : null)
+                    && child.getTag(TAG_SAFE_DELETE_GUARD) == null) {
+                child.setTag(TAG_SAFE_DELETE_GUARD, Boolean.TRUE);
+                child.setOnTouchListener((v, ev) -> {
+                    if (!PhotosSettings.isFeatureActive(PhotosPatchFeature.SAFE_DELETE_CLOUD_GUARD)) {
+                        return false;
+                    }
+                    if (ev.getActionMasked() == MotionEvent.ACTION_UP) {
+                        long now = SystemClock.elapsedRealtime();
+                        if (shouldInterceptTwoTapGuard(now, lastDeleteTapMs, DELETE_CONFIRM_WINDOW_MS)) {
+                            lastDeleteTapMs = now;
+                            PhotosHooks.recordHit("safe_delete_cloud_warn");
+                            Toast.makeText(activity,
+                                    PhotosI18n.t("Cloud Sync Warning: Delete removes BOTH Cloud & Device. Tap again in 4s to confirm (or swipe up -> Delete from device).",
+                                            "Cảnh báo Cloud: Nút Xóa này xóa CẢ Cloud lẫn máy! Bấm lại trong 4s để xác nhận (hoặc vuốt lên chọn 'Xóa khỏi thiết bị')."),
+                                    Toast.LENGTH_LONG).show();
+                            return true;
+                        }
+                        lastDeleteTapMs = 0L;
+                    }
+                    return false;
+                });
+                continue;
+            }
+            if (child instanceof ViewGroup) {
+                scanDeleteButtons(activity, (ViewGroup) child, depth + 1);
+            }
+        }
+    }
+
+    private static void restoreOwnedVisibility(WeakHashMap<View, Integer> map) {
+        synchronized (map) {
+            for (java.util.Map.Entry<View, Integer> e : map.entrySet()) {
+                View v = e.getKey();
+                Integer prev = e.getValue();
+                if (v != null && prev != null) {
+                    try {
+                        v.setVisibility(prev);
+                    } catch (Throwable ignored) {
+                    }
+                }
+            }
+            map.clear();
+        }
+    }
+
+    private static String safeResourceEntryName(Context ctx, int id) {
+        if (ctx == null || id == View.NO_ID || id <= 0) return "";
+        try {
+            return ctx.getResources().getResourceEntryName(id);
+        } catch (Throwable ignored) {
+            return "";
         }
     }
 

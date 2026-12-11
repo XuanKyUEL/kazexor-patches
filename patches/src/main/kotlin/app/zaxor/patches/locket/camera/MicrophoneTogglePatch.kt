@@ -44,12 +44,7 @@ private val videoOutputGetEnableAudioFingerprint = Fingerprint(
  * Also requests `RECORD_AUDIO` permission automatically so video recording with audio never
  * crashes with a `SecurityException`.
  */
-@Suppress("unused")
-val microphoneTogglePatch = patch(
-    name = "On-viewfinder video mic mute toggle",
-    description = "Adds a live microphone mute/unmute toggle in the camera viewfinder drawer and Settings to record videos with or without sound, and auto-requests RECORD_AUDIO permission. [Toggle in Settings: Live]",
-    default = true,
-) {
+internal val microphoneTogglePatch = patch {
     compatibleWith(COMPATIBILITY_LOCKET)
     category(CATEGORY_CAMERA_MEDIA)
 

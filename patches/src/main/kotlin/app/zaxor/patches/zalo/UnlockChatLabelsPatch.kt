@@ -36,12 +36,7 @@ private object ChatLabelConfigFingerprint : Fingerprint(
     ),
 )
 
-@Suppress("unused")
-val unlockChatLabelsPatch = patch(
-    name = "Unlock chat labels",
-    description = "Opt-in toggle in Zaxor Settings to unlock Comm4Work conversation labels, tag manager, and label filter controls.",
-    default = true,
-) {
+internal val unlockChatLabelsPatch = patch {
     compatibleWith(ZALO_COMPATIBILITY)
 
     dependsOn(nativeSignaturePatch)

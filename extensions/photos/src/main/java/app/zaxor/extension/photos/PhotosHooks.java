@@ -11,15 +11,21 @@
 
 package app.zaxor.extension.photos;
 
+import android.content.Context;
 import android.content.Intent;
+import android.content.IntentFilter;
 import android.content.pm.FeatureInfo;
 import android.content.pm.PackageManager;
+import android.graphics.Typeface;
+import android.media.MediaPlayer;
+import android.net.ConnectivityManager;
+import android.net.Network;
+import android.net.NetworkCapabilities;
 import android.net.Uri;
+import android.os.BatteryManager;
 import android.os.Build;
-import android.os.VibrationAttributes;
-import android.os.VibrationEffect;
-import android.os.Vibrator;
-import android.view.View;
+
+import java.io.File;
 
 import java.lang.reflect.Field;
 import java.lang.reflect.Modifier;
@@ -309,29 +315,180 @@ public final class PhotosHooks {
         return active;
     }
 
-    // ---- Upload Photos Only & Timeline Folder Filter ----
+    // ---- Smart Video Backup Cap & Timeline Folder Filter ----
 
     public static boolean shouldUploadPhotosOnly() {
-        boolean active = PhotosSettings.isFeatureActive(PhotosPatchFeature.UPLOAD_PHOTOS_ONLY);
-        if (active) recordHit("upload_photos_only");
+        boolean active = PhotosSettings.isFeatureActive(PhotosPatchFeature.SMART_VIDEO_BACKUP_CAP)
+                && PhotosSettings.getVideoBackupCapMb() == 0;
+        if (active) recordHit("smart_video_backup_photos_only");
         return active;
     }
 
     public static boolean shouldSkipVideoBackup(String mimeOrPath) {
-        if (!PhotosSettings.isFeatureActive(PhotosPatchFeature.UPLOAD_PHOTOS_ONLY)) {
+        return shouldSkipVideoBackupWithSize(mimeOrPath, -1L);
+    }
+
+    public static boolean shouldSkipVideoBackupWithSize(String mimeOrPath, long knownSizeBytes) {
+        if (shouldDeferBackupByPowerOrNetwork()) {
+            return true;
+        }
+        if (!PhotosSettings.isFeatureActive(PhotosPatchFeature.SMART_VIDEO_BACKUP_CAP)) {
             return false;
         }
-        if (mimeOrPath == null) return false;
+        int capMb = PhotosSettings.getVideoBackupCapMb();
+        if (capMb < 0) return false; // unlimited (up to 10 GiB)
+        if (!isVideoMimeOrPath(mimeOrPath)) {
+            return false;
+        }
+        if (capMb == 0) {
+            recordHit("smart_video_backup_skip_all");
+            return true;
+        }
+        long size = knownSizeBytes;
+        if (size < 0L && mimeOrPath != null && mimeOrPath.startsWith("/")) {
+            try {
+                File f = new File(mimeOrPath);
+                if (f.isFile()) size = f.length();
+            } catch (Throwable ignored) {
+            }
+        }
+        long limitBytes = capMb * 1024L * 1024L;
+        if (size > limitBytes) {
+            recordHit("smart_video_backup_skip_oversize");
+            return true;
+        }
+        return false;
+    }
+
+    public static boolean isVideoMimeOrPath(String mimeOrPath) {
+        if (mimeOrPath == null || mimeOrPath.isEmpty()) return false;
         String lower = mimeOrPath.toLowerCase(Locale.ROOT);
-        boolean isVideo = lower.startsWith("video/")
+        return lower.startsWith("video/")
                 || lower.endsWith(".mp4")
                 || lower.endsWith(".mkv")
                 || lower.endsWith(".mov")
                 || lower.endsWith(".webm")
                 || lower.endsWith(".3gp")
                 || lower.endsWith(".avi");
-        if (isVideo) recordHit("upload_photos_only_skip_video");
-        return isVideo;
+    }
+
+    // ---- Smart Charging-Only, Battery Floor & Anti-Roaming Backup Guard (#11) ----
+
+    /**
+     * Pure deterministic evaluator for the Power &amp; Network Backup Gate.
+     *
+     * @return {@code null} when upload is permitted, or a machine-readable defer reason
+     * ({@code "not_charging"}, {@code "low_battery"}, {@code "roaming"}, {@code "metered"}).
+     */
+    public static String evaluateBackupPowerNetworkGate(
+            boolean featureActive,
+            boolean chargingOnly,
+            int minBatteryPct,
+            boolean blockMeteredOrRoaming,
+            boolean isCharging,
+            int batteryPct,
+            boolean isMetered,
+            boolean isRoaming
+    ) {
+        if (!featureActive) return null;
+        if (chargingOnly && !isCharging) {
+            return "not_charging";
+        }
+        if (!isCharging && minBatteryPct > 0 && batteryPct >= 0 && batteryPct < minBatteryPct) {
+            return "low_battery";
+        }
+        if (blockMeteredOrRoaming) {
+            if (isRoaming) return "roaming";
+            if (isMetered) return "metered";
+        }
+        return null;
+    }
+
+    public static String probeCurrentPowerNetworkDeferReason(Context ctx) {
+        if (!PhotosSettings.isFeatureActive(PhotosPatchFeature.SMART_POWER_NETWORK_BACKUP)) {
+            return null;
+        }
+        boolean isCharging = false;
+        int batteryPct = -1;
+        boolean isMetered = false;
+        boolean isRoaming = false;
+        if (ctx != null) {
+            try {
+                Intent bat = ctx.registerReceiver(null, new IntentFilter(Intent.ACTION_BATTERY_CHANGED));
+                if (bat != null) {
+                    int plugged = bat.getIntExtra(BatteryManager.EXTRA_PLUGGED, 0);
+                    int status = bat.getIntExtra(BatteryManager.EXTRA_STATUS, -1);
+                    isCharging = plugged != 0
+                            || status == BatteryManager.BATTERY_STATUS_CHARGING
+                            || status == BatteryManager.BATTERY_STATUS_FULL;
+                    int lvl = bat.getIntExtra(BatteryManager.EXTRA_LEVEL, -1);
+                    int scale = bat.getIntExtra(BatteryManager.EXTRA_SCALE, 100);
+                    if (lvl >= 0 && scale > 0) {
+                        batteryPct = Math.round((lvl * 100f) / scale);
+                    }
+                }
+            } catch (Throwable ignored) {
+            }
+            try {
+                ConnectivityManager cm = (ConnectivityManager) ctx.getSystemService(Context.CONNECTIVITY_SERVICE);
+                if (cm != null) {
+                    Network activeNet = cm.getActiveNetwork();
+                    NetworkCapabilities caps = activeNet != null ? cm.getNetworkCapabilities(activeNet) : null;
+                    if (caps != null) {
+                        isMetered = !caps.hasCapability(NetworkCapabilities.NET_CAPABILITY_NOT_METERED);
+                        if (Build.VERSION.SDK_INT >= 28) {
+                            isRoaming = Api28NetworkRoaming.isRoaming(caps);
+                        }
+                    } else {
+                        isMetered = cm.isActiveNetworkMetered();
+                    }
+                }
+            } catch (Throwable ignored) {
+            }
+        }
+        return evaluateBackupPowerNetworkGate(
+                true,
+                PhotosSettings.isBackupChargingOnly(),
+                PhotosSettings.getBackupMinBatteryPct(),
+                PhotosSettings.isBackupBlockMeteredOrRoaming(),
+                isCharging,
+                batteryPct,
+                isMetered,
+                isRoaming
+        );
+    }
+
+    public static boolean shouldDeferBackupByPowerOrNetwork() {
+        String reason = probeCurrentPowerNetworkDeferReason(PhotosSettings.getAppContext());
+        if (reason != null) {
+            recordHit("backup_defer_" + reason);
+            return true;
+        }
+        return false;
+    }
+
+    private static final class Api28NetworkRoaming {
+        static boolean isRoaming(NetworkCapabilities caps) {
+            return caps != null && !caps.hasCapability(NetworkCapabilities.NET_CAPABILITY_NOT_ROAMING);
+        }
+    }
+
+    // ---- Clone / MicroG Safe Typeface Fallback Guard (#4) ----
+
+    public static Typeface safeFallbackTypeface(Typeface candidate) {
+        if (candidate != null) return candidate;
+        recordHit("clone_font_fallback");
+        return Typeface.DEFAULT;
+    }
+
+    // ---- Media3 / ExoPlayer & MediaPlayer Video Speed, Loop & Grid Autoplay Hooks ----
+
+    public static boolean onExoSetPlayWhenReady(Object player, boolean playWhenReady) {
+        return PhotosVideoPlaybackController.onExoSetPlayWhenReady(player, playWhenReady);
+    }
+
+    public static void onMediaPlayerStart(MediaPlayer mp) {
+        PhotosVideoPlaybackController.onMediaPlayerStart(mp);
     }
 
     public static boolean shouldShowFolderInTimeline(String folderPathOrBucket) {
@@ -380,6 +537,18 @@ public final class PhotosHooks {
         return PhotosDeviceProfileEngine.resolveBuildIdentity(PhotosDeviceProfileEngine.SLOT_TYPE, original);
     }
 
+    public static String resolveAiDeviceModel(String original) {
+        return PhotosDeviceProfileEngine.resolveAiBuildIdentity(PhotosDeviceProfileEngine.SLOT_MODEL, original);
+    }
+
+    public static String resolveAiDeviceCodename(String original) {
+        return PhotosDeviceProfileEngine.resolveAiBuildIdentity(PhotosDeviceProfileEngine.SLOT_DEVICE, original);
+    }
+
+    public static Object resolveAiPixelGeneration(Object currentGen) {
+        return PhotosDeviceProfileEngine.resolveAiPixelGeneration(currentGen);
+    }
+
     public static boolean evaluateSystemFeature(PackageManager pm, String featureName) {
         return PhotosDeviceProfileEngine.evaluateSystemFeature(pm, featureName);
     }
@@ -404,10 +573,17 @@ public final class PhotosHooks {
         return active;
     }
 
-    // ---- Share Link Sanitizer ----
+    // ---- Clean Share Pipeline (Auto-Scrub EXIF/GPS + Share Link Sanitizer) ----
 
     public static void sanitizeOutgoingIntent(Intent intent) {
-        if (intent == null || !PhotosSettings.isFeatureActive(PhotosPatchFeature.SANITIZE_SHARED_LINKS)) {
+        if (intent == null) {
+            return;
+        }
+        Context ctx = PhotosSettings.getAppContext();
+        if (ctx != null && PhotosSettings.isFeatureActive(PhotosPatchFeature.AUTO_SCRUB_EXIF_ON_SHARE)) {
+            PhotosCleanShareProvider.scrubShareIntentStreams(ctx, intent);
+        }
+        if (!PhotosSettings.isFeatureActive(PhotosPatchFeature.SANITIZE_SHARED_LINKS)) {
             return;
         }
         try {
@@ -517,54 +693,5 @@ public final class PhotosHooks {
             return base + frag;
         }
         return base + "?" + kept + frag;
-    }
-
-    // ---- Zero-Scratch Haptics Call-Site Wrappers ----
-
-    public static boolean performHapticFeedback(View view, int feedbackConstant) {
-        if (PhotosSettings.isFeatureActive(PhotosPatchFeature.DISABLE_HAPTICS)) {
-            recordHit("disable_haptics");
-            return false;
-        }
-        return view != null && view.performHapticFeedback(feedbackConstant);
-    }
-
-    public static boolean performHapticFeedback(View view, int feedbackConstant, int flags) {
-        if (PhotosSettings.isFeatureActive(PhotosPatchFeature.DISABLE_HAPTICS)) {
-            recordHit("disable_haptics");
-            return false;
-        }
-        return view != null && view.performHapticFeedback(feedbackConstant, flags);
-    }
-
-    @SuppressWarnings("deprecation")
-    public static void vibrate(Vibrator vibrator, long millis) {
-        if (PhotosSettings.isFeatureActive(PhotosPatchFeature.DISABLE_HAPTICS)) {
-            recordHit("disable_haptics");
-            return;
-        }
-        if (vibrator != null) vibrator.vibrate(millis);
-    }
-
-    public static void vibrate(Vibrator vibrator, VibrationEffect effect) {
-        if (PhotosSettings.isFeatureActive(PhotosPatchFeature.DISABLE_HAPTICS)) {
-            recordHit("disable_haptics");
-            return;
-        }
-        if (vibrator != null && effect != null) vibrator.vibrate(effect);
-    }
-
-    public static void vibrate(Vibrator vibrator, VibrationEffect effect, VibrationAttributes attrs) {
-        if (PhotosSettings.isFeatureActive(PhotosPatchFeature.DISABLE_HAPTICS)) {
-            recordHit("disable_haptics");
-            return;
-        }
-        if (vibrator != null && effect != null) {
-            if (Build.VERSION.SDK_INT >= 33 && attrs != null) {
-                vibrator.vibrate(effect, attrs);
-            } else {
-                vibrator.vibrate(effect);
-            }
-        }
     }
 }

@@ -279,7 +279,27 @@ class ExtensionSyncTest {
     )
 
     private val optInPatches = setOf(
-        uploadSizeDebugPatch,
+        customAppNamePatch,
+        disablePlayStoreUpdatesPatch,
+    )
+
+    private val flagshipSuites = listOf(
+        app.zaxor.patches.locket.locketCoreHubSuitePatch,
+        app.zaxor.patches.locket.locketProCameraEngineSuitePatch,
+        app.zaxor.patches.locket.locketOpticalControlsSuitePatch,
+        app.zaxor.patches.locket.locketFilmLutFxSuitePatch,
+        app.zaxor.patches.locket.locketDualCamPhotoboothSuitePatch,
+        app.zaxor.patches.locket.locketVideoBgmStudioSuitePatch,
+        app.zaxor.patches.locket.locketDoodleEditorSuitePatch,
+        app.zaxor.patches.locket.locketCaptionsSpoofersSuitePatch,
+        app.zaxor.patches.locket.locketStealthPrivacySuitePatch,
+        app.zaxor.patches.locket.locketAdFreeCleanFeedSuitePatch,
+        app.zaxor.patches.locket.locketHistoryReactionsSuitePatch,
+        app.zaxor.patches.locket.locketVipDownloadExportSuitePatch,
+        app.zaxor.patches.locket.locketRadarWrappedMemoriesSuitePatch,
+        app.zaxor.patches.locket.locketWidgetProSuitePatch,
+        app.zaxor.patches.locket.locketVisualThemesSuitePatch,
+        appIconStudioPatch,
         customAppNamePatch,
         disablePlayStoreUpdatesPatch,
     )
@@ -294,22 +314,30 @@ class ExtensionSyncTest {
             Constants.CATEGORY_SYSTEM_TOOLS,
         )
         assertEquals(132, allPatches.size)
-        for (patch in allPatches) {
-            assertFalse(patch.name.isNullOrBlank(), "Patch name must not be blank.")
-            assertFalse(patch.description.isNullOrBlank(), "Patch ${patch.name} missing description.")
+        assertEquals(18, flagshipSuites.size)
+        for (patch in flagshipSuites) {
+            assertFalse(patch.name.isNullOrBlank(), "Flagship suite name must not be blank.")
+            assertFalse(patch.description.isNullOrBlank(), "Flagship suite ${patch.name} missing description.")
             if (patch in optInPatches) {
                 assertFalse(patch.default, "Opt-in patch ${patch.name} must default to OFF.")
             } else {
-                assertTrue(patch.default, "Patch ${patch.name} must be enabled by default.")
+                assertTrue(patch.default, "Flagship suite ${patch.name} must be enabled by default.")
             }
             assertTrue(
                 patch.category in allowedCategories,
-                "Patch ${patch.name} has unexpected category: ${patch.category}",
+                "Flagship suite ${patch.name} has unexpected category: ${patch.category}",
             )
             assertEquals(
                 "com.locket.Locket",
                 patch.compatibility?.singleOrNull()?.packageName,
-                "Patch ${patch.name} compatibility mismatch.",
+                "Flagship suite ${patch.name} compatibility mismatch.",
+            )
+        }
+        for (patch in allPatches) {
+            assertEquals(
+                "com.locket.Locket",
+                patch.compatibility?.singleOrNull()?.packageName,
+                "Internal Locket module compatibility mismatch.",
             )
         }
     }
@@ -335,7 +363,7 @@ class ExtensionSyncTest {
             }
             .map { it.name to it.readText() }
             .toList()
-        assertEquals(132, patchSources.size, "Expected 132 Kotlin Locket patch files.")
+        assertEquals(133, patchSources.size, "Expected 133 Kotlin Locket patch files (132 modules + LocketFlagshipSuites.kt).")
 
         // 1. Parse all enum feature IDs and runtimeConfigKeys from LocketPatchFeature.java.
         val enumEntryRegex = Regex(

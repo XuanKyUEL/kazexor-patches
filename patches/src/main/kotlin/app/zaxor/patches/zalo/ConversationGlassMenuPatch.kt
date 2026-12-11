@@ -14,12 +14,7 @@ import app.morphe.patcher.patch.patch
 import com.android.tools.smali.dexlib2.Opcode
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 
-@Suppress("unused")
-val conversationGlassMenuPatch = patch(
-    name = "Conversation glass menu",
-    description = "Applies the live Liquid Glass lens to the conversation long-press context menu when Liquid Glass is enabled.",
-    default = true,
-) {
+internal val conversationGlassMenuPatch = patch {
     compatibleWith(ZALO_COMPATIBILITY)
 
     dependsOn(nativeSignaturePatch, liquidGlassNavigationBarPatch)

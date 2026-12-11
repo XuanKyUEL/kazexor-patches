@@ -46,12 +46,7 @@ import app.zaxor.patches.locket.shared.LocketPolicyKernel
  * `PreviewView.getOverlay()` (re-tap shutter or switch mode to cancel; stopping video stays instant).
  * Constraint: Both volume mode and timer duration are 100% live in `Locket Patches` Settings.
  */
-@Suppress("unused")
-val volumeZoomAndTimerPatch = patch(
-    name = "Hardware volume-key zoom & countdown timer",
-    description = "Repurposes volume keys on the camera screen to step zoom stops or zoom smoothly ±0.5x (or restore stock shutter / system volume), and adds a live customizable 1–60 s photo & video self-timer with viewfinder countdown HUD. [Toggle in Settings: Live]",
-    default = true,
-) {
+internal val volumeZoomAndTimerPatch = patch {
     compatibleWith(COMPATIBILITY_LOCKET)
     category(CATEGORY_CAMERA_MEDIA)
 

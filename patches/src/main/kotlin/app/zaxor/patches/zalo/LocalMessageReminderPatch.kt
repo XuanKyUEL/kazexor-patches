@@ -43,12 +43,7 @@ private val localMessageReminderManifestPatch = patch {
     }
 }
 
-@Suppress("unused")
-val localMessageReminderPatch = patch(
-    name = "Local message reminders",
-    description = "Schedule per-conversation local message reminders with draft text via Chat Info, Conversation menu, or Zaxor Settings; tapping the reminder notification opens the chat and auto-fills the composer.",
-    default = true,
-) {
+internal val localMessageReminderPatch = patch {
     compatibleWith(ZALO_COMPATIBILITY)
 
     dependsOn(nativeSignaturePatch, chatInfoRowsPatch, localMessageReminderManifestPatch)

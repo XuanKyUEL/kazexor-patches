@@ -28,12 +28,7 @@ private object StoryViewReportBatchFingerprint : Fingerprint(
     filters = listOf(literal(1356)),
 )
 
-@Suppress("unused")
-val hideStoryViewsPatch = patch(
-    name = "Hide story views",
-    description = "Watch others' Zalo Stories anonymously without sending seen/view reports, toggleable in Zaxor Settings.",
-    default = true,
-) {
+internal val hideStoryViewsPatch = patch {
     compatibleWith(ZALO_COMPATIBILITY)
 
     dependsOn(nativeSignaturePatch)

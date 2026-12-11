@@ -83,12 +83,7 @@ private fun MutableMethod.injectEntryLinkGuard(invokeSmali: String, labelName: S
     )
 }
 
-@Suppress("unused")
-val phishingLinkGuardPatch = patch(
-    name = "Phishing and punycode link guard",
-    description = "100% client-side anti-phishing shield that intercepts Punycode/IDN homoglyphs, '@' spoofing, direct .apk downloads, Vietnamese bank/VNeID/Zalo lookalikes, and shortened URLs (with SSRF-hardened HEAD-only destination preview) before opening.",
-    default = true,
-) {
+internal val phishingLinkGuardPatch = patch {
     compatibleWith(ZALO_COMPATIBILITY)
 
     dependsOn(nativeSignaturePatch, browserQueriesPatch)

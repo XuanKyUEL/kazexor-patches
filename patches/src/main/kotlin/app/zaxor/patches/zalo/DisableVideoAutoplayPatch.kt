@@ -22,12 +22,7 @@ private object VideoAutoPlaySettingFingerprint : Fingerprint(
     filters = listOf(string("SETTING_VIDEO_AUTO_PLAY_")),
 )
 
-@Suppress("unused")
-val disableVideoAutoplayPatch = patch(
-    name = "Disable Timeline video autoplay",
-    description = "Opt-in toggle in Zaxor Settings to force Timeline video autoplay to Never, saving battery, RAM, and mobile data.",
-    default = true,
-) {
+internal val disableVideoAutoplayPatch = patch {
     compatibleWith(ZALO_COMPATIBILITY)
 
     dependsOn(nativeSignaturePatch)

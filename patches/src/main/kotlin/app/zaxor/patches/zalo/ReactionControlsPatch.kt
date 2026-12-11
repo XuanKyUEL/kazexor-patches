@@ -32,12 +32,7 @@ private object ReactionControlsLayoutFingerprint : Fingerprint(
     returnType = "V",
 )
 
-@Suppress("unused")
-val reactionControlsPatch = patch(
-    name = "Reaction controls",
-    description = "Opt-in toggles in Zaxor Settings to either hide the chat reaction bar & suppress accidental heart gestures, or add a custom arbitrary Unicode emoji reaction picker button.",
-    default = true,
-) {
+internal val reactionControlsPatch = patch {
     compatibleWith(ZALO_COMPATIBILITY)
 
     dependsOn(nativeSignaturePatch)

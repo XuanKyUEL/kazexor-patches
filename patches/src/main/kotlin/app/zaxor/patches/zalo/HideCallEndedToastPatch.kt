@@ -27,12 +27,7 @@ private object CallEndedToastFingerprint : Fingerprint(
     ),
 )
 
-@Suppress("unused")
-val hideCallEndedToastPatch = patch(
-    name = "Hide call ended toast",
-    description = "Suppresses the toast popup when the other party ends a call, toggleable in Zaxor Settings.",
-    default = true,
-) {
+internal val hideCallEndedToastPatch = patch {
     compatibleWith(ZALO_COMPATIBILITY)
 
     dependsOn(nativeSignaturePatch)

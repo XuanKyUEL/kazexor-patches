@@ -41,12 +41,7 @@ private object CommunityAdsGateFingerprint : Fingerprint(
     filters = listOf(string("community.community_ads.enable")),
 )
 
-@Suppress("unused")
-val disableSponsoredAdsPatch = patch(
-    name = "Disable sponsored and offline ads",
-    description = "Disables Story sponsored ads, Community ads, and Adtima offline ad gates while keeping messages and calls untouched.",
-    default = true,
-) {
+internal val disableSponsoredAdsPatch = patch {
     compatibleWith(ZALO_COMPATIBILITY)
 
     dependsOn(nativeSignaturePatch)

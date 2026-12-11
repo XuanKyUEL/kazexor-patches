@@ -32,12 +32,7 @@ private object SendTypingUseCaseFingerprint : Fingerprint(
     ),
 )
 
-@Suppress("unused")
-val hideTextTypingPatch = patch(
-    name = "Suppress live typing indicator",
-    description = "Hide outgoing text typing and voice recording indicators in direct and group chats when enabled in Zaxor Settings.",
-    default = true,
-) {
+internal val hideTextTypingPatch = patch {
     compatibleWith(ZALO_COMPATIBILITY)
 
     dependsOn(nativeSignaturePatch)

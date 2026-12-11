@@ -53,12 +53,7 @@ private object SearchTrendingFingerprint : Fingerprint(
     filters = listOf(string(TRENDING_KEY)),
 )
 
-@Suppress("unused")
-val cleanGlobalSearchPatch = patch(
-    name = "Clean Global Search",
-    description = "Opt-in toggle in Zaxor Settings to remove OA ads, trending autocomplete suggestions, and auto-added Game Center / Zalo Video quick-access tiles from Global Search.",
-    default = true,
-) {
+internal val cleanGlobalSearchPatch = patch {
     compatibleWith(ZALO_COMPATIBILITY)
 
     dependsOn(nativeSignaturePatch)

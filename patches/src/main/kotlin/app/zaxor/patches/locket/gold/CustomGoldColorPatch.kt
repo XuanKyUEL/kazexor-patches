@@ -37,12 +37,7 @@ private val KAZEXOR_GOLD_PALETTES = mapOf(
 
 private val ALLOWED_PALETTE_HEX = KAZEXOR_GOLD_PALETTES.values.toSet()
 
-@Suppress("unused")
-val customGoldColorPatch = patch(
-    name = "Custom Gold theme & accent color",
-    description = "Replaces Locket's Gold theme accent color (patch-time) and unlocks KazeXor's live 8-color WCAG-contrast Accent Palette Studio for VIP Widget Glow & native studios. [Toggle in Settings: Live]",
-    default = true,
-) {
+internal val customGoldColorPatch = patch {
     compatibleWith(COMPATIBILITY_LOCKET)
     category(CATEGORY_GOLD_APPEARANCE)
 

@@ -32,7 +32,7 @@ private fun String.escapeSmali() = replace("\\", "\\\\").replace("\"", "\\\"")
 
 @Suppress("unused")
 val changePhotosPickerPackagePatch = patch(
-    name = "Change Photos picker package",
+    name = "Google Photos Picker Redirect",
     description = "Redirects Zalo's built-in Google Photos media picker and provider checks to a patched " +
         "Google Photos package (e.g. Morphe Photos) and adds it to AndroidManifest <queries>.",
     default = false,

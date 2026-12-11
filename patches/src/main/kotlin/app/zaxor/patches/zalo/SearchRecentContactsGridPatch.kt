@@ -75,12 +75,7 @@ private fun Instruction.methodSignature(): String? {
     return "${ref.definingClass}->${ref.name}(${ref.parameterTypes.joinToString("")})"
 }
 
-@Suppress("unused")
-val searchRecentContactsGridPatch = patch(
-    name = "Search recent contacts grid",
-    description = "Shows up to 10 recent searched contacts in a 5x2 grid inside Global Search V3, toggleable in Zaxor Settings.",
-    default = true,
-) {
+internal val searchRecentContactsGridPatch = patch {
     compatibleWith(ZALO_COMPATIBILITY)
 
     dependsOn(nativeSignaturePatch)

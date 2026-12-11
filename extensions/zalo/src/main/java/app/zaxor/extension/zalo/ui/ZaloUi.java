@@ -11,8 +11,10 @@ package app.zaxor.extension.zalo.ui;
 import android.animation.Animator;
 import android.animation.AnimatorListenerAdapter;
 import android.animation.ValueAnimator;
+import android.app.Activity;
 import android.app.Dialog;
 import android.content.Context;
+import android.content.ContextWrapper;
 import android.content.res.ColorStateList;
 import android.content.res.Configuration;
 import android.graphics.Bitmap;
@@ -85,6 +87,8 @@ public final class ZaloUi {
     private static final int ROW_ANIMATOR_KEY = 0x7E4E5A03;
 
     private static final int ROW_ICON_KEY = 0x7E4E5A04;
+
+    private static final int ROW_BEHAVIOR_KEY = 0x7E4E5A05;
 
     /** Drawables made by {@link #zdsIcon}: child rows re-tint only these, not swatches or avatars. */
     private static final Set<Drawable> ZDS_ICONS = Collections.synchronizedSet(
@@ -236,27 +240,27 @@ public final class ZaloUi {
         boolean tr = !vi && ZaloEnv.isTurkish(context);
         String[] changelog = vi
             ? new String[] {
-                "Hệ giao diện tương lai Aurora X0R v2.1: 14 chủ đề, 0.25× AGSL Aurora, Vòng Bento & 5 chế độ hiệu năng",
-                "Thanh lọc thông minh Tất cả / Đang bật / Đang tắt / ★ Yêu thích / ◷ Gần đây",
-                "Động cơ chuyển động lò xo 120Hz/144Hz, nút gạt phát sáng Aurora & kiểm chuẩn tương phản WCAG AA",
-                "130 bản vá Zalo toàn diện: Ẩn danh 1 chạm, Chống thu hồi, Khóa sinh trắc học, Đổi icon & Tùy biến sâu"
+                "Aurora X0R v5.0 Spatial Glass: 20 Bản Vá Tinh Hoa (gọt từ 141 bản, mất 0 tính năng), Kính 120Hz & API 31+ Blur",
+                "Độc quyền VN: Quét/Tạo VietQR 45+ Ngân hàng, Che mờ & Đóng dấu CCCD, Két AES-256 (.kxv) & Lịch Im Lặng VIP",
+                "Thẻ giải thích kép Khi BẬT / Khi TẮT trực tiếp trên từng công tắc, hỗ trợ 222+ ngôn ngữ chuẩn RTL",
+                "PrismGlass AGSL tự viết, Ghi âm cuộc gọi thuần Java, Chống lừa đảo Punycode & Chống trễ thông báo"
             }
             : tr
             ? new String[] {
-                "Aurora X0R v2.1 fütüristik arayüz: 14 tema, 0.25× AGSL Aurora, Bento göstergesi ve 5 performans modu",
-                "Akıllı Filtre çubuğu: Tümü / Etkin / Pasif / ★ Favoriler / ◷ Son kullanılanlar",
-                "120Hz/144Hz yaylı hareket motoru, ışıklı Aurora anahtarları ve WCAG 2.1 AA kontrast koruması",
-                "130 Zalo yaması: Tek dokunuş Hayalet Modu, Geri Alma Koruması, Biyometrik Kilit, Simge Değiştirici"
+                "Aurora X0R v5.0 Spatial Glass: 20 Amiral Gemisi Paket, 120Hz yaylı hareket ve API 31+ Bulanıklık",
+                "Özel Stüdyolar: VietQR, Gizlilik Mozaik, Yerel AES-256 Kasa (.kxv) ve VIP Sessiz Saatler",
+                "Her anahtarda Açık / Kapalı davranış kartları ve 222+ dil RTL desteği",
+                "PrismGlass AGSL, Saf Java Arama Kaydı, Kimlik Avı Koruması ve Hızlı Bildirimler"
             }
             : new String[] {
-                "Aurora X0R v2.1 futuristic UI: 14 themes, 0.25× AGSL Aurora, Bento Ring Gauge & 5 Adaptive Perf Modes",
-                "Smart Filter bar: All / Active / Inactive / ★ Favorites / ◷ Recent with live counts",
-                "120Hz/144Hz spring motion engine, luminous Aurora switches & WCAG 2.1 AA contrast guard",
-                "130 Zalo patches: 1-tap Ghost Mode, Anti-Recall, Biometric Lock, Icon Changer & deep customization"
+                "Aurora X0R v5.0 Spatial Glass: 20 Curated Flagship Suites (consolidated from 141, zero feature loss) & API 31+ Blur",
+                "Exclusive Studios: Offline VietQR (45+ Banks), Privacy Mosaic & ID Stamp, AES-256 (.kxv) Vault & Quiet VIP Schedule",
+                "Inline expandable When ON / When OFF dual behavior cards on every toggle across 222+ languages & RTL",
+                "Clean-room PrismGlass AGSL, Pure-Java Call Recorder, Anti-Phishing Shield & Fast Push Accelerator"
             };
         String subtitle = vi
-            ? "Aurora X0R • 130 bản vá • 100% không cần Root"
-            : (tr ? "Aurora X0R • 130 Yama • %100 Root Gerektirmez" : "Aurora X0R • 130 Patches • 100% Non-Root");
+            ? "Aurora X0R v5.0 • 20 Bản Vá Tinh Hoa • Không cần Root"
+            : (tr ? "Aurora X0R v5.0 • 20 Paket • %100 Root Gerektirmez" : "Aurora X0R v5.0 • 20 Flagship Suites • Non-Root");
         return new AuroraTokens.BrandSpec(
             "Zalo X0R",
             subtitle,
@@ -713,21 +717,160 @@ public final class ZaloUi {
             ? ((ViewGroup) row).getChildAt(0).getTranslationY() : 0f;
     }
 
+    private static final class DualBehaviorBinding {
+        final Context ctx;
+        final AuroraTokens.AuroraPalette pal;
+        final String uiLang;
+        final LinearLayout wrapper;
+        final LinearLayout dualHost;
+        final TextView statePill;
+        final TextView detailPill;
+        final CompoundButton toggle;
+        String cleanTitle;
+        String whenOn;
+        String whenOff;
+        LinearLayout dualBlock;
+        boolean expanded;
+
+        DualBehaviorBinding(Context ctx, AuroraTokens.AuroraPalette pal, String uiLang,
+                LinearLayout wrapper, LinearLayout dualHost, TextView statePill, TextView detailPill,
+                CompoundButton toggle, String cleanTitle) {
+            this.ctx = ctx;
+            this.pal = pal;
+            this.uiLang = uiLang;
+            this.wrapper = wrapper;
+            this.dualHost = dualHost;
+            this.statePill = statePill;
+            this.detailPill = detailPill;
+            this.toggle = toggle;
+            this.cleanTitle = cleanTitle;
+            this.whenOn = cleanTitle;
+            this.whenOff = app.zaxor.extension.zalo.settings.ZaloI18n.whenOffFor(uiLang, cleanTitle, cleanTitle);
+        }
+
+        void updateTexts(String label, String note) {
+            if (label != null && !label.trim().isEmpty()) this.cleanTitle = label.trim();
+            if (note != null && !note.trim().isEmpty()) this.whenOn = note.trim();
+            this.whenOff = app.zaxor.extension.zalo.settings.ZaloI18n.whenOffFor(uiLang, this.cleanTitle, this.whenOn);
+            if (expanded) rebuildDualBlock();
+        }
+
+        void rebuildDualBlock() {
+            dualHost.removeAllViews();
+            dualBlock = AuroraComponents.makeBehaviorDualBlock(ctx, pal, uiLang, toggle.isChecked(), whenOn, whenOff);
+            dualHost.addView(dualBlock, new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+        }
+
+        void syncState(boolean isOn) {
+            statePill.setText(isOn
+                ? app.zaxor.aurora.AuroraI18n.labelStateOn(uiLang)
+                : app.zaxor.aurora.AuroraI18n.labelStateOff(uiLang));
+            int tint = isOn ? pal.success : pal.textSecondary;
+            GradientDrawable bg = new GradientDrawable();
+            bg.setCornerRadius(dp(ctx, 9));
+            if (isOn) {
+                bg.setColor(tint);
+                statePill.setTextColor(AuroraTokens.pickOnAccent(tint));
+            } else {
+                int comp = AuroraTokens.blend(pal.cardBase, tint, pal.dark ? 0.18f : 0.10f);
+                bg.setColor(AuroraTokens.withAlpha(tint, pal.dark ? 42 : 24));
+                bg.setStroke(Math.max(1, dp(ctx, 1)), AuroraTokens.withAlpha(tint, pal.dark ? 110 : 75));
+                statePill.setTextColor(AuroraTokens.ensureReadableInk(tint, comp, 4.6));
+            }
+            statePill.setBackground(bg);
+            if (dualBlock != null) {
+                AuroraComponents.updateBehaviorDualBlockState(dualBlock, pal, uiLang, isOn);
+            }
+        }
+
+        void toggleExpand() {
+            expanded = !expanded;
+            AuroraMotion.hapticTick(detailPill, pal);
+            detailPill.setText(app.zaxor.aurora.AuroraI18n.labelTapForOnOff(uiLang)
+                + (expanded ? "  \u25b4" : "  \u25be"));
+            if (expanded && dualBlock == null) {
+                rebuildDualBlock();
+            }
+            AuroraMotion.animateExpand(dualHost, expanded, pal);
+        }
+    }
+
     private static View switchRow(LinearLayout list, Context context, String title, Drawable icon, boolean checked,
             boolean darkMode, CompoundButton.OnCheckedChangeListener listener) {
-        View wrapper = row(context, title, icon, false, darkMode, null);
-        LinearLayout content = (LinearLayout) ((ViewGroup) wrapper).getChildAt(0);
+        LinearLayout wrapper = (LinearLayout) row(context, title, icon, false, darkMode, null);
+        LinearLayout content = (LinearLayout) wrapper.getChildAt(0);
+        AuroraTokens.AuroraPalette pal = auroraPalette(context, darkMode);
+        String uiLang = app.zaxor.aurora.AuroraI18n.resolveForAurora(context, ZaloEnv.isVietnamese(Patch.CORE, context));
+
         CompoundButton toggle = zaloSwitch(context, darkMode);
         toggle.setContentDescription(title);
         toggle.setChecked(checked);
-        toggle.setOnCheckedChangeListener(listener);
+
+        // Micro-pill metadata strip: [ON/OFF] [When ON/OFF ▾]
+        LinearLayout pillStrip = new LinearLayout(context);
+        pillStrip.setOrientation(LinearLayout.HORIZONTAL);
+        pillStrip.setGravity(Gravity.CENTER_VERTICAL);
+        pillStrip.setPaddingRelative(dp(context, icon != null ? 56 : 16), 0, dp(context, 16), dp(context, 8));
+
+        TextView statePill = AuroraComponents.makeMicroPill(
+            context, pal,
+            checked ? app.zaxor.aurora.AuroraI18n.labelStateOn(uiLang)
+                : app.zaxor.aurora.AuroraI18n.labelStateOff(uiLang),
+            checked ? pal.success : pal.textSecondary, checked);
+        LinearLayout.LayoutParams spLp = new LinearLayout.LayoutParams(
+            ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        spLp.setMarginEnd(dp(context, 6));
+        pillStrip.addView(statePill, spLp);
+
+        TextView detailPill = AuroraComponents.makeMicroPill(
+            context, pal,
+            app.zaxor.aurora.AuroraI18n.labelTapForOnOff(uiLang) + "  \u25be",
+            pal.accent, false);
+        pillStrip.addView(detailPill);
+
+        LinearLayout dualHost = new LinearLayout(context);
+        dualHost.setOrientation(LinearLayout.VERTICAL);
+        dualHost.setPaddingRelative(dp(context, 14), 0, dp(context, 14), dp(context, 10));
+        dualHost.setVisibility(View.GONE);
+
+        DualBehaviorBinding binding = new DualBehaviorBinding(
+            context, pal, uiLang, wrapper, dualHost, statePill, detailPill, toggle, title);
+        binding.syncState(checked);
+        wrapper.setTag(ROW_BEHAVIOR_KEY, binding);
+        TextView titleView = rowTitle(wrapper);
+        if (titleView != null) titleView.setTag(ROW_BEHAVIOR_KEY, binding);
+
+        detailPill.setClickable(true);
+        detailPill.setFocusable(true);
+        detailPill.setOnClickListener(v -> binding.toggleExpand());
+
+        toggle.setOnCheckedChangeListener((buttonView, isChecked) -> {
+            binding.syncState(isChecked);
+            if (listener != null) listener.onCheckedChanged(buttonView, isChecked);
+        });
+
         LinearLayout.LayoutParams toggleParams = new LinearLayout.LayoutParams(
             ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-        toggleParams.leftMargin = dp(context, 12);
+        toggleParams.setMarginStart(dp(context, 10));
         content.addView(toggle, toggleParams);
+
+        // Insert pillStrip and expandable dualHost right before the bottom divider
+        int insertAt = Math.max(1, wrapper.getChildCount() - 1);
+        wrapper.addView(pillStrip, insertAt);
+        wrapper.addView(dualHost, insertAt + 1);
         wrapper.setOnClickListener(view -> toggle.setChecked(!toggle.isChecked()));
         list.addView(wrapper);
         return wrapper;
+    }
+
+    private static Activity unwrapActivity(Context ctx) {
+        Context c = ctx;
+        while (c instanceof ContextWrapper) {
+            if (c instanceof Activity) return (Activity) c;
+            c = ((ContextWrapper) c).getBaseContext();
+        }
+        return c instanceof Activity ? (Activity) c : null;
     }
 
     /** Returns the futuristic Aurora X0R luminous stadium toggle (CompoundButton-compatible). */
@@ -780,6 +923,10 @@ public final class ZaloUi {
         title.setMaxLines(Integer.MAX_VALUE);
         title.setEllipsize(null);
         title.setText(text);
+        Object bindingObj = title.getTag(ROW_BEHAVIOR_KEY);
+        if (bindingObj instanceof DualBehaviorBinding) {
+            ((DualBehaviorBinding) bindingObj).updateTexts(locLabel, locNote);
+        }
         ViewGroup.LayoutParams textParams = title.getLayoutParams();
         if (textParams != null && textParams.height != ViewGroup.LayoutParams.WRAP_CONTENT) {
             textParams.height = ViewGroup.LayoutParams.WRAP_CONTENT;
@@ -883,15 +1030,15 @@ public final class ZaloUi {
         bar.addView(pageTitle, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1));
 
         TextView badge = new TextView(context);
-        badge.setText("AURORA");
+        badge.setText("X0R v5");
         badge.setTextSize(TypedValue.COMPLEX_UNIT_SP, 10f);
         badge.setTypeface(android.graphics.Typeface.DEFAULT_BOLD);
         badge.setTextColor(p.accentInk);
-        badge.setPadding(dp(context, 8), dp(context, 3), dp(context, 8), dp(context, 3));
+        badge.setPadding(dp(context, 9), dp(context, 3), dp(context, 9), dp(context, 3));
         GradientDrawable badgeBg = new GradientDrawable();
-        badgeBg.setColor(AuroraTokens.withAlpha(p.accent, p.dark ? 36 : 24));
+        badgeBg.setColor(AuroraTokens.withAlpha(p.accent, p.dark ? 40 : 26));
         badgeBg.setCornerRadius(dp(context, 10));
-        badgeBg.setStroke(Math.max(1, px(context, 0.8f)), AuroraTokens.withAlpha(p.accent, 110));
+        badgeBg.setStroke(Math.max(1, px(context, 0.8f)), AuroraTokens.withAlpha(p.accent, 115));
         badge.setBackground(badgeBg);
         bar.addView(badge);
 
@@ -904,6 +1051,8 @@ public final class ZaloUi {
         ScrollView scroll = new ScrollView(context);
         scroll.setBackgroundColor(0x00000000);
         scroll.setClipToPadding(false);
+        scroll.setVerticalFadingEdgeEnabled(true);
+        scroll.setFadingEdgeLength(dp(context, 18));
         scroll.setOverScrollMode(View.OVER_SCROLL_IF_CONTENT_SCROLLS);
         LinearLayout list = new LinearLayout(context);
         list.setTag("zaxor-list");
@@ -982,6 +1131,7 @@ public final class ZaloUi {
         if (window != null) {
             window.setBackgroundDrawable(new ColorDrawable(0x00000000));
             window.setDimAmount(p.dark ? 0.65f : 0.42f);
+            AuroraMotion.applyWindowBlurIfSupported(window, p, AuroraMotion.dp(context, 24));
             AuroraMotion.applyHighRefreshRate(window, cfg);
         }
         dialog.show();
@@ -989,8 +1139,60 @@ public final class ZaloUi {
             int width = Math.min(context.getResources().getDisplayMetrics().widthPixels - dp(context, 36), dp(context, 360));
             window.setLayout(width, ViewGroup.LayoutParams.WRAP_CONTENT);
         }
-        AuroraMotion.animateEntrance(box, 0, p);
+        AuroraMotion.animateBottomSheetEnter(box, p);
         return dialog;
+    }
+
+    /** Integer index callback for Aurora Glass single-choice & action sheets. */
+    public interface IntCallback {
+        void onSelect(int index);
+    }
+
+    /** String submission callback for Aurora Glass text-input sheets. */
+    public interface StringCallback {
+        void onSubmit(String text);
+    }
+
+    /** Opens an Aurora X0R v5.0 Spatial Glass single-choice / action bottom sheet (replacing stock AlertDialogs). */
+    public static void showGlassSingleChoice(Context context, String title, String subtitle,
+            String[] items, int checkedIndex, IntCallback onPicked) {
+        Activity act = unwrapActivity(context);
+        if (act == null) act = ZaloEnv.topActivity(context);
+        if (act == null || act.isFinishing() || act.isDestroyed() || items == null) return;
+        List<AuroraComponents.SheetAction> actions = new ArrayList<>(items.length);
+        for (int i = 0; i < items.length; i++) {
+            final int idx = i;
+            String raw = items[i] != null ? items[i] : "";
+            String rowTitle = raw;
+            String rowSub = null;
+            int nl = raw.indexOf('\n');
+            if (nl > 0) {
+                rowTitle = raw.substring(0, nl).trim();
+                rowSub = raw.substring(nl + 1).trim();
+            }
+            Runnable click = () -> {
+                if (onPicked != null) onPicked.onSelect(idx);
+            };
+            if (checkedIndex >= 0) {
+                actions.add(AuroraComponents.SheetAction.choice(rowTitle, rowSub, i == checkedIndex, click));
+            } else {
+                actions.add(AuroraComponents.SheetAction.of(rowTitle, rowSub, click));
+            }
+        }
+        AuroraComponents.showGlassActionSheet(act, brandSpec(act), title, subtitle, actions, null, null);
+    }
+
+    /** Opens an Aurora X0R v5.0 Spatial Glass text input bottom sheet. */
+    public static void showGlassInput(Context context, String title, String subtitle,
+            String hint, String prefill, int inputType, int maxLen, String okText,
+            StringCallback onSubmit) {
+        Activity act = unwrapActivity(context);
+        if (act == null) act = ZaloEnv.topActivity(context);
+        if (act == null || act.isFinishing() || act.isDestroyed()) return;
+        AuroraComponents.showGlassInputModal(act, brandSpec(act), title, subtitle, hint, prefill,
+            inputType, maxLen, okText, raw -> {
+                if (onSubmit != null) onSubmit.onSubmit(raw);
+            });
     }
 
     /** A luminous Aurora glass banner with an info icon, a message and one action button. */

@@ -55,12 +55,7 @@ private val settingsLanguageOption = stringOption(
     required = true,
 ) { it in setOf("auto", "vi", "tr", "en") }
 
-@Suppress("unused")
-val netflixSettingsMenuPatch = patch(
-    name = "Netflix X0R settings hub",
-    description = "Adds the bilingual (Vietnamese/English) 'Netflix X0R' settings hub directly inside Netflix App Settings, launcher shortcuts, and zaxor-netflix://settings with live toggles, Master Pause, Sleep Timer, Hidden Categories, JSON Backup, and Diagnostic Logs.",
-    default = true,
-) {
+internal val netflixSettingsMenuPatch = patch {
     compatibleWith(COMPATIBILITY_NETFLIX)
     category(CATEGORY_SETTINGS)
     dependsOn(bypassTamperProtectionPatch)

@@ -20,12 +20,7 @@ import app.zaxor.patches.locket.shared.LocketPolicyKernel.bindHermesPolicy
 import app.zaxor.patches.locket.shared.PatchFeatureId
 import app.zaxor.patches.locket.shared.hermes.HermesMutation
 
-@Suppress("unused")
-val capCameraPhotoResolutionPatch = patch(
-    name = "Configurable photo capture resolution cap",
-    description = "Caps VisionCamera's default photo output fallback at 1440x1920 (FHD_4_3) instead of 12MP+ UHD_4_3 for ~4x faster photo capture and lower RAM usage. [Patch-time only]",
-    default = true,
-) {
+internal val capCameraPhotoResolutionPatch = patch {
     compatibleWith(COMPATIBILITY_LOCKET)
     category(CATEGORY_CAMERA_MEDIA)
 

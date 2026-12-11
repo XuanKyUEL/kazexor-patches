@@ -28,12 +28,7 @@ private object NotificationRulesPostFingerprint : Fingerprint(
     ),
 )
 
-@Suppress("unused")
-val notificationRulesPatch = patch(
-    name = "Notification rules",
-    description = "Opt-in keyword and sender allow/block notification filter engine with Vietnamese diacritic-insensitive matching. Allow rules override block rules and active calls are never muted.",
-    default = true,
-) {
+internal val notificationRulesPatch = patch {
     compatibleWith(ZALO_COMPATIBILITY)
 
     dependsOn(nativeSignaturePatch)

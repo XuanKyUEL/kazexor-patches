@@ -70,12 +70,7 @@ private fun isTrackingApiPath(path: String): Boolean {
         low == "/tracking"
 }
 
-@Suppress("unused")
-val blockZaloTrackingEndpointsPatch = patch(
-    name = "Block Zalo tracking endpoints",
-    description = "Opt-in toggle in Zaxor Settings to block Zalo's QoS, ad-platform, tracking log upload, and Google CCT transport telemetry endpoints while keeping chat, media, and call traffic untouched.",
-    default = true,
-) {
+internal val blockZaloTrackingEndpointsPatch = patch {
     compatibleWith(ZALO_COMPATIBILITY)
 
     dependsOn(nativeSignaturePatch)

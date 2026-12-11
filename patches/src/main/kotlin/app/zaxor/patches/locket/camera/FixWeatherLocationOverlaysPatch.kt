@@ -67,12 +67,7 @@ private val httpsCallableFromUrlFingerprint = Fingerprint(
  * places via OpenStreetMap (Photon -> Nominatim), while skipping the stalled client-side
  * App Check / reCAPTCHA check.
  */
-@Suppress("unused")
-val fixWeatherLocationOverlaysPatch = patch(
-    name = "Reliable Weather & Location caption data",
-    description = "Restores live Weather (MET Norway / wttr.in / Open-Meteo failover) and Location search (OpenStreetMap Photon / Nominatim) overlays broken by App Check on re-signed APKs. [Toggle in Settings: Live]",
-    default = true,
-) {
+internal val fixWeatherLocationOverlaysPatch = patch {
     compatibleWith(COMPATIBILITY_LOCKET)
     category(CATEGORY_CAMERA_MEDIA)
 

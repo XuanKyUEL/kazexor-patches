@@ -20,12 +20,7 @@ import app.zaxor.patches.netflix.shared.ensureApplicationOnCreateHooked
 import app.zaxor.patches.netflix.shared.markNetflixFeatureApplied
 import app.morphe.patcher.patch.patch
 
-@Suppress("unused")
-val thermalPlaybackGovernorPatch = patch(
-    name = "Thermal-aware UI refresh governor during playback",
-    description = "Monitors Android thermal status during playback and steps UI display refresh down to 60Hz under moderate+ thermal load to preserve battery and smooth Widevine L1 decoding, restoring automatically when cool or OFF. [Toggle in Settings: Live]",
-    default = true,
-) {
+internal val thermalPlaybackGovernorPatch = patch {
     category(CATEGORY_APPEARANCE)
     compatibleWith(COMPATIBILITY_NETFLIX)
     dependsOn(netflixSettingsMenuPatch)

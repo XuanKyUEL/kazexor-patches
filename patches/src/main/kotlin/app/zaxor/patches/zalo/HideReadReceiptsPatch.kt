@@ -32,13 +32,7 @@ private object ChatDrawerButtonFingerprint : Fingerprint(
     ),
 )
 
-@Suppress("unused")
-val hideReadReceiptsPatch = patch(
-    name = "Suppress read status receipts",
-    description = "Keep outgoing read receipts private while retaining delivery ACKs via KazeXor's ZaloAckPacketPolicy engine. " +
-        "Adds an on-demand Mark as read toolbar button toggleable in Zaxor Settings.",
-    default = true,
-) {
+internal val hideReadReceiptsPatch = patch {
     compatibleWith(ZALO_COMPATIBILITY)
 
     dependsOn(nativeSignaturePatch)

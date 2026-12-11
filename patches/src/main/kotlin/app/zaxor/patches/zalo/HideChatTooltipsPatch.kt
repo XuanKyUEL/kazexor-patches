@@ -47,12 +47,7 @@ private object MissedCallPopupSettingFingerprint : Fingerprint(
     filters = listOf(string("SETTING_SHOW_MISS_CALL_POPUP")),
 )
 
-@Suppress("unused")
-val hideChatTooltipsPatch = patch(
-    name = "Hide chat tooltips",
-    description = "Opt-in toggle in Zaxor Settings to suppress promotional tooltips in chat (trending stickers, zCloud/HD photo nags, community upgrades, remove-friend suggestions, and missed-call popups).",
-    default = true,
-) {
+internal val hideChatTooltipsPatch = patch {
     compatibleWith(ZALO_COMPATIBILITY)
 
     dependsOn(nativeSignaturePatch)

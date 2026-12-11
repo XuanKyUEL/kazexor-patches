@@ -30,12 +30,7 @@ import app.zaxor.patches.locket.shared.LocketPolicyKernel
  * Locket's built-in group message Copy action also copies group moment captions.
  * Constraint: Composes cleanly with `UnlimitedCaptionsPatch` on `BasicCaptionOverlayWrapperForSentOverlayItem`.
  */
-@Suppress("unused")
-val copyTextPatch = patch(
-    name = "Hold caption text to copy",
-    description = "Long-press any moment caption to copy it to your clipboard, and enables copying captions on Group Chat moments from the chat menu. [Toggle in Settings: Live]",
-    default = true,
-) {
+internal val copyTextPatch = patch {
     compatibleWith(COMPATIBILITY_LOCKET)
     category(CATEGORY_FEED_PRIVACY)
 

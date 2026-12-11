@@ -22,12 +22,7 @@ private object EnableNicknameInGroupFingerprint : Fingerprint(
     filters = listOf(string("ENABLE_NICKNAME_IN_GROUP")),
 )
 
-@Suppress("unused")
-val enableGroupNicknamesPatch = patch(
-    name = "Enable group nicknames",
-    description = "Opt-in toggle in Zaxor Settings to unlock setting and displaying custom member nicknames inside group conversations.",
-    default = true,
-) {
+internal val enableGroupNicknamesPatch = patch {
     compatibleWith(ZALO_COMPATIBILITY)
 
     dependsOn(nativeSignaturePatch)

@@ -20,12 +20,7 @@ import app.zaxor.patches.locket.shared.hermes.HermesMutation
 import app.zaxor.patches.locket.shared.markFeatureAppliedInMainApplication
 import app.zaxor.patches.locket.shared.queueBundleMutations
 
-@Suppress("unused")
-val showEmailLoginPatch = patch(
-    name = "Always show email sign-in",
-    description = "Keeps email sign-in and sign-up visible even when Remote Config switches login to phone-only. [Toggle in Settings: Restart]",
-    default = true,
-) {
+internal val showEmailLoginPatch = patch {
     compatibleWith(COMPATIBILITY_LOCKET)
     category(CATEGORY_SYSTEM_TOOLS)
 

@@ -25,12 +25,7 @@ import app.zaxor.patches.locket.shared.LocketPolicyKernel
  * Enables Locket's hidden `androidCameraRollHomePreviewEnabled` Remote Config gate so the home
  * camera screen displays a live preview thumbnail of the latest photo in your Camera Roll.
  */
-@Suppress("unused")
-val cameraRollHomePreviewPatch = patch(
-    name = "Home viewfinder gallery thumbnail",
-    description = "Unlocks the live thumbnail preview of your latest Camera Roll photo on Locket's home camera screen. [Toggle in Settings: Restart]",
-    default = true,
-) {
+internal val cameraRollHomePreviewPatch = patch {
     compatibleWith(COMPATIBILITY_LOCKET)
     category(CATEGORY_CAMERA_MEDIA)
 

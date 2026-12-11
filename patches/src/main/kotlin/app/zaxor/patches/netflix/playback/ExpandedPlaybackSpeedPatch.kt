@@ -43,12 +43,7 @@ private const val SLIDER_MIN_HALF_BITS = 0x3f000000L // 0.5f
 private const val SLIDER_MAX_ONE_HALF_BITS = 0x3fc00000L // 1.5f
 private const val EXO_TIME_UNSET = -9223372036854775807L
 
-@Suppress("unused")
-val expandedPlaybackSpeedPatch = patch(
-    name = "Expanded & persistent playback speed",
-    description = "Raises Netflix's speed slider limit above 1.5x (up to 3.0x) and automatically remembers & reapplies your chosen playback speed across episodes and movies. [Toggle in Settings: Live]",
-    default = false,
-) {
+internal val expandedPlaybackSpeedPatch = patch {
     category(CATEGORY_PLAYBACK)
     compatibleWith(COMPATIBILITY_NETFLIX)
     dependsOn(netflixSettingsMenuPatch)

@@ -43,12 +43,7 @@ private object ProfileMusicToastGateFingerprint : Fingerprint(
     custom = { method, _ -> method.parameterTypes.size == 9 },
 )
 
-@Suppress("unused")
-val restoreProfileMusicPatch = patch(
-    name = "Restore profile music",
-    description = "Opt-in toggle in Zaxor Settings to re-enable MP3 profile background music flags and prevent forcing migration to paid zStyle RBT.",
-    default = true,
-) {
+internal val restoreProfileMusicPatch = patch {
     compatibleWith(ZALO_COMPATIBILITY)
 
     dependsOn(nativeSignaturePatch)

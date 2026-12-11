@@ -38,12 +38,7 @@ private object VideoCompressParseFingerprint : Fingerprint(
     filters = listOf(string("bitrate"), string("bitrateBlend")),
 )
 
-@Suppress("unused")
-val forceHighestVideoQualityPatch = patch(
-    name = "Uncompressed HD video uploads",
-    description = "Prefer 1080p, 8 Mbps, 60 fps when compressing outgoing videos instead of Zalo's lower defaults, toggleable in Zaxor Settings.",
-    default = true,
-) {
+internal val forceHighestVideoQualityPatch = patch {
     compatibleWith(ZALO_COMPATIBILITY)
 
     dependsOn(nativeSignaturePatch)

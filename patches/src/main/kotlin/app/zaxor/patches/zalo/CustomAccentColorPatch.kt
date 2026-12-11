@@ -496,14 +496,7 @@ private object CallNotificationTitleFingerprint : Fingerprint(
     ),
 )
 
-@Suppress("unused")
-val customAccentColorPatch = patch(
-    name = "Dynamic chat & UI accent color",
-    description = "Choose Zalo's accent color and light header gradient in Zaxor Settings (Android 11+). " +
-        "Buttons, links, tabs, checkmarks and the header follow it, with white or black text picked for contrast. " +
-        "Applied after restarting Zalo.",
-    default = false,
-) {
+internal val customAccentColorPatch = patch {
     compatibleWith(ZALO_COMPATIBILITY)
     dependsOn(nativeSignaturePatch)
     extendWith(ZALO_EXTENSION_FILE)

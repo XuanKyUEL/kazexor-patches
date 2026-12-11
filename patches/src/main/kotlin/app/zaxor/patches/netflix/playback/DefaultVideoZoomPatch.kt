@@ -28,12 +28,7 @@ import app.zaxor.patches.netflix.shared.markNetflixFeatureApplied
 import app.zaxor.patches.netflix.shared.paramTypeStrings
 import app.zaxor.patches.netflix.shared.stringConstants
 
-@Suppress("unused")
-val defaultVideoZoomPatch = patch(
-    name = "Default fill-screen video zoom",
-    description = "Automatically enables crop-to-fill zoom on VideoViewContainer when playback starts to fill ultrawide phone displays; you can still pinch to zoom out anytime. [Toggle in Settings: Live]",
-    default = false,
-) {
+internal val defaultVideoZoomPatch = patch {
     category(CATEGORY_PLAYBACK)
     compatibleWith(COMPATIBILITY_NETFLIX)
     dependsOn(netflixSettingsMenuPatch)

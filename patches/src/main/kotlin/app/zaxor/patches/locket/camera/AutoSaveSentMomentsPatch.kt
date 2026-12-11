@@ -32,12 +32,7 @@ private val ALLOWED_SCOPES = setOf("all", "photos", "videos")
  * video Moment you actually send to `DCIM/Locket` via `MediaStore` on a background thread.
  * Discarded camera retakes and profile/group avatars are skipped automatically.
  */
-@Suppress("unused")
-val autoSaveSentMomentsPatch = patch(
-    name = "Automatic local backup of sent moments",
-    description = "Automatically saves a clean copy of every photo and/or video Moment you send directly into DCIM/Locket without saving discarded retakes or avatars. [Toggle in Settings: Live]",
-    default = true,
-) {
+internal val autoSaveSentMomentsPatch = patch {
     compatibleWith(COMPATIBILITY_LOCKET)
     category(CATEGORY_CAMERA_MEDIA)
 

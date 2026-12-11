@@ -21,12 +21,7 @@ import app.zaxor.patches.locket.shared.PatchFeatureId
 import app.zaxor.patches.locket.shared.guardEmptyArrayReturnEarly
 import app.zaxor.patches.locket.shared.markFeatureAppliedInMainApplication
 
-@Suppress("unused")
-val removeShareWatermarksPatch = patch(
-    name = "Clean share-card moment exports",
-    description = "Strips Locket overlay watermarks from shared History and Moment images while preserving normal saving and scaling. [Toggle in Settings: Live]",
-    default = true,
-) {
+internal val removeShareWatermarksPatch = patch {
     compatibleWith(COMPATIBILITY_LOCKET)
     category(CATEGORY_CAMERA_MEDIA)
 

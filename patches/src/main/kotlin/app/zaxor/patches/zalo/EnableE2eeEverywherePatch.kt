@@ -49,12 +49,7 @@ private object E2eeAllowStrangerCheckFingerprint : Fingerprint(
     },
 )
 
-@Suppress("unused")
-val enableE2eeEverywherePatch = patch(
-    name = "Enable E2EE everywhere",
-    description = "Opt-in toggle in Zaxor Settings to unlock End-to-End Encryption entry points for group chats and stranger conversations.",
-    default = true,
-) {
+internal val enableE2eeEverywherePatch = patch {
     compatibleWith(ZALO_COMPATIBILITY)
 
     dependsOn(nativeSignaturePatch)

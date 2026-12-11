@@ -55,12 +55,7 @@ private const val STRING_TYPE = "Ljava/lang/String;"
  * Constraint: Requires `>= 2` local registers in `NotificationHandler.onMessageReceived` (`7` in
  * stock `1.247.1` / `1.247.3`); toggle and `allowDirectMessages` option take effect live.
  */
-@Suppress("unused")
-val friendNotificationMutePatch = patch(
-    name = "Selective per-friend alert mute",
-    description = "Silences push notifications (moments, Group Chats, reactions, and Rollcalls) from chosen friends live while optionally still delivering their 1-on-1 direct messages. [Toggle in Settings: Live]",
-    default = true,
-) {
+internal val friendNotificationMutePatch = patch {
     compatibleWith(COMPATIBILITY_LOCKET)
     category(CATEGORY_FEED_PRIVACY)
 

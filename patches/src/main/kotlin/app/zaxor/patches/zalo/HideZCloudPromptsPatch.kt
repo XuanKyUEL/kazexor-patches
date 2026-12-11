@@ -35,12 +35,7 @@ private object ZCloudRemindSheetFingerprint : Fingerprint(
     ),
 )
 
-@Suppress("unused")
-val hideZCloudPromptsPatch = patch(
-    name = "Hide zCloud prompts",
-    description = "Opt-in toggle in Zaxor Settings to hide zCloud upgrade/migration reminder sheets and Personal-tab red dots.",
-    default = true,
-) {
+internal val hideZCloudPromptsPatch = patch {
     compatibleWith(ZALO_COMPATIBILITY)
 
     dependsOn(nativeSignaturePatch)

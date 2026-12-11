@@ -21,12 +21,7 @@ import com.android.tools.smali.dexlib2.iface.reference.MethodReference
 private const val COMMON_ITEM_MODULE_VIEW = "Lcom/zing/zalo/ui/moduleview/message/TabMsgCommonItemModuleView;"
 private const val NORMAL_MSG_MODULE_VIEW = "Lcom/zing/zalo/ui/moduleview/message/NormalMsgModuleView;"
 
-@Suppress("unused")
-val chatAvatarCometPatch = patch(
-    name = "Chat avatar comet",
-    description = "Draws a customizable animated glowing comet border around avatars in chats and the conversation list.",
-    default = true,
-) {
+internal val chatAvatarCometPatch = patch {
     compatibleWith(ZALO_COMPATIBILITY)
 
     dependsOn(nativeSignaturePatch)

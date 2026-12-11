@@ -31,12 +31,7 @@ internal object InterrupterContinueFingerprint : Fingerprint(
     strings = listOf("interrupterContinueWatchingButtonTestTag"),
 )
 
-@Suppress("unused")
-val skipStillWatchingPatch = patch(
-    name = "Skip \"Are you still watching?\" prompt",
-    description = "Automatically confirms Continue Watching when Netflix's binge-watching interrupter prompt appears. [Toggle in Settings: Live]",
-    default = false,
-) {
+internal val skipStillWatchingPatch = patch {
     category(CATEGORY_PLAYBACK)
     compatibleWith(COMPATIBILITY_NETFLIX)
     dependsOn(netflixSettingsMenuPatch)

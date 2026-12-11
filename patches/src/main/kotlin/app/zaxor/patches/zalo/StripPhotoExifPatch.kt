@@ -29,12 +29,7 @@ private object ExifPhotoUploadEntryFingerprint : Fingerprint(
     ),
 )
 
-@Suppress("unused")
-val stripPhotoExifPatch = patch(
-    name = "Strip photo EXIF",
-    description = "Losslessly strips GPS coordinates, camera model, and timestamps from outgoing photos before upload while keeping orientation and pixel quality intact, toggleable in Zaxor Settings.",
-    default = true,
-) {
+internal val stripPhotoExifPatch = patch {
     compatibleWith(ZALO_COMPATIBILITY)
 
     dependsOn(nativeSignaturePatch)

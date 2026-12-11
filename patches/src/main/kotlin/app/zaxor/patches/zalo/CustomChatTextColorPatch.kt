@@ -59,12 +59,7 @@ private object ChatRowBubbleDrawFingerprint : Fingerprint(
     ),
 )
 
-@Suppress("unused")
-val customChatTextColorPatch = patch(
-    name = "Custom chat text color",
-    description = "Live 5-target color studio in Zaxor Settings to customize outgoing/incoming text, links, and chat bubble background colors without restarting.",
-    default = true,
-) {
+internal val customChatTextColorPatch = patch {
     compatibleWith(ZALO_COMPATIBILITY)
 
     dependsOn(nativeSignaturePatch)

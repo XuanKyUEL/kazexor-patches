@@ -39,12 +39,7 @@ private object ChatAutoPlayGifPanelFingerprint : Fingerprint(
     filters = listOf(string(GIF_AUTO_PLAY_KEY)),
 )
 
-@Suppress("unused")
-val disableChatEffectsPatch = patch(
-    name = "Disable chat effects",
-    description = "Opt-in toggle in Zaxor Settings to disable full-screen chat keyword effects and stop GIF previews from auto-playing in the GIF panel.",
-    default = true,
-) {
+internal val disableChatEffectsPatch = patch {
     compatibleWith(ZALO_COMPATIBILITY)
 
     dependsOn(nativeSignaturePatch)

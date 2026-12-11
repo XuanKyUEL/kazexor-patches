@@ -44,12 +44,7 @@ private object PerContactNotifPosterFingerprint : Fingerprint(
     ),
 )
 
-@Suppress("unused")
-val perContactSoundPatch = patch(
-    name = "Per-contact sounds",
-    description = "Assign unique notification alert sounds per contact or VIP group via Chat Info, Conversation long-press menu, and Zaxor Settings.",
-    default = true,
-) {
+internal val perContactSoundPatch = patch {
     compatibleWith(ZALO_COMPATIBILITY)
 
     dependsOn(nativeSignaturePatch, customSoundsPatch, chatInfoRowsPatch)

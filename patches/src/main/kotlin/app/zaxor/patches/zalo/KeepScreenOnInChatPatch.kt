@@ -10,12 +10,7 @@ package app.zaxor.patches.zalo
 
 import app.morphe.patcher.patch.patch
 
-@Suppress("unused")
-val keepScreenOnInChatPatch = patch(
-    name = "Keep screen on in chat",
-    description = "Opt-in toggle in Zaxor Settings to keep the display awake while viewing a chat conversation.",
-    default = true,
-) {
+internal val keepScreenOnInChatPatch = patch {
     compatibleWith(ZALO_COMPATIBILITY)
 
     dependsOn(nativeSignaturePatch)

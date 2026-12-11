@@ -22,12 +22,7 @@ import app.zaxor.patches.netflix.shared.markNetflixFeatureApplied
 import app.zaxor.patches.netflix.shared.stringConstants
 import app.morphe.patcher.patch.patch
 
-@Suppress("unused")
-val disablePauseTimeoutPatch = patch(
-    name = "Disable pause timeout",
-    description = "Stops Netflix from closing the video player after several minutes of being paused, preserving your resume position. [Toggle in Settings: Live]",
-    default = false,
-) {
+internal val disablePauseTimeoutPatch = patch {
     category(CATEGORY_PLAYBACK)
     compatibleWith(COMPATIBILITY_NETFLIX)
     dependsOn(netflixSettingsMenuPatch)

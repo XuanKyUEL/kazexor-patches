@@ -18,9 +18,10 @@ private const val DEFAULT_FEEDBACK_ENDPOINT = "https://zaxor-feedback.k4z3x0r.wo
 
 @Suppress("unused")
 val bugLogPatch = patch(
-    name = "Zalo X0R diagnostic log",
-    description = "Adds a Debugging section to Zaxor Settings with a local log, 1-tap feedback/bug reporting, " +
-        "and 1-tap log sharing. Errors, crashes and ANRs are always recorded and named by patch.",
+    name = "Zalo X0R Core & Aurora Hub",
+    description = "Core ARM64 ELF64 native signature fix, Aurora X0R v5.0 Spatial Glass Settings Hub (222+ languages, " +
+        "Dual When ON / When OFF cards, Tabbed Command Studios, Redacted Support Center), local crash/ANR diagnostic " +
+        "logger with 1-tap feedback reporting, Chat Media Cache Breakdown, and optional Dev Tools menu.",
     default = true,
 ) {
     val feedbackEndpoint by stringOption(
@@ -32,7 +33,7 @@ val bugLogPatch = patch(
 
     compatibleWith(ZALO_COMPATIBILITY)
 
-    dependsOn(nativeSignaturePatch)
+    dependsOn(nativeSignaturePatch, restoreDevToolsMenuPatch, chatMediaCacheBreakdownPatch)
     extendWith(ZALO_EXTENSION_FILE)
 
     execute {

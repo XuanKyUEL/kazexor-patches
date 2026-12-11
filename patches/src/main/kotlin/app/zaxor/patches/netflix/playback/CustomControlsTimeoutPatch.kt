@@ -34,12 +34,7 @@ import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.ReferenceInstruction
 import com.android.tools.smali.dexlib2.iface.reference.MethodReference
 
-@Suppress("unused")
-val customControlsTimeoutPatch = patch(
-    name = "Custom player controls auto-hide timeout",
-    description = "Lets you customize how quickly the player controls overlay fades out (1.5s, 3s, 5s, 10s, or Never auto-hide). [Toggle in Settings: Live]",
-    default = false,
-) {
+internal val customControlsTimeoutPatch = patch {
     category(CATEGORY_PLAYBACK)
     compatibleWith(COMPATIBILITY_NETFLIX)
     dependsOn(netflixSettingsMenuPatch)

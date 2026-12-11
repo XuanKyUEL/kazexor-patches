@@ -15,12 +15,7 @@ import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLa
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.util.smali.ExternalLabel
 
-@Suppress("unused")
-val hideDeliveryReceiptsPatch = patch(
-    name = "Suppress delivered status receipts",
-    description = "Suppress outgoing message delivery ACKs via KazeXor's ZaloAckPacketPolicy engine when enabled in Zaxor Settings.",
-    default = true,
-) {
+internal val hideDeliveryReceiptsPatch = patch {
     compatibleWith(ZALO_COMPATIBILITY)
 
     dependsOn(nativeSignaturePatch)

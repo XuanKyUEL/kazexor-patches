@@ -53,12 +53,7 @@ private val reactFontLoaderFingerprint = Fingerprint(
  * Mechanism: Returns `LocketCustomFontManager.resolveOverride(style)` when a custom built-in
  * typeface or imported `.ttf`/`.otf` file is selected, cleanly falling through to stock fonts otherwise.
  */
-@Suppress("unused")
-val customAppFontPatch = patch(
-    name = "Global custom app font",
-    description = "Replaces Locket's typography globally with 6 curated styles or your own imported .ttf / .otf font file via Font Studio. [Toggle in Settings: Restart]",
-    default = true,
-) {
+internal val customAppFontPatch = patch {
     compatibleWith(COMPATIBILITY_LOCKET)
     category(CATEGORY_GOLD_APPEARANCE)
 

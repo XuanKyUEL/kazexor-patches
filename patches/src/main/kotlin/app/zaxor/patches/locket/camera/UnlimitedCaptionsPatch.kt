@@ -32,12 +32,7 @@ import app.zaxor.patches.locket.shared.LocketPolicyKernel
  * configured higher caps when active and stock limits (`4` / `200` / `36`) when disabled.
  * Constraint: Options validated within UI-safe bounds; toggleable via `Locket Patches` Settings (Restart).
  */
-@Suppress("unused")
-val unlimitedCaptionsPatch = patch(
-    name = "Extended multi-line caption limits",
-    description = "Raises Moment caption line/character caps and displays full multi-line captions in History without 4-line truncation. [Toggle in Settings: Restart]",
-    default = true,
-) {
+internal val unlimitedCaptionsPatch = patch {
     compatibleWith(COMPATIBILITY_LOCKET)
     category(CATEGORY_CAMERA_MEDIA)
 

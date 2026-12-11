@@ -40,12 +40,7 @@ private const val LOCKET_CAMERA_HARDWARE_PRO_CLASS =
  * `[this.getMinZoom(), this.getMaxZoom()]` so higher stops on lower-maxZoom lenses never reject.
  * Constraint: Toggleable via `Locket Patches` Settings (Restart for JS stops; Live for DEX clamp).
  */
-@Suppress("unused")
-val zoomTapStopsPatch = patch(
-    name = "Multi-step optical zoom presets",
-    description = "Customize the camera zoom pill stop cycle (e.g. 0.5x / 1x / 3x or 0.5x / 1x / 2x / 3x) with live presets & custom lists, safely clamped to each lens's hardware range. [Toggle in Settings: Restart]",
-    default = true,
-) {
+internal val zoomTapStopsPatch = patch {
     compatibleWith(COMPATIBILITY_LOCKET)
     category(CATEGORY_CAMERA_MEDIA)
 

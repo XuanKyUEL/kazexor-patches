@@ -25,12 +25,7 @@ import app.zaxor.patches.locket.shared.LocketPolicyKernel
  * dynamic monthly schedule into `androidWidgetRewindMonthlySchedule` (`RewindScheduleJsonCodec`)
  * whose active window spans the entire current calendar month with zero boundary overlap.
  */
-@Suppress("unused")
-val monthlyRewind247Patch = patch(
-    name = "Always-accessible Monthly Rewind",
-    description = "Unlocks Locket's Monthly Rewind video recap generator and Journal banner every day of the month instead of only during the brief end-of-month window. [Toggle in Settings: Restart]",
-    default = true,
-) {
+internal val monthlyRewind247Patch = patch {
     compatibleWith(COMPATIBILITY_LOCKET)
     category(CATEGORY_FEED_PRIVACY)
 

@@ -61,12 +61,7 @@ private val getBackdropColorFingerprint = Fingerprint(
  * AMOLED / dark palette hex (skipping Glide thumbnail decoding) and overrides `ChromeRamp` and
  * `ColorFill` RGB channels while preserving original alpha.
  */
-@Suppress("unused")
-val amoledBackdropThemePatch = patch(
-    name = "True-black & curated backdrop themes",
-    description = "Overrides Locket's dynamic feed & history backdrop colors live to Pure AMOLED Black (#000000) or 6 curated dark palettes with zero restart. [Toggle in Settings: Live, default OFF]",
-    default = true,
-) {
+internal val amoledBackdropThemePatch = patch {
     compatibleWith(COMPATIBILITY_LOCKET)
     category(CATEGORY_GOLD_APPEARANCE)
 

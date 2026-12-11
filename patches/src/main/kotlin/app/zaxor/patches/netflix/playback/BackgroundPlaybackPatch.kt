@@ -20,12 +20,7 @@ import app.zaxor.patches.netflix.shared.NetflixPolicyBinder.bindTrailingBooleanF
 import app.zaxor.patches.netflix.shared.markNetflixFeatureApplied
 import app.morphe.patcher.patch.patch
 
-@Suppress("unused")
-val backgroundPlaybackPatch = patch(
-    name = "Keep playing in background",
-    description = "Keeps Netflix playing when you leave the app or turn off the screen. [Toggle in Settings: Restart]",
-    default = false,
-) {
+internal val backgroundPlaybackPatch = patch {
     category(CATEGORY_PLAYBACK)
     compatibleWith(COMPATIBILITY_NETFLIX)
     dependsOn(netflixSettingsMenuPatch)

@@ -65,4 +65,30 @@ public class PhotosSqlTokenizerRewriterTest {
         assertTrue(out.contains("local_media.bucket_id IN (444222)"));
         assertTrue(out.contains("(+media.is_hidden=0 OR (media.dedup_key IN"));
     }
+
+    @Test
+    public void blocklistModeExcludesSelectedBucketsPreservesFolderQueriesAndNegatedOwnerIn() {
+        String folderSql = "SELECT * FROM media JOIN local_media ON media.dedup_key = local_media.dedup_key WHERE local_media.bucket_id = 12345";
+        assertEquals(folderSql, PhotosTimelineSqlRewriter.rewriteTimelineSqlBlocklist(folderSql, Collections.singleton("12345")));
+
+        String timelineSql = "SELECT * FROM media WHERE media.is_deleted = 0 AND burst_media.bucket_id IS NULL "
+                + "AND NOT (media.owner_package_name IN('com.hidden.pkg')) "
+                + "AND (media.owner_package_name IN('com.android.systemui') OR media.has_local = 1) "
+                + "AND local_media.in_camera_folder = 1";
+        Set<String> blocked = new HashSet<>(Arrays.asList("555111", "666222"));
+        String out = PhotosTimelineSqlRewriter.rewriteTimelineSqlBlocklist(timelineSql, blocked);
+
+        assertTrue(out.contains("NOT (media.owner_package_name IN('com.hidden.pkg'))"));
+        assertTrue(out.contains("0=1 AND media.owner_package_name IN('com.android.systemui')"));
+        assertTrue(out.contains("burst_media.bucket_id IS NULL AND (media.dedup_key NOT IN (SELECT dedup_key FROM local_media WHERE bucket_id IN (555111,666222)"));
+        // Camera was not blocked, so camera predicate stays intact
+        assertTrue(out.contains("local_media.in_camera_folder = 1"));
+        assertFalse(out.contains("local_media.bucket_id NOT IN"));
+
+        // When Camera itself IS blocked, camera predicate is narrowed with NOT IN
+        String camBlockedOut = PhotosTimelineSqlRewriter.rewriteTimelineSqlBlocklist(
+                timelineSql, Collections.singleton(PhotosTimelineSqlRewriter.DEFAULT_CAMERA_BUCKET_ID));
+        assertTrue(camBlockedOut.contains("(local_media.in_camera_folder = 1 AND local_media.bucket_id NOT IN ("
+                + PhotosTimelineSqlRewriter.DEFAULT_CAMERA_BUCKET_ID + "))"));
+    }
 }

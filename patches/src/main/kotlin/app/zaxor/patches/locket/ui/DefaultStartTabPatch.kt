@@ -34,12 +34,7 @@ internal val VALID_START_TABS = setOf("camera", "history", "chat")
  *   plain cold launcher start without hijacking widget taps, notifications, or deep links.
  * Constraint: Restart to apply target tab changes (read once on cold start).
  */
-@Suppress("unused")
-val defaultStartTabPatch = patch(
-    name = "Choose initial startup screen",
-    description = "Lets you choose whether a plain launcher cold start opens Camera, History, or Chat without affecting widget taps, notifications, or deep links. [Toggle in Settings: Restart]",
-    default = true,
-) {
+internal val defaultStartTabPatch = patch {
     compatibleWith(COMPATIBILITY_LOCKET)
     category(CATEGORY_GOLD_APPEARANCE)
 

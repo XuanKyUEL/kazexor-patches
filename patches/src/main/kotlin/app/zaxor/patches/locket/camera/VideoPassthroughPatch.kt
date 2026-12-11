@@ -28,12 +28,7 @@ import app.zaxor.patches.locket.shared.LocketPolicyKernel
  * Constraint: Toggleable live via `Locket Patches` Settings (`ToggleMode.LIVE`); falls back cleanly
  * to stock Media3 transcoding on any mismatch or I/O failure.
  */
-@Suppress("unused")
-val videoPassthroughPatch = patch(
-    name = "Zero-recrop square video passthrough",
-    description = "Skips Media3 video re-encoding and stream-copies directly when a video already matches target square dimensions and upload size limit. [Toggle in Settings: Live]",
-    default = true,
-) {
+internal val videoPassthroughPatch = patch {
     compatibleWith(COMPATIBILITY_LOCKET)
     category(CATEGORY_CAMERA_MEDIA)
 
