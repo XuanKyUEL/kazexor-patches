@@ -43,12 +43,7 @@ internal const val MAX_APP_LOCK_TIMEOUT_SEC = 3600
  * Constraint: In-app toggle defaults to OFF so users opt in deliberately; bypassed safely if the
  * device has no lock-screen credential enrolled (`!KeyguardManager.isDeviceSecure()`).
  */
-@Suppress("unused")
-val appChatLockPatch = patch(
-    name = "Biometric vault lock for app & chats",
-    description = "Locks Locket launch/resume and/or Chat behind fingerprint, face, or device PIN with a recents privacy shield. Starts OFF in Settings until you enable it. [Toggle in Settings: Live]",
-    default = true,
-) {
+internal val appChatLockPatch = patch {
     compatibleWith(COMPATIBILITY_LOCKET)
     category(CATEGORY_FEED_PRIVACY)
 

@@ -24,12 +24,7 @@ private object AboutViewCreateFingerprint : Fingerprint(
     ),
 )
 
-@Suppress("unused")
-val restoreDevToolsMenuPatch = patch(
-    name = "Restore Dev Tools menu",
-    description = "Opt-in toggle in Zaxor Settings (Debugging) that unhides and wires functional Dev Tools inside Settings > About Zalo.",
-    default = true,
-) {
+internal val restoreDevToolsMenuPatch = patch {
     compatibleWith(ZALO_COMPATIBILITY)
 
     dependsOn(nativeSignaturePatch)

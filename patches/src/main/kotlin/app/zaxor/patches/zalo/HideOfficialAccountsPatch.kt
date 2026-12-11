@@ -36,12 +36,7 @@ private object ChatNotificationEntryFingerprint : Fingerprint(
     ),
 )
 
-@Suppress("unused")
-val hideOfficialAccountsPatch = patch(
-    name = "Filter Official Accounts from inbox",
-    description = "Hide OA accounts in Messages and/or mute their notifications. Both options are configurable in Zaxor Settings.",
-    default = true,
-) {
+internal val hideOfficialAccountsPatch = patch {
     compatibleWith(ZALO_COMPATIBILITY)
 
     dependsOn(nativeSignaturePatch)

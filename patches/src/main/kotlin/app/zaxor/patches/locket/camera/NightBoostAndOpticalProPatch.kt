@@ -36,12 +36,7 @@ private const val LOCKET_CAMERA_HARDWARE_PRO_CLASS =
  * Night Low-Light Boost (opt-in), Smooth Continuous Auto-Focus, Optical Lens Distortion Correction,
  * Android 13+ Dimmable LED Torch (10–100%), and live AE/AF Exposure+Focus Lock via Camera Hardware Pro Studio.
  */
-@Suppress("unused")
-val nightBoostAndOpticalProPatch = patch(
-    name = "Night Low-Light Boost & optical pro controls",
-    description = "Unlocks VisionCamera 5 hardware Night Low-Light Boost (opt-in), Smooth Auto-Focus, Lens Distortion Correction, adjustable LED Torch strength (10–100%), and live AE/AF Lock in Camera Hardware Pro Studio. [Toggle in Settings: Live]",
-    default = true,
-) {
+internal val nightBoostAndOpticalProPatch = patch {
     compatibleWith(COMPATIBILITY_LOCKET)
     category(CATEGORY_CAMERA_MEDIA)
 

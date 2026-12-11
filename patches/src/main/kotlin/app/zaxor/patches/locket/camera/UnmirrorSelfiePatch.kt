@@ -26,12 +26,7 @@ import app.zaxor.patches.locket.shared.LocketPolicyKernel
  * preview, and chains `ImageManipulator.flip("horizontal")` into the existing crop/resize upload pass.
  * Constraint: Defaults OFF in `Locket Patches` Settings (Restart) so stock selfie orientation stays opt-in.
  */
-@Suppress("unused")
-val unmirrorSelfiePatch = patch(
-    name = "Natural unmirrored selfie orientation",
-    description = "Horizontally flips front-camera selfies so preview and uploaded photos match what you see. [Toggle in Settings: Restart (defaults OFF)]",
-    default = true,
-) {
+internal val unmirrorSelfiePatch = patch {
     compatibleWith(COMPATIBILITY_LOCKET)
     category(CATEGORY_CAMERA_MEDIA)
 

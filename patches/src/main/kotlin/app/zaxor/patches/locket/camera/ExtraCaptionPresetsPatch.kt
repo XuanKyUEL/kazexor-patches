@@ -20,12 +20,7 @@ import app.zaxor.patches.locket.shared.LocketPolicyKernel.bindHermesPolicy
 import app.zaxor.patches.locket.shared.PatchFeatureId
 import app.zaxor.patches.locket.shared.hermes.HermesMutation
 
-@Suppress("unused")
-val extraCaptionPresetsPatch = patch(
-    name = "Expanded curated caption packs",
-    description = "Adds 8 decorative emoji & gradient caption cards (Fit check, Coffee run, On my way, Weekend, Good vibes, Photo dump, Sunset, Late night) to the caption picker. [Patch-time only]",
-    default = true,
-) {
+internal val extraCaptionPresetsPatch = patch {
     compatibleWith(COMPATIBILITY_LOCKET)
     category(CATEGORY_CAMERA_MEDIA)
 

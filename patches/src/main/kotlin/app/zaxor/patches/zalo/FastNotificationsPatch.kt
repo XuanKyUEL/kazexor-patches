@@ -92,15 +92,7 @@ private val fastNotificationsManifestPatch = patch {
     }
 }
 
-@Suppress("unused")
-val fastNotificationsPatch = patch(
-    name = "Fast notifications",
-    description = "Accelerates Zalo push and message notifications on Non-Root Android: holds a rate-budgeted 8s " +
-        "partial WakeLock on FCM wakeup, clamps chat socket reconnect backoff to 15s max while online, adds an " +
-        "opt-in silent Keep-Alive foreground service with instant network-change reconnect, and provides 1-tap " +
-        "Doze exemption & Messages channel settings in Zaxor Settings.",
-    default = true,
-) {
+internal val fastNotificationsPatch = patch {
     compatibleWith(ZALO_COMPATIBILITY)
 
     dependsOn(nativeSignaturePatch, fastNotificationsManifestPatch)

@@ -82,12 +82,7 @@ private fun replaceMaxLines(fingerprint: Fingerprint): MutableMethod {
     return method
 }
 
-@Suppress("unused")
-val messageInputLinesPatch = patch(
-    name = "Expandable chat composer height",
-    description = "Adds a setting to change how many lines the chat message input shows before scrolling.",
-    default = true,
-) {
+internal val messageInputLinesPatch = patch {
     compatibleWith(ZALO_COMPATIBILITY)
 
     dependsOn(nativeSignaturePatch)

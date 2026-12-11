@@ -21,12 +21,7 @@ import app.zaxor.patches.locket.shared.hermes.HermesMutation
 import app.zaxor.patches.locket.shared.markFeatureAppliedInMainApplication
 import app.zaxor.patches.locket.shared.queueBundleMutations
 
-@Suppress("unused")
-val keepHolidayCaptionsPatch = patch(
-    name = "Keep seasonal & holiday captions",
-    description = "Keeps curated seasonal & holiday gradient caption cards (Tet, Valentine, Summer, Mid-Autumn, Halloween, Christmas, New Year) available year-round via Locket's dynamic overlay_items pipeline (zero hardcoded offsets). [Toggle in Settings: Restart]",
-    default = true,
-) {
+internal val keepHolidayCaptionsPatch = patch {
     compatibleWith(COMPATIBILITY_LOCKET)
     category(CATEGORY_CAMERA_MEDIA)
 

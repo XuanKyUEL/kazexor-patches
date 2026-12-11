@@ -18,12 +18,7 @@ import app.morphe.patcher.util.smali.ExternalLabel
 import com.android.tools.smali.dexlib2.Opcode
 import com.android.tools.smali.dexlib2.iface.instruction.ReferenceInstruction
 
-@Suppress("unused")
-val hideMediaBoxPatch = patch(
-    name = "Hide Media inbox folder",
-    description = "Hide the Media Box row in Messages when enabled in Zaxor Settings.",
-    default = true,
-) {
+internal val hideMediaBoxPatch = patch {
     compatibleWith(ZALO_COMPATIBILITY)
 
     dependsOn(nativeSignaturePatch)

@@ -21,12 +21,7 @@ import app.zaxor.patches.locket.shared.PatchFeatureId
 import app.zaxor.patches.locket.shared.hermes.HbcOpcodes
 import app.zaxor.patches.locket.shared.hermes.HermesMutation
 
-@Suppress("unused")
-val fasterCameraShutterPatch = patch(
-    name = "Low-latency instant camera shutter",
-    description = "Uses fast preview snapshots on Android 14+ (API 34+) instead of full-capture takePhoto. Trades HDR/low-light quality for shutter speed. [Toggle in Settings: Restart]",
-    default = true,
-) {
+internal val fasterCameraShutterPatch = patch {
     compatibleWith(COMPATIBILITY_LOCKET)
     category(CATEGORY_CAMERA_MEDIA)
 

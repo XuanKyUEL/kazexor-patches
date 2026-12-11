@@ -38,12 +38,7 @@ private object TimelineAutoReloadFingerprint : Fingerprint(
     filters = listOf(string(TIMELINE_AUTO_RELOAD_KEY)),
 )
 
-@Suppress("unused")
-val disableTimelinePrecacheAndReloadPatch = patch(
-    name = "Disable Timeline precache and reload",
-    description = "Opt-in toggle in Zaxor Settings to disable Timeline background video precaching and stop Timeline from auto-reloading to the top.",
-    default = true,
-) {
+internal val disableTimelinePrecacheAndReloadPatch = patch {
     compatibleWith(ZALO_COMPATIBILITY)
 
     dependsOn(nativeSignaturePatch)

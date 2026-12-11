@@ -34,12 +34,7 @@ private object AutoReplyNotifPosterFingerprint : Fingerprint(
     ),
 )
 
-@Suppress("unused")
-val smartAutoReplyPatch = patch(
-    name = "Smart auto-reply",
-    description = "Opt-in Away / Driving auto-reply that responds to incoming direct message notifications via Android's official RemoteInput Quick Reply action with per-chat cooldown and loop protection.",
-    default = true,
-) {
+internal val smartAutoReplyPatch = patch {
     compatibleWith(ZALO_COMPATIBILITY)
 
     dependsOn(nativeSignaturePatch)

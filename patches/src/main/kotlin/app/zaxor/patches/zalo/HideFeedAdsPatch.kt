@@ -12,12 +12,7 @@ import app.morphe.patcher.patch.patch
 
 private const val TIMELINE_VIEW = "Lcom/zing/zalo/social/presentation/timeline/view/TimelineView;"
 
-@Suppress("unused")
-val hideFeedAdsPatch = patch(
-    name = "Remove Timeline sponsored cards",
-    description = "Remove sponsored and advertising items from Zalo's user feed when enabled in Zaxor Settings.",
-    default = true,
-) {
+internal val hideFeedAdsPatch = patch {
     compatibleWith(ZALO_COMPATIBILITY)
 
     dependsOn(nativeSignaturePatch)

@@ -12,12 +12,7 @@ import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.patch.patch
 import com.android.tools.smali.dexlib2.iface.instruction.ReferenceInstruction
 
-@Suppress("unused")
-val forceHighRefreshRatePatch = patch(
-    name = "Force high refresh rate",
-    description = "Opt-in picker in Zaxor Settings to request Maximum (120-144Hz), 90Hz, or 60Hz refresh rate on every Zalo window while preserving native physical resolution.",
-    default = true,
-) {
+internal val forceHighRefreshRatePatch = patch {
     compatibleWith(ZALO_COMPATIBILITY)
 
     dependsOn(nativeSignaturePatch)

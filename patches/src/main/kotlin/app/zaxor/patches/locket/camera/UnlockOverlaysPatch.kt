@@ -27,12 +27,7 @@ import app.zaxor.patches.locket.shared.LocketPolicyKernel
  * (`startDate`/`endDate`/`dailyStartHour`) gates while keeping client-side local component checks.
  * Constraint: Toggleable via `Locket Patches` Settings (Restart).
  */
-@Suppress("unused")
-val unlockOverlaysPatch = patch(
-    name = "Enable all interactive caption overlays",
-    description = "Unlocks Music, Weather, Location, Review, Streak, and all time-locked decorative camera overlays 24/7. [Toggle in Settings: Restart]",
-    default = true,
-) {
+internal val unlockOverlaysPatch = patch {
     compatibleWith(COMPATIBILITY_LOCKET)
     category(CATEGORY_CAMERA_MEDIA)
 

@@ -20,12 +20,7 @@ import app.zaxor.patches.netflix.shared.ensureApplicationOnCreateHooked
 import app.zaxor.patches.netflix.shared.markNetflixFeatureApplied
 import app.morphe.patcher.patch.patch
 
-@Suppress("unused")
-val sceneBookmarksPatch = patch(
-    name = "Player scene bookmarks",
-    description = "Saves up to 32 timestamped favorite scenes or language-study checkpoints directly from the X0R Quick Toolbox pill and jumps straight back to any saved timestamp with one tap. [Toggle in Settings: Live]",
-    default = false,
-) {
+internal val sceneBookmarksPatch = patch {
     category(CATEGORY_PLAYBACK)
     compatibleWith(COMPATIBILITY_NETFLIX)
     dependsOn(netflixSettingsMenuPatch, playerABLoopPatch)

@@ -159,12 +159,7 @@ private object ShortVideoShareSheetGateFingerprint : Fingerprint(
     ),
 )
 
-@Suppress("unused")
-val saveMediaPatch = patch(
-    name = "One-tap photo, video & HLS saver",
-    description = "Adds Save to Gallery for profile avatar, profile cover, Story, Zalo Video, feed videos, and post videos and photos.",
-    default = true,
-) {
+internal val saveMediaPatch = patch {
     compatibleWith(ZALO_COMPATIBILITY)
 
     dependsOn(nativeSignaturePatch)

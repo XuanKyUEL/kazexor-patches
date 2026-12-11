@@ -34,12 +34,7 @@ private object MultiSelectLimitsFingerprint : Fingerprint(
     ),
 )
 
-@Suppress("unused")
-val expandMultiSelectLimitPatch = patch(
-    name = "Expand multi-select limit",
-    description = "Opt-in toggle in Zaxor Settings to raise the client-side multi-select message limit to 200 and chat photo batch send limit to 100.",
-    default = true,
-) {
+internal val expandMultiSelectLimitPatch = patch {
     compatibleWith(ZALO_COMPATIBILITY)
 
     dependsOn(nativeSignaturePatch)

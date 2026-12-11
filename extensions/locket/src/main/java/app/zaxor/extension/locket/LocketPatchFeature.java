@@ -520,7 +520,7 @@ public enum LocketPatchFeature {
             "upload_size_debug",
             "lp_upload_size_debug",
             null,
-            true,
+            false,
             Section.SYSTEM_TOOLS,
             ToggleMode.LIVE,
             "ic_text",

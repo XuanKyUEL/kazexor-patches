@@ -843,11 +843,53 @@ public enum NetflixPatchFeature {
     }
 
     public String title() {
-        return NetflixI18n.isVietnamese() ? titleVi : titleEn;
+        return NetflixI18n.t(titleVi, titleEn);
     }
 
     public String desc() {
-        return NetflixI18n.isVietnamese() ? descVi : descEn;
+        return NetflixI18n.t(descVi, descEn);
+    }
+
+    /** Exact behavioral explanation when this Netflix feature is turned ON. */
+    public String getWhenOnDescription() {
+        return desc();
+    }
+
+    /** Exact behavioral explanation when this Netflix feature is turned OFF (restoring stock behavior). */
+    public String getWhenOffDescription() {
+        if (!isToggleable()) {
+            return NetflixI18n.t(
+                    "Tính năng này được áp dụng cố định ở cấp độ APK nên luôn duy trì hoạt động.",
+                    "This build-time patch stays active at the APK level and has no runtime OFF toggle."
+            );
+        }
+        switch (section) {
+            case PLAYBACK:
+                return NetflixI18n.t(
+                        "Trả trình phát Netflix về hành vi mặc định gốc cho mục \"" + titleVi + "\" (không can thiệp tốc độ, âm thanh hay cử chỉ).",
+                        "Restores stock Netflix player behavior for \"" + titleEn + "\" without modifying playback, audio or gestures."
+                );
+            case ADS_DECLUTTER:
+                return NetflixI18n.t(
+                        "Hiển thị lại nguyên bản các thành phần/gợi ý mặc định của Netflix cho mục \"" + titleVi + "\".",
+                        "Restores default Netflix UI elements and prompts for \"" + titleEn + "\" without filtering."
+                );
+            case APPEARANCE:
+                return NetflixI18n.t(
+                        "Giữ nguyên giao diện và hành vi điều hướng mặc định của Netflix cho mục \"" + titleVi + "\".",
+                        "Restores stock Netflix visual appearance and navigation behavior for \"" + titleEn + "\"."
+                );
+            case PRIVACY:
+                return NetflixI18n.t(
+                        "Ngừng chặn/ẩn mục \"" + titleVi + "\" và để Netflix hoạt động theo cấu hình mạng & riêng tư mặc định.",
+                        "Disables \"" + titleEn + "\" so Netflix runs with its stock network and privacy behavior."
+                );
+            default:
+                return NetflixI18n.t(
+                        "Khôi phục hành vi mặc định nguyên bản của Netflix (tính năng này hoàn toàn không chạy ngầm).",
+                        "Restores stock Netflix default behavior (this hook stays completely inactive)."
+                );
+        }
     }
 
     public static NetflixPatchFeature byId(String id) {

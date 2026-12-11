@@ -27,12 +27,7 @@ import app.zaxor.patches.locket.shared.LocketPolicyKernel
  * `PrivacyAndDataSheet` and enables direct 1-tap Copy Profile Link inside the Share/Invite sheet.
  * Constraint: Toggleable via `Locket Patches` Settings (Restart).
  */
-@Suppress("unused")
-val accountExportAndLinkPatch = patch(
-    name = "Account data export & profile link copy",
-    description = "Unlocks Account Data Export in Privacy settings and 1-tap Copy Profile Link in the Invite sheet. [Toggle in Settings: Restart]",
-    default = true,
-) {
+internal val accountExportAndLinkPatch = patch {
     compatibleWith(COMPATIBILITY_LOCKET)
     category(CATEGORY_FEED_PRIVACY)
 

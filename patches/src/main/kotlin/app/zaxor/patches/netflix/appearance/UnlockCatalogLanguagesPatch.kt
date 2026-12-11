@@ -56,12 +56,7 @@ private val defaultCatalogLocaleOption = stringOption(
     required = true,
 ) { it in setOf("en-US", "en-GB", "ja", "ko", "zh-Hant", "fr", "es", "de") }
 
-@Suppress("unused")
-val unlockCatalogLanguagesPatch = patch(
-    name = "Unlock catalog languages",
-    description = "Overrides Netflix GraphQL, Falkor, and playback manifest locale headers (en-US, ja, ko, etc.) to surface titles hidden from your current UI language without VPN while preserving original subtitles, plus a 1-tap shortcut to native Profile Languages.",
-    default = true,
-) {
+internal val unlockCatalogLanguagesPatch = patch {
     compatibleWith(COMPATIBILITY_NETFLIX)
     category(CATEGORY_APPEARANCE)
     dependsOn(bypassTamperProtectionPatch, netflixSettingsMenuPatch)

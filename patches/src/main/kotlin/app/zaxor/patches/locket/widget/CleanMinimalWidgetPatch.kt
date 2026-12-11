@@ -66,12 +66,7 @@ private val widgetUpdateApplyFingerprint = Fingerprint(
  * captions, sender avatar, unread/streak badges, or frame overlays by resource name.
  * Constraint: Zero hardcoded R8 names or resource IDs; live toggleable with instant widget refresh.
  */
-@Suppress("unused")
-val cleanMinimalWidgetPatch = patch(
-    name = "Clean frameless home widget layout",
-    description = "Turns Locket's home-screen widget into a clean minimalist photo frame by selectively hiding caption overlays, sender avatar, unread/streak badges, or decorative frames live. [Toggle in Settings: Live, default OFF]",
-    default = true,
-) {
+internal val cleanMinimalWidgetPatch = patch {
     compatibleWith(COMPATIBILITY_LOCKET)
     category(CATEGORY_SYSTEM_TOOLS)
 

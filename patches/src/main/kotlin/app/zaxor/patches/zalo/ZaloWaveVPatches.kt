@@ -32,12 +32,7 @@ private fun installWaveVLifecycleHook(patchId: String) {
     registerTouched(patchId, attach)
 }
 
-@Suppress("unused")
-val confirmUnfriendLeaveGroupPatch = patch(
-    name = "Confirm unfriend leave group",
-    description = "Adds a two-tap safety confirmation guard before irreversible unfriend, leave-group, or chat-wipe actions.",
-    default = true,
-) {
+internal val confirmUnfriendLeaveGroupPatch = patch {
     compatibleWith(ZALO_COMPATIBILITY)
     dependsOn(nativeSignaturePatch)
     extendWith(ZALO_EXTENSION_FILE)
@@ -48,12 +43,7 @@ val confirmUnfriendLeaveGroupPatch = patch(
     }
 }
 
-@Suppress("unused")
-val autoSaveChatDraftsPatch = patch(
-    name = "Auto save chat drafts",
-    description = "Automatically caches unsent composer drafts locally when pausing a chat and restores them upon return (100% on-device).",
-    default = true,
-) {
+internal val autoSaveChatDraftsPatch = patch {
     compatibleWith(ZALO_COMPATIBILITY)
     dependsOn(nativeSignaturePatch)
     extendWith(ZALO_EXTENSION_FILE)
@@ -64,12 +54,7 @@ val autoSaveChatDraftsPatch = patch(
     }
 }
 
-@Suppress("unused")
-val cleanTextQuickCopyPatch = patch(
-    name = "Clean text quick copy",
-    description = "Strips invisible zero-width tracking characters and redundant blank lines when copying chat text.",
-    default = true,
-) {
+internal val cleanTextQuickCopyPatch = patch {
     compatibleWith(ZALO_COMPATIBILITY)
     dependsOn(nativeSignaturePatch)
     extendWith(ZALO_EXTENSION_FILE)
@@ -80,12 +65,7 @@ val cleanTextQuickCopyPatch = patch(
     }
 }
 
-@Suppress("unused")
-val quickJumpPinnedMessagesPatch = patch(
-    name = "Quick jump pinned messages",
-    description = "Enhances the chat pinned-message banner for faster jumping to pinned conversation messages.",
-    default = true,
-) {
+internal val quickJumpPinnedMessagesPatch = patch {
     compatibleWith(ZALO_COMPATIBILITY)
     dependsOn(nativeSignaturePatch)
     extendWith(ZALO_EXTENSION_FILE)
@@ -96,12 +76,7 @@ val quickJumpPinnedMessagesPatch = patch(
     }
 }
 
-@Suppress("unused")
-val compactStickerPickerBarPatch = patch(
-    name = "Compact sticker picker bar",
-    description = "Caps oversized sticker and GIF suggestion tray height inside chats to keep more conversation visible.",
-    default = false,
-) {
+internal val compactStickerPickerBarPatch = patch {
     compatibleWith(ZALO_COMPATIBILITY)
     dependsOn(nativeSignaturePatch)
     extendWith(ZALO_EXTENSION_FILE)
@@ -112,12 +87,7 @@ val compactStickerPickerBarPatch = patch(
     }
 }
 
-@Suppress("unused")
-val callNetworkQualityHudPatch = patch(
-    name = "Call network quality HUD",
-    description = "Displays a compact non-root Wi-Fi / 4G-5G link quality pill on VoIP call screens without touching native audio engines.",
-    default = false,
-) {
+internal val callNetworkQualityHudPatch = patch {
     compatibleWith(ZALO_COMPATIBILITY)
     dependsOn(nativeSignaturePatch)
     extendWith(ZALO_EXTENSION_FILE)
@@ -128,12 +98,7 @@ val callNetworkQualityHudPatch = patch(
     }
 }
 
-@Suppress("unused")
-val chatMediaCacheBreakdownPatch = patch(
-    name = "Chat media cache breakdown",
-    description = "Computes a categorized storage breakdown (Images, Videos, Voice, Stickers, Other) of Zalo's app-private cache in Zaxor Settings.",
-    default = true,
-) {
+internal val chatMediaCacheBreakdownPatch = patch {
     compatibleWith(ZALO_COMPATIBILITY)
     dependsOn(nativeSignaturePatch)
     extendWith(ZALO_EXTENSION_FILE)
@@ -144,12 +109,7 @@ val chatMediaCacheBreakdownPatch = patch(
     }
 }
 
-@Suppress("unused")
-val highContrastChatTimestampsPatch = patch(
-    name = "High contrast chat timestamps",
-    description = "Boosts chat timestamp and date divider legibility to WCAG AA contrast across dark and light themes.",
-    default = false,
-) {
+internal val highContrastChatTimestampsPatch = patch {
     compatibleWith(ZALO_COMPATIBILITY)
     dependsOn(nativeSignaturePatch)
     extendWith(ZALO_EXTENSION_FILE)
@@ -160,12 +120,7 @@ val highContrastChatTimestampsPatch = patch(
     }
 }
 
-@Suppress("unused")
-val miniChatBoundsRotationGuardPatch = patch(
-    name = "Mini Chat bounds rotation guard",
-    description = "Clamps floating Zalo Mini Chat coordinates inside active display bounds after screen rotation or foldable resize, and clears saved overlay state on window detach.",
-    default = true,
-) {
+internal val miniChatBoundsRotationGuardPatch = patch {
     compatibleWith(ZALO_COMPATIBILITY)
     dependsOn(nativeSignaturePatch, chatHeadsPatch)
     extendWith(ZALO_EXTENSION_FILE)

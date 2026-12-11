@@ -31,12 +31,7 @@ private fun ClassDef.usesStrings(vararg targets: String): Boolean {
     return false
 }
 
-@Suppress("unused")
-val restoreGoogleDriveBackupPatch = patch(
-    name = "Restore Google Drive backup",
-    description = "Unhides Zalo's hidden and maintenance-only Google Drive backup sections in Backup & Restore settings (enabled by default; toggleable in Zaxor Settings).",
-    default = true,
-) {
+internal val restoreGoogleDriveBackupPatch = patch {
     compatibleWith(ZALO_COMPATIBILITY)
 
     dependsOn(nativeSignaturePatch)

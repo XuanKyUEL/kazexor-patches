@@ -34,12 +34,7 @@ import app.zaxor.patches.locket.shared.LocketPolicyKernel
  * Constraint: Master toggle reads startup `RNFBConfigModule["toggleFriendHidden"]` (`Restart`);
  * home-screen widget background updates remain driven by Locket's widget worker / server feed.
  */
-@Suppress("unused")
-val localFriendMutePatch = patch(
-    name = "Hide selected friends from feed",
-    description = "Hides chosen friends' moments from your History feed and Catch Up deck locally without unadding or notifying them, while keeping recipient pickers intact. [Toggle in Settings: Restart]",
-    default = true,
-) {
+internal val localFriendMutePatch = patch {
     compatibleWith(COMPATIBILITY_LOCKET)
     category(CATEGORY_FEED_PRIVACY)
 

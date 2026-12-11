@@ -16,7 +16,7 @@ import org.w3c.dom.Element
 
 @Suppress("unused")
 val changeAppNamePatch = patch(
-    name = "Change app name",
+    name = "Custom App Name",
     description = "Changes Zalo's launcher display name (for example 'Zalo X0R') without cloning the package.",
     default = false,
 ) {

@@ -10,12 +10,7 @@ package app.zaxor.patches.zalo
 
 import app.morphe.patcher.patch.patch
 
-@Suppress("unused")
-val customChatWallpaperPatch = patch(
-    name = "Custom chat wallpaper",
-    description = "Full-screen Wallpaper Studio in Zaxor Settings with solid colors, procedural doodle patterns, custom gallery photos, dim scrim, and live chat preview.",
-    default = true,
-) {
+internal val customChatWallpaperPatch = patch {
     compatibleWith(ZALO_COMPATIBILITY)
 
     dependsOn(nativeSignaturePatch)

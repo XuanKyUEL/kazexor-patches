@@ -90,12 +90,7 @@ private val cameraSplashOnCreateFingerprint = Fingerprint(
  * Switching schedulers always cancels the opposing scheduler to prevent duplicate wakeups.
  * Constraint: Live toggleable and immediately rescheduled from `Locket Patches` Settings.
  */
-@Suppress("unused")
-val widgetControlPatch = patch(
-    name = "Configurable widget sync scheduler",
-    description = "Customize the home-screen widget background refresh interval (0 = Manual only, 1-14 min AlarmManager, 15-720 min WorkManager) with live rescheduling. [Toggle in Settings: Live]",
-    default = true,
-) {
+internal val widgetControlPatch = patch {
     compatibleWith(COMPATIBILITY_LOCKET)
     category(CATEGORY_SYSTEM_TOOLS)
 

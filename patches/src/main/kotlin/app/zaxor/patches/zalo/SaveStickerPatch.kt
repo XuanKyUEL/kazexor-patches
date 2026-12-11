@@ -10,12 +10,7 @@ package app.zaxor.patches.zalo
 
 import app.morphe.patcher.patch.patch
 
-@Suppress("unused")
-val saveStickerPatch = patch(
-    name = "Save sticker/GIF",
-    description = "Adds a Save Sticker / GIF action to the message long-press menu to export chat stickers and GIFs directly to Pictures/ZaloStickers.",
-    default = true,
-) {
+internal val saveStickerPatch = patch {
     compatibleWith(ZALO_COMPATIBILITY)
 
     dependsOn(nativeSignaturePatch)

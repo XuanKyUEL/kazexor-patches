@@ -45,12 +45,7 @@ private const val STRING_TYPE = "Ljava/lang/String;"
  * `applyCaptureOverrides` so callers keep their expected `true` return value.
  * Constraint: Structural method signature change baked at patch time (`ToggleMode.PATCH_TIME`).
  */
-@Suppress("unused")
-val smoothCameraRenderPatch = patch(
-    name = "High-fluidity camera UI rendering",
-    description = "Moves CameraConfig capture overrides off the synchronous React Native JS render thread to reduce camera UI jank. [Patch-time only]",
-    default = true,
-) {
+internal val smoothCameraRenderPatch = patch {
     compatibleWith(COMPATIBILITY_LOCKET)
     category(CATEGORY_CAMERA_MEDIA)
 

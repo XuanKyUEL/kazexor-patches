@@ -38,13 +38,7 @@ private val CRASHLYTICS_VOID_SINKS = setOf(
     "setCrashlyticsCollectionEnabled",
 )
 
-@Suppress("unused")
-val disableTelemetryPatch = patch(
-    name = "Disable telemetry & Ad ID",
-    description = "Strips Google Advertising ID permissions, disables Firebase Crashlytics telemetry uploads, " +
-        "forces Adtima Limit Ad Tracking (LAT), and removes third-party AdMob/DFP/IMA ad networks.",
-    default = true,
-) {
+internal val disableTelemetryPatch = patch {
     compatibleWith(ZALO_COMPATIBILITY)
 
     dependsOn(nativeSignaturePatch)

@@ -31,12 +31,7 @@ import app.zaxor.patches.locket.shared.markFeatureAppliedInMainApplication
  * a local JPEG file so GPS coordinates, device serial numbers, and user comments never leak to
  * remote servers while orientation stays intact.
  */
-@Suppress("unused")
-val privacyExifScrubberPatch = patch(
-    name = "Privacy EXIF & GPS scrubber",
-    description = "Losslessly strips GPS location coordinates, serial numbers & private EXIF comments from JPEG uploads before sending while keeping orientation. [Toggle in Settings: Live]",
-    default = true,
-) {
+internal val privacyExifScrubberPatch = patch {
     compatibleWith(COMPATIBILITY_LOCKET)
     category(CATEGORY_FEED_PRIVACY)
 

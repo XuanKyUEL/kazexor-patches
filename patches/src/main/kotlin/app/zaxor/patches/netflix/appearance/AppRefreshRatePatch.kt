@@ -22,12 +22,7 @@ import app.zaxor.patches.netflix.shared.applyNetflixDefault
 import app.zaxor.patches.netflix.shared.ensureApplicationOnCreateHooked
 import app.zaxor.patches.netflix.shared.markNetflixFeatureApplied
 
-@Suppress("unused")
-val appRefreshRatePatch = patch(
-    name = "App refresh rate (60Hz / 90Hz / 120Hz)",
-    description = "Controls Netflix's display refresh rate: Smart Cinema (120Hz silky Browse + 60Hz battery-saving Player) or locked 60Hz, 90Hz, or 120Hz. [Toggle in Settings: Live]",
-    default = false,
-) {
+internal val appRefreshRatePatch = patch {
     category(CATEGORY_APPEARANCE)
     compatibleWith(COMPATIBILITY_NETFLIX)
     dependsOn(netflixSettingsMenuPatch)

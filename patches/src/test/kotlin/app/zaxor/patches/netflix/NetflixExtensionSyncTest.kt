@@ -167,16 +167,48 @@ class NetflixExtensionSyncTest {
         return File(System.getProperty("user.dir")).canonicalFile
     }
 
+    private val optInPatches = setOf(
+        customAppNamePatch,
+        disablePlayStoreUpdatesPatch,
+    )
+
+    private val flagshipSuites = listOf(
+        netflixCoreHubSuitePatch,
+        netflixAdFreeHomeSuitePatch,
+        netflixCodecsHdrSuitePatch,
+        netflixSmartSkipBingeSuitePatch,
+        netflixPlayerToolboxSuitePatch,
+        netflixProGesturesZoomSuitePatch,
+        netflixProAudioSuitePatch,
+        netflixSubtitlesLanguageSuitePatch,
+        netflixOledCinemaSuitePatch,
+        netflixHiddenCategoriesSuitePatch,
+        netflixPrivacySecuritySuitePatch,
+        networkProxyPatch,
+        customAppNamePatch,
+        disablePlayStoreUpdatesPatch,
+    )
+
     @Test
-    fun `all 71 Netflix patches have unique names and target com_netflix_mediaclient`() {
+    fun `all 14 Netflix flagship suites and 71 internal modules have valid defaults and target com_netflix_mediaclient`() {
         assertEquals(71, allPatches.size)
-        val names = allPatches.mapNotNull { it.name }
-        assertEquals(allPatches.size, names.size)
-        assertEquals(allPatches.size, names.toSet().size)
-        allPatches.forEach { p ->
+        assertEquals(14, flagshipSuites.size)
+        val names = flagshipSuites.mapNotNull { it.name }
+        assertEquals(flagshipSuites.size, names.size)
+        assertEquals(flagshipSuites.size, names.toSet().size)
+        flagshipSuites.forEach { p ->
             assertTrue(!p.description.isNullOrBlank(), "Missing description for ${p.name}")
+            if (p in optInPatches) {
+                assertTrue(!p.default, "Opt-in packaging patch ${p.name} must default to OFF.")
+            } else {
+                assertTrue(p.default, "Live-toggleable/core Netflix flagship suite ${p.name} must default to ON in Recommended.")
+            }
             val compat = p.compatibility?.singleOrNull()
             assertEquals(NetflixConstants.PACKAGE_NAME, compat?.packageName, "${p.name} missing compatibility for Netflix")
+        }
+        allPatches.forEach { p ->
+            val compat = p.compatibility?.singleOrNull()
+            assertEquals(NetflixConstants.PACKAGE_NAME, compat?.packageName, "Internal module missing compatibility for Netflix")
         }
     }
 

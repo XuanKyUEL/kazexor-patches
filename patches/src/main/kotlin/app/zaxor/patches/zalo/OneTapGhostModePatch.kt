@@ -10,12 +10,7 @@ package app.zaxor.patches.zalo
 
 import app.morphe.patcher.patch.patch
 
-@Suppress("unused")
-val oneTapGhostModePatch = patch(
-    name = "One-tap Ghost Mode",
-    description = "Master 1-tap stealth toggle in Zaxor Settings that enables all 6 privacy shields (read receipts, delivery receipts, typing, voice recording, story views, and online status) and restores your prior settings cleanly when turned off.",
-    default = true,
-) {
+internal val oneTapGhostModePatch = patch {
     compatibleWith(ZALO_COMPATIBILITY)
 
     dependsOn(nativeSignaturePatch)

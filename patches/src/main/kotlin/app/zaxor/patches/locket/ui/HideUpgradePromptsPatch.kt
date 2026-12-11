@@ -21,12 +21,7 @@ import app.zaxor.patches.locket.shared.hermes.HbcOpcodes
 import app.zaxor.patches.locket.shared.hermes.HermesMutation
 import app.zaxor.patches.locket.shared.LocketPolicyKernel
 
-@Suppress("unused")
-val hideUpgradePromptsPatch = patch(
-    name = "Hide upsell & referral banners",
-    description = "Hides Gold subscription banners, feature discovery popups, settings upsells, and rewarded referral prompts. [Toggle in Settings: Restart]",
-    default = true,
-) {
+internal val hideUpgradePromptsPatch = patch {
     compatibleWith(COMPATIBILITY_LOCKET)
     category(CATEGORY_FEED_PRIVACY)
 

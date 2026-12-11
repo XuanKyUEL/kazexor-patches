@@ -56,12 +56,7 @@ private val ALLOWED_PRIVACY_TEXTS = setOf("generic", "minimal", "dots")
  * completely in Stealth mode while keeping `contentIntent`, grouping, and channel intact.
  * Constraint: Zero hardcoded R8 names; live toggleable in Zaxor Locket Settings (default OFF).
  */
-@Suppress("unused")
-val notificationPrivacyShieldPatch = patch(
-    name = "Lockscreen push notification redactor",
-    description = "Masks sender names, DM text, captions, and preview thumbnails on incoming push notifications (Lockscreen-only or Always Stealth mode) while keeping notification taps working. [Toggle in Settings: Live, default OFF]",
-    default = true,
-) {
+internal val notificationPrivacyShieldPatch = patch {
     compatibleWith(COMPATIBILITY_LOCKET)
     category(CATEGORY_FEED_PRIVACY)
 

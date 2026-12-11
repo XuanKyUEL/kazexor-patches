@@ -50,12 +50,7 @@ private val ALLOWED_FRONT_FILTERS = setOf(
  *    Tap-to-Focus reticle right where the user tapped on the viewfinder.
  * 3. Adds a live EV quick-cycle button inside the camera viewfinder drawer.
  */
-@Suppress("unused")
-val cameraExposureAndFocusPatch = patch(
-    name = "Pro exposure (EV), focus ring & dual-lens filters",
-    description = "Adds live hardware EV exposure compensation (-2.0..+2.0 EV), a viewfinder EV button, an animated golden Tap-to-Focus reticle, and separate Front vs Back camera filter presets. [Toggle in Settings: Live]",
-    default = true,
-) {
+internal val cameraExposureAndFocusPatch = patch {
     compatibleWith(COMPATIBILITY_LOCKET)
     category(CATEGORY_CAMERA_MEDIA)
 

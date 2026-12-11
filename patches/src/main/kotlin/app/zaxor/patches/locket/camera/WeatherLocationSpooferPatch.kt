@@ -56,12 +56,7 @@ private val ALLOWED_WEATHER_CONDITIONS = setOf(
  * day/night flag, and custom place names (with 1-tap world city presets) directly into Locket's
  * native Weather & Location overlays live.
  */
-@Suppress("unused")
-val weatherLocationSpooferPatch = patch(
-    name = "Custom Weather & Location caption editor",
-    description = "Spoof custom temperature, weather condition icons, day/night state, and custom city names inside Locket's live Weather & Location overlays. [Toggle in Settings: Live, default OFF]",
-    default = true,
-) {
+internal val weatherLocationSpooferPatch = patch {
     compatibleWith(COMPATIBILITY_LOCKET)
     category(CATEGORY_CAMERA_MEDIA)
 

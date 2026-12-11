@@ -35,12 +35,7 @@ private const val DEFAULT_EMOJIS = "❤️ 🔥 😂 😭 💀"
  * (zero string-table mutation) and pins exact order (`suggestions_enabled = false`) when requested.
  * Constraint: Defaults OFF in `Locket Patches` Settings (Restart) so stock reaction ranking stays opt-in.
  */
-@Suppress("unused")
-val customQuickReactionsPatch = patch(
-    name = "Configurable quick-react emoji bar",
-    description = "Replaces the Moment quick-reaction bar with your own custom emojis. [Toggle in Settings: Restart (defaults OFF)]",
-    default = true,
-) {
+internal val customQuickReactionsPatch = patch {
     compatibleWith(COMPATIBILITY_LOCKET)
     category(CATEGORY_FEED_PRIVACY)
 

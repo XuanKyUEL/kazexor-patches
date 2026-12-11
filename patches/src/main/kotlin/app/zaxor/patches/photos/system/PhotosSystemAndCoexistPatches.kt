@@ -7,16 +7,18 @@
  * and visibly credit https://github.com/k4z3x0r/kazexor-patches.
  */
 // patches/src/main/kotlin/app/zaxor/patches/photos/system/PhotosSystemAndCoexistPatches.kt
-// Kotlin / Morphe Patcher 2.7 (JVM 11, Android API 26) / Clean-room KazeXor Coexistence, MicroG-RE, Account Persistence & System patches
+// Kotlin / Morphe Patcher 2.7 (JVM 11, Android API 26) / Clean-room Pixel Profile Engine, MicroG-RE + Account Fix, Clone, 6 Real Vector Adaptive Icons & Play Update Guard
 
 package app.zaxor.patches.photos.system
 
+import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
 import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.patch.classDefForEach
 import app.morphe.patcher.patch.document
 import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.patcher.patch.patch
+import app.morphe.patcher.patch.resourceFile
 import app.morphe.patcher.patch.stringOption
 import app.zaxor.patches.photos.settings.photosSettingsMenuPatch
 import app.zaxor.patches.photos.shared.GuardOutcome
@@ -43,16 +45,27 @@ import app.zaxor.patches.photos.shared.photosMethodsUsing
 import app.zaxor.patches.photos.shared.photosMutable
 import app.zaxor.patches.photos.shared.photosStringRef
 import com.android.tools.smali.dexlib2.AccessFlags
+import com.android.tools.smali.dexlib2.Opcode
+import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 import org.w3c.dom.Document
 import org.w3c.dom.Element
+import java.io.File
 
 private const val DEFAULT_CLONE_PKG = "com.google.android.apps.photos.x0r"
 private const val DEFAULT_APP_LABEL = "Photos X0R"
+private const val ICON_ALIAS_PREFIX = "com.google.android.apps.photos.zaxor.icon."
+private const val ACTION_MAIN = "android.intent.action.MAIN"
+private const val CATEGORY_LAUNCHER = "android.intent.category.LAUNCHER"
 private val PKG_REGEX = Regex("^[a-zA-Z][a-zA-Z0-9_]*(\\.[a-zA-Z][a-zA-Z0-9_]*)+$")
 
 private fun Document.allElements(tag: String): List<Element> {
     val nl = getElementsByTagName(tag)
     return (0 until nl.length).mapNotNull { nl.item(it) as? Element }
+}
+
+private fun Element.directChildren(tag: String): List<Element> {
+    val nl = childNodes
+    return (0 until nl.length).mapNotNull { nl.item(it) as? Element }.filter { it.tagName == tag }
 }
 
 private fun relocateIdentifier(name: String, newPkg: String): String = when {
@@ -62,33 +75,317 @@ private fun relocateIdentifier(name: String, newPkg: String): String = when {
     else -> "$newPkg.$name"
 }
 
+private fun qualifyClassName(raw: String): String = when {
+    raw.startsWith(".") -> "$PACKAGE_NAME$raw"
+    !raw.contains('.') -> "$PACKAGE_NAME.$raw"
+    else -> raw
+}
+
 // ---------------------------------------------------------------------------
-// 1. Floating X0R Quick-Access Pill
+// 1. Clean-Room Generation-Isolated Pixel Device Profile Engine
 // ---------------------------------------------------------------------------
+private val photosDeviceProfileOption = stringOption(
+    key = "deviceProfile",
+    default = "auto",
+    values = mapOf(
+        "Auto — Pixel XL 4K Unlimited Original (Recommended)" to "auto",
+        "Hybrid — Pixel XL 4K Unlimited + Pixel 10 Pro XL AI (1 App)" to "hybrid_4k_ai",
+        "Pixel XL (4K Unlimited Original Quality)" to "pixel_xl",
+        "Pixel 5 (Unlimited Storage Saver)" to "pixel_5",
+        "Pixel 9 Pro XL (Modern Pixel Editor & AI)" to "pixel_9_pro_xl",
+        "Pixel 10 Pro XL (Max AI 2025-2027 Studio — Keep Backup OFF)" to "pixel_10_pro_xl",
+        "Stock (Real Device — Passthrough)" to "stock",
+    ),
+    title = "Initial Pixel device profile",
+    description = "Auto-locks to generation-isolated Pixel XL 4K Unlimited Original Quality by default, or use Hybrid (4K Unlimited + Pixel 10 AI in 1 app; switchable live in Photos X0R).",
+    required = true,
+) { it in setOf("auto", "hybrid_4k_ai", "pixel_xl", "pixel_5", "pixel_9_pro_xl", "pixel_10_pro_xl", "stock") }
+
+private val PACKAGE_MANAGER_CAPABILITY_REDIRECTS = listOf(
+    PhotosPatchKernel.VirtualCallRedirect(
+        superClass = "Landroid/content/pm/PackageManager;",
+        methodName = "hasSystemFeature",
+        parameterTypes = listOf("Ljava/lang/String;"),
+        returnType = "Z",
+        staticBridge = "$HOOKS_CLASS->evaluateSystemFeature(Landroid/content/pm/PackageManager;Ljava/lang/String;)Z",
+    ),
+    PhotosPatchKernel.VirtualCallRedirect(
+        superClass = "Landroid/content/pm/PackageManager;",
+        methodName = "hasSystemFeature",
+        parameterTypes = listOf("Ljava/lang/String;", "I"),
+        returnType = "Z",
+        staticBridge = "$HOOKS_CLASS->evaluateSystemFeature(Landroid/content/pm/PackageManager;Ljava/lang/String;I)Z",
+    ),
+    PhotosPatchKernel.VirtualCallRedirect(
+        superClass = "Landroid/content/pm/PackageManager;",
+        methodName = "getSystemAvailableFeatures",
+        parameterTypes = emptyList(),
+        returnType = "[Landroid/content/pm/FeatureInfo;",
+        staticBridge = "$HOOKS_CLASS->filterAvailableSystemFeatures(Landroid/content/pm/PackageManager;)[Landroid/content/pm/FeatureInfo;",
+    ),
+)
+
+private val BUILD_IDENTITY_BRIDGES = mapOf(
+    "MANUFACTURER" to "$HOOKS_CLASS->resolveDeviceManufacturer(Ljava/lang/String;)Ljava/lang/String;",
+    "BRAND" to "$HOOKS_CLASS->resolveDeviceBrand(Ljava/lang/String;)Ljava/lang/String;",
+    "MODEL" to "$HOOKS_CLASS->resolveDeviceModel(Ljava/lang/String;)Ljava/lang/String;",
+    "DEVICE" to "$HOOKS_CLASS->resolveDeviceCodename(Ljava/lang/String;)Ljava/lang/String;",
+    "PRODUCT" to "$HOOKS_CLASS->resolveDeviceProduct(Ljava/lang/String;)Ljava/lang/String;",
+    "FINGERPRINT" to "$HOOKS_CLASS->resolveDeviceFingerprint(Ljava/lang/String;)Ljava/lang/String;",
+    "ID" to "$HOOKS_CLASS->resolveDeviceBuildId(Ljava/lang/String;)Ljava/lang/String;",
+    "TAGS" to "$HOOKS_CLASS->resolveDeviceBuildTags(Ljava/lang/String;)Ljava/lang/String;",
+    "TYPE" to "$HOOKS_CLASS->resolveDeviceBuildType(Ljava/lang/String;)Ljava/lang/String;",
+)
+
+private val AI_BUILD_IDENTITY_BRIDGES = BUILD_IDENTITY_BRIDGES + mapOf(
+    "MODEL" to "$HOOKS_CLASS->resolveAiDeviceModel(Ljava/lang/String;)Ljava/lang/String;",
+    "DEVICE" to "$HOOKS_CLASS->resolveAiDeviceCodename(Ljava/lang/String;)Ljava/lang/String;",
+)
+
+// Strict negative exclusion list: NEVER upgrade any Backup, Storage, Quota, Offer, or Google One class.
+private val HYBRID_BACKUP_EXCLUSION_MARKERS = listOf(
+    "PixelOffer",
+    "PixelExpirationData",
+    "freestorage",
+    "pixel_offer",
+    "Quota unlimited",
+    "unlimited storage",
+    "Storage quota",
+    "picker_backup_promo",
+    "bestByDefaultViewModel",
+    "backupSettingsDataViewModel",
+    "AB_OFF_HEADER",
+    "SELECTIVE_BACKUP_PROMO",
+    "XRAY_LUMOS",
+    "MgBannerTypeProvider",
+    "POPEligProvLogger",
+    "BackupSession",
+    "Account not found when loading G1",
+)
+
+// Strict positive allowlist of structural AI Editor / On-Device ML / Pixel Pro markers.
+private val HYBRID_AI_ALLOWLIST_MARKERS = listOf(
+    "debug.DEV_ONLY_DISABLE_ON_EDITOR_OPEN_MODEL_DOWNLOAD",
+    "Magic eraser",
+    "Fondue",
+    "BestTake",
+    "NixieModelUtils",
+    "DeepRestore",
+    "Unblur model",
+    "cpe_relighting",
+    "enable_groundhog",
+    "swissnet",
+    "FramerCalculator",
+    "Cinematic model",
+    "FaceNeXt",
+    "enable_sky_full_trigger",
+    "enable_phoenix",
+    "enable_snapper_video_boost",
+    "TFLITE_DYNAMITE",
+    "debug.photos.lens.non_pixel",
+    "preprocessing.cache",
+    "ExportFrameHintCtrlr",
+    "debug.photos.try_8k_dec",
+    "ASTRO",
+    "relighting_tool",
+    "eraser_tool",
+    "kepler_cache",
+    "device_demo_mode",
+)
+
 @Suppress("unused")
-val photosFloatingSettingsPillPatch = patch(
-    name = "Floating X0R quick-access pill",
-    description = "Shows a draggable frosted 'X0R' quick-access pill inside Google Photos with persisted coordinates (zero overlay permission).",
+val photosDeviceProfileSpoofPatch = patch(
+    name = "Spoof Pixel device profile",
+    description = "Auto-locks to generation-isolated Pixel XL (4K Unlimited Original Quality) by default across android.os.Build and all 3 PackageManager APIs, with Single-App Hybrid 4K+Pixel 10 AI split-identity routing for AI Editor/ML callers while excluding Media3/ExoPlayer/CameraX/WorkManager.",
     default = true,
 ) {
     compatibleWith(COMPATIBILITY_PHOTOS)
     category(CATEGORY_SYSTEM)
     dependsOn(photosSettingsMenuPatch)
     extendWith(EXTENSION_FILE)
+    photosDeviceProfileOption()
 
     execute {
-        markPhotosFeatureApplied(PhotosFeatureId.FLOATING_SETTINGS_PILL)
+        markPhotosFeatureApplied(PhotosFeatureId.DEVICE_PROFILE_SPOOF)
+        applyPhotosDefault("photos_device_profile", photosDeviceProfileOption.value ?: "auto")
+
+        // 1a. Structurally discover PixelGeneration enum, its unlimitedStorage/modernAi booleans,
+        //     its provider interface, and Pixel Pro AI model-check classes (zero hardcoded obfuscation).
+        var pixelGenType: String? = null
+        var unlimitedStorageField: String? = null
+        var modernAiField: String? = null
+        classDefForEach { cls ->
+            if (pixelGenType != null || cls.type.startsWith(EXTENSION_PREFIX)) return@classDefForEach
+            if (!AccessFlags.ENUM.isSet(cls.accessFlags)) return@classDefForEach
+            if (!cls.photosHasString("com.google.android.apps.photos.NEXUS_PRELOAD") ||
+                !cls.photosHasString("com.google.android.feature.PIXEL_2025_EXPERIENCE")
+            ) {
+                return@classDefForEach
+            }
+            pixelGenType = cls.type
+            val ctor = cls.methods.firstOrNull { m ->
+                m.name == "<init>" &&
+                    m.parameterTypes.map(CharSequence::toString) == listOf(
+                        "Ljava/lang/String;", "I", "Ljava/lang/String;", "Z", "Z", "Z",
+                    )
+            }
+            val boolFields = ctor?.implementation?.instructions
+                ?.filter { it.opcode == Opcode.IPUT_BOOLEAN }
+                ?.mapNotNull { it.photosFieldRef()?.name }
+                .orEmpty()
+            if (boolFields.size >= 3) {
+                unlimitedStorageField = boolFields[1]
+                modernAiField = boolFields[2]
+            }
+        }
+
+        var pixelProviderType: String? = null
+        var pixelProviderGetGenMethod: String? = null
+        if (pixelGenType != null) {
+            classDefForEach { cls ->
+                if (pixelProviderType != null || cls.type.startsWith(EXTENSION_PREFIX)) return@classDefForEach
+                if (!AccessFlags.INTERFACE.isSet(cls.accessFlags)) return@classDefForEach
+                val getGen = cls.methods.firstOrNull { it.parameterTypes.isEmpty() && it.returnType == pixelGenType }
+                val hasBool = cls.methods.any { it.parameterTypes.isEmpty() && it.returnType == "Z" }
+                if (getGen != null && hasBool) {
+                    pixelProviderType = cls.type
+                    pixelProviderGetGenMethod = getGen.name
+                }
+            }
+        }
+
+        val aiBuildOverrideClasses = mutableSetOf<String>()
+        classDefForEach { cls ->
+            if (cls.type.startsWith(EXTENSION_PREFIX)) return@classDefForEach
+            val isPixelProAiChecker = cls.photosHasString("device_demo_mode") &&
+                cls.photosHasString("com.google.android.apps.photos.retaildemo.is_pixel_retail_mode") &&
+                pixelGenType != null &&
+                cls.methods.any { m ->
+                    m.returnType == "Z" &&
+                        m.parameterTypes.map(CharSequence::toString) == listOf(pixelGenType, pixelGenType)
+                }
+            val isPixel9FeatureGate = cls.photosHasString("Pixel 9 Pro XL") &&
+                cls.photosHasString("photos.fus_filter_out_screenshots")
+            if (isPixelProAiChecker || isPixel9FeatureGate) {
+                aiBuildOverrideClasses += cls.type
+            }
+        }
+
+        // 1b. PackageManager capability matrix & Build.* split-identity wrapping
+        PhotosPatchKernel.redirectVirtualCallsToStatic(PACKAGE_MANAGER_CAPABILITY_REDIRECTS)
+        PhotosPatchKernel.wrapStaticStringFieldReads(
+            definingClass = "Landroid/os/Build;",
+            fieldToStaticBridge = BUILD_IDENTITY_BRIDGES,
+            excludePredicate = { PhotosPatchKernel.isBuildSpoofExcludedClass(it) || it in aiBuildOverrideClasses },
+        )
+        if (aiBuildOverrideClasses.isNotEmpty()) {
+            PhotosPatchKernel.wrapStaticStringFieldReads(
+                definingClass = "Landroid/os/Build;",
+                fieldToStaticBridge = AI_BUILD_IDENTITY_BRIDGES,
+                excludePredicate = { it !in aiBuildOverrideClasses },
+            )
+        }
+
+        // 1c. Single-App Hybrid AI-only PixelGeneration post-hook (allowlisted AI/ML classes only;
+        //     Backup/Storage/Quota/Offer classes are strictly untouched and keep PIXEL_2016 4K Unlimited).
+        val genType = pixelGenType
+        val provType = pixelProviderType
+        val getGenName = pixelProviderGetGenMethod
+        if (genType != null && provType != null && getGenName != null) {
+            val aiGenClasses = mutableListOf<String>()
+            classDefForEach { cls ->
+                if (PhotosPatchKernel.isInternalKazeXorClass(cls.type)) return@classDefForEach
+                if (cls.interfaces.any { it == provType }) return@classDefForEach
+
+                var callsGetGen = false
+                var callsOrdinal = false
+                var readsUnlimitedStorage = false
+                var readsModernAi = false
+                var hitsBackupExclusion = false
+                var hitsAiAllowlist = cls.type in aiBuildOverrideClasses
+
+                for (m in cls.methods) {
+                    val insns = m.implementation?.instructions ?: continue
+                    for (insn in insns) {
+                        val mRef = insn.photosMethodRef()
+                        if (mRef != null) {
+                            if (mRef.definingClass == provType && mRef.name == getGenName &&
+                                mRef.parameterTypes.isEmpty() && mRef.returnType == genType
+                            ) {
+                                callsGetGen = true
+                            } else if (mRef.definingClass == genType && mRef.name == "ordinal" &&
+                                mRef.parameterTypes.isEmpty() && mRef.returnType == "I"
+                            ) {
+                                callsOrdinal = true
+                            }
+                        }
+                        val fRef = insn.photosFieldRef()
+                        if (fRef != null && fRef.definingClass == genType && fRef.type == "Z") {
+                            if (unlimitedStorageField != null && fRef.name == unlimitedStorageField) {
+                                readsUnlimitedStorage = true
+                            }
+                            if (modernAiField != null && fRef.name == modernAiField) {
+                                readsModernAi = true
+                            }
+                        }
+                        val s = insn.photosStringRef()
+                        if (s != null) {
+                            if (!hitsBackupExclusion && HYBRID_BACKUP_EXCLUSION_MARKERS.any { s.contains(it) }) {
+                                hitsBackupExclusion = true
+                            }
+                            if (!hitsAiAllowlist && HYBRID_AI_ALLOWLIST_MARKERS.any { s.contains(it) }) {
+                                hitsAiAllowlist = true
+                            }
+                        }
+                    }
+                }
+
+                if (callsGetGen && !readsUnlimitedStorage && !hitsBackupExclusion &&
+                    (callsOrdinal || readsModernAi || hitsAiAllowlist)
+                ) {
+                    aiGenClasses += cls.type
+                }
+            }
+
+            for (clsType in aiGenClasses) {
+                val mutCls = mutableClassDefBy(clsType)
+                for (mutMethod in mutCls.methods) {
+                    val insns = mutMethod.implementation?.instructions?.toList() ?: continue
+                    for (i in insns.indices.reversed()) {
+                        val insn = insns[i]
+                        if (insn.opcode != Opcode.INVOKE_INTERFACE && insn.opcode != Opcode.INVOKE_INTERFACE_RANGE) continue
+                        val ref = insn.photosMethodRef() ?: continue
+                        if (ref.definingClass != provType || ref.name != getGenName ||
+                            ref.parameterTypes.isNotEmpty() || ref.returnType != genType
+                        ) {
+                            continue
+                        }
+                        val next = insns.getOrNull(i + 1) ?: continue
+                        if (next.opcode != Opcode.MOVE_RESULT_OBJECT) continue
+                        val reg = (next as? OneRegisterInstruction)?.registerA ?: continue
+                        mutMethod.addInstructions(
+                            i + 2,
+                            """
+                                invoke-static/range { v$reg .. v$reg }, $HOOKS_CLASS->resolveAiPixelGeneration(Ljava/lang/Object;)Ljava/lang/Object;
+                                move-result-object v$reg
+                                check-cast v$reg, $genType
+                            """.trimIndent(),
+                        )
+                    }
+                }
+            }
+        }
     }
 }
 
 // ---------------------------------------------------------------------------
-// 2. Fix Selected Account Persistence
+// 2. Unified GmsCore / MicroG-RE Support (+ Built-in Account Persistence Fix)
 // ---------------------------------------------------------------------------
 @Suppress("unused")
-val photosFixSelectedAccountPatch = patch(
-    name = "Preserve active MicroG account across restarts",
-    description = "Prevents Google Photos from clearing the selected Google account after cold start when running under MicroG-RE (live toggleable in Photos X0R).",
-    default = true,
+val photosGmsCoreSupportPatch = patch(
+    name = "GmsCore / MicroG-RE support",
+    description = "Routes Google Play Services bindings, permissions, push actions, and signature checks through MicroG-RE (app.revanced.android.gms) for non-root installs, and preserves the active MicroG Google account across cold restarts.",
+    default = false,
 ) {
     compatibleWith(COMPATIBILITY_PHOTOS)
     category(CATEGORY_SYSTEM)
@@ -96,9 +393,10 @@ val photosFixSelectedAccountPatch = patch(
     extendWith(EXTENSION_FILE)
 
     execute {
+        markPhotosFeatureApplied(PhotosFeatureId.GMSCORE_SUPPORT)
         markPhotosFeatureApplied(PhotosFeatureId.FIX_SELECTED_ACCOUNT)
 
-        // 2a. Guard AccountValidityMonitor CheckAccountTask dispatch
+        // 2a. Preserve active MicroG account across cold restarts (AccountValidityMonitor + FrictionlessEligibility)
         var monitorHooked = false
         classDefForEach { cls ->
             if (monitorHooked || cls.type.startsWith(EXTENSION_PREFIX)) return@classDefForEach
@@ -140,7 +438,6 @@ val photosFixSelectedAccountPatch = patch(
             }
         }
 
-        // 2b. Guard Frictionless eligibility fallback so MicroG status never clears the chosen account
         var frctHooked = false
         classDefForEach { cls ->
             if (frctHooked || cls.type.startsWith(EXTENSION_PREFIX)) return@classDefForEach
@@ -173,30 +470,11 @@ val photosFixSelectedAccountPatch = patch(
                 }
             }
         }
-
         if (!monitorHooked && !frctHooked) {
             throw PatchException("Photos: AccountValidityMonitor and FrictionlessEligibility hooks not found.")
         }
-    }
-}
 
-// ---------------------------------------------------------------------------
-// 3. GmsCore / MicroG-RE Support
-// ---------------------------------------------------------------------------
-@Suppress("unused")
-val photosGmsCoreSupportPatch = patch(
-    name = "GmsCore / MicroG-RE support",
-    description = "Routes Google Play Services bindings, permissions, push actions, and signature checks through MicroG-RE (app.revanced.android.gms) for non-root installs.",
-    default = false,
-) {
-    compatibleWith(COMPATIBILITY_PHOTOS)
-    category(CATEGORY_SYSTEM)
-    dependsOn(photosSettingsMenuPatch, photosFixSelectedAccountPatch)
-    extendWith(EXTENSION_FILE)
-
-    execute {
-        markPhotosFeatureApplied(PhotosFeatureId.GMSCORE_SUPPORT)
-
+        // 2b. MicroG-RE manifest permissions, queries & spoof metadata
         document("AndroidManifest.xml").use { manifest ->
             val root = manifest.documentElement
             val app = manifest.allElements("application").single()
@@ -208,9 +486,6 @@ val photosGmsCoreSupportPatch = patch(
                 }
                 for (attr in attrs) {
                     val cur = el.getAttribute(attr)
-                    // MicroG-RE broadcasts com.google.android.gms.phenotype.UPDATE without holding stock
-                    // GMS's signature-level PHENOTYPE_UPDATE_BROADCAST permission; drop that guard on
-                    // receivers so Heterodyne flag/MDD refreshes actually reach Photos.
                     if (el.tagName == "receiver" && attr == "android:permission" &&
                         cur == "com.google.android.gms.permission.PHENOTYPE_UPDATE_BROADCAST"
                     ) {
@@ -276,7 +551,7 @@ val photosGmsCoreSupportPatch = patch(
 }
 
 // ---------------------------------------------------------------------------
-// 4. Install beside stock Google Photos (Side-by-Side Clone, Opt-In)
+// 3. Install beside stock Google Photos (Side-by-Side Clone, Opt-In)
 // ---------------------------------------------------------------------------
 private val photosClonePackageOption = stringOption(
     key = "clonePackageName",
@@ -289,7 +564,7 @@ private val photosClonePackageOption = stringOption(
 @Suppress("unused")
 val photosChangePackageNamePatch = patch(
     name = "Install beside stock Photos (Clone)",
-    description = "Renames package name, all provider authorities (including Samsung media-sync and Locked Folder), permissions, task affinities, and internal DEX literals so Photos X0R installs side-by-side with system Google Photos.",
+    description = "Renames package name, all provider authorities (including Samsung media-sync, Locked Folder & CleanShare), permissions, task affinities, and internal DEX literals so Photos X0R installs side-by-side with system Google Photos.",
     default = false,
 ) {
     compatibleWith(COMPATIBILITY_PHOTOS)
@@ -380,9 +655,6 @@ val photosChangePackageNamePatch = patch(
         val renamedMap = runState.cloneRenamedMap
         val targetPkg = runState.cloneTargetPkg
         PhotosPatchKernel.rewriteDexStringLiterals(
-            // Preserve the upstream Phenotype & MDD Heterodyne config package name ("com.google.android.apps.photos")
-            // inside PhenotypeFlagCommitter and Persephone MDD ClientFileGroup populators so on-demand editor
-            // models (e.g. Portrait blur) still resolve their Heterodyne configs under side-by-side Clone installs.
             skipMethod = { m ->
                 val insns = m.implementation?.instructions
                 if (insns == null) {
@@ -421,8 +693,28 @@ val photosChangePackageNamePatch = patch(
 }
 
 // ---------------------------------------------------------------------------
-// 5. Custom App Name & Branding Style (Opt-In)
+// 4. Custom App Name & 6 Real Clean-Room Vector Adaptive Launcher Icons (Opt-In)
 // ---------------------------------------------------------------------------
+private data class VectorIconPreset(
+    val key: String,
+    val alias: String,
+    val bgColor: String,
+    val ringColor: String,
+    val bladeA: String,
+    val bladeB: String,
+    val bladeC: String,
+    val bladeD: String,
+    val coreColor: String,
+)
+
+private val CUSTOM_VECTOR_PRESETS = listOf(
+    VectorIconPreset("prism", "Prism", "#FF0B1020", "#FF38BDF8", "#FF4285F4", "#FF34A853", "#FFFBBC04", "#FFA855F7", "#FFFFFFFF"),
+    VectorIconPreset("amoled", "Amoled", "#FF000000", "#FF334155", "#FFFFFFFF", "#FF38BDF8", "#FFE2E8F0", "#FF0EA5E9", "#FF000000"),
+    VectorIconPreset("emerald", "Emerald", "#FF06211B", "#FF10B981", "#FF34D399", "#FF059669", "#FF6EE7B7", "#FF047857", "#FFECFDF5"),
+    VectorIconPreset("indigo", "Indigo", "#FF12102B", "#FF818CF8", "#FF6366F1", "#FFC084FC", "#FF38BDF8", "#FFEC4899", "#FFF8FAFC"),
+    VectorIconPreset("stealth", "Stealth", "#FF1E2430", "#FF475569", "#FF94A3B8", "#FF64748B", "#FFCBD5E1", "#FF475569", "#FF0F172A"),
+)
+
 private val photosAppNameOption = stringOption(
     key = "appName",
     default = DEFAULT_APP_LABEL,
@@ -431,26 +723,88 @@ private val photosAppNameOption = stringOption(
     required = true,
 ) { !it.isNullOrBlank() && it.length <= 40 }
 
-private val photosBrandingStyleOption = stringOption(
-    key = "brandingStyle",
-    default = "stock",
+private val photosIconPresetOption = stringOption(
+    key = "iconPreset",
+    default = "prism",
     values = mapOf(
         "Stock Pinwheel" to "stock",
-        "Violet Pinwheel" to "violet",
-        "Teal Pinwheel" to "teal",
-        "Indigo Pinwheel" to "indigo",
-        "Slate Pinwheel" to "slate",
-        "Hand-Drawn Style" to "hand_drawn",
+        "KazeXor Prism Aperture (Default)" to "prism",
+        "AMOLED Pure Black" to "amoled",
+        "Emerald Optical" to "emerald",
+        "Cyber Indigo" to "indigo",
+        "Stealth Gallery" to "stealth",
     ),
-    title = "Custom branding style",
-    description = "Optional custom branding style (violet / teal / indigo / slate pinwheel, hand-drawn style).",
+    title = "Initial launcher icon preset",
+    description = "Real clean-room Adaptive Vector Launcher Icon (also switchable live inside Photos X0R).",
     required = true,
-) { it in setOf("stock", "violet", "teal", "indigo", "slate", "hand_drawn") }
+) { it in setOf("stock", "prism", "amoled", "emerald", "indigo", "stealth") }
+
+private fun buildVectorBgXml(color: String) = """
+    <?xml version="1.0" encoding="utf-8"?>
+    <vector xmlns:android="http://schemas.android.com/apk/res/android"
+        android:width="108dp"
+        android:height="108dp"
+        android:viewportWidth="108"
+        android:viewportHeight="108">
+        <path android:fillColor="$color" android:pathData="M0,0h108v108h-108z" />
+    </vector>
+""".trimIndent() + "\n"
+
+private fun buildVectorFgXml(p: VectorIconPreset) = """
+    <?xml version="1.0" encoding="utf-8"?>
+    <vector xmlns:android="http://schemas.android.com/apk/res/android"
+        android:width="108dp"
+        android:height="108dp"
+        android:viewportWidth="108"
+        android:viewportHeight="108">
+        <path android:fillColor="${p.ringColor}" android:fillAlpha="0.28"
+            android:pathData="M54,22A32,32 0 1,0 54,86A32,32 0 1,0 54,22Z" />
+        <path android:fillColor="${p.bladeA}"
+            android:pathData="M54,27L71,44L54,54L44,37Z" />
+        <path android:fillColor="${p.bladeB}"
+            android:pathData="M81,54L64,71L54,54L71,44Z" />
+        <path android:fillColor="${p.bladeC}"
+            android:pathData="M54,81L37,64L54,54L64,71Z" />
+        <path android:fillColor="${p.bladeD}"
+            android:pathData="M27,54L44,37L54,54L37,64Z" />
+        <path android:fillColor="${p.coreColor}"
+            android:pathData="M54,46A8,8 0 1,0 54,62A8,8 0 1,0 54,46Z" />
+    </vector>
+""".trimIndent() + "\n"
+
+private fun buildVectorMonoXml() = """
+    <?xml version="1.0" encoding="utf-8"?>
+    <vector xmlns:android="http://schemas.android.com/apk/res/android"
+        android:width="108dp"
+        android:height="108dp"
+        android:viewportWidth="108"
+        android:viewportHeight="108">
+        <path android:fillColor="#FFFFFFFF"
+            android:pathData="M54,27L71,44L54,54L44,37Z M81,54L64,71L54,54L71,44Z M54,81L37,64L54,54L64,71Z M27,54L44,37L54,54L37,64Z" />
+    </vector>
+""".trimIndent() + "\n"
+
+private fun buildAdaptiveIconXml(base: String) = """
+    <?xml version="1.0" encoding="utf-8"?>
+    <adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
+        <background android:drawable="@drawable/${base}_bg" />
+        <foreground android:drawable="@drawable/${base}_fg" />
+        <monochrome android:drawable="@drawable/${base}_mono" />
+    </adaptive-icon>
+""".trimIndent() + "\n"
+
+private fun buildLegacyIconXml(base: String) = """
+    <?xml version="1.0" encoding="utf-8"?>
+    <layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+        <item android:drawable="@drawable/${base}_bg" />
+        <item android:drawable="@drawable/${base}_fg" />
+    </layer-list>
+""".trimIndent() + "\n"
 
 @Suppress("unused")
-val photosCustomAppNamePatch = patch(
-    name = "Custom app name",
-    description = "Customizes Google Photos' launcher display label (default: Photos X0R) and optional branding style (violet / teal / indigo / slate / hand-drawn).",
+val photosCustomAppNameAndIconsPatch = patch(
+    name = "Custom app name & launcher icons",
+    description = "Customizes Google Photos' launcher display label (default: Photos X0R) and bundles 6 clean-room Vector Adaptive Launcher Icons (Stock, KazeXor Prism, AMOLED Pure Black, Emerald Optical, Cyber Indigo, Stealth Gallery) with Material You monochrome layers and live icon switching inside Photos X0R.",
     default = false,
 ) {
     compatibleWith(COMPATIBILITY_PHOTOS)
@@ -458,17 +812,113 @@ val photosCustomAppNamePatch = patch(
     dependsOn(photosSettingsMenuPatch)
     extendWith(EXTENSION_FILE)
     photosAppNameOption()
-    photosBrandingStyleOption()
+    photosIconPresetOption()
 
     execute {
         markPhotosFeatureApplied(PhotosFeatureId.CUSTOM_APP_NAME)
-        applyPhotosDefault("photos_branding_style", photosBrandingStyleOption.value ?: "stock")
+        val presetKey = photosIconPresetOption.value ?: "prism"
+        applyPhotosDefault("photos_icon_preset", presetKey)
+
+        // 4a. Write clean-room vector adaptive icon resources (zero binary bloat, crisp at all DPIs)
+        val resRoot = resourceFile("res")
+        val drawableDir = File(resRoot, "drawable").also { it.mkdirs() }
+        val adaptiveDir = File(resRoot, "drawable-anydpi-v26").also { it.mkdirs() }
+
+        for (p in CUSTOM_VECTOR_PRESETS) {
+            val base = "zaxor_photos_icon_${p.key}"
+            File(drawableDir, "${base}_bg.xml").writeText(buildVectorBgXml(p.bgColor))
+            File(drawableDir, "${base}_fg.xml").writeText(buildVectorFgXml(p))
+            File(drawableDir, "${base}_mono.xml").writeText(buildVectorMonoXml())
+            File(drawableDir, "$base.xml").writeText(buildLegacyIconXml(base))
+            File(adaptiveDir, "$base.xml").writeText(buildAdaptiveIconXml(base))
+        }
+
+        // 4b. Rewrite app label & declare 6 live-switchable MAIN/LAUNCHER activity-aliases
         val label = (photosAppNameOption.value ?: DEFAULT_APP_LABEL).trim()
         val stockLabels = setOf("@string/photos_launchericon_label", "@string/photos_theme_google_photos")
+
         document("AndroidManifest.xml").use { manifest ->
+            val application = manifest.allElements("application").single()
             for (el in manifest.allElements("*")) {
                 if (el.getAttribute("android:label") in stockLabels) {
                     el.setAttribute("android:label", label)
+                }
+            }
+
+            if (presetKey != "stock") {
+                val chosenDrawable = "@drawable/zaxor_photos_icon_$presetKey"
+                if (application.hasAttribute("android:icon")) {
+                    application.setAttribute("android:icon", chosenDrawable)
+                }
+                if (application.hasAttribute("android:roundIcon")) {
+                    application.setAttribute("android:roundIcon", chosenDrawable)
+                }
+            }
+
+            // Dynamically locate the existing MAIN + LAUNCHER component (works for both <activity> and <activity-alias>)
+            val candidates = application.directChildren("activity-alias") + application.directChildren("activity")
+            var stockLauncherEl: Element? = null
+            var launcherCategoryNode: Element? = null
+            for (el in candidates) {
+                for (filter in el.directChildren("intent-filter")) {
+                    val hasMain = filter.directChildren("action").any { it.getAttribute("android:name") == ACTION_MAIN }
+                    val catLauncher = filter.directChildren("category").firstOrNull { it.getAttribute("android:name") == CATEGORY_LAUNCHER }
+                    if (hasMain && catLauncher != null) {
+                        stockLauncherEl = el
+                        launcherCategoryNode = catLauncher
+                        break
+                    }
+                }
+                if (stockLauncherEl != null) break
+            }
+
+            if (stockLauncherEl != null && launcherCategoryNode != null) {
+                launcherCategoryNode.parentNode?.removeChild(launcherCategoryNode)
+
+                val targetActivity = if (stockLauncherEl.tagName == "activity-alias") {
+                    qualifyClassName(stockLauncherEl.getAttribute("android:targetActivity"))
+                } else {
+                    qualifyClassName(stockLauncherEl.getAttribute("android:name"))
+                }
+                val stockIcon = stockLauncherEl.getAttribute("android:icon")
+                    .ifEmpty { application.getAttribute("android:icon") }
+                val stockRoundIcon = stockLauncherEl.getAttribute("android:roundIcon")
+                    .ifEmpty { application.getAttribute("android:roundIcon").ifEmpty { stockIcon } }
+                val shortcutsMeta = stockLauncherEl.directChildren("meta-data")
+                    .firstOrNull { it.getAttribute("android:name") == "android.app.shortcuts" }
+
+                val allPresets = buildList {
+                    add(Triple("stock", "Stock", stockIcon to stockRoundIcon))
+                    for (p in CUSTOM_VECTOR_PRESETS) {
+                        val ref = "@drawable/zaxor_photos_icon_${p.key}"
+                        add(Triple(p.key, p.alias, ref to ref))
+                    }
+                }
+
+                var anchor: org.w3c.dom.Node = stockLauncherEl
+                for ((key, aliasSuffix, icons) in allPresets) {
+                    val aliasEl = manifest.createElement("activity-alias")
+                    aliasEl.setAttribute("android:name", ICON_ALIAS_PREFIX + aliasSuffix)
+                    aliasEl.setAttribute("android:targetActivity", targetActivity)
+                    aliasEl.setAttribute("android:enabled", (key == presetKey).toString())
+                    aliasEl.setAttribute("android:exported", "true")
+                    aliasEl.setAttribute("android:label", label)
+                    if (icons.first.isNotEmpty()) aliasEl.setAttribute("android:icon", icons.first)
+                    if (icons.second.isNotEmpty()) aliasEl.setAttribute("android:roundIcon", icons.second)
+
+                    val filter = manifest.photosEl(
+                        "intent-filter",
+                        children = listOf(
+                            manifest.photosEl("action", "android:name" to ACTION_MAIN),
+                            manifest.photosEl("category", "android:name" to CATEGORY_LAUNCHER),
+                        ),
+                    )
+                    aliasEl.appendChild(filter)
+                    if (shortcutsMeta != null) {
+                        aliasEl.appendChild(shortcutsMeta.cloneNode(true))
+                    }
+                    application.insertBefore(aliasEl, anchor.nextSibling)
+                    anchor = aliasEl
                 }
             }
         }
@@ -476,12 +926,12 @@ val photosCustomAppNamePatch = patch(
 }
 
 // ---------------------------------------------------------------------------
-// 6. Disable Play Store Auto-Updates (Opt-In)
+// 5. Disable Play Store Auto-Updates (Opt-In — for non-Clone installs)
 // ---------------------------------------------------------------------------
 @Suppress("unused")
 val photosDisablePlayAutoUpdatesPatch = patch(
     name = "Disable Play Store auto-updates",
-    description = "Suppresses Google Play in-app update checks and version upgrade nags on patched Photos X0R builds.",
+    description = "Sets versionCode to Int.MAX_VALUE so Google Play never overwrites non-Clone patched Photos X0R builds.",
     default = false,
 ) {
     compatibleWith(COMPATIBILITY_PHOTOS)
@@ -494,103 +944,5 @@ val photosDisablePlayAutoUpdatesPatch = patch(
         document("AndroidManifest.xml").use { manifest ->
             manifest.documentElement.setAttribute("android:versionCode", Int.MAX_VALUE.toString())
         }
-    }
-}
-
-// ---------------------------------------------------------------------------
-// 7. CrashGuard & Redacted Diagnostic Logs
-// ---------------------------------------------------------------------------
-@Suppress("unused")
-val photosCrashHandlerLogsPatch = patch(
-    name = "CrashGuard & redacted logs",
-    description = "Installs CrashGuard Safe Mode and PII-redacted diagnostic logging (automatically stripping OAuth tokens, emails, and cookies) inside Photos X0R.",
-    default = true,
-) {
-    compatibleWith(COMPATIBILITY_PHOTOS)
-    category(CATEGORY_SYSTEM)
-    dependsOn(photosSettingsMenuPatch)
-    extendWith(EXTENSION_FILE)
-
-    execute {
-        markPhotosFeatureApplied(PhotosFeatureId.CRASH_HANDLER_LOGS)
-    }
-}
-
-// ---------------------------------------------------------------------------
-// 8. Clean-Room Generation-Isolated Pixel Device Profile Engine
-// ---------------------------------------------------------------------------
-private val photosDeviceProfileOption = stringOption(
-    key = "deviceProfile",
-    default = "auto",
-    values = mapOf(
-        "Auto — Pixel XL 4K Unlimited Original (Recommended)" to "auto",
-        "Pixel XL (4K Unlimited Original Quality)" to "pixel_xl",
-        "Pixel 5 (Unlimited Storage Saver)" to "pixel_5",
-        "Pixel 9 Pro XL (Modern Pixel Editor & AI)" to "pixel_9_pro_xl",
-        "Stock (Real Device — Passthrough)" to "stock",
-    ),
-    title = "Initial Pixel device profile",
-    description = "Auto-locks to generation-isolated Pixel XL 4K Unlimited Original Quality by default (switchable in Photos X0R).",
-    required = true,
-) { it in setOf("auto", "pixel_xl", "pixel_5", "pixel_9_pro_xl", "stock") }
-
-private val PACKAGE_MANAGER_CAPABILITY_REDIRECTS = listOf(
-    PhotosPatchKernel.VirtualCallRedirect(
-        superClass = "Landroid/content/pm/PackageManager;",
-        methodName = "hasSystemFeature",
-        parameterTypes = listOf("Ljava/lang/String;"),
-        returnType = "Z",
-        staticBridge = "$HOOKS_CLASS->evaluateSystemFeature(Landroid/content/pm/PackageManager;Ljava/lang/String;)Z",
-    ),
-    PhotosPatchKernel.VirtualCallRedirect(
-        superClass = "Landroid/content/pm/PackageManager;",
-        methodName = "hasSystemFeature",
-        parameterTypes = listOf("Ljava/lang/String;", "I"),
-        returnType = "Z",
-        staticBridge = "$HOOKS_CLASS->evaluateSystemFeature(Landroid/content/pm/PackageManager;Ljava/lang/String;I)Z",
-    ),
-    PhotosPatchKernel.VirtualCallRedirect(
-        superClass = "Landroid/content/pm/PackageManager;",
-        methodName = "getSystemAvailableFeatures",
-        parameterTypes = emptyList(),
-        returnType = "[Landroid/content/pm/FeatureInfo;",
-        staticBridge = "$HOOKS_CLASS->filterAvailableSystemFeatures(Landroid/content/pm/PackageManager;)[Landroid/content/pm/FeatureInfo;",
-    ),
-)
-
-private val BUILD_IDENTITY_BRIDGES = mapOf(
-    "MANUFACTURER" to "$HOOKS_CLASS->resolveDeviceManufacturer(Ljava/lang/String;)Ljava/lang/String;",
-    "BRAND" to "$HOOKS_CLASS->resolveDeviceBrand(Ljava/lang/String;)Ljava/lang/String;",
-    "MODEL" to "$HOOKS_CLASS->resolveDeviceModel(Ljava/lang/String;)Ljava/lang/String;",
-    "DEVICE" to "$HOOKS_CLASS->resolveDeviceCodename(Ljava/lang/String;)Ljava/lang/String;",
-    "PRODUCT" to "$HOOKS_CLASS->resolveDeviceProduct(Ljava/lang/String;)Ljava/lang/String;",
-    "FINGERPRINT" to "$HOOKS_CLASS->resolveDeviceFingerprint(Ljava/lang/String;)Ljava/lang/String;",
-    "ID" to "$HOOKS_CLASS->resolveDeviceBuildId(Ljava/lang/String;)Ljava/lang/String;",
-    "TAGS" to "$HOOKS_CLASS->resolveDeviceBuildTags(Ljava/lang/String;)Ljava/lang/String;",
-    "TYPE" to "$HOOKS_CLASS->resolveDeviceBuildType(Ljava/lang/String;)Ljava/lang/String;",
-)
-
-@Suppress("unused")
-val photosDeviceProfileSpoofPatch = patch(
-    name = "Spoof Pixel device profile",
-    description = "Auto-locks to generation-isolated Pixel XL (4K Unlimited Original Quality) by default across android.os.Build and all 3 PackageManager APIs while excluding Media3/ExoPlayer/CameraX/WorkManager so 4K video playback and uploads run at full native hardware speed.",
-    default = true,
-) {
-    compatibleWith(COMPATIBILITY_PHOTOS)
-    category(CATEGORY_SYSTEM)
-    dependsOn(photosSettingsMenuPatch)
-    extendWith(EXTENSION_FILE)
-    photosDeviceProfileOption()
-
-    execute {
-        markPhotosFeatureApplied(PhotosFeatureId.DEVICE_PROFILE_SPOOF)
-        applyPhotosDefault("photos_device_profile", photosDeviceProfileOption.value ?: "auto")
-
-        PhotosPatchKernel.redirectVirtualCallsToStatic(PACKAGE_MANAGER_CAPABILITY_REDIRECTS)
-        PhotosPatchKernel.wrapStaticStringFieldReads(
-            definingClass = "Landroid/os/Build;",
-            fieldToStaticBridge = BUILD_IDENTITY_BRIDGES,
-            excludePredicate = PhotosPatchKernel::isBuildSpoofExcludedClass,
-        )
     }
 }

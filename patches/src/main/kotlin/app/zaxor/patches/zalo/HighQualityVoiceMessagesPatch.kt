@@ -59,12 +59,7 @@ private object VoiceMetadataJsonFingerprint : Fingerprint(
     ),
 )
 
-@Suppress("unused")
-val highQualityVoiceMessagesPatch = patch(
-    name = "High-quality voice messages",
-    description = "Opt-in toggle in Zaxor Settings to upgrade AAC voice note recording from 16 kHz / 64 kbps to studio 44.1 kHz / 128 kbps.",
-    default = true,
-) {
+internal val highQualityVoiceMessagesPatch = patch {
     compatibleWith(ZALO_COMPATIBILITY)
 
     dependsOn(nativeSignaturePatch)

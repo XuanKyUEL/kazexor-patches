@@ -37,12 +37,7 @@ private val DELETE_FOR_ME_MARKER_FIELDS = setOf(
     "str_dialog_confirm_delete_msg_content",
 )
 
-@Suppress("unused")
-val instantDeleteEffectPatch = patch(
-    name = "Instant delete effect",
-    description = "Opt-in toggles in Zaxor Settings to skip the 'Delete for me' confirmation dialog & undo snackbar and play a smooth Thanos dust particle disintegration animation when deleting messages.",
-    default = true,
-) {
+internal val instantDeleteEffectPatch = patch {
     compatibleWith(ZALO_COMPATIBILITY)
 
     dependsOn(nativeSignaturePatch)

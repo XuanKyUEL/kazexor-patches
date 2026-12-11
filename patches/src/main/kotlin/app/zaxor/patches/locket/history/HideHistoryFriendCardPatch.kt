@@ -25,12 +25,7 @@ import app.zaxor.patches.locket.shared.LocketPolicyKernel
  * Hides "Add Friends" suggestion cards injected into the History feed and marks QR discovery and
  * add-by-username tips as already dismissed for a clean, distraction-free History stream.
  */
-@Suppress("unused")
-val hideHistoryFriendCardPatch = patch(
-    name = "Hide friend recommendation cards",
-    description = "Removes injected friend-suggestion cards from the History feed and dismisses nagging QR & username discovery tooltips. [Toggle in Settings: Restart]",
-    default = true,
-) {
+internal val hideHistoryFriendCardPatch = patch {
     compatibleWith(COMPATIBILITY_LOCKET)
     category(CATEGORY_FEED_PRIVACY)
 

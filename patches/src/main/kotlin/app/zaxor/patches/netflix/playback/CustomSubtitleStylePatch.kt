@@ -36,12 +36,7 @@ import com.android.tools.smali.dexlib2.iface.instruction.ReferenceInstruction
 import com.android.tools.smali.dexlib2.iface.reference.FieldReference
 import com.android.tools.smali.dexlib2.iface.reference.MethodReference
 
-@Suppress("unused")
-val customSubtitleStylePatch = patch(
-    name = "Custom subtitle styling",
-    description = "Overrides subtitle text color, font size (75%–175%), bottom vertical margin (2%–22%), font style (Bold/Serif/Mono), drop shadow / outline edge, and background opacity live inside Netflix X0R Settings. [Toggle in Settings: Live]",
-    default = false,
-) {
+internal val customSubtitleStylePatch = patch {
     category(CATEGORY_PLAYBACK)
     compatibleWith(COMPATIBILITY_NETFLIX)
     dependsOn(netflixSettingsMenuPatch)

@@ -105,14 +105,7 @@ private fun hookD8SafeVoidExits(
     method.addInstructions(0, entrySmali)
 }
 
-@Suppress("unused")
-val wallCommentGooglePhotosPatch = patch(
-    name = "Wall comment Google Photos picker",
-    description = "Adds a high-contrast, theme-adaptive Google Photos / Android System Photo Picker button " +
-        "next to the default gallery icon when commenting on Wall & Personal Profile posts and when " +
-        "creating new Wall posts (Issue #20).",
-    default = true,
-) {
+internal val wallCommentGooglePhotosPatch = patch {
     compatibleWith(ZALO_COMPATIBILITY)
 
     dependsOn(nativeSignaturePatch)

@@ -33,12 +33,7 @@ private object OsFontSyncEnabledFingerprint : Fingerprint(
     custom = { method, _ -> method.implementation!!.instructions.count() <= 30 },
 )
 
-@Suppress("unused")
-val customAppFontScalePatch = patch(
-    name = "Custom app font scale",
-    description = "Opt-in preset selector in Zaxor Settings (89%–160%) to override Zalo's global font scale ratio independently of Android system font size.",
-    default = true,
-) {
+internal val customAppFontScalePatch = patch {
     compatibleWith(ZALO_COMPATIBILITY)
 
     dependsOn(nativeSignaturePatch)

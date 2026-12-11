@@ -29,12 +29,7 @@ private val appUpdateStartUpdateFingerprint = Fingerprint(
     returnType = "V",
 )
 
-@Suppress("unused")
-val bypassForcedUpdatesPatch = patch(
-    name = "Skip mandatory version upgrade gates",
-    description = "Prevents forced update dialogs, Google Play in-app update flows, and automatic review prompts. [Toggle in Settings: Live (native Play update flow)]",
-    default = true,
-) {
+internal val bypassForcedUpdatesPatch = patch {
     compatibleWith(COMPATIBILITY_LOCKET)
     category(CATEGORY_FEED_PRIVACY)
 

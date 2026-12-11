@@ -59,12 +59,7 @@ private object PlayCoreCompleteUpdateFingerprint : Fingerprint(
     ),
 )
 
-@Suppress("unused")
-val hideUpdatePromptsPatch = patch(
-    name = "Hide Zalo update prompts",
-    description = "Suppresses Zalo's native in-app update reminders, red warning badges, and Play Core update prompts, toggleable in Zaxor Settings.",
-    default = true,
-) {
+internal val hideUpdatePromptsPatch = patch {
     compatibleWith(ZALO_COMPATIBILITY)
 
     dependsOn(nativeSignaturePatch)

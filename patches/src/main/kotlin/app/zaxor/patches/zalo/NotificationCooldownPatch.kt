@@ -27,12 +27,7 @@ private object NotificationCooldownPostFingerprint : Fingerprint(
     ),
 )
 
-@Suppress("unused")
-val notificationCooldownPatch = patch(
-    name = "Notification burst cooldown",
-    description = "Silences repeated sound and vibration bursts (FLAG_ONLY_ALERT_ONCE) when the same conversation sends rapid consecutive messages within a configurable cooldown window. Incoming calls are never muted.",
-    default = true,
-) {
+internal val notificationCooldownPatch = patch {
     compatibleWith(ZALO_COMPATIBILITY)
 
     dependsOn(nativeSignaturePatch)

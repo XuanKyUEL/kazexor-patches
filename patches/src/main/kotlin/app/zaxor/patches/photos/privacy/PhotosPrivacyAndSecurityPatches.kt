@@ -7,68 +7,33 @@
  * and visibly credit https://github.com/k4z3x0r/kazexor-patches.
  */
 // patches/src/main/kotlin/app/zaxor/patches/photos/privacy/PhotosPrivacyAndSecurityPatches.kt
-// Kotlin / Morphe Patcher 2.7 (JVM 11, Android API 26) / 6 Privacy, Security, EXIF, Share Sanitizer & Double-Back patches
+// Kotlin / Morphe Patcher 2.7 (JVM 11, Android API 26) / Clean Share + Auto-EXIF/GPS Guard & App Lock + Recents Privacy Shield
 
 package app.zaxor.patches.photos.privacy
 
 import app.morphe.patcher.patch.PatchException
+import app.morphe.patcher.patch.document
 import app.morphe.patcher.patch.patch
 import app.zaxor.patches.photos.settings.photosSettingsMenuPatch
-import app.zaxor.patches.photos.shared.PHOTOS_HOME_ACTIVITY_DESC
 import app.zaxor.patches.photos.shared.PhotosConstants.CATEGORY_PRIVACY
+import app.zaxor.patches.photos.shared.PhotosConstants.CLEAN_SHARE_PROVIDER_NAME
 import app.zaxor.patches.photos.shared.PhotosConstants.COMPATIBILITY_PHOTOS
 import app.zaxor.patches.photos.shared.PhotosConstants.EXTENSION_FILE
 import app.zaxor.patches.photos.shared.PhotosConstants.HOOKS_CLASS
-import app.zaxor.patches.photos.shared.PhotosConstants.WINDOW_CONTROLLER_CLASS
+import app.zaxor.patches.photos.shared.PhotosConstants.PACKAGE_NAME
 import app.zaxor.patches.photos.shared.PhotosFeatureId
 import app.zaxor.patches.photos.shared.PhotosPatchKernel
 import app.zaxor.patches.photos.shared.markPhotosFeatureApplied
+import app.zaxor.patches.photos.shared.photosEl
+import org.w3c.dom.Element
 
 // ---------------------------------------------------------------------------
-// 1. Biometric & PIN App Lock (Wave G Hardened — Immune to Master Pause & Safe Mode)
+// 1. Clean Share & EXIF Privacy Guard (Auto-Scrub EXIF/GPS on Share + SAF Lab + Link Sanitizer)
 // ---------------------------------------------------------------------------
 @Suppress("unused")
-val photosBiometricAppLockPatch = patch(
-    name = "Biometric & PIN app lock",
-    description = "Protects Google Photos with fail-closed BiometricPrompt (BIOMETRIC_STRONG) and salted PBKDF2-100k PIN lock with exponential lockout, opaque veil, and Android 13+ Predictive Back trap.",
-    default = false,
-) {
-    compatibleWith(COMPATIBILITY_PHOTOS)
-    category(CATEGORY_PRIVACY)
-    dependsOn(photosSettingsMenuPatch)
-    extendWith(EXTENSION_FILE)
-
-    execute {
-        markPhotosFeatureApplied(PhotosFeatureId.BIOMETRIC_APP_LOCK)
-    }
-}
-
-// ---------------------------------------------------------------------------
-// 2. Privacy Recents Shield (Owned FLAG_SECURE on Activity + Dialogs)
-// ---------------------------------------------------------------------------
-@Suppress("unused")
-val photosPrivacyRecentsShieldPatch = patch(
-    name = "Privacy recents shield",
-    description = "Blanks Google Photos thumbnails in Android Recents and prevents unauthorized captures using owned per-window FLAG_SECURE.",
-    default = false,
-) {
-    compatibleWith(COMPATIBILITY_PHOTOS)
-    category(CATEGORY_PRIVACY)
-    dependsOn(photosSettingsMenuPatch)
-    extendWith(EXTENSION_FILE)
-
-    execute {
-        markPhotosFeatureApplied(PhotosFeatureId.PRIVACY_RECENTS_SHIELD)
-    }
-}
-
-// ---------------------------------------------------------------------------
-// 3. EXIF & GPS Privacy Inspector & Lossless Scrubber Studio
-// ---------------------------------------------------------------------------
-@Suppress("unused")
-val photosExifPrivacyScrubberPatch = patch(
-    name = "EXIF & GPS privacy scrubber",
-    description = "Adds the EXIF Privacy Lab inside Photos X0R to inspect and losslessly strip GPS coordinates, camera metadata, XMP, IPTC, and post-EOI trailers from JPEG photos via Android SAF.",
+val photosCleanSharePrivacyPatch = patch(
+    name = "Clean share & EXIF privacy guard",
+    description = "Automatically strips GPS coordinates, camera EXIF, XMP, IPTC and Motion trailers losslessly whenever you share JPEG photos (preserving Orientation & ICC color via owned read-only PhotosCleanShareProvider), strips tracking parameters (utm_*, fbclid, gclid, si, igsh) from shared links, and adds the manual SAF EXIF Privacy Lab inside Photos X0R.",
     default = true,
 ) {
     compatibleWith(COMPATIBILITY_PHOTOS)
@@ -77,26 +42,36 @@ val photosExifPrivacyScrubberPatch = patch(
     extendWith(EXTENSION_FILE)
 
     execute {
+        markPhotosFeatureApplied(PhotosFeatureId.AUTO_SCRUB_EXIF_ON_SHARE)
         markPhotosFeatureApplied(PhotosFeatureId.EXIF_PRIVACY_SCRUBBER)
-    }
-}
-
-// ---------------------------------------------------------------------------
-// 4. Sanitize Shared Links (Intercepts Intent.createChooser call sites safely)
-// ---------------------------------------------------------------------------
-@Suppress("unused")
-val photosSanitizeSharedLinksPatch = patch(
-    name = "Sanitize shared links",
-    description = "Automatically strips tracking parameters (utm_*, fbclid, gclid, si, igsh) from outgoing share links when sharing from Google Photos.",
-    default = true,
-) {
-    compatibleWith(COMPATIBILITY_PHOTOS)
-    category(CATEGORY_PRIVACY)
-    dependsOn(photosSettingsMenuPatch)
-    extendWith(EXTENSION_FILE)
-
-    execute {
         markPhotosFeatureApplied(PhotosFeatureId.SANITIZE_SHARED_LINKS)
+
+        // Register owned non-exported read-only ContentProvider for clean-shared JPEGs (Clone-order safe)
+        document("AndroidManifest.xml").use { manifest ->
+            val rootPkg = manifest.documentElement.getAttribute("package").ifBlank { PACKAGE_NAME }
+            val application = manifest.getElementsByTagName("application").item(0) as? Element
+                ?: throw PatchException("Photos: AndroidManifest.xml missing <application> element.")
+            val providers = application.getElementsByTagName("provider")
+            var exists = false
+            for (i in 0 until providers.length) {
+                val el = providers.item(i) as? Element ?: continue
+                if (el.getAttribute("android:name") == CLEAN_SHARE_PROVIDER_NAME) {
+                    exists = true
+                    break
+                }
+            }
+            if (!exists) {
+                application.appendChild(
+                    manifest.photosEl(
+                        "provider",
+                        "android:name" to CLEAN_SHARE_PROVIDER_NAME,
+                        "android:authorities" to "$rootPkg.zaxor.cleanshare",
+                        "android:exported" to "false",
+                        "android:grantUriPermissions" to "true",
+                    ),
+                )
+            }
+        }
 
         val sites = PhotosPatchKernel.bindStaticCallFirstArgObserver(
             targetClass = "Landroid/content/Intent;",
@@ -112,12 +87,12 @@ val photosSanitizeSharedLinksPatch = patch(
 }
 
 // ---------------------------------------------------------------------------
-// 5. Double-Back Exit Guard (HomeActivity onBackPressed + API 33+ Predictive Back Proxy)
+// 2. App Lock & Recents Privacy Shield (Wave G Hardened — Immune to Master Pause & Safe Mode)
 // ---------------------------------------------------------------------------
 @Suppress("unused")
-val photosDoubleBackExitPatch = patch(
-    name = "Double-back exit guard",
-    description = "Requires pressing Back twice within 2 seconds on both the Home gallery and full-screen photo/video viewer before exiting (supports Android 13+ Predictive Back).",
+val photosAppLockPrivacyShieldPatch = patch(
+    name = "App lock & recents privacy shield",
+    description = "Protects Google Photos with fail-closed BiometricPrompt (BIOMETRIC_STRONG) + salted PBKDF2-100k PIN lock (exponential lockout, opaque veil, Android 13+ Predictive Back trap) and optional owned per-window FLAG_SECURE Recents thumbnail blanking (both independently toggleable in Photos X0R).",
     default = true,
 ) {
     compatibleWith(COMPATIBILITY_PHOTOS)
@@ -126,31 +101,8 @@ val photosDoubleBackExitPatch = patch(
     extendWith(EXTENSION_FILE)
 
     execute {
-        markPhotosFeatureApplied(PhotosFeatureId.DOUBLE_BACK_EXIT)
-        PhotosPatchKernel.bindActivityBackPressGuard(
-            startActivityDesc = PHOTOS_HOME_ACTIVITY_DESC,
-            guardClass = WINDOW_CONTROLLER_CLASS,
-            guardMethod = "shouldInterceptBackPress",
-            labelName = "zaxor_photos_allow_back",
-        )
-    }
-}
-
-// ---------------------------------------------------------------------------
-// 6. Storage & Cache Diagnostics Cleaner (includes .nomedia shield & low-RAM trim)
-// ---------------------------------------------------------------------------
-@Suppress("unused")
-val photosCacheDiagnosticsCleanerPatch = patch(
-    name = "Storage & cache cleaner",
-    description = "Adds an NIO symlink-safe cache analyzer and cleaner with automatic external-cache .nomedia shield and low-RAM expired thumbnail trim without touching user photos.",
-    default = true,
-) {
-    compatibleWith(COMPATIBILITY_PHOTOS)
-    category(CATEGORY_PRIVACY)
-    dependsOn(photosSettingsMenuPatch)
-    extendWith(EXTENSION_FILE)
-
-    execute {
-        markPhotosFeatureApplied(PhotosFeatureId.CACHE_DIAGNOSTICS_CLEANER)
+        markPhotosFeatureApplied(PhotosFeatureId.BIOMETRIC_APP_LOCK)
+        markPhotosFeatureApplied(PhotosFeatureId.PRIVACY_RECENTS_SHIELD)
+        markPhotosFeatureApplied(PhotosFeatureId.SAFE_DELETE_CLOUD_GUARD)
     }
 }

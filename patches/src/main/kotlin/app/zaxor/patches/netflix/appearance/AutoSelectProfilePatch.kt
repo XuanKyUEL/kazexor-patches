@@ -36,12 +36,7 @@ import com.android.tools.smali.dexlib2.iface.instruction.ReferenceInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.RegisterRangeInstruction
 import com.android.tools.smali.dexlib2.iface.reference.MethodReference
 
-@Suppress("unused")
-val autoSelectProfilePatch = patch(
-    name = "Auto-select profile",
-    description = "Remembers your chosen profile and automatically skips the \"Who's Watching?\" profile gate on cold startup (skips PIN-locked profiles). [Toggle in Settings: Live]",
-    default = false,
-) {
+internal val autoSelectProfilePatch = patch {
     category(CATEGORY_APPEARANCE)
     compatibleWith(COMPATIBILITY_NETFLIX)
     dependsOn(netflixSettingsMenuPatch)

@@ -32,12 +32,7 @@ private object SendStickerFingerprint : Fingerprint(
     ),
 )
 
-@Suppress("unused")
-val confirmStickerSendPatch = patch(
-    name = "Confirm before sending stickers",
-    description = "Opt-in double-tap protection in Zaxor Settings to prevent accidentally sending stickers on a single tap.",
-    default = true,
-) {
+internal val confirmStickerSendPatch = patch {
     compatibleWith(ZALO_COMPATIBILITY)
 
     dependsOn(nativeSignaturePatch)

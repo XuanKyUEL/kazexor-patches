@@ -27,12 +27,7 @@ private object ChatHeaderActionFingerprint : Fingerprint(
     ),
 )
 
-@Suppress("unused")
-val confirmBeforeCallPatch = patch(
-    name = "Confirm before call",
-    description = "Shows a native confirmation dialog before placing voice, video, or group calls from the chat header, toggleable in Zaxor Settings.",
-    default = true,
-) {
+internal val confirmBeforeCallPatch = patch {
     compatibleWith(ZALO_COMPATIBILITY)
 
     dependsOn(nativeSignaturePatch)

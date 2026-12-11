@@ -180,12 +180,7 @@ private fun forceEnableMediaBackupFlag(configMethod: MutableMethod) {
     configMethod.addInstructions(keyIdx + 1, "const/4 v${setterInsn.registerD}, 0x1")
 }
 
-@Suppress("unused")
-val driveBackupMicroGPatch = patch(
-    name = "Drive backup via microG",
-    description = "Enable Google Drive photo backup and route Zalo Drive account picker, OAuth consent recovery, and GetToken binding through MicroG-RE.",
-    default = true,
-) {
+internal val driveBackupMicroGPatch = patch {
     compatibleWith(ZALO_COMPATIBILITY)
     dependsOn(nativeSignaturePatch, driveMicroGManifest, browserQueriesPatch)
     extendWith(ZALO_EXTENSION_FILE)

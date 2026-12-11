@@ -10,12 +10,7 @@ package app.zaxor.patches.zalo
 
 import app.morphe.patcher.patch.patch
 
-@Suppress("unused")
-val inboxFilterChipsPatch = patch(
-    name = "Inbox filter chips",
-    description = "Adds a Liquid Glass horizontal filter bar (All, Unread, Direct, Groups, Strangers, OA) with live unread counters and local custom Chat Tags (Tem chat) at the top of Messages and in conversation long-press menus.",
-    default = true,
-) {
+internal val inboxFilterChipsPatch = patch {
     compatibleWith(ZALO_COMPATIBILITY)
 
     dependsOn(nativeSignaturePatch)

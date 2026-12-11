@@ -7,7 +7,7 @@
  * and visibly credit https://github.com/k4z3x0r/kazexor-patches.
  */
 // patches/src/main/kotlin/app/zaxor/patches/photos/feed/PhotosCleanAndAiPatches.kt
-// Kotlin / Morphe Patcher 2.7 (JVM 11, Android API 26) / Clean-room KazeXor Clean Feed, AI & Telemetry patches
+// Kotlin / Morphe Patcher 2.7 (JVM 11, Android API 26) / Clean-room KazeXor Clean Feed, AI, Bottom Nav & Telemetry patches
 
 package app.zaxor.patches.photos.feed
 
@@ -17,6 +17,7 @@ import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLa
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.replaceInstruction
 import app.morphe.patcher.patch.PatchException
+import app.morphe.patcher.patch.booleanOption
 import app.morphe.patcher.patch.classDefForEach
 import app.morphe.patcher.patch.deleteResource
 import app.morphe.patcher.patch.document
@@ -65,6 +66,18 @@ private val CREATE_AI_TITLE_RESOURCES = listOf(
     "photos_auratab_impl_shortcuts_remix_title",
     "photos_auratab_impl_shortcuts_remix_title_with_soba",
     "photos_auratab_impl_shortcuts_photo_to_video_title",
+)
+
+private val KNOWN_BOTTOM_NAV_TAB_RESOURCES = listOf(
+    "ask" to "tab_ask",
+    "ask" to "photos_home_tab_ask",
+    "create" to "tab_create",
+    "create" to "photos_home_tab_create",
+    "updates" to "tab_updates",
+    "updates" to "tab_sharing",
+    "collections" to "tab_collections",
+    "collections" to "tab_library",
+    "search" to "tab_search",
 )
 
 private val TELEMETRY_PRIVACY_RULE = PhotosPatchKernel.ManifestPrivacyRule(
@@ -235,12 +248,12 @@ val photosHideAiToolsPatch = patch(
 }
 
 // ---------------------------------------------------------------------------
-// 2. Hide Google One & storage promos (+ account menu storage upsell card)
+// 2. Unified Hide Promos, Upsells & Nags (Google One + Storage Card + Memories + Print Shop)
 // ---------------------------------------------------------------------------
 @Suppress("unused")
-val photosHideStoragePromosPatch = patch(
-    name = "Hide Google One & storage promos",
-    description = "Hides Google One upgrade offers, backup nags, winback banners, and the account menu storage upsell card (toggleable live in Photos X0R).",
+val photosHidePromosPatch = patch(
+    name = "Hide promos, upsells & nags",
+    description = "Hides Google One storage upgrade banners, account storage upsell cards, Memories/Creations 'Try this' nags, and photo-book/print shop offers with 3 independent live toggles in Photos X0R while preserving legal and storage-full alerts.",
     default = true,
 ) {
     compatibleWith(COMPATIBILITY_PHOTOS)
@@ -250,6 +263,9 @@ val photosHideStoragePromosPatch = patch(
 
     execute {
         markPhotosFeatureApplied(PhotosFeatureId.HIDE_STORAGE_PROMOS)
+        markPhotosFeatureApplied(PhotosFeatureId.HIDE_MEMORIES_NAGS)
+        markPhotosFeatureApplied(PhotosFeatureId.HIDE_MEMORIES_CAROUSEL)
+        markPhotosFeatureApplied(PhotosFeatureId.HIDE_PRINT_SHOP_OFFERS)
         ensurePhotosPromoRenderHooked()
 
         val cardTitleResId = resolvePhotosPublicResourceId("string", "og_bento_storage_card_title")
@@ -281,47 +297,65 @@ val photosHideStoragePromosPatch = patch(
 }
 
 // ---------------------------------------------------------------------------
-// 3. Hide Memories & Creations nags
+// 3. Customize Bottom Navigation Tabs (Clean-Room Debounced Bar Customizer)
 // ---------------------------------------------------------------------------
+private val hideAskTabOption = booleanOption(
+    key = "hideAskTab",
+    default = true,
+    title = "Hide 'Ask' (AI) tab",
+    description = "Hides the Ask Photos AI tab from the bottom navigation bar.",
+    required = true,
+)
+private val hideCreateTabOption = booleanOption(
+    key = "hideCreateTab",
+    default = false,
+    title = "Hide 'Create' tab",
+    description = "Hides the Create tab from the bottom navigation bar.",
+    required = true,
+)
+private val hideUpdatesTabOption = booleanOption(
+    key = "hideUpdatesTab",
+    default = false,
+    title = "Hide 'Updates / Sharing' tab",
+    description = "Hides the Updates/Sharing tab from the bottom navigation bar.",
+    required = true,
+)
+
 @Suppress("unused")
-val photosHideMemoriesNagsPatch = patch(
-    name = "Hide Memories & Creations nags",
-    description = "Suppresses 'Try this' launch promos, Create tab stamps, and intrusive memory feature tooltips while preserving legal and storage-full alerts.",
+val photosCustomizeBottomNavPatch = patch(
+    name = "Customize bottom navigation tabs",
+    description = "Selectively hides unwanted bottom navigation tabs (Ask, Create, Updates, Collections, Search) on HomeActivity with live toggling in Photos X0R while always keeping the primary Photos tab accessible.",
     default = true,
 ) {
     compatibleWith(COMPATIBILITY_PHOTOS)
     category(CATEGORY_CLEAN_AI)
     dependsOn(photosSettingsMenuPatch)
     extendWith(EXTENSION_FILE)
+    hideAskTabOption()
+    hideCreateTabOption()
+    hideUpdatesTabOption()
 
     execute {
-        markPhotosFeatureApplied(PhotosFeatureId.HIDE_MEMORIES_NAGS)
-        ensurePhotosPromoRenderHooked()
+        markPhotosFeatureApplied(PhotosFeatureId.CUSTOMIZE_BOTTOM_NAV)
+
+        val defaultHidden = buildList {
+            if (hideAskTabOption.value != false) add("ask")
+            if (hideCreateTabOption.value == true) add("create")
+            if (hideUpdatesTabOption.value == true) add("updates")
+        }
+        applyPhotosDefault("photos_hidden_nav_tabs", defaultHidden.joinToString(","))
+
+        val resolvedIds = KNOWN_BOTTOM_NAV_TAB_RESOURCES.mapNotNull { (key, resName) ->
+            resolvePhotosPublicResourceId("id", resName)?.let { id -> "$key=$id" }
+        }
+        if (resolvedIds.isNotEmpty()) {
+            applyPhotosDefault("photos_bottom_nav_tab_ids", resolvedIds.joinToString(","))
+        }
     }
 }
 
 // ---------------------------------------------------------------------------
-// 4. Hide print & photo-book offers
-// ---------------------------------------------------------------------------
-@Suppress("unused")
-val photosHidePrintShopOffersPatch = patch(
-    name = "Hide print & photo-book offers",
-    description = "Blocks photo-book, canvas, mug, and retail print store upsell banners inside Google Photos.",
-    default = true,
-) {
-    compatibleWith(COMPATIBILITY_PHOTOS)
-    category(CATEGORY_CLEAN_AI)
-    dependsOn(photosSettingsMenuPatch)
-    extendWith(EXTENSION_FILE)
-
-    execute {
-        markPhotosFeatureApplied(PhotosFeatureId.HIDE_PRINT_SHOP_OFFERS)
-        ensurePhotosPromoRenderHooked()
-    }
-}
-
-// ---------------------------------------------------------------------------
-// 5. Remove telemetry & analytics (Clearcut, Primes, Surveys, Firebase, Cronet, GrowthKit)
+// 4. Remove telemetry & analytics (Clearcut, Primes, Surveys, Firebase, Cronet, GrowthKit)
 // ---------------------------------------------------------------------------
 @Suppress("unused")
 val photosRemoveTelemetryPatch = patch(
@@ -355,7 +389,7 @@ val photosRemoveTelemetryPatch = patch(
             setOf(ANCHOR_FA_CORE_ENGAGEMENT, HOST_HATS_SCONE, ANCHOR_GROWTHKIT_ERR, ANCHOR_IMMEDIATE_FUTURE),
         )
 
-        // 5a. Guard Firebase Analytics event/consent sinks
+        // 4a. Guard Firebase Analytics event/consent sinks
         val faClass = index[ANCHOR_FA_CORE_ENGAGEMENT].orEmpty()
             .filter { hit ->
                 hit.method.returnType == "V" &&
@@ -384,7 +418,7 @@ val photosRemoveTelemetryPatch = patch(
             }
         }
 
-        // 5b. Null-route HaTS survey endpoints to RFC 2606 .invalid
+        // 4b. Null-route HaTS survey endpoints to RFC 2606 .invalid
         val surveyEndpointHit = index[HOST_HATS_SCONE]?.singleOrNull()
         if (surveyEndpointHit != null &&
             surveyEndpointHit.method.returnType == "Ljava/lang/String;" &&
@@ -402,7 +436,7 @@ val photosRemoveTelemetryPatch = patch(
             }
         }
 
-        // 5c. Short-circuit GrowthKit startup futures when telemetry blocking is active
+        // 4c. Short-circuit GrowthKit startup futures when telemetry blocking is active
         val gkErrHit = index[ANCHOR_GROWTHKIT_ERR]?.singleOrNull()
         val immediateCls = index[ANCHOR_IMMEDIATE_FUTURE].orEmpty().map { it.classDef }.distinctBy { it.type }.singleOrNull()
         if (gkErrHit != null && immediateCls != null) {

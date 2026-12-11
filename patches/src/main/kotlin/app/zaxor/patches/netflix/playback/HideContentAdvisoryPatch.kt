@@ -31,12 +31,7 @@ import com.android.tools.smali.dexlib2.iface.reference.FieldReference
 
 private const val PLAYER_EXTRAS_TYPE = "Lcom/netflix/mediaclient/ui/player/PlayerExtras;"
 
-@Suppress("unused")
-val hideContentAdvisoryPatch = patch(
-    name = "Hide content advisory & rating badge",
-    description = "Hides the age-rating and content advisory overlay (e.g. 16+, 18+, violence/language warning) shown in the corner when playback starts. [Toggle in Settings: Live]",
-    default = false,
-) {
+internal val hideContentAdvisoryPatch = patch {
     category(CATEGORY_PLAYBACK)
     compatibleWith(COMPATIBILITY_NETFLIX)
     dependsOn(netflixSettingsMenuPatch)

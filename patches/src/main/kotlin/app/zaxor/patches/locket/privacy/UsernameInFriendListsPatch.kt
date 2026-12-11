@@ -24,12 +24,7 @@ import app.zaxor.patches.locket.shared.LocketPolicyKernel
  * Removes the `mutualFriends == 0` guard in `AddFriendFromContact` so every friend search result
  * and contact suggestion shows the account's `@username` under their display name.
  */
-@Suppress("unused")
-val usernameInFriendListsPatch = patch(
-    name = "Display @handles in friend lists",
-    description = "Always displays each account's @username under their display name in friend search results and suggestions. [Patch-time only]",
-    default = true,
-) {
+internal val usernameInFriendListsPatch = patch {
     compatibleWith(COMPATIBILITY_LOCKET)
     category(CATEGORY_FEED_PRIVACY)
 

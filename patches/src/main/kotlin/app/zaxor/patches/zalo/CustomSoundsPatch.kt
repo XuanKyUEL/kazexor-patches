@@ -69,12 +69,7 @@ private object OneShotNotificationFingerprint : Fingerprint(
     ),
 )
 
-@Suppress("unused")
-val customSoundsPatch = patch(
-    name = "Custom alert & ringtone sounds",
-    description = "Choose custom notification and incoming-call sounds in Zaxor Settings.",
-    default = true,
-) {
+internal val customSoundsPatch = patch {
     compatibleWith(ZALO_COMPATIBILITY)
     dependsOn(nativeSignaturePatch, soundProviderPatch)
     extendWith(ZALO_EXTENSION_FILE)

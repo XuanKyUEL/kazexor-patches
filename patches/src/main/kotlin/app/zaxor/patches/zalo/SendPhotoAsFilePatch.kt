@@ -79,12 +79,7 @@ private object SendImageClipboardPasteFingerprint : Fingerprint(
     ),
 )
 
-@Suppress("unused")
-val sendPhotoAsFilePatch = patch(
-    name = "Lossless full-resolution photo sender",
-    description = "Unlocks Zalo's native original-photo quality option and selects it by default while preserving its normal quality picker, toggleable in Zaxor Settings.",
-    default = true,
-) {
+internal val sendPhotoAsFilePatch = patch {
     compatibleWith(ZALO_COMPATIBILITY)
 
     dependsOn(nativeSignaturePatch)

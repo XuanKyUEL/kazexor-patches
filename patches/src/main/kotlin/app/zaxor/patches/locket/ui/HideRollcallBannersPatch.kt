@@ -25,12 +25,7 @@ import app.zaxor.patches.locket.shared.LocketPolicyKernel
  * Suppresses Locket's Rollcall promotional banners on both the Home camera screen and Profile
  * screen while keeping normal Rollcall posts accessible.
  */
-@Suppress("unused")
-val hideRollcallBannersPatch = patch(
-    name = "Hide Rollcall prompt banners",
-    description = "Hides intrusive Rollcall promotional banners on the Home camera and Profile screens without breaking friends' Rollcall posts. [Toggle in Settings: Restart]",
-    default = true,
-) {
+internal val hideRollcallBannersPatch = patch {
     compatibleWith(COMPATIBILITY_LOCKET)
     category(CATEGORY_FEED_PRIVACY)
 

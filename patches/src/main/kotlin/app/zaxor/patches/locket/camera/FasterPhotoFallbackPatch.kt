@@ -49,12 +49,7 @@ private val photoOutputGetQualityFingerprint = Fingerprint(
  * Android 15–17 multi-lens Camera2 HALs (e.g. OnePlus/ColorOS) can freeze or black out zoomed Photo
  * preview when ZSL attaches a private reprocessing stream to Photo mode (Issue #32).
  */
-@Suppress("unused")
-val fasterPhotoFallbackPatch = patch(
-    name = "Quick preview snapshot capture fallback",
-    description = "Adds live JPEG quality control (60–100%) on VisionCamera's PhotoOutputOptions while keeping safe low-latency capture by default (opt-in ZSL speed mode available). [Toggle in Settings: Live]",
-    default = true,
-) {
+internal val fasterPhotoFallbackPatch = patch {
     compatibleWith(COMPATIBILITY_LOCKET)
     category(CATEGORY_CAMERA_MEDIA)
 

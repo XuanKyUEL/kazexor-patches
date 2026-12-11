@@ -32,12 +32,7 @@ import app.zaxor.patches.locket.shared.LocketPolicyKernel
  * optional chat toggle that forces `showsTimestamp = true` on every DM bubble.
  * Constraint: Uses only pre-existing HBC identifiers; toggleable via `Locket Patches` Settings (Restart).
  */
-@Suppress("unused")
-val exactTimestampsPatch = patch(
-    name = "Precise clock & date timestamps",
-    description = "Replaces fuzzy relative dates (2h, 3d, just now) with compact exact clock times & dates across History, Catch Up, and chat. [Toggle in Settings: Restart]",
-    default = true,
-) {
+internal val exactTimestampsPatch = patch {
     compatibleWith(COMPATIBILITY_LOCKET)
     category(CATEGORY_FEED_PRIVACY)
 

@@ -61,12 +61,7 @@ private object PinMaxOtherFingerprint : Fingerprint(
     filters = listOf(string(PIN_MAX_OTHER_KEY)),
 )
 
-@Suppress("unused")
-val unlockMyCloudHideAndPinningPatch = patch(
-    name = "Unlock My Cloud hide and pinning",
-    description = "Opt-in toggle in Zaxor Settings to allow hiding My Cloud behind a PIN and unlock pinning OA and stranger conversations (up to 10).",
-    default = true,
-) {
+internal val unlockMyCloudHideAndPinningPatch = patch {
     compatibleWith(ZALO_COMPATIBILITY)
 
     dependsOn(nativeSignaturePatch)

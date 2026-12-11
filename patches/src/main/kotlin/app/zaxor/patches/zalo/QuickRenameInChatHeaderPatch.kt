@@ -26,12 +26,7 @@ private object ChatAliasOpenSheetFingerprint : Fingerprint(
     ),
 )
 
-@Suppress("unused")
-val quickRenameInChatHeaderPatch = patch(
-    name = "Quick rename in chat header",
-    description = "Opt-in toggle in Zaxor Settings so long-pressing a 1:1 conversation's title header opens Zalo's native nickname sheet directly.",
-    default = true,
-) {
+internal val quickRenameInChatHeaderPatch = patch {
     compatibleWith(ZALO_COMPATIBILITY)
 
     dependsOn(nativeSignaturePatch)

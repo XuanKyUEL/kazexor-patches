@@ -54,12 +54,7 @@ private const val MAP_TYPE = "Ljava/util/Map;"
  * Constraint: Master toggle and reminder/Rollcall prompt silencers are live; UI counter hiding and
  * sheet unlock read the startup `RNFBConfigModule` snapshot.
  */
-@Suppress("unused")
-val streakNudgeSilencerPatch = patch(
-    name = "Mute daily streak & nudge prompts",
-    description = "Unlocks Locket's built-in Notifications settings sheet, silences daily streak reminders and weekly Rollcall prompts live without muting friends' posts, and optionally hides streak UI counters. [Toggle in Settings: Live]",
-    default = true,
-) {
+internal val streakNudgeSilencerPatch = patch {
     compatibleWith(COMPATIBILITY_LOCKET)
     category(CATEGORY_SYSTEM_TOOLS)
 

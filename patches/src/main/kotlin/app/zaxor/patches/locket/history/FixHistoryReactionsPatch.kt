@@ -20,12 +20,7 @@ import app.zaxor.patches.locket.shared.PatchFeatureId
 import app.zaxor.patches.locket.shared.hermes.HermesMutation
 import app.zaxor.patches.locket.shared.LocketPolicyKernel
 
-@Suppress("unused")
-val fixHistoryReactionsPatch = patch(
-    name = "Restore emoji reactions in History",
-    description = "Includes from_memory: true in History reaction requests so reactions register on the server. [Patch-time only]",
-    default = true,
-) {
+internal val fixHistoryReactionsPatch = patch {
     compatibleWith(COMPATIBILITY_LOCKET)
     category(CATEGORY_FEED_PRIVACY)
 

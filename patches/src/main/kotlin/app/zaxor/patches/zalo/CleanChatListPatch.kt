@@ -21,12 +21,7 @@ import com.android.tools.smali.dexlib2.iface.reference.MethodReference
 private const val NORMAL_MSG_VIEW = "Lcom/zing/zalo/ui/moduleview/message/NormalMsgModuleView;"
 private const val COMMON_ITEM_VIEW = "Lcom/zing/zalo/ui/moduleview/message/TabMsgCommonItemModuleView;"
 
-@Suppress("unused")
-val cleanChatListPatch = patch(
-    name = "Declutter conversation list",
-    description = "Per-conversation privacy controls (hide preview, hide avatar, custom local display name, suppress unread badge/highlight) via long-press plus global toggles to hide timestamps, Draft labels, and preview emojis.",
-    default = true,
-) {
+internal val cleanChatListPatch = patch {
     compatibleWith(ZALO_COMPATIBILITY)
 
     dependsOn(nativeSignaturePatch)

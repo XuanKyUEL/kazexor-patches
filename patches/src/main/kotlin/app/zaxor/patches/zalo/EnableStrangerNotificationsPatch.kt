@@ -23,12 +23,7 @@ private object StrangerBoxNotificationGateFingerprint : Fingerprint(
     filters = listOf(string("features@notification_config@out_app_noti@show_for_stranger_box")),
 )
 
-@Suppress("unused")
-val enableStrangerNotificationsPatch = patch(
-    name = "Allow non-friend message alerts",
-    description = "Adds an opt-in switch in Zaxor Settings to allow out-of-app notifications for Stranger Box messages.",
-    default = true,
-) {
+internal val enableStrangerNotificationsPatch = patch {
     compatibleWith(ZALO_COMPATIBILITY)
 
     dependsOn(nativeSignaturePatch)

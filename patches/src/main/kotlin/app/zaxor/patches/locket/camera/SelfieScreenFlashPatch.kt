@@ -53,12 +53,7 @@ internal const val SELFIE_FLASH_BRIGHTNESS_DEFAULT_PCT = 100
  * Constraint: Peak brightness boost toggles live; tone tint and warm-up delay read the startup
  * `RNFBConfigModule` snapshot.
  */
-@Suppress("unused")
-val selfieScreenFlashPatch = patch(
-    name = "Soft-box selfie screen illumination",
-    description = "Boosts display brightness to 100% before front-camera capture (with configurable warm-up delay and guaranteed restore) and lets you customize the softbox flash color tone. [Toggle in Settings: Live (peak brightness) / Restart (tone & delay)]",
-    default = true,
-) {
+internal val selfieScreenFlashPatch = patch {
     compatibleWith(COMPATIBILITY_LOCKET)
     category(CATEGORY_CAMERA_MEDIA)
 

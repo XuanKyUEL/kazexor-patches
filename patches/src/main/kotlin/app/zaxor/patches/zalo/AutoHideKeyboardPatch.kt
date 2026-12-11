@@ -26,12 +26,7 @@ private object ChatListTouchFingerprint : Fingerprint(
     parameters = listOf("Landroid/view/MotionEvent;"),
 )
 
-@Suppress("unused")
-val autoHideKeyboardPatch = patch(
-    name = "Auto-hide keyboard on scroll",
-    description = "Opt-in toggle in Zaxor Settings to automatically dismiss the soft keyboard when scrolling through chat messages.",
-    default = true,
-) {
+internal val autoHideKeyboardPatch = patch {
     compatibleWith(ZALO_COMPATIBILITY)
 
     dependsOn(nativeSignaturePatch)

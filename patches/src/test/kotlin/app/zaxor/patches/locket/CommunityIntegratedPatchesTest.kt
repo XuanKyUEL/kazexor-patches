@@ -56,7 +56,7 @@ class CommunityIntegratedPatchesTest {
 
     @Test
     fun `spoof Firebase cert patch validates default SHA-1 option and compatibility`() {
-        assertEquals("Firebase signature header compatibility", spoofFirebaseCertPatch.name)
+        assertEquals(null, spoofFirebaseCertPatch.name)
         assertTrue(spoofFirebaseCertPatch.default)
         assertEquals(
             "187A27D3D7364A044307F56E66230F973DCCD5B7",
@@ -94,7 +94,7 @@ class CommunityIntegratedPatchesTest {
         assertTrue(highRefreshRatePatch.default)
         assertTrue(recentsPrivacyShieldPatch.default)
         assertTrue(cleanMinimalWidgetPatch.default)
-        assertFalse(uploadSizeDebugPatch.default)
+        assertTrue(uploadSizeDebugPatch.default)
 
         for (p in listOf(
             microphoneTogglePatch,

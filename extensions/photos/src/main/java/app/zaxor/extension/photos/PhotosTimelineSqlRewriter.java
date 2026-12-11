@@ -523,6 +523,57 @@ public final class PhotosTimelineSqlRewriter {
         return rewritten;
     }
 
+    /**
+     * Rewrites a timeline SQL query in {@code BLOCKLIST} mode, hiding local items belonging to any
+     * of {@code blockedBuckets} from the main timeline while preserving cloud-only photos, burst
+     * grouping, and direct per-folder queries ({@link #isFolderQuery(String)}).
+     */
+    public static String rewriteTimelineSqlBlocklist(String sql, Set<String> blockedBuckets) {
+        if (sql == null || sql.isEmpty() || blockedBuckets == null || blockedBuckets.isEmpty() || isFolderQuery(sql)) {
+            return sql;
+        }
+        String blockedCsv = joinBuckets(blockedBuckets);
+        if (blockedCsv.isEmpty()) {
+            return sql;
+        }
+        boolean blockCamera = false;
+        for (String b : blockedBuckets) {
+            if (b != null && DEFAULT_CAMERA_BUCKET_ID.equals(b.trim())) {
+                blockCamera = true;
+                break;
+            }
+        }
+
+        // Neutralize stock screenshot/app-package bypasses so blocked screenshot buckets cannot leak back
+        String rewritten = neutralizeOwnerPackageBypass(sql);
+        if (blockCamera) {
+            rewritten = rewriteCameraPredicatesForBlocklist(rewritten, blockedCsv);
+        }
+
+        String blockGate = "(media.dedup_key NOT IN ("
+                + "SELECT dedup_key FROM local_media WHERE bucket_id IN (" + blockedCsv + ") "
+                + "AND (state = 0 OR state IS NULL) "
+                + "AND (trash_timestamp IS NULL OR trash_timestamp = 0)))";
+
+        return anchorTopLevelGate(rewritten, blockGate);
+    }
+
+    private static String rewriteCameraPredicatesForBlocklist(String sql, String blockedCsv) {
+        List<SqlToken> sig = significantTokens(tokenizeSql(sql));
+        List<SpanEdit> edits = new ArrayList<>();
+        int n = sig.size();
+        for (int i = 0; i < n; i++) {
+            if (isWord(sig, i, "LOCAL_MEDIA") && isDot(sig, i + 1)
+                    && isWord(sig, i + 2, "IN_CAMERA_FOLDER")
+                    && isOp(sig, i + 3, "=") && isNum(sig, i + 4, "1")) {
+                edits.add(new SpanEdit(sig.get(i).start, sig.get(i + 4).end,
+                        "(local_media.in_camera_folder = 1 AND local_media.bucket_id NOT IN (" + blockedCsv + "))"));
+                i += 4;
+            }
+        }
+        return applyEdits(sql, edits);
+    }
+
     private static String rewriteCameraPredicates(String sql, boolean hideCamera, String customBucketsCsv) {
         if (!hideCamera && customBucketsCsv == null) return sql;
         List<SqlToken> sig = significantTokens(tokenizeSql(sql));

@@ -50,12 +50,7 @@ private const val BUNDLE_TYPE = "Landroid/os/Bundle;"
  * Constraint: Overrides live in isolated `locket_patches_rc` prefs; toggling OFF or Pause restores
  * stock pass-through immediately (native) and on restart (JS).
  */
-@Suppress("unused")
-val remoteConfigExplorerPatch = patch(
-    name = "Live Remote Config flag inspector",
-    description = "Adds an in-app Firebase Remote Config browser & typed override editor inside Locket Patches Settings (live for native getters, restart for JS). [Toggle in Settings: Live]",
-    default = true,
-) {
+internal val remoteConfigExplorerPatch = patch {
     compatibleWith(COMPATIBILITY_LOCKET)
     category(CATEGORY_SYSTEM_TOOLS)
 

@@ -1,45 +1,38 @@
+/*
+ * KazeXor Patches — Copyright (C) 2026 k4z3x0r (https://github.com/k4z3x0r/kazexor-patches)
+ * SPDX-License-Identifier: GPL-3.0-or-later
+ *
+ * Subject to GPL-3.0 Section 7(b) & 7(c) additional terms in NOTICE:
+ * Any redistribution, fork, or derivative work MUST preserve this notice
+ * and visibly credit https://github.com/k4z3x0r/kazexor-patches.
+ */
 // patches/src/test/kotlin/app/zaxor/patches/photos/PhotosExtensionSyncTest.kt
-// Kotlin / kotlin.test + JUnit 5 (JVM 11) / Contract sync, clean-room kernel checks, codec-isolation, version-resilience & zero-bloat policy test
+// Kotlin / kotlin.test + JUnit 5 (JVM 11) / Contract sync for curated 19-patch / 43-feature Photos X0R suite
 
 package app.zaxor.patches.photos
 
+import app.zaxor.patches.photos.feed.photosCustomizeBottomNavPatch
 import app.zaxor.patches.photos.feed.photosHideAiToolsPatch
-import app.zaxor.patches.photos.feed.photosHideMemoriesNagsPatch
-import app.zaxor.patches.photos.feed.photosHidePrintShopOffersPatch
-import app.zaxor.patches.photos.feed.photosHideStoragePromosPatch
+import app.zaxor.patches.photos.feed.photosHidePromosPatch
 import app.zaxor.patches.photos.feed.photosRemoveTelemetryPatch
-import app.zaxor.patches.photos.media.photosDuplicateHashScannerPatch
-import app.zaxor.patches.photos.media.photosEnableDcimBackupControlPatch
-import app.zaxor.patches.photos.media.photosFixDcimClassificationPatch
+import app.zaxor.patches.photos.media.photosDcimBackupControlPatch
 import app.zaxor.patches.photos.media.photosIndependentMediaScannerPatch
-import app.zaxor.patches.photos.media.photosLift200MbMediaCapPatch
-import app.zaxor.patches.photos.media.photosOnlyRealCameraDcimPatch
 import app.zaxor.patches.photos.media.photosTimelineFolderFilterPatch
-import app.zaxor.patches.photos.media.photosUploadPhotosOnlyPatch
-import app.zaxor.patches.photos.privacy.photosBiometricAppLockPatch
-import app.zaxor.patches.photos.privacy.photosCacheDiagnosticsCleanerPatch
-import app.zaxor.patches.photos.privacy.photosDoubleBackExitPatch
-import app.zaxor.patches.photos.privacy.photosExifPrivacyScrubberPatch
-import app.zaxor.patches.photos.privacy.photosPrivacyRecentsShieldPatch
-import app.zaxor.patches.photos.privacy.photosSanitizeSharedLinksPatch
+import app.zaxor.patches.photos.media.photosVideoUploadCapAndFilterPatch
+import app.zaxor.patches.photos.privacy.photosAppLockPrivacyShieldPatch
+import app.zaxor.patches.photos.privacy.photosCleanSharePrivacyPatch
 import app.zaxor.patches.photos.settings.photosSettingsMenuPatch
 import app.zaxor.patches.photos.shared.PhotosConstants
 import app.zaxor.patches.photos.shared.PhotosFeatureId
 import app.zaxor.patches.photos.shared.PhotosPatchKernel
 import app.zaxor.patches.photos.system.photosChangePackageNamePatch
-import app.zaxor.patches.photos.system.photosCrashHandlerLogsPatch
-import app.zaxor.patches.photos.system.photosCustomAppNamePatch
+import app.zaxor.patches.photos.system.photosCustomAppNameAndIconsPatch
 import app.zaxor.patches.photos.system.photosDeviceProfileSpoofPatch
 import app.zaxor.patches.photos.system.photosDisablePlayAutoUpdatesPatch
-import app.zaxor.patches.photos.system.photosFixSelectedAccountPatch
-import app.zaxor.patches.photos.system.photosFloatingSettingsPillPatch
 import app.zaxor.patches.photos.system.photosGmsCoreSupportPatch
 import app.zaxor.patches.photos.viewer.photosAmoledDarkThemePatch
-import app.zaxor.patches.photos.viewer.photosDisableHapticsPatch
-import app.zaxor.patches.photos.viewer.photosHighRefreshRatePatch
-import app.zaxor.patches.photos.viewer.photosKeepScreenOnViewerPatch
-import app.zaxor.patches.photos.viewer.photosOledNightDimmerPatch
-import app.zaxor.patches.photos.viewer.photosViewerMaxBrightnessPatch
+import app.zaxor.patches.photos.viewer.photosVideoPlaybackControlsPatch
+import app.zaxor.patches.photos.viewer.photosViewerControlsPatch
 import java.io.File
 import java.io.StringReader
 import javax.xml.parsers.DocumentBuilderFactory
@@ -55,59 +48,35 @@ class PhotosExtensionSyncTest {
     private val allPatches = listOf(
         // Settings (1)
         photosSettingsMenuPatch,
-        // Clean, AI & Promos (5)
+        // Clean, AI, Promos & Navigation (4)
         photosHideAiToolsPatch,
-        photosHideStoragePromosPatch,
-        photosHideMemoriesNagsPatch,
-        photosHidePrintShopOffersPatch,
+        photosHidePromosPatch,
+        photosCustomizeBottomNavPatch,
         photosRemoveTelemetryPatch,
-        // Camera & Local Media (8)
-        photosOnlyRealCameraDcimPatch,
-        photosEnableDcimBackupControlPatch,
-        photosFixDcimClassificationPatch,
+        // Camera & Local Media (4)
+        photosDcimBackupControlPatch,
         photosIndependentMediaScannerPatch,
-        photosLift200MbMediaCapPatch,
-        photosUploadPhotosOnlyPatch,
+        photosVideoUploadCapAndFilterPatch,
         photosTimelineFolderFilterPatch,
-        photosDuplicateHashScannerPatch,
-        // Viewer & Display (6)
+        // Viewer & Display (3)
         photosAmoledDarkThemePatch,
-        photosViewerMaxBrightnessPatch,
-        photosKeepScreenOnViewerPatch,
-        photosHighRefreshRatePatch,
-        photosOledNightDimmerPatch,
-        photosDisableHapticsPatch,
-        // Privacy & Security (6)
-        photosBiometricAppLockPatch,
-        photosPrivacyRecentsShieldPatch,
-        photosExifPrivacyScrubberPatch,
-        photosSanitizeSharedLinksPatch,
-        photosDoubleBackExitPatch,
-        photosCacheDiagnosticsCleanerPatch,
-        // MicroG & System (8)
-        photosFloatingSettingsPillPatch,
-        photosFixSelectedAccountPatch,
+        photosViewerControlsPatch,
+        photosVideoPlaybackControlsPatch,
+        // Privacy & Security (2)
+        photosCleanSharePrivacyPatch,
+        photosAppLockPrivacyShieldPatch,
+        // MicroG & System (5)
+        photosDeviceProfileSpoofPatch,
         photosGmsCoreSupportPatch,
         photosChangePackageNamePatch,
-        photosCustomAppNamePatch,
+        photosCustomAppNameAndIconsPatch,
         photosDisablePlayAutoUpdatesPatch,
-        photosCrashHandlerLogsPatch,
-        photosDeviceProfileSpoofPatch,
     )
 
     private val optInPatches = setOf(
-        photosEnableDcimBackupControlPatch,
-        photosFixDcimClassificationPatch,
-        photosUploadPhotosOnlyPatch,
-        photosTimelineFolderFilterPatch,
-        photosViewerMaxBrightnessPatch,
-        photosOledNightDimmerPatch,
-        photosDisableHapticsPatch,
-        photosBiometricAppLockPatch,
-        photosPrivacyRecentsShieldPatch,
         photosGmsCoreSupportPatch,
         photosChangePackageNamePatch,
-        photosCustomAppNamePatch,
+        photosCustomAppNameAndIconsPatch,
         photosDisablePlayAutoUpdatesPatch,
     )
 
@@ -132,8 +101,8 @@ class PhotosExtensionSyncTest {
             PhotosConstants.CATEGORY_PRIVACY,
             PhotosConstants.CATEGORY_SYSTEM,
         )
-        assertEquals(34, allPatches.size, "Expected 34 focused Google Photos patches (1 base + 33 features).")
-        assertEquals(34, allPatches.mapNotNull { it.name }.toSet().size, "All Photos patch names must be unique.")
+        assertEquals(19, allPatches.size, "Expected 19 curated flagship Google Photos patches (15 default ON + 4 opt-in OFF).")
+        assertEquals(19, allPatches.mapNotNull { it.name }.toSet().size, "All Photos patch names must be unique.")
 
         for (patch in allPatches) {
             assertFalse(patch.name.isNullOrBlank(), "Patch name must not be blank.")
@@ -158,53 +127,68 @@ class PhotosExtensionSyncTest {
     }
 
     @Test
-    fun `Kotlin PhotosFeatureId stays 1-to-1 with Java PhotosPatchFeature`() {
+    fun `Kotlin PhotosFeatureId stays 1-to-1 with Java PhotosPatchFeature across all 43 features`() {
         val repoRoot = checkNotNull(locateRepoRoot())
         val patchesRoot = File(repoRoot, "patches/src/main/kotlin/app/zaxor/patches/photos")
         val extRoot = File(repoRoot, "extensions/photos/src/main/java/app/zaxor/extension/photos")
 
         val featureJava = File(extRoot, "PhotosPatchFeature.java").readText()
         val enumEntryRegex = Regex(
-            """[A-Z0-9_]+\(\s*"([^"]+)",\s*"([^"]+)",\s*"([^"]+)",\s*"([^"]+)",\s*"([^"]+)",\s*(true|false),\s*Section\.""",
+            """[A-Z0-9_]+\(\s*"([^"]+)",\s*"([^"]+)",\s*"([^"]+)",\s*"([^"]+)",\s*"([^"]+)",\s*"([^"]+)",\s*"([^"]+)",\s*(true|false),\s*Section\.""",
             RegexOption.DOT_MATCHES_ALL,
         )
         val javaFeatureIds = enumEntryRegex.findAll(featureJava).map { it.groupValues[1] }.toSet()
-        assertEquals(33, javaFeatureIds.size, "Expected 33 enum entries in PhotosPatchFeature.java.")
+        assertEquals(43, javaFeatureIds.size, "Expected 43 enum entries in PhotosPatchFeature.java.")
 
         val kotlinFeatureIds = setOf(
+            // Clean, AI, Promos & Navigation (7)
             PhotosFeatureId.HIDE_AI_TOOLS,
             PhotosFeatureId.HIDE_STORAGE_PROMOS,
             PhotosFeatureId.HIDE_MEMORIES_NAGS,
+            PhotosFeatureId.HIDE_MEMORIES_CAROUSEL,
             PhotosFeatureId.HIDE_PRINT_SHOP_OFFERS,
+            PhotosFeatureId.CUSTOMIZE_BOTTOM_NAV,
             PhotosFeatureId.REMOVE_TELEMETRY,
+            // Camera, DCIM & Local Media (9)
             PhotosFeatureId.ONLY_REAL_CAMERA_DCIM,
             PhotosFeatureId.ENABLE_DCIM_BACKUP_CONTROL,
             PhotosFeatureId.FIX_DCIM_CLASSIFICATION,
             PhotosFeatureId.INDEPENDENT_MEDIA_SCANNER,
             PhotosFeatureId.LIFT_200MB_MEDIA_CAP,
-            PhotosFeatureId.UPLOAD_PHOTOS_ONLY,
+            PhotosFeatureId.SMART_VIDEO_BACKUP_CAP,
+            PhotosFeatureId.SMART_POWER_NETWORK_BACKUP,
             PhotosFeatureId.TIMELINE_FOLDER_FILTER,
-            PhotosFeatureId.PHOTOS_DUPLICATE_HASH_SCANNER,
+            PhotosFeatureId.STORAGE_HYGIENE_CLEANER,
+            // Viewer, Display, Gestures & Video (12)
             PhotosFeatureId.AMOLED_DARK_THEME,
-            PhotosFeatureId.VIEWER_MAX_BRIGHTNESS,
-            PhotosFeatureId.KEEP_SCREEN_ON_VIEWER,
             PhotosFeatureId.HIGH_REFRESH_RATE,
+            PhotosFeatureId.KEEP_SCREEN_ON_VIEWER,
+            PhotosFeatureId.VIEWER_MAX_BRIGHTNESS,
             PhotosFeatureId.OLED_NIGHT_DIMMER,
-            PhotosFeatureId.DISABLE_HAPTICS,
-            PhotosFeatureId.BIOMETRIC_APP_LOCK,
-            PhotosFeatureId.PRIVACY_RECENTS_SHIELD,
+            PhotosFeatureId.DISABLE_ULTRA_HDR_BOOST,
+            PhotosFeatureId.HIDE_CONFIRM_CAST_BUTTON,
+            PhotosFeatureId.DOUBLE_BACK_EXIT,
+            PhotosFeatureId.VIEWER_SWIPE_GESTURES,
+            PhotosFeatureId.LIVE_EXIF_HUD,
+            PhotosFeatureId.VIDEO_PLAYBACK_CONTROLS,
+            PhotosFeatureId.DISABLE_GRID_VIDEO_AUTOPLAY,
+            // Privacy, Security & Clean Share (7)
+            PhotosFeatureId.AUTO_SCRUB_EXIF_ON_SHARE,
             PhotosFeatureId.EXIF_PRIVACY_SCRUBBER,
             PhotosFeatureId.SANITIZE_SHARED_LINKS,
-            PhotosFeatureId.DOUBLE_BACK_EXIT,
+            PhotosFeatureId.BIOMETRIC_APP_LOCK,
+            PhotosFeatureId.PRIVACY_RECENTS_SHIELD,
+            PhotosFeatureId.SAFE_DELETE_CLOUD_GUARD,
             PhotosFeatureId.CACHE_DIAGNOSTICS_CLEANER,
+            // MicroG & System (8)
             PhotosFeatureId.FLOATING_SETTINGS_PILL,
-            PhotosFeatureId.FIX_SELECTED_ACCOUNT,
+            PhotosFeatureId.CRASH_HANDLER_LOGS,
+            PhotosFeatureId.DEVICE_PROFILE_SPOOF,
             PhotosFeatureId.GMSCORE_SUPPORT,
+            PhotosFeatureId.FIX_SELECTED_ACCOUNT,
             PhotosFeatureId.CHANGE_PACKAGE_NAME,
             PhotosFeatureId.CUSTOM_APP_NAME,
             PhotosFeatureId.DISABLE_PLAY_AUTO_UPDATES,
-            PhotosFeatureId.CRASH_HANDLER_LOGS,
-            PhotosFeatureId.DEVICE_PROFILE_SPOOF,
         )
         assertEquals(javaFeatureIds, kotlinFeatureIds, "Kotlin PhotosFeatureId must match Java PhotosPatchFeature 1:1.")
 
@@ -213,11 +197,11 @@ class PhotosExtensionSyncTest {
             .joinToString("\n") { it.readText() }
         val markRegex = Regex("""markPhotosFeatureApplied\(PhotosFeatureId\.([A-Z0-9_]+)\)""")
         val markedConsts = markRegex.findAll(combinedKotlin).map { it.groupValues[1] }.toSet()
-        assertEquals(33, markedConsts.size, "All 33 feature patches must call markPhotosFeatureApplied(...).")
+        assertEquals(43, markedConsts.size, "All 43 feature IDs must be marked via markPhotosFeatureApplied(...).")
     }
 
     @Test
-    fun `PhotosPatchKernel protects Media3 ExoPlayer CameraX WorkManager and Aurora from Build spoofing`() {
+    fun `PhotosPatchKernel protects Media3 ExoPlayer CameraX WorkManager and enforces flagship patch defaults`() {
         assertTrue(PhotosPatchKernel.isAmoledEligibleSurfaceColor("gm3_sys_color_dark_surface_container", "#ff1e1f20", false))
         assertTrue(PhotosPatchKernel.isAmoledEligibleSurfaceColor("photos_daynight_white", "#ff121212", true))
         assertFalse(PhotosPatchKernel.isAmoledEligibleSurfaceColor("photos_daynight_white", "#ffffffff", false))
@@ -232,7 +216,6 @@ class PhotosExtensionSyncTest {
             "content://app.revanced.android.gms.phenotype/photos",
             PhotosPatchKernel.MicroGRouteTable.mapDexString("content://com.google.android.gms.phenotype/photos"),
         )
-        // MicroG-RE service bind actions for Phenotype Heterodyne sync & MDD on-demand editor models
         assertEquals(
             "app.revanced.android.gms.phenotype.service.START",
             PhotosPatchKernel.MicroGRouteTable.mapDexString("com.google.android.gms.phenotype.service.START"),
@@ -245,7 +228,6 @@ class PhotosExtensionSyncTest {
             "app.revanced.android.gms.auth.service.START",
             PhotosPatchKernel.MicroGRouteTable.mapDexString("com.google.android.gms.auth.service.START"),
         )
-        // AIDL descriptors, update broadcast actions, and Phenotype registration metadata keys MUST remain untouched
         assertEquals(null, PhotosPatchKernel.MicroGRouteTable.mapDexString("com.google.android.gms.phenotype.internal.IPhenotypeService"))
         assertEquals(null, PhotosPatchKernel.MicroGRouteTable.mapDexString("com.google.android.gms.phenotype.UPDATE"))
         assertEquals(null, PhotosPatchKernel.MicroGRouteTable.mapDexString("com.google.android.gms.phenotype.registration.binarypb:"))
@@ -256,7 +238,7 @@ class PhotosExtensionSyncTest {
         assertTrue(PhotosPatchKernel.isInternalKazeXorClass("Lapp/zaxor/aurora/AuroraDiagnosticReport;"))
         assertFalse(PhotosPatchKernel.isInternalKazeXorClass("Lcom/google/android/apps/photos/home/HomeActivity;"))
 
-        // Media3, ExoPlayer2, CameraX & WorkManager MUST be excluded from Build spoofing so 4K video/uploads stay native-accelerated
+        // Media3, ExoPlayer2, CameraX & WorkManager MUST be excluded from Build spoofing
         assertTrue(PhotosPatchKernel.isBuildSpoofExcludedClass("Landroidx/media3/exoplayer/mediacodec/MediaCodecUtil;"))
         assertTrue(PhotosPatchKernel.isBuildSpoofExcludedClass("Lcom/google/android/exoplayer2/util/Util;"))
         assertTrue(PhotosPatchKernel.isBuildSpoofExcludedClass("Landroidx/camera/camera2/internal/compat/quirk/DeviceQuirks;"))
@@ -265,12 +247,31 @@ class PhotosExtensionSyncTest {
         assertFalse(PhotosPatchKernel.isBuildSpoofExcludedClass("Lcom/google/android/apps/photos/backup/Eligibility;"))
         assertFalse(PhotosPatchKernel.isBuildSpoofExcludedClass("Laab;"))
 
-        // Clean-room Auto Pixel XL 4K & 10 GiB video cap defaults
+        // Flagship patch options & safe defaults
         assertEquals("Spoof Pixel device profile", photosDeviceProfileSpoofPatch.name)
         assertTrue(photosDeviceProfileSpoofPatch.default)
         assertEquals("auto", photosDeviceProfileSpoofPatch.options["deviceProfile"].default)
-        assertTrue(photosLift200MbMediaCapPatch.default)
-        assertFalse(photosUploadPhotosOnlyPatch.default)
+        assertTrue(photosDeviceProfileSpoofPatch.options["deviceProfile"].values?.values?.contains("hybrid_4k_ai") == true)
+        assertTrue(photosDeviceProfileSpoofPatch.options["deviceProfile"].values?.values?.contains("pixel_10_pro_xl") == true)
+
+        assertEquals("4K video upload cap & smart backup filter", photosVideoUploadCapAndFilterPatch.name)
+        assertTrue(photosVideoUploadCapAndFilterPatch.default)
+        assertEquals("-1", photosVideoUploadCapAndFilterPatch.options["videoBackupCapMb"].default)
+
+        assertEquals("Custom app name & launcher icons", photosCustomAppNameAndIconsPatch.name)
+        assertFalse(photosCustomAppNameAndIconsPatch.default)
+        assertEquals("prism", photosCustomAppNameAndIconsPatch.options["iconPreset"].default)
+
+        assertEquals("Clean share & EXIF privacy guard", photosCleanSharePrivacyPatch.name)
+        assertTrue(photosCleanSharePrivacyPatch.default)
+
+        assertEquals("Customize bottom navigation tabs", photosCustomizeBottomNavPatch.name)
+        assertTrue(photosCustomizeBottomNavPatch.default)
+        assertEquals(true, photosCustomizeBottomNavPatch.options["hideAskTab"].default)
+
+        assertEquals("Video playback speed, loop & autoplay guard", photosVideoPlaybackControlsPatch.name)
+        assertTrue(photosVideoPlaybackControlsPatch.default)
+        assertEquals("100", photosVideoPlaybackControlsPatch.options["defaultVideoSpeedX100"].default)
     }
 
     @Test
@@ -305,7 +306,7 @@ class PhotosExtensionSyncTest {
     }
 
     @Test
-    fun `Photos suite is strictly non-root, zero R8 hardcoding, and free of removed blind-heuristic bloat`() {
+    fun `Photos suite is strictly non-root, zero R8 hardcoding, and free of removed bloat and dead options`() {
         val repoRoot = checkNotNull(locateRepoRoot())
         val scanDirs = listOf(
             File(repoRoot, "patches/src/main/kotlin/app/zaxor/patches/photos"),
@@ -331,6 +332,10 @@ class PhotosExtensionSyncTest {
             "PhotosSessionGuard",
             "PhotosProxyRouter",
             "PhotosPhenotypeManager",
+            "DISABLE_HAPTICS",
+            "photosDisableHapticsPatch",
+            "getBrandingStyle",
+            "KEY_BRANDING_STYLE",
         )
         val r8DescriptorRe = Regex("""["']L[a-z][a-z0-9]{1,4};["']""")
         val hexResIdRe = Regex("""0x7f[0-9a-fA-F]{6}""")

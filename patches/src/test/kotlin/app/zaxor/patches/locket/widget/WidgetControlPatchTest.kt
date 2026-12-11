@@ -12,7 +12,7 @@ import kotlin.test.assertTrue
 class WidgetControlPatchTest {
     @Test
     fun `patch metadata, defaults, options, and dependencies are configured properly`() {
-        assertEquals("Configurable widget sync scheduler", widgetControlPatch.name)
+        assertEquals(null, widgetControlPatch.name)
         assertTrue(widgetControlPatch.default)
         assertEquals("com.locket.Locket", widgetControlPatch.compatibility?.single()?.packageName)
         assertTrue(spoofFirebaseCertPatch in widgetControlPatch.dependencies)

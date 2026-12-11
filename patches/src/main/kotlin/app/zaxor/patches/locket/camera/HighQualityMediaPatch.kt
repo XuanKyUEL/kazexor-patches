@@ -35,12 +35,7 @@ import app.zaxor.patches.locket.shared.LocketPolicyKernel
  * intermediate snapshot compression.
  * Constraint: Values bounded to valid camera/encoder ceilings; toggleable via `Locket Patches` Settings (Restart).
  */
-@Suppress("unused")
-val highQualityMediaPatch = patch(
-    name = "High-bitrate photo & video capture",
-    description = "Uploads high-quality photos (92% WebP/JPEG, 1440px+), unlocks 1080p extended camera video recording, and loads full-res photos in History. [Toggle in Settings: Restart]",
-    default = true,
-) {
+internal val highQualityMediaPatch = patch {
     compatibleWith(COMPATIBILITY_LOCKET)
     category(CATEGORY_CAMERA_MEDIA)
 

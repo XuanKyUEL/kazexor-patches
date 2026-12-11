@@ -32,12 +32,7 @@ import com.android.tools.smali.dexlib2.AccessFlags
 
 private const val LAUNCH_ACTIVITY_DESC = "Lcom/netflix/mediaclient/ui/launch/LaunchActivity;"
 
-@Suppress("unused")
-val skipStartupSplashPatch = patch(
-    name = "Skip startup splash & Tudum sound",
-    description = "Skips the full-screen animated Netflix startup logo video and Tudum audio cue for ~1.5s faster cold launch and quiet late-night opening. [Toggle in Settings: Live]",
-    default = false,
-) {
+internal val skipStartupSplashPatch = patch {
     category(CATEGORY_APPEARANCE)
     compatibleWith(COMPATIBILITY_NETFLIX)
     dependsOn(netflixSettingsMenuPatch)

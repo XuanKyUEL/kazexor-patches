@@ -7,48 +7,39 @@
  * and visibly credit https://github.com/k4z3x0r/kazexor-patches.
  */
 // patches/src/main/kotlin/app/zaxor/patches/photos/viewer/PhotosViewerAndDisplayPatches.kt
-// Kotlin / Morphe Patcher 2.7 (JVM 11, Android API 26) / Clean-room KazeXor Viewer, Dynamic AMOLED & Display Comfort patches
+// Kotlin / Morphe Patcher 2.7 (JVM 11, Android API 26) / Clean-room AMOLED, Viewer Controls + MX Gestures + Live EXIF HUD & Video Playback/Autoplay Guard
 
 package app.zaxor.patches.photos.viewer
 
-import app.morphe.patcher.extensions.InstructionExtensions.replaceInstruction
+import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.patch.PatchException
+import app.morphe.patcher.patch.booleanOption
 import app.morphe.patcher.patch.classDefForEach
 import app.morphe.patcher.patch.decode
 import app.morphe.patcher.patch.document
 import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.patch.resourceFile
+import app.morphe.patcher.patch.stringOption
 import app.zaxor.patches.photos.settings.photosSettingsMenuPatch
+import app.zaxor.patches.photos.shared.PHOTOS_HOME_ACTIVITY_DESC
 import app.zaxor.patches.photos.shared.PhotosConstants.CATEGORY_VIEWER
 import app.zaxor.patches.photos.shared.PhotosConstants.COMPATIBILITY_PHOTOS
 import app.zaxor.patches.photos.shared.PhotosConstants.EXTENSION_FILE
 import app.zaxor.patches.photos.shared.PhotosConstants.EXTENSION_PREFIX
 import app.zaxor.patches.photos.shared.PhotosConstants.HOOKS_CLASS
+import app.zaxor.patches.photos.shared.PhotosConstants.WINDOW_CONTROLLER_CLASS
 import app.zaxor.patches.photos.shared.PhotosFeatureId
 import app.zaxor.patches.photos.shared.PhotosPatchKernel
-import app.zaxor.patches.photos.shared.isPhotosSubtypeOf
+import app.zaxor.patches.photos.shared.applyPhotosDefault
 import app.zaxor.patches.photos.shared.markPhotosFeatureApplied
-import app.zaxor.patches.photos.shared.photosMethodRef
-import com.android.tools.smali.dexlib2.Opcode
-import com.android.tools.smali.dexlib2.iface.instruction.FiveRegisterInstruction
-import com.android.tools.smali.dexlib2.iface.instruction.Instruction
-import com.android.tools.smali.dexlib2.iface.instruction.RegisterRangeInstruction
+import app.zaxor.patches.photos.shared.photosContainsString
+import app.zaxor.patches.photos.shared.photosHasString
+import com.android.tools.smali.dexlib2.AccessFlags
 import java.io.File
 
-private fun formatInvokeRegisters(insn: Instruction): String? = when (insn) {
-    is FiveRegisterInstruction -> {
-        val regs = listOf(insn.registerC, insn.registerD, insn.registerE, insn.registerF, insn.registerG)
-            .take(insn.registerCount)
-        "{ ${regs.joinToString(", ") { "v$it" }} }"
-    }
-    is RegisterRangeInstruction -> {
-        val start = insn.startRegister
-        val end = start + insn.registerCount - 1
-        "{ v$start .. v$end }"
-    }
-    else -> null
-}
+private const val ANCHOR_PLAYBACK_PARAMS = "PlaybackParameters(speed=%.2f, pitch=%.2f)"
+private const val ANCHOR_EXO_PLAYER_IMPL = "ExoPlayerImpl"
 
 // ---------------------------------------------------------------------------
 // 1. AMOLED pure black dark theme (Dynamic semantic + sRGB luminance classifier)
@@ -92,44 +83,12 @@ val photosAmoledDarkThemePatch = patch(
 }
 
 // ---------------------------------------------------------------------------
-// 2-5. Window & Viewer Studio Features (Brightness Boost, Keep Screen On, 120Hz, OLED Dimmer)
+// 2. Unified Viewer Controls, MX-Style Edge Swipe Gestures & Live EXIF HUD
 // ---------------------------------------------------------------------------
 @Suppress("unused")
-val photosViewerMaxBrightnessPatch = patch(
-    name = "Viewer brightness boost",
-    description = "Automatically boosts screen brightness (configurable 40-100%) inside Google Photos full-screen photo/video viewer and restores system brightness on exit.",
-    default = false,
-) {
-    compatibleWith(COMPATIBILITY_PHOTOS)
-    category(CATEGORY_VIEWER)
-    dependsOn(photosSettingsMenuPatch)
-    extendWith(EXTENSION_FILE)
-
-    execute {
-        markPhotosFeatureApplied(PhotosFeatureId.VIEWER_MAX_BRIGHTNESS)
-    }
-}
-
-@Suppress("unused")
-val photosKeepScreenOnViewerPatch = patch(
-    name = "Keep screen on in viewer",
-    description = "Keeps the display awake with owned FLAG_KEEP_SCREEN_ON while inspecting full-screen photos and videos.",
-    default = true,
-) {
-    compatibleWith(COMPATIBILITY_PHOTOS)
-    category(CATEGORY_VIEWER)
-    dependsOn(photosSettingsMenuPatch)
-    extendWith(EXTENSION_FILE)
-
-    execute {
-        markPhotosFeatureApplied(PhotosFeatureId.KEEP_SCREEN_ON_VIEWER)
-    }
-}
-
-@Suppress("unused")
-val photosHighRefreshRatePatch = patch(
-    name = "120Hz high refresh rate",
-    description = "Negotiates the highest supported display refresh mode (90Hz/120Hz/144Hz) for smooth gallery scrolling with built-in cached thermal & low-battery safety step-down.",
+val photosViewerControlsPatch = patch(
+    name = "Viewer controls, MX gestures & EXIF HUD",
+    description = "Unified full-screen viewer & display suite: 120Hz High Refresh Rate (30s thermal/battery guard), Keep Screen On, MX-style outer-edge vertical brightness & volume swipe gestures, Live EXIF/Camera Info HUD chip, Double-Back Exit Guard (API 33+ Predictive Back), plus opt-in Viewer Brightness Boost and OLED Night Comfort Dimmer.",
     default = true,
 ) {
     compatibleWith(COMPATIBILITY_PHOTOS)
@@ -139,99 +98,177 @@ val photosHighRefreshRatePatch = patch(
 
     execute {
         markPhotosFeatureApplied(PhotosFeatureId.HIGH_REFRESH_RATE)
-    }
-}
-
-@Suppress("unused")
-val photosOledNightDimmerPatch = patch(
-    name = "OLED night comfort dimmer",
-    description = "Adds an adjustable (0-65%) warm-amber or pure-dim touch-passthrough night filter supporting both full-app and viewer-only scope with optional 20:00-06:00 dusk-to-dawn scheduling.",
-    default = false,
-) {
-    compatibleWith(COMPATIBILITY_PHOTOS)
-    category(CATEGORY_VIEWER)
-    dependsOn(photosSettingsMenuPatch)
-    extendWith(EXTENSION_FILE)
-
-    execute {
+        markPhotosFeatureApplied(PhotosFeatureId.KEEP_SCREEN_ON_VIEWER)
+        markPhotosFeatureApplied(PhotosFeatureId.VIEWER_MAX_BRIGHTNESS)
         markPhotosFeatureApplied(PhotosFeatureId.OLED_NIGHT_DIMMER)
+        markPhotosFeatureApplied(PhotosFeatureId.DISABLE_ULTRA_HDR_BOOST)
+        markPhotosFeatureApplied(PhotosFeatureId.HIDE_CONFIRM_CAST_BUTTON)
+        markPhotosFeatureApplied(PhotosFeatureId.DOUBLE_BACK_EXIT)
+        markPhotosFeatureApplied(PhotosFeatureId.VIEWER_SWIPE_GESTURES)
+        markPhotosFeatureApplied(PhotosFeatureId.LIVE_EXIF_HUD)
+
+        PhotosPatchKernel.bindActivityBackPressGuard(
+            startActivityDesc = PHOTOS_HOME_ACTIVITY_DESC,
+            guardClass = WINDOW_CONTROLLER_CLASS,
+            guardMethod = "shouldInterceptBackPress",
+            labelName = "zaxor_photos_allow_back",
+        )
     }
 }
 
 // ---------------------------------------------------------------------------
-// 6. Disable Haptic Feedback (Zero-scratch call-site wrappers)
+// 3. Video Playback Speed (0.5x–2.0x), Hold-2x, Loop, Start Muted & Grid Autoplay Guard
 // ---------------------------------------------------------------------------
-@Suppress("unused")
-val photosDisableHapticsPatch = patch(
-    name = "Silence viewer haptic feedback",
-    description = "Suppresses View haptic taps and Vibrator pulses across Google Photos interactions. Toggleable live in Photos X0R.",
+private val photosDefaultVideoSpeedOption = stringOption(
+    key = "defaultVideoSpeedX100",
+    default = "100",
+    values = mapOf(
+        "0.5× (Slow)" to "50",
+        "0.75×" to "75",
+        "1.0× (Normal)" to "100",
+        "1.25×" to "125",
+        "1.5×" to "150",
+        "2.0× (Fast)" to "200",
+    ),
+    title = "Default video playback speed",
+    description = "Initial video playback speed inside Google Photos viewer (switchable live via the compact viewer pill).",
+    required = true,
+) { it in setOf("50", "75", "100", "125", "150", "200") }
+
+private val photosLoopVideosOption = booleanOption(
+    key = "loopVideos",
     default = false,
+    title = "Auto-loop videos by default",
+    description = "Automatically loops videos in full-screen viewer (toggleable live).",
+    required = true,
+)
+
+private val photosStartMutedOption = booleanOption(
+    key = "startVideosMuted",
+    default = false,
+    title = "Start videos muted",
+    description = "Starts full-screen videos muted until unmuted.",
+    required = true,
+)
+
+@Suppress("unused")
+val photosVideoPlaybackControlsPatch = patch(
+    name = "Video playback speed, loop & autoplay guard",
+    description = "Adds persistent video playback speed presets (0.5x–2.0x), outer-edge long-press 2x boost, auto-loop, start-muted playback, and Disable Grid Video Autoplay using structural Media3/ExoPlayer + Android MediaPlayer hooks.",
+    default = true,
 ) {
     compatibleWith(COMPATIBILITY_PHOTOS)
     category(CATEGORY_VIEWER)
     dependsOn(photosSettingsMenuPatch)
     extendWith(EXTENSION_FILE)
+    photosDefaultVideoSpeedOption()
+    photosLoopVideosOption()
+    photosStartMutedOption()
 
     execute {
-        markPhotosFeatureApplied(PhotosFeatureId.DISABLE_HAPTICS)
+        markPhotosFeatureApplied(PhotosFeatureId.VIDEO_PLAYBACK_CONTROLS)
+        markPhotosFeatureApplied(PhotosFeatureId.DISABLE_GRID_VIDEO_AUTOPLAY)
 
-        val targetClasses = mutableListOf<String>()
+        applyPhotosDefault("photos_video_speed_x100", photosDefaultVideoSpeedOption.value ?: "100")
+        applyPhotosDefault("photos_video_loop", (photosLoopVideosOption.value == true).toString())
+        applyPhotosDefault("photos_video_start_muted", (photosStartMutedOption.value == true).toString())
+
+        // 3a. Universal zero-scratch Android SDK MediaPlayer.start() bridge
+        PhotosPatchKernel.redirectVirtualCallsToStatic(
+            listOf(
+                PhotosPatchKernel.VirtualCallRedirect(
+                    superClass = "Landroid/media/MediaPlayer;",
+                    methodName = "start",
+                    parameterTypes = emptyList(),
+                    returnType = "V",
+                    staticBridge = "$HOOKS_CLASS->onMediaPlayerStart(Landroid/media/MediaPlayer;)V",
+                ),
+            ),
+        )
+
+        // 3b. Structural Media3 / ExoPlayer discovery (zero hardcoded R8 names)
+        var playbackParamsDesc: String? = null
+        val exoImplCandidates = mutableListOf<String>()
+
         classDefForEach { cls ->
             if (cls.type.startsWith(EXTENSION_PREFIX)) return@classDefForEach
-            val hit = cls.methods.any { m ->
-                m.implementation?.instructions?.any { insn ->
-                    if (insn.opcode != Opcode.INVOKE_VIRTUAL && insn.opcode != Opcode.INVOKE_VIRTUAL_RANGE) return@any false
-                    val r = insn.photosMethodRef() ?: return@any false
-                    (r.name == "performHapticFeedback" && r.returnType == "Z" &&
-                        isPhotosSubtypeOf(r.definingClass, "Landroid/view/View;")) ||
-                        (r.name == "vibrate" && r.returnType == "V" &&
-                            isPhotosSubtypeOf(r.definingClass, "Landroid/os/Vibrator;"))
-                } == true
+            if (playbackParamsDesc == null &&
+                cls.methods.any { it.name == "toString" && it.photosContainsString(ANCHOR_PLAYBACK_PARAMS) } &&
+                cls.methods.any { it.name == "<init>" && it.parameterTypes.map(CharSequence::toString) == listOf("F", "F") }
+            ) {
+                playbackParamsDesc = cls.type
             }
-            if (hit) targetClasses += cls.type
+            if (cls.photosHasString(ANCHOR_EXO_PLAYER_IMPL) && cls.photosHasString("Init ")) {
+                exoImplCandidates += cls.type
+            }
         }
 
-        var sites = 0
-        for (clsType in targetClasses) {
-            val mutCls = mutableClassDefBy(clsType)
-            for (m in mutCls.methods) {
-                val insns = m.implementation?.instructions?.toList() ?: continue
-                for (i in insns.indices.reversed()) {
-                    val insn = insns[i]
-                    if (insn.opcode != Opcode.INVOKE_VIRTUAL && insn.opcode != Opcode.INVOKE_VIRTUAL_RANGE) continue
-                    val r = insn.photosMethodRef() ?: continue
-                    val params = r.parameterTypes.map(CharSequence::toString)
-                    val op = if (insn.opcode == Opcode.INVOKE_VIRTUAL_RANGE) "invoke-static/range" else "invoke-static"
-                    val regs = formatInvokeRegisters(insn) ?: continue
+        val paramsDesc = playbackParamsDesc
+        var bestParamsClassJava = ""
+        var bestSetParamsName = ""
+        var bestSetRepeatName = ""
+        var bestSetVolumeName = ""
 
-                    if (r.name == "performHapticFeedback" && r.returnType == "Z" &&
-                        isPhotosSubtypeOf(r.definingClass, "Landroid/view/View;") &&
-                        (params == listOf("I") || params == listOf("I", "I"))
-                    ) {
-                        val sig = "$HOOKS_CLASS->performHapticFeedback(Landroid/view/View;${params.joinToString("")})Z"
-                        m.replaceInstruction(i, "$op $regs, $sig")
-                        sites++
-                    } else if (r.name == "vibrate" && r.returnType == "V" &&
-                        isPhotosSubtypeOf(r.definingClass, "Landroid/os/Vibrator;")
-                    ) {
-                        val sig = when (params) {
-                            listOf("J") -> "$HOOKS_CLASS->vibrate(Landroid/os/Vibrator;J)V"
-                            listOf("Landroid/os/VibrationEffect;") ->
-                                "$HOOKS_CLASS->vibrate(Landroid/os/Vibrator;Landroid/os/VibrationEffect;)V"
-                            listOf("Landroid/os/VibrationEffect;", "Landroid/os/VibrationAttributes;") ->
-                                "$HOOKS_CLASS->vibrate(Landroid/os/Vibrator;Landroid/os/VibrationEffect;Landroid/os/VibrationAttributes;)V"
-                            else -> null
-                        }
-                        if (sig != null) {
-                            m.replaceInstruction(i, "$op $regs, $sig")
-                            sites++
-                        }
-                    }
+        if (paramsDesc != null) {
+            bestParamsClassJava = paramsDesc.removePrefix("L").removeSuffix(";").replace('/', '.')
+        }
+
+        for (exoType in exoImplCandidates) {
+            val mutCls = mutableClassDefBy(exoType)
+            val setParams = if (paramsDesc != null) {
+                mutCls.methods.firstOrNull {
+                    !AccessFlags.STATIC.isSet(it.accessFlags) &&
+                        it.returnType == "V" &&
+                        it.parameterTypes.map(CharSequence::toString) == listOf(paramsDesc)
                 }
+            } else {
+                null
+            }
+            if (setParams != null && bestSetParamsName.isEmpty()) {
+                bestSetParamsName = setParams.name
+            }
+
+            // Locate setPlayWhenReady(Z)V (preferring explicit name or single public (Z)V delegating play state)
+            val setPlayWhenReady = mutCls.methods.firstOrNull {
+                !AccessFlags.STATIC.isSet(it.accessFlags) &&
+                    it.name == "setPlayWhenReady" &&
+                    it.returnType == "V" &&
+                    it.parameterTypes.map(CharSequence::toString) == listOf("Z") &&
+                    it.implementation != null
+            }
+            if (setPlayWhenReady != null) {
+                setPlayWhenReady.addInstructions(
+                    0,
+                    """
+                        invoke-static/range { p0 .. p1 }, $HOOKS_CLASS->onExoSetPlayWhenReady(Ljava/lang/Object;Z)Z
+                        move-result p1
+                    """.trimIndent(),
+                )
+            }
+
+            if (bestSetRepeatName.isEmpty()) {
+                mutCls.methods.firstOrNull {
+                    !AccessFlags.STATIC.isSet(it.accessFlags) &&
+                        it.name == "setRepeatMode" &&
+                        it.returnType == "V" &&
+                        it.parameterTypes.map(CharSequence::toString) == listOf("I")
+                }?.let { bestSetRepeatName = it.name }
+            }
+            if (bestSetVolumeName.isEmpty()) {
+                mutCls.methods.firstOrNull {
+                    !AccessFlags.STATIC.isSet(it.accessFlags) &&
+                        it.name == "setVolume" &&
+                        it.returnType == "V" &&
+                        it.parameterTypes.map(CharSequence::toString) == listOf("F")
+                }?.let { bestSetVolumeName = it.name }
             }
         }
-        if (sites == 0) {
-            throw PatchException("Photos: Could not locate any View/Vibrator haptic call sites.")
+
+        if (bestParamsClassJava.isNotEmpty() || bestSetRepeatName.isNotEmpty() || bestSetVolumeName.isNotEmpty()) {
+            applyPhotosDefault(
+                "photos_exo_bridge",
+                "$bestParamsClassJava|$bestSetParamsName|$bestSetRepeatName|$bestSetVolumeName",
+            )
         }
     }
 }

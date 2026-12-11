@@ -61,6 +61,13 @@ public final class PhotosRuntime {
             PhotosLogger.installCrashHandler(app);
         }
 
+        String exoBridge = PhotosSettings.getBuildDefault("photos_exo_bridge");
+        if (exoBridge != null && !exoBridge.isEmpty()) {
+            String[] parts = exoBridge.split("\\|", -1);
+            if (parts.length >= 4) {
+                PhotosVideoPlaybackController.configureExoBridge(parts[0], parts[1], parts[2], parts[3]);
+            }
+        }
         registerActivityLifecycleCallbacks(app);
         PhotosWaveVController.registerMemoryCallbacks(app);
         PhotosWindowController.ensureNoMediaCacheShield(app);
@@ -149,6 +156,15 @@ public final class PhotosRuntime {
 
     public static Activity getTopActivity() {
         return topActivity.get();
+    }
+
+    /** Returns true when HomeActivity main grid is foregrounded (and NOT viewing a photo/video in the embedded pager). */
+    public static boolean isHomeGridForeground() {
+        Activity top = topActivity.get();
+        if (top == null || top.isFinishing() || top.isDestroyed()) return false;
+        String name = top.getClass().getName();
+        return (name.endsWith(".HomeActivity") || name.endsWith("HomeActivity"))
+                && !PhotosWindowController.isEmbeddedPhotoViewerOpen();
     }
 
     public static void refreshActiveWindow() {

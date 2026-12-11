@@ -33,12 +33,7 @@ private object NotificationPrivacyPostFingerprint : Fingerprint(
     ),
 )
 
-@Suppress("unused")
-val notificationPrivacyShieldPatch = patch(
-    name = "Lockscreen message preview shield",
-    description = "Opt-in privacy shield in Zaxor Settings to hide Zalo message previews on the lock screen or rebuild stealth notifications everywhere (stripping avatars, shortcuts, MessagingStyle, actions, and RemoteViews) while keeping active calls untouched.",
-    default = true,
-) {
+internal val notificationPrivacyShieldPatch = patch {
     compatibleWith(ZALO_COMPATIBILITY)
 
     dependsOn(nativeSignaturePatch)

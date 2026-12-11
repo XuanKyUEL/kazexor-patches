@@ -30,12 +30,7 @@ import app.zaxor.patches.netflix.shared.wrapBooleanReturn
 import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.Opcode
 
-@Suppress("unused")
-val removeBitrateCapPatch = patch(
-    name = "Remove cellular bitrate cap",
-    description = "Lifts Netflix's client-side cellular bandwidth-saver cap (BwCap 600 kbps default and auto bandwidth throttling) for maximum quality on unlimited 4G/5G plans. [Toggle in Settings: Live]",
-    default = false,
-) {
+internal val removeBitrateCapPatch = patch {
     category(CATEGORY_PLAYBACK)
     compatibleWith(COMPATIBILITY_NETFLIX)
     dependsOn(netflixSettingsMenuPatch)

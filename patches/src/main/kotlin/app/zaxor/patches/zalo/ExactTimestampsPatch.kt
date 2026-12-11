@@ -36,12 +36,7 @@ private object TimeFormat12Or24Fingerprint : Fingerprint(
     ),
 )
 
-@Suppress("unused")
-val exactTimestampsPatch = patch(
-    name = "Exact message timestamps",
-    description = "Opt-in toggle in Zaxor Settings to show exact seconds (HH:mm:ss) on chat message timestamps.",
-    default = true,
-) {
+internal val exactTimestampsPatch = patch {
     compatibleWith(ZALO_COMPATIBILITY)
 
     dependsOn(nativeSignaturePatch)

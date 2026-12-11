@@ -7,7 +7,7 @@
  * and visibly credit https://github.com/k4z3x0r/kazexor-patches.
  */
 // patches/src/main/kotlin/app/zaxor/patches/photos/media/PhotosMediaAndDcimPatches.kt
-// Kotlin / Morphe Patcher 2.7 (JVM 11, Android API 26) / Clean-room KazeXor Camera, DCIM & Local Media patches
+// Kotlin / Morphe Patcher 2.7 (JVM 11, Android API 26) / Clean-room KazeXor Camera, DCIM, 4K Cap, Smart Backup & Timeline v2 patches
 
 package app.zaxor.patches.photos.media
 
@@ -19,6 +19,7 @@ import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.patch.classDefForEach
 import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.patcher.patch.patch
+import app.morphe.patcher.patch.stringOption
 import app.morphe.patcher.util.smali.ExternalLabel
 import app.zaxor.patches.photos.settings.photosSettingsMenuPatch
 import app.zaxor.patches.photos.shared.GuardOutcome
@@ -29,6 +30,7 @@ import app.zaxor.patches.photos.shared.PhotosConstants.EXTENSION_PREFIX
 import app.zaxor.patches.photos.shared.PhotosConstants.HOOKS_CLASS
 import app.zaxor.patches.photos.shared.PhotosFeatureId
 import app.zaxor.patches.photos.shared.PhotosPatchKernel
+import app.zaxor.patches.photos.shared.applyPhotosDefault
 import app.zaxor.patches.photos.shared.ensurePhotosDcimHooked
 import app.zaxor.patches.photos.shared.markPhotosFeatureApplied
 import app.zaxor.patches.photos.shared.photosContainsIntLiteral
@@ -63,12 +65,12 @@ private val SQLITE_RAW_QUERY_OVERLOADS = setOf(
 )
 
 // ---------------------------------------------------------------------------
-// 1. Only DCIM/Camera counts as Camera
+// 1. Unified DCIM & Camera Backup Control (replaces 3 overlapping DCIM patches)
 // ---------------------------------------------------------------------------
 @Suppress("unused")
-val photosOnlyRealCameraDcimPatch = patch(
-    name = "Only DCIM/Camera counts as Camera",
-    description = "Restricts automatic Camera-roll classification to DCIM/Camera so screenshots and other DCIM subfolders can be backed up selectively (live toggleable in Photos X0R).",
+val photosDcimBackupControlPatch = patch(
+    name = "DCIM & camera backup control",
+    description = "Unified DCIM folder backup control: restricts automatic Camera-roll classification to DCIM/Camera by default and unlocks opt-in per-subfolder DCIM backup toggles & accurate LocalMedia classification live inside Photos X0R.",
     default = true,
 ) {
     compatibleWith(COMPATIBILITY_PHOTOS)
@@ -78,46 +80,10 @@ val photosOnlyRealCameraDcimPatch = patch(
 
     execute {
         markPhotosFeatureApplied(PhotosFeatureId.ONLY_REAL_CAMERA_DCIM)
-        ensurePhotosDcimHooked()
-    }
-}
-
-// ---------------------------------------------------------------------------
-// 2. Enable DCIM folders backup control
-// ---------------------------------------------------------------------------
-@Suppress("unused")
-val photosEnableDcimBackupControlPatch = patch(
-    name = "Granular DCIM subfolder backup toggles",
-    description = "Unlocks individual cloud backup toggles for Camera and every other DCIM subfolder (opt-in; live toggleable in Photos X0R).",
-    default = false,
-) {
-    compatibleWith(COMPATIBILITY_PHOTOS)
-    category(CATEGORY_MEDIA_DCIM)
-    dependsOn(photosSettingsMenuPatch)
-    extendWith(EXTENSION_FILE)
-
-    execute {
         markPhotosFeatureApplied(PhotosFeatureId.ENABLE_DCIM_BACKUP_CONTROL)
-        ensurePhotosDcimHooked()
-    }
-}
-
-// ---------------------------------------------------------------------------
-// 3. Fix DCIM folder classification
-// ---------------------------------------------------------------------------
-@Suppress("unused")
-val photosFixDcimClassificationPatch = patch(
-    name = "Accurate DCIM folder media classification",
-    description = "Filters forced LocalMedia inCameraFolder flags for full manual DCIM folder backup control (opt-in; live toggleable in Photos X0R).",
-    default = false,
-) {
-    compatibleWith(COMPATIBILITY_PHOTOS)
-    category(CATEGORY_MEDIA_DCIM)
-    dependsOn(photosSettingsMenuPatch)
-    extendWith(EXTENSION_FILE)
-
-    execute {
         markPhotosFeatureApplied(PhotosFeatureId.FIX_DCIM_CLASSIFICATION)
+
+        ensurePhotosDcimHooked()
 
         val candidates = mutableListOf<Pair<String, String>>()
         classDefForEach { cls ->
@@ -152,7 +118,7 @@ val photosFixDcimClassificationPatch = patch(
 }
 
 // ---------------------------------------------------------------------------
-// 4. Independent local media scanner
+// 2. Independent local media scanner
 // ---------------------------------------------------------------------------
 @Suppress("unused")
 val photosIndependentMediaScannerPatch = patch(
@@ -204,22 +170,45 @@ val photosIndependentMediaScannerPatch = patch(
 }
 
 // ---------------------------------------------------------------------------
-// 5. Lift 200 MiB local file cap
+// 3. 4K Video Upload Cap (10 GiB) & Smart Video Backup Cap / Photos-Only Filter
 // ---------------------------------------------------------------------------
+private val photosVideoBackupCapOption = stringOption(
+    key = "videoBackupCapMb",
+    default = "-1",
+    values = mapOf(
+        "Unlimited (Up to 10 GiB 4K — Default)" to "-1",
+        "Skip videos > 50 MB" to "50",
+        "Skip videos > 200 MB" to "200",
+        "Skip videos > 500 MB" to "500",
+        "Photos Only (Skip all videos)" to "0",
+    ),
+    title = "Default video backup size cap",
+    description = "Initial smart video backup limit (adjustable live in Photos X0R without restarting).",
+    required = true,
+) { it in setOf("-1", "0", "50", "200", "500") }
+
 @Suppress("unused")
-val photosLift200MbMediaCapPatch = patch(
-    name = "Lift 200 MiB local file cap",
-    description = "Raises legacy 200 MiB (209,715,200 B) client-side file size limits to 10 GiB so large 4K/60fps local videos back up smoothly without hitting legacy size caps.",
+val photosVideoUploadCapAndFilterPatch = patch(
+    name = "4K video upload cap & smart backup filter",
+    description = "Raises legacy 200 MiB (209,715,200 B) client-side file size limits to 10 GiB for smooth 4K/60fps uploads and adds a live Smart Video Backup Cap (Unlimited, <50 MB, <200 MB, <500 MB, or Photos-Only) scoped strictly to backup queues.",
     default = true,
 ) {
     compatibleWith(COMPATIBILITY_PHOTOS)
     category(CATEGORY_MEDIA_DCIM)
     dependsOn(photosSettingsMenuPatch)
     extendWith(EXTENSION_FILE)
+    photosVideoBackupCapOption()
 
     execute {
         markPhotosFeatureApplied(PhotosFeatureId.LIFT_200MB_MEDIA_CAP)
+        markPhotosFeatureApplied(PhotosFeatureId.SMART_VIDEO_BACKUP_CAP)
+        markPhotosFeatureApplied(PhotosFeatureId.SMART_POWER_NETWORK_BACKUP)
+        val chosenCap = photosVideoBackupCapOption.value ?: "-1"
+        if (chosenCap != "-1") {
+            applyPhotosDefault("photos_video_backup_cap_mb", chosenCap)
+        }
 
+        // 3a. Raise legacy 200 MiB size comparisons to 10 GiB
         val ownerTypes = mutableListOf<String>()
         classDefForEach { cls ->
             if (SKIP_SIZE_CAP_PREFIXES.any { cls.type.startsWith(it) }) return@classDefForEach
@@ -252,27 +241,8 @@ val photosLift200MbMediaCapPatch = patch(
                 }
             }
         }
-    }
-}
 
-// ---------------------------------------------------------------------------
-// 6. Upload photos only (skip video files during cloud backup)
-// ---------------------------------------------------------------------------
-@Suppress("unused")
-val photosUploadPhotosOnlyPatch = patch(
-    name = "Upload photos only",
-    description = "Adds the 'Upload photos only' toggle inside Photos X0R to skip video uploads during cloud backup while keeping photo backup active.",
-    default = false,
-) {
-    compatibleWith(COMPATIBILITY_PHOTOS)
-    category(CATEGORY_MEDIA_DCIM)
-    dependsOn(photosSettingsMenuPatch)
-    extendWith(EXTENSION_FILE)
-
-    execute {
-        markPhotosFeatureApplied(PhotosFeatureId.UPLOAD_PHOTOS_ONLY)
-
-        // Strictly scope video-skip guards to backup/upload queue classes so local video playback is never touched.
+        // 3b. Scope smart video backup size/MIME guards strictly to backup/upload queue predicates
         val index = photosMethodsUsing(setOf("BackupQueue", "BackupUpload", "backup_item"))
         val videoPredicates = (
             index["BackupQueue"].orEmpty() +
@@ -304,13 +274,13 @@ val photosUploadPhotosOnlyPatch = patch(
 }
 
 // ---------------------------------------------------------------------------
-// 7. Timeline folder filter (per-folder allowlist / blocklist + clean-room SQL tokenizer)
+// 4. Timeline folder filter v2 (Blocklist + Allowlist SQLite lexical rewriter + live MediaStore discovery)
 // ---------------------------------------------------------------------------
 @Suppress("unused")
 val photosTimelineFolderFilterPatch = patch(
     name = "Timeline folder filter",
-    description = "Adds per-folder allowlist/blocklist filtering powered by KazeXor's SQLite lexical tokenizer rewriter to control which device folders appear in the main Photos timeline.",
-    default = false,
+    description = "Auto-discovers real device MediaStore folders and filters the main Photos timeline in BOTH Blocklist (NOT IN) and Allowlist (IN) modes powered by KazeXor's SQLite lexical tokenizer rewriter.",
+    default = true,
 ) {
     compatibleWith(COMPATIBILITY_PHOTOS)
     category(CATEGORY_MEDIA_DCIM)
@@ -398,24 +368,5 @@ val photosTimelineFolderFilterPatch = patch(
         if (rewrittenCallSites == 0) {
             throw PatchException("Photos: Zero SQLiteDatabase rawQuery/rawQueryWithFactory call sites matched.")
         }
-    }
-}
-
-// ---------------------------------------------------------------------------
-// 8. Local Duplicate Photo Size/Hash Inspector (Scoped Storage Read-Only)
-// ---------------------------------------------------------------------------
-@Suppress("unused")
-val photosDuplicateHashScannerPatch = patch(
-    name = "Local duplicate photo size/hash inspector",
-    description = "Performs a read-only Scoped Storage MediaStore scan grouping exact byte-size and SHA-256 photo duplicates locally to estimate reclaimable storage without root or broad file permissions.",
-    default = true,
-) {
-    compatibleWith(COMPATIBILITY_PHOTOS)
-    category(CATEGORY_MEDIA_DCIM)
-    dependsOn(photosSettingsMenuPatch)
-    extendWith(EXTENSION_FILE)
-
-    execute {
-        markPhotosFeatureApplied(PhotosFeatureId.PHOTOS_DUPLICATE_HASH_SCANNER)
     }
 }

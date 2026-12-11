@@ -411,6 +411,10 @@ public final class ZaxorPrefs {
     public static final String AUTO_REPLY_COOLDOWN_MIN = "auto_reply_cooldown_min";
     /** Customizable Smart Auto-Reply away message template. */
     public static final String AUTO_REPLY_MESSAGE = "auto_reply_message";
+    /** Context-aware Auto-Reply profile id (0=Custom, 1=Driving, 2=After Work, 3=Meeting, 4=Weekend). */
+    public static final String AUTO_REPLY_PROFILE = "zaxor_auto_reply_profile";
+    /** Link Smart Auto-Reply with Work Quiet Schedule &amp; skip VIP contacts automatically. */
+    public static final String AUTO_REPLY_LINK_QUIET = "zaxor_auto_reply_link_quiet";
     /** Enable Offline Chat History Exporter in Chat Info & conversation menu; default on. */
     public static final String OFFLINE_CHAT_EXPORTER = "offline_chat_exporter";
     /** Per-account prefix storing conversation IDs guarded by Confirm Send Guard. */
@@ -479,6 +483,12 @@ public final class ZaxorPrefs {
     public static final String OLED_DIMMER_WARMTH = "oled_dimmer_warmth";
     /** Optional auto-night schedule (22:00-06:00) for OLED night dimmer; default off. */
     public static final String OLED_DIMMER_AUTO_NIGHT = "oled_dimmer_auto_night";
+    /** Work-Hours Quiet Schedule & VIP Bypass JSON configuration; default off. */
+    public static final String WORK_QUIET_SCHEDULE_JSON = "zaxor_work_quiet_schedule_json";
+    /** Local offline AES-256-GCM (.kxv) Vault PBKDF2 salt & PIN verifier hashes (zero plaintext PIN stored). */
+    public static final String LOCAL_KXV_PIN_SALT = "zaxor_kxv_pin_salt";
+    public static final String LOCAL_KXV_PIN_HASH = "zaxor_kxv_pin_hash";
+    public static final String LOCAL_KXV_DECOY_HASH = "zaxor_kxv_decoy_hash";
     /** Global Master Pause: temporarily pauses non-security Zalo X0R tweaks (Biometric Lock stays immune). */
     public static final String MASTER_PAUSE = "zaxor_master_pause";
     /** In-app UI language override for Zalo X0R: "" (Auto), "vi" (Tiếng Việt), "tr" (Türkçe), or "en" (English). */
@@ -526,6 +536,9 @@ public final class ZaxorPrefs {
         } catch (Throwable ignored) { }
         try {
             app.zaxor.extension.zalo.navigation.ChatScreenGlass.refreshAll(context);
+        } catch (Throwable ignored) { }
+        try {
+            app.zaxor.extension.zalo.messages.ZaloWorkQuietSchedule.invalidateCache();
         } catch (Throwable ignored) { }
         try {
             app.zaxor.extension.zalo.messages.InboxFilter.refreshGlassTheme(context);

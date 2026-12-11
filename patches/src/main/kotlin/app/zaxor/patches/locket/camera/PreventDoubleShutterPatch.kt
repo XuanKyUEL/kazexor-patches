@@ -29,12 +29,7 @@ import app.zaxor.patches.locket.shared.LocketPolicyKernel
  * Constraint: Composes cleanly with `UnmirrorFrontCameraSelfie` and `BypassCaptureMethodTakePhoto`
  * on the same function; toggleable via `Locket Patches` Settings (Restart).
  */
-@Suppress("unused")
-val preventDoubleShutterPatch = patch(
-    name = "Debounce accidental double-shutter taps",
-    description = "Prevents duplicate full-photo shutter fallback on snapshot errors unless the camera preview truly had no frame ready. [Toggle in Settings: Restart]",
-    default = true,
-) {
+internal val preventDoubleShutterPatch = patch {
     compatibleWith(COMPATIBILITY_LOCKET)
     category(CATEGORY_CAMERA_MEDIA)
 

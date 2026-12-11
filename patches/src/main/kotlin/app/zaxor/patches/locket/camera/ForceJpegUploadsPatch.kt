@@ -28,12 +28,7 @@ import app.zaxor.patches.locket.shared.LocketPolicyKernel
  * `"android_upload_use_webp_thumbnail"` returning `false` when active so Locket Android uses
  * `ImageManipulator.SaveFormat.JPEG` (`.jpg`) matching iOS Locket instead of lossy WebP.
  */
-@Suppress("unused")
-val forceJpegUploadsPatch = patch(
-    name = "High-clarity JPEG upload encoder",
-    description = "Disables Android's WebP thumbnail down-conversion so Locket uploads crisp universal JPEG images matching iOS quality. [Toggle in Settings: Restart]",
-    default = true,
-) {
+internal val forceJpegUploadsPatch = patch {
     compatibleWith(COMPATIBILITY_LOCKET)
     category(CATEGORY_CAMERA_MEDIA)
 

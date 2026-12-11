@@ -47,12 +47,7 @@ private val NOTIFY_TAGGED_TARGET = ImmutableMethodReference(
     "V",
 )
 
-@Suppress("unused")
-val blockPromoNotificationsPatch = patch(
-    name = "Block promo notifications & permission nags",
-    description = "Suppresses marketing/recommendation push notifications (messages & NGC channels) and \"Turn on Notifications\" nag dialogs while preserving playback and download notifications. [Toggle in Settings: Live]",
-    default = false,
-) {
+internal val blockPromoNotificationsPatch = patch {
     category(CATEGORY_PRIVACY)
     compatibleWith(COMPATIBILITY_NETFLIX)
     dependsOn(netflixSettingsMenuPatch)

@@ -42,12 +42,7 @@ private object BioShareFeedFingerprint : Fingerprint(
     filters = listOf(string(BIO_SHARE_KEY)),
 )
 
-@Suppress("unused")
-val disableAutoShareProfilePatch = patch(
-    name = "Disable auto-share profile updates",
-    description = "Opt-in toggle in Zaxor Settings to uncheck auto-sharing avatar, cover photo, and bio edits to Timeline by default.",
-    default = true,
-) {
+internal val disableAutoShareProfilePatch = patch {
     compatibleWith(ZALO_COMPATIBILITY)
 
     dependsOn(nativeSignaturePatch)

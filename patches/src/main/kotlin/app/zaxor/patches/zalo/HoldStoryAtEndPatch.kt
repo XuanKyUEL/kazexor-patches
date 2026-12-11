@@ -30,12 +30,7 @@ private object StoryAutoAdvanceFingerprint : Fingerprint(
     ),
 )
 
-@Suppress("unused")
-val holdStoryAtEndPatch = patch(
-    name = "Hold stories at end",
-    description = "Opt-in toggle in Zaxor Settings that stops Stories from automatically advancing to the next story when the timer completes, while keeping manual tap and swipe navigation untouched.",
-    default = true,
-) {
+internal val holdStoryAtEndPatch = patch {
     compatibleWith(ZALO_COMPATIBILITY)
 
     dependsOn(nativeSignaturePatch)

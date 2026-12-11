@@ -50,6 +50,28 @@ public final class LocketI18n {
             return AUTO;
         }
 
+        /**
+         * Maps any global Aurora BCP-47 language mode (222+ languages or {@code auto}) to Locket's
+         * app-specific language bucket without leaking Vietnamese when an explicit foreign language
+         * such as {@code ja}, {@code ko}, {@code ar}, or {@code fr} is chosen.
+         */
+        public static Language fromGlobalMode(String mode) {
+            if (mode == null) {
+                return AUTO;
+            }
+            String norm = AuroraI18n.normalizeMode(mode);
+            if (AuroraI18n.LANG_AUTO.equals(norm)) {
+                return AUTO;
+            }
+            if (AuroraI18n.isVietnamese(norm)) {
+                return VI;
+            }
+            if (AuroraI18n.isTurkish(norm)) {
+                return TR;
+            }
+            return EN;
+        }
+
         public String chipLabel() {
             switch (this) {
                 case VI:
@@ -110,25 +132,33 @@ public final class LocketI18n {
     private LocketI18n() {
     }
 
+    private static String resolvedModeForLocket() {
+        Language lang = LocketPatchesSettings.getLanguage();
+        String activeGlobal = AuroraI18n.getActiveLanguageMode();
+        if (lang == Language.EN
+                && activeGlobal != null
+                && !AuroraI18n.LANG_AUTO.equals(activeGlobal)
+                && !AuroraI18n.LANG_VI.equals(activeGlobal)
+                && !AuroraI18n.LANG_TR.equals(activeGlobal)) {
+            return activeGlobal;
+        }
+        AuroraI18n.syncActiveLanguageMode(lang.id);
+        return lang.id;
+    }
+
     /** Returns {@code true} when Vietnamese should be displayed for the active language setting. */
     public static boolean isVietnamese() {
-        Language lang = LocketPatchesSettings.getLanguage();
-        AuroraI18n.syncActiveLanguageMode(lang.id);
-        return AuroraI18n.isVietnamese(lang.id);
+        return AuroraI18n.isVietnamese(resolvedModeForLocket());
     }
 
     /** Returns {@code true} when Turkish should be displayed for the active language setting. */
     public static boolean isTurkish() {
-        Language lang = LocketPatchesSettings.getLanguage();
-        AuroraI18n.syncActiveLanguageMode(lang.id);
-        return AuroraI18n.isTurkish(lang.id);
+        return AuroraI18n.isTurkish(resolvedModeForLocket());
     }
 
     /** Selects Vietnamese, Turkish, or English text based on the active language setting. */
     public static String tr(String vi, String en) {
-        Language lang = LocketPatchesSettings.getLanguage();
-        AuroraI18n.syncActiveLanguageMode(lang.id);
-        return AuroraI18n.selectEnViOrTr(lang.id, en, vi);
+        return AuroraI18n.selectEnViOrTr(resolvedModeForLocket(), en, vi);
     }
 
     /** Normalizes text to lowercase ASCII without Vietnamese/Turkish diacritics for trilingual search. */

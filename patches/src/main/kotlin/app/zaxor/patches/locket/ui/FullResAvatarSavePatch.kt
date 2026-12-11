@@ -31,12 +31,7 @@ import app.zaxor.patches.locket.shared.LocketPolicyKernel
  * with <14 dp finger movement (Save to Gallery via `MediaStore` + Copy URL).
  * Constraint: Live toggleable in `Locket Patches` Settings (`LocketBridgeDispatcher` gates live).
  */
-@Suppress("unused")
-val fullResAvatarSavePatch = patch(
-    name = "HD profile avatar inspector & saver",
-    description = "Long-press any profile avatar in chats, headers, or friend lists to preview it in full resolution and save it to Pictures/Locket. [Toggle in Settings: Live]",
-    default = true,
-) {
+internal val fullResAvatarSavePatch = patch {
     compatibleWith(COMPATIBILITY_LOCKET)
     category(CATEGORY_FEED_PRIVACY)
 

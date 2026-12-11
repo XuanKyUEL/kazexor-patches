@@ -52,12 +52,7 @@ private val holdSpeedOption = intOption(
     required = true,
 ) { it in 10..30 }
 
-@Suppress("unused")
-val customHoldSpeedPatch = patch(
-    name = "Custom hold-to-speedup rate",
-    description = "Lets you customize Netflix's press-and-hold fast-forward speed (1.5x, 2.0x, 2.5x, or 3.0x) live in Settings. [Toggle in Settings: Live]",
-    default = false,
-) {
+internal val customHoldSpeedPatch = patch {
     category(CATEGORY_PLAYBACK)
     compatibleWith(COMPATIBILITY_NETFLIX)
     dependsOn(netflixSettingsMenuPatch)

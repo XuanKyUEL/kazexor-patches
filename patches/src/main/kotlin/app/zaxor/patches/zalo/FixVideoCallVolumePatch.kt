@@ -83,7 +83,7 @@ private fun Method.reference() = "$definingClass->$name(${parameterTypes.joinToS
 
 @Suppress("unused")
 val fixVideoCallVolumePatch = patch(
-    name = "Restore video call audio volume",
+    name = "Video Call Speaker Volume Fix",
     description = "Fixes very low incoming voice volume on video calls by re-applying the speaker route " +
         "after the call connects. Only enable this if your video calls are too quiet on speaker.",
     default = false,

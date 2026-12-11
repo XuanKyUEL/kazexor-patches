@@ -51,12 +51,7 @@ private object ExtractSendTextFingerprint : Fingerprint(
     ),
 )
 
-@Suppress("unused")
-val chatEntityExtractorPatch = patch(
-    name = "Chat entity extractor",
-    description = "100% offline extractor in Chat Info and Conversation menu that scans local messages to collect and 1-tap copy Vietnamese bank accounts (STK), phone numbers, links (with phishing alerts), and courier tracking codes.",
-    default = true,
-) {
+internal val chatEntityExtractorPatch = patch {
     compatibleWith(ZALO_COMPATIBILITY)
 
     dependsOn(nativeSignaturePatch, chatInfoRowsPatch)

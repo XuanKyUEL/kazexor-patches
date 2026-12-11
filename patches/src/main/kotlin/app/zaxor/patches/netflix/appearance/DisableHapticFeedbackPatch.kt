@@ -64,12 +64,7 @@ private val VIBRATE_EFFECT_ATTRS_TARGET = ImmutableMethodReference(
     "V",
 )
 
-@Suppress("unused")
-val disableHapticFeedbackPatch = patch(
-    name = "Silence player haptic feedback",
-    description = "Silences View, Jetpack Compose, and Vibrator haptic feedback across the Netflix app and player controls. [Toggle in Settings: Live]",
-    default = false,
-) {
+internal val disableHapticFeedbackPatch = patch {
     category(CATEGORY_APPEARANCE)
     compatibleWith(COMPATIBILITY_NETFLIX)
     dependsOn(netflixSettingsMenuPatch)

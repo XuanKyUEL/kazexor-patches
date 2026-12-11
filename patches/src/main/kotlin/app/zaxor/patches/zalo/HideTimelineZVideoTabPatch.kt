@@ -36,12 +36,7 @@ private object TimelineZVideoConfigFingerprint : Fingerprint(
     ),
 )
 
-@Suppress("unused")
-val hideTimelineZVideoTabPatch = patch(
-    name = "Hide Timeline ZVideo tab",
-    description = "Opt-in toggle in Zaxor Settings to hide the Zalo Video sub-tab and its badge inside the Timeline tab.",
-    default = true,
-) {
+internal val hideTimelineZVideoTabPatch = patch {
     compatibleWith(ZALO_COMPATIBILITY)
 
     dependsOn(nativeSignaturePatch)

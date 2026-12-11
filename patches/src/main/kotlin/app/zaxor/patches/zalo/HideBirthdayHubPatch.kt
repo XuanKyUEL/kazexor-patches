@@ -31,12 +31,7 @@ private object BirthdayTodayNotiFingerprint : Fingerprint(
     filters = listOf(string("LAST_TIME_SHOW_NOTI_NEW_BIRTHDAY_TODAY_")),
 )
 
-@Suppress("unused")
-val hideBirthdayHubPatch = patch(
-    name = "Hide Birthday hub",
-    description = "Opt-in toggle in Zaxor Settings to hide the Birthday hub, Contacts birthday red dots, and daily birthday reminder notifications.",
-    default = true,
-) {
+internal val hideBirthdayHubPatch = patch {
     compatibleWith(ZALO_COMPATIBILITY)
 
     dependsOn(nativeSignaturePatch)

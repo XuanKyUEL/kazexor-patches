@@ -31,12 +31,7 @@ private object ChatListCallBackButtonFingerprint : Fingerprint(
     filters = listOf(string(CHAT_LIST_CALL_BACK_KEY)),
 )
 
-@Suppress("unused")
-val hideChatListCallButtonPatch = patch(
-    name = "Hide chat list call button",
-    description = "Opt-in toggle in Zaxor Settings to hide quick call-back buttons on missed-call rows in the Messages list, preventing accidental calls.",
-    default = true,
-) {
+internal val hideChatListCallButtonPatch = patch {
     compatibleWith(ZALO_COMPATIBILITY)
 
     dependsOn(nativeSignaturePatch)

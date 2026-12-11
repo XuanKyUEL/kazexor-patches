@@ -169,12 +169,7 @@ private object CallableContextInspector {
     }
 }
 
-@Suppress("unused")
-val usernameLookupBypassPatch = patch(
-    name = "Cached username lookup fallback",
-    description = "Fixes @username friend search on non-root patched APKs without Play Integrity using KazeXor's TTL-cached locket.cam & fetchUserV2 fallback when App Check is unavailable. [Toggle in Settings: Live]",
-    default = true,
-) {
+internal val usernameLookupBypassPatch = patch {
     compatibleWith(COMPATIBILITY_LOCKET)
     category(CATEGORY_FEED_PRIVACY)
 
